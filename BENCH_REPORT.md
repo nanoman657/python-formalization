@@ -5,7 +5,7 @@ Branch `bench/ns-opus`, from `origin/claude/lean-proof-pitfalls-skill` (37a697d)
 ## Times (`date -u`)
 
 - Start: `Sat Dec  5 23:20:48 UTC 2026`
-- End: END_TIME
+- End: `Sat Dec  5 23:54:28 UTC 2026`
 
 ## Rows by status (`coverage/methods/Objects__namespaceobject.c.tsv`, 10 rows)
 
@@ -63,7 +63,33 @@ cyclic namespaces raises `RecursionError`.
 - subclasses whose `__init__` prefills the namespace, whose `__new__` returns an int, or
   whose `__init__` needs an argument.
 
-DIFFTEST_RESULTS
+Compiled `pydiff`, CPython 3.15.2, 50,000 cases per seed:
+
+```
+namespace.cmp        7098/7098
+namespace.construct  7184/7184
+namespace.copy       7134/7134
+namespace.init       7198/7198
+namespace.replace    7137/7137
+namespace.repr       14249/14249
+python 3.15.2: 50000/50000 agree
+namespace.cmp        7228/7228
+namespace.construct  7111/7111
+namespace.copy       7173/7173
+namespace.init       7210/7210
+namespace.replace    7009/7009
+namespace.repr       14269/14269
+python 3.15.2: 50000/50000 agree
+namespace.cmp        7259/7259
+namespace.construct  7063/7063
+namespace.copy       7039/7039
+namespace.init       7210/7210
+namespace.replace    7166/7166
+namespace.repr       14263/14263
+python 3.15.2: 50000/50000 agree
+```
+
+Seeds 1, 2 and 3 in that order: 150,000/150,000 agree.
 
 ## Open items
 
@@ -108,8 +134,29 @@ DIFFTEST_RESULTS
 
 ## Checks
 
-CHECKS
+- The first full `lake build` failed only because `CoreLibs.lean` was edited to import the new area
+  after the build had started: `Namespace.olean` did not exist. A second `lake build`, started
+  after the first one ended, gave `Build completed successfully (3098 jobs)`.
+- `lake env lean Audit.lean`: `4530 properties: 3844 proven, 592 refuted, 94 open, 0 failing`.
+- `#print axioms` on all 8 theorems: only `propext`, `Classical.choice`, `Quot.sound`.
+- No `sorry`, `admit`, `native_decide`, `bv_decide`, `ofReduceBool`, `axiom`, `implemented_by`,
+  `@[extern]` or `maxHeartbeats` in `lean/PyLean/CoreLibs/Namespace*`.
+- `coverage/registry.tsv`: I added only the 8 `namespace-*` lines from a `Report.lean` export.
+  The export also differs on two `typeobj-*` lines, which belong to another module and were left alone.
+- `scripts/check_coverage.py` reports no problem with the namespace rows. It exits 1 because of
+  three pre-existing `typeobj` problems ("missing registry id"), which the base commit also has.
+- Each statement's key claims were run on CPython 3.15.2 before relying on it:
+  - init forms and `dict`-like init: 20k random cases;
+  - `replace` = `copy` + `__init__`;
+  - copy identity and order;
+  - `ns == ns` with a raising `__eq__` and with NaN;
+  - `!=` raising like `==`;
+  - ordering ops → `NotImplemented`;
+  - `Sub(k=Sub(...))` with hidden keys.
 
 ## Session cost
 
-COST
+```
+claude-opus-5-5: {'messages': 82, 'input': 160, 'output': 118495, 'cache_read': 15461960, 'cache_write_1h': 248781, 'cache_write_5m': 0}  cost=$7.45
+TOTAL_PRICED_USD=7.45
+```

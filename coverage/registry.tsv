@@ -4518,3 +4518,11 @@ warn-repr-spec	proven	Lib/_py_warnings.py	catch_warnings.__repr__
 warn-catch-restores	proven	Lib/_py_warnings.py	catch_warnings.__init__,catch_warnings.__enter__,catch_warnings.__exit__,_Context.__init__,_Context.copy,_new_context,_set_context,_get_context,_get_filters,_GlobalContext._filters
 warn-catch-enter-atomic	refuted	Lib/_py_warnings.py	catch_warnings.__enter__
 warn-record-captures	proven	Lib/_py_warnings.py	_showwarnmsg,_showwarnmsg_impl,_Context._record_warning,catch_warnings.__enter__,_new_context,_set_context
+namespace-init-arg-forms	proven	Objects/namespaceobject.c	namespace_init
+namespace-init-like-dict	proven	Objects/namespaceobject.c	namespace_init
+namespace-copy-roundtrip	proven	Objects/namespaceobject.c	namespace_reduce,namespace_new
+namespace-richcompare	proven	Objects/namespaceobject.c	namespace_richcompare
+namespace-replace-twin	proven	Objects/namespaceobject.c	namespace_replace
+namespace-pynew-twin	proven	Objects/namespaceobject.c	_PyNamespace_New,namespace_new
+namespace-repr-self-cycle	proven	Objects/namespaceobject.c	namespace_repr
+namespace-repr-terminates	proven	Objects/namespaceobject.c	namespace_repr
