@@ -196,7 +196,9 @@ def wComplete (cfg : WCfg) (shared : Bool) (version : Int) (v : Val) : WM Unit :
   set { s with table := some (t.map fun (k, w) => if k == v then (k, w % bit31) else (k, w)) }
 
 /-- `PyFloat_Pack8(v, buf, 1)` on an IEEE little-endian build: the 64 bits, little-endian. -/
-def leBytes8 (x : F64) : List Nat := (List.range 8).map fun i => x.bits / 256 ^ i % 256
+def leBytes8 (x : F64) : List Nat :=
+  [x.bits % 256, x.bits / 2 ^ 8 % 256, x.bits / 2 ^ 16 % 256, x.bits / 2 ^ 24 % 256,
+   x.bits / 2 ^ 32 % 256, x.bits / 2 ^ 40 % 256, x.bits / 2 ^ 48 % 256, x.bits / 2 ^ 56 % 256]
 
 def liftExcept {α : Type} : Except WErr α → WM α
   | .ok a => pure a
@@ -214,6 +216,15 @@ def floatStr (x : F64) : WM (List Nat) :=
   match Binary64.PyOS_double_to_string x 103 17 {} with
   | some (ps, _) => pure (Binary64.render ps)
   | none => wErr .noMemory
+
+/-- `w_float_bin` (marshal.c:360-368): `PyFloat_Pack8(v, buf, 1)` (the eight bytes
+little-endian; an IEEE build never fails), then `w_string`. -/
+def wFloatBin (x : F64) : WM Unit := wString (leBytes8 x)
+
+/-- `w_float_str` (marshal.c:371-380): `PyOS_double_to_string(v, 'g', 17, 0)`, then
+`w_short_pstring` of the text. -/
+def wFloatStr (x : F64) : WM Unit := do
+  wShortPString (← floatStr x)
 
 /-! ## The walk -/
 
@@ -281,10 +292,10 @@ def wComplexObject (cfg : WCfg) (h : Heap) (version : Int) (allowCode : Bool) :
     | .float x =>
       if version > 1 then
         wByte (103 + flag)
-        wString (leBytes8 x)
+        wFloatBin x
       else
         wByte (102 + flag)
-        wShortPString (← floatStr x)
+        wFloatStr x
     | .complex re im =>
       if version > 1 then
         wByte (121 + flag)

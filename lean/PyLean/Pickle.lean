@@ -20,6 +20,7 @@ import PyLean.Pickle.ToolsOpt
 import PyLean.Pickle.DecChunk
 import PyLean.Pickle.Marshal.LongProps
 import PyLean.Pickle.Marshal.CrashProps
+import PyLean.Pickle.Marshal.Pieces
 
 /-!
 `Lib/pickle.py` vs `Modules/_pickle.c`, CPython 3.15.2, on plain data: None,
@@ -36,9 +37,65 @@ namespace PyLean.Pickle
 open PyLean.Registry
 open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven MarshalIntRoundtrip
   marshalIntRoundtrip_proven MarshalDumpsStackSafe marshalDumpsStackSafe_refuted MarshalLoadsNoCrash
-  marshalLoadsNoCrash_refuted)
+  marshalLoadsNoCrash_refuted WriterStrings writerStrings_proven WriterFloats writerFloats_proven
+  WriterComplete writerComplete_proven ReaderLong64 readerLong64_proven ReaderFloats readerFloats_proven
+  RefSlots refSlots_proven FileDump fileDump_proven FileLoad fileLoad_proven MarshalFloatStrRoundtrip)
 
 def entries : List Entry := [
+  { id := "marshal-writer-strings", pyFile := "Python/marshal.c"
+    pyFns := ["w_string", "w_pstring", "w_short_pstring"]
+    statement := "w_string writes its bytes; w_pstring writes the 32-bit little-endian length, then the bytes, for every length up to SIZE32_MAX; w_short_pstring writes the length modulo 256 (Py_SAFE_DOWNCAST), then the bytes."
+    source := "invariant: the three bodies, Python/marshal.c:173-195, :229-240"
+    status := .proven, prop := ``WriterStrings, thm := some ``writerStrings_proven
+    notes := "The hypotheses are the byte invariant (every element below 256) and the SIZE32_MAX bound that w_pstring checks. Longer w_short_pstring strings truncate by design." },
+  { id := "marshal-writer-floats", pyFile := "Python/marshal.c"
+    pyFns := ["w_float_bin", "w_float_str"]
+    statement := "w_float_bin writes the eight little-endian bytes of the IEEE bits; w_float_str writes the 17-digit 'g' text as a short pstring, and a formatter failure raises NoMemory."
+    source := "invariant: the two bodies, Python/marshal.c:360-380"
+    status := .proven, prop := ``WriterFloats, thm := some ``writerFloats_proven
+    notes := "The text hypothesis (every character below 256) holds because the formatter writes ASCII. The round trip of the text is a separate open property, marshal-float-str-roundtrip." },
+  { id := "marshal-writer-complete", pyFile := "Python/marshal.c"
+    pyFns := ["w_complete"]
+    statement := "w_complete clears the mark bit of the table entry for the value, and only that entry, on the path that reaches the table (version 3 or later, object not uniquely referenced)."
+    source := "invariant: Python/marshal.c:438-456"
+    status := .proven, prop := ``WriterComplete, thm := some ``writerComplete_proven
+    notes := "Uniqueness is the writer's oracle (WCfg.unique); the case of a uniquely referenced object returns early and is not stated here." },
+  { id := "marshal-reader-long64", pyFile := "Python/marshal.c"
+    pyFns := ["r_long64"]
+    statement := "r_long64 reads back every signed 64-bit value from its eight little-endian bytes."
+    source := "invariant: Python/marshal.c:999-1008"
+    status := .proven, prop := ``ReaderLong64, thm := some ``readerLong64_proven
+    notes := "Read-only: marshal.dumps never writes TYPE_INT64, so this is the only route to a 64-bit int." },
+  { id := "marshal-reader-floats", pyFile := "Python/marshal.c"
+    pyFns := ["r_float_bin", "r_float_str"]
+    statement := "r_float_bin reads back every eight-byte pattern as the float with those bits; r_float_str reads a length byte and that many bytes, and gives PyOS_string_to_double of the text."
+    source := "invariant: Python/marshal.c:1116-1143"
+    status := .proven, prop := ``ReaderFloats, thm := some ``readerFloats_proven
+    notes := "Credits the readers only; the text parse is the Binary64 model's PyOS_string_to_double, and its correctness is the open Binary64 properties." },
+  { id := "marshal-refs", pyFile := "Python/marshal.c"
+    pyFns := ["r_ref_reserve", "r_ref_insert"]
+    statement := "r_ref_reserve appends a placeholder and returns its index, or raises ValueError at the index limit, and returns 0 without FLAG_REF; r_ref_insert stores the object at its index, and returns it unchanged without FLAG_REF."
+    source := "invariant: Python/marshal.c:1147-1179"
+    status := .proven, prop := ``RefSlots, thm := some ``refSlots_proven
+    notes := "The index limit 0x7ffffffe is the C check at :1151." },
+  { id := "marshal-file-dump", pyFile := "Python/marshal.c"
+    pyFns := ["marshal_dump_impl"]
+    statement := "marshal.dump(value, file) passes exactly the bytes of marshal.dumps to file.write and returns its result; when dumps raises, file.write is not called."
+    source := "marshal.dump, Doc/library/marshal.rst; Python/marshal.c:2014-2028"
+    status := .proven, prop := ``FileDump, thm := some ``fileDump_proven
+    notes := "The file is abstract: write is any function of the bytes. Its result type is generic in the model (Unit here)." },
+  { id := "marshal-file-load", pyFile := "Python/marshal.c"
+    pyFns := ["marshal_load_impl"]
+    statement := "marshal.load(file) raises TypeError naming the type when file.read(0) is not bytes, and when it is bytes returns what marshal.loads returns on the same bytes."
+    source := "marshal.load, Doc/library/marshal.rst; Python/marshal.c:2051-2090"
+    status := .proven, prop := ``FileLoad, thm := some ``fileLoad_proven
+    notes := "Only the outcome is compared: the stream's EOF message differs from loads ('EOF read where not expected' from readinto, against 'marshal data too short'), and the reader consumes only the object's bytes, which the model reports as a position but does not yet bound. Type names are not truncated at 100 characters." },
+  { id := "marshal-float-str-roundtrip", pyFile := "Python/marshal.c"
+    pyFns := ["w_float_str", "r_float_str"]
+    statement := "For every finite float x, marshal.loads of the version-1 marshal.dumps of x is x, sign of zero included."
+    source := "marshal format (version 1 floats are text), Doc/library/marshal.rst; Python/marshal.c:371-380, :1127-1143"
+    status := .open, prop := ``MarshalFloatStrRoundtrip
+    notes := "Open. Needs the 17-digit 'g' text to parse back to its float (PyOS_double_to_string(x, 'g', 17) with PyOS_string_to_double); neither is proven in the Binary64 registry. The version-2 binary round trip is separate and not stated here." },
   { id := "marshal-long-paths-agree", pyFile := "Python/marshal.c"
     pyFns := ["w_PyLong", "w_short", "w_long"]
     statement := "For every nonzero int that fits a C long, w_PyLong's value path and its digit-array path write the same bytes from every writer state."

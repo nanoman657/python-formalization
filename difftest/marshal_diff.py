@@ -15,8 +15,9 @@ Streams come from three generators:
 
 CPython runs in a worker subprocess (`--worker`), so a segmentation fault is an outcome:
 `{"exc": "SIGSEGV"}`, compared by class with the model's `segfault`. Declared sizes that
-allocate before reading (tuple, list, long) stay below 2**17, so `MemoryError`, which the
-model leaves out, cannot occur. Set elements are compared as sorted lists on both sides.
+allocate before reading (tuple, list, long) stay below 2**17, but CPython's `MemoryError` for a
+huge declared size depends on the machine, so any `MemoryError` on either side is skipped and
+counted, not compared. Set elements are compared as sorted lists on both sides.
 Exits non-zero on any mismatch.
 """
 
@@ -573,8 +574,9 @@ def main():
     kinds = {}
     skipped = 0
     for c, p, lo in zip(cases, py, lean):
-        if lo.get("exc") == "MemoryError":
-            # the model's allocation cap (diffCfg.maxSlots); CPython's outcome depends on memory
+        if lo.get("exc") == "MemoryError" or p.get("exc") == "MemoryError":
+            # Allocation outcomes depend on the machine's memory: the model's cap
+            # (diffCfg.maxSlots) on one side, CPython's real allocation on the other.
             skipped += 1
             continue
         ok = agree(p, lo)

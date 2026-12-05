@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
-Python/marshal.c	130	135	w_flush	w_flush(WFILE *p)	todo		
-Python/marshal.c	138	170	w_reserve	w_reserve(WFILE *p, Py_ssize_t needed)	todo		
+Python/marshal.c	130	135	w_flush	w_flush(WFILE *p)	excluded		platform: fwrite on a FILE*; reached only by the C-API file writers, which no marshal function calls with a Python-visible effect beyond the bytes dumps already gives
+Python/marshal.c	138	170	w_reserve	w_reserve(WFILE *p, Py_ssize_t needed)	excluded		no-behaviour: grows the output buffer. The model keeps the output as one list, so growth is invisible; the only failure is NOMEMORY on size overflow, an allocator outcome
 Python/marshal.c	173	195	w_string	w_string(const void *s, Py_ssize_t n, WFILE *p)	todo		
 Python/marshal.c	198	202	w_short	w_short(int x, WFILE *p)	modelled	marshal-int-roundtrip,marshal-long-paths-agree	
 Python/marshal.c	205	211	w_long	w_long(long x, WFILE *p)	modelled	marshal-dumps-stack-safe,marshal-int-roundtrip,marshal-long-paths-agree	
@@ -13,11 +13,11 @@ Python/marshal.c	383	435	w_ref	w_ref(PyObject *v, char *flag, WFILE *p)	modelled
 Python/marshal.c	438	456	w_complete	w_complete(PyObject *v, WFILE *p)	todo		
 Python/marshal.c	462	497	w_object	w_object(PyObject *v, WFILE *p)	modelled	marshal-dumps-stack-safe,marshal-int-roundtrip	
 Python/marshal.c	500	776	w_complex_object	w_complex_object(PyObject *v, char flag, WFILE *p)	modelled	marshal-dumps-stack-safe	
-Python/marshal.c	779	783	w_decref_entry	w_decref_entry(void *key)	todo		
-Python/marshal.c	786	798	w_init_refs	w_init_refs(WFILE *wf, int version)	todo		
-Python/marshal.c	801	806	w_clear_refs	w_clear_refs(WFILE *wf)	todo		
-Python/marshal.c	814	826	PyMarshal_WriteLongToFile	PyMarshal_WriteLongToFile(long x, FILE *fp, int version)	todo		
-Python/marshal.c	829	849	PyMarshal_WriteObjectToFile	PyMarshal_WriteObjectToFile(PyObject *x, FILE *fp, int version)	todo		
+Python/marshal.c	779	783	w_decref_entry	w_decref_entry(void *key)	excluded		no-behaviour: drops the references the table holds when it is freed; dropping references is excluded by policy
+Python/marshal.c	786	798	w_init_refs	w_init_refs(WFILE *wf, int version)	excluded		no-behaviour: allocates the reference table. The model starts dumps with table some [] for version 3 or later; an allocation failure is a MemoryError outside the model
+Python/marshal.c	801	806	w_clear_refs	w_clear_refs(WFILE *wf)	excluded		no-behaviour: frees the reference table; no Python-visible effect
+Python/marshal.c	814	826	PyMarshal_WriteLongToFile	PyMarshal_WriteLongToFile(long x, FILE *fp, int version)	excluded		platform: writes four bytes through stdio on a FILE*; C-API only (used by _testcapi). The bytes are w_long's, credited in marshal-int-roundtrip's model
+Python/marshal.c	829	849	PyMarshal_WriteObjectToFile	PyMarshal_WriteObjectToFile(PyObject *x, FILE *fp, int version)	excluded		platform: writes through stdio on a FILE*; C-API only (used by _testcapi). The bytes are dumps' bytes
 Python/marshal.c	864	932	r_string	r_string(Py_ssize_t n, RFILE *p)	modelled	marshal-int-roundtrip	
 Python/marshal.c	935	959	r_byte	r_byte(RFILE *p)	modelled	marshal-int-roundtrip,marshal-loads-no-crash	
 Python/marshal.c	962	975	r_short	r_short(RFILE *p)	modelled	marshal-int-roundtrip	
@@ -31,17 +31,17 @@ Python/marshal.c	1171	1179	r_ref_insert	r_ref_insert(PyObject *o, Py_ssize_t idx
 Python/marshal.c	1186	1196	r_ref	r_ref(PyObject *o, int flag, RFILE *p)	modelled	marshal-int-roundtrip,marshal-loads-no-crash	
 Python/marshal.c	1199	1232	r_object	r_object(RFILE *p)	modelled	marshal-loads-no-crash	
 Python/marshal.c	1786	1806	read_object	read_object(RFILE *p)	modelled	marshal-int-roundtrip,marshal-loads-no-crash	
-Python/marshal.c	1809	1822	PyMarshal_ReadShortFromFile	PyMarshal_ReadShortFromFile(FILE *fp)	todo		
-Python/marshal.c	1825	1837	PyMarshal_ReadLongFromFile	PyMarshal_ReadLongFromFile(FILE *fp)	todo		
-Python/marshal.c	1841	1852	getfilesize	getfilesize(FILE *fp)	todo		
-Python/marshal.c	1861	1883	PyMarshal_ReadLastObjectFromFile	PyMarshal_ReadLastObjectFromFile(FILE *fp)	todo		
-Python/marshal.c	1886	1904	PyMarshal_ReadObjectFromFile	PyMarshal_ReadObjectFromFile(FILE *fp)	todo		
-Python/marshal.c	1907	1926	PyMarshal_ReadObjectFromString	PyMarshal_ReadObjectFromString(const char *str, Py_ssize_t len)	todo		
+Python/marshal.c	1809	1822	PyMarshal_ReadShortFromFile	PyMarshal_ReadShortFromFile(FILE *fp)	excluded		platform: reads through stdio on a FILE*; C-API only. The value is r_short's, credited in marshal-int-roundtrip
+Python/marshal.c	1825	1837	PyMarshal_ReadLongFromFile	PyMarshal_ReadLongFromFile(FILE *fp)	excluded		platform: reads through stdio on a FILE*; C-API only (the .pyc magic reader). The value is r_long's, credited in marshal-int-roundtrip
+Python/marshal.c	1841	1852	getfilesize	getfilesize(FILE *fp)	excluded		platform: file-size query (fseek and ftell) on a FILE*; C-API only
+Python/marshal.c	1861	1883	PyMarshal_ReadLastObjectFromFile	PyMarshal_ReadLastObjectFromFile(FILE *fp)	excluded		platform: seeks and reads a FILE* through stdio, then calls read_object (credited); C-API only
+Python/marshal.c	1886	1904	PyMarshal_ReadObjectFromFile	PyMarshal_ReadObjectFromFile(FILE *fp)	excluded		platform: reads a FILE* through stdio, then calls read_object (credited); C-API only
+Python/marshal.c	1907	1926	PyMarshal_ReadObjectFromString	PyMarshal_ReadObjectFromString(const char *str, Py_ssize_t len)	excluded		no-behaviour: C-API wrapper that sets up the reader on a buffer with allow_code = 1 and calls read_object (credited); Python code cannot reach it
 Python/marshal.c	1929	1983	_PyMarshal_WriteObjectToString	_PyMarshal_WriteObjectToString(PyObject *x, int version, int allow_code)	modelled	marshal-dumps-stack-safe,marshal-int-roundtrip	
-Python/marshal.c	1986	1989	PyMarshal_WriteObjectToString	PyMarshal_WriteObjectToString(PyObject *x, int version)	todo		
+Python/marshal.c	1986	1989	PyMarshal_WriteObjectToString	PyMarshal_WriteObjectToString(PyObject *x, int version)	excluded		no-behaviour: C-API wrapper that calls _PyMarshal_WriteObjectToString with allow_code = 1 (credited); Python code cannot reach it
 Python/marshal.c	2014	2028	marshal_dump_impl	marshal_dump_impl(PyObject *module, PyObject *value, PyObject *file, int version, int allow_code) /*[clinic end generated code: output=429e5fd61c2196b9 input=041f7f6669b0aafb]*/	todo		
 Python/marshal.c	2051	2090	marshal_load_impl	marshal_load_impl(PyObject *module, PyObject *file, int allow_code) /*[clinic end generated code: output=0c1aaf3546ae3ed3 input=2dca7b570653b82f]*/	todo		
 Python/marshal.c	2112	2117	marshal_dumps_impl	marshal_dumps_impl(PyObject *module, PyObject *value, int version, int allow_code) /*[clinic end generated code: output=115f90da518d1d49 input=dc1edcafd43124c5]*/	modelled	marshal-dumps-stack-safe,marshal-int-roundtrip	
 Python/marshal.c	2135	2153	marshal_loads_impl	marshal_loads_impl(PyObject *module, Py_buffer *bytes, int allow_code) /*[clinic end generated code: output=62c0c538d3edc31f input=286f1dbd6811d2ad]*/	modelled	marshal-int-roundtrip,marshal-loads-no-crash	
-Python/marshal.c	2195	2201	marshal_module_exec	marshal_module_exec(PyObject *mod)	todo		
-Python/marshal.c	2220	2223	PyMarshal_Init	PyMarshal_Init(void)	todo		
+Python/marshal.c	2195	2201	marshal_module_exec	marshal_module_exec(PyObject *mod)	excluded		internal-bootstrap: module initialization, registering the module's objects
+Python/marshal.c	2220	2223	PyMarshal_Init	PyMarshal_Init(void)	excluded		internal-bootstrap: registers the module at interpreter start
