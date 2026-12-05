@@ -2,6 +2,7 @@ import PyLean.Registry
 import PyLean.CoreLibs.Namespace.Diff
 import PyLean.CoreLibs.Namespace.Props
 import PyLean.CoreLibs.Namespace.ReprTerm
+import PyLean.CoreLibs.Namespace.InitKw
 
 /-! Registry for the `Namespace` area of CoreLibs: Objects/namespaceobject.c
 (`types.SimpleNamespace`), CPython 3.15.2.
@@ -22,6 +23,12 @@ def entries : List Entry := [
     source := "method vs equivalent method; docs: SimpleNamespace(mapping_or_iterable=(), /, **kwargs) initialises like dict()"
     status := .proven, prop := ``InitArgForms, thm := some ``initArgForms_proven
     notes := "Difftest namespace.init / namespace.construct: exact dicts with int keys, generators of pairs, wrong-length tuples, non-sequence items, generators that raise or set attributes on the namespace mid-iteration, non-iterables, two positional arguments, subclasses." },
+  { id := "namespace-init-like-dict", pyFile := "Objects/namespaceobject.c"
+    pyFns := ["namespace_init"]
+    statement := "For every namespace (exact or subclass, already populated or not), every dict d with distinct str keys and every str-keyed kwargs dict: ns.__init__(d, **kw) leaves exactly the namespace that ns.__init__(**dict(d, **kw)) leaves, entries in the same order, keyword values overriding the mapping's in place."
+    source := "docs (Doc/library/types.rst): SimpleNamespace may be initialized in the same way as dict; all such keys must be strings"
+    status := .proven, prop := ``InitLikeDict, thm := some ``initLikeDict_proven
+    notes := "Proof goes through associativity of PyDict_Update on insertion-ordered dicts (dictUpdate_assoc)." },
   { id := "namespace-copy-roundtrip", pyFile := "Objects/namespaceobject.c"
     pyFns := ["namespace_reduce", "namespace_new"]
     statement := "For every well-formed namespace whose type has the default constructor: __reduce__() is (type(ns), (), ns.__dict__) with the namespace's own dict object, and copy.copy(ns) (reduce, then cls() through namespace_new and namespace_init, then __dict__.update(state)) is a fresh namespace of the same type with the same entries in the same order, every existing object unchanged."
