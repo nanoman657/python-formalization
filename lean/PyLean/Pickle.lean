@@ -22,6 +22,7 @@ import PyLean.Pickle.Marshal.LongProps
 import PyLean.Pickle.Marshal.CrashProps
 import PyLean.Pickle.Marshal.Pieces
 import PyLean.Pickle.Marshal.FileFlag
+import PyLean.Pickle.Marshal.FloatText
 
 /-!
 `Lib/pickle.py` vs `Modules/_pickle.c`, CPython 3.15.2, on plain data: None,
@@ -116,7 +117,13 @@ def entries : List Entry := [
     statement := "For every finite float x, marshal.loads of the version-1 marshal.dumps of x is x, sign of zero included."
     source := "marshal format (version 1 floats are text), Doc/library/marshal.rst; Python/marshal.c:371-380, :1127-1143"
     status := .open, prop := ``MarshalFloatStrRoundtrip
-    notes := "Open. Needs the 17-digit 'g' text to parse back to its float (PyOS_double_to_string(x, 'g', 17) with PyOS_string_to_double); neither is proven in the Binary64 registry. The version-2 binary round trip is separate and not stated here." },
+    notes := "Open. Reduced, not proven: PyLean.Pickle.Marshal.FloatText.marshalFloatStrRoundtrip_of (no sorry; standard axioms) proves it from two open facts, strtod-correctly-rounded (Binary64.lean) and marshal-format-text-accurate17 below. Proven there: dumps_float and loads_float for version 1, the PyOS_string_to_double wrapper, and the value step (FloatRound.ofRat_eq_of_close), with zero handled apart. The version-2 binary round trip is separate and not stated here." },
+  { id := "marshal-format-text-accurate17", pyFile := "Python/pystrtod.c"
+    pyFns := ["PyOS_double_to_string"]
+    statement := "For every finite float x, PyOS_double_to_string(x, 'g', 17) succeeds, its text is 1 to 255 ASCII bytes that strtod reads in full with the sign of x, and its unsigned decimal value is within |x| / (2 * 10^16) of |x|."
+    source := "Python/marshal.c:371-380 (the 17-digit text); Python/pystrtod.c:1253-1308; Python/dtoa.c mode 2 (correctly rounded to 17 significant digits)"
+    status := .open, prop := ``PyLean.Pickle.Marshal.FloatText.FormatTextAccurate17
+    notes := "Open: the mode-2 dtoa and the layout of format_float_short are not proven. The bound is the 17-digit rounding error and is what ofRat_eq_of_close needs. Checked, not proven: the model's text equals CPython's '%.17g' on 14 sample doubles (including -0, subnormals, 1e+100), each parse consumes the whole text with the right sign, and the bound was tested with exact rationals on every decade 10^k for a binary64 in the one window where it could fail (none). Random sampling on the local python3 found no violation." },
   { id := "marshal-long-paths-agree", pyFile := "Python/marshal.c"
     pyFns := ["w_PyLong", "w_short", "w_long"]
     statement := "For every nonzero int that fits a C long, w_PyLong's value path and its digit-array path write the same bytes from every writer state."

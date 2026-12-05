@@ -504,8 +504,9 @@ def FileLoad : Prop :=
 theorem fileLoad_proven : FileLoad := fun cfg t c => marshalLoadFile_other cfg t c
 
 /-- Open: the text that `w_float_str` writes (17 significant digits, `'g'`) reads back as the same
-float, for every finite float, sign of zero included. Needs `PyOS_double_to_string(x, 'g', 17)`
-and `PyOS_string_to_double` to round-trip; neither is proven in the Binary64 registry. -/
+float, for every finite float, sign of zero included. Reduced, not proven:
+`FloatText.marshalFloatStrRoundtrip_of` (FloatText.lean) proves it from `StrtodCorrectlyRounded`
+(open, Binary64) and `FloatText.FormatTextAccurate17` (open). -/
 def MarshalFloatStrRoundtrip : Prop :=
   ∀ (wcfg : WCfg) (cfg : Cfg) (x : F64), x.isFinite = true → 1 ≤ wcfg.stack →
     ∃ b, dumps wcfg [Obj.float x] (.ref 0) 1 false = .ok b ∧

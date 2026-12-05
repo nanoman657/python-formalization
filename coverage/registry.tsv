@@ -788,6 +788,7 @@ marshal-file-dump	proven	Python/marshal.c	marshal_dump_impl
 marshal-file-load	proven	Python/marshal.c	marshal_load_impl
 marshal-file-load-bytes	proven	Python/marshal.c	marshal_load_impl
 marshal-float-str-roundtrip	open	Python/marshal.c	w_float_str,r_float_str
+marshal-format-text-accurate17	open	Python/pystrtod.c	PyOS_double_to_string
 marshal-long-paths-agree	proven	Python/marshal.c	w_PyLong,w_short,w_long
 marshal-int-roundtrip	proven	Python/marshal.c	marshal_dumps_impl,_PyMarshal_WriteObjectToString,w_object,w_ref,w_PyLong,w_short,w_long,marshal_loads_impl,read_object,r_byte,r_string,r_short,r_long,r_PyLong,r_ref
 marshal-dumps-stack-safe	refuted	Python/marshal.c	w_complex_object,_PyMarshal_WriteObjectToString,w_object,w_ref,w_long,marshal_dumps_impl
