@@ -39,12 +39,14 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   marshalIntRoundtrip_proven MarshalDumpsStackSafe marshalDumpsStackSafe_refuted MarshalLoadsNoCrash
   marshalLoadsNoCrash_refuted WriterStrings writerStrings_proven WriterFloats writerFloats_proven
   WriterComplete writerComplete_proven ReaderLong64 readerLong64_proven ReaderFloats readerFloats_proven
-  RefSlots refSlots_proven FileDump fileDump_proven FileLoad fileLoad_proven MarshalFloatStrRoundtrip)
+  ReaderBytes readerBytes_proven ReaderInts readerInts_proven
+  RefSlots refSlots_proven FileDump fileDump_proven FileLoad fileLoad_proven FileLoadBytes
+  MarshalFloatStrRoundtrip)
 
 def entries : List Entry := [
   { id := "marshal-writer-strings", pyFile := "Python/marshal.c"
     pyFns := ["w_string", "w_pstring", "w_short_pstring"]
-    statement := "w_string writes its bytes; w_pstring writes the 32-bit little-endian length, then the bytes, for every length up to SIZE32_MAX; w_short_pstring writes the length modulo 256 (Py_SAFE_DOWNCAST), then the bytes."
+    statement := "w_string writes its bytes; w_pstring writes the 32-bit little-endian length, then the bytes, for every length up to SIZE32_MAX, and is UNMARSHALLABLE above it; w_short_pstring writes the length modulo 256 (Py_SAFE_DOWNCAST), then the bytes."
     source := "invariant: the three bodies, Python/marshal.c:173-195, :229-240"
     status := .proven, prop := ``WriterStrings, thm := some ``writerStrings_proven
     notes := "The hypotheses are the byte invariant (every element below 256) and the SIZE32_MAX bound that w_pstring checks. Longer w_short_pstring strings truncate by design." },
@@ -56,19 +58,31 @@ def entries : List Entry := [
     notes := "The text hypothesis (every character below 256) holds because the formatter writes ASCII. The round trip of the text is a separate open property, marshal-float-str-roundtrip." },
   { id := "marshal-writer-complete", pyFile := "Python/marshal.c"
     pyFns := ["w_complete"]
-    statement := "w_complete clears the mark bit of the table entry for the value, and only that entry, on the path that reaches the table (version 3 or later, object not uniquely referenced)."
+    statement := "w_complete returns at once with no table, below version 3, or for a uniquely referenced value; otherwise it clears the mark bit of the table entry for the value, and only that entry."
     source := "invariant: Python/marshal.c:438-456"
     status := .proven, prop := ``WriterComplete, thm := some ``writerComplete_proven
     notes := "Uniqueness is the writer's oracle (WCfg.unique); the case of a uniquely referenced object returns early and is not stated here." },
   { id := "marshal-reader-long64", pyFile := "Python/marshal.c"
     pyFns := ["r_long64"]
-    statement := "r_long64 reads back every signed 64-bit value from its eight little-endian bytes."
+    statement := "r_long64 reads back every signed 64-bit value from its eight little-endian bytes; on a short input it raises EOFError (the bytes message, or on a file, EOF read where not expected)."
     source := "invariant: Python/marshal.c:999-1008"
     status := .proven, prop := ``ReaderLong64, thm := some ``readerLong64_proven
     notes := "Read-only: marshal.dumps never writes TYPE_INT64, so this is the only route to a 64-bit int." },
+  { id := "marshal-reader-bytes", pyFile := "Python/marshal.c"
+    pyFns := ["r_string", "r_byte"]
+    statement := "r_string reads exactly the n bytes asked for and r_byte one byte; at the end of the input each raises EOFError, with the bytes-path message or, on a file, 'EOF read where not expected'."
+    source := "invariant (a read consumes exactly its bytes); Python/marshal.c:867-932, :935-959"
+    status := .proven, prop := ``ReaderBytes, thm := some ``readerBytes_proven
+    notes := "A file whose read() returns more bytes than asked ('read() returned too much data') is not modelled. The MemoryError of the buffer is out of scope." },
+  { id := "marshal-reader-ints", pyFile := "Python/marshal.c"
+    pyFns := ["r_short", "r_long"]
+    statement := "r_short and r_long read back every signed 16- and 32-bit value from its little-endian bytes; on a short input each raises EOFError (the bytes message, or on a file, EOF read where not expected)."
+    source := "invariant (round trip with the sign extension); Python/marshal.c:962-995"
+    status := .proven, prop := ``ReaderInts, thm := some ``readerInts_proven
+    notes := "The sign extension is C's x |= -(x & bit), which is signed 16 and signed 32 here." },
   { id := "marshal-reader-floats", pyFile := "Python/marshal.c"
     pyFns := ["r_float_bin", "r_float_str"]
-    statement := "r_float_bin reads back every eight-byte pattern as the float with those bits; r_float_str reads a length byte and that many bytes, and gives PyOS_string_to_double of the text."
+    statement := "r_float_bin reads back every eight-byte pattern as the float with those bits, and raises EOFError on a short input; r_float_str reads a length byte and that many bytes, and gives PyOS_string_to_double of the text."
     source := "invariant: Python/marshal.c:1116-1143"
     status := .proven, prop := ``ReaderFloats, thm := some ``readerFloats_proven
     notes := "Credits the readers only; the text parse is the Binary64 model's PyOS_string_to_double, and its correctness is the open Binary64 properties." },
@@ -86,10 +100,16 @@ def entries : List Entry := [
     notes := "The file is abstract: write is any function of the bytes. Its result type is generic in the model (Unit here)." },
   { id := "marshal-file-load", pyFile := "Python/marshal.c"
     pyFns := ["marshal_load_impl"]
-    statement := "marshal.load(file) raises TypeError naming the type when file.read(0) is not bytes, and when it is bytes returns what marshal.loads returns on the same bytes."
-    source := "marshal.load, Doc/library/marshal.rst; Python/marshal.c:2051-2090"
+    statement := "marshal.load(file) raises TypeError naming the type when file.read(0) is not bytes."
+    source := "marshal.load, Doc/library/marshal.rst; Python/marshal.c:2051-2066"
     status := .proven, prop := ``FileLoad, thm := some ``fileLoad_proven
-    notes := "Only the outcome is compared: the stream's EOF message differs from loads ('EOF read where not expected' from readinto, against 'marshal data too short'), and the reader consumes only the object's bytes, which the model reports as a position but does not yet bound. Type names are not truncated at 100 characters." },
+    notes := "The bytes case is the open entry marshal-file-load-bytes. Type names are not truncated at 100 characters." },
+  { id := "marshal-file-load-bytes", pyFile := "Python/marshal.c"
+    pyFns := ["marshal_load_impl"]
+    statement := "marshal.load(file) on a file whose read(0) gives bytes returns what marshal.loads returns on the same bytes, except that a short read raises EOFError 'EOF read where not expected' rather than 'marshal data too short'."
+    source := "marshal.load, Doc/library/marshal.rst; Python/marshal.c:2067-2090, :926-927"
+    status := .open, prop := ``FileLoadBytes
+    notes := "The model reads the file with RSt.readable set, which changes only that message. Open: needs readObject to commute with the flag (induction over the mutual reader). The stream's read() returning too much data is not modelled." },
   { id := "marshal-float-str-roundtrip", pyFile := "Python/marshal.c"
     pyFns := ["w_float_str", "r_float_str"]
     statement := "For every finite float x, marshal.loads of the version-1 marshal.dumps of x is x, sign of zero included."

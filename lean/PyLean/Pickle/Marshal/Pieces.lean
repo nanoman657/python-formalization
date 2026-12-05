@@ -207,13 +207,14 @@ inductive FileRet where
 
 /-- `marshal.load(file)` (`marshal_load_impl`, marshal.c:2051-2090). `contents` is what the file
 holds. The reader consumes the object from the stream, so the result also reports how many
-bytes it used. A file whose `read` returns the bytes asked for behaves as the reader does on
-`contents`; a short read raises `EOFError` as `loads` does (with the stream's message). -/
+bytes it used. The stream is read with `readable` set (`r_string`'s `readinto` path,
+marshal.c:926-927), so a short read raises `EOFError` with the stream's message. Otherwise the
+reader is the one `loads` uses. -/
 def marshalLoadFile (cfg : Cfg) (read0 : FileRet) (contents : List Nat) : Py (Val × Heap × Nat) :=
   match read0 with
   | .other t => .error (.typeError s!"file.read() returned not bytes but {t}")
   | .bytes =>
-    match (readObject cfg (loadsFuel contents)).run { data := contents } with
+    match (readObject cfg (loadsFuel contents)).run { data := contents, readable := true } with
     | .ok (v, s) => .ok (v, s.heap, s.pos)
     | .error e => .error e
 
@@ -224,16 +225,141 @@ theorem marshalLoadFile_other (cfg : Cfg) (t : String) (contents : List Nat) :
     marshalLoadFile cfg (.other t) contents =
       .error (.typeError s!"file.read() returned not bytes but {t}") := rfl
 
-/-- **`marshal.load` on a file whose `read(0)` gives bytes returns what `loads` returns on the
-same bytes**: the same object and heap, or the same exception. -/
-theorem marshalLoadFile_bytes (cfg : Cfg) (contents : List Nat) :
-    (marshalLoadFile cfg .bytes contents).map (fun r => (r.1, r.2.1)) = loads cfg contents := by
-  unfold marshalLoadFile loads
-  cases hr : (readObject cfg (loadsFuel contents)).run { data := contents } with
-  | error e => simp [hr, Except.map]
-  | ok r =>
-    obtain ⟨v, s⟩ := r
-    simp [hr, Except.map]
+/-- The file's message for the bytes path's short read: `r_string` on a stream reports
+`EOF read where not expected` (marshal.c:926-927), not `marshal data too short` (:873-874). -/
+def toFileErr : PyExc → PyExc
+  | .named "EOFError" "marshal data too short" => .named "EOFError" "EOF read where not expected"
+  | e => e
+
+/-- Open: `marshal.load` on a file whose `read(0)` gives bytes returns what `loads` returns on the
+same bytes, with the file's message for a short read (`toFileErr`). The model reads the file with
+the same reader and `readable` set, so the claim is that the flag changes only that message. A
+proof needs `readObject` to commute with the flag: by induction over the mutual reader, using
+that every `RM` step that reads the flag only uses it for `r_string`'s message. -/
+def FileLoadBytes : Prop :=
+  ∀ (cfg : Cfg) (contents : List Nat),
+    (marshalLoadFile cfg .bytes contents).map (fun r => (r.1, r.2.1)) =
+      (loads cfg contents).mapError toFileErr
+
+/-! ## Reader end-of-input errors
+
+A short `r_string` read is `marshal data too short` on the in-memory path (marshal.c:873-874) and
+`EOF read where not expected` on a file (:926-927). `r_byte` at the end of the input is `EOF read
+where not expected` on both paths. The readers that call `r_string` pass its error on. -/
+
+theorem rString_eof_bytes (n : Nat) (s : RSt) (hl : s.data.length - s.pos < n)
+    (hr : s.readable = false) :
+    (rString n).run s = .error (eofError "marshal data too short") := by
+  unfold rString
+  simp [hl, hr] <;> rfl
+
+theorem rString_eof_file (n : Nat) (s : RSt) (hl : s.data.length - s.pos < n)
+    (hr : s.readable = true) :
+    (rString n).run s = .error (eofError "EOF read where not expected") := by
+  unfold rString
+  simp [hl, hr] <;> rfl
+
+theorem rByte_eof (s : RSt) (hl : ¬ s.pos < s.data.length) :
+    rByte.run s = .error (eofError "EOF read where not expected") := by
+  unfold rByte
+  simp [hl] <;> rfl
+
+theorem rLong64_eof (s : RSt) (hl : s.data.length - s.pos < 8) (hr : s.readable = false) :
+    rLong64.run s = .error (eofError "marshal data too short") := by
+  unfold rLong64
+  simp [rString_eof_bytes 8 s hl hr] <;> rfl
+
+theorem rFloatBin_eof (s : RSt) (hl : s.data.length - s.pos < 8) (hr : s.readable = false) :
+    rFloatBin.run s = .error (eofError "marshal data too short") := by
+  unfold rFloatBin
+  simp [rString_eof_bytes 8 s hl hr] <;> rfl
+
+theorem rLong64_eof_file (s : RSt) (hl : s.data.length - s.pos < 8) (hr : s.readable = true) :
+    rLong64.run s = .error (eofError "EOF read where not expected") := by
+  unfold rLong64
+  simp [rString_eof_file 8 s hl hr] <;> rfl
+
+theorem rFloatBin_eof_file (s : RSt) (hl : s.data.length - s.pos < 8) (hr : s.readable = true) :
+    rFloatBin.run s = .error (eofError "EOF read where not expected") := by
+  unfold rFloatBin
+  simp [rString_eof_file 8 s hl hr] <;> rfl
+
+/-- `w_pstring`'s `W_SIZE` (marshal.c:214-224): a length above `SIZE32_MAX` is `UNMARSHALLABLE`. -/
+theorem wPString_big (b : List Nat) (hl : size32Max < (b.length : Int)) (s : WSt) :
+    (wPString b).run s = .error .unmarshallable := by
+  unfold wPString wSize
+  simp [hl] <;> rfl
+
+theorem wComplete_none (cfg : WCfg) (version : Int) (v : Val) (s : WSt) (hs : s.table = none) :
+    (wComplete cfg false version v).run s = .ok ((), s) := by
+  unfold wComplete
+  simp [hs] <;> rfl
+
+theorem wComplete_old (cfg : WCfg) (version : Int) (v : Val) (s : WSt) (hv : version < 3) :
+    (wComplete cfg false version v).run s = .ok ((), s) := by
+  unfold wComplete
+  cases ht : s.table <;> simp [ht, hv] <;> rfl
+
+theorem wComplete_unique (cfg : WCfg) (version : Int) (v : Val) (s : WSt) (hu : cfg.unique v = true) :
+    (wComplete cfg false version v).run s = .ok ((), s) := by
+  unfold wComplete
+  cases ht : s.table <;> simp [ht, hu] <;> rfl
+
+theorem rLong_eof (s : RSt) (hl : s.data.length - s.pos < 4) (hr : s.readable = false) :
+    rLong.run s = .error (eofError "marshal data too short") := by
+  unfold rLong
+  simp [rString_eof_bytes 4 s hl hr] <;> rfl
+
+theorem rLong_eof_file (s : RSt) (hl : s.data.length - s.pos < 4) (hr : s.readable = true) :
+    rLong.run s = .error (eofError "EOF read where not expected") := by
+  unfold rLong
+  simp [rString_eof_file 4 s hl hr] <;> rfl
+
+theorem rShort_eof (s : RSt) (hl : s.data.length - s.pos < 2) (hr : s.readable = false) :
+    rShort.run s = .error (eofError "marshal data too short") := by
+  unfold rShort
+  simp [rString_eof_bytes 2 s hl hr] <;> rfl
+
+theorem rShort_eof_file (s : RSt) (hl : s.data.length - s.pos < 2) (hr : s.readable = true) :
+    rShort.run s = .error (eofError "EOF read where not expected") := by
+  unfold rShort
+  simp [rString_eof_file 2 s hl hr] <;> rfl
+
+/-- The two little-endian bytes of a signed 16-bit value (the bytes `r_short` reads). -/
+def shortLEi (x : Int) : List Nat := [(x % 256).toNat, (x / 256 % 256).toNat]
+
+/-- `r_short` reads back every signed 16-bit value (marshal.c:962-975, sign extension at :972). -/
+theorem rShort_reads_signed (x : Int) (h1 : -(2 ^ 15) ≤ x) (h2 : x < 2 ^ 15) :
+    Reads rShort (shortLEi x) x := by
+  unfold rShort
+  have := (rString_reads (shortLEi x)).bind (f := fun b => Pure.pure (signed 16 (leNat b)))
+    (Reads.pure _)
+  simp only [List.append_nil] at this
+  have e : signed 16 (leNat (shortLEi x)) = x := by
+    simp only [leNat, shortLEi, signed]
+    omega
+  rw [e] at this
+  exact this
+
+/-- The integer readers `r_short` and `r_long`: each reads back every value of its signed width
+from its little-endian bytes, and on a short input raises the `r_string` error. -/
+def ReaderInts : Prop :=
+  (∀ x : Int, -(2 ^ 15) ≤ x → x < 2 ^ 15 → Reads rShort (shortLEi x) x) ∧
+  (∀ s : RSt, s.data.length - s.pos < 2 → s.readable = false →
+    rShort.run s = .error (eofError "marshal data too short")) ∧
+  (∀ s : RSt, s.data.length - s.pos < 2 → s.readable = true →
+    rShort.run s = .error (eofError "EOF read where not expected")) ∧
+  (∀ x : Int, -(2 ^ 31) ≤ x → x < 2 ^ 31 → Reads rLong (longLE x) x) ∧
+  (∀ s : RSt, s.data.length - s.pos < 4 → s.readable = false →
+    rLong.run s = .error (eofError "marshal data too short")) ∧
+  (∀ s : RSt, s.data.length - s.pos < 4 → s.readable = true →
+    rLong.run s = .error (eofError "EOF read where not expected"))
+
+theorem readerInts_proven : ReaderInts :=
+  ⟨fun x h1 h2 => rShort_reads_signed x h1 h2,
+   fun s hl hr => rShort_eof s hl hr, fun s hl hr => rShort_eof_file s hl hr,
+   fun x h1 h2 => rLong_reads x h1 h2,
+   fun s hl hr => rLong_eof s hl hr, fun s hl hr => rLong_eof_file s hl hr⟩
 
 /-! ## The registry statements -/
 
@@ -242,10 +368,13 @@ def WriterStrings : Prop :=
   (∀ b : List Nat, (∀ c ∈ b, c < 256) → Writes (wString b) b) ∧
   (∀ b : List Nat, (∀ c ∈ b, c < 256) → (b.length : Int) ≤ size32Max →
     Writes (wPString b) (longLE b.length ++ b)) ∧
-  (∀ b : List Nat, (∀ c ∈ b, c < 256) → Writes (wShortPString b) (b.length % 256 :: b))
+  (∀ b : List Nat, (∀ c ∈ b, c < 256) → Writes (wShortPString b) (b.length % 256 :: b)) ∧
+  (∀ b : List Nat, size32Max < (b.length : Int) → ∀ s : WSt,
+    (wPString b).run s = .error .unmarshallable)
 
 theorem writerStrings_proven : WriterStrings :=
-  ⟨wString_writes, fun b hb hl => wPString_writes b hb hl, fun b hb => wShortPString_writes b hb⟩
+  ⟨wString_writes, fun b hb hl => wPString_writes b hb hl, fun b hb => wShortPString_writes b hb,
+   fun b hl s => wPString_big b hl s⟩
 
 /-- The float encoders: `w_float_bin` writes the eight little-endian bits; `w_float_str` writes
 the 17-digit text as a short pstring, and a formatter failure is `NoMemory`. -/
@@ -261,23 +390,40 @@ theorem writerFloats_proven : WriterFloats :=
   ⟨wFloatBin_writes, fun x ps k hp hb => wFloatStr_writes x ps k hp hb,
    fun x hp s => wFloatStr_noMemory x hp s⟩
 
-/-- `w_complete` clears the mark bit of the entry for `v` and leaves the other entries alone,
-on the writer path that reaches the table (version 3 or later, not uniquely referenced). -/
+/-- `w_complete` (marshal.c:438-456): with no table, below version 3, or for a uniquely referenced
+value it returns at once; otherwise it clears the mark bit of the entry for `v` and leaves the
+other entries alone. -/
 def WriterComplete : Prop :=
-  ∀ (cfg : WCfg) (version : Int), 3 ≤ version → ∀ (v : Val) (t : List (Val × Nat)) (out : List Nat),
+  (∀ (cfg : WCfg) (version : Int) (v : Val) (s : WSt), s.table = none →
+    (wComplete cfg false version v).run s = .ok ((), s)) ∧
+  (∀ (cfg : WCfg) (version : Int) (v : Val) (s : WSt), version < 3 →
+    (wComplete cfg false version v).run s = .ok ((), s)) ∧
+  (∀ (cfg : WCfg) (version : Int) (v : Val) (s : WSt), cfg.unique v = true →
+    (wComplete cfg false version v).run s = .ok ((), s)) ∧
+  (∀ (cfg : WCfg) (version : Int), 3 ≤ version → ∀ (v : Val) (t : List (Val × Nat)) (out : List Nat),
     cfg.unique v = false →
     (wComplete cfg false version v).run { out := out, table := some t } =
       .ok ((), { out := out, table := some (t.map fun kw =>
-        if kw.1 == v then (kw.1, kw.2 % bit31) else kw) })
+        if kw.1 == v then (kw.1, kw.2 % bit31) else kw) }))
 
 theorem writerComplete_proven : WriterComplete :=
-  fun cfg version hv v t out hu => wComplete_clears cfg version hv v t out hu
+  ⟨fun cfg version v s hs => wComplete_none cfg version v s hs,
+   fun cfg version v s hv => wComplete_old cfg version v s hv,
+   fun cfg version v s hu => wComplete_unique cfg version v s hu,
+   fun cfg version hv v t out hu => wComplete_clears cfg version hv v t out hu⟩
 
-/-- `r_long64` reads back every value of a signed 64-bit C long, little-endian. -/
+/-- `r_long64` reads back every value of a signed 64-bit C long, little-endian, and on a short
+input it returns the `r_string` error (marshal.c:1002-1004), on the bytes path and on a file. -/
 def ReaderLong64 : Prop :=
-  ∀ x : Int, -(2 ^ 63) ≤ x → x < 2 ^ 63 → Reads rLong64 (longLE64 x) x
+  (∀ x : Int, -(2 ^ 63) ≤ x → x < 2 ^ 63 → Reads rLong64 (longLE64 x) x) ∧
+  (∀ s : RSt, s.data.length - s.pos < 8 → s.readable = false →
+    rLong64.run s = .error (eofError "marshal data too short")) ∧
+  (∀ s : RSt, s.data.length - s.pos < 8 → s.readable = true →
+    rLong64.run s = .error (eofError "EOF read where not expected"))
 
-theorem readerLong64_proven : ReaderLong64 := fun x h1 h2 => rLong64_reads x h1 h2
+theorem readerLong64_proven : ReaderLong64 :=
+  ⟨fun x h1 h2 => rLong64_reads x h1 h2, fun s hl hr => rLong64_eof s hl hr,
+   fun s hl hr => rLong64_eof_file s hl hr⟩
 
 /-- The float readers: `r_float_bin` reads back every bit pattern; `r_float_str` reads the text
 of a length byte and the text, as `PyOS_string_to_double` gives it. -/
@@ -285,10 +431,34 @@ def ReaderFloats : Prop :=
   (∀ x : F64, Reads rFloatBin (leBytes8 x) x) ∧
   (∀ (b : List Nat) (x : F64) (p : Nat), b.length < 256 →
     Binary64.PyOS_string_to_double (b ++ [0]) 0 false none = some (.ok x, p) →
-    Reads rFloatStr (b.length :: b) x)
+    Reads rFloatStr (b.length :: b) x) ∧
+  (∀ s : RSt, s.data.length - s.pos < 8 → s.readable = false →
+    rFloatBin.run s = .error (eofError "marshal data too short")) ∧
+  (∀ s : RSt, s.data.length - s.pos < 8 → s.readable = true →
+    rFloatBin.run s = .error (eofError "EOF read where not expected"))
 
 theorem readerFloats_proven : ReaderFloats :=
-  ⟨rFloatBin_reads, fun b x p hb hp => rFloatStr_reads b x p hb hp⟩
+  ⟨rFloatBin_reads, fun b x p hb hp => rFloatStr_reads b x p hb hp,
+   fun s hl hr => rFloatBin_eof s hl hr, fun s hl hr => rFloatBin_eof_file s hl hr⟩
+
+/-- The `r_string` and `r_byte` readers: a read of `n` bytes returns them, `r_byte` returns one
+byte, and at the end of the input each raises `EOFError` with its message on the bytes path
+(`marshal data too short`, `EOF read where not expected`) and on a file (`EOF read where not
+expected`, from `readinto`). -/
+def ReaderBytes : Prop :=
+  (∀ b : List Nat, Reads (rString b.length) b b) ∧
+  (∀ (s : RSt) (c : Nat) (rest : List Nat), s.data.drop s.pos = c :: rest → c < 256 →
+    rByte.run s = .ok (c, { s with pos := s.pos + 1 })) ∧
+  (∀ (n : Nat) (s : RSt), s.data.length - s.pos < n → s.readable = false →
+    (rString n).run s = .error (eofError "marshal data too short")) ∧
+  (∀ (n : Nat) (s : RSt), s.data.length - s.pos < n → s.readable = true →
+    (rString n).run s = .error (eofError "EOF read where not expected")) ∧
+  (∀ s : RSt, ¬ s.pos < s.data.length → rByte.run s = .error (eofError "EOF read where not expected"))
+
+theorem readerBytes_proven : ReaderBytes :=
+  ⟨rString_reads, fun s c rest hs hc => rByte_run s c rest hs hc,
+   fun n s hl hr => rString_eof_bytes n s hl hr, fun n s hl hr => rString_eof_file n s hl hr,
+   fun s hl => rByte_eof s hl⟩
 
 /-- The reference slots of `r_ref_reserve` and `r_ref_insert`, both branches. -/
 def RefSlots : Prop :=
@@ -318,13 +488,10 @@ theorem fileDump_proven : FileDump := fun cfg h v version ac write =>
 
 /-- `marshal.load`: a non-bytes `read(0)` is a `TypeError`, and bytes give what `loads` gives. -/
 def FileLoad : Prop :=
-  (∀ (cfg : Cfg) (t : String) (c : List Nat),
-    marshalLoadFile cfg (.other t) c = .error (.typeError s!"file.read() returned not bytes but {t}")) ∧
-  (∀ (cfg : Cfg) (c : List Nat),
-    (marshalLoadFile cfg .bytes c).map (fun r => (r.1, r.2.1)) = loads cfg c)
+  ∀ (cfg : Cfg) (t : String) (c : List Nat),
+    marshalLoadFile cfg (.other t) c = .error (.typeError s!"file.read() returned not bytes but {t}")
 
-theorem fileLoad_proven : FileLoad :=
-  ⟨fun cfg t c => marshalLoadFile_other cfg t c, fun cfg c => marshalLoadFile_bytes cfg c⟩
+theorem fileLoad_proven : FileLoad := fun cfg t c => marshalLoadFile_other cfg t c
 
 /-- Open: the text that `w_float_str` writes (17 significant digits, `'g'`) reads back as the same
 float, for every finite float, sign of zero included. Needs `PyOS_double_to_string(x, 'g', 17)`

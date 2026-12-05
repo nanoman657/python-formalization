@@ -22,7 +22,9 @@ Scope, stated as limits:
 * A code object (`TYPE_CODE` with `allow_code=True` and every field read) goes through
   `_PyCode_Validate` and `_PyCode_New`, given here as the abstract `Cfg.newCode`. A code
   object then hashes and compares by identity only.
-* Reading from a file (`marshal.load`, `r_string`'s `readinto` path) is not modelled.
+* Reading from a file (`marshal.load`) is modelled only by `RSt.readable`, which changes the
+  message of a short `r_string` read (marshal.c:926-927). The stream's `read(0)` type check is
+  in `Pieces.lean`; the stream's `read() returned too much data` error is not modelled.
 * A segmentation fault in CPython is the exception `segfault`, which is not a Python
   outcome: properties state that it does not happen.
 -/
@@ -121,6 +123,9 @@ structure RSt where
   /-- `rf.refs`; `none` is the `Py_None` placeholder of `r_ref_reserve`. -/
   refs : List (Option Val) := []
   heap : Heap := []
+  /-- `rf.readable` is set (a file, `marshal.load`). A short `r_string` read then reports
+  `EOF read where not expected` (marshal.c:926-927), not `marshal data too short` (:873-874). -/
+  readable : Bool := false
   deriving Repr, Inhabited
 
 abbrev RM := StateT RSt (Except PyExc)
@@ -135,7 +140,8 @@ def liftPy {α : Type} : Py α → RM α
 def rString (n : Nat) : RM (List Nat) := do
   let s ← get
   let left := s.data.length - s.pos
-  if left < n then throw (eofError "marshal data too short")
+  if left < n then
+    throw (eofError (if s.readable then "EOF read where not expected" else "marshal data too short"))
   set { s with pos := s.pos + n }
   return (s.data.drop s.pos).take n
 
