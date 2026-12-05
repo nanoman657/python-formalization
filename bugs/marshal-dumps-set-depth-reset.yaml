@@ -1,0 +1,72 @@
+id: marshal-dumps-set-depth-reset
+title: "marshal.dumps overflows the C stack on nested frozensets: the depth limit restarts in each set element"
+priority: P3
+kind: crash
+module: marshal
+files: [Python/marshal.c]
+functions: ["w_complex_object", "_PyMarshal_WriteObjectToString", "w_object"]
+summary: |
+  To sort set elements, `w_complex_object` serializes each one with
+  `_PyMarshal_WriteObjectToString`, which starts a new WFILE whose `depth` is 0. The
+  MAX_MARSHAL_STACK_DEPTH check in `w_object` therefore never counts nesting through sets,
+  and C recursion is unbounded: 100000 nested one-element frozensets crash `marshal.dumps`
+  with SIGSEGV, where 100000 nested lists raise "object too deeply nested to marshal".
+  The same structure makes the time exponential in the depth (each level serializes its
+  element twice), which is python/cpython#155901; that report says it "is not a crash", but
+  deep enough nesting reaches the stack limit quickly because the first element dump
+  recurses straight down.
+likelihood: |
+  Low: deeply nested frozensets are rare. But it needs no hand-crafted bytes: it is reachable
+  from ordinary objects passed to marshal.dumps (and so to compile-time constant folding of
+  frozenset literals only if those nest that deep, which is implausible).
+maybe_intended: |
+  No: the depth limit exists to prevent exactly this, and lists, tuples and dicts honour it.
+reproducer: |
+  import subprocess, sys
+  code = """
+  import marshal
+  x = frozenset()
+  for _ in range(100000):
+      x = frozenset([x])
+  marshal.dumps(x)
+  """
+  r = subprocess.run([sys.executable, '-c', code], capture_output=True, timeout=600)
+  print('exit status:', r.returncode)
+  y = []
+  for _ in range(100000):
+      y = [y]
+  import marshal
+  try:
+      marshal.dumps(y)
+      lst = 'ok'
+  except ValueError as e:
+      lst = str(e)
+  print('nested lists:', lst)
+  if r.returncode == -11 and lst == 'object too deeply nested to marshal':
+      print('REPRODUCED marshal-dumps-set-depth-reset')
+expected: ValueError("object too deeply nested to marshal"), as for nested lists.
+promised_by: |
+  Invariant (no crash); the purpose of MAX_MARSHAL_STACK_DEPTH (Python/marshal.c:33-55: "when the marshalled
+  object is dangerously deep and risks coring the interpreter ... raise an exception").
+cause: |
+  Python/marshal.c:672-673 calls `_PyMarshal_WriteObjectToString(value, p->version,
+  p->allow_code)`, and :1936 (`memset(&wf, 0, sizeof(wf))`) gives the new writer depth 0;
+  the check is at :470-474.
+possible_fix: |
+  Pass the current depth into the nested writer (a variant of
+  _PyMarshal_WriteObjectToString taking a starting depth), or add a
+  `_Py_EnterRecursiveCall` guard in w_object. Either also bounds the exponential case of
+  #155901 at the depth limit.
+reproduces:
+  python3 (3.15.2): REPRODUCED (built from the 3.15.2 release tarball in this environment)
+  main: not run (no main interpreter here). main's Python/marshal.c (:881 and :2371) has
+  the same nested call and memset, so the source is unchanged on this point.
+duplicates:
+  issues: ["python/cpython#155901 (open): the exponential time on nested frozensets, same
+            cause; it states there is no crash. This record adds the crash."]
+  queries: ["gh api search/issues: repo:python/cpython is:issue marshal exponential nested frozensets",
+            "marshal frozenset nested", "marshal dumps segfault frozenset", "marshal set exponential",
+            "marshal sets sorted dumps recursion", "marshal recursion set dumps"]
+lean:
+  property: PyLean.Pickle.Marshal.MarshalDumpsStackSafe
+  theorem: PyLean.Pickle.Marshal.marshalDumpsStackSafe_refuted

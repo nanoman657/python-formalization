@@ -18,6 +18,8 @@ import PyLean.Pickle.ToolsSteps
 import PyLean.Pickle.ToolsDis
 import PyLean.Pickle.ToolsOpt
 import PyLean.Pickle.DecChunk
+import PyLean.Pickle.Marshal.LongProps
+import PyLean.Pickle.Marshal.CrashProps
 
 /-!
 `Lib/pickle.py` vs `Modules/_pickle.c`, CPython 3.15.2, on plain data: None,
@@ -32,8 +34,40 @@ difftested on the decoding side only.
 namespace PyLean.Pickle
 
 open PyLean.Registry
+open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven MarshalIntRoundtrip
+  marshalIntRoundtrip_proven MarshalDumpsStackSafe marshalDumpsStackSafe_refuted MarshalLoadsNoCrash
+  marshalLoadsNoCrash_refuted)
 
 def entries : List Entry := [
+  { id := "marshal-long-paths-agree", pyFile := "Python/marshal.c"
+    pyFns := ["w_PyLong", "w_short", "w_long"]
+    statement := "For every nonzero int that fits a C long, w_PyLong's value path and its digit-array path write the same bytes from every writer state."
+    source := "invariant: fast path vs slow path", status := .proven
+    prop := ``MarshalLongPathsAgree, thm := some ``marshalLongPathsAgree_proven
+    notes := "Both are shown to write the signed short count and then the base-2**15 digits (longPayload); the digit path splits each 30-bit digit into two shorts and the top digit into as many as it needs." },
+  { id := "marshal-int-roundtrip", pyFile := "Python/marshal.c"
+    pyFns := ["marshal_dumps_impl", "_PyMarshal_WriteObjectToString", "w_object", "w_ref", "w_PyLong",
+      "w_short", "w_long", "marshal_loads_impl", "read_object", "r_byte", "r_string", "r_short", "r_long",
+      "r_PyLong", "r_ref"]
+    statement := "For every int x with |x| < 2**(15*(2**31-1)), every version, allow_code, uniqueness of the object and reader allocation cap, given room for one C frame, marshal.dumps succeeds and marshal.loads of its bytes returns x as a fresh object."
+    source := "marshal round trip, Doc/library/marshal.rst", status := .proven
+    prop := ``MarshalIntRoundtrip, thm := some ``marshalIntRoundtrip_proven
+    notes := "Runs the int branches of w_complex_object and r_object (TYPE_INT, TYPE_LONG, with and without FLAG_REF); those two rows are not credited here since their other branches are not covered. The size bound is w_PyLong's own limit (SIZE32_MAX shorts)." },
+  { id := "marshal-dumps-stack-safe", pyFile := "Python/marshal.c"
+    pyFns := ["w_complex_object", "_PyMarshal_WriteObjectToString", "w_object", "w_ref", "w_long",
+      "marshal_dumps_impl"]
+    statement := "There is a C stack depth beyond which marshal.dumps never crashes: the depth limit turns deep nesting into ValueError."
+    source := "invariant (no crash); purpose of MAX_MARSHAL_STACK_DEPTH, Python/marshal.c:33-55", status := .refuted
+    prop := ``MarshalDumpsStackSafe, thm := some ``marshalDumpsStackSafe_refuted
+    bug := some "marshal-dumps-set-depth-reset"
+    notes := "N+1 nested one-element frozensets overflow N frames for every N: each set element is dumped by a fresh writer with depth 0. python/cpython#155901 (open) reports the exponential time of the same structure, not the crash." },
+  { id := "marshal-loads-no-crash", pyFile := "Python/marshal.c"
+    pyFns := ["marshal_loads_impl", "read_object", "r_object", "r_byte", "r_long", "r_ref"]
+    statement := "marshal.loads returns or raises on every bytes input; it never crashes."
+    source := "invariant (no crash)", status := .refuted
+    prop := ``MarshalLoadsNoCrash, thm := some ``marshalLoadsNoCrash_refuted
+    bug := some "marshal-loads-tuple-ref-before-fill"
+    notes := "b'\\xa8\\x01\\x00\\x00\\x00{r\\x00\\x00\\x00\\x00N0': a flagged tuple published by R_REF before its item is read, hashed as a dict key through TYPE_REF. Duplicate of python/cpython#148653, fixed on main, not in 3.15.2." },
   { id := "pickle-decode-encode-long", pyFile := "Lib/pickle.py"
     pyFns := ["encode_long", "decode_long"]
     statement := "decode_long(encode_long(x)) == x for every int x, through the trimmed two's-complement encoding at every byte boundary."

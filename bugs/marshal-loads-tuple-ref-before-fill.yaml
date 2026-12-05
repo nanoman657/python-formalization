@@ -1,0 +1,48 @@
+id: marshal-loads-tuple-ref-before-fill
+title: "marshal.loads segfaults hashing a flagged tuple through a back-reference before its items are read"
+priority: P3
+kind: crash
+module: marshal
+files: [Python/marshal.c]
+functions: ["r_object", "r_ref"]
+summary: |
+  `TYPE_TUPLE` with `FLAG_REF` creates the tuple with `PyTuple_New(n)` and registers it with
+  `R_REF` before reading its items. An item that is a dict (or set) with `TYPE_REF` to that
+  tuple as a key hashes the half-built tuple, and `tuplehash` reads a NULL slot.
+  `marshal.loads(b'\xa8\x01\x00\x00\x00{r\x00\x00\x00\x00N0')` dies with SIGSEGV.
+likelihood: |
+  Low: it needs hand-crafted marshal data, which the documentation says not to load from
+  untrusted sources. Still a crash rather than an exception.
+maybe_intended: |
+  No. PSRT considered it outside the threat model, not intended; it was converted to a public
+  bug and fixed on main.
+reproducer: |
+  import subprocess, sys
+  code = "import marshal; marshal.loads(b'\\xa8\\x01\\x00\\x00\\x00{r\\x00\\x00\\x00\\x00N0')"
+  r = subprocess.run([sys.executable, '-c', code], capture_output=True)
+  print('exit status:', r.returncode)
+  if r.returncode == -11:
+      print('REPRODUCED marshal-loads-tuple-ref-before-fill')
+expected: A ValueError (or any exception), never a crash.
+promised_by: Invariant (no crash on any bytes input).
+cause: |
+  Python/marshal.c:1442-1443: `v = PyTuple_New(n); R_REF(v);` before the item loop
+  (:1447-1457), so `r_ref` (:1186-1196) publishes a tuple with NULL items; the dict branch
+  (:1488-1530) then calls `PyDict_SetItem` on it (:1517), which hashes it.
+possible_fix: |
+  Reserve the reference first and insert the tuple once filled (`r_ref_reserve` /
+  `r_ref_insert`, as TYPE_FROZENSET does); this is what main does.
+reproduces:
+  python3 (3.15.2): REPRODUCED (built from the 3.15.2 release tarball in this environment)
+  main: not run (no main interpreter here). main's Python/marshal.c reserves the reference
+    before filling tuples, which is the fix of the duplicate below.
+duplicates:
+  issues: ["python/cpython#148653 (closed 2026-04-16, fixed on main; reproducer uses a set
+            instead of a dict)"]
+  queries: ["gh api search/issues: repo:python/cpython is:issue marshal self-referencing TYPE_TUPLE FLAG_REF",
+            "marshal loads tuple reference crash", "marshal crash recursive tuple",
+            "marshal loads segfault", "marshal hash tuple NULL",
+            "bugforge-results/README.md: no marshal entries checked (vendor/ not in this environment)"]
+lean:
+  property: PyLean.Pickle.Marshal.MarshalLoadsNoCrash
+  theorem: PyLean.Pickle.Marshal.marshalLoadsNoCrash_refuted
