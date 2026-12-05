@@ -776,6 +776,19 @@ json-tool-roundtrip	open	Lib/json/tool.py	main
 json-loads-bytes	open	Lib/json/__init__.py	loads,detect_encoding
 json-roundtrip-float	open	Lib/json/encoder.py	encoder_encode_float,_match_number_unicode
 json-dumps-accepted-float	open	Lib/json/encoder.py	JSONEncoder.encode,scan_once_unicode
+marshal-writer-strings	proven	Python/marshal.c	w_string,w_pstring,w_short_pstring
+marshal-writer-floats	proven	Python/marshal.c	w_float_bin,w_float_str
+marshal-writer-complete	proven	Python/marshal.c	w_complete
+marshal-reader-long64	proven	Python/marshal.c	r_long64
+marshal-reader-floats	proven	Python/marshal.c	r_float_bin,r_float_str
+marshal-refs	proven	Python/marshal.c	r_ref_reserve,r_ref_insert
+marshal-file-dump	proven	Python/marshal.c	marshal_dump_impl
+marshal-file-load	proven	Python/marshal.c	marshal_load_impl
+marshal-float-str-roundtrip	open	Python/marshal.c	w_float_str,r_float_str
+marshal-long-paths-agree	proven	Python/marshal.c	w_PyLong,w_short,w_long
+marshal-int-roundtrip	proven	Python/marshal.c	marshal_dumps_impl,_PyMarshal_WriteObjectToString,w_object,w_ref,w_PyLong,w_short,w_long,marshal_loads_impl,read_object,r_byte,r_string,r_short,r_long,r_PyLong,r_ref
+marshal-dumps-stack-safe	refuted	Python/marshal.c	w_complex_object,_PyMarshal_WriteObjectToString,w_object,w_ref,w_long,marshal_dumps_impl
+marshal-loads-no-crash	refuted	Python/marshal.c	marshal_loads_impl,read_object,r_object,r_byte,r_long,r_ref
 pickle-decode-encode-long	proven	Lib/pickle.py	encode_long,decode_long
 pickle-encode-long-shortest	proven	Lib/pickle.py	encode_long,decode_long
 pickle-load-counted-long	proven	Modules/_pickle.c	load_counted_long
@@ -2089,6 +2102,7 @@ typeobj-set-class-exact	proven	Objects/typeobject.c	object_set_class
 typeobj-find-name-in-mro-exact	proven	Objects/typeobject.c	find_name_in_mro
 typeobj-call-attribute-exact	proven	Objects/typeobject.c	call_attribute
 typeobj-getattr-hook-exact	proven	Objects/typeobject.c	_Py_slot_tp_getattr_hook
+typeobj-getattr-hook-generic-test	proven	Objects/typeobject.c	_Py_slot_tp_getattr_hook
 typeobj-do-super-lookup-exact	proven	Objects/typeobject.c	do_super_lookup
 typeobj-py-super-lookup-exact	proven	Objects/typeobject.c	_PySuper_Lookup
 typeobj-super-getattro-exact	proven	Objects/typeobject.c	super_getattro
@@ -2106,6 +2120,7 @@ typeobj-slots-must-be-str	proven	Objects/typeobject.c
 typeobj-lookup-first-in-mro	proven	Objects/typeobject.c	find_name_in_mro,_PyType_Lookup
 typeobj-getattr-data-descr	proven	Objects/object.c	_PyObject_GenericGetAttrWithDict
 typeobj-getattr-instance-dict	proven	Objects/object.c	_PyObject_GenericGetAttrWithDict,_PyObject_GetDictPtr
+typeobj-inst-dict-get-exact	proven	Objects/object.c	_PyObject_GetDictPtr,_PyObject_GenericGetAttrWithDict
 typeobj-getattr-nondata-descr	proven	Objects/object.c	_PyObject_GenericGetAttrWithDict
 typeobj-getattr-class-attr	proven	Objects/object.c	_PyObject_GenericGetAttrWithDict
 typeobj-getattr-suppress	proven	Objects/object.c	_PyObject_GenericGetAttrWithDict
@@ -4518,7 +4533,3 @@ warn-repr-spec	proven	Lib/_py_warnings.py	catch_warnings.__repr__
 warn-catch-restores	proven	Lib/_py_warnings.py	catch_warnings.__init__,catch_warnings.__enter__,catch_warnings.__exit__,_Context.__init__,_Context.copy,_new_context,_set_context,_get_context,_get_filters,_GlobalContext._filters
 warn-catch-enter-atomic	refuted	Lib/_py_warnings.py	catch_warnings.__enter__
 warn-record-captures	proven	Lib/_py_warnings.py	_showwarnmsg,_showwarnmsg_impl,_Context._record_warning,catch_warnings.__enter__,_new_context,_set_context
-marshal-long-paths-agree	proven	Python/marshal.c	w_PyLong,w_short,w_long
-marshal-int-roundtrip	proven	Python/marshal.c	marshal_dumps_impl,_PyMarshal_WriteObjectToString,w_object,w_ref,w_PyLong,w_short,w_long,marshal_loads_impl,read_object,r_byte,r_string,r_short,r_long,r_PyLong,r_ref
-marshal-dumps-stack-safe	refuted	Python/marshal.c	w_complex_object,_PyMarshal_WriteObjectToString,w_object,w_ref,w_long,marshal_dumps_impl
-marshal-loads-no-crash	refuted	Python/marshal.c	marshal_loads_impl,read_object,r_object,r_byte,r_long,r_ref
