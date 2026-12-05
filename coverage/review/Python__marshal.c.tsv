@@ -1,0 +1,47 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/marshal.c	130	w_flush	FAITHFUL	-	-	-	platform applies: fwrite to a FILE*, reached only from the C-API FILE* writers, which are excluded.
+Python/marshal.c	138	w_reserve	HOLLOW	-	-	-	note does not apply as written: growth is invisible, but the NOMEMORY error is a MemoryError outcome that WErr.noMemory could state, and 'allocator outcome' is not an exclusion category.
+Python/marshal.c	173	w_string	FAITHFUL	yes	yes	yes	The buffer branch mirrors memcpy into the bytes buffer; the fp branch is reachable only from the excluded C-API FILE* writers. Author self-review, not independent.
+Python/marshal.c	198	w_short	FAITHFUL	yes	yes	yes	Two bytes of x mod 2^16; MarshalIntRoundtrip pins the layout because r_short is injective on two-byte strings. Author self-review, not independent.
+Python/marshal.c	205	w_long	FAITHFUL	yes	yes	yes	Four little-endian bytes; MarshalIntRoundtrip pins the layout because r_long is injective on four-byte strings. Author self-review, not independent.
+Python/marshal.c	229	w_pstring	HOLLOW	yes	no	yes	WriterStrings part 2 assumes the length is at most SIZE32_MAX, so the UNMARSHALLABLE branch of W_SIZE is never stated; state that a longer string is unmarshallable.
+Python/marshal.c	236	w_short_pstring	FAITHFUL	yes	yes	yes	Length byte truncated to 8 bits as Py_SAFE_DOWNCAST does in a release build, then the bytes; the byte-range hypothesis is the type of a bytes value. Author self-review, not independent.
+Python/marshal.c	299	w_PyLong	HOLLOW	yes	no	yes	The flag byte (TYPE_LONG plus flag, the FLAG_REF bit from w_ref) is not pinned: a w_PyLong that drops the flag passes MarshalIntRoundtrip (one object, and the reader accepts both bytes) and MarshalLongPathsAgree (both paths get the same flag).
+Python/marshal.c	360	w_float_bin	FAITHFUL	yes	yes	yes	Eight little-endian bits of v; the PyFloat_Pack8 failure branch cannot run on an IEEE build, and WriterFloats part 1 holds for every F64. Author self-review, not independent.
+Python/marshal.c	371	w_float_str	HOLLOW	yes	no	yes	WriterFloats part 2 assumes every character of the text is below 256, and nothing in the registry proves the formatter's output is ASCII; prove it and drop the hypothesis.
+Python/marshal.c	383	w_ref	HOLLOW	yes	no	yes	No registered statement says what w_ref writes: a TYPE_REF with the first index for a shared object, the bit-31 mark for code, slice and frozendict, or the 'too many objects' and 'cannot marshal recursion' errors; ints appear once each, so no back-reference is written.
+Python/marshal.c	438	w_complete	HOLLOW	yes	no	yes	WriterComplete assumes version 3 or later and not uniquely referenced; the early returns are branches whose effect (table unchanged) must be stated.
+Python/marshal.c	462	w_object	HOLLOW	no	yes	yes	wObject takes a fuel argument whose exhaustion is modelFuel (Write.lean:257) and no lemma shows fuel suffices, though modelFuel is never a Python outcome; the depth claim it is tested by is refuted with bugs/marshal-dumps-set-depth-reset.yaml.
+Python/marshal.c	500	w_complex_object	HOLLOW	no	no	yes	wComplexObject takes a fuel argument whose exhaustion is modelFuel (Write.lean:278) and no lemma shows fuel suffices; no statement fixes what it writes for any type, the refutation only running through it.
+Python/marshal.c	779	w_decref_entry	FAITHFUL	-	-	-	no-behaviour applies: it drops the references the table holds, which the policy excludes.
+Python/marshal.c	786	w_init_refs	HOLLOW	-	-	-	note does not fully apply: the version gate (table exists only for version 3 or later) is observable, and it is modelled only in CrashProps initW, which no row credits; credit initW or state the gate.
+Python/marshal.c	801	w_clear_refs	FAITHFUL	-	-	-	no-behaviour applies: frees the reference table with no Python-visible effect.
+Python/marshal.c	814	PyMarshal_WriteLongToFile	FAITHFUL	-	-	-	platform applies: writes w_long's bytes through stdio to a FILE*, C-API only.
+Python/marshal.c	829	PyMarshal_WriteObjectToFile	FAITHFUL	-	-	-	platform applies: writes dumps' bytes through stdio to a FILE*, C-API only.
+Python/marshal.c	864	r_string	HOLLOW	yes	no	yes	No registered statement names r_string; rString_reads is unregistered and states the success path only, leaving the short-input error (marshal.c:873-874) and the file path unstated.
+Python/marshal.c	935	r_byte	HOLLOW	yes	no	yes	No registered statement names r_byte; rByte_run is unregistered and covers success only, leaving the end-of-input error unstated.
+Python/marshal.c	962	r_short	HOLLOW	yes	no	yes	rShort_reads is unregistered and covers success only; the error return of r_short is unstated.
+Python/marshal.c	978	r_long	HOLLOW	yes	no	yes	rLong_reads is unregistered and covers success only; the error return of r_long is unstated.
+Python/marshal.c	999	r_long64	HOLLOW	yes	no	yes	ReaderLong64 covers success only; the NULL return on a short read (marshal.c:1002-1004) is unstated.
+Python/marshal.c	1063	r_PyLong	HOLLOW	-	no	yes	rPyLong_reads is unregistered and success-only; the reader's error checks (size out of range, digit out of range, unnormalized long) are unstated in any registered statement.
+Python/marshal.c	1116	r_float_bin	HOLLOW	yes	no	yes	ReaderFloats part 1 covers success only; the return on a short read (marshal.c:1119-1120) is unstated.
+Python/marshal.c	1127	r_float_str	HOLLOW	no	no	yes	The model maps a none from PyOS_string_to_double to modelFuel (Read.lean:233), a branch C does not have; ReaderFloats assumes the parse succeeds, so the EOF and short-read returns are unstated.
+Python/marshal.c	1147	r_ref_reserve	FAITHFUL	yes	yes	yes	Both flag branches and the index-list ValueError are stated (RefSlots parts 1-3); the PyList_Append failure is an allocation error outside the model. Author self-review, not independent.
+Python/marshal.c	1171	r_ref_insert	FAITHFUL	yes	yes	yes	Stores the object at idx when flag is set and returns it (RefSlots parts 4-5); the NULL input is the caller's error path, which the model never reaches. Author self-review, not independent.
+Python/marshal.c	1186	r_ref	HOLLOW	-	no	yes	No registered statement covers r_ref: marshal-refs covers only reserve and insert, and the int round trip reads one object whose reference is never used.
+Python/marshal.c	1199	r_object	HOLLOW	no	no	yes	rObject takes a fuel argument whose exhaustion is modelFuel (Read.lean:477); its only statement is marshal-loads-no-crash, which is about loads, not about what r_object returns per type code.
+Python/marshal.c	1786	read_object	HOLLOW	-	no	yes	The depth check and the error that ends the walk in read_object are unstated; the int round trip reaches only the success path.
+Python/marshal.c	1809	PyMarshal_ReadShortFromFile	FAITHFUL	-	-	-	platform applies: reads two bytes through stdio from a FILE*, C-API only.
+Python/marshal.c	1825	PyMarshal_ReadLongFromFile	FAITHFUL	-	-	-	platform applies: reads four bytes through stdio from a FILE*, C-API only.
+Python/marshal.c	1841	getfilesize	FAITHFUL	-	-	-	platform applies: fseek and ftell on a FILE*, C-API only.
+Python/marshal.c	1861	PyMarshal_ReadLastObjectFromFile	FAITHFUL	-	-	-	platform applies: seeks and reads a FILE* through stdio, C-API only.
+Python/marshal.c	1886	PyMarshal_ReadObjectFromFile	FAITHFUL	-	-	-	platform applies: reads a FILE* through stdio, C-API only.
+Python/marshal.c	1907	PyMarshal_ReadObjectFromString	HOLLOW	-	-	-	note does not apply: the body sets allow_code = 1 (marshal.c:1912), so code objects load; 'Python code cannot reach it' is not an exclusion category. Model it as loads with code allowed.
+Python/marshal.c	1929	_PyMarshal_WriteObjectToString	HOLLOW	no	no	yes	dumps passes dumpsFuel to wObject with no sufficiency lemma for non-int values, and the error mapping (unmarshallable, nested too deep, too many objects, set changed size) is not stated for any input; the int round trip covers only success.
+Python/marshal.c	1986	PyMarshal_WriteObjectToString	HOLLOW	-	-	-	note does not apply: the body passes allow_code = 1 (marshal.c:1988), so code objects are written; 'Python code cannot reach it' is not an exclusion category. Model it as dumps with code allowed.
+Python/marshal.c	2014	marshal_dump_impl	FAITHFUL	yes	yes	yes	Calls dumps then file.write and returns its result; FileDump states both the success and the failure path. Author self-review, not independent.
+Python/marshal.c	2051	marshal_load_impl	HOLLOW	no	no	yes	The bytes branch reads contents with the bytes reader, but CPython reads through file.readinto, so a truncated file raises 'EOF read where not expected' (marshal.c:926-927) where the model gives 'marshal data too short'; marshalLoadFile_bytes is an identity with loads that holds by construction and that CPython does not satisfy for truncated input.
+Python/marshal.c	2112	marshal_dumps_impl	HOLLOW	yes	no	yes	The only statement is MarshalIntRoundtrip, which covers ints; nothing states what dumps returns for other values, its unmarshallable errors, or allow_code.
+Python/marshal.c	2135	marshal_loads_impl	HOLLOW	no	yes	yes	loads calls readObject with loadsFuel (Read.lean:696) and no lemma shows the fuel suffices, though modelFuel is never a Python outcome; MarshalLoadsNoCrash excludes only segfault, so a modelFuel result passes it.
+Python/marshal.c	2195	marshal_module_exec	FAITHFUL	-	-	-	internal-bootstrap applies: module initialization.
+Python/marshal.c	2220	PyMarshal_Init	FAITHFUL	-	-	-	internal-bootstrap applies: registers the module at interpreter start.
