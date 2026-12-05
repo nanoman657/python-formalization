@@ -21,6 +21,7 @@ import PyLean.Pickle.DecChunk
 import PyLean.Pickle.Marshal.LongProps
 import PyLean.Pickle.Marshal.CrashProps
 import PyLean.Pickle.Marshal.Pieces
+import PyLean.Pickle.Marshal.FileFlag
 
 /-!
 `Lib/pickle.py` vs `Modules/_pickle.c`, CPython 3.15.2, on plain data: None,
@@ -40,7 +41,7 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   marshalLoadsNoCrash_refuted WriterStrings writerStrings_proven WriterFloats writerFloats_proven
   WriterComplete writerComplete_proven ReaderLong64 readerLong64_proven ReaderFloats readerFloats_proven
   ReaderBytes readerBytes_proven ReaderInts readerInts_proven
-  RefSlots refSlots_proven FileDump fileDump_proven FileLoad fileLoad_proven FileLoadBytes
+  RefSlots refSlots_proven FileDump fileDump_proven FileLoad fileLoad_proven FileLoadBytes fileLoadBytes_proven
   MarshalFloatStrRoundtrip)
 
 def entries : List Entry := [
@@ -103,13 +104,13 @@ def entries : List Entry := [
     statement := "marshal.load(file) raises TypeError naming the type when file.read(0) is not bytes."
     source := "marshal.load, Doc/library/marshal.rst; Python/marshal.c:2051-2066"
     status := .proven, prop := ``FileLoad, thm := some ``fileLoad_proven
-    notes := "The bytes case is the open entry marshal-file-load-bytes. Type names are not truncated at 100 characters." },
+    notes := "The bytes case is marshal-file-load-bytes. Type names are not truncated at 100 characters." },
   { id := "marshal-file-load-bytes", pyFile := "Python/marshal.c"
     pyFns := ["marshal_load_impl"]
     statement := "marshal.load(file) on a file whose read(0) gives bytes returns what marshal.loads returns on the same bytes, except that a short read raises EOFError 'EOF read where not expected' rather than 'marshal data too short'."
     source := "marshal.load, Doc/library/marshal.rst; Python/marshal.c:2067-2090, :926-927"
-    status := .open, prop := ``FileLoadBytes
-    notes := "The model reads the file with RSt.readable set, which changes only that message. Open: needs readObject to commute with the flag (induction over the mutual reader). The stream's read() returning too much data is not modelled." },
+    status := .proven, prop := ``FileLoadBytes, thm := some ``fileLoadBytes_proven
+    notes := "Scope precondition NewCodeNoShort: the code constructor's newCode error is never EOFError (_PyCode_New raises ValueError or TypeError). Without it the statement is false for an adversarial newCode that raises EOFError, since toFileErr then rewrites that message in the file run only. The model reads the file with RSt.readable set, which changes only that message. The stream's read() returning too much data is not modelled." },
   { id := "marshal-float-str-roundtrip", pyFile := "Python/marshal.c"
     pyFns := ["w_float_str", "r_float_str"]
     statement := "For every finite float x, marshal.loads of the version-1 marshal.dumps of x is x, sign of zero included."

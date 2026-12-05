@@ -231,13 +231,23 @@ def toFileErr : PyExc → PyExc
   | .named "EOFError" "marshal data too short" => .named "EOFError" "EOF read where not expected"
   | e => e
 
-/-- Open: `marshal.load` on a file whose `read(0)` gives bytes returns what `loads` returns on the
+/-- **Precondition on the code constructor.** `_PyCode_New` (and `_PyCode_Validate`) never raise
+`EOFError` (Objects/codeobject.c has no `EOFError`; its errors are `ValueError`, `TypeError`,
+`OverflowError` and `SystemError`). `toFileErr` rewrites only
+the short-read `EOFError`, so this is exactly the condition under which the file's message equals
+the bytes message. Without it a model `newCode` could raise a short-read `EOFError` that `loads`
+rewrites and `marshal.load` keeps, and the two would disagree. -/
+def NewCodeNoShort (cfg : Cfg) : Prop :=
+  ∀ (h : Heap) (c : CodeFields) (e : PyExc), cfg.newCode h c = .error e → toFileErr e = e
+
+/-- `marshal.load` on a file whose `read(0)` gives bytes returns what `loads` returns on the
 same bytes, with the file's message for a short read (`toFileErr`). The model reads the file with
-the same reader and `readable` set, so the claim is that the flag changes only that message. A
-proof needs `readObject` to commute with the flag: by induction over the mutual reader, using
-that every `RM` step that reads the flag only uses it for `r_string`'s message. -/
+the same reader and `readable` set, so the claim is that the flag changes only that message.
+Proved as `fileLoadBytes_proven` (FileFlag.lean) by a two-sided simulation of the mutual reader.
+The one step outside the reader is the code constructor, whose precondition is `NewCodeNoShort`,
+so the statement is quantified over it. -/
 def FileLoadBytes : Prop :=
-  ∀ (cfg : Cfg) (contents : List Nat),
+  ∀ (cfg : Cfg), NewCodeNoShort cfg → ∀ (contents : List Nat),
     (marshalLoadFile cfg .bytes contents).map (fun r => (r.1, r.2.1)) =
       (loads cfg contents).mapError toFileErr
 
