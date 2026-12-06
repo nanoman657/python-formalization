@@ -283,3 +283,13 @@ with `b = [5, 0]`, `S = [2^27]`: `quorem` returns digit 1 and a remainder of 416
 This is the model of `cmp` comparing limb counts first, not a CPython bug, since callers keep `b`
 trimmed. The corrected statement (trimmed `b`, limbs below 2^32) is the next thing to prove; the
 Binary64 row still needs that hypothesis added by whoever owns that file.
+
+`QuoremSpec` rung, corrected statement proven: `Pickle/Marshal/QuoremProof.lean` proves
+`quoremSpecFixed_proven : QuoremSpecFixed`. Hypotheses: 32-bit limbs on `b` and `S`,
+`b.wds ≤ S.wds` (the guard dtoa.c checks under `#ifdef DEBUG`, `Bug("oversize b in quorem")`, which
+is the same condition the `[5,0]` counterexample violates), `2^27 ≤ S.top < 2^28` and
+`b.val < 10 * S.val`. Conclusion: `b.val = q * S.val + r.val ∧ r.val < S.val`. The proof unfolds
+`quorem`, `quoremSub`, `trimKeep1` and `cmp`, covers the `b.wds < S.wds` early return, both
+branches of the first estimate, and the extra subtraction. The Binary64 row `dtoa-quorem` is
+untouched and still `.open`. Item 6 is still not closed: `B2dSpec`, `RatioBound`, mode-2
+correctness, `FormatTextAccurate17` and `StrtodCorrectlyRounded` remain unproven.
