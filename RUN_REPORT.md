@@ -259,3 +259,20 @@ to be proven from `lo0bits`/`shl32` first. That, with (b)-(d), is the remaining 
 
 Superseded: `small_digits` (integer-start version, DtoaSmall.lean) is kept; `D2bSpec` is no longer
 needed here. Item 6 (MarshalFloatStrRoundtrip, FormatTextAccurate17) is not started.
+
+### Item 6 (`MarshalFloatStrRoundtrip`, `FormatTextAccurate17`): still open; first foundation step done
+
+Item 6 is not closed. `FloatText.marshalFloatStrRoundtrip_of` still derives
+`MarshalFloatStrRoundtrip` only from two unproven statements:
+- `StrtodCorrectlyRounded` (Binary64 row `strtod-correctly-rounded`): the full `_Py_dg_strtod`
+  correction loop and `bigcomp`, with termination and an error bound. Nothing proven yet.
+- `FormatTextAccurate17`: needs `_Py_dg_dtoa` mode 2 correct to 17 digits, which needs `quorem`
+  (`QuoremSpec`), `b2d` (`B2dSpec`), `ratio` (`RatioBound`) and a digit-loop error analysis.
+  `DtoaFixedCorrect` is mode 3 only and is still open.
+
+Done in this step: `Pickle/Marshal/D2bProof.lean` proves `D2bSpec` (`d2bSpec_proven`) for `d2b`
+(dtoa.c:1039-1082): odd integer times a power of two, equal to the float, with the exact bit
+count, for normal and denormal inputs. It unfolds the real `d2b` model (`d2b_eq`, `d2b_core`,
+`limbs_bits`). The Binary64 row `dtoa-d2b` still shows `.open` because Binary64 files are not
+touched in this package; no Pickle registry row was added for it. Next on the ladder: `QuoremSpec`,
+`B2dSpec`, `RatioBound`, mode-2 correctness, then `FormatTextAccurate17`; `StrtodCorrectlyRounded` is separate.
