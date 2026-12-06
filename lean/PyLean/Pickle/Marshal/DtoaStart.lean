@@ -1,5 +1,5 @@
 import PyLean.Pickle.Marshal.DtoaGlue
-import PyLean.Pickle.Marshal.DtoaSmall
+import PyLean.Pickle.Marshal.DtoaSmall2
 
 /-!
 # `SmallIntPathAscii` from the starting bound of the small-integer digit loop
@@ -12,11 +12,11 @@ integer `n` with `0 <= n <= 20 * 10^k`, where `k` is the decimal-exponent estima
 namespace PyLean.Pickle.Marshal
 open PyLean PyLean.Binary64
 
-/-- **Open numeric fact.** On the small-integer path, `|dd|` is an integer `n` below `2^53` with
-`n <= 20 * 10^k`, for the `k` that `_Py_dg_dtoa` computed (dtoa.c:2400-2440). -/
+/-- On the small-integer path, `|dd|` is finite, nonnegative and at most `20 * 10^k`, for the `k` that
+`_Py_dg_dtoa` computed (dtoa.c:2400-2440). Proven in DtoaFinal.lean. -/
 def SmallStart : Prop :=
-  ∀ dd : F64, smallPath dd → ∃ n : Int, IV (dU dd) n ∧ 0 ≤ (dBeK dd).2 ∧ 0 ≤ n ∧
-    n ≤ 20 * (10 : Int) ^ (dBeK dd).2.toNat
+  ∀ dd : F64, smallPath dd → (dU dd).isFinite = true ∧ 0 ≤ (dU dd).toRat ∧
+    (dU dd).toRat ≤ (((20 * (10 : Int) ^ (dBeK dd).2.toNat : Int)) : Rat)
 
 theorem smallIntPathAscii_of (hS : SmallStart) : SmallIntPathAscii := by
   intro dd out hp h
@@ -44,9 +44,9 @@ theorem smallIntPathAscii_of (hS : SmallStart) : SmallIntPathAscii := by
   have hkk := hp.2.2.2
   rw [hbk] at hbe hkk
   dsimp only at hbe hkk
-  obtain ⟨n, hn, hk0, hn0, hn20⟩ := hS dd hp
-  rw [hbk] at hk0 hn20
-  dsimp only at hk0 hn20
+  obtain ⟨hfin, hnn, hle⟩ := hS dd hp
+  rw [hbk] at hle
+  dsimp only at hle
   unfold dTail at h
   rw [if_neg (by decide)] at h
   dsimp only at h
@@ -62,8 +62,11 @@ theorem smallIntPathAscii_of (hS : SmallStart) : SmallIntPathAscii := by
   have hpos : (0 : Int) < 10 ^ k.toNat := by
     have : 0 < (10 : Nat) ^ k.toNat := Nat.pow_pos (by decide)
     exact_mod_cast this
-  exact small_digits k.toNat hj 17 40 1 (dU dd) [] k n hn
-    (by omega) (by omega) (by simp) c hc'
+  have hq0 : (0 : Rat) ≤ (((20 * 10 ^ k.toNat : Int)) : Rat) := by
+    have : (0 : Int) ≤ 20 * 10 ^ k.toNat := by omega
+    exact_mod_cast this
+  exact small_digits2 k.toNat hj 17 40 1 (dU dd) [] k hfin
+    (by grind) hle (by simp) c hc'
 
 theorem writerFloatStr_of_start (hS : SmallStart) : WriterFloatStr :=
   writerFloatStr_of_small (smallIntPathAscii_of hS)

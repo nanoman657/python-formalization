@@ -33,6 +33,7 @@ import PyLean.Pickle.Marshal.DtoaGlue
 import PyLean.Pickle.Marshal.DtoaMono
 import PyLean.Pickle.Marshal.DtoaSmall
 import PyLean.Pickle.Marshal.DtoaStart
+import PyLean.Pickle.Marshal.DtoaFinal
 
 /-!
 `Lib/pickle.py` vs `Modules/_pickle.c`, CPython 3.15.2, on plain data: None,
@@ -56,7 +57,7 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   MarshalFloatStrRoundtrip RPyLongErrors rPyLongErrors_proven WPyLongBytes wPyLongBytes_proven
   WRefBehaviour wRef_behaviour_proven WRefTwice wRefTwice_proven WInitRefs wInitRefs_proven
   RRefBehaviour rRefBehaviour_proven WReserve wReserve_proven ReaderFloatStr readerFloatStr_proven
-  WriterFloatStr DtoaDigitsAscii WriterFloatStrBytes writerFloatStrBytes_proven SmallIntPathAscii ReadObjectOutcomes readObjectOutcomes_proven ReadEntryPoint
+  WriterFloatStr writerFloatStr_proven DtoaDigitsAscii dtoaDigitsAscii_proven WriterFloatStrBytes writerFloatStrBytes_proven SmallIntPathAscii smallIntPathAscii_proven ReadObjectOutcomes readObjectOutcomes_proven ReadEntryPoint
   readEntryPoint_proven WriteEntryPoint writeEntryPoint_proven DumpsOutcomes dumpsOutcomes_proven)
 open PyLean.Binary64 (DtoaBigDigits dtoaBigDigits_proven)
 
@@ -211,20 +212,20 @@ def entries : List Entry := [
     pyFns := ["w_float_str"]
     statement := "w_float_str writes the length of the 17-digit 'g' text modulo 256 and then the text, every byte of it ASCII (below 128), or NoMemory when the formatter fails."
     source := "invariant (the text is ASCII, so the byte writers see no wide character); Python/marshal.c:371-380"
-    status := .open, prop := ``WriterFloatStr
-    notes := "Open. Proven conditionally: PyLean.Pickle.Marshal.writerFloatStr_of_digits (no sorry) proves it from DtoaDigitsAscii. Everything the formatter adds itself (sign, '.', 'e', the zero padding, the exponent digits, inf and nan) is shown ASCII, through format_float_short and its dropDot. Left open is that every digit character of _Py_dg_dtoa (mode 2, 17 digits) is ASCII: each is 48 + a quotient below 10 (the quick path's truncated u, the quorem digit), true only by dtoa's own invariants. The difftest compares the model's text with CPython's on random floats at versions 0 and 1." },
+    status := .proven, prop := ``WriterFloatStr, thm := some ``writerFloatStr_proven
+    notes := "Proven unconditionally (no hypothesis on the digit codes): writerFloatStr_of_digits reduces it to DtoaDigitsAscii, which dtoaDigitsAscii_proven proves. The formatter adds only ASCII itself (sign, '.', 'e', the zero padding, the exponent digits), so the 17-digit text has every byte below 128 and the one-byte length never wraps." },
   { id := "marshal-dtoa-smallint-ascii", pyFile := "Python/dtoa.c"
     pyFns := ["_Py_dg_dtoa"]
     statement := "For every double dd for which _Py_dg_dtoa(dd, 2, 17) takes the small-integer path (dd finite and nonzero, d2b gives be >= 0, and the log10 estimate k is at most Int_max = 14), every digit character it returns is below 128."
     source := "invariant (dtoa returns digit strings); Python/dtoa.c:2501-2541, :2262-2290"
-    status := .open, prop := ``SmallIntPathAscii
-    notes := "Open, and the only open part of marshal-dtoa-digits-ascii: PyLean.Pickle.Marshal.dtoaDigitsAscii_of proves DtoaDigitsAscii from it (the special, zero and multiple-precision cases are proven; the quick path is not taken for 17 digits), and writerFloatStr_of_small proves WriterFloatStr from it. The first digit is trunc(u / 10**k) with u an integer double; it is below 80 only if the log10 estimate k is not too small, which is a floating-point argument: ofRat is monotone (from ofRat_nearest), the estimate at mantissa 1 can be checked for each exponent below 50 with decide +kernel, k is k1 or k1 - 1, and the integer arithmetic of the later digits is exact (ofRat_exact). PyLean.Pickle.Marshal.smallIntPathAscii_of (no sorry) reduces it further to SmallStart: on this path |dd| is an integer n with 0 <= n <= 20*10^k (k the dtoa.c:2400 estimate); the digit loop from there is proven (PyLean.Binary64.small_digits keeps every digit below 128). SmallStart itself needs the d2b value, the dFront mantissa and a monotone lower bound for the float log10 estimate, and is not proven." },
+    status := .proven, prop := ``SmallIntPathAscii, thm := some ``smallIntPathAscii_proven
+    notes := "Proven. PyLean.Pickle.Marshal.smallStart_proven: on this path |dd| is at most 20*10^k (denormals are below 16; for a normal number the mantissa lies in [1,2], the binary64 estimate of dtoa.c:2400 is monotone in it, bounded below by its value at mantissa 1 which the kernel tabulates for 4 <= i1 <= 1023, and the correction u < 10^k1 only lowers k by one). PyLean.Binary64.small_digits2 then shows every digit the loop emits is below 128 using only that rounding is monotone and 20, L+2, 2*10^j, 20*10^j are representable: no integrality of the running value is needed." },
   { id := "marshal-dtoa-digits-ascii", pyFile := "Python/dtoa.c"
     pyFns := ["_Py_dg_dtoa"]
     statement := "For every double and mode 2 with 17 digits, every digit character _Py_dg_dtoa returns is an ASCII character (48 plus a digit below 10, or the letters of Infinity and NaN)."
     source := "invariant (dtoa returns digit strings); Python/dtoa.c:2197-2814"
-    status := .open, prop := ``DtoaDigitsAscii
-    notes := "Open. Of the paths that can produce digits for 17 digits, the bigint path is proven (marshal-dtoa-bigint-digits, digits below 116) and the quick path is not taken (ilim 17 is above Quick_max 14). Left: the small-integer path smallIntDigits (be >= 0 and k <= 14). Its first digit is trunc(u / 10**k), below 80 only when the log10 estimate k is at most one too large; that needs the F64 rounding of the estimate (monotone in the mantissa, checked at 50 exponents) and exactness of the integer arithmetic after it. Estimated at several hundred lines; not attempted." },
+    status := .proven, prop := ``DtoaDigitsAscii, thm := some ``dtoaDigitsAscii_proven
+    notes := "Proven. Special values and zero are fixed ASCII; the multiple-precision path gives digits below 116 (marshal-dtoa-bigint-digits); the quick path is not taken (ilim 17 is above Quick_max 14); the small-integer path is marshal-dtoa-smallint-ascii." },
   { id := "marshal-read-object", pyFile := "Python/marshal.c"
     pyFns := ["read_object"]
     statement := "read_object on empty data is EOFError 'EOF read where object expected'; a TYPE_NULL byte (with or without FLAG_REF) is TypeError 'NULL object in marshal data for object'; r_object at depth 2000 or more refuses any type byte with ValueError 'recursion limit exceeded', and one level below it reads TYPE_NONE."
