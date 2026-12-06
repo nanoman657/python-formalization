@@ -240,3 +240,22 @@ correction step. Not started.
 
 Note on (a): `D2bSpec` (Binary64/OpenProps.lean) is itself still `.open`, so the d2b value fact has
 to be proven from `lo0bits`/`shl32` first. That, with (b)-(d), is the remaining work for item 2.
+
+### Item 2 closed: `w_float_str` output is ASCII, unconditionally
+
+`writerFloatStr_proven : WriterFloatStr` (no digit-code hypothesis), via
+`dtoaDigitsAscii_proven` and `smallIntPathAscii_proven`. The last gap was the small-integer path of
+`_Py_dg_dtoa dd 2 17`; it is closed without d2b integrality:
+
+* `small_digits2` (DtoaSmall2.lean): invariant `|u| <= 20*10^j`, preserved by every step because
+  rounding is monotone and `20`, `L+2`, `2*10^j`, `20*10^j` are representable; each digit is `48+L`
+  with `L <= 20`.
+* `start_bound` (DtoaBound.lean): `k <= 14` gives `|dd| <= 20*10^k`. The binary64 estimate `ds` of
+  dtoa.c:2400 is monotone in the mantissa (`ds_mono`, DtoaEst.lean); its value at mantissa 1 is
+  tabulated by the kernel for `4 <= i1 <= 1023` (`dsTable`, `decide +kernel`).
+* DtoaFront.lean: bits of `dU` and `dFront` (mantissa in `[1,2)`, `i1 = bexp - 1023`), value bounds
+  from the exponent field.
+* DtoaFinal.lean: `smallStart_proven`, then the three registry rows become proven.
+
+Superseded: `small_digits` (integer-start version, DtoaSmall.lean) is kept; `D2bSpec` is no longer
+needed here. Item 6 (MarshalFloatStrRoundtrip, FormatTextAccurate17) is not started.
