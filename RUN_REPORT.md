@@ -150,3 +150,9 @@ What is left for item 2, in order: (1) the glue above (try `rcases hd : d2b u` a
 `ofRat_nearest`, the estimate evaluated at mantissa 1 for each exponent below 50 with
 `decide +kernel`, the two-way case on `k = k1` or `k1 - 1`, then exactness of the integer arithmetic of
 the later digits (`ofRat_exact`). Item 2 is not closed.
+
+Glue probe, for the next attempt: `simp only [letFun] at h` on the unfolded `_Py_dg_dtoa` already
+exceeds simp's step limit, so any plan that simplifies or splits the whole unfolded term will fail.
+Needed instead: a decomposition lemma stated about `_Py_dg_dtoa` through `show`/`change` on explicit
+intermediate values (or a copy of the function split into named pieces in the Pickle module), proven
+equal to it by `rfl`.
