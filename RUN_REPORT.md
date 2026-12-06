@@ -298,4 +298,13 @@ correctness, `FormatTextAccurate17` and `StrtodCorrectlyRounded` remain unproven
 `b2dSpec_wide_limbs_refuted : ¬ B2dSpec` with limbs `[0, 2^42, 1]`: a limb at or above `2^32` carries
 into the exponent field and `b2d` gives biased exponent 2047. A model-level gap (the model's limbs
 are `Nat`; C limbs are `ULong`), not a CPython bug. The corrected statement needs `Limbs32` on the
-top three limbs, plus a characterization of `hi0bits`; not yet proven. Item 6 is still not closed.
+top three limbs, plus a characterization of `hi0bits`.
+
+`B2dSpec` rung, corrected statement proven: `Pickle/Marshal/B2dProof.lean` proves
+`b2dSpecFixed_proven : B2dSpecFixed` (no sorry). Hypotheses: the top three limbs `b2d` reads are
+below `2^32`. The original `a.val ≠ 0` is not needed, so the statement is stronger. Conclusion:
+`(b2d a).1.bexp = 1023 ∧ (b2d a).2 = 32 - hi0bits a.top`. The proof goes through `hi0bits_spec`
+(`hi0bits y ≤ 32 ∧ y < 2^(32 - hi0bits y)`, from the four `hiStep`s and the bit-31/bit-30 tests) and
+covers all three branches of `b2d` (`k < Ebits`, `k' ≠ 0`, `k' = 0`). The Binary64 row is untouched
+and still `.open`. Item 6 is still not closed: `RatioBound`, mode-2 correctness of `_Py_dg_dtoa`,
+`FormatTextAccurate17` and `StrtodCorrectlyRounded` remain unproven.
