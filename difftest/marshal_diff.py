@@ -102,7 +102,7 @@ class Grammar:
         if c == ord('I'):
             return head + struct.pack('<q', r.choice(INT64))
         if c == ord('l'):
-            n = r.choice([0, 1, -1, 2, -2, 3, -3, 4, 5, -5, 70000, -70000, -2**31, 64, -64])
+            n = r.choice([0, 1, -1, 2, -2, 3, -3, 4, 5, -5, 6, 7, -7, 70000, -70000, -2**31, 2**31 - 1, -(2**31 - 1), 64, -64])
             k = abs(n) if abs(n) < 100 else r.choice([0, 3])
             digits = []
             for j in range(k):
@@ -272,7 +272,7 @@ class Values:
         """Values at the edges of the writer: unmarshallable objects, the depth limit,
         nested and tied sets, recursion through a frozendict, slices."""
         r = self.r
-        k = r.randrange(9)
+        k = r.randrange(11)
         if k == 0:
             return [self.value(), object()] if r.random() < 0.5 else (1, [frozenset({object()})])
         if k == 1:
@@ -306,6 +306,16 @@ class Values:
         if k == 7:
             s = {(1, 2), (2, 1), 'ab', b'ab', 1, 1.0, True, 2**70, -2**70}
             return [s, frozenset(s)]
+        if k == 9:
+            # a slice that contains a list that contains it: w_ref's recursion error (bit 31)
+            lst = []
+            sl = slice(None, None, lst)
+            lst.append(sl)
+            return sl if r.random() < 0.5 else [lst, sl]
+        if k == 10:
+            # a TYPE_LONG written with FLAG_REF, then once more as TYPE_REF
+            x = r.choice([1, -1, 3, 2**15, 2**30, 2**31, 2**63]) * r.choice([1, 2**15 + 1, 2**100, 3 * 2**62]) + r.choice([0, 1, -1])
+            return [x, x, -x, (x, x)]
         return {self.hashable(1): self.value(1) for _ in range(3)}
 
 
