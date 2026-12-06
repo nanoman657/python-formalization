@@ -30,18 +30,18 @@ Python/marshal.c	1147	1160	r_ref_reserve	r_ref_reserve(int flag, RFILE *p)	model
 Python/marshal.c	1171	1179	r_ref_insert	r_ref_insert(PyObject *o, Py_ssize_t idx, int flag, RFILE *p)	modelled	marshal-refs	
 Python/marshal.c	1186	1196	r_ref	r_ref(PyObject *o, int flag, RFILE *p)	modelled	marshal-r-ref,marshal-int-roundtrip,marshal-loads-no-crash	
 Python/marshal.c	1199	1232	r_object	r_object(RFILE *p)	modelled	marshal-loads-no-crash	
-Python/marshal.c	1786	1806	read_object	read_object(RFILE *p)	modelled	marshal-int-roundtrip,marshal-loads-no-crash	
+Python/marshal.c	1786	1806	read_object	read_object(RFILE *p)	modelled	marshal-int-roundtrip,marshal-loads-no-crash,marshal-read-object	
 Python/marshal.c	1809	1822	PyMarshal_ReadShortFromFile	PyMarshal_ReadShortFromFile(FILE *fp)	excluded		platform: reads through stdio on a FILE*; C-API only. The value is r_short's, credited in marshal-int-roundtrip
 Python/marshal.c	1825	1837	PyMarshal_ReadLongFromFile	PyMarshal_ReadLongFromFile(FILE *fp)	excluded		platform: reads through stdio on a FILE*; C-API only (the .pyc magic reader). The value is r_long's, credited in marshal-int-roundtrip
 Python/marshal.c	1841	1852	getfilesize	getfilesize(FILE *fp)	excluded		platform: file-size query (fseek and ftell) on a FILE*; C-API only
 Python/marshal.c	1861	1883	PyMarshal_ReadLastObjectFromFile	PyMarshal_ReadLastObjectFromFile(FILE *fp)	excluded		platform: seeks and reads a FILE* through stdio, then calls read_object (credited); C-API only
 Python/marshal.c	1886	1904	PyMarshal_ReadObjectFromFile	PyMarshal_ReadObjectFromFile(FILE *fp)	excluded		platform: reads a FILE* through stdio, then calls read_object (credited); C-API only
-Python/marshal.c	1907	1926	PyMarshal_ReadObjectFromString	PyMarshal_ReadObjectFromString(const char *str, Py_ssize_t len)	excluded		no-behaviour: C-API wrapper that sets up the reader on a buffer with allow_code = 1 and calls read_object (credited); Python code cannot reach it
-Python/marshal.c	1929	1983	_PyMarshal_WriteObjectToString	_PyMarshal_WriteObjectToString(PyObject *x, int version, int allow_code)	modelled	marshal-dumps-stack-safe,marshal-int-roundtrip	
-Python/marshal.c	1986	1989	PyMarshal_WriteObjectToString	PyMarshal_WriteObjectToString(PyObject *x, int version)	excluded		no-behaviour: C-API wrapper that calls _PyMarshal_WriteObjectToString with allow_code = 1 (credited); Python code cannot reach it
+Python/marshal.c	1907	1926	PyMarshal_ReadObjectFromString	PyMarshal_ReadObjectFromString(const char *str, Py_ssize_t len)	modelled	marshal-read-entry	
+Python/marshal.c	1929	1983	_PyMarshal_WriteObjectToString	_PyMarshal_WriteObjectToString(PyObject *x, int version, int allow_code)	modelled	marshal-dumps-stack-safe,marshal-int-roundtrip,marshal-dumps-outcomes	
+Python/marshal.c	1986	1989	PyMarshal_WriteObjectToString	PyMarshal_WriteObjectToString(PyObject *x, int version)	modelled	marshal-write-entry	
 Python/marshal.c	2014	2028	marshal_dump_impl	marshal_dump_impl(PyObject *module, PyObject *value, PyObject *file, int version, int allow_code) /*[clinic end generated code: output=429e5fd61c2196b9 input=041f7f6669b0aafb]*/	modelled	marshal-file-dump	
 Python/marshal.c	2051	2090	marshal_load_impl	marshal_load_impl(PyObject *module, PyObject *file, int allow_code) /*[clinic end generated code: output=0c1aaf3546ae3ed3 input=2dca7b570653b82f]*/	modelled	marshal-file-load	
-Python/marshal.c	2112	2117	marshal_dumps_impl	marshal_dumps_impl(PyObject *module, PyObject *value, int version, int allow_code) /*[clinic end generated code: output=115f90da518d1d49 input=dc1edcafd43124c5]*/	modelled	marshal-dumps-stack-safe,marshal-int-roundtrip	
+Python/marshal.c	2112	2117	marshal_dumps_impl	marshal_dumps_impl(PyObject *module, PyObject *value, int version, int allow_code) /*[clinic end generated code: output=115f90da518d1d49 input=dc1edcafd43124c5]*/	modelled	marshal-dumps-stack-safe,marshal-int-roundtrip,marshal-dumps-outcomes	
 Python/marshal.c	2135	2153	marshal_loads_impl	marshal_loads_impl(PyObject *module, Py_buffer *bytes, int allow_code) /*[clinic end generated code: output=62c0c538d3edc31f input=286f1dbd6811d2ad]*/	modelled	marshal-int-roundtrip,marshal-loads-no-crash	
 Python/marshal.c	2195	2201	marshal_module_exec	marshal_module_exec(PyObject *mod)	excluded		internal-bootstrap: module initialization, registering the module's objects
 Python/marshal.c	2220	2223	PyMarshal_Init	PyMarshal_Init(void)	excluded		internal-bootstrap: registers the module at interpreter start

@@ -338,9 +338,13 @@ def mutate(rng, data):
 def gen_case(rng):
     if rng.random() < 0.3:
         fn = "marshal_dumps" if rng.random() < 0.6 else "marshal_roundtrip"
+        allow = rng.random() < 0.5
+        if rng.random() < 0.12:
+            # PyMarshal_WriteObjectToString: the C API, code always allowed
+            fn, allow = "marshal_pydump", True
         return {"mod": "pickle", "fn": fn, "gseed": rng.randrange(2**62),
                 "version": rng.choice([-1, 0, 1, 2, 3, 4, 5, 6, 6, 6, 7]),
-                "allow_code": rng.random() < 0.5}
+                "allow_code": allow}
     k = rng.random()
     if k < 0.45:
         v = Values(rng).value()
@@ -358,6 +362,9 @@ def gen_case(rng):
     allow = rng.random() < 0.5
     if b'c' in data or b'\xe3' in data:
         allow = rng.random() < 0.5
+    if rng.random() < 0.12:
+        # PyMarshal_ReadObjectFromString: the C API, code always allowed
+        return {"mod": "pickle", "fn": "marshal_pyload", "data": list(data), "allow_code": True}
     return {"mod": "pickle", "fn": "marshal_loads", "data": list(data), "allow_code": allow}
 
 
@@ -469,8 +476,15 @@ def dumps_case(c):
     keep.append(v)
     heap, root = to_heap(v, keep)
     try:
-        b = marshal.dumps(v, c["version"], allow_code=c["allow_code"])
-        if c["fn"] == "marshal_dumps":
+        if c["fn"] == "marshal_pydump":
+            import ctypes
+            w = ctypes.pythonapi.PyMarshal_WriteObjectToString
+            w.restype = ctypes.py_object
+            w.argtypes = [ctypes.py_object, ctypes.c_int]
+            b = w(v, c["version"])
+        else:
+            b = marshal.dumps(v, c["version"], allow_code=c["allow_code"])
+        if c["fn"] in ("marshal_dumps", "marshal_pydump"):
             res = {"ok": list(b)}
         else:
             try:
@@ -490,12 +504,20 @@ def worker():
     sys.setrecursionlimit(100000)
     for line in sys.stdin:
         c = json.loads(line)
-        if c["fn"] != "marshal_loads":
+        if c["fn"] not in ("marshal_loads", "marshal_pyload"):
             sys.stdout.write(json.dumps(dumps_case(c)) + "\n")
             sys.stdout.flush()
             continue
         try:
-            v = marshal.loads(bytes(c["data"]), allow_code=c["allow_code"])
+            if c["fn"] == "marshal_pyload":
+                import ctypes
+                f = ctypes.pythonapi.PyMarshal_ReadObjectFromString
+                f.restype = ctypes.py_object
+                f.argtypes = [ctypes.c_char_p, ctypes.c_ssize_t]
+                d = bytes(c["data"])
+                v = f(d, len(d))
+            else:
+                v = marshal.loads(bytes(c["data"]), allow_code=c["allow_code"])
             out = {"ok": enc(v, {}, False)}
         except Exception as e:
             out = {"exc": type(e).__name__, "msg": str(e)}
@@ -568,12 +590,12 @@ def main():
             cases.append(c)
     py = run_python_all(cases)
     for c, p in zip(cases, py):
-        if c["fn"] != "marshal_loads" and "heap" in p:
+        if c["fn"] not in ("marshal_loads", "marshal_pyload") and "heap" in p:
             c["heap"], c["root"] = p["heap"], p["root"]
     for i, (c, p) in enumerate(zip(cases, py)):
         if "res" in p:
             py[i] = p["res"]
-        elif c["fn"] != "marshal_loads":
+        elif c["fn"] not in ("marshal_loads", "marshal_pyload"):
             c["heap"], c["root"] = [], "None"
     if args.dump:
         with open(args.dump, "w") as f:

@@ -27,6 +27,7 @@ import PyLean.Pickle.Marshal.ReadLong
 import PyLean.Pickle.Marshal.RefProps
 import PyLean.Pickle.Marshal.ReadFloatStr
 import PyLean.Pickle.Marshal.FloatAscii
+import PyLean.Pickle.Marshal.Entry
 
 /-!
 `Lib/pickle.py` vs `Modules/_pickle.c`, CPython 3.15.2, on plain data: None,
@@ -50,7 +51,8 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   MarshalFloatStrRoundtrip RPyLongErrors rPyLongErrors_proven WPyLongBytes wPyLongBytes_proven
   WRefBehaviour wRef_behaviour_proven WRefTwice wRefTwice_proven WInitRefs wInitRefs_proven
   RRefBehaviour rRefBehaviour_proven WReserve wReserve_proven ReaderFloatStr readerFloatStr_proven
-  WriterFloatStr DtoaDigitsAscii)
+  WriterFloatStr DtoaDigitsAscii ReadObjectOutcomes readObjectOutcomes_proven ReadEntryPoint
+  readEntryPoint_proven WriteEntryPoint writeEntryPoint_proven DumpsOutcomes dumpsOutcomes_proven)
 
 def entries : List Entry := [
   { id := "marshal-writer-strings", pyFile := "Python/marshal.c"
@@ -205,6 +207,30 @@ def entries : List Entry := [
     source := "invariant (dtoa returns digit strings); Python/dtoa.c:2197-2814"
     status := .open, prop := ``DtoaDigitsAscii
     notes := "Open: needs the invariant that every generated digit is below 10 on all three paths (the floating-point quick path, the small-integer path, the bigint quorem path), which is dtoa's correctness argument." },
+  { id := "marshal-read-object", pyFile := "Python/marshal.c"
+    pyFns := ["read_object"]
+    statement := "read_object on empty data is EOFError 'EOF read where object expected'; a TYPE_NULL byte (with or without FLAG_REF) is TypeError 'NULL object in marshal data for object'; r_object at depth 2000 or more refuses any type byte with ValueError 'recursion limit exceeded', and one level below it reads TYPE_NONE."
+    source := "invariant (every walk ends in a value or an exception); Python/marshal.c:1786-1804, :1208-1223"
+    status := .proven, prop := ``ReadObjectOutcomes, thm := some ``readObjectOutcomes_proven
+    notes := "The audit event 'marshal.loads' / 'marshal.load' runs a Python hook before the walk, and the 'readobject called with exception set' diagnostic goes to stderr; the model has neither. The depth limit is also hit by real data (2001 nested lists), which the difftest grammar generator builds." },
+  { id := "marshal-read-entry", pyFile := "Python/marshal.c"
+    pyFns := ["PyMarshal_ReadObjectFromString"]
+    statement := "PyMarshal_ReadObjectFromString(str, len) is marshal.loads(str, allow_code=True): it never gives 'unmarshalling code objects is disallowed', which marshal.loads(..., allow_code=False) gives for a TYPE_CODE byte; the lone byte 'c' reads on and is EOFError 'marshal data too short'."
+    source := "C API, Doc/c-api/marshal.rst; Python/marshal.c:1907-1925"
+    status := .proven, prop := ``ReadEntryPoint, thm := some ``readEntryPoint_proven
+    notes := "Replaces the exclusion 'Python code cannot reach it': ctypes.pythonapi.PyMarshal_ReadObjectFromString calls it, and the difftest does (fn marshal_pyload, 12% of the loads cases, compared with the model's loads with code allowed). A negative len is outside the C API contract and not modelled." },
+  { id := "marshal-write-entry", pyFile := "Python/marshal.c"
+    pyFns := ["PyMarshal_WriteObjectToString"]
+    statement := "PyMarshal_WriteObjectToString(x, version) is marshal.dumps(x, version, allow_code=True): a code object that marshal.dumps(..., allow_code=False) refuses with 'marshalling code objects is disallowed' is written as TYPE_CODE with its counts and fields."
+    source := "C API, Doc/c-api/marshal.rst; Python/marshal.c:1986-1989"
+    status := .proven, prop := ``WriteEntryPoint, thm := some ``writeEntryPoint_proven
+    notes := "Replaces the exclusion 'Python code cannot reach it': ctypes.pythonapi.PyMarshal_WriteObjectToString calls it, and the difftest does (fn marshal_pydump, 12% of the dumps cases). The difftest heap has no code objects, so the code-allowed difference is proven, not difftested; the proof covers a code object whose object fields are all None." },
+  { id := "marshal-dumps-outcomes", pyFile := "Python/marshal.c"
+    pyFns := ["_PyMarshal_WriteObjectToString", "marshal_dumps_impl"]
+    statement := "marshal.dumps raises ValueError 'unmarshallable object' for an object of an unsupported type, ValueError 'object too deeply nested to marshal' from depth 2000, ValueError 'marshalling code objects is disallowed' for a code object with allow_code=False, MemoryError for NOMEMORY and RuntimeError 'set changed size during iteration' for SET_CHANGED_SIZE; and None, StopIteration, Ellipsis, False and True are the single bytes N, S, ., F, T, a bytes object is 's' with the flag, its 32-bit length and its bytes, and a float from version 2 is 'g' with the flag and its eight bytes."
+    source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:1929-1983, :2112-2117"
+    status := .proven, prop := ``DumpsOutcomes, thm := some ``dumpsOutcomes_proven
+    notes := "dumpsFuel sufficiency (fuel enough for every input) is not claimed here: the statements are about objects the walk finishes in a few frames, or about one w_object step, so they do not depend on it; that proof belongs to another session. SET_CHANGED_SIZE is only reachable through an audit hook that mutates the set during the nested dumps event, which the model does not have, so no model walk produces it. The mapping and the unmarshallable, code and nesting errors are difftested by the dumps cases (the generator builds an object() inside a list, 1998-2001 nested lists, and nested frozensets)." },
   { id := "marshal-dumps-stack-safe", pyFile := "Python/marshal.c"
     pyFns := ["w_complex_object", "_PyMarshal_WriteObjectToString", "w_object", "w_ref", "w_long",
       "marshal_dumps_impl"]
