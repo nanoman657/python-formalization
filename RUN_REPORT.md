@@ -336,3 +336,11 @@ lemmas: `mant_mk`, `shl_or_div`, `shl_or_div3`, `div_top3`. `hi0bits_spec` in `B
 strengthened with the lower bound `0 < y → 2^(31 - hi0bits y) ≤ y` (the earlier statement still follows).
 Still missing for `RatioBound`: the `setWord0` exponent-shift step with a bound on `k`, and the 2.5-ulp
 bound with `div_spec`. Item 6 is still not closed; both Pickle rows stay `.open`.
+
+`RatioBound` rung, step 2 done (`Pickle/Marshal/RatioProof.lean`, proven, no `sorry`): `b2d_form` shows that
+`(b2d a).1 = mkWords (Exp_1 ||| X) w1` with `X < 2^21` and `w1 < 2^32` in all three branches; `toRat_of_one`
+shows that a double with exponent field `1023` and bits below `2^63` is `dyadic mant (-52)`; `b2d_toRat`
+combines them with `b2d_mant`: `(b2d a).1.toRat = dyadic (T / 2^(43 - hi0bits y)) (-52)`, same hypotheses as
+`b2d_mant`. Still missing for `RatioBound`: the `setWord0` exponent-shift step with a bound on `k`, and the
+2.5-ulp bound with `div_spec` (rational reasoning without Mathlib, the costly part). Item 6 is not closed;
+both Pickle rows stay `.open`.
