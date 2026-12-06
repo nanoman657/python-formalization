@@ -344,3 +344,8 @@ combines them with `b2d_mant`: `(b2d a).1.toRat = dyadic (T / 2^(43 - hi0bits y)
 `b2d_mant`. Still missing for `RatioBound`: the `setWord0` exponent-shift step with a bound on `k`, and the
 2.5-ulp bound with `div_spec` (rational reasoning without Mathlib, the costly part). Item 6 is not closed;
 both Pickle rows stay `.open`.
+
+`RatioBound` rung, step 3 done (`Pickle/Marshal/RatioProof.lean`, proven, no `sorry`): `shift_bits`, `shift_bexp`
+and `shift_mant` show that `ratio`'s `setWord0 x (word0 x + k * Exp_msk1)` adds `k` to the exponent field and keeps
+the fraction (hypotheses: `x.bits < 2^63`, `x.bexp + k < 2047`, and `x.bexp ≠ 0` for the mantissa). Still missing:
+the 2.5-ulp bound via `div_spec`, then the three rungs after it. Item 6 is not closed; both Pickle rows stay `.open`.

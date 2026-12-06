@@ -241,4 +241,32 @@ theorem b2d_toRat (a : Bigint) (hy : a.top < 2 ^ 32) (hn1 : a.x.reverse.getD 1 0
   rw [he]
   exact toRat_of_one _ hb hbits
 
+/-- `ratio`'s exponent shift, `setWord0 x (word0 x + k * Exp_msk1)`, adds `k` to the exponent field and
+leaves the sign and fraction alone, provided the exponent stays below `2047` and `x` has no sign bit.
+Hypotheses: `x.bits < 2^63` (non-negative) and `x.bexp + k < 2047` (no carry into the sign/NaN range). -/
+theorem shift_bits (x : F64) (k : Nat) (hx : x.bits < 2 ^ 63) (hk : x.bexp + k < 2047) :
+    (setWord0 x (word0 x + k * Exp_msk1)).bits = x.bits + k * 2 ^ 52 := by
+  unfold setWord0 mkWords F64.ofBits word0 word1 Exp_msk1
+  unfold F64.bexp at hk
+  simp only [Nat.reducePow] at hx hk ⊢
+  omega
+
+theorem shift_bexp (x : F64) (k : Nat) (hx : x.bits < 2 ^ 63) (hk : x.bexp + k < 2047) :
+    (setWord0 x (word0 x + k * Exp_msk1)).bexp = x.bexp + k := by
+  have h := shift_bits x k hx hk
+  unfold F64.bexp at hk ⊢
+  rw [h]
+  simp only [Nat.reducePow] at hx hk ⊢
+  omega
+
+theorem shift_mant (x : F64) (k : Nat) (hx : x.bits < 2 ^ 63) (hk : x.bexp + k < 2047)
+    (h0 : x.bexp ≠ 0) :
+    (setWord0 x (word0 x + k * Exp_msk1)).mant = x.mant := by
+  have h := shift_bits x k hx hk
+  have hb := shift_bexp x k hx hk
+  unfold F64.mant F64.frac
+  rw [if_neg h0, if_neg (by omega), h]
+  simp only [Nat.reducePow]
+  omega
+
 end PyLean.Pickle.Marshal
