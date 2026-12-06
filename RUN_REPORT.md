@@ -328,3 +328,11 @@ truncations of `a`, `b` to 53 bits (relative error below `2^-52`), and `F64.div`
 Lean; the remaining budget (about $11 of $40) does not cover it, and the rungs after it (mode-2
 correctness, `FormatTextAccurate17`, `StrtodCorrectlyRounded`) are larger still. Item 6 is not closed and
 the two Pickle rows stay `.open`.
+
+`RatioBound` rung, step 1 done (`Pickle/Marshal/RatioProof.lean`, proven, no `sorry`): `b2d_mant` shows
+that for limbs below `2^32` and a nonzero top limb, `mant (b2d a).1 = T / 2^(43 - hi0bits y)`, where `T` is the
+top three limbs as one number, in all three branches of `b2d` (`k < Ebits`, `k' ≠ 0`, `k' = 0`). Supporting
+lemmas: `mant_mk`, `shl_or_div`, `shl_or_div3`, `div_top3`. `hi0bits_spec` in `B2dProof.lean` was
+strengthened with the lower bound `0 < y → 2^(31 - hi0bits y) ≤ y` (the earlier statement still follows).
+Still missing for `RatioBound`: the `setWord0` exponent-shift step with a bound on `k`, and the 2.5-ulp
+bound with `div_spec`. Item 6 is still not closed; both Pickle rows stay `.open`.

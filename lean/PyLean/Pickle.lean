@@ -34,6 +34,7 @@ import PyLean.Pickle.Marshal.QuoremProof
 import PyLean.Pickle.Marshal.B2dGap
 import PyLean.Pickle.Marshal.B2dProof
 import PyLean.Pickle.Marshal.RatioGap
+import PyLean.Pickle.Marshal.RatioProof
 import PyLean.Pickle.Marshal.DtoaLimbs
 import PyLean.Pickle.Marshal.DtoaGlue
 import PyLean.Pickle.Marshal.DtoaMono
