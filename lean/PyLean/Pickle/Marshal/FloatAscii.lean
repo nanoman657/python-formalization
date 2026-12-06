@@ -242,4 +242,36 @@ theorem writerFloatStr_of_digits (hd : DtoaDigitsAscii) : WriterFloatStr := by
     have hb := formatG17_ascii hd x ps k hp
     exact ⟨wFloatStr_writes x ps k hp (fun c hc => by have := hb c hc; omega) s, hb⟩
 
+theorem wString_writes_mod (b : List Nat) : Writes (wString b) (b.map (· % 256)) := by
+  intro s; simp [wString]; rfl
+
+/-- **`w_float_str` writes the length of its text modulo 256, then the text one byte per character
+(`char` stores, so each character modulo 256), with no hypothesis on the characters.** For every
+float and writer state: the output grows by `len t % 256` and `t` reduced byte by byte, where `t` is
+the 17-digit `'g'` text; when the formatter gives no text, `NoMemory`.
+This is the byte-level statement of `w_float_str` (C writes `char`s). It does not say the text is
+ASCII: that is `WriterFloatStr`, which is open. The two agree exactly when every character of `t` is
+below 256, which `DtoaDigitsAscii` gives. -/
+def WriterFloatStrBytes : Prop :=
+  ∀ (x : F64) (s : WSt),
+    match Binary64.PyOS_double_to_string x 103 17 {} with
+    | some (ps, _) =>
+      (wFloatStr x).run s =
+        .ok ((), { s with out := s.out ++
+          ((Binary64.render ps).length % 256 :: (Binary64.render ps).map (· % 256)) })
+    | none => (wFloatStr x).run s = .error .noMemory
+
+theorem writerFloatStrBytes_proven : WriterFloatStrBytes := by
+  intro x s
+  cases hp : Binary64.PyOS_double_to_string x 103 17 {} with
+  | none => exact wFloatStr_noMemory x hp s
+  | some r =>
+    obtain ⟨ps, k⟩ := r
+    unfold wFloatStr floatStr
+    rw [hp]
+    have := (wByte_writes ((Binary64.render ps).length % 256)).seq (wString_writes_mod (Binary64.render ps))
+    simp only [wShortPString, pure_bind]
+    rw [this s]
+    simp [Nat.mod_mod]
+
 end PyLean.Pickle.Marshal
