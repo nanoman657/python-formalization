@@ -293,3 +293,9 @@ is the same condition the `[5,0]` counterexample violates), `2^27 ≤ S.top < 2^
 branches of the first estimate, and the extra subtraction. The Binary64 row `dtoa-quorem` is
 untouched and still `.open`. Item 6 is still not closed: `B2dSpec`, `RatioBound`, mode-2
 correctness, `FormatTextAccurate17` and `StrtodCorrectlyRounded` remain unproven.
+
+`B2dSpec` rung: also false as stated. `Pickle/Marshal/B2dGap.lean` proves
+`b2dSpec_wide_limbs_refuted : ¬ B2dSpec` with limbs `[0, 2^42, 1]`: a limb at or above `2^32` carries
+into the exponent field and `b2d` gives biased exponent 2047. A model-level gap (the model's limbs
+are `Nat`; C limbs are `ULong`), not a CPython bug. The corrected statement needs `Limbs32` on the
+top three limbs, plus a characterization of `hi0bits`; not yet proven. Item 6 is still not closed.
