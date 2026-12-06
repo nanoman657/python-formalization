@@ -163,3 +163,11 @@ the text with each character reduced modulo 256 (C stores `char`), for every flo
 with no hypothesis on the characters. This drops the `c < 256` hypothesis that `WriterFloats` carries.
 It does not prove the text is ASCII; `marshal-writer-float-str` (ASCII) stays open behind
 `marshal-dtoa-digits-ascii`, as above.
+
+Glue probe 2 (why it blows up): `_Py_dg_dtoa` is written with `have`s (`let_fun`) whose bound names
+(`u`, `ds`, `k0`, `k1`, ...) occur many times in the later body. `split at h` therefore cannot reach the
+outer `if`s (it picks the `(2 == 2)` test deep inside), and `dsimp only [letFun]` / `simp only [letFun]`
+zeta-reduce every `have`, which copies the bound expressions into each use and exceeds the step limit.
+A glue proof must avoid zeta-reducing the whole body: restate the function as a chain of small named
+`def`s (front: `u`, `d2b`, `k`; tail: the `bigPath` call) in the Pickle module, prove it equal to
+`_Py_dg_dtoa` by `rfl`, and case-split on those.
