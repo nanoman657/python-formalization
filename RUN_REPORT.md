@@ -216,3 +216,13 @@ computed `x / y` lies between `floor (a / b)` and `ceil (a / b)` and is finite, 
 of rounding. With `trunc_bracket` this gives `floor (a / b) <= L <= ceil (a / b)` for the digit
 `L = truncInt (u / ds)`. Left: the loop invariant (d) (`|u1| <= ds`, next `u = 10 * u1` exact, digits
 `<= 20`) assembled over `smallIntDigits`, then step (3), the starting bound from the estimate.
+
+### Item 2 status at budget exhaustion
+
+Item 2 (`w_float_str` ASCII, unconditional) is **not closed**. Everything except one fact is proven:
+the small-integer path of `_Py_dg_dtoa dd 2 17` (`be >= 0`, `k <= 14`) gives digits < 128
+(`SmallIntPathAscii`, still `.open`). `DtoaSmall.wip.txt` holds the in-progress digit-loop
+invariant `small_digits` (compiles up to one `sorry` in the `succ` case; kept out of `.lean` so the
+build and audit stay sorry-free). Remaining: finish `small_digits` (trunc_bracket, `|u1| <= 10^j`,
+`IV_mul` by 10, `bumpUp_lt`), prove the starting bound `u < 20*10^k` from `dK`, then close
+`SmallIntPathAscii`. Item 6 was not started.
