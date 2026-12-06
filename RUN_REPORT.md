@@ -180,3 +180,16 @@ special, zero and multiple-precision cases (via `dtoaBig_digits_lt`, `limbs32_d2
 `dSplit_s2_nonneg`) are closed. The one open fact is now the new entry `marshal-dtoa-smallint-ascii`
 (`SmallIntPathAscii`): the small-integer path (be >= 0, k <= 14) of `_Py_dg_dtoa dd 2 17` gives digits
 below 128. Item 2 is therefore reduced to that single floating-point statement; it is still open.
+
+Groundwork for `SmallIntPathAscii` (`lean/PyLean/Pickle/Marshal/DtoaMono.lean`, all proven, build
+3122 jobs): `ofRat_toRat_mono` (rounding to a double is monotone, from `ofRat_nearest`),
+`ofRat_le_rep` and `rep_le_ofRat` (rounding stays within a representable bound), and the exact value
+of the finite operations, `toRat_add_of_finite`, `toRat_mul_of_finite`, `toRat_div_of_finite`. These
+are the F64 plumbing the small-integer proof needs. Still to do for that proof, in order:
+(1) `Rep binary64 n` for integers below 2**53, to use `ofRat_exact` on `L * ds`, `u - L * ds` and
+`10 * u1`; (2) the digit loop `smallIntDigits`: with `ds = 10**j` (j <= 14) and `-10 * ds <= u <= 20 * ds`
+integer, every digit is at most 20 and the next `u` stays in the same range; (3) the starting bound
+`u < 20 * 10**k` from the estimate (`dK`): evaluate the estimate at mantissa 1 for each exponent below 50
+(`decide +kernel`) and use monotonicity in the mantissa, with the case `k = k1` or `k1 - 1`.
+Item 2 remains open: `marshal-writer-float-str`, `marshal-dtoa-digits-ascii`,
+`marshal-dtoa-smallint-ascii`. Budget at this point: $16 of $20.
