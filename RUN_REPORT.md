@@ -197,3 +197,13 @@ Item 2 remains open: `marshal-writer-float-str`, `marshal-dtoa-digits-ascii`,
 Step (1) of the list above is done: `rep_int` (`DtoaMono.lean`): every integer with absolute value
 below 2**53 is a double (`Rep binary64`), so `ofRat_exact` applies to `L * ds`, `u - L * ds` and
 `10 * u1`. Steps (2) and (3) remain; item 2 is still open.
+
+Digit-loop groundwork (`lean/PyLean/Pickle/Marshal/DtoaSmall.lean`, proven): `IV x n` (x finite, equal to
+the integer n, |n| < 2**53) with `abs_lt_overflow`, `IV_ofInt`, `IV_mul`, `IV_sub`: exact integer
+arithmetic on doubles. Next, for step (2): (a) `rat_le_div` / `rat_div_le` (F*b <= a gives F <= a/b, and
+the upper twin; sketched, with `Rat.div_mul_cancel` and `Rat.mul_lt_mul_of_pos_right`); (b)
+`trunc_bracket`: F <= p <= C for integers F, C gives F <= truncInt p <= C (`Rat.le_floor_iff`,
+`Rat.ceil_le_iff`, `Rat.le_ceil`, `Rat.floor_le`); (c) a division bracket `floor(a/b) <= div x y <= ceil(a/b)`
+from `ofRat_le_rep` / `rep_le_ofRat` (no error analysis needed, only monotonicity); (d) the loop invariant
+`|u1| <= ds`, `u' = 10 * u1`, digits `<= 48 + 20`. Then step (3). The person extended the budget by $10;
+the budget guard still showed the $20 cap when this was written ($18 spent).
