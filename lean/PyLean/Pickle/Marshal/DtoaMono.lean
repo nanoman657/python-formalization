@@ -68,4 +68,22 @@ theorem toRat_add_of_finite (x y : F64) (hx : x.isFinite = true) (hy : y.isFinit
   · rename_i hq; rw [hq, zero_toRat, ofRat_zero, zero_toRat]
   · rfl
 
+/-- An integer below `2 ^ 53` in absolute value is a double. -/
+theorem rep_int (n : Int) (h : n.natAbs < 2 ^ 53) : Rep binary64 (n : Rat) := by
+  refine ⟨n.natAbs, 0, ?_, by decide, ?_⟩
+  · exact h
+  · have hp : pw 0 = (1 : Rat) := by simp [pw]
+    rw [hp]
+    by_cases hn : 0 ≤ n
+    · left
+      rw [Rat.mul_one]
+      have : ((n.natAbs : Nat) : Int) = n := by omega
+      exact_mod_cast this.symm
+    · right
+      rw [Rat.mul_one]
+      have : ((n.natAbs : Nat) : Int) = -n := by omega
+      have h2 : (n : Int) = -((n.natAbs : Nat) : Int) := by omega
+      have h3 := congrArg (fun z : Int => (z : Rat)) h2
+      simpa [Rat.intCast_natCast] using h3
+
 end PyLean.Binary64

@@ -193,3 +193,7 @@ integer, every digit is at most 20 and the next `u` stays in the same range; (3)
 (`decide +kernel`) and use monotonicity in the mantissa, with the case `k = k1` or `k1 - 1`.
 Item 2 remains open: `marshal-writer-float-str`, `marshal-dtoa-digits-ascii`,
 `marshal-dtoa-smallint-ascii`. Budget at this point: $16 of $20.
+
+Step (1) of the list above is done: `rep_int` (`DtoaMono.lean`): every integer with absolute value
+below 2**53 is a double (`Rep binary64`), so `ofRat_exact` applies to `L * ds`, `u - L * ds` and
+`10 * u1`. Steps (2) and (3) remain; item 2 is still open.
