@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(lake build)",
+      "Bash(lake build *)",
+      "Bash(lake env lean *)",
+      "Bash(~/.elan/bin/lake *)",
+      "Bash(/root/.elan/bin/lake *)",
+      "Bash(export PATH=*)",
+      "Bash(python3 difftest/*)",
+      "Bash(python3.15 difftest/*)",
+      "Bash(* difftest/namespace_diff.py *)",
+      "Bash(* difftest/namespace_diff.py)"
+    ]
+  }
+}
