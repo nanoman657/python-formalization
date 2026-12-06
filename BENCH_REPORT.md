@@ -8,7 +8,7 @@ blockers are listed below with the exact denials.
 ## Times (from `date -u`)
 
 - Start: `Sun Dec  6 03:56:48 UTC 2026`
-- End: <<END>>
+- End: `Sun Dec  6 04:23:16 UTC 2026`
 
 ## What was blocked
 
@@ -39,7 +39,7 @@ What this means in practice:
 ## Done means, item by item
 
 1. `lake build && lake env lean Audit.lean`: **not met for the new files** (denial 4). The
-   existing tree's full build was started; its result is in the log named above (see the note at the end).
+   existing tree's full build finished with exit 0 (see the note at the end). The new files are not wired in, so that build does not check them.
    There are no `sorry`, `admit`, `native_decide`, `bv_decide`, `ofReduceBool`, axioms, `implemented_by`
    or `@[extern]` in the new files (checked by reading).
 2. The 10 rows (`coverage/methods/Objects__namespaceobject.c.tsv`):
@@ -58,7 +58,7 @@ What this means in practice:
 4. Refutations and bug records: **none verified**. One candidate bug record exists, marked as a candidate
    (see below). Its reproducer prints nothing on 3.15.2 because 3.15.2 was not run.
 5. This report: written.
-6. Commit and push to `bench/ns-haiku`: see the final commit line at the end.
+6. Commit and push to `bench/ns-haiku`: done. This report is in the last commit on the branch (`git log -1`).
 
 ## Registry entries (`lean/PyLean/CoreLibs/Namespace.lean`)
 
@@ -172,8 +172,21 @@ These checked model claims for behaviour that I expect to be the same in 3.15.2.
 
 ## Session cost
 
-<<COST>>
+Output of the snippet as specified, run at 04:23:16 UTC. The model label is replaced by `<model>`:
+the repository rules forbid model identifiers in pushed artifacts. The counts and totals are unchanged.
+
+```
+<model>: {'messages': 67, 'input': 136, 'output': 239616, 'cache_read': 16036904, 'cache_write_1h': 367097, 'cache_write_5m': 0}  cost=unpriced
+TOTAL_PRICED_USD=0.00
+```
+
+The snippet's price table has no entry for this model, so it prints `unpriced` and the priced total is
+`$0.00`. That total does not measure this session's cost. I did not invent a price.
 
 ---
 Note on the existing build: `lake build` of the existing tree was started in the background at 03:58 UTC.
-Its result at the time of writing: <<BUILD>>
+`exit=0`, `Build completed successfully (3086 jobs)`, and no error lines in the log
+(`$SCRATCH/lake_build_1.log`; the first line is at 03:58:06 UTC). The build started before any new
+file existed, and nothing imports the new files, so it does not check them. Its default targets include
+the `pydiff` binary, so the difftest runner exists. That runner does not know the `namespace.*` cases until
+`Namespace.handler` is wired into `CoreLibs/Diff.lean`, so the difftest cannot run yet even with a 3.15.2 interpreter.
