@@ -61,3 +61,60 @@ Axioms of every new theorem: propext, Classical.choice, Quot.sound only. No sorr
 - `.claude/bin/audit`: "4546 properties: 3856 proven, 594 refuted, 96 open, 0 failing".
 - Not run: `check_bugs` (no refutations added), `scripts/update_coverage.sh` (forbidden).
 - All reviews of these rows are by the same author as the proofs, so they are not independent.
+
+# Second package: the rest of Python/marshal.c, apart from the fuel proofs
+
+Requested by the user (relayed by the orchestrating session). Same branch. Files:
+`lean/PyLean/Pickle/Marshal/ReadFloatStr.lean`, `FloatAscii.lean`, `Entry.lean`; registry entries in
+`lean/PyLean/Pickle.lean`; inventory rows in `coverage/methods/Python__marshal.c.tsv`;
+`difftest/marshal_diff.py` and `lean/PyLean/Pickle/Marshal/Diff.lean` (new cases `marshal_pyload`,
+`marshal_pydump`, which call the C API through `ctypes.pythonapi`).
+`coverage/registry.tsv` was not regenerated.
+
+| # | Row | Status | Theorems | Build | Difftest |
+|---|-----|--------|----------|-------|----------|
+| 1 | r_float_str (:1127) | proven | `readerFloatStr_proven` (marshal-reader-float-str) | full `lake build` passes | seeds 11, 12 (below) |
+| 2 | w_float_str (:371) | **open**, proven conditionally | `writerFloatStr_of_digits` (marshal-writer-float-str, open); open fact `DtoaDigitsAscii` (marshal-dtoa-digits-ascii) | passes | same |
+| 3 | PyMarshal_ReadObjectFromString (:1907), PyMarshal_WriteObjectToString (:1986) | proven, rows now `modelled` | `readEntryPoint_proven`, `writeEntryPoint_proven` (marshal-read-entry, marshal-write-entry) | passes | `pyload` 4k and `pydump` 2k cases per seed agree |
+| 4 | read_object (:1786) | proven | `readObjectOutcomes_proven` (marshal-read-object) | passes | in the loads cases |
+| 5 | _PyMarshal_WriteObjectToString (:1929), marshal_dumps_impl (:2112) | proven (fuel not claimed) | `dumpsOutcomes_proven` (marshal-dumps-outcomes) | passes | in the dumps cases |
+| 6 | MarshalFloatStrRoundtrip, FormatTextAccurate17 | left `.open`, notes unchanged | none | n/a | n/a |
+
+Verification: `.claude/bin/lean-build` passes (3116 jobs). `.claude/bin/difftest marshal --cases 50000`:
+seed 11 49722/49722 agree (278 skipped), seed 12 49707/49707 agree. `.claude/bin/audit`:
+"4553 properties: 3861 proven, 594 refuted, 98 open, 0 failing". All new theorems compile with no
+`sorry`; I checked axioms only for the first package's theorems (`#print axioms`), not these.
+
+## What each statement pins, and what is not done
+
+1. `ReaderFloatStr`: EOF at the length byte, short text (message depends on bytes vs file), and the
+   outcome for a full text equal to `PyOS_string_to_double(text ++ [0])` (its ValueError or value);
+   parse failures for the empty text, `abc`, `0x1p3`, a leading and a trailing space are proven by
+   evaluation. On 3.15.2 a parse failure is `ValueError: could not convert string to float: '...'`,
+   which the model already raised. The `none` that the model maps to `modelFuel` is the Binary64
+   model's strtod fuel, not a C branch: I kept it (never a Python outcome) and documented it in the
+   statement. Embedded NUL (`1.5\x00zz` is 1.5) is covered by the difftest, not a theorem.
+2. **Not finished.** I proved that everything `format_float_short` adds itself (sign, `.`, `e`, zero
+   padding, exponent digits, inf/nan) is ASCII, through `dropDot` and `fmtExp`, and that
+   `WriterFloatStr` follows from `DtoaDigitsAscii`. The latter (every digit `_Py_dg_dtoa` returns is
+   ASCII) needs dtoa's digit invariants (each generated digit is below 10 on three paths) and is left
+   open as its own entry. So the review's request, to drop the hypothesis, is not met; the hypothesis
+   moved from the registry statement to a named open fact. The existing `marshal-writer-floats`
+   entry still credits the row with the `c < 256` hypothesis; I did not change it.
+3. `ReadEntryPoint` and `WriteEntryPoint`: the entry points equal `loads` / `dumps` with code allowed;
+   a `TYPE_CODE` byte is the 'disallowed' ValueError with `allow_code` false and is read on with it
+   true; a code object (object fields `None`) is refused with `allow_code` false and written as
+   `TYPE_CODE` with it true. The difftest heap has no code objects, so the code-allowed write is
+   proven, not difftested. Audit events are not modelled.
+4. `ReadObjectOutcomes`: empty data, the `TYPE_NULL` TypeError, and the depth check at both sides of
+   the boundary. The audit hook and the stderr diagnostic are not modelled.
+5. `DumpsOutcomes`: the exception for each error code, the inputs for unmarshallable and
+   code-not-allowed, the depth check as a single `w_object` step, and `dumps` of None, StopIteration,
+   Ellipsis, True, False, bytes and (version 2+) floats. The nested-too-deep error is not proven for a
+   real 2001-deep structure: that needs `dumpsFuel` sufficiency, which I left alone; the difftest
+   covers 1998-2001 nested lists. `SET_CHANGED_SIZE` can only come from an audit hook mutating the
+   set, so no model walk produces it; NOMEMORY has no real input here.
+6. Not attempted beyond what was there: both are research-sized (correct rounding of strtod and the
+   17-digit dtoa), and `DtoaDigitsAscii` is the same kind of fact.
+
+These reviews are the author's own, not independent.
