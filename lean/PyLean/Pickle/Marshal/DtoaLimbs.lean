@@ -659,4 +659,86 @@ theorem lshift_top_ge (b : Bigint) (k : Nat) (hb : Limbs32 b.x) (hn : TopNz b.x)
       rw [getLastD_append_ne _ _ hn.1]
       exact hbase (by omega)
 
+theorem topNz_S0 (s5 : Nat) :
+    let S0 := if 0 < s5 then pow5mult (i2b 1) s5 else i2b 1
+    TopNz S0.x ∧ S0.val ≠ 0 ∧ Limbs32 S0.x := by
+  intro S0
+  have h1 : TopNz (i2b 1).x := by simp [TopNz, i2b]
+  have h1v : (i2b 1).val ≠ 0 := by simp [Bigint.val, i2b, limbsVal]
+  have h1l : Limbs32 (i2b 1).x := by intro d hd; simp [i2b] at hd; subst hd; decide
+  by_cases hs : 0 < s5
+  · simp only [S0, hs, ↓reduceIte]
+    have := topNz_pow5mult (i2b 1) s5 h1 h1v
+    exact ⟨this.1, this.2, limbs32_pow5mult _ _ h1l⟩
+  · simp only [S0, hs, ↓reduceIte]
+    exact ⟨h1, h1v, h1l⟩
+
+theorem S1_top (s5 : Nat) (s23 : Int) (h : 0 ≤ s23) :
+    let S0 := if 0 < s5 then pow5mult (i2b 1) s5 else i2b 1
+    let i := dshift S0 s23
+    let s24 := s23 + i
+    2 ^ 26 ≤ (if 0 < s24 then lshift S0 s24.toNat else S0).top := by
+  intro S0 i s24
+  obtain ⟨hn, _, hl⟩ := topNz_S0 s5
+  have hd := dshiftSpec_proven S0 s23
+  have hmax : max s23 0 = s23 := by omega
+  rw [hmax] at hd
+  have hmod : (((s24.toNat : Nat) : Int) + 4 - (hi0bits S0.top : Int)) % 32 = 0 := by
+    have : ((s24.toNat : Nat) : Int) = s24 := by
+      have : 0 ≤ s24 := by simp only [s24, i]; have := Nat.zero_le (dshift S0 s23); omega
+      omega
+    rw [this]; simp only [s24, i]; omega
+  by_cases hp : 0 < s24
+  · simp only [hp, ↓reduceIte]
+    have := lshift_top_ge S0 s24.toNat hl hn hmod
+    omega
+  · simp only [hp, ↓reduceIte]
+    have := lshift_top_ge S0 0 hl hn (by
+      have h0 : s24 = 0 := by simp only [s24, i]; have := Nat.zero_le (dshift S0 s23); omega
+      rw [h0] at hmod; simpa using hmod)
+    have e : lshift S0 0 = S0 := by unfold lshift; simp
+    rw [e] at this; omega
+
+theorem limbs32_ite_multadd10 (c : Bool) (b2 : Bigint) (h : Limbs32 b2.x) :
+    Limbs32 (if c = true then multadd b2 10 0 else b2).x := by
+  split
+  · exact limbs32_multadd _ _ (by decide) h
+  · exact h
+
+theorem limbs32_ite_lshift (c : Prop) (inst : Decidable c) (b1 : Bigint) (k : Nat) (h : Limbs32 b1.x)
+    (h' : Limbs32 b1.x) : Limbs32 (@ite _ c inst (lshift b1 k) b1).x := by
+  split
+  · exact limbs32_lshift _ _ h
+  · exact h'
+
+theorem limbs32_ite_pair {β : Type} (c : Prop) (inst : Decidable c) (x y : Bigint × β)
+    (hx : Limbs32 x.1.x) (hy : Limbs32 y.1.x) : Limbs32 (@ite _ c inst x y).1.x := by
+  split
+  · exact hx
+  · exact hy
+
+theorem dtoaBig_digits_lt (u : F64) (mode : Nat) (b0 : Bigint) (be : Int) (bbits : Nat)
+    (denorm kc : Bool) (b20 s20 : Int) (b5 s5 : Nat) (k0 ilim0 ilim1 ndigits : Int)
+    (hmode : mode ≠ 0) (hmode3 : mode ≠ 3) (hb0 : Limbs32 b0.x) (hs20 : 0 ≤ s20) :
+    ∀ r, dtoaBig u mode b0 be bbits denorm kc b20 s20 b5 s5 k0 ilim0 ilim1 ndigits = some r →
+      ∀ d ∈ r.1, d < 116 := by
+  intro r hr
+  unfold dtoaBig at hr
+  have hl : (mode == 0) = false := by simpa using hmode
+  have h3 : (mode == 3) = false := by simpa using hmode3
+  simp only [hl, h3, Bool.false_and, Bool.and_false, Bool.false_eq_true, ↓reduceIte] at hr
+  refine fixedDigits_lt _ _ ?_ _ _ _ _ _ ?_ (by simp) r hr
+  · exact S1_top s5 _ (by split <;> omega)
+  · have hb1 : Limbs32 (if 0 < b5 then (pow5mult b0 b5, i2b 1) else (b0, i2b 1)).fst.x := by
+      split
+      · exact limbs32_pow5mult _ _ hb0
+      · exact hb0
+    have hb2 : ∀ (c : Prop) (inst : Decidable c) (k : Nat),
+        Limbs32 (@ite _ c inst (lshift (if 0 < b5 then (pow5mult b0 b5, i2b 1) else (b0, i2b 1)).fst k)
+          (if 0 < b5 then (pow5mult b0 b5, i2b 1) else (b0, i2b 1)).fst).x :=
+      fun c inst k => limbs32_ite_lshift c inst _ k hb1 hb1
+    refine limbs32_ite_pair _ _ _ _ ?_ ?_
+    · exact limbs32_multadd _ _ (by decide) (hb2 _ _ _)
+    · exact hb2 _ _ _
+
 end PyLean.Binary64
