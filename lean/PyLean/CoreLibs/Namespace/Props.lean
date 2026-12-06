@@ -4,10 +4,10 @@ import PyLean.CoreLibs.Namespace.Model
 Properties of the `namespace_*` functions of CPython 3.15.2 (`Objects/namespaceobject.c`),
 proven about `PyLean.CoreLibs.Namespace.Model`.
 
-No property here is registered as proven. AGENTS.md asks for the differential test to agree
-with CPython 3.15.2 before a property is stated, and no 3.15.2 interpreter could be built in
-the session that wrote this file (see `BENCH_REPORT.md`). The registry in
-`PyLean/CoreLibs/Namespace.lean` therefore keeps these entries `open`.
+Every theorem here compiles. The registry in `PyLean/CoreLibs/Namespace.lean` registers a
+property as `proven` (or `refuted`) only when the differential test `difftest/namespace_diff.py`
+agrees with CPython 3.15.2 on 50,000 cases for each of seeds 1, 2 and 3, as AGENTS.md requires.
+The definitional statements at the end stay open: they are trivial in the model.
 -/
 
 namespace PyLean.CoreLibs.Namespace
@@ -74,8 +74,8 @@ theorem replaceKeywordNamesAccepted_proven : ReplaceKeywordNamesAccepted := by
 /-- Candidate defect, method against method: `SimpleNamespace(**k)` (namespace_init, line 75)
 and `ns.__replace__(**k)` (namespace_replace, line 253) are expected to accept the same keyword
 dicts. They do not in the model: a `str`-only check is applied by `__init__` and not by
-`__replace__`. Expressed for an empty namespace with a `Nat`-valued dict. A refutation needs a
-reproducer that prints `REPRODUCED` on CPython 3.15.2, which was not run. -/
+`__replace__`. Expressed for an empty namespace with a `Nat`-valued dict. The reproducer in
+`bugs/namespace-replace-keyword-check.yaml` prints `REPRODUCED` on CPython 3.15.2. -/
 def InitAndReplaceAcceptSameKeywords : Prop :=
   ∀ (V : Type) (name : String) (k : Dict V),
     (init name [] 0 (.ok []) (some k)).2 = .ok () ↔
@@ -111,7 +111,7 @@ theorem nonNamespaceNotImplemented_proven : NonNamespaceNotImplemented := by
   intro V dictCmp op x
   constructor <;> cases op <;> simp [richCompare]
 
-/-! ### `namespace_repr` (statement only; no proof yet) -/
+/-! ### `namespace_repr` -/
 
 /-- Only `str` keys with a positive length are shown (line 125). Appending an entry whose key is
 not shown leaves the repr unchanged, whatever its value is. -/
@@ -119,6 +119,18 @@ def ReprHidesUnshownKeys : Prop :=
   ∀ (V : Type) (rv : V → Py String) (name : String) (d : Dict V) (k : Key) (v : V),
     ((∃ r, k = .other r) ∨ k = .str "") →
     reprNs name rv (d ++ [(k, v)]) = reprNs name rv d
+
+theorem reprHidesUnshownKeys_proven : ReprHidesUnshownKeys := by
+  intro V rv name d k v hk
+  have hx : reprItem rv (k, v) = .ok none := by
+    rcases hk with ⟨r, rfl⟩ | rfl
+    · simp [reprItem]
+    · simp [reprItem]
+  simp only [reprNs, List.mapM_append, List.mapM_cons, List.mapM_nil, hx]
+  generalize List.mapM (reprItem rv) d = M
+  cases M with
+  | error e => rfl
+  | ok as => exact congrArg Except.ok (by simp [List.append_nil])
 
 /-! ### `namespace_new`, `_PyNamespace_New`, `namespace_reduce` (definitional; not yet proven) -/
 

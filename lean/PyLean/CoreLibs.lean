@@ -9,6 +9,7 @@ import PyLean.CoreLibs.Misc
 import PyLean.CoreLibs.CalStat
 import PyLean.CoreLibs.Rand
 import PyLean.CoreLibs.Warn
+import PyLean.CoreLibs.Namespace
 
 /-!
 Core libraries, CPython 3.15.2. One area per group of source files:
@@ -36,6 +37,7 @@ def entries : List Entry :=
   Misc.entries ++
   CalStat.entries ++
   Rand.entries ++
-  Warn.entries
+  Warn.entries ++
+  Namespace.entries
 
 end PyLean.CoreLibs

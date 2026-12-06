@@ -1,11 +1,11 @@
 file	line	endline	name	signature	status	entry	note
 Objects/namespaceobject.c	28	43	namespace_new	namespace_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		
-Objects/namespaceobject.c	47	79	namespace_init	namespace_init(PyObject *op, PyObject *args, PyObject *kwds)	todo		
+Objects/namespaceobject.c	47	79	namespace_init	namespace_init(PyObject *op, PyObject *args, PyObject *kwds)	modelled	namespace-init-arity,namespace-init-conversion,namespace-init-keys-positional,namespace-init-keyword-after-positional,namespace-init-replace-disagree	
 Objects/namespaceobject.c	83	89	namespace_dealloc	namespace_dealloc(PyObject *op)	excluded		no-behaviour: tp_dealloc only untracks the object from the GC and drops ns_dict, with no finalization model (AGENTS.md GC policy)
-Objects/namespaceobject.c	93	174	namespace_repr	namespace_repr(PyObject *ns)	todo		
+Objects/namespaceobject.c	93	174	namespace_repr	namespace_repr(PyObject *ns)	modelled	namespace-repr-hides-keys	
 Objects/namespaceobject.c	178	183	namespace_traverse	namespace_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal (Py_VISIT of ns_dict), a stated scope limit with no heap model (AGENTS.md GC policy)
 Objects/namespaceobject.c	187	192	namespace_clear	namespace_clear(PyObject *op)	excluded		no-behaviour: tp_clear only drops ns_dict, with no finalization model (AGENTS.md GC policy)
-Objects/namespaceobject.c	196	207	namespace_richcompare	namespace_richcompare(PyObject *self, PyObject *other, int op)	todo		changed-in-3.15:
+Objects/namespaceobject.c	196	207	namespace_richcompare	namespace_richcompare(PyObject *self, PyObject *other, int op)	modelled	namespace-richcompare-ordering,namespace-richcompare-non-namespace	
 Objects/namespaceobject.c	213	224	namespace_reduce	namespace_reduce(PyObject *op, PyObject *Py_UNUSED(ignored))	todo		
-Objects/namespaceobject.c	228	259	namespace_replace	namespace_replace(PyObject *self, PyObject *args, PyObject *kwargs)	todo		
+Objects/namespaceobject.c	228	259	namespace_replace	namespace_replace(PyObject *self, PyObject *args, PyObject *kwargs)	modelled	namespace-replace-keys-accepted,namespace-init-replace-disagree	
 Objects/namespaceobject.c	322	336	_PyNamespace_New	_PyNamespace_New(PyObject *kwds)	todo		

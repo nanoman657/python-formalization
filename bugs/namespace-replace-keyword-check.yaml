@@ -5,7 +5,7 @@ kind: twin-mismatch
 module: namespace
 files: [Objects/namespaceobject.c]
 functions: ["namespace_init", "namespace_replace"]
-status: CANDIDATE, NOT REPRODUCED ON CPython 3.15.2 (see observed)
+status: REPRODUCED on CPython 3.15.2 (see observed); CPython main not run
 summary: |
   SimpleNamespace(**k) rejects a keyword name that is not a str: namespace_init validates the
   keyword dict with PyArg_ValidateKeywordArguments (Objects/namespaceobject.c:75) and raises
@@ -39,15 +39,16 @@ expected: |
   __replace__ with the same TypeError "keywords must be strings" that __init__ raises, or it is
   accepted by both.
 observed: |
-  Sandbox CPython 3.13.18 (the only interpreter available in this session, not 3.15.2):
-  S(**{1: 2}) raises TypeError "keywords must be strings"; S(a=1).__replace__(**{1: 2}) returns a
-  namespace whose __dict__ is {'a': 1, 1: 2}. So ctor_rejects is True and replace_accepts is True,
-  and the reproducer's last line would print REPRODUCED on 3.13.18.
-  python3 3.15.2: NOT RUN. A 3.15.2 build was attempted from the source tarball; the sandbox's
-  permission check blocked the configure step, so no 3.15.2 interpreter exists in this session.
-  The 3.15.2 source (Objects/namespaceobject.c:75 and :246-257) has the same asymmetry, which is
-  why the record stays a candidate. Its 3.15.2 status needs the reproducer run on 3.15.2.
-  main (python.exe): NOT RUN.
+  python3 3.15.2 (built from the 3.15.2 source tarball in this session, marshal version 6):
+  "ctor rejects non-str keyword: True ; __replace__ keeps it: True", then
+  "REPRODUCED namespace-replace-keyword-check". So S(**{1: 2}) raises TypeError "keywords
+  must be strings", and S(a=1).__replace__(**{1: 2}) returns a namespace whose __dict__ holds
+  the key 1 with value 2.
+  The sandbox CPython 3.13.18 gave the same result earlier, which is an observation about an older
+  release, not the target.
+  Slot probes on 3.15.2 (ns.__lt__ and ns.__ne__ with non-namespace operands): NotImplemented, as
+  the model says.
+  main (python.exe): NOT RUN. No main interpreter is in this checkout (vendor/ is not in git).
 promised_by: |
   Objects/namespaceobject.c:265-267, the __replace__ docstring ("new values for the specified
   attributes"), and the matching keyword validation in namespace_init (Objects/namespaceobject.c:75).
@@ -69,4 +70,5 @@ duplicates:
 lean:
   property: PyLean.CoreLibs.Namespace.InitAndReplaceAcceptSameKeywords
   refutation: PyLean.CoreLibs.Namespace.initAndReplaceAcceptSameKeywords_refuted
-  status: written in lean/PyLean/CoreLibs/Namespace/Props.lean; not compiled in this session
+  registry: namespace-init-replace-disagree (status refuted)
+  status: compiled (lake build and lake env lean Audit.lean pass in this session)

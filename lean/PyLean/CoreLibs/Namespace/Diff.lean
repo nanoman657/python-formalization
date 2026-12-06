@@ -4,7 +4,8 @@ import PyLean.CoreLibs.Namespace.Props
 /-! Differential-testing handler for `corelibs` cases with `"fn": "namespace.<op>"`
 (`difftest/namespace_diff.py` generates them; the encodings are described there).
 
-Not wired into `PyLean/CoreLibs/Diff.lean` yet, and not compiled: see `BENCH_REPORT.md`. -/
+Wired into `PyLean/CoreLibs/Diff.lean`, compiled, and checked against CPython 3.15.2 by the
+differential test. -/
 
 namespace PyLean.CoreLibs.Namespace
 
@@ -175,7 +176,7 @@ def runReduce (j : Json) : Except String Json := do
   let name ← getStr j "name"
   let ns ← parseDict (← field j "ns")
   let (c, args, d) := reduce name ns
-  return Json.arr #[toJson c, Json.arr (args.map fun _ => Json.null).toArray, encDict d]
+  return Json.mkObj [("ok", Json.arr #[toJson c, Json.arr (args.map fun _ => Json.null).toArray, encDict d])]
 
 def run (fn : String) (j : Json) : Except String Json :=
   match fn with

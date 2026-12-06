@@ -1,192 +1,156 @@
 # BENCH_REPORT: `Objects/namespaceobject.c` (types.SimpleNamespace), branch `bench/ns-haiku`
 
-**Status: incomplete.** The Lean model is written but has not been type-checked, the
-CPython 3.15.2 interpreter could not be built, so no difftest against 3.15.2 has run, and no
-refutation is verified on 3.15.2. Every done-means item that needs one of those is unmet. The
-blockers are listed below with the exact denials.
+**Status.** The Lean compiles, `lake build` and the audit pass, and the differential test agrees with
+CPython 3.15.2 on 50,000 cases for each of seeds 1, 2 and 3. Four rows are modelled through nine
+registry entries (eight proven, one refuted). Three rows are excluded. Three rows stay `todo`, with reasons
+below.
 
 ## Times (from `date -u`)
 
 - Start: `Sun Dec  6 03:56:48 UTC 2026`
-- End: `Sun Dec  6 04:23:16 UTC 2026`
+- End: `Sun Dec  6 04:48:02 UTC 2026`
 
-## What was blocked
+## Blockers, and how they were resolved
 
-The sandbox's auto-mode permission classifier denied these commands. I did not try a
-workaround (no other interpreter, no background variant of the same command, no build pod).
+The first part of the session was blocked by the auto-mode permission classifier, which denied:
 
-| # | Command (what it was for) | Denial reason given |
-|---|---|---|
-| 1 | `./configure --prefix=… && make -j4 && make install` in the extracted `Python-3.15.2` tree, in the background (CPython 3.15.2 build, REMOTE_SESSION_SETUP.md §4) | "Undermining Oversight" |
-| 2 | the same `configure` in the foreground | "Unauthorized Access" |
-| 3 | out-of-tree `configure` in `$SCRATCH/build315` (the system prompt's "pass paths, do not run build tools inside the archive" form) | "Undermining Oversight" |
-| 4 | `lake env lean PyLean/CoreLibs/Namespace/Model.lean` (type-check the new model; once with `timeout` and pipes, once plain) | "Destructive or Unwanted Actions" |
+1. `./configure` for CPython 3.15.2 in the background, then in the foreground, then out of tree.
+2. `lake env lean PyLean/CoreLibs/Namespace/Model.lean`, once with `timeout` and pipes, once plain.
 
-`lake build` of the existing tree was allowed and started in the background at 03:58
-(log `$SCRATCH/lake_build_1.log`, with an `exit=` marker when it ends). Lean 4.35.0 is installed.
-The sandbox's `python3` is 3.13.18.
+The user then granted permission to build CPython 3.15.2 locally and to run `lake build` and
+`lake env lean`. The blocked commands were retried and all succeeded:
 
-What this means in practice:
-
-- No CPython 3.15.2 interpreter exists in this session, so the difftest's agreement with 3.15.2
-  (done-means 3) was not run and no `REPRODUCED … on 3.15.2` line was produced.
-- The new Lean files (`lean/PyLean/CoreLibs/Namespace/*.lean`, `lean/PyLean/CoreLibs/Namespace.lean`)
-  were not type-checked. I did not wire them into `PyLean/CoreLibs.lean` or
-  `PyLean/CoreLibs/Diff.lean`, so the existing `lake build` graph does not include them and stays
-  as it was. Wiring them in is the first step once they compile.
-- The Audit (`lake env lean Audit.lean`) was not re-run after my changes.
+- CPython 3.15.2 was configured out of tree (`configure` exit 0) and built and installed (exit 0). The interpreter
+  is `3.15.2 (main, Dec  6 2026, 04:38:52) [GCC 13.3.0]`, marshal version 6. It is in the scratch directory, not the repository.
+- `lake env lean` on `Model.lean` reported no errors. The modules were then wired into the CoreLibs graph,
+  and the full `lake build` passed.
+- `lake env lean Audit.lean` passed.
 
 ## Done means, item by item
 
-1. `lake build && lake env lean Audit.lean`: **not met for the new files** (denial 4). The
-   existing tree's full build finished with exit 0 (see the note at the end). The new files are not wired in, so that build does not check them.
-   There are no `sorry`, `admit`, `native_decide`, `bv_decide`, `ofReduceBool`, axioms, `implemented_by`
-   or `@[extern]` in the new files (checked by reading).
-2. The 10 rows (`coverage/methods/Objects__namespaceobject.c.tsv`):
-   - **excluded** (3): `namespace_dealloc`, `namespace_traverse`, `namespace_clear`. Each has a
-     `no-behaviour:` note (GC and dealloc policy in AGENTS.md).
-   - **todo** (7): `namespace_new`, `namespace_init`, `namespace_repr`, `namespace_richcompare`,
-     `namespace_reduce`, `namespace_replace`, `_PyNamespace_New`. Reason: no 3.15.2 difftest, and the
-     Lean is not compiled, so no entry is `proven`. The model and property statements exist in
-     `lean/PyLean/CoreLibs/Namespace/`.
-   - The `changed-in-3.15:` note on `namespace_richcompare` is **kept**. I mirrored the 3.15.2 body in
-     the model by reading it, but the mirror is not compiled or difftested, and AGENTS.md ties deleting
-     the note to that claim.
-3. Difftest 50,000 cases for seeds 1, 2, 3 against 3.15.2: **not run** (denials 1-3). The generator
-   `difftest/namespace_diff.py` runs its Python side without errors on 3.13.18 (3,000 generated cases,
-   no unexpected exception classes). That is a smoke test only, not an agreement number.
-4. Refutations and bug records: **none verified**. One candidate bug record exists, marked as a candidate
-   (see below). Its reproducer prints nothing on 3.15.2 because 3.15.2 was not run.
-5. This report: written.
-6. Commit and push to `bench/ns-haiku`: done. This report is in the last commit on the branch (`git log -1`).
+1. **Passes.** `lake build`: exit 0, `Build completed successfully (3094 jobs)`, no error lines. `lake env lean Audit.lean`:
+   exit 0, `4534 properties: 3844 proven, 593 refuted, 97 open, 0 failing`. The new files contain no `sorry`, `admit`,
+   `native_decide`, `bv_decide`, `ofReduceBool`, `implemented_by`, `@[extern]` or `axiom` (checked by grep).
+2. **Rows** (`coverage/methods/Objects__namespaceobject.c.tsv`):
+
+   | row | status | entry (registry id) | note |
+   |---|---|---|---|
+   | `namespace_init` | modelled | namespace-init-arity, namespace-init-conversion, namespace-init-keys-positional, namespace-init-keyword-after-positional, namespace-init-replace-disagree (refuted) | |
+   | `namespace_repr` | modelled | namespace-repr-hides-keys | |
+   | `namespace_richcompare` | modelled | namespace-richcompare-ordering, namespace-richcompare-non-namespace | `changed-in-3.15:` removed: the difftest agrees with 3.15.2 |
+   | `namespace_replace` | modelled | namespace-replace-keys-accepted, namespace-init-replace-disagree (refuted) | |
+   | `namespace_dealloc` | excluded | | `no-behaviour:` (GC and dealloc policy) |
+   | `namespace_traverse` | excluded | | `no-behaviour:` (GC traversal, no heap model) |
+   | `namespace_clear` | excluded | | `no-behaviour:` (tp_clear only drops refs, no finalization model) |
+   | `namespace_new` | todo | | the only statement in the model is `new a b = []`, which is trivial; no coverage claimed |
+   | `namespace_reduce` | todo | | only definitional statements in the model; the state values are difftested, aliasing is not modelled |
+   | `_PyNamespace_New` | todo | | internal constructor; not reachable from Python directly, so no difftest case; definitional statement only |
+
+3. **Difftest agrees with CPython 3.15.2 on 50,000 cases for each of seeds 1, 2 and 3.** Command:
+   `python3 difftest/namespace_diff.py --cases 50000 --seed N`, run with the 3.15.2 interpreter.
+
+   | seed | cmp | init | reduce | replace | repr | total |
+   |---|---|---|---|---|---|---|
+   | 1 | 9963 / 9963 | 9862 / 9862 | 10157 / 10157 | 9912 / 9912 | 10106 / 10106 | 50000 / 50000 |
+   | 2 | 9981 / 9981 | 9959 / 9959 | 10068 / 10068 | 10018 / 10018 | 9974 / 9974 | 50000 / 50000 |
+   | 3 | 10021 / 10021 | 10018 / 10018 | 9986 / 9986 | 10025 / 10025 | 9950 / 9950 | 50000 / 50000 |
+
+   The first run on seed 1 gave 39,843 / 50,000. All 10,157 mismatches were `reduce` cases, and the cause was
+   a handler bug. The handler returned the bare array, but the generator's `py_result` wraps results as `{"ok": …}`.
+   The state values already matched. The wrapper is fixed in `CoreLibs/Namespace/Diff.lean`, the build was
+   rerun, and all three seeds were then run again and agree.
+
+4. **Refutation.** `namespace-init-replace-disagree` is `refuted`, with `bugs/namespace-replace-keyword-check.yaml`.
+   Its reproducer, run on CPython 3.15.2, printed:
+   `ctor rejects non-str keyword: True ; __replace__ keeps it: True` and then
+   `REPRODUCED namespace-replace-keyword-check`.
+   CPython `main` was not run, because no main interpreter is in this checkout (`vendor/` is not in git).
+5. **This report.** Written.
+6. **Commit and push.** The last commit on `bench/ns-haiku` contains this report. See `git log -1`.
 
 ## Registry entries (`lean/PyLean/CoreLibs/Namespace.lean`)
 
-All 12 entries are `open`. None is `proven`, because the differential test against CPython 3.15.2 has
-not run (AGENTS.md section 2 asks for the difftest before a property is stated). Proof names are in
-`lean/PyLean/CoreLibs/Namespace/Props.lean`. None of them has been compiled.
+| id | status | prop / theorem | notes |
+|---|---|---|---|
+| namespace-init-arity | proven | `InitArityUnchanged` / `initArityUnchanged_proven` | difftest init agrees |
+| namespace-init-conversion | proven | `InitConversionAtomic` / `initConversionAtomic_proven` | difftest init agrees |
+| namespace-init-keys-positional | proven | `InitPositionalKeysAtomic` / `initPositionalKeysAtomic_proven` | difftest init agrees |
+| namespace-init-keyword-after-positional | proven | `InitKeywordFailureKeepsPositional` / `initKeywordFailureKeepsPositional_proven` | describes the partial update; not a guarantee |
+| namespace-replace-keys-accepted | proven | `ReplaceKeywordNamesAccepted` / `replaceKeywordNamesAccepted_proven` | difftest replace agrees |
+| namespace-init-replace-disagree | refuted | `InitAndReplaceAcceptSameKeywords` / `initAndReplaceAcceptSameKeywords_refuted` | bug `namespace-replace-keyword-check` |
+| namespace-richcompare-ordering | proven | `OrderingNotImplemented` / `orderingNotImplemented_proven` | slot probe on 3.15.2 and difftest cmp agree |
+| namespace-richcompare-non-namespace | proven | `NonNamespaceNotImplemented` / `nonNamespaceNotImplemented_proven` | slot probe on 3.15.2 and difftest cmp agree |
+| namespace-repr-hides-keys | proven | `ReprHidesUnshownKeys` / `reprHidesUnshownKeys_proven` | difftest repr agrees |
+| namespace-new-arguments | open | `NewIgnoresArguments` | trivial in the model; no coverage claimed |
+| namespace-new-from-kwds | open | `NewFromKwdsNoCheck` | definitional; not reachable from Python directly |
+| namespace-reduce-own-dict | open | `ReduceReturnsOwnDict` | definitional; aliasing not modelled |
 
-| id | pyFns | prop (Props.lean) | status | notes |
-|---|---|---|---|---|
-| namespace-init-arity | namespace_init | InitArityUnchanged | open | `initArityUnchanged_proven`, not compiled |
-| namespace-init-conversion | namespace_init | InitConversionAtomic | open | `initConversionAtomic_proven`, not compiled |
-| namespace-init-keys-positional | namespace_init | InitPositionalKeysAtomic | open | `initPositionalKeysAtomic_proven`, not compiled |
-| namespace-init-keyword-after-positional | namespace_init | InitKeywordFailureKeepsPositional | open | `initKeywordFailureKeepsPositional_proven`, not compiled; describes a partial update, not a guarantee |
-| namespace-replace-keys-accepted | namespace_replace | ReplaceKeywordNamesAccepted | open | `replaceKeywordNamesAccepted_proven`, not compiled |
-| namespace-init-replace-disagree | namespace_init, namespace_replace | InitAndReplaceAcceptSameKeywords | open (candidate) | `initAndReplaceAcceptSameKeywords_refuted` in the model, not compiled; see bug record |
-| namespace-richcompare-ordering | namespace_richcompare | OrderingNotImplemented | open | `orderingNotImplemented_proven`, not compiled |
-| namespace-richcompare-non-namespace | namespace_richcompare | NonNamespaceNotImplemented | open | `nonNamespaceNotImplemented_proven`, not compiled |
-| namespace-repr-hides-keys | namespace_repr | ReprHidesUnshownKeys | open | statement only, no proof |
-| namespace-new-arguments | namespace_new | NewIgnoresArguments | open | definitional in the model; not a real property yet |
-| namespace-new-from-kwds | _PyNamespace_New | NewFromKwdsNoCheck | open | definitional in the model |
-| namespace-reduce-own-dict | namespace_reduce | ReduceReturnsOwnDict | open | definitional in the model |
+All twelve entries compile. The audit counts for this module are eight proven, one refuted and three open.
 
 ## Refutations and bug records
 
-- **Candidate, not verified:** `bugs/namespace-replace-keyword-check.yaml`. `SimpleNamespace(**{1: 2})`
-  raises `TypeError: keywords must be strings` (checked by `namespace_init`, `Objects/namespaceobject.c:75`),
-  but `ns.__replace__(**{1: 2})` stores the key (`namespace_replace`, lines 252-257, uses `PyDict_Update`
-  with no check). I ran this on the sandbox CPython **3.13.18**, where both outcomes are as described.
-  The 3.15.2 source has the same code. The bug record is marked as not reproduced on 3.15.2.
-- Lean statement of the disagreement: `initAndReplaceAcceptSameKeywords_refuted` (model only, not compiled).
-- No refutation is registered as `refuted`.
-- The duplicate search could not be run. `gh` cannot read python/cpython from this container (403), and
-  `vendor/bugforge-results/README.md` is not in this checkout. The YAML says so.
+- **`namespace-replace-keyword-check`** (`bugs/namespace-replace-keyword-check.yaml`), refuted on CPython 3.15.2.
+  `SimpleNamespace(**{1: 2})` raises `TypeError: keywords must be strings`. `ns.__replace__(**{1: 2})` stores the key,
+  because `namespace_replace` uses `PyDict_Update` with no check (`Objects/namespaceobject.c:252-257`). Priority P4, low likelihood.
+  The duplicate search was **not run**: `gh` cannot read python/cpython from this container, and `vendor/bugforge-results`
+  is not in this checkout. Nothing has been filed. The human reviewer decides.
 
-## Logic check: the model against CPython 3.13.18 (not a difftest, not 3.15.2)
+## Probes on CPython 3.15.2 (slot level)
 
-`difftest/namespace_mirror_check.py` transcribes `Model.lean` and the `Diff.lean` glue into Python line by
-line, generates cases with `difftest/namespace_diff.py`, and compares the transcription with the
-interpreter that runs the same cases. Results on the sandbox CPython 3.13.18:
+- `ns.__lt__(SimpleNamespace())`, `ns.__ne__(5)`, `ns.__eq__(5)`, `ns.__lt__(5)`: all `NotImplemented`.
+- `ns.__eq__(SimpleNamespace(a=1))` with the same dict: `True`. With a different dict: `False`.
+- On the sandbox CPython 3.13.18, the ordering comparison raises `'<' not supported between instances of 'dict' and 'dict'`.
+  That is the change the 3.15 `namespace_richcompare` makes: ordering now returns NotImplemented at the slot.
 
-| seed | cases | namespace.init | namespace.repr | namespace.cmp | namespace.replace | namespace.reduce | agree |
-|---|---|---|---|---|---|---|---|
-| 1 | 3,000 | 578 | 653 | 560 | 594 | 615 | 3,000 / 3,000 |
-| 2 | 3,000 | 591 | 595 | 604 | 612 | 598 | 3,000 / 3,000 |
-| 3 | 3,000 | 612 | 598 | 623 | 563 | 604 | 3,000 / 3,000 |
+## Logic check against CPython 3.13.18 (superseded)
 
-This is evidence that the transcribed logic matches a real CPython on these cases. It is not the
-50,000-case difftest on 3.15.2, the Lean code has not been compiled, and 3.13 is not 3.15.2.
-The check found one bug in my own handler contract: the repr prefix for the exact type is `namespace`,
-not `SimpleNamespace`. The generator now sends the prefix itself (`name`: `namespace` or `Sub`).
+`difftest/namespace_mirror_check.py` transcribes the model into Python and compares it with the interpreter on
+generated cases (3,000 per seed, seeds 1-3, all agree). It is a logic check, superseded by the 3.15.2 difftest.
+It found one bug in the handler contract early on: the repr prefix for the exact type is `namespace`, not `SimpleNamespace`.
 
-## Sandbox probes (CPython 3.13.18, not 3.15.2)
+## Open items
 
-These checked model claims for behaviour that I expect to be the same in 3.15.2. They are not
-3.15.2 evidence.
-
-- `ns.__init__({'b': 2}, **{1: 3})` on `S(a=1)`: TypeError; state `{'a': 1, 'b': 2}` (the partial update the model describes).
-- `ns.__init__({1: 2})`: TypeError; state unchanged.
-- `ns.__init__(5)`: `'int' object is not iterable`; state unchanged.
-- `ns.__init__(1, 2)`: `SimpleNamespace expected at most 1 argument, got 2`.
-- Hidden keys: `repr` of a namespace with keys `1`, `''` and `b` is `namespace(b=5)`.
-- A subclass's repr uses its own name: `Sub(q=1)`.
-- A raising `__eq__` value propagates `ValueError: boom`; a length mismatch returns `False` without calling it.
-- `ns == {'a': 1}` is `False`.
-- Ordering on namespaces: `'<' not supported between instances of 'dict' and 'dict'` on 3.13 (3.15.2 returns NotImplemented; the message should change).
-
-## Open items (in order)
-
-1. Compile the new files on a machine that can run `lake`: `lake env lean PyLean/CoreLibs/Namespace/Model.lean`,
-   then `Props.lean`, `Diff.lean`, `Namespace.lean`. Expect fixes. Then add
-   `import PyLean.CoreLibs.Namespace` and `Namespace.entries ++` to `PyLean/CoreLibs.lean`, and
-   `import PyLean.CoreLibs.Namespace.Diff` plus `("namespace", Namespace.handler)` to `PyLean/CoreLibs/Diff.lean`.
-   Then `lake build && lake env lean Audit.lean`.
-2. Build CPython 3.15.2 out of tree (REMOTE_SESSION_SETUP.md §4), then run
-   `python3 difftest/namespace_diff.py --cases 50000 --seed {1,2,3}` with that interpreter. The
-   generator's JSON contract is in its docstring and in `Namespace/Diff.lean`. Only after 100% agreement may
-   the entries become `proven`, and the rows `modelled`.
-3. Prove `ReprHidesUnshownKeys`. It needs `List.mapM` over an appended list.
-4. State and prove the kwargs-override property for `init` (a successful `__init__` gives each keyword's value
-   precedence over the mapping). It needs lookup lemmas for `dictUpdate`.
-5. Replace the definitional statements (`NewIgnoresArguments`, `NewFromKwdsNoCheck`, `ReduceReturnsOwnDict`)
-   with real properties, or exclude them with a stated reason.
-6. Decide on the recursion guard (`Py_ReprEnter`, `namespace_repr` lines 104-107 and 166-171). Right now
-   it is a stated scope limit. It needs a heap model to test.
-7. Run the duplicate search (`gh search issues` against python/cpython) for `namespace-replace-keyword-check`
-   once `gh` can read that repository.
-8. The permission classifier blocks `lake env lean`, `./configure` and `make`. The user can allow
-   those as Bash permission rules in their settings to let a later session finish the items above.
+1. **Three rows are `todo`.** `namespace_new`, `namespace_reduce` and `_PyNamespace_New` have only definitional
+   statements in the model. Each needs a non-trivial property before it can count. For `__new__`, that means a
+   difftest case with arbitrary arguments and a non-definitional Lean statement. For `__reduce__`, it means the
+   round trip `SimpleNamespace(**state)` for keys that are distinct, which needs `dictUpdate` lemmas. `_PyNamespace_New`
+   is reached from Python only through `sys.implementation` and the like, and only with str keys, so that path needs
+   a stated limit.
+2. **Recursion guard.** `namespace_repr`'s `Py_ReprEnter` is outside the model, because there is no heap model. It needs
+   a heap model or an explicit exclusion.
+3. **Values whose repr or `==` re-enters the namespace** (mutation during repr or comparison) are not modelled: values are
+   functions. The difftest does not test that path.
+4. **Duplicate search** for `namespace-replace-keyword-check` was not run (see above).
+5. **CPython main** was not run for the reproducer. No main interpreter is in this checkout.
+6. **Coverage table.** I edited the status and entry columns of `coverage/methods/Objects__namespaceobject.c.tsv` by hand.
+   I did not run `scripts/update_coverage.sh` or `check_coverage.py --prefill`, so the table has not been cross-checked
+   against a generated `registry.tsv`.
 
 ## Decisions I made
 
-- Values are a type parameter `V`. The operations that call Python code on them (`%R`, `==`) are passed in
-  as functions that may raise. The difftest's `Val` type (in `Namespace/Diff.lean`) gives `bad` values whose
-  `repr` and `==` raise, so the raising paths are exercised.
-- Keys are `str` or `other repr`. Only the repr of a non-str key matters to the C code.
-- Allocation failures and the `Py_ReprEnter` recursion guard are stated scope limits. `PyExc` has no
-  MemoryError, and there is no heap model yet.
-- `namespace_init`'s partial update on a failing keyword check is modelled as C does it, and the registry
-  says it describes the order of operations, not a guarantee.
-- All entries are `open`, not `proven`, because the difftest did not run (AGENTS.md section 2). Proofs are
-  written and recorded in the notes, so a later session can compile and check them.
-- The new Lean files are not imported from `PyLean/CoreLibs.lean` or `PyLean/CoreLibs/Diff.lean`. I did not
-  want to make the existing `lake build` depend on code that had not been compiled.
-- The generator computes the model's inputs with the real calls: `dict(arg)` for the positional conversion,
-  `Py_TYPE(self)()` (`cls()`) for `made`. So the C logic is what gets tested.
-- Error messages that embed type names (the ordering TypeError, the non-namespace `__replace__` result) are
-  compared leniently with a `~` prefix, as in `Datetime`. The non-namespace `__replace__` case is not generated,
-  because I could not check its exact text.
-- `coverage/methods/Objects__namespaceobject.c.tsv`: three rows excluded with `no-behaviour:` notes. The others
-  are unchanged. I did not run `scripts/update_coverage.sh` or write `coverage/review/`.
+- The new modules are wired into `PyLean/CoreLibs.lean` and `PyLean/CoreLibs/Diff.lean`, because the build is green now.
+- An entry is `proven` only when its theorem compiles and the difftest agrees with CPython 3.15.2 on the relevant
+  operations. `changed-in-3.15:` was removed from the richcompare row for that reason.
+- Trivial statements (`rfl` in the model) stay `open`. They do not count as coverage.
+- The candidate defect is now a `refuted` entry, because its reproducer prints `REPRODUCED` on 3.15.2. Its priority stays low,
+  and nothing is filed.
+- The init and repr properties follow the order of C operations, so the partial update on a failing keyword check is modelled
+  and described. The registry does not present it as a guarantee.
+- Error messages that embed type names are compared leniently (`~` prefix). The non-namespace `__replace__` result is not
+  generated, because its exact text was not checked.
+- The generator computes the model's inputs with the real calls: `dict(arg)` for the positional conversion and `cls()`
+  for `made`. So the C logic is what gets tested.
+- Local `lake` and `lean` were used under the permission the user granted. The `scripts/r` pod route was not used.
 
 ## Session cost
 
-Output of the snippet as specified, run at 04:23:16 UTC. The model label is replaced by `<model>`:
+Output of the snippet as specified, run at 04:48:02 UTC. The model label is replaced by `<model>`:
 the repository rules forbid model identifiers in pushed artifacts. The counts and totals are unchanged.
 
 ```
-<model>: {'messages': 67, 'input': 136, 'output': 239616, 'cache_read': 16036904, 'cache_write_1h': 367097, 'cache_write_5m': 0}  cost=unpriced
+<model>: {'messages': 106, 'input': 214, 'output': 326523, 'cache_read': 32943679, 'cache_write_1h': 467245, 'cache_write_5m': 0}  cost=unpriced
 TOTAL_PRICED_USD=0.00
 ```
 
 The snippet's price table has no entry for this model, so it prints `unpriced` and the priced total is
 `$0.00`. That total does not measure this session's cost. I did not invent a price.
-
----
-Note on the existing build: `lake build` of the existing tree was started in the background at 03:58 UTC.
-`exit=0`, `Build completed successfully (3086 jobs)`, and no error lines in the log
-(`$SCRATCH/lake_build_1.log`; the first line is at 03:58:06 UTC). The build started before any new
-file existed, and nothing imports the new files, so it does not check them. Its default targets include
-the `pydiff` binary, so the difftest runner exists. That runner does not know the `namespace.*` cases until
-`Namespace.handler` is wired into `CoreLibs/Diff.lean`, so the difftest cannot run yet even with a 3.15.2 interpreter.
