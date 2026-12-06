@@ -276,3 +276,10 @@ count, for normal and denormal inputs. It unfolds the real `d2b` model (`d2b_eq`
 `limbs_bits`). The Binary64 row `dtoa-d2b` still shows `.open` because Binary64 files are not
 touched in this package; no Pickle registry row was added for it. Next on the ladder: `QuoremSpec`,
 `B2dSpec`, `RatioBound`, mode-2 correctness, then `FormatTextAccurate17`; `StrtodCorrectlyRounded` is separate.
+
+Next rung, `QuoremSpec`: found it cannot be proven as stated. The row has no hypothesis that `b`
+is trimmed. `Pickle/Marshal/QuoremGap.lean` proves `quoremSpec_untrimmed_refuted : ¬ QuoremSpec`
+with `b = [5, 0]`, `S = [2^27]`: `quorem` returns digit 1 and a remainder of 4160749573, above `S`.
+This is the model of `cmp` comparing limb counts first, not a CPython bug, since callers keep `b`
+trimmed. The corrected statement (trimmed `b`, limbs below 2^32) is the next thing to prove; the
+Binary64 row still needs that hypothesis added by whoever owns that file.
