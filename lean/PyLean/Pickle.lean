@@ -32,6 +32,7 @@ import PyLean.Pickle.Marshal.DtoaLimbs
 import PyLean.Pickle.Marshal.DtoaGlue
 import PyLean.Pickle.Marshal.DtoaMono
 import PyLean.Pickle.Marshal.DtoaSmall
+import PyLean.Pickle.Marshal.DtoaStart
 
 /-!
 `Lib/pickle.py` vs `Modules/_pickle.c`, CPython 3.15.2, on plain data: None,
@@ -217,7 +218,7 @@ def entries : List Entry := [
     statement := "For every double dd for which _Py_dg_dtoa(dd, 2, 17) takes the small-integer path (dd finite and nonzero, d2b gives be >= 0, and the log10 estimate k is at most Int_max = 14), every digit character it returns is below 128."
     source := "invariant (dtoa returns digit strings); Python/dtoa.c:2501-2541, :2262-2290"
     status := .open, prop := ``SmallIntPathAscii
-    notes := "Open, and the only open part of marshal-dtoa-digits-ascii: PyLean.Pickle.Marshal.dtoaDigitsAscii_of proves DtoaDigitsAscii from it (the special, zero and multiple-precision cases are proven; the quick path is not taken for 17 digits), and writerFloatStr_of_small proves WriterFloatStr from it. The first digit is trunc(u / 10**k) with u an integer double; it is below 80 only if the log10 estimate k is not too small, which is a floating-point argument: ofRat is monotone (from ofRat_nearest), the estimate at mantissa 1 can be checked for each exponent below 50 with decide +kernel, k is k1 or k1 - 1, and the integer arithmetic of the later digits is exact (ofRat_exact)." },
+    notes := "Open, and the only open part of marshal-dtoa-digits-ascii: PyLean.Pickle.Marshal.dtoaDigitsAscii_of proves DtoaDigitsAscii from it (the special, zero and multiple-precision cases are proven; the quick path is not taken for 17 digits), and writerFloatStr_of_small proves WriterFloatStr from it. The first digit is trunc(u / 10**k) with u an integer double; it is below 80 only if the log10 estimate k is not too small, which is a floating-point argument: ofRat is monotone (from ofRat_nearest), the estimate at mantissa 1 can be checked for each exponent below 50 with decide +kernel, k is k1 or k1 - 1, and the integer arithmetic of the later digits is exact (ofRat_exact). PyLean.Pickle.Marshal.smallIntPathAscii_of (no sorry) reduces it further to SmallStart: on this path |dd| is an integer n with 0 <= n <= 20*10^k (k the dtoa.c:2400 estimate); the digit loop from there is proven (PyLean.Binary64.small_digits keeps every digit below 128). SmallStart itself needs the d2b value, the dFront mantissa and a monotone lower bound for the float log10 estimate, and is not proven." },
   { id := "marshal-dtoa-digits-ascii", pyFile := "Python/dtoa.c"
     pyFns := ["_Py_dg_dtoa"]
     statement := "For every double and mode 2 with 17 digits, every digit character _Py_dg_dtoa returns is an ASCII character (48 plus a digit below 10, or the letters of Infinity and NaN)."
