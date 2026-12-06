@@ -308,3 +308,12 @@ below `2^32`. The original `a.val ≠ 0` is not needed, so the statement is stro
 covers all three branches of `b2d` (`k < Ebits`, `k' ≠ 0`, `k' = 0`). The Binary64 row is untouched
 and still `.open`. Item 6 is still not closed: `RatioBound`, mode-2 correctness of `_Py_dg_dtoa`,
 `FormatTextAccurate17` and `StrtodCorrectlyRounded` remain unproven.
+
+`RatioBound` rung: also false as stated. `Pickle/Marshal/RatioGap.lean` proves
+`ratioBound_far_sizes_refuted : ¬ RatioBound` with `a = 2^1280` (41 limbs), `b = 1`: `ratio` adds
+`k * Exp_msk1 = 1280 * 2^20` to the high word of `da`, which carries out of the exponent field into the
+sign bit, so the result is not near `a / b`. A model-level gap (the C callers keep the operands close in
+size), not a CPython bug. The corrected statement needs a bound on `k` (so `1023 + k < 2047`) and then the
+2.5-ulp analysis of `b2d` plus one correctly rounded division, which is not started. The Binary64 row is
+untouched. Item 6 is still not closed: corrected `RatioBound`, mode-2 correctness, `FormatTextAccurate17`
+and `StrtodCorrectlyRounded` remain unproven.
