@@ -9,12 +9,12 @@ Files: `lean/PyLean/Pickle/Marshal/ReadLong.lean` (row 1), `lean/PyLean/Pickle/M
 
 | # | Row | Status | Theorems | Build | Difftest |
 |---|-----|--------|----------|-------|----------|
-| 1 | r_PyLong (:1063) | proven | `rPyLongErrors_proven` (entry marshal-reader-long) | per-file check passes | pending |
-| 2 | w_PyLong (:299) | proven | `wPyLongBytes_proven` (marshal-w-pylong) | per-file check passes | pending |
-| 3 | w_init_refs (:786) | proven, inventory row now `modelled` | `wInitRefs_proven` (marshal-w-init-refs) | per-file check passes | pending |
-| 4 | r_ref (:1186) | proven | `rRefBehaviour_proven` (marshal-r-ref) | per-file check passes | pending |
-| 5 | w_ref (:383) | proven | `wRef_behaviour_proven`, `wRefTwice_proven` (marshal-w-ref, marshal-w-ref-twice) | per-file check passes | pending |
-| 6 | w_reserve (:138) | proven, modelled (not excluded) | `wReserve_proven` (marshal-w-reserve) | per-file check passes | n/a, see below |
+| 1 | r_PyLong (:1063) | proven | `rPyLongErrors_proven` (entry marshal-reader-long) | full `lake build` passes (3110 jobs) | marshal seeds 1/2/3 x 50000: 49700, 49699, 49699 agree (300 skipped as allocation-capped) |
+| 2 | w_PyLong (:299) | proven | `wPyLongBytes_proven` (marshal-w-pylong) | full `lake build` passes (3110 jobs) | marshal seeds 1/2/3 x 50000: 49700, 49699, 49699 agree (300 skipped as allocation-capped) |
+| 3 | w_init_refs (:786) | proven, inventory row now `modelled` | `wInitRefs_proven` (marshal-w-init-refs) | full `lake build` passes (3110 jobs) | marshal seeds 1/2/3 x 50000: 49700, 49699, 49699 agree (300 skipped as allocation-capped) |
+| 4 | r_ref (:1186) | proven | `rRefBehaviour_proven` (marshal-r-ref) | full `lake build` passes (3110 jobs) | marshal seeds 1/2/3 x 50000: 49700, 49699, 49699 agree (300 skipped as allocation-capped) |
+| 5 | w_ref (:383) | proven | `wRef_behaviour_proven`, `wRefTwice_proven` (marshal-w-ref, marshal-w-ref-twice) | full `lake build` passes (3110 jobs) | marshal seeds 1/2/3 x 50000: 49700, 49699, 49699 agree (300 skipped as allocation-capped) |
+| 6 | w_reserve (:138) | proven, modelled (not excluded) | `wReserve_proven` (marshal-w-reserve) | full `lake build` passes (3110 jobs) | n/a, model-only (see below) |
 
 Axioms of every new theorem: propext, Classical.choice, Quot.sound only. No sorry.
 
@@ -47,3 +47,17 @@ Axioms of every new theorem: propext, Classical.choice, Quot.sound only. No sorr
 - 'too many objects' (2**31 objects) and the count-past-SIZE32_MAX clause are model-only.
 - The difftest keeps every object alive, so the uniquely-referenced early return of `w_ref` is not
   difftested (`WCfg.unique` is an oracle).
+
+## Final verification
+
+- `.claude/bin/lean-build`: passes, 3110 jobs. One lemma I named `rString_run` clashed with
+  `FileFlag.lean`; renamed `rStringRunSpec`.
+- `.claude/bin/difftest marshal --cases 50000 --seed N`, N = 1, 2, 3: 49700/49700, 49699/49699 and
+  49699/49699 agree; the difference is the cases skipped because a declared size allocates past the
+  model's cap (about 300 per seed, CPython's outcome there depends on the machine). The generators
+  now include a slice-list cycle (w_ref recursion), a shared long (FLAG_REF then TYPE_REF) and long
+  counts 2**31-1 and -(2**31-1), but the difftest cannot show that these particular cases were hit
+  and passed beyond the totals above.
+- `.claude/bin/audit`: "4546 properties: 3856 proven, 594 refuted, 96 open, 0 failing".
+- Not run: `check_bugs` (no refutations added), `scripts/update_coverage.sh` (forbidden).
+- All reviews of these rows are by the same author as the proofs, so they are not independent.
