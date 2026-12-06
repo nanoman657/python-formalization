@@ -153,13 +153,18 @@ def run (fn : String) (j : Json) : Except String Json := do
     let d ← getByteList j "data"
     let ac ← getBool j "allow_code"
     return loadsJson (loads (diffCfg ac) d)
-  | "marshal_dumps" | "marshal_roundtrip" =>
+  | "marshal_pyload" =>
+    -- PyMarshal_ReadObjectFromString: code always allowed
+    let d ← getByteList j "data"
+    return loadsJson (loads (diffCfg true) d)
+  | "marshal_dumps" | "marshal_roundtrip" | "marshal_pydump" =>
     let heap ← (← (← field j "heap").getArr?).toList.mapM getObjJ
     let root ← getVal (← field j "root")
     let version ← getInt j "version"
     let ac ← getBool j "allow_code"
+    -- PyMarshal_WriteObjectToString: code always allowed (the case carries allow_code = true)
     let out := dumps diffWCfg heap root version ac
-    if fn == "marshal_dumps" then return encPy (fun b => toJson b) out
+    if fn == "marshal_dumps" || fn == "marshal_pydump" then return encPy (fun b => toJson b) out
     else return loadsJson (out >>= loads (diffCfg ac))
   | _ => throw s!"unknown fn {fn}"
 
