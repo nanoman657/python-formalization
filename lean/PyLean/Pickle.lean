@@ -25,6 +25,8 @@ import PyLean.Pickle.Marshal.FileFlag
 import PyLean.Pickle.Marshal.FloatText
 import PyLean.Pickle.Marshal.ReadLong
 import PyLean.Pickle.Marshal.RefProps
+import PyLean.Pickle.Marshal.ReadFloatStr
+import PyLean.Pickle.Marshal.FloatAscii
 
 /-!
 `Lib/pickle.py` vs `Modules/_pickle.c`, CPython 3.15.2, on plain data: None,
@@ -47,7 +49,8 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   RefSlots refSlots_proven FileDump fileDump_proven FileLoad fileLoad_proven FileLoadBytes fileLoadBytes_proven
   MarshalFloatStrRoundtrip RPyLongErrors rPyLongErrors_proven WPyLongBytes wPyLongBytes_proven
   WRefBehaviour wRef_behaviour_proven WRefTwice wRefTwice_proven WInitRefs wInitRefs_proven
-  RRefBehaviour rRefBehaviour_proven WReserve wReserve_proven)
+  RRefBehaviour rRefBehaviour_proven WReserve wReserve_proven ReaderFloatStr readerFloatStr_proven
+  WriterFloatStr DtoaDigitsAscii)
 
 def entries : List Entry := [
   { id := "marshal-writer-strings", pyFile := "Python/marshal.c"
@@ -184,6 +187,24 @@ def entries : List Entry := [
     source := "invariant (the writer's buffer always has room for the bytes written); Python/marshal.c:138-170, :1959-1979"
     status := .proven, prop := ``WReserve, thm := some ``wReserve_proven
     notes := "Chosen over an exclusion because the NOMEMORY outcome is deterministic arithmetic, not an allocator result. Model-only: it needs a buffer of about 2**62 bytes. A _PyBytes_Resize failure (an allocator MemoryError) and the FILE* branch (w_flush, excluded C-API writers) are not modelled; the model keeps the output as one list, so growth itself is invisible elsewhere." },
+  { id := "marshal-reader-float-str", pyFile := "Python/marshal.c"
+    pyFns := ["r_float_str"]
+    statement := "r_float_str with no byte left is EOFError 'EOF read where not expected'; a length byte n with fewer than n bytes after it is EOFError ('marshal data too short' on bytes, 'EOF read where not expected' on a file); otherwise it reads the n bytes and gives what PyOS_string_to_double gives for the text and a NUL: its ValueError 'could not convert string to float' on a parse failure (the empty text, abc, 0x1p3, a leading or trailing space) or its value."
+    source := "marshal format (TYPE_FLOAT, TYPE_COMPLEX at version 1); Python/marshal.c:1127-1143, Python/pystrtod.c:298-331"
+    status := .proven, prop := ``ReaderFloatStr, thm := some ``readerFloatStr_proven
+    notes := "The model's `none` from PyOS_string_to_double is the Binary64 model's strtod fuel, reported as modelFuel (never a Python outcome); C has no such branch, and 3.15.2 gives ValueError for every parse failure, which is the `.error` side already. The message embeds the text, so it carries the ~ prefix. Texts with an embedded NUL are read up to the NUL (b'1.5\\x00zz' is 1.5 on 3.15.2): covered by the difftest (FLOAT_TEXT), not by a theorem." },
+  { id := "marshal-writer-float-str", pyFile := "Python/marshal.c"
+    pyFns := ["w_float_str"]
+    statement := "w_float_str writes the length of the 17-digit 'g' text modulo 256 and then the text, every byte of it ASCII (below 128), or NoMemory when the formatter fails."
+    source := "invariant (the text is ASCII, so the byte writers see no wide character); Python/marshal.c:371-380"
+    status := .open, prop := ``WriterFloatStr
+    notes := "Open. Proven conditionally: PyLean.Pickle.Marshal.writerFloatStr_of_digits (no sorry) proves it from DtoaDigitsAscii. Everything the formatter adds itself (sign, '.', 'e', the zero padding, the exponent digits, inf and nan) is shown ASCII, through format_float_short and its dropDot. Left open is that every digit character of _Py_dg_dtoa (mode 2, 17 digits) is ASCII: each is 48 + a quotient below 10 (the quick path's truncated u, the quorem digit), true only by dtoa's own invariants. The difftest compares the model's text with CPython's on random floats at versions 0 and 1." },
+  { id := "marshal-dtoa-digits-ascii", pyFile := "Python/dtoa.c"
+    pyFns := ["_Py_dg_dtoa"]
+    statement := "For every double and mode 2 with 17 digits, every digit character _Py_dg_dtoa returns is an ASCII character (48 plus a digit below 10, or the letters of Infinity and NaN)."
+    source := "invariant (dtoa returns digit strings); Python/dtoa.c:2197-2814"
+    status := .open, prop := ``DtoaDigitsAscii
+    notes := "Open: needs the invariant that every generated digit is below 10 on all three paths (the floating-point quick path, the small-integer path, the bigint quorem path), which is dtoa's correctness argument." },
   { id := "marshal-dumps-stack-safe", pyFile := "Python/marshal.c"
     pyFns := ["w_complex_object", "_PyMarshal_WriteObjectToString", "w_object", "w_ref", "w_long",
       "marshal_dumps_impl"]

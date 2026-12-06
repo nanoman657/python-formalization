@@ -8,7 +8,7 @@ Python/marshal.c	229	233	w_pstring	w_pstring(const void *s, Py_ssize_t n, WFILE 
 Python/marshal.c	236	240	w_short_pstring	w_short_pstring(const void *s, Py_ssize_t n, WFILE *p)	modelled	marshal-writer-strings	
 Python/marshal.c	299	357	w_PyLong	w_PyLong(const PyLongObject *ob, char flag, WFILE *p)	modelled	marshal-w-pylong,marshal-int-roundtrip,marshal-long-paths-agree	
 Python/marshal.c	360	368	w_float_bin	w_float_bin(double v, WFILE *p)	modelled	marshal-writer-floats	
-Python/marshal.c	371	380	w_float_str	w_float_str(double v, WFILE *p)	modelled	marshal-writer-floats	
+Python/marshal.c	371	380	w_float_str	w_float_str(double v, WFILE *p)	modelled	marshal-writer-floats,marshal-writer-float-str	
 Python/marshal.c	383	435	w_ref	w_ref(PyObject *v, char *flag, WFILE *p)	modelled	marshal-w-ref,marshal-w-ref-twice,marshal-dumps-stack-safe,marshal-int-roundtrip	
 Python/marshal.c	438	456	w_complete	w_complete(PyObject *v, WFILE *p)	modelled	marshal-writer-complete	
 Python/marshal.c	462	497	w_object	w_object(PyObject *v, WFILE *p)	modelled	marshal-dumps-stack-safe,marshal-int-roundtrip	
@@ -25,7 +25,7 @@ Python/marshal.c	978	995	r_long	r_long(RFILE *p)	modelled	marshal-reader-ints,ma
 Python/marshal.c	999	1008	r_long64	r_long64(RFILE *p)	modelled	marshal-reader-long64	
 Python/marshal.c	1063	1113	r_PyLong	r_PyLong(RFILE *p)	modelled	marshal-reader-long,marshal-int-roundtrip	
 Python/marshal.c	1116	1122	r_float_bin	r_float_bin(RFILE *p)	modelled	marshal-reader-floats	
-Python/marshal.c	1127	1143	r_float_str	r_float_str(RFILE *p)	modelled	marshal-reader-floats	
+Python/marshal.c	1127	1143	r_float_str	r_float_str(RFILE *p)	modelled	marshal-reader-floats,marshal-reader-float-str	
 Python/marshal.c	1147	1160	r_ref_reserve	r_ref_reserve(int flag, RFILE *p)	modelled	marshal-refs	
 Python/marshal.c	1171	1179	r_ref_insert	r_ref_insert(PyObject *o, Py_ssize_t idx, int flag, RFILE *p)	modelled	marshal-refs	
 Python/marshal.c	1186	1196	r_ref	r_ref(PyObject *o, int flag, RFILE *p)	modelled	marshal-r-ref,marshal-int-roundtrip,marshal-loads-no-crash	
