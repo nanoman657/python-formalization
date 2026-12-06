@@ -317,3 +317,14 @@ size), not a CPython bug. The corrected statement needs a bound on `k` (so `1023
 2.5-ulp analysis of `b2d` plus one correctly rounded division, which is not started. The Binary64 row is
 untouched. Item 6 is still not closed: corrected `RatioBound`, mode-2 correctness, `FormatTextAccurate17`
 and `StrtodCorrectlyRounded` remain unproven.
+
+Scope of the corrected `RatioBound` rung (not started in Lean; budget stop). It needs, in order: (1) a
+mantissa lemma for `mkWords (Exp_1 ||| X) w1` (`mant = X*2^32 + w1` for `2^20 ≤ X < 2^21`; follows from
+`bexp_mk` and `Exp_1 = 1023*2^20`); (2) for each of the three `b2d` branches, `mant (b2d a).1 = T / 2^(e+11)`
+where `T` is the top three limbs, which needs disjointness of the `shl32 ... ||| ... / 2^t` pieces;
+(3) the `setWord0` exponent shift stays below 2047 under a stated bound on `k`; (4) both operands then are
+truncations of `a`, `b` to 53 bits (relative error below `2^-52`), and `F64.div` is correctly rounded
+(`div_spec`), giving the 2.5-ulp bound over a quotient in `(1/2, 2)`. Estimated at several hundred lines of
+Lean; the remaining budget (about $11 of $40) does not cover it, and the rungs after it (mode-2
+correctness, `FormatTextAccurate17`, `StrtodCorrectlyRounded`) are larger still. Item 6 is not closed and
+the two Pickle rows stay `.open`.
