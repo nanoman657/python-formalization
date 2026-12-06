@@ -136,6 +136,17 @@ point. The proof is structural: all limbs of every bigint the path builds are be
 Not proven, so item 2 is still open: (a) the small-integer path `smallIntDigits` (be >= 0 and
 k <= 14), whose first digit `trunc(u / 10**k)` is small only because the `log10` estimate is not too
 small; the floating-point quick path is not taken for 17 digits (`ilim = 17 > Quick_max = 14`). (b)
-That `d2b(u)` has limbs below 2**32 (a hypothesis of `DtoaBigDigits`, an invariant I did not prove).
+Settled since: `d2b(u)` has limbs below 2**32 is proven (`limbs32_d2b`), so the hypothesis of `DtoaBigDigits` is discharged for the real argument.
 (c) The assembly of the paths into one statement about `_Py_dg_dtoa`. `DtoaDigitsAscii` is unchanged
 as a statement; its entry note now says which part remains.
+
+Last attempt, dropped: a glue theorem deriving `DtoaDigitsAscii` from a statement about the small-integer
+path alone (a `smallPath` predicate copying `_Py_dg_dtoa`'s `k` estimate, then peeling its eight nested
+`match`es). `split at h` on that term ran into simp's step limit; the file was deleted rather than left
+unbuilt. Budget at this point: about $13.4 of $20.
+
+What is left for item 2, in order: (1) the glue above (try `rcases hd : d2b u` and `generalize` on
+`ds`, `k` instead of `split`); (2) the small-integer path: monotonicity of `ofRat` from
+`ofRat_nearest`, the estimate evaluated at mantissa 1 for each exponent below 50 with
+`decide +kernel`, the two-way case on `k = k1` or `k1 - 1`, then exactness of the integer arithmetic of
+the later digits (`ofRat_exact`). Item 2 is not closed.

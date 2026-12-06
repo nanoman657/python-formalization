@@ -767,6 +767,50 @@ theorem lo0bits_snd_le (y : Nat) : (lo0bits y).2 ≤ y := by
       · exact Nat.le_trans (Nat.div_le_self _ _) hle
     · exact hle
 
+theorem limbs32_d2b (d : F64) : Limbs32 (d2b d).1.x := by
+  have hy : word1 d < 2 ^ 32 := Nat.mod_lt _ (by decide)
+  have hz0 : word0 d &&& Frac_mask < 2 ^ 21 :=
+    Nat.lt_of_le_of_lt (Nat.and_le_right) (by decide)
+  have hlo := lo0bits_snd_le (word1 d)
+  unfold d2b
+  dsimp only
+  generalize hZ : (if (word0 d &&& 2147483647) / 2 ^ Exp_shift != 0 then (word0 d &&& Frac_mask) ||| Exp_msk1
+    else word0 d &&& Frac_mask) = z
+  have hz21 : z < 2 ^ 21 := by
+    rw [← hZ]
+    split
+    · exact Nat.or_lt_two_pow hz0 (by decide)
+    · exact hz0
+  have hz32 : z < 2 ^ 32 := Nat.lt_of_lt_of_le hz21 (Nat.pow_le_pow_right (by decide) (by decide))
+  have hlz := lo0bits_snd_le z
+  have main : Limbs32 (if word1 d != 0 then
+      (if (lo0bits (word1 d)).fst != 0 then
+        (if z / 2 ^ (lo0bits (word1 d)).fst != 0 then
+          [(lo0bits (word1 d)).snd ||| shl32 z (32 - (lo0bits (word1 d)).fst), z / 2 ^ (lo0bits (word1 d)).fst]
+         else [(lo0bits (word1 d)).snd ||| shl32 z (32 - (lo0bits (word1 d)).fst)])
+       else (if z != 0 then [(lo0bits (word1 d)).snd, z] else [(lo0bits (word1 d)).snd]))
+    else [(lo0bits z).snd]) := by
+    have a1 : (lo0bits (word1 d)).snd < 2 ^ 32 := Nat.lt_of_le_of_lt hlo hy
+    have a2 : (lo0bits z).snd < 2 ^ 32 := Nat.lt_of_le_of_lt hlz hz32
+    have a3 : z / 2 ^ (lo0bits (word1 d)).fst < 2 ^ 32 := Nat.lt_of_le_of_lt (Nat.div_le_self _ _) hz32
+    have a4 : (lo0bits (word1 d)).snd ||| shl32 z (32 - (lo0bits (word1 d)).fst) < 2 ^ 32 :=
+      Nat.or_lt_two_pow a1 (Nat.mod_lt _ (by decide))
+    split
+    · split
+      · split
+        · intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+          rcases he with rfl | rfl <;> assumption
+        · intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+          rcases he with rfl; exact a4
+      · split
+        · intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+          rcases he with rfl | rfl <;> assumption
+        · intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+          rcases he with rfl; exact a1
+    · intro e he; simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+      rcases he with rfl; exact a2
+  split <;> (dsimp only; simpa only [apply_ite Prod.fst] using main)
+
 /-- **On the multiple-precision path of `_Py_dg_dtoa`, every digit is below 116.** For every
 mode other than 0 and 3 (so for the 17-digit mode 2 that `w_float_str` uses), every input
 `dtoaBig` can see, with limbs below `2 ^ 32` in the starting bigint (`b0 = d2b(u)`, an invariant
