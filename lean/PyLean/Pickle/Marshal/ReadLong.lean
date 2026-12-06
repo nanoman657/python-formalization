@@ -46,7 +46,7 @@ def longSpec (rd : Bool) (b : List Nat) : Except PyExc (Int × Nat) :=
       | .error e => .error e
       | .ok ms => .ok (if n < 0 then -(val15 ms 0 : Int) else (val15 ms 0 : Int), 4 + 2 * n.natAbs)
 
-theorem rString_run (n : Nat) (s : RSt) :
+theorem rStringRunSpec (n : Nat) (s : RSt) :
     (rString n).run s = if s.data.length - s.pos < n then .error (eofMsg s.readable)
       else .ok ((s.data.drop s.pos).take n, { s with pos := s.pos + n }) := by
   unfold rString eofMsg
@@ -56,14 +56,14 @@ theorem rShort_run (s : RSt) :
     rShort.run s = if s.data.length - s.pos < 2 then .error (eofMsg s.readable)
       else .ok (signed 16 (leNat ((s.data.drop s.pos).take 2)), { s with pos := s.pos + 2 }) := by
   unfold rShort
-  rw [StateT.run_bind, rString_run]
+  rw [StateT.run_bind, rStringRunSpec]
   by_cases h : s.data.length - s.pos < 2 <;> simp [h] <;> rfl
 
 theorem rLong_run (s : RSt) :
     rLong.run s = if s.data.length - s.pos < 4 then .error (eofMsg s.readable)
       else .ok (signed 32 (leNat ((s.data.drop s.pos).take 4)), { s with pos := s.pos + 4 }) := by
   unfold rLong
-  rw [StateT.run_bind, rString_run]
+  rw [StateT.run_bind, rStringRunSpec]
   by_cases h : s.data.length - s.pos < 4 <;> simp [h] <;> rfl
 
 theorem shortsSpec_len (rd last : Bool) : ∀ (k : Nat) (b ms : List Nat),
