@@ -207,3 +207,6 @@ the upper twin; sketched, with `Rat.div_mul_cancel` and `Rat.mul_lt_mul_of_pos_r
 from `ofRat_le_rep` / `rep_le_ofRat` (no error analysis needed, only monotonicity); (d) the loop invariant
 `|u1| <= ds`, `u' = 10 * u1`, digits `<= 48 + 20`. Then step (3). The person extended the budget by $10;
 the budget guard still showed the $20 cap when this was written ($18 spent).
+
+Also proven in `DtoaSmall.lean`: `rat_le_div`, `rat_div_le` (items (a) above) and `trunc_bracket`
+(item (b)). Left for step (2): the division bracket (c) and the loop invariant (d); then step (3).
