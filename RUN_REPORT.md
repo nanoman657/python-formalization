@@ -210,3 +210,9 @@ the budget guard still showed the $20 cap when this was written ($18 spent).
 
 Also proven in `DtoaSmall.lean`: `rat_le_div`, `rat_div_le` (items (a) above) and `trunc_bracket`
 (item (b)). Left for step (2): the division bracket (c) and the loop invariant (d); then step (3).
+
+Also proven: `div_bracket` (DtoaSmall.lean): for finite integer doubles with `-10 b <= a <= 20 b`, the
+computed `x / y` lies between `floor (a / b)` and `ceil (a / b)` and is finite, using only monotonicity
+of rounding. With `trunc_bracket` this gives `floor (a / b) <= L <= ceil (a / b)` for the digit
+`L = truncInt (u / ds)`. Left: the loop invariant (d) (`|u1| <= ds`, next `u = 10 * u1` exact, digits
+`<= 20`) assembled over `smallIntDigits`, then step (3), the starting bound from the estimate.

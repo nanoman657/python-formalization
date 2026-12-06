@@ -107,4 +107,57 @@ theorem trunc_bracket (p : F64) (F C : Int) (hF : (F : Rat) ≤ p.toRat) (hC : p
       grind
     exact_mod_cast h1
 
+/-- `x / y` for integers `a`, `b` with `-10 b <= a <= 20 b` lies between `floor (a / b)` and
+`ceil (a / b)`, and is finite: only the monotonicity of rounding is used. -/
+theorem div_bracket {x y : F64} {a b : Int} (hx : IV x a) (hy : IV y b) (hb : 0 < b)
+    (hlo : -(10 * b) ≤ a) (hhi : a ≤ 20 * b) (F C : Int) (hF : F = a / b) (hC : C = -((-a) / b)) :
+    ((F : Rat) ≤ (F64.div x y).toRat ∧ (F64.div x y).toRat ≤ (C : Rat)) ∧
+      (F64.div x y).isFinite = true := by
+  have hy0 : y.isZero = false := by
+    cases hz : y.isZero
+    · rfl
+    · exfalso
+      have := toRat_of_isZero hz
+      rw [hy.2.1] at this
+      have : b = 0 := by exact_mod_cast this
+      omega
+  have hbq : (0 : Rat) < (b : Rat) := by exact_mod_cast hb
+  have hF1 : -10 ≤ F := by rw [hF]; exact Int.le_ediv_of_mul_le hb (by omega)
+  have hF2 : F ≤ 20 := by rw [hF]; exact Int.ediv_le_of_le_mul hb (by omega)
+  have hC1 : -10 ≤ C := by
+    have : (-a) / b ≤ 10 := Int.ediv_le_of_le_mul hb (by omega)
+    omega
+  have hC2 : C ≤ 20 := by
+    have : -20 ≤ (-a) / b := Int.le_ediv_of_mul_le hb (by omega)
+    omega
+  have hFq : (F : Rat) ≤ (a : Rat) / (b : Rat) := by
+    refine rat_le_div _ _ _ hbq ?_
+    have : F * b ≤ a := by rw [hF]; exact Int.ediv_mul_le a (by omega)
+    exact_mod_cast this
+  have hCq : (a : Rat) / (b : Rat) ≤ (C : Rat) := by
+    refine rat_div_le _ _ _ hbq ?_
+    have h1 : (-a) / b * b ≤ -a := Int.ediv_mul_le (-a) (by omega)
+    have : a ≤ C * b := by rw [hC, Int.neg_mul]; omega
+    exact_mod_cast this
+  have hq : x.toRat / y.toRat = (a : Rat) / (b : Rat) := by rw [hx.2.1, hy.2.1]
+  have hFn : F.natAbs < 2 ^ 53 := by omega
+  have hCn : C.natAbs < 2 ^ 53 := by omega
+  have hfin : (ofRat ((a : Rat) / (b : Rat))).isFinite = true := by
+    refine (ofRat_isFinite _).2 ?_
+    have h1 := abs_lt_overflow F hFn
+    have h2 := abs_lt_overflow C hCn
+    rw [abs_eq_ite] at h1 h2 ⊢
+    split <;> split at h1 <;> split at h2 <;> grind
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · rw [toRat_div_of_finite x y hx.1 hy.1 hy0, hq]
+    exact rep_le_ofRat _ _ (rep_int F hFn) (abs_lt_overflow F hFn) hFq hfin
+  · rw [toRat_div_of_finite x y hx.1 hy.1 hy0, hq]
+    exact ofRat_le_rep _ _ (rep_int C hCn) (abs_lt_overflow C hCn) hCq hfin
+  · unfold F64.div
+    simp only [isNaN_false_of_finite hx.1, isNaN_false_of_finite hy.1, isInf_false_of_finite hx.1,
+      isInf_false_of_finite hy.1, hy0, Bool.or_self, Bool.false_eq_true, ↓reduceIte]
+    split
+    · exact zero_isFinite _
+    · rw [hq] at *; exact hfin
+
 end PyLean.Binary64
