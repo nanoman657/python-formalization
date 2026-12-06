@@ -73,7 +73,30 @@ theorem lt_pow_of_mul (y k m : Nat) (hk : k ≤ m) (h : y * 2 ^ k < 2 ^ m) : y <
   rw [e] at h
   exact Nat.lt_of_mul_lt_mul_right h
 
-theorem hi0bits_spec (y : Nat) (hy : y < 2 ^ 32) : hi0bits y ≤ 32 ∧ y < 2 ^ (32 - hi0bits y) := by
+theorem ge_of_mul_pow (y k m : Nat) (hk : k ≤ m) (h : 2 ^ m ≤ y * 2 ^ k) : 2 ^ (m - k) ≤ y := by
+  apply Classical.byContradiction
+  intro hn
+  have : y * 2 ^ k < 2 ^ m := by
+    rw [show m = (m - k) + k by omega, Nat.pow_add]
+    exact Nat.mul_lt_mul_of_pos_right (by omega) (Nat.two_pow_pos k)
+  omega
+
+theorem and_bit31 (v : Nat) (hv : v < 2 ^ 32) (h : v &&& 0x80000000 ≠ 0) : 2 ^ 31 ≤ v := by
+  apply Classical.byContradiction
+  intro hn
+  apply h
+  apply Nat.eq_of_testBit_eq
+  intro i
+  simp only [Nat.testBit_and, Nat.zero_testBit]
+  by_cases hi : i < 31
+  · have : (0x80000000 : Nat).testBit i = false :=
+      (by decide +kernel : ∀ i < 31, (0x80000000 : Nat).testBit i = false) i hi
+    simp [this]
+  · rw [Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le (by omega) (Nat.pow_le_pow_right (by decide) (by omega : 31 ≤ i)))]
+    simp
+
+theorem hi0bits_spec (y : Nat) (hy : y < 2 ^ 32) :
+    hi0bits y ≤ 32 ∧ y < 2 ^ (32 - hi0bits y) ∧ (0 < y → 2 ^ (31 - hi0bits y) ≤ y) := by
   have s1 := hiStep_spec 16 (by simp) 0xffff0000 (by decide) y 0 y hy (by simp)
     (by rcases Nat.eq_zero_or_pos y with h | h <;> simp [h]; omega)
   have k1 := hiStep_k 0xffff0000 16 (0, y)
@@ -113,16 +136,26 @@ theorem hi0bits_spec (y : Nat) (hy : y < 2 ^ 32) : hi0bits y ≤ 32 ∧ y < 2 ^ 
         · have := Nat.mul_pos h (Nat.two_pow_pos k)
           omega
       subst hy0
-      exact ⟨by omega, by simp⟩
+      exact ⟨by omega, by simp, by omega⟩
     · have h30' : (v &&& 0x40000000 == 0) = false := by simpa using h30
       simp only [h31', h30', Bool.false_eq_true, ↓reduceIte]
-      refine ⟨by omega, ?_⟩
-      have := lt_pow_of_mul y k 31 (by omega) (by rw [b4]; exact hv31)
-      have e : 32 - (k + 1) = 31 - k := by omega
-      rw [e]; exact this
+      refine ⟨by omega, ?_, ?_⟩
+      · have := lt_pow_of_mul y k 31 (by omega) (by rw [b4]; exact hv31)
+        have e : 32 - (k + 1) = 31 - k := by omega
+        rw [e]; exact this
+      · intro hy0
+        have hv0 : v ≠ 0 := by
+          have := Nat.mul_pos hy0 (Nat.two_pow_pos k)
+          omega
+        have h30le : 2 ^ 30 ≤ v := by simp only [hv0, false_or] at c4; exact c4
+        have := ge_of_mul_pow y k 30 (by omega) (by rw [b4]; exact h30le)
+        rw [show 31 - (k + 1) = 30 - k by omega]; exact this
   · have h31' : (v &&& 0x80000000 == 0) = false := by simpa using h31
     simp only [h31', Bool.false_eq_true, ↓reduceIte]
-    exact ⟨by omega, lt_pow_of_mul y k 32 (by omega) hlt⟩
+    refine ⟨by omega, lt_pow_of_mul y k 32 (by omega) hlt, fun _ => ?_⟩
+    have h31le := and_bit31 v a4 h31
+    have := ge_of_mul_pow y k 31 (by omega) (by rw [b4]; exact h31le)
+    exact this
 
 theorem mul_pow_lt (y s m n : Nat) (hy : y < 2 ^ m) (h : m + s = n) : y * 2 ^ s < 2 ^ n := by
   rw [← h, Nat.pow_add]
@@ -162,7 +195,7 @@ theorem b2dSpecFixed_proven : B2dSpecFixed := by
   rw [htop]
   generalize a.x.reverse.getD 1 0 = z at hn1 ⊢
   generalize a.x.reverse.getD 2 0 = y' at hn2 ⊢
-  obtain ⟨hk32, hyk⟩ := hi0bits_spec _ hy
+  obtain ⟨hk32, hyk, hyl⟩ := hi0bits_spec _ hy
   generalize hi0bits a.top = k at hk32 hyk ⊢
   generalize a.top = y at hy hyk ⊢
   by_cases h1 : k < Ebits
