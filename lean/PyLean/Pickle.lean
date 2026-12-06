@@ -29,6 +29,7 @@ import PyLean.Pickle.Marshal.ReadFloatStr
 import PyLean.Pickle.Marshal.FloatAscii
 import PyLean.Pickle.Marshal.Entry
 import PyLean.Pickle.Marshal.DtoaLimbs
+import PyLean.Pickle.Marshal.DtoaGlue
 
 /-!
 `Lib/pickle.py` vs `Modules/_pickle.c`, CPython 3.15.2, on plain data: None,
@@ -52,7 +53,7 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   MarshalFloatStrRoundtrip RPyLongErrors rPyLongErrors_proven WPyLongBytes wPyLongBytes_proven
   WRefBehaviour wRef_behaviour_proven WRefTwice wRefTwice_proven WInitRefs wInitRefs_proven
   RRefBehaviour rRefBehaviour_proven WReserve wReserve_proven ReaderFloatStr readerFloatStr_proven
-  WriterFloatStr DtoaDigitsAscii WriterFloatStrBytes writerFloatStrBytes_proven ReadObjectOutcomes readObjectOutcomes_proven ReadEntryPoint
+  WriterFloatStr DtoaDigitsAscii WriterFloatStrBytes writerFloatStrBytes_proven SmallIntPathAscii ReadObjectOutcomes readObjectOutcomes_proven ReadEntryPoint
   readEntryPoint_proven WriteEntryPoint writeEntryPoint_proven DumpsOutcomes dumpsOutcomes_proven)
 open PyLean.Binary64 (DtoaBigDigits dtoaBigDigits_proven)
 
@@ -209,6 +210,12 @@ def entries : List Entry := [
     source := "invariant (the text is ASCII, so the byte writers see no wide character); Python/marshal.c:371-380"
     status := .open, prop := ``WriterFloatStr
     notes := "Open. Proven conditionally: PyLean.Pickle.Marshal.writerFloatStr_of_digits (no sorry) proves it from DtoaDigitsAscii. Everything the formatter adds itself (sign, '.', 'e', the zero padding, the exponent digits, inf and nan) is shown ASCII, through format_float_short and its dropDot. Left open is that every digit character of _Py_dg_dtoa (mode 2, 17 digits) is ASCII: each is 48 + a quotient below 10 (the quick path's truncated u, the quorem digit), true only by dtoa's own invariants. The difftest compares the model's text with CPython's on random floats at versions 0 and 1." },
+  { id := "marshal-dtoa-smallint-ascii", pyFile := "Python/dtoa.c"
+    pyFns := ["_Py_dg_dtoa"]
+    statement := "For every double dd for which _Py_dg_dtoa(dd, 2, 17) takes the small-integer path (dd finite and nonzero, d2b gives be >= 0, and the log10 estimate k is at most Int_max = 14), every digit character it returns is below 128."
+    source := "invariant (dtoa returns digit strings); Python/dtoa.c:2501-2541, :2262-2290"
+    status := .open, prop := ``SmallIntPathAscii
+    notes := "Open, and the only open part of marshal-dtoa-digits-ascii: PyLean.Pickle.Marshal.dtoaDigitsAscii_of proves DtoaDigitsAscii from it (the special, zero and multiple-precision cases are proven; the quick path is not taken for 17 digits), and writerFloatStr_of_small proves WriterFloatStr from it. The first digit is trunc(u / 10**k) with u an integer double; it is below 80 only if the log10 estimate k is not too small, which is a floating-point argument: ofRat is monotone (from ofRat_nearest), the estimate at mantissa 1 can be checked for each exponent below 50 with decide +kernel, k is k1 or k1 - 1, and the integer arithmetic of the later digits is exact (ofRat_exact)." },
   { id := "marshal-dtoa-digits-ascii", pyFile := "Python/dtoa.c"
     pyFns := ["_Py_dg_dtoa"]
     statement := "For every double and mode 2 with 17 digits, every digit character _Py_dg_dtoa returns is an ASCII character (48 plus a digit below 10, or the letters of Infinity and NaN)."

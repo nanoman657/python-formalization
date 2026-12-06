@@ -171,3 +171,12 @@ zeta-reduce every `have`, which copies the bound expressions into each use and e
 A glue proof must avoid zeta-reducing the whole body: restate the function as a chain of small named
 `def`s (front: `u`, `d2b`, `k`; tail: the `bigPath` call) in the Pickle module, prove it equal to
 `_Py_dg_dtoa` by `rfl`, and case-split on those.
+
+Glue done (`lean/PyLean/Pickle/Marshal/DtoaGlue.lean`): `_Py_dg_dtoa dd 2 17` restated as small named
+pieces (`dU`, `dFront`, `dK`, `dSplit`, `dTail`, `dFull`) and proven equal by `rfl` (`dFull_eq`); the
+earlier failure came from splitting the `have` chain. `dtoaDigitsAscii_of : SmallIntPathAscii →
+DtoaDigitsAscii` and `writerFloatStr_of_small : SmallIntPathAscii → WriterFloatStr` are proven: the
+special, zero and multiple-precision cases (via `dtoaBig_digits_lt`, `limbs32_d2b`,
+`dSplit_s2_nonneg`) are closed. The one open fact is now the new entry `marshal-dtoa-smallint-ascii`
+(`SmallIntPathAscii`): the small-integer path (be >= 0, k <= 14) of `_Py_dg_dtoa dd 2 17` gives digits
+below 128. Item 2 is therefore reduced to that single floating-point statement; it is still open.
