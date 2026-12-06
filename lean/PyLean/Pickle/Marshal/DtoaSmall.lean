@@ -75,4 +75,36 @@ theorem IV_sub {x y : F64} {a b : Int} (hx : IV x a) (hy : IV y b) (h : (a - b).
     rw [toRat_add_of_finite x y.neg hx.1 hyn, hq]
     exact ofRat_exact (rep_int _ h) hl
 
+theorem rat_le_div (F a b : Rat) (hb : 0 < b) (h : F * b ≤ a) : F ≤ a / b := by
+  have h1 : a / b * b = a := Rat.div_mul_cancel (Rat.ne_of_gt hb)
+  refine Classical.byContradiction fun hc => ?_
+  have h2 : a / b < F := Rat.not_le.mp hc
+  have h3 := Rat.mul_lt_mul_of_pos_right h2 hb
+  grind
+
+theorem rat_div_le (C a b : Rat) (hb : 0 < b) (h : a ≤ C * b) : a / b ≤ C := by
+  have h1 : a / b * b = a := Rat.div_mul_cancel (Rat.ne_of_gt hb)
+  refine Classical.byContradiction fun hc => ?_
+  have h2 : C < a / b := Rat.not_le.mp hc
+  have h3 := Rat.mul_lt_mul_of_pos_right h2 hb
+  grind
+
+/-- Truncation of a value between two integers stays between them. -/
+theorem trunc_bracket (p : F64) (F C : Int) (hF : (F : Rat) ≤ p.toRat) (hC : p.toRat ≤ (C : Rat)) :
+    F ≤ p.truncInt ∧ p.truncInt ≤ C := by
+  unfold F64.truncInt
+  split
+  · unfold F64.ceilInt
+    refine ⟨?_, Rat.ceil_le_iff.2 hC⟩
+    have h1 : (F : Rat) ≤ ((p.toRat.ceil : Int) : Rat) := by
+      have := @Rat.le_ceil p.toRat
+      grind
+    exact_mod_cast h1
+  · unfold F64.floorInt
+    refine ⟨Rat.le_floor_iff.2 hF, ?_⟩
+    have h1 : ((p.toRat.floor : Int) : Rat) ≤ (C : Rat) := by
+      have := Rat.floor_le p.toRat
+      grind
+    exact_mod_cast h1
+
 end PyLean.Binary64
