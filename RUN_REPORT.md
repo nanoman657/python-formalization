@@ -237,3 +237,6 @@ needs (a) the d2b value (`b * 2^be = |dd|`), (b) the dFront mantissa in [1,2) wi
 (c) a monotone lower bound on the float estimate `ds` of dtoa.c:2400 (`F64.sub/mul/add` through
 `ofRat_toRat_mono`, then kernel evaluation at mantissa 1 for each exponent), and (d) the `u < tens k1`
 correction step. Not started.
+
+Note on (a): `D2bSpec` (Binary64/OpenProps.lean) is itself still `.open`, so the d2b value fact has
+to be proven from `lo0bits`/`shl32` first. That, with (b)-(d), is the remaining work for item 2.
