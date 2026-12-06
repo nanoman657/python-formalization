@@ -28,6 +28,7 @@ import PyLean.Pickle.Marshal.RefProps
 import PyLean.Pickle.Marshal.ReadFloatStr
 import PyLean.Pickle.Marshal.FloatAscii
 import PyLean.Pickle.Marshal.Entry
+import PyLean.Pickle.Marshal.D2bProof
 import PyLean.Pickle.Marshal.DtoaLimbs
 import PyLean.Pickle.Marshal.DtoaGlue
 import PyLean.Pickle.Marshal.DtoaMono
