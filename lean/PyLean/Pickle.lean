@@ -28,6 +28,7 @@ import PyLean.Pickle.Marshal.RefProps
 import PyLean.Pickle.Marshal.ReadFloatStr
 import PyLean.Pickle.Marshal.FloatAscii
 import PyLean.Pickle.Marshal.Entry
+import PyLean.Pickle.Marshal.DtoaLimbs
 
 /-!
 `Lib/pickle.py` vs `Modules/_pickle.c`, CPython 3.15.2, on plain data: None,
@@ -53,6 +54,7 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   RRefBehaviour rRefBehaviour_proven WReserve wReserve_proven ReaderFloatStr readerFloatStr_proven
   WriterFloatStr DtoaDigitsAscii ReadObjectOutcomes readObjectOutcomes_proven ReadEntryPoint
   readEntryPoint_proven WriteEntryPoint writeEntryPoint_proven DumpsOutcomes dumpsOutcomes_proven)
+open PyLean.Binary64 (DtoaBigDigits dtoaBigDigits_proven)
 
 def entries : List Entry := [
   { id := "marshal-writer-strings", pyFile := "Python/marshal.c"
@@ -206,7 +208,7 @@ def entries : List Entry := [
     statement := "For every double and mode 2 with 17 digits, every digit character _Py_dg_dtoa returns is an ASCII character (48 plus a digit below 10, or the letters of Infinity and NaN)."
     source := "invariant (dtoa returns digit strings); Python/dtoa.c:2197-2814"
     status := .open, prop := ``DtoaDigitsAscii
-    notes := "Open: needs the invariant that every generated digit is below 10 on all three paths (the floating-point quick path, the small-integer path, the bigint quorem path), which is dtoa's correctness argument." },
+    notes := "Open. Of the paths that can produce digits for 17 digits, the bigint path is proven (marshal-dtoa-bigint-digits, digits below 116) and the quick path is not taken (ilim 17 is above Quick_max 14). Left: the small-integer path smallIntDigits (be >= 0 and k <= 14). Its first digit is trunc(u / 10**k), below 80 only when the log10 estimate k is at most one too large; that needs the F64 rounding of the estimate (monotone in the mantissa, checked at 50 exponents) and exactness of the integer arithmetic after it. Estimated at several hundred lines; not attempted." },
   { id := "marshal-read-object", pyFile := "Python/marshal.c"
     pyFns := ["read_object"]
     statement := "read_object on empty data is EOFError 'EOF read where object expected'; a TYPE_NULL byte (with or without FLAG_REF) is TypeError 'NULL object in marshal data for object'; r_object at depth 2000 or more refuses any type byte with ValueError 'recursion limit exceeded', and one level below it reads TYPE_NONE."
@@ -231,6 +233,12 @@ def entries : List Entry := [
     source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:1929-1983, :2112-2117"
     status := .proven, prop := ``DumpsOutcomes, thm := some ``dumpsOutcomes_proven
     notes := "dumpsFuel sufficiency (fuel enough for every input) is not claimed here: the statements are about objects the walk finishes in a few frames, or about one w_object step, so they do not depend on it; that proof belongs to another session. SET_CHANGED_SIZE is only reachable through an audit hook that mutates the set during the nested dumps event, which the model does not have, so no model walk produces it. The mapping and the unmarshallable, code and nesting errors are difftested by the dumps cases (the generator builds an object() inside a list, 1998-2001 nested lists, and nested frozensets)." },
+  { id := "marshal-dtoa-bigint-digits", pyFile := "Python/dtoa.c"
+    pyFns := []
+    statement := "On the multiple-precision path of _Py_dg_dtoa (dtoaBig), for every mode other than 0 and 3, so for mode 2 with 17 digits, every digit character is below 116: the quotient digit of quorem comes from the top limbs alone, with the dividend's limbs below 2**32 and the divisor's top limb at least 2**26 (dshift leaves four leading zero bits)."
+    source := "invariant (dtoa returns digit strings); Python/dtoa.c:1141-1205, :1128-1135, :2543-2787"
+    status := .proven, prop := ``DtoaBigDigits, thm := some ``dtoaBigDigits_proven
+    notes := "Shrinks marshal-dtoa-digits-ascii: for 17 digits the floating-point quick path is not taken (ilim 17 is above Quick_max 14), so what remains open there is the small-integer path (smallIntDigits: be >= 0 and k <= 14), whose digit trunc(u / 10**k) is below 80 only if the log10 estimate k is at most one too large, a floating-point error argument. Not proven here: that the starting bigint d2b(u) has limbs below 2**32 (taken as a hypothesis, an invariant), and the assembly of the three paths into one statement about _Py_dg_dtoa. No pyFns are credited: the Python/dtoa.c rows belong to the Binary64 module." },
   { id := "marshal-dumps-stack-safe", pyFile := "Python/marshal.c"
     pyFns := ["w_complex_object", "_PyMarshal_WriteObjectToString", "w_object", "w_ref", "w_long",
       "marshal_dumps_impl"]

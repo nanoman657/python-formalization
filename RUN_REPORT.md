@@ -118,3 +118,24 @@ seed 11 49722/49722 agree (278 skipped), seed 12 49707/49707 agree. `.claude/bin
    17-digit dtoa), and `DtoaDigitsAscii` is the same kind of fact.
 
 These reviews are the author's own, not independent.
+
+## Item 2 follow-up (goal: prove `w_float_str` ASCII unconditionally): status, in progress
+
+Files: `lean/PyLean/Pickle/Marshal/DtoaLimbs.lean`. Build 3118 jobs passes; audit
+"4554 properties: 3862 proven, 594 refuted, 98 open, 0 failing".
+
+Proven (new entry `marshal-dtoa-bigint-digits`, theorem `dtoaBigDigits_proven`): on the
+multiple-precision path of `_Py_dg_dtoa`, for every mode other than 0 and 3 (so for `w_float_str`'s
+mode 2 with 17 digits), every digit is below 116, with no use of the `log10` estimate or of floating
+point. The proof is structural: all limbs of every bigint the path builds are below 2**32
+(`multadd`, `mult`, `pow5mult`, `lshift`, `quorem`), the divisor's top limb is at least 2**26 after
+`dshift` (normalization lemmas for `multadd`/`mult`/`pow5mult`, the leading-zero arithmetic of
+`lshift`), and `quorem` takes its quotient digit from the top limbs, so it is at most 64
+(`fixedDigits_lt`, `dtoaBig_digits_lt`).
+
+Not proven, so item 2 is still open: (a) the small-integer path `smallIntDigits` (be >= 0 and
+k <= 14), whose first digit `trunc(u / 10**k)` is small only because the `log10` estimate is not too
+small; the floating-point quick path is not taken for 17 digits (`ilim = 17 > Quick_max = 14`). (b)
+That `d2b(u)` has limbs below 2**32 (a hypothesis of `DtoaBigDigits`, an invariant I did not prove).
+(c) The assembly of the paths into one statement about `_Py_dg_dtoa`. `DtoaDigitsAscii` is unchanged
+as a statement; its entry note now says which part remains.

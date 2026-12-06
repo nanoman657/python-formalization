@@ -741,4 +741,50 @@ theorem dtoaBig_digits_lt (u : F64) (mode : Nat) (b0 : Bigint) (be : Int) (bbits
     · exact limbs32_multadd _ _ (by decide) (hb2 _ _ _)
     · exact hb2 _ _ _
 
+theorem loStep_snd_le (mask s : Nat) (st : Nat × Nat) : (loStep mask s st).2 ≤ st.2 := by
+  unfold loStep
+  split
+  · exact Nat.div_le_self _ _
+  · exact Nat.le_refl _
+
+theorem lo0bits_snd_le (y : Nat) : (lo0bits y).2 ≤ y := by
+  unfold lo0bits
+  dsimp only
+  split
+  · split
+    · exact Nat.le_refl _
+    · split
+      · exact Nat.div_le_self _ _
+      · exact Nat.div_le_self _ _
+  · generalize hst : loStep 0x3 2 (loStep 0xf 4 (loStep 0xff 8 (loStep 0xffff 16 (0, y)))) = st
+    have hle : st.2 ≤ y := by
+      rw [← hst]
+      exact Nat.le_trans (loStep_snd_le _ _ _) (Nat.le_trans (loStep_snd_le _ _ _)
+        (Nat.le_trans (loStep_snd_le _ _ _) (loStep_snd_le _ _ _)))
+    split
+    · split
+      · exact Nat.le_refl _
+      · exact Nat.le_trans (Nat.div_le_self _ _) hle
+    · exact hle
+
+/-- **On the multiple-precision path of `_Py_dg_dtoa`, every digit is below 116.** For every
+mode other than 0 and 3 (so for the 17-digit mode 2 that `w_float_str` uses), every input
+`dtoaBig` can see, with limbs below `2 ^ 32` in the starting bigint (`b0 = d2b(u)`, an invariant
+of the data) and a nonnegative power-of-two exponent of the divisor: every digit it returns is
+at most `48 + 64 + 1`. The quotient digit comes from the top limbs of the dividend and divisor
+alone (`quorem`), the divisor's top limb has four leading zero bits (`dshift`), and no fact about
+the size of the dividend, the `log10` estimate or the floating-point quick path is used.
+So ASCII holds on this path unconditionally; the small-integer path of the same function
+(`smallIntDigits`) is the part of `DtoaDigitsAscii` that is not proven. -/
+def DtoaBigDigits : Prop :=
+  ∀ (u : F64) (mode : Nat) (b0 : Bigint) (be : Int) (bbits : Nat) (denorm kc : Bool)
+    (b20 s20 : Int) (b5 s5 : Nat) (k0 ilim0 ilim1 ndigits : Int),
+    mode ≠ 0 → mode ≠ 3 → Limbs32 b0.x → 0 ≤ s20 →
+    ∀ r, dtoaBig u mode b0 be bbits denorm kc b20 s20 b5 s5 k0 ilim0 ilim1 ndigits = some r →
+      ∀ d ∈ r.1, d < 116
+
+theorem dtoaBigDigits_proven : DtoaBigDigits :=
+  fun u mode b0 be bbits denorm kc b20 s20 b5 s5 k0 ilim0 ilim1 ndigits h1 h2 h3 h4 =>
+    dtoaBig_digits_lt u mode b0 be bbits denorm kc b20 s20 b5 s5 k0 ilim0 ilim1 ndigits h1 h2 h3 h4
+
 end PyLean.Binary64
