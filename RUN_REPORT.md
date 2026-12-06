@@ -156,3 +156,10 @@ exceeds simp's step limit, so any plan that simplifies or splits the whole unfol
 Needed instead: a decomposition lemma stated about `_Py_dg_dtoa` through `show`/`change` on explicit
 intermediate values (or a copy of the function split into named pieces in the Pickle module), proven
 equal to it by `rfl`.
+
+Item 2, byte-level statement (new, proven): `writerFloatStrBytes_proven` (entry
+`marshal-writer-float-str-bytes`, credits `w_float_str`). `w_float_str` writes `len(text) % 256` then
+the text with each character reduced modulo 256 (C stores `char`), for every float and writer state,
+with no hypothesis on the characters. This drops the `c < 256` hypothesis that `WriterFloats` carries.
+It does not prove the text is ASCII; `marshal-writer-float-str` (ASCII) stays open behind
+`marshal-dtoa-digits-ascii`, as above.

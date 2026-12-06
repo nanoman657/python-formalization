@@ -52,7 +52,7 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   MarshalFloatStrRoundtrip RPyLongErrors rPyLongErrors_proven WPyLongBytes wPyLongBytes_proven
   WRefBehaviour wRef_behaviour_proven WRefTwice wRefTwice_proven WInitRefs wInitRefs_proven
   RRefBehaviour rRefBehaviour_proven WReserve wReserve_proven ReaderFloatStr readerFloatStr_proven
-  WriterFloatStr DtoaDigitsAscii ReadObjectOutcomes readObjectOutcomes_proven ReadEntryPoint
+  WriterFloatStr DtoaDigitsAscii WriterFloatStrBytes writerFloatStrBytes_proven ReadObjectOutcomes readObjectOutcomes_proven ReadEntryPoint
   readEntryPoint_proven WriteEntryPoint writeEntryPoint_proven DumpsOutcomes dumpsOutcomes_proven)
 open PyLean.Binary64 (DtoaBigDigits dtoaBigDigits_proven)
 
@@ -197,6 +197,12 @@ def entries : List Entry := [
     source := "marshal format (TYPE_FLOAT, TYPE_COMPLEX at version 1); Python/marshal.c:1127-1143, Python/pystrtod.c:298-331"
     status := .proven, prop := ``ReaderFloatStr, thm := some ``readerFloatStr_proven
     notes := "The model's `none` from PyOS_string_to_double is the Binary64 model's strtod fuel, reported as modelFuel (never a Python outcome); C has no such branch, and 3.15.2 gives ValueError for every parse failure, which is the `.error` side already. The message embeds the text, so it carries the ~ prefix. Texts with an embedded NUL are read up to the NUL (b'1.5\\x00zz' is 1.5 on 3.15.2): covered by the difftest (FLOAT_TEXT), not by a theorem." },
+  { id := "marshal-writer-float-str-bytes", pyFile := "Python/marshal.c"
+    pyFns := ["w_float_str"]
+    statement := "w_float_str writes the length of the 17-digit 'g' text modulo 256 and then the text one byte per character, each character modulo 256 (C stores char), with no hypothesis on the characters; when the formatter gives no text it is NoMemory."
+    source := "Python/marshal.c:371-380 (w_short_pstring of PyOS_double_to_string(v, 'g', 17, 0, NULL))"
+    status := .proven, prop := ``WriterFloatStrBytes, thm := some ``writerFloatStrBytes_proven
+    notes := "The hypothesis of marshal-writer-floats (every character below 256) is not needed for this statement. It does not say the text is ASCII: that is marshal-writer-float-str, still open behind marshal-dtoa-digits-ascii, and the two statements agree exactly when every character is below 256." },
   { id := "marshal-writer-float-str", pyFile := "Python/marshal.c"
     pyFns := ["w_float_str"]
     statement := "w_float_str writes the length of the 17-digit 'g' text modulo 256 and then the text, every byte of it ASCII (below 128), or NoMemory when the formatter fails."
