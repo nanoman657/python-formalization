@@ -1,0 +1,72 @@
+id: namespace-replace-keyword-check
+title: "SimpleNamespace.__replace__ merges keyword names without the str check that __init__ applies"
+priority: P4
+kind: twin-mismatch
+module: namespace
+files: [Objects/namespaceobject.c]
+functions: ["namespace_init", "namespace_replace"]
+status: CANDIDATE, NOT REPRODUCED ON CPython 3.15.2 (see observed)
+summary: |
+  SimpleNamespace(**k) rejects a keyword name that is not a str: namespace_init validates the
+  keyword dict with PyArg_ValidateKeywordArguments (Objects/namespaceobject.c:75) and raises
+  TypeError "keywords must be strings". ns.__replace__(**k) does not validate it: namespace_replace
+  merges the keyword dict with PyDict_Update (Objects/namespaceobject.c:252-257), so a key such as
+  1 is stored in __dict__. The entry is then invisible to repr (namespace_repr skips keys that are
+  not str, :125) and to attribute access by name. Two entry points of the same type that take the
+  same keyword arguments therefore accept different sets.
+likelihood: |
+  Low. It needs a non-str key passed through ** to __replace__, which normal copy.replace()
+  calls with str keywords do not do. The consequence is a silently stored, hidden entry, not a
+  crash.
+maybe_intended: |
+  Unclear, probably not. The __replace__ docstring says "new values for the specified
+  attributes" (Objects/namespaceobject.c:265-267), and a non-str key is not an attribute. No
+  documentation covers non-str keys, and the same type's __init__ rejects them.
+reproducer: |
+  from types import SimpleNamespace as S
+  try:
+      S(**{1: 2})
+      ctor_rejects = False
+  except TypeError:
+      ctor_rejects = True
+  r = S(a=1).__replace__(**{1: 2})
+  replace_accepts = r.__dict__.get(1) == 2
+  print('ctor rejects non-str keyword:', ctor_rejects, '; __replace__ keeps it:', replace_accepts)
+  if ctor_rejects and replace_accepts:
+      print('REPRODUCED namespace-replace-keyword-check')
+expected: |
+  Both entry points accept the same keyword dicts. A non-str keyword name is rejected by
+  __replace__ with the same TypeError "keywords must be strings" that __init__ raises, or it is
+  accepted by both.
+observed: |
+  Sandbox CPython 3.13.18 (the only interpreter available in this session, not 3.15.2):
+  S(**{1: 2}) raises TypeError "keywords must be strings"; S(a=1).__replace__(**{1: 2}) returns a
+  namespace whose __dict__ is {'a': 1, 1: 2}. So ctor_rejects is True and replace_accepts is True,
+  and the reproducer's last line would print REPRODUCED on 3.13.18.
+  python3 3.15.2: NOT RUN. A 3.15.2 build was attempted from the source tarball; the sandbox's
+  permission check blocked the configure step, so no 3.15.2 interpreter exists in this session.
+  The 3.15.2 source (Objects/namespaceobject.c:75 and :246-257) has the same asymmetry, which is
+  why the record stays a candidate. Its 3.15.2 status needs the reproducer run on 3.15.2.
+  main (python.exe): NOT RUN.
+promised_by: |
+  Objects/namespaceobject.c:265-267, the __replace__ docstring ("new values for the specified
+  attributes"), and the matching keyword validation in namespace_init (Objects/namespaceobject.c:75).
+cause: |
+  Objects/namespaceobject.c:246-257 (3.15.2) merges self's dict and then the kwargs dict with
+  PyDict_Update, with no call to PyArg_ValidateKeywordArguments. The same check runs in
+  namespace_init at :75.
+possible_fix: |
+  In namespace_replace, validate the kwargs dict with PyArg_ValidateKeywordArguments(kwargs)
+  before the PyDict_Update at line 253, as namespace_init does at line 75.
+duplicates:
+  issues: []
+  queries: []
+  search_status: |
+    NOT RUN. gh cannot read python/cpython from this container (403 "GitHub access to this
+    repository is not enabled"), so no issue search was made and no result is recorded. The
+    bugforge list in vendor/bugforge-results/README.md is not in this checkout (vendor/ is not in
+    git), so it was not checked either.
+lean:
+  property: PyLean.CoreLibs.Namespace.InitAndReplaceAcceptSameKeywords
+  refutation: PyLean.CoreLibs.Namespace.initAndReplaceAcceptSameKeywords_refuted
+  status: written in lean/PyLean/CoreLibs/Namespace/Props.lean; not compiled in this session
