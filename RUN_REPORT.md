@@ -226,3 +226,14 @@ invariant `small_digits` (compiles up to one `sorry` in the `succ` case; kept ou
 build and audit stay sorry-free). Remaining: finish `small_digits` (trunc_bracket, `|u1| <= 10^j`,
 `IV_mul` by 10, `bumpUp_lt`), prove the starting bound `u < 20*10^k` from `dK`, then close
 `SmallIntPathAscii`. Item 6 was not started.
+
+### Item 2 update (budget raised to $30)
+
+`small_digits` is now proven sorry-free (DtoaSmall.lean): from an integer start `n` in
+`[-10*10^j, 20*10^j]` every digit the small-integer loop emits is below 128. DtoaStart.lean proves
+`smallIntPathAscii_of : SmallStart -> SmallIntPathAscii` and `writerFloatStr_of_start`. The only
+remaining gap is `SmallStart`: on the small-integer path `|dd|` is an integer `n <= 20*10^k`. That
+needs (a) the d2b value (`b * 2^be = |dd|`), (b) the dFront mantissa in [1,2) with `|dd| < 2^(i1+1)`,
+(c) a monotone lower bound on the float estimate `ds` of dtoa.c:2400 (`F64.sub/mul/add` through
+`ofRat_toRat_mono`, then kernel evaluation at mantissa 1 for each exponent), and (d) the `u < tens k1`
+correction step. Not started.
