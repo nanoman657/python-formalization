@@ -1,4 +1,5 @@
 {
-  "limit_usd": 25,
-  "warn_at": [0.8, 0.9]
+  "limit_usd": 8,
+  "warn_at": [0.8, 0.9],
+  "resets": [{"at": "2026-12-06T08:00:00Z", "limit_usd": 20}]
 }

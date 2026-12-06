@@ -10,6 +10,10 @@ Runs as a hook (see .claude/settings.json):
                     limit in USD) or "budget +10" (add to it), then the agent can go on.
 
 Settings come from .claude/budget.json: {"limit_usd": 25, "warn_at": [0.8, 0.9]}.
+An optional "resets": [{"at": "2026-12-06T08:00:00Z", "limit_usd": 20}] starts a new budget
+period at each time given: from then on only spending after that time counts, against the new
+limit, and a raise typed earlier no longer applies. A session that is still working at that
+time just goes on; one that already stopped waits for a message, as before.
 State per session is kept in ~/.claude/budget-guard/<session_id>.json, outside the repository.
 
 The spend is an estimate: transcript tokens times list prices. On this project's sessions it
@@ -18,8 +22,10 @@ came within a few percent of the platform's figure. Any error makes the hook do 
 
 `budget_guard.py --report` prints the estimate for the newest session on this machine.
 """
+import datetime
 import glob
 import json
+import math
 import os
 import re
 import sys
@@ -77,8 +83,27 @@ def session_files(transcript_path, session_id):
     return [transcript_path]
 
 
-def spend(files):
-    best = {}  # message id -> (model, usage) with the largest output count seen
+def epoch(text):
+    """Seconds since 1970 for an ISO-8601 time such as 2026-12-06T08:00:00Z."""
+    t = datetime.datetime.fromisoformat(text.strip().replace("Z", "+00:00"))
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=datetime.timezone.utc)
+    return t.timestamp()
+
+
+def period(cfg, now):
+    """The budget period at time now: (name, start or None, limit). Later resets win."""
+    name, start, limit = "start", None, float(cfg["limit_usd"])
+    for r in sorted(cfg.get("resets") or [], key=lambda r: epoch(r["at"])):
+        t = epoch(r["at"])
+        if now >= t:
+            name, start, limit = r["at"], t, float(r["limit_usd"])
+    return name, start, limit
+
+
+def spend(files, since=None):
+    """Estimated USD spent, counting only messages written at or after since (epoch seconds)."""
+    best = {}  # message id -> (model, usage, time) with the largest output count seen
     for path in files:
         try:
             fh = open(path, encoding="utf-8", errors="replace")
@@ -98,8 +123,17 @@ def spend(files):
                     continue
                 old = best.get(mid)
                 if old is None or (u.get("output_tokens") or 0) >= (old[1].get("output_tokens") or 0):
-                    best[mid] = (m.get("model"), u)
-    return sum(message_cost(model, u) for model, u in best.values())
+                    best[mid] = (m.get("model"), u, d.get("timestamp"))
+    total = 0.0
+    for model, u, ts in best.values():
+        if since is not None and ts:
+            try:
+                if epoch(ts) < since:
+                    continue
+            except ValueError:
+                pass  # an unreadable time counts, so the estimate errs high
+        total += message_cost(model, u)
+    return total
 
 
 def load_config(project_dir):
@@ -141,16 +175,38 @@ def context(event, text):
     emit({"hookSpecificOutput": {"hookEventName": event, "additionalContext": text}})
 
 
+def suggest(limit, cost):
+    """A raised limit worth typing: half as much again, and at least $1 above the spend."""
+    return math.ceil(max(limit * 1.5, cost + 1))
+
+
+def upcoming(cfg, now):
+    """Sentences on the resets still ahead, for the agent."""
+    out = []
+    for r in sorted(cfg.get("resets") or [], key=lambda r: epoch(r["at"])):
+        if epoch(r["at"]) > now:
+            out.append(f" At {r['at']} the budget resets: spending from then on counts against "
+                       f"a new ${float(r['limit_usd']):.2f} budget.")
+    return "".join(out)
+
+
 def handle(ev):
     event = ev.get("hook_event_name", "")
     sid = ev.get("session_id") or "unknown"
     project = os.environ.get("CLAUDE_PROJECT_DIR") or ev.get("cwd") or os.getcwd()
     cfg = load_config(project)
+    now = time.time()
+    pname, pstart, limit = period(cfg, now)
     st = load_state(sid)
-    limit = float(st.get("limit_usd") or cfg["limit_usd"])
+    new_period = st.get("period", "start") != pname
+    if new_period:
+        st = {}  # a raise or warning from an earlier period no longer applies
+    st["period"] = pname
+    limit = float(st.get("limit_usd") or limit)
     warn_at = sorted(float(x) for x in cfg.get("warn_at", []))
     tp = ev.get("transcript_path")
-    cost = spend(session_files(tp, sid)) if tp else 0.0
+    cost = spend(session_files(tp, sid), pstart) if tp else 0.0
+    since = f" since the reset at {pname}" if pstart is not None else ""
 
     if event == "UserPromptSubmit":
         m = None
@@ -164,27 +220,29 @@ def handle(ev):
             st["warned"] = [w for w in st.get("warned", []) if cost >= w * limit]
             save_state(sid, st)
             context(event, f"Budget guard: the person set this session's budget to ${limit:.2f}. "
-                           f"Estimated spend so far: ${cost:.2f}.")
+                           f"Estimated spend{since}: ${cost:.2f}." + upcoming(cfg, now))
         elif cost >= limit:
-            context(event, f"Budget guard: estimated spend ${cost:.2f} has reached the ${limit:.2f} "
+            context(event, f"Budget guard: estimated spend{since} (${cost:.2f}) has reached the ${limit:.2f} "
                            "budget. Any tool call will stop the session again. Answer without "
                            "tools, or the person can raise the budget with a line such as "
-                           f"'budget {max(limit * 1.5, limit + 1):.0f}'.")
+                           f"'budget {suggest(limit, cost)}'.")
         return
 
     if event == "SessionStart":
+        if new_period:
+            save_state(sid, st)
         context(event, f"Budget guard: this session has a budget of ${limit:.2f} (estimated "
-                       f"spend so far ${cost:.2f}). You will get a note at "
+                       f"spend{since} ${cost:.2f}). You will get a note at "
                        + ", ".join(f"{w:.0%}" for w in warn_at)
-                       + " of it; at 100% the session stops until the person raises the budget. "
-                       "Run .claude/bin/budget to check the spend.")
+                       + " of it; at 100% the session stops until the person raises the budget."
+                       + upcoming(cfg, now) + " Run .claude/bin/budget to check the spend.")
         return
 
     if event == "PostToolUse":
         if cost >= limit:
-            msg = (f"Budget guard: estimated spend ${cost:.2f} reached this session's "
+            msg = (f"Budget guard: estimated spend{since} (${cost:.2f}) reached this session's "
                    f"${limit:.2f} budget, so the session stopped. To continue, send a message "
-                   f"with a line such as 'budget {max(limit * 1.5, limit + 1):.0f}'.")
+                   f"with a line such as 'budget {suggest(limit, cost)}'.")
             emit({"continue": False, "stopReason": msg, "systemMessage": msg})
             return
         warned = set(st.get("warned", []))
@@ -192,10 +250,15 @@ def handle(ev):
         if due:
             st["warned"] = sorted(warned | set(due))
             save_state(sid, st)
-            context(event, f"Budget guard: estimated spend is ${cost:.2f}, {cost / limit:.0%} of "
-                           f"this session's ${limit:.2f} budget. Finish the step you are on, then "
+            context(event, f"Budget guard: estimated spend{since} is ${cost:.2f}, {cost / limit:.0%} "
+                           f"of this session's ${limit:.2f} budget. Finish the step you are on, then "
                            "commit and push your work and bring your report up to date. The "
-                           f"session stops at ${limit:.2f}.")
+                           f"session stops at ${limit:.2f}." + upcoming(cfg, now))
+        elif new_period:
+            save_state(sid, st)
+            context(event, f"Budget guard: the budget reset at {pname}. Estimated spend since then: "
+                           f"${cost:.2f} of a new ${limit:.2f} budget. Carry on with your work."
+                           + upcoming(cfg, now))
 
 
 def report():
@@ -206,9 +269,16 @@ def report():
     main = max(files, key=os.path.getmtime)
     sid = os.path.basename(main)[:-len(".jsonl")]
     project = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
-    limit = float(load_state(sid).get("limit_usd") or load_config(project)["limit_usd"])
-    cost = spend(session_files(main, sid))
-    print(f"estimated spend ${cost:.2f} of ${limit:.2f} budget ({cost / limit:.0%}), session {sid}")
+    cfg = load_config(project)
+    now = time.time()
+    pname, pstart, limit = period(cfg, now)
+    st = load_state(sid)
+    if st.get("period", "start") == pname:
+        limit = float(st.get("limit_usd") or limit)
+    cost = spend(session_files(main, sid), pstart)
+    since = f" since the reset at {pname}" if pstart is not None else ""
+    print(f"estimated spend{since} ${cost:.2f} of ${limit:.2f} budget ({cost / limit:.0%}), "
+          f"session {sid}." + upcoming(cfg, now))
 
 
 def main():

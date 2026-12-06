@@ -236,3 +236,8 @@ Edits under `.claude/` are denied, so a session cannot change its own permission
   written a moment after each step.
 - To continue, send a message containing a line `budget 40` (new limit in USD) or
   `budget +10`.
+- To match a plan's usage window, add resets to `budget.json`:
+  `"resets": [{"at": "2026-12-06T08:00:00Z", "limit_usd": 20}]`. From that time on, only
+  spending after it counts, against the new limit, and an earlier `budget` raise no longer
+  applies. A session still working then just goes on. One that had already stopped waits for
+  a message, and any message after the reset resumes it on the new budget.
