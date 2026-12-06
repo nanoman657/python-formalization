@@ -30,6 +30,7 @@ import PyLean.Pickle.Marshal.FloatAscii
 import PyLean.Pickle.Marshal.Entry
 import PyLean.Pickle.Marshal.DtoaLimbs
 import PyLean.Pickle.Marshal.DtoaGlue
+import PyLean.Pickle.Marshal.DtoaMono
 
 /-!
 `Lib/pickle.py` vs `Modules/_pickle.c`, CPython 3.15.2, on plain data: None,
