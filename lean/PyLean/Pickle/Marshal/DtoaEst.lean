@@ -110,7 +110,8 @@ set_option maxRecDepth 8192 in
 theorem ds_mono (x one : F64) (hxf : x.isFinite = true) (hof : one.isFinite = true)
     (hx1 : 1 ≤ x.toRat) (hx2 : x.toRat ≤ 2) (ho : one.toRat = 1) (i1 : Int)
     (hi1 : -1023 ≤ i1) (hi2 : i1 ≤ 1023) :
-    (dsOf one i1).toRat ≤ (dsOf x i1).toRat := by
+    (dsOf one i1).toRat ≤ (dsOf x i1).toRat ∧ (dsOf x i1).isFinite = true ∧
+      (dsOf x i1).toRat ≤ ((1025 : Int) : Rat) := by
   obtain ⟨⟨c15f, c15v⟩, hcs⟩ := const_facts
   obtain ⟨c1f, c1a, c1b⟩ := hcs _ (Or.inl rfl)
   obtain ⟨c2f, c2a, c2b⟩ := hcs _ (Or.inr (Or.inl rfl))
@@ -156,6 +157,6 @@ theorem ds_mono (x one : F64) (hxf : x.isFinite = true) (hof : one.isFinite = tr
   have st4 := add_step (x := F64.add (F64.mul (F64.sub one c15) c1) c2)
     (x' := F64.add (F64.mul (F64.sub x c15) c1) c2) (y := F64.mul (F64.ofInt i1) c3)
     st3.fa st3.fb hMf 1025 (by decide) (by grind) (by grind) (by grind) (by grind) st3.le
-  exact st4.le
+  exact ⟨st4.le, st4.fb, st4.bb.2⟩
 
 end PyLean.Pickle.Marshal
