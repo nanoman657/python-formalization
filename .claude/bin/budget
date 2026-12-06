@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Print this session's estimated spend and its budget.
+exec python3 -I "$(dirname "$0")/../hooks/budget_guard.py" --report

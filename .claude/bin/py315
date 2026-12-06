@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# CPython 3.15.2, for checking a statement against the real interpreter:
+#   .claude/bin/py315 -c 'import marshal; print(marshal.loads(b"N"))'
+#   .claude/bin/py315 path/to/script.py
+source "$(dirname "$0")/_common.sh"; need_py315
+exec "$PY315" "$@"

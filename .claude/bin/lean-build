@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# lake build from lean/. Extra arguments are build targets, e.g. PyLean.Pickle.
+source "$(dirname "$0")/_common.sh"; need_lean
+cd "$REPO/lean"
+exec lake build "$@"

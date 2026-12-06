@@ -200,3 +200,39 @@ environment (section 1).
 - The CPython 3.15.2 build lives in the scratchpad and must be rebuilt when it is gone.
 - Local `lake` needs the user's permission each session.
 - Four of the six allowed hosts are untested and may be unnecessary (section 1).
+
+---
+
+## 11. Agent scripts, permissions and the budget guard
+
+Cloud sessions in Auto mode block some commands and wait for a person to approve them.
+To avoid that, `.claude/settings.json` allows exactly the scripts in `.claude/bin/` and
+nothing broader. Run them from the repository root, one per command, never chained with
+`&&` or `;` (a rule must match every part of a chained command):
+
+| Script | Does |
+|---|---|
+| `.claude/bin/lean-build [targets]` | `lake build` from `lean/` |
+| `.claude/bin/lean-check FILE.lean...` | `lake env lean FILE` (paths from the root or from `lean/`) |
+| `.claude/bin/audit` | `lake build`, then `lake env lean Audit.lean` only if the build passed |
+| `.claude/bin/difftest NAME [args]` | `difftest/NAME_diff.py` under CPython 3.15.2 |
+| `.claude/bin/check-bugs [ids]` | `scripts/check_bugs.py` against CPython 3.15.2 |
+| `.claude/bin/py315 ARGS` | CPython 3.15.2 itself, for checking a statement |
+| `.claude/bin/install-lean`, `.claude/bin/build-cpython` | Fallbacks if the environment's setup script did not install them |
+| `.claude/bin/budget` | This session's estimated spend and budget |
+
+The scripts set `PATH` themselves. CPython 3.15.2 is expected at `/opt/py315`, where the
+`python-formalization` environment's setup script builds it before Claude starts.
+
+Edits under `.claude/` are denied, so a session cannot change its own permissions or budget.
+
+**Budget guard** (`.claude/hooks/budget_guard.py`, limit in `.claude/budget.json`):
+
+- At the start, the agent is told its budget.
+- After each tool call, the session's spend is estimated from its transcript (list prices;
+  within a few percent of the platform's figure on this project's sessions).
+- At 80% and 90% the agent is told to commit, push and update its report.
+- At 100% the session stops. It may run one more step first, because the transcript is
+  written a moment after each step.
+- To continue, send a message containing a line `budget 40` (new limit in USD) or
+  `budget +10`.

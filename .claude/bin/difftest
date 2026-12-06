@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Run difftest/<name>_diff.py under CPython 3.15.2, e.g. `.claude/bin/difftest marshal --cases 50000 --seed 1`.
+# The Lean difftest binary comes from a full lake build.
+source "$(dirname "$0")/_common.sh"; need_py315
+[ $# -ge 1 ] || { echo "usage: .claude/bin/difftest NAME [args...]" >&2; exit 2; }
+name="$1"; shift
+[[ "$name" =~ ^[A-Za-z0-9_]+$ ]] || { echo "bad difftest name: $name" >&2; exit 2; }
+cd "$REPO"
+[ -f "difftest/${name}_diff.py" ] || { echo "no difftest/${name}_diff.py" >&2; exit 2; }
+exec "$PY315" "difftest/${name}_diff.py" "$@"
