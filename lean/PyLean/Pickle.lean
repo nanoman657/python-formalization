@@ -23,6 +23,8 @@ import PyLean.Pickle.Marshal.CrashProps
 import PyLean.Pickle.Marshal.Pieces
 import PyLean.Pickle.Marshal.FileFlag
 import PyLean.Pickle.Marshal.FloatText
+import PyLean.Pickle.Marshal.ReadLong
+import PyLean.Pickle.Marshal.RefProps
 
 /-!
 `Lib/pickle.py` vs `Modules/_pickle.c`, CPython 3.15.2, on plain data: None,
@@ -43,7 +45,9 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   WriterComplete writerComplete_proven ReaderLong64 readerLong64_proven ReaderFloats readerFloats_proven
   ReaderBytes readerBytes_proven ReaderInts readerInts_proven
   RefSlots refSlots_proven FileDump fileDump_proven FileLoad fileLoad_proven FileLoadBytes fileLoadBytes_proven
-  MarshalFloatStrRoundtrip)
+  MarshalFloatStrRoundtrip RPyLongErrors rPyLongErrors_proven WPyLongBytes wPyLongBytes_proven
+  WRefBehaviour wRef_behaviour_proven WRefTwice wRefTwice_proven WInitRefs wInitRefs_proven
+  RRefBehaviour rRefBehaviour_proven WReserve wReserve_proven)
 
 def entries : List Entry := [
   { id := "marshal-writer-strings", pyFile := "Python/marshal.c"
@@ -138,6 +142,48 @@ def entries : List Entry := [
     source := "marshal round trip, Doc/library/marshal.rst", status := .proven
     prop := ``MarshalIntRoundtrip, thm := some ``marshalIntRoundtrip_proven
     notes := "Runs the int branches of w_complex_object and r_object (TYPE_INT, TYPE_LONG, with and without FLAG_REF); those two rows are not credited here since their other branches are not covered. The size bound is w_PyLong's own limit (SIZE32_MAX shorts)." },
+  { id := "marshal-reader-long", pyFile := "Python/marshal.c"
+    pyFns := ["r_PyLong"]
+    statement := "r_PyLong reads a signed 32-bit count n and then |n| shorts, and gives the same value, position and exception as a flat loop over those shorts: EOFError on a short buffer, ValueError 'bad marshal data (long size out of range)' for n = -2**31, '(digit out of range in long)' for a short of 0x8000 or more, '(unnormalized long data)' for a zero last short, on every reader state."
+    source := "invariant (reader accepts what the writer writes and rejects the rest); Python/marshal.c:1012-1059, :1063-1113"
+    status := .proven, prop := ``RPyLongErrors, thm := some ``rPyLongErrors_proven
+    notes := "The model groups shorts into 30-bit digits as _w_digits32 does; the statement's reference side (longSpec) is one loop over |n| shorts, so the digit grouping is checked. Spelled-out clauses: the count -2**31, a bad digit after k valid shorts, and a zero last short for either sign. Difftest: loads of random and grammar-built streams (marshal_diff.py), with the n = 2**31-1 count and every digit boundary." },
+  { id := "marshal-w-pylong", pyFile := "Python/marshal.c"
+    pyFns := ["w_PyLong"]
+    statement := "w_PyLong writes byte 108 + flag ('l' with FLAG_REF if w_ref set it), then the signed count and the base-2**15 digits; zero is 'l' and a zero count; a count past SIZE32_MAX is unmarshallable. Through dumps, for an int outside 32 bits the first byte is 0xec exactly when version >= 3 and the object is not uniquely referenced, else 0x6c."
+    source := "marshal format (TYPE_LONG, FLAG_REF), Python/marshal.c:299-357, :383-435; Lib/test/test_marshal.py"
+    status := .proven, prop := ``WPyLongBytes, thm := some ``wPyLongBytes_proven
+    notes := "Pins the flag byte that MarshalIntRoundtrip and MarshalLongPathsAgree do not (a w_PyLong that drops the flag would pass both). The count-past-SIZE32_MAX clause needs an int of 2**(15*2**31) magnitude and is model-only." },
+  { id := "marshal-w-ref", pyFile := "Python/marshal.c"
+    pyFns := ["w_ref"]
+    statement := "w_ref from any writer state: no table or version < 3 writes nothing (flag 0); a uniquely referenced object that is not an interned str is not entered; an object in the table without the bit-31 mark writes TYPE_REF ('r') and its 32-bit index; one with the mark is the recursion error (unmarshallable object); an object not in a full table (0x7fffffff entries) is 'too many objects'; otherwise it is entered at the next index, with bit 31 for code, slice and frozendict, and FLAG_REF is requested."
+    source := "marshal format (TYPE_REF, FLAG_REF), Doc/library/marshal.rst; Python/marshal.c:383-435"
+    status := .proven, prop := ``WRefBehaviour, thm := some ``wRef_behaviour_proven
+    notes := "The 'too many objects' clause needs 2**31 objects and is model-only. The recursion error text is replaced by 'unmarshallable object' in _PyMarshal_WriteObjectToString, as CPython 3.15.2 shows (a slice that contains a list that contains it). The uniquely-referenced early return is the writer's oracle (WCfg.unique); the difftest keeps every object alive, so that clause is not difftested." },
+  { id := "marshal-w-ref-twice", pyFile := "Python/marshal.c"
+    pyFns := ["w_ref"]
+    statement := "An object written twice in a row from version 3 on is entered at the first index and then written as TYPE_REF with that index; a code object, slice or frozendict written again before w_complete is the recursion error."
+    source := "marshal format (TYPE_REF), Doc/library/marshal.rst; Python/marshal.c:383-435"
+    status := .proven, prop := ``WRefTwice, thm := some ``wRefTwice_proven
+    notes := "Built on marshal-w-ref. Difftest: marshal.dumps of shared sub-objects at versions 3-6 and of recursive lists (marshal_diff.py dumps cases)." },
+  { id := "marshal-w-init-refs", pyFile := "Python/marshal.c"
+    pyFns := ["w_init_refs"]
+    statement := "The writer starts with empty output and a reference table that exists exactly when version >= 3, and marshal.dumps runs the walk from that state; below version 3, w_ref never writes TYPE_REF or FLAG_REF; from version 3 a shared object is entered as the first table entry with FLAG_REF requested."
+    source := "marshal format versions, Doc/library/marshal.rst (version 3 added object references); Python/marshal.c:786-798"
+    status := .proven, prop := ``WInitRefs, thm := some ``wInitRefs_proven
+    notes := "The failure of _Py_hashtable_new_full (PyErr_NoMemory) is an allocation failure the model does not have." },
+  { id := "marshal-r-ref", pyFile := "Python/marshal.c"
+    pyFns := ["r_ref"]
+    statement := "A flagged int is registered at index refs.length, and a later TYPE_REF to that index returns the same object (same heap address) without allocating; TYPE_REF to a negative index, an index past the table or an unfilled placeholder is ValueError 'bad marshal data (invalid reference)'; a registered index returns the object and consumes five bytes."
+    source := "marshal format (TYPE_REF, FLAG_REF), Doc/library/marshal.rst; Python/marshal.c:1186-1196, :1728-1743"
+    status := .proven, prop := ``RRefBehaviour, thm := some ``rRefBehaviour_proven
+    notes := "The R_REF macro with a NULL object is the caller's error path (the exception is already set) and PyList_Append failure is an allocation failure; neither is in the model. Difftest: loads of streams with flagged objects and TYPE_REF to valid, placeholder and missing slots." },
+  { id := "marshal-w-reserve", pyFile := "Python/marshal.c"
+    pyFns := ["w_reserve"]
+    statement := "w_reserve on a bytes writer returns 0 without a new error when ptr is NULL; otherwise the new size is size + max(delta, needed) with delta = size + 1024 up to 16 MiB and size / 8 above, it is NOMEMORY exactly when that sum exceeds PY_SSIZE_T_MAX, a grown buffer holds the needed bytes, and WFERR_NOMEMORY is MemoryError."
+    source := "invariant (the writer's buffer always has room for the bytes written); Python/marshal.c:138-170, :1959-1979"
+    status := .proven, prop := ``WReserve, thm := some ``wReserve_proven
+    notes := "Chosen over an exclusion because the NOMEMORY outcome is deterministic arithmetic, not an allocator result. Model-only: it needs a buffer of about 2**62 bytes. A _PyBytes_Resize failure (an allocator MemoryError) and the FILE* branch (w_flush, excluded C-API writers) are not modelled; the model keeps the output as one list, so growth itself is invisible elsewhere." },
   { id := "marshal-dumps-stack-safe", pyFile := "Python/marshal.c"
     pyFns := ["w_complex_object", "_PyMarshal_WriteObjectToString", "w_object", "w_ref", "w_long",
       "marshal_dumps_impl"]
