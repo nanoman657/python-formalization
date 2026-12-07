@@ -1,5 +1,6 @@
 import PyLean.Pickle.Marshal.QuoremGap
 import PyLean.Binary64.BigintProps2
+import PyLean.Pickle.Marshal.DtoaLimbs
 
 /-!
 # `quorem` (dtoa.c:1141-1205): the corrected statement and its proof
@@ -220,6 +221,47 @@ theorem quorem_arith (Bp valL valLb t bt q0 : Nat) (hLlt : valL < Bp) (hLb : val
     have e3 : (q0 + 2) * (Bp * t) ≤ (q0 + 2) * (valL + Bp * t) := Nat.mul_le_mul_left _ (by omega)
     grind
 
+/-- The `if x[wds-1]==0 then trim` store of `quorem` leaves a `Normal` Bigint. -/
+theorem normal_trimIte (b : Bigint) (x : List Nat) (hl : Limbs32 x) (hne : x ≠ []) :
+    Normal { b with x := if x.getLastD 0 == 0 then trimKeep1 x else x } := by
+  by_cases h0 : (x.getLastD 0 == 0) = true
+  · simp only [h0, ↓reduceIte]
+    have hk := trimKeep1_props x hl
+    refine ⟨hk.2.2, ?_, ?_⟩
+    · unfold trimKeep1
+      cases hh : trimHigh x with
+      | nil => simpa using hne
+      | cons a as => simp
+    · unfold trimKeep1
+      cases hh : trimHigh x with
+      | nil =>
+        left
+        cases x with
+        | nil => exact absurd rfl hne
+        | cons a as => simp [Bigint.wds]
+      | cons a as =>
+        right
+        have := trimHigh_topNz x (by rw [hh]; simp)
+        rw [hh] at this
+        exact this.2
+  · simp only [h0, Bool.false_eq_true, ↓reduceIte]
+    refine ⟨hl, hne, Or.inr ?_⟩
+    simpa [Bigint.top] using h0
+
+theorem quoremB1_normal (b S : Bigint) (hbN : Normal b) (hS : Limbs32 S.x)
+    (hlen : b.x.length = S.x.length) : Normal (quoremB1 b S) := by
+  unfold quoremB1
+  by_cases h0 : (b.top / (S.top + 1) != 0) = true
+  · simp only [h0, ↓reduceIte]
+    generalize b.top / (S.top + 1) = q at *
+    obtain ⟨T, hT, hRl, hRlen⟩ := quoremSub_val q S.x b.x 0 0 hS hbN.limbs hlen.symm (by omega)
+    apply normal_trimIte b _ hRl
+    intro h
+    rw [h] at hRlen
+    exact hbN.ne (List.length_eq_zero_iff.1 (by simpa using hRlen.symm))
+  · simp only [h0, Bool.false_eq_true, ↓reduceIte]
+    exact hbN
+
 /-- `QuoremSpec` with the two things `quorem` assumes: 32-bit limbs, and the guard
 `b->wds <= S->wds` that dtoa.c checks under `#ifdef DEBUG` (`Bug("oversize b in quorem")`). -/
 def QuoremSpecFixed : Prop :=
@@ -228,13 +270,14 @@ def QuoremSpecFixed : Prop :=
     let r := quorem b S
     b.val = r.1 * S.val + r.2.val ∧ r.2.val < S.val
 
-/-- `QuoremSpecFixed` plus the two facts a loop over `quorem` needs: the remainder keeps 32-bit
-limbs and `r->wds <= S->wds`. -/
+/-- `QuoremSpecFixed` plus the facts a loop over `quorem` needs: a `Normal` dividend (32-bit limbs,
+nonempty, top limb nonzero unless a single limb) leaves a `Normal` remainder, and
+`r->wds <= S->wds`. -/
 def QuoremSpecLimbs : Prop :=
   ∀ b S : Bigint, Limbs32 b.x → Limbs32 S.x → b.wds ≤ S.wds → 2 ^ 27 ≤ S.top → S.top < 2 ^ 28 →
     b.val < 10 * S.val →
     let r := quorem b S
-    (b.val = r.1 * S.val + r.2.val ∧ r.2.val < S.val) ∧ Limbs32 r.2.x ∧ r.2.wds ≤ S.wds
+    (b.val = r.1 * S.val + r.2.val ∧ r.2.val < S.val) ∧ (Normal b → Normal r.2) ∧ r.2.wds ≤ S.wds
 
 theorem quoremSpecLimbs_proven : QuoremSpecLimbs := by
   intro b S hb hS hw ht1 ht2 hlt
@@ -256,7 +299,7 @@ theorem quoremSpecLimbs_proven : QuoremSpecLimbs := by
     have h6 : 2 ^ (32 * L.length) ≤ 2 ^ (32 * L.length) * t := Nat.le_mul_of_pos_right _ h5
     have : b.val = limbsVal b.x := rfl
     have : S.val = limbsVal S.x := rfl
-    refine ⟨?_, hb, by omega⟩
+    refine ⟨?_, fun h => h, by omega⟩
     constructor <;> omega
   · have hbne : b.x ≠ [] := by
       intro h
@@ -284,6 +327,7 @@ theorem quoremSpecLimbs_proven : QuoremSpecLimbs := by
     have hqS : b.top / (S.top + 1) * S.val ≤ b.val := hA1
     have hA2' : b.val < (b.top / (S.top + 1) + 2) * S.val := hA2
     obtain ⟨hb1v, hb1l, hb1len⟩ := quoremB1_props b S hb hS hlen hqS
+    have hb1N : Normal b → Normal (quoremB1 b S) := fun hbN => quoremB1_normal b S hbN hS hlen
     rw [quorem_eq b S hb1]
     generalize quoremB1 b S = b1 at *
     generalize b.top / (S.top + 1) = q0 at *
@@ -327,16 +371,20 @@ theorem quoremSpecLimbs_proven : QuoremSpecLimbs := by
       simp only [Bigint.val] at hb1v hA2' hSle hm hm2 ⊢
       obtain ⟨hk1, hk2, hk3⟩ := hk
       have hRl' : (R.length = b1.x.length) := hRlen
-      refine ⟨?_, ?_⟩
+      have hRne : R ≠ [] := by
+        intro h; rw [h] at hRlen
+        have h1 : b1.x.length = 0 := by simpa using hRlen.symm
+        exact hSne (List.length_eq_zero_iff.1 (by omega))
+      refine ⟨?_, fun _ => normal_trimIte b1 R hRl hRne, ?_⟩
       · split
         · omega
         · omega
       · split
-        · exact ⟨hk3, by simp only [Bigint.wds]; omega⟩
-        · exact ⟨hRl, by simp only [Bigint.wds]; omega⟩
+        · simp only [Bigint.wds]; omega
+        · simp only [Bigint.wds]; omega
     · simp only [hc, ↓reduceIte]
       have hlt1 : ¬ S.val ≤ b1.val := fun h => hc (hcn.mpr h)
-      exact ⟨by omega, hb1l, hw1⟩
+      exact ⟨by omega, hb1N, hw1⟩
 
 theorem quoremSpecFixed_proven : QuoremSpecFixed := by
   intro b S hb hS hw ht1 ht2 hlt

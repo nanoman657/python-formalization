@@ -397,3 +397,14 @@ Still missing for item 6 (so both Pickle rows stay `.open`): a `TopNz` fact for 
 the `fixedDigits` value invariant with `bumpUp`/`stripTrailingZeros`, the quick path and
 `smallIntDigits` (F64 error analysis), the k-estimate/setup, `FormatTextAccurate17`, and
 `StrtodCorrectlyRounded` (a Binary64 row). Item 6 is not closed.
+
+## Update: remainder `Normal` and bigint facts for the `fixedDigits` loop
+
+- `QuoremSpecLimbs` now also gives `Normal b → Normal (quorem b S).2`.
+- New `Pickle/Marshal/FixedDigitsBig.lean`: for a nonzero `Normal` remainder, `lshift b 1` and
+  `multadd b 10 0` stay `Normal` with values `2*b` and `10*b`, and `multadd b 10 0` has at most
+  `S.wds` limbs when `S.top < 2^28`. These are the bigint steps of `fixedDigits`
+  (dtoa.c:2756-2787).
+- No registry row changed. `FormatTextAccurate17` and `marshal-float-str-roundtrip` stay `.open`.
+  **Item 6 is not closed.** Still missing: the `fixedDigits` accuracy invariant, the quick and
+  small-int digit paths, the k-estimate, and `StrtodCorrectlyRounded` (a Binary64 row).
