@@ -349,3 +349,12 @@ both Pickle rows stay `.open`.
 and `shift_mant` show that `ratio`'s `setWord0 x (word0 x + k * Exp_msk1)` adds `k` to the exponent field and keeps
 the fraction (hypotheses: `x.bits < 2^63`, `x.bexp + k < 2047`, and `x.bexp ≠ 0` for the mantissa). Still missing:
 the 2.5-ulp bound via `div_spec`, then the three rungs after it. Item 6 is not closed; both Pickle rows stay `.open`.
+
+`RatioBound` rung, step 4 started (`Pickle/Marshal/RatioBound.lean`, proven, no `sorry`, imported and audited):
+`ofRat_half_ulp` (a finite `ofRat Q` is within half an ulp of `Q`), `ofRat_lsb_ge` (the same bound at a grid
+spacing `pw j ≤ Q`), with helpers `abs_cases'`, `rep_succ`, `rep_pred`. The next lemma, `val_window` (a limb list's
+value lies in the interval its top three limbs give), is written but its three-limb case exhausts memory under
+`grind`; it is not committed. Not started: `ratio_eq`, then `RatioBoundFixed` (the corrected 2.5-ulp bound, with
+limbs below `2^32`, nonzero top limbs and the exponent gap at most 1000 as stated hypotheses). The rungs after it
+(mode-2 digit loop, `FormatTextAccurate17`, `StrtodCorrectlyRounded`) are untouched. Audit: 4556 properties,
+3866 proven, 594 refuted, 96 open, 0 failing. Item 6 is not closed; both Pickle rows stay `.open`.
