@@ -408,3 +408,17 @@ the `fixedDigits` value invariant with `bumpUp`/`stripTrailingZeros`, the quick 
 - No registry row changed. `FormatTextAccurate17` and `marshal-float-str-roundtrip` stay `.open`.
   **Item 6 is not closed.** Still missing: the `fixedDigits` accuracy invariant, the quick and
   small-int digit paths, the k-estimate, and `StrtodCorrectlyRounded` (a Binary64 row).
+
+## Update: `fixedDigits` accuracy (mode-2 bigint digit loop) proven
+
+- New `Pickle/Marshal/FixedDigitsVal.lean`: digit-string values (`dval`, `val10`, `p10`) and
+  `strip_val` / `bump_val` (`stripTrailingZeros` keeps the value, `bumpUp` adds one unit in the last place).
+- New `Pickle/Marshal/FixedDigitsSpec.lean`: `fixedDigits_spec`. For a `Normal` divisor `S` with top
+  limb in `[2^27, 2^28)`, remainder `b < 10*S`, invariant `B0*10^len(s) = 10*dval s*S + b`, and
+  `ilim ≥ 1`, any `some r` result has ASCII digits and
+  `|val10 r - B0/S * 10^k| ≤ 10^(k+1-ilim) / 2` (the loop's exact exit, round-up with `bumpUp`, and
+  round-down with `stripTrailingZeros`, each analysed; the early `b1 = 0` exit is exact). No `sorry`.
+- No registry row changed; audit: 4556 properties, 3866 proven, 594 refuted, 96 open, 0 failing.
+  **Item 6 is not closed.** Still missing: the quick F64 path and `smallIntDigits`, the k-estimate and
+  setup (`B0 < 10*S`, `S.top` range), `FormatTextAccurate17` assembly, and `StrtodCorrectlyRounded`
+  (a Binary64 row I may not edit). Both Pickle rows stay `.open`.
