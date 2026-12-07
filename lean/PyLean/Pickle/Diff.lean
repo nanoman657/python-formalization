@@ -3,6 +3,7 @@ import PyLean.Pickle.Enc
 import PyLean.Pickle.EncRec
 import PyLean.Pickle.DecC
 import PyLean.Pickle.Tools
+import PyLean.Pickle.Marshal.Diff
 
 /-!
 Differential-testing handler for `pickle` cases (`"mod": "pickle"`).
@@ -202,7 +203,9 @@ def run (fn : String) (j : Json) : Except String Json := do
       let b ← if encC then cDumps x p else pyDumps x p
       if decC then cLoads b else pyLoads b
     return loadsJson r
-  | _ => throw s!"unknown fn {fn}"
+  | _ =>
+    if fn.startsWith "marshal_" then Marshal.run fn j
+    else throw s!"unknown fn {fn}"
 
 def handler : Handler := fun fn j => some (run fn j)
 

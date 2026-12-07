@@ -1,0 +1,86 @@
+id: pickle-marshal-dumps-set-depth-reset
+title: "marshal.dumps overflows the C stack on nested frozensets: the depth limit restarts in each set element"
+priority: P3
+kind: crash
+module: marshal
+status: new
+files: [Python/marshal.c]
+functions: ["w_complex_object", "_PyMarshal_WriteObjectToString", "w_object"]
+summary: |
+  To sort set elements, `w_complex_object` serializes each one with
+  `_PyMarshal_WriteObjectToString`, which starts a new WFILE whose `depth` is 0. The
+  MAX_MARSHAL_STACK_DEPTH check in `w_object` therefore never counts nesting through sets,
+  and C recursion is unbounded: 100000 nested one-element frozensets crash `marshal.dumps`
+  with SIGSEGV, where 100000 nested lists raise "object too deeply nested to marshal".
+  The same structure makes the time exponential in the depth (each level serializes its
+  element twice), which is python/cpython#155901; that report says it "is not a crash", but
+  deep enough nesting reaches the stack limit quickly because the first element dump
+  recurses straight down.
+likelihood: |
+  Low: deeply nested frozensets are rare. But it needs no hand-crafted bytes: it is reachable
+  from ordinary objects passed to marshal.dumps (and so to compile-time constant folding of
+  frozenset literals only if those nest that deep, which is implausible).
+maybe_intended: |
+  No: the depth limit exists to prevent exactly this, and lists, tuples and dicts honour it.
+reproducer: |
+  import subprocess, sys
+  code = """
+  import marshal
+  x = frozenset()
+  for _ in range(100000):
+      x = frozenset([x])
+  marshal.dumps(x)
+  """
+  r = subprocess.run([sys.executable, '-c', code], capture_output=True, timeout=600)
+  print('exit status:', r.returncode)
+  y = []
+  for _ in range(100000):
+      y = [y]
+  import marshal
+  try:
+      marshal.dumps(y)
+      lst = 'ok'
+  except ValueError as e:
+      lst = str(e)
+  print('nested lists:', lst)
+  if r.returncode == -11 and lst == 'object too deeply nested to marshal':
+      print('REPRODUCED pickle-marshal-dumps-set-depth-reset')
+expected: ValueError("object too deeply nested to marshal"), as for nested lists.
+promised_by: |
+  Invariant (no crash); the purpose of MAX_MARSHAL_STACK_DEPTH (Python/marshal.c:33-55: "when the marshalled
+  object is dangerously deep and risks coring the interpreter ... raise an exception").
+cause: |
+  Python/marshal.c:672-673 calls `_PyMarshal_WriteObjectToString(value, p->version,
+  p->allow_code)`, and :1936 (`memset(&wf, 0, sizeof(wf))`) gives the new writer depth 0;
+  the check is at :470-474.
+possible_fix: |
+  Pass the current depth into the nested writer (a variant of
+  _PyMarshal_WriteObjectToString taking a starting depth), or add a
+  `_Py_EnterRecursiveCall` guard in w_object. Either also bounds the exponential case of
+  #155901 at the depth limit.
+  The first is what the open PR python/cpython#157128 does.
+reproduces:
+  python3 (3.15.2): REPRODUCED (built from the 3.15.2 release tarball in this environment)
+  main (3.16.0a2+dev, heads/main cc75ddb6f712, built from source in this environment): REPRODUCED (exit status -11; nested lists still raise "object too deeply nested
+    to marshal").
+duplicates:
+  issues: ["python/cpython#155901 (open, opened 2026-08-16): the exponential time on nested
+            frozensets, same cause. It says \"The exponential time is reached long before the C
+            stack, so this is not a crash\"; this record adds the crash, which comes first
+            because the first element dump recurses straight down.",
+            "python/cpython#157128 (open fix PR for #155901, 2026-09-07, awaiting review, no reviews
+            as of 2026-12-07): its nested writer copies the outer depth (wf.depth = p->depth) and its
+            description says nesting through set elements then counts towards the depth limit, so
+            merging it would also fix this crash. Not run here."]
+  queries: ["gh api search/issues: repo:python/cpython is:issue marshal exponential nested frozensets",
+            "marshal frozenset nested", "marshal dumps segfault frozenset", "marshal set exponential",
+            "marshal sets sorted dumps recursion", "marshal recursion set dumps",
+            "gh api search/issues (2026-12-07): repo:python/cpython is:issue marshal frozenset nested",
+            "repo:python/cpython is:issue marshal tuple FLAG_REF", "repo:python/cpython is:issue marshal dumps crash",
+            "repo:python/cpython is:issue marshal loads segfault", "repo:python/cpython is:issue marshal recursion depth set",
+            "repo:python/cpython is:issue marshal stack overflow", "repo:python/cpython is:pull-request marshal nested sets",
+            "related, different cause: #158648 (stacksize overflow), #151370 and #159185 (container mutated during dumps), #151895 (allocation failure)",
+            "bugforge-results/README.md: not checked; the list is only in the maintainers' vendor/ directory, not in git or in this environment"]
+lean:
+  property: PyLean.Pickle.Marshal.MarshalDumpsStackSafe
+  theorem: PyLean.Pickle.Marshal.marshalDumpsStackSafe_refuted
