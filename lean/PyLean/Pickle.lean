@@ -42,6 +42,7 @@ import PyLean.Pickle.Marshal.FixedDigitsVal
 import PyLean.Pickle.Marshal.FixedDigitsSpec
 import PyLean.Pickle.Marshal.S1Top
 import PyLean.Pickle.Marshal.StrtodExits
+import PyLean.Pickle.Marshal.StrtodFast
 import PyLean.Pickle.Marshal.DtoaLimbs
 import PyLean.Pickle.Marshal.DtoaGlue
 import PyLean.Pickle.Marshal.DtoaMono
