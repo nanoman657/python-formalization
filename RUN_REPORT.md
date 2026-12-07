@@ -422,3 +422,10 @@ the `fixedDigits` value invariant with `bumpUp`/`stripTrailingZeros`, the quick 
   **Item 6 is not closed.** Still missing: the quick F64 path and `smallIntDigits`, the k-estimate and
   setup (`B0 < 10*S`, `S.top` range), `FormatTextAccurate17` assembly, and `StrtodCorrectlyRounded`
   (a Binary64 row I may not edit). Both Pickle rows stay `.open`.
+
+## Update: S1 top-limb bounds (rung 3 prerequisite)
+`Marshal/S1Top.lean`: `S1_top_bounds` proves `2^27 ≤ S.top < 2^28` for the `dshift`-normalised
+divisor of `_Py_dg_dtoa` (lower bound sharpens `S1_top`; the upper bound is new), which is the
+shape `fixedDigits_spec` assumes. No registry row changed; item 6 is still NOT closed
+(`FormatTextAccurate17` still needs the quick F64 path, the k-estimate, rendering and
+`StrtodCorrectlyRounded`, a Binary64 row outside this scope).
