@@ -462,6 +462,7 @@ New `Pickle/Marshal/StrtodFast.lean`, imported by `Pickle.lean`, no `sorry`, sta
   `stripZeros` number `i0 ≤ 15` and `e = p.e + (p.nd - i0)` lies in `[-22, 22 + (15 - i0)]`, then
   `(strtodAbs s p).map Prod.fst = some (ofRat (parsedValue s p))`. This covers all three fast-path
   shapes (`e = 0`, one multiply or divide by `tens`, and the two-step multiply for `e > 22`).
+- `strtodAbs_nd_zero_correct`: the `p.nd = 0` case (`d0 = ofRat 0`).
 - Supporting lemmas: `dfold` (the digit fold) with `dfold_lt/pos/tail/congr`, `stripZeros_spec`,
   `fd_inv` (what `firstDigits` computes), `mul_ofInt`/`add_ofInt` (exact small-integer arithmetic),
   `rv1_val` (the starting `rv` is exactly the digit integer), `fast_value` (`strtodFast` on that

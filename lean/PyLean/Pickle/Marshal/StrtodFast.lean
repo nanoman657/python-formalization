@@ -395,4 +395,13 @@ theorem strtodAbs_fast_correct {s : List Nat} {st : Nat} {p : Parsed}
     (strtodAbs s p).map Prod.fst = some (ofRat (parsedValue s p)) := by
   rw [fast_main h hnd hi h1 h2]; rfl
 
+/-- With no significant digits, `strtodAbs` returns `d0`, and `parsedValue` is `0`. -/
+theorem strtodAbs_nd_zero_correct {s : List Nat} {p : Parsed} (h : p.nd = 0) :
+    (strtodAbs s p).map Prod.fst = some (ofRat (parsedValue s p)) := by
+  have hne : (p.nd == 0) = true := by simp [h]
+  unfold strtodAbs
+  simp only [hne, ↓reduceIte, Option.map_some]
+  unfold parsedValue
+  simp [h, d0, ofRat_zero]
+
 end PyLean.Binary64
