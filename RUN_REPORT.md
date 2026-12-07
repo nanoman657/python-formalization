@@ -429,3 +429,12 @@ divisor of `_Py_dg_dtoa` (lower bound sharpens `S1_top`; the upper bound is new)
 shape `fixedDigits_spec` assumes. No registry row changed; item 6 is still NOT closed
 (`FormatTextAccurate17` still needs the quick F64 path, the k-estimate, rendering and
 `StrtodCorrectlyRounded`, a Binary64 row outside this scope).
+
+## Plan for closing item 6 (user allowed a Pickle-side proof of `StrtodCorrectlyRounded`)
+Not started; needs a separate funded session (estimate: thousands of Lean lines). Order:
+1. `strtodAbs` entry cases: `nd = 0`, `stripZeros`, `firstDigits`/`rv1` exact (<= 16 digits fit in 2^63), fast path (already `strtodFastPathExact_proven`).
+2. `scaleUp`/`scaleDown`: initial `rv2` is within a small number of ulps of the true value, `bc.scale` bookkeeping, `Except` exits (`ovfl`/`undfl`) agree with `ofRat` at the range ends.
+3. `strtodStep` one-pass lemmas: `sd2b`/`s2b` values, `bb`, `bd`, `bs` big-integer setup (delta = |rv - x| scaled), `ratio`-based `adjustStep` error bound, `dropDown`/boundary cases.
+4. Loop: a decreasing measure (|delta|/ulp) so `strtodLoop` exits within the 64-pass fuel, exit value is the correctly rounded neighbour; `bigcomp` only for nd > 40 (not needed by the marshal round trip, which has <= 17 digits).
+5. Restating step 4 as `StrtodCorrectlyRounded` (or a nd <= 17 restriction fed to `marshalFloatStrRoundtrip_of`, which needs a one-line change in FloatText).
+6. `FormatTextAccurate17`: k-estimate and `b3 < 10*S`, quick F64 path (`dtoaQuick`/`smallIntDigits`), `PyOS_double_to_string` rendering, 255-byte bound.
