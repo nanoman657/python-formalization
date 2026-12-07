@@ -438,3 +438,17 @@ Not started; needs a separate funded session (estimate: thousands of Lean lines)
 4. Loop: a decreasing measure (|delta|/ulp) so `strtodLoop` exits within the 64-pass fuel, exit value is the correctly rounded neighbour; `bigcomp` only for nd > 40 (not needed by the marshal round trip, which has <= 17 digits).
 5. Restating step 4 as `StrtodCorrectlyRounded` (or a nd <= 17 restriction fed to `marshalFloatStrRoundtrip_of`, which needs a one-line change in FloatText).
 6. `FormatTextAccurate17`: k-estimate and `b3 < 10*S`, quick F64 path (`dtoaQuick`/`smallIntDigits`), `PyOS_double_to_string` rendering, 255-byte bound.
+
+## Update: the two exits of `strtodAbs` (`StrtodCorrectlyRounded` slice)
+New `Pickle/Marshal/StrtodExits.lean`, imported by `Pickle.lean`, no `sorry`:
+- `ofRat_huge` (`overflowLimit ≤ q` rounds to `+inf`) and `ofRat_tiny` (`2q < 2^-1074` rounds to `+0`),
+  from the existing `ofRat_cases`/`ofRat_nearest` lemmas.
+- Exit equations `scaleUp_ovfl`, `scaleDown_undfl`, `strtodFast_none_of`, and
+  `strtodAbs_ovfl`/`strtodAbs_undfl` (what the model returns on those exits).
+- Digit bounds `fold_lo`/`fold_hi` and `parsedValue_huge`/`parsedValue_tiny`.
+- `strtodAbs_ovfl_correct` (`336 ≤ p.e + p.nd`) and `strtodAbs_undfl_correct` (`p.e + p.nd ≤ -512`):
+  the `StrtodCorrectlyRounded` conclusion holds in those two regimes.
+Limits: the digit hypotheses (`sigDig` below 10, first digit nonzero) are assumed, not yet derived
+from `strtodParse`; and the whole window `-512 < p.e + p.nd < 336` (every ordinary input) still
+needs the correction loop, `bigcomp` and the borderline overflow check. **`StrtodCorrectlyRounded`
+and item 6 are NOT closed; both Pickle rows stay `.open`.**
