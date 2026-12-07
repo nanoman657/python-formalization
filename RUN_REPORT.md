@@ -375,3 +375,14 @@ form. Not started: `ratio_eq`, `RatioBoundFixed`, mode-2 digit-loop correctness 
 (top-three-limb window brackets a bigint within one unit), `val_interval` (the `b2d` mantissa
 brackets `Bigint.val`) and `b2d_props`. Still missing for the corrected `RatioBoundFixed`:
 `ratio_eq` and the 2.5-ulp bound itself. Item 6 is not closed; both Pickle rows stay `.open`.
+
+### Update: corrected ratio bound proven (`RatioBoundFixed`)
+
+`lean/PyLean/Pickle/Marshal/RatioEq.lean` (sorry-free, builds, audit unchanged at 4556 properties,
+0 failing) holds `div_norm`, `ratio_eq`, `quot_core` and `ratio_bound_fixed`: for bigints with
+limbs below `2^32`, nonzero top limbs and exponent difference `|K| ≤ 1000`, `ratio a b` is within
+`5/2 * 2^lsbExp` of `a.val / b.val`. This is the corrected statement; the unrestricted `RatioBound`
+stays refuted by `ratioBound_far_sizes_refuted` (it is not weakened, the new theorem is separate and
+registers no row). Remaining rungs: mode-2 digit-loop correctness of `_Py_dg_dtoa`,
+`FormatTextAccurate17`, `StrtodCorrectlyRounded` (largest, untouched). Item 6 is not closed; both
+Pickle rows stay `.open`.
