@@ -791,6 +791,23 @@ marshal-float-str-roundtrip	open	Python/marshal.c	w_float_str,r_float_str
 marshal-format-text-accurate17	open	Python/pystrtod.c	PyOS_double_to_string
 marshal-long-paths-agree	proven	Python/marshal.c	w_PyLong,w_short,w_long
 marshal-int-roundtrip	proven	Python/marshal.c	marshal_dumps_impl,_PyMarshal_WriteObjectToString,w_object,w_ref,w_PyLong,w_short,w_long,marshal_loads_impl,read_object,r_byte,r_string,r_short,r_long,r_PyLong,r_ref
+marshal-reader-long	proven	Python/marshal.c	r_PyLong
+marshal-w-pylong	proven	Python/marshal.c	w_PyLong
+marshal-w-ref	proven	Python/marshal.c	w_ref
+marshal-w-ref-twice	proven	Python/marshal.c	w_ref
+marshal-w-init-refs	proven	Python/marshal.c	w_init_refs
+marshal-r-ref	proven	Python/marshal.c	r_ref
+marshal-w-reserve	proven	Python/marshal.c	w_reserve
+marshal-reader-float-str	proven	Python/marshal.c	r_float_str
+marshal-writer-float-str-bytes	proven	Python/marshal.c	w_float_str
+marshal-writer-float-str	proven	Python/marshal.c	w_float_str
+marshal-dtoa-smallint-ascii	proven	Python/dtoa.c	_Py_dg_dtoa
+marshal-dtoa-digits-ascii	proven	Python/dtoa.c	_Py_dg_dtoa
+marshal-read-object	proven	Python/marshal.c	read_object
+marshal-read-entry	proven	Python/marshal.c	PyMarshal_ReadObjectFromString
+marshal-write-entry	proven	Python/marshal.c	PyMarshal_WriteObjectToString
+marshal-dumps-outcomes	proven	Python/marshal.c	_PyMarshal_WriteObjectToString,marshal_dumps_impl
+marshal-dtoa-bigint-digits	proven	Python/dtoa.c	
 marshal-dumps-stack-safe	refuted	Python/marshal.c	w_complex_object,_PyMarshal_WriteObjectToString,w_object,w_ref,w_long,marshal_dumps_impl
 marshal-loads-no-crash	refuted	Python/marshal.c	marshal_loads_impl,read_object,r_object,r_byte,r_long,r_ref
 pickle-decode-encode-long	proven	Lib/pickle.py	encode_long,decode_long

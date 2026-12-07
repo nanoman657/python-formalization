@@ -23,6 +23,32 @@ import PyLean.Pickle.Marshal.CrashProps
 import PyLean.Pickle.Marshal.Pieces
 import PyLean.Pickle.Marshal.FileFlag
 import PyLean.Pickle.Marshal.FloatText
+import PyLean.Pickle.Marshal.ReadLong
+import PyLean.Pickle.Marshal.RefProps
+import PyLean.Pickle.Marshal.ReadFloatStr
+import PyLean.Pickle.Marshal.FloatAscii
+import PyLean.Pickle.Marshal.Entry
+import PyLean.Pickle.Marshal.D2bProof
+import PyLean.Pickle.Marshal.QuoremGap
+import PyLean.Pickle.Marshal.QuoremProof
+import PyLean.Pickle.Marshal.B2dGap
+import PyLean.Pickle.Marshal.B2dProof
+import PyLean.Pickle.Marshal.RatioGap
+import PyLean.Pickle.Marshal.RatioProof
+import PyLean.Pickle.Marshal.RatioBound
+import PyLean.Pickle.Marshal.RatioEq
+import PyLean.Pickle.Marshal.FixedDigitsBig
+import PyLean.Pickle.Marshal.FixedDigitsVal
+import PyLean.Pickle.Marshal.FixedDigitsSpec
+import PyLean.Pickle.Marshal.S1Top
+import PyLean.Pickle.Marshal.StrtodExits
+import PyLean.Pickle.Marshal.StrtodFast
+import PyLean.Pickle.Marshal.DtoaLimbs
+import PyLean.Pickle.Marshal.DtoaGlue
+import PyLean.Pickle.Marshal.DtoaMono
+import PyLean.Pickle.Marshal.DtoaSmall
+import PyLean.Pickle.Marshal.DtoaStart
+import PyLean.Pickle.Marshal.DtoaFinal
 
 /-!
 `Lib/pickle.py` vs `Modules/_pickle.c`, CPython 3.15.2, on plain data: None,
@@ -43,7 +69,12 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   WriterComplete writerComplete_proven ReaderLong64 readerLong64_proven ReaderFloats readerFloats_proven
   ReaderBytes readerBytes_proven ReaderInts readerInts_proven
   RefSlots refSlots_proven FileDump fileDump_proven FileLoad fileLoad_proven FileLoadBytes fileLoadBytes_proven
-  MarshalFloatStrRoundtrip)
+  MarshalFloatStrRoundtrip RPyLongErrors rPyLongErrors_proven WPyLongBytes wPyLongBytes_proven
+  WRefBehaviour wRef_behaviour_proven WRefTwice wRefTwice_proven WInitRefs wInitRefs_proven
+  RRefBehaviour rRefBehaviour_proven WReserve wReserve_proven ReaderFloatStr readerFloatStr_proven
+  WriterFloatStr writerFloatStr_proven DtoaDigitsAscii dtoaDigitsAscii_proven WriterFloatStrBytes writerFloatStrBytes_proven SmallIntPathAscii smallIntPathAscii_proven ReadObjectOutcomes readObjectOutcomes_proven ReadEntryPoint
+  readEntryPoint_proven WriteEntryPoint writeEntryPoint_proven DumpsOutcomes dumpsOutcomes_proven)
+open PyLean.Binary64 (DtoaBigDigits dtoaBigDigits_proven)
 
 def entries : List Entry := [
   { id := "marshal-writer-strings", pyFile := "Python/marshal.c"
@@ -138,6 +169,108 @@ def entries : List Entry := [
     source := "marshal round trip, Doc/library/marshal.rst", status := .proven
     prop := ``MarshalIntRoundtrip, thm := some ``marshalIntRoundtrip_proven
     notes := "Runs the int branches of w_complex_object and r_object (TYPE_INT, TYPE_LONG, with and without FLAG_REF); those two rows are not credited here since their other branches are not covered. The size bound is w_PyLong's own limit (SIZE32_MAX shorts)." },
+  { id := "marshal-reader-long", pyFile := "Python/marshal.c"
+    pyFns := ["r_PyLong"]
+    statement := "r_PyLong reads a signed 32-bit count n and then |n| shorts, and gives the same value, position and exception as a flat loop over those shorts: EOFError on a short buffer, ValueError 'bad marshal data (long size out of range)' for n = -2**31, '(digit out of range in long)' for a short of 0x8000 or more, '(unnormalized long data)' for a zero last short, on every reader state."
+    source := "invariant (reader accepts what the writer writes and rejects the rest); Python/marshal.c:1012-1059, :1063-1113"
+    status := .proven, prop := ``RPyLongErrors, thm := some ``rPyLongErrors_proven
+    notes := "The model groups shorts into 30-bit digits as _w_digits32 does; the statement's reference side (longSpec) is one loop over |n| shorts, so the digit grouping is checked. Spelled-out clauses: the count -2**31, a bad digit after k valid shorts, and a zero last short for either sign. Difftest: loads of random and grammar-built streams (marshal_diff.py), with the n = 2**31-1 count and every digit boundary." },
+  { id := "marshal-w-pylong", pyFile := "Python/marshal.c"
+    pyFns := ["w_PyLong"]
+    statement := "w_PyLong writes byte 108 + flag ('l' with FLAG_REF if w_ref set it), then the signed count and the base-2**15 digits; zero is 'l' and a zero count; a count past SIZE32_MAX is unmarshallable. Through dumps, for an int outside 32 bits the first byte is 0xec exactly when version >= 3 and the object is not uniquely referenced, else 0x6c."
+    source := "marshal format (TYPE_LONG, FLAG_REF), Python/marshal.c:299-357, :383-435; Lib/test/test_marshal.py"
+    status := .proven, prop := ``WPyLongBytes, thm := some ``wPyLongBytes_proven
+    notes := "Pins the flag byte that MarshalIntRoundtrip and MarshalLongPathsAgree do not (a w_PyLong that drops the flag would pass both). The count-past-SIZE32_MAX clause needs an int of 2**(15*2**31) magnitude and is model-only." },
+  { id := "marshal-w-ref", pyFile := "Python/marshal.c"
+    pyFns := ["w_ref"]
+    statement := "w_ref from any writer state: no table or version < 3 writes nothing (flag 0); a uniquely referenced object that is not an interned str is not entered; an object in the table without the bit-31 mark writes TYPE_REF ('r') and its 32-bit index; one with the mark is the recursion error (unmarshallable object); an object not in a full table (0x7fffffff entries) is 'too many objects'; otherwise it is entered at the next index, with bit 31 for code, slice and frozendict, and FLAG_REF is requested."
+    source := "marshal format (TYPE_REF, FLAG_REF), Doc/library/marshal.rst; Python/marshal.c:383-435"
+    status := .proven, prop := ``WRefBehaviour, thm := some ``wRef_behaviour_proven
+    notes := "The 'too many objects' clause needs 2**31 objects and is model-only. The recursion error text is replaced by 'unmarshallable object' in _PyMarshal_WriteObjectToString, as CPython 3.15.2 shows (a slice that contains a list that contains it). The uniquely-referenced early return is the writer's oracle (WCfg.unique); the difftest keeps every object alive, so that clause is not difftested." },
+  { id := "marshal-w-ref-twice", pyFile := "Python/marshal.c"
+    pyFns := ["w_ref"]
+    statement := "An object written twice in a row from version 3 on is entered at the first index and then written as TYPE_REF with that index; a code object, slice or frozendict written again before w_complete is the recursion error."
+    source := "marshal format (TYPE_REF), Doc/library/marshal.rst; Python/marshal.c:383-435"
+    status := .proven, prop := ``WRefTwice, thm := some ``wRefTwice_proven
+    notes := "Built on marshal-w-ref. Difftest: marshal.dumps of shared sub-objects at versions 3-6 and of recursive lists (marshal_diff.py dumps cases)." },
+  { id := "marshal-w-init-refs", pyFile := "Python/marshal.c"
+    pyFns := ["w_init_refs"]
+    statement := "The writer starts with empty output and a reference table that exists exactly when version >= 3, and marshal.dumps runs the walk from that state; below version 3, w_ref never writes TYPE_REF or FLAG_REF; from version 3 a shared object is entered as the first table entry with FLAG_REF requested."
+    source := "marshal format versions, Doc/library/marshal.rst (version 3 added object references); Python/marshal.c:786-798"
+    status := .proven, prop := ``WInitRefs, thm := some ``wInitRefs_proven
+    notes := "The failure of _Py_hashtable_new_full (PyErr_NoMemory) is an allocation failure the model does not have." },
+  { id := "marshal-r-ref", pyFile := "Python/marshal.c"
+    pyFns := ["r_ref"]
+    statement := "A flagged int is registered at index refs.length, and a later TYPE_REF to that index returns the same object (same heap address) without allocating; TYPE_REF to a negative index, an index past the table or an unfilled placeholder is ValueError 'bad marshal data (invalid reference)'; a registered index returns the object and consumes five bytes."
+    source := "marshal format (TYPE_REF, FLAG_REF), Doc/library/marshal.rst; Python/marshal.c:1186-1196, :1728-1743"
+    status := .proven, prop := ``RRefBehaviour, thm := some ``rRefBehaviour_proven
+    notes := "The R_REF macro with a NULL object is the caller's error path (the exception is already set) and PyList_Append failure is an allocation failure; neither is in the model. Difftest: loads of streams with flagged objects and TYPE_REF to valid, placeholder and missing slots." },
+  { id := "marshal-w-reserve", pyFile := "Python/marshal.c"
+    pyFns := ["w_reserve"]
+    statement := "w_reserve on a bytes writer returns 0 without a new error when ptr is NULL; otherwise the new size is size + max(delta, needed) with delta = size + 1024 up to 16 MiB and size / 8 above, it is NOMEMORY exactly when that sum exceeds PY_SSIZE_T_MAX, a grown buffer holds the needed bytes, and WFERR_NOMEMORY is MemoryError."
+    source := "invariant (the writer's buffer always has room for the bytes written); Python/marshal.c:138-170, :1959-1979"
+    status := .proven, prop := ``WReserve, thm := some ``wReserve_proven
+    notes := "Chosen over an exclusion because the NOMEMORY outcome is deterministic arithmetic, not an allocator result. Model-only: it needs a buffer of about 2**62 bytes. A _PyBytes_Resize failure (an allocator MemoryError) and the FILE* branch (w_flush, excluded C-API writers) are not modelled; the model keeps the output as one list, so growth itself is invisible elsewhere." },
+  { id := "marshal-reader-float-str", pyFile := "Python/marshal.c"
+    pyFns := ["r_float_str"]
+    statement := "r_float_str with no byte left is EOFError 'EOF read where not expected'; a length byte n with fewer than n bytes after it is EOFError ('marshal data too short' on bytes, 'EOF read where not expected' on a file); otherwise it reads the n bytes and gives what PyOS_string_to_double gives for the text and a NUL: its ValueError 'could not convert string to float' on a parse failure (the empty text, abc, 0x1p3, a leading or trailing space) or its value."
+    source := "marshal format (TYPE_FLOAT, TYPE_COMPLEX at version 1); Python/marshal.c:1127-1143, Python/pystrtod.c:298-331"
+    status := .proven, prop := ``ReaderFloatStr, thm := some ``readerFloatStr_proven
+    notes := "The model's `none` from PyOS_string_to_double is the Binary64 model's strtod fuel, reported as modelFuel (never a Python outcome); C has no such branch, and 3.15.2 gives ValueError for every parse failure, which is the `.error` side already. The message embeds the text, so it carries the ~ prefix. Texts with an embedded NUL are read up to the NUL (b'1.5\\x00zz' is 1.5 on 3.15.2): covered by the difftest (FLOAT_TEXT), not by a theorem." },
+  { id := "marshal-writer-float-str-bytes", pyFile := "Python/marshal.c"
+    pyFns := ["w_float_str"]
+    statement := "w_float_str writes the length of the 17-digit 'g' text modulo 256 and then the text one byte per character, each character modulo 256 (C stores char), with no hypothesis on the characters; when the formatter gives no text it is NoMemory."
+    source := "Python/marshal.c:371-380 (w_short_pstring of PyOS_double_to_string(v, 'g', 17, 0, NULL))"
+    status := .proven, prop := ``WriterFloatStrBytes, thm := some ``writerFloatStrBytes_proven
+    notes := "The hypothesis of marshal-writer-floats (every character below 256) is not needed for this statement. It does not say the text is ASCII: that is marshal-writer-float-str, still open behind marshal-dtoa-digits-ascii, and the two statements agree exactly when every character is below 256." },
+  { id := "marshal-writer-float-str", pyFile := "Python/marshal.c"
+    pyFns := ["w_float_str"]
+    statement := "w_float_str writes the length of the 17-digit 'g' text modulo 256 and then the text, every byte of it ASCII (below 128), or NoMemory when the formatter fails."
+    source := "invariant (the text is ASCII, so the byte writers see no wide character); Python/marshal.c:371-380"
+    status := .proven, prop := ``WriterFloatStr, thm := some ``writerFloatStr_proven
+    notes := "Proven unconditionally (no hypothesis on the digit codes): writerFloatStr_of_digits reduces it to DtoaDigitsAscii, which dtoaDigitsAscii_proven proves. The formatter adds only ASCII itself (sign, '.', 'e', the zero padding, the exponent digits), so the 17-digit text has every byte below 128 and the one-byte length never wraps." },
+  { id := "marshal-dtoa-smallint-ascii", pyFile := "Python/dtoa.c"
+    pyFns := ["_Py_dg_dtoa"]
+    statement := "For every double dd for which _Py_dg_dtoa(dd, 2, 17) takes the small-integer path (dd finite and nonzero, d2b gives be >= 0, and the log10 estimate k is at most Int_max = 14), every digit character it returns is below 128."
+    source := "invariant (dtoa returns digit strings); Python/dtoa.c:2501-2541, :2262-2290"
+    status := .proven, prop := ``SmallIntPathAscii, thm := some ``smallIntPathAscii_proven
+    notes := "Proven. PyLean.Pickle.Marshal.smallStart_proven: on this path |dd| is at most 20*10^k (denormals are below 16; for a normal number the mantissa lies in [1,2], the binary64 estimate of dtoa.c:2400 is monotone in it, bounded below by its value at mantissa 1 which the kernel tabulates for 4 <= i1 <= 1023, and the correction u < 10^k1 only lowers k by one). PyLean.Binary64.small_digits2 then shows every digit the loop emits is below 128 using only that rounding is monotone and 20, L+2, 2*10^j, 20*10^j are representable: no integrality of the running value is needed." },
+  { id := "marshal-dtoa-digits-ascii", pyFile := "Python/dtoa.c"
+    pyFns := ["_Py_dg_dtoa"]
+    statement := "For every double and mode 2 with 17 digits, every digit character _Py_dg_dtoa returns is an ASCII character (48 plus a digit below 10, or the letters of Infinity and NaN)."
+    source := "invariant (dtoa returns digit strings); Python/dtoa.c:2197-2814"
+    status := .proven, prop := ``DtoaDigitsAscii, thm := some ``dtoaDigitsAscii_proven
+    notes := "Proven. Special values and zero are fixed ASCII; the multiple-precision path gives digits below 116 (marshal-dtoa-bigint-digits); the quick path is not taken (ilim 17 is above Quick_max 14); the small-integer path is marshal-dtoa-smallint-ascii." },
+  { id := "marshal-read-object", pyFile := "Python/marshal.c"
+    pyFns := ["read_object"]
+    statement := "read_object on empty data is EOFError 'EOF read where object expected'; a TYPE_NULL byte (with or without FLAG_REF) is TypeError 'NULL object in marshal data for object'; r_object at depth 2000 or more refuses any type byte with ValueError 'recursion limit exceeded', and one level below it reads TYPE_NONE."
+    source := "invariant (every walk ends in a value or an exception); Python/marshal.c:1786-1804, :1208-1223"
+    status := .proven, prop := ``ReadObjectOutcomes, thm := some ``readObjectOutcomes_proven
+    notes := "The audit event 'marshal.loads' / 'marshal.load' runs a Python hook before the walk, and the 'readobject called with exception set' diagnostic goes to stderr; the model has neither. The depth limit is also hit by real data (2001 nested lists), which the difftest grammar generator builds." },
+  { id := "marshal-read-entry", pyFile := "Python/marshal.c"
+    pyFns := ["PyMarshal_ReadObjectFromString"]
+    statement := "PyMarshal_ReadObjectFromString(str, len) is marshal.loads(str, allow_code=True): it never gives 'unmarshalling code objects is disallowed', which marshal.loads(..., allow_code=False) gives for a TYPE_CODE byte; the lone byte 'c' reads on and is EOFError 'marshal data too short'."
+    source := "C API, Doc/c-api/marshal.rst; Python/marshal.c:1907-1925"
+    status := .proven, prop := ``ReadEntryPoint, thm := some ``readEntryPoint_proven
+    notes := "Replaces the exclusion 'Python code cannot reach it': ctypes.pythonapi.PyMarshal_ReadObjectFromString calls it, and the difftest does (fn marshal_pyload, 12% of the loads cases, compared with the model's loads with code allowed). A negative len is outside the C API contract and not modelled." },
+  { id := "marshal-write-entry", pyFile := "Python/marshal.c"
+    pyFns := ["PyMarshal_WriteObjectToString"]
+    statement := "PyMarshal_WriteObjectToString(x, version) is marshal.dumps(x, version, allow_code=True): a code object that marshal.dumps(..., allow_code=False) refuses with 'marshalling code objects is disallowed' is written as TYPE_CODE with its counts and fields."
+    source := "C API, Doc/c-api/marshal.rst; Python/marshal.c:1986-1989"
+    status := .proven, prop := ``WriteEntryPoint, thm := some ``writeEntryPoint_proven
+    notes := "Replaces the exclusion 'Python code cannot reach it': ctypes.pythonapi.PyMarshal_WriteObjectToString calls it, and the difftest does (fn marshal_pydump, 12% of the dumps cases). The difftest heap has no code objects, so the code-allowed difference is proven, not difftested; the proof covers a code object whose object fields are all None." },
+  { id := "marshal-dumps-outcomes", pyFile := "Python/marshal.c"
+    pyFns := ["_PyMarshal_WriteObjectToString", "marshal_dumps_impl"]
+    statement := "marshal.dumps raises ValueError 'unmarshallable object' for an object of an unsupported type, ValueError 'object too deeply nested to marshal' from depth 2000, ValueError 'marshalling code objects is disallowed' for a code object with allow_code=False, MemoryError for NOMEMORY and RuntimeError 'set changed size during iteration' for SET_CHANGED_SIZE; and None, StopIteration, Ellipsis, False and True are the single bytes N, S, ., F, T, a bytes object is 's' with the flag, its 32-bit length and its bytes, and a float from version 2 is 'g' with the flag and its eight bytes."
+    source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:1929-1983, :2112-2117"
+    status := .proven, prop := ``DumpsOutcomes, thm := some ``dumpsOutcomes_proven
+    notes := "dumpsFuel sufficiency (fuel enough for every input) is not claimed here: the statements are about objects the walk finishes in a few frames, or about one w_object step, so they do not depend on it; that proof belongs to another session. SET_CHANGED_SIZE is only reachable through an audit hook that mutates the set during the nested dumps event, which the model does not have, so no model walk produces it. The mapping and the unmarshallable, code and nesting errors are difftested by the dumps cases (the generator builds an object() inside a list, 1998-2001 nested lists, and nested frozensets)." },
+  { id := "marshal-dtoa-bigint-digits", pyFile := "Python/dtoa.c"
+    pyFns := []
+    statement := "On the multiple-precision path of _Py_dg_dtoa (dtoaBig), for every mode other than 0 and 3, so for mode 2 with 17 digits, every digit character is below 116: the quotient digit of quorem comes from the top limbs alone, with the dividend's limbs below 2**32 and the divisor's top limb at least 2**26 (dshift leaves four leading zero bits)."
+    source := "invariant (dtoa returns digit strings); Python/dtoa.c:1141-1205, :1128-1135, :2543-2787"
+    status := .proven, prop := ``DtoaBigDigits, thm := some ``dtoaBigDigits_proven
+    notes := "Shrinks marshal-dtoa-digits-ascii: for 17 digits the floating-point quick path is not taken (ilim 17 is above Quick_max 14), so what remains open there is the small-integer path (smallIntDigits: be >= 0 and k <= 14), whose digit trunc(u / 10**k) is below 80 only if the log10 estimate k is at most one too large, a floating-point error argument. That d2b(u) has limbs below 2**32, the hypothesis on the starting bigint, is proven separately (PyLean.Binary64.limbs32_d2b). Not proven here: the assembly of the three paths into one statement about _Py_dg_dtoa (an attempt on the nested matches of _Py_dg_dtoa hit simp's step limit and was dropped). No pyFns are credited: the Python/dtoa.c rows belong to the Binary64 module." },
   { id := "marshal-dumps-stack-safe", pyFile := "Python/marshal.c"
     pyFns := ["w_complex_object", "_PyMarshal_WriteObjectToString", "w_object", "w_ref", "w_long",
       "marshal_dumps_impl"]
