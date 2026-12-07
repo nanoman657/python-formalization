@@ -368,3 +368,10 @@ fresh attempt should run one variant at a time, or restructure the low-length ca
 form. Not started: `ratio_eq`, `RatioBoundFixed`, mode-2 digit-loop correctness of `_Py_dg_dtoa`, `FormatTextAccurate17`,
 `StrtodCorrectlyRounded`. The last rung is by far the largest; `FloatText.marshalFloatStrRoundtrip_of` already derives
 `MarshalFloatStrRoundtrip` from it and `FormatTextAccurate17`.
+
+### Update: RatioBound limb-window lemmas proven
+
+`lean/PyLean/Pickle/Marshal/RatioBound.lean` now also holds, sorry-free: `val_window`
+(top-three-limb window brackets a bigint within one unit), `val_interval` (the `b2d` mantissa
+brackets `Bigint.val`) and `b2d_props`. Still missing for the corrected `RatioBoundFixed`:
+`ratio_eq` and the 2.5-ulp bound itself. Item 6 is not closed; both Pickle rows stay `.open`.
