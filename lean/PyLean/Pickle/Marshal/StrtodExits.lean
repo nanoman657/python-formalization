@@ -12,8 +12,8 @@ exact value rounds to that constant:
 * `strtodAbs_ovfl_correct`: `336 ≤ p.e + p.nd` (first significant digit nonzero).
 * `strtodAbs_undfl_correct`: `p.e + p.nd ≤ -512` (digits below 10, first nonzero).
 
-The hypotheses on the digits (`hz`, `hd`) are what `strtodParse` guarantees; they are not yet
-derived from it here. The window `-512 < p.e + p.nd < 336`, which holds every ordinary input,
+The digit hypotheses (`hz`, `hd`) are derived from `strtodParse` by `strtodParse_digits`, and
+`strtodAbs_ovfl_of_parse` / `strtodAbs_undfl_of_parse` state the exits for any real parse. The window `-512 < p.e + p.nd < 336`, which holds every ordinary input,
 still needs the correction loop, `bigcomp` and the borderline overflow check, and is not proven.
 -/
 
@@ -283,6 +283,158 @@ theorem strtodAbs_undfl_correct (s : List Nat) (p : Parsed) (hnd : 0 < p.nd)
   obtain ⟨hpos, hlt⟩ := parsedValue_tiny s p hnd hd hz hsmall
   rw [strtodAbs_undfl s p (by omega) hsmall, ofRat_tiny hpos hlt]
   rfl
+
+
+
+/-! ## The digit hypotheses come from `strtodParse` -/
+
+theorem scan_run (s : List Nat) (p : Nat → Bool) (h0 : p 0 = false) :
+    ∀ fuel i, s.length + 1 ≤ i + fuel →
+      i ≤ scan s p fuel i ∧ (∀ j, i ≤ j → j < scan s p fuel i → p (at_ s j) = true) ∧
+        p (at_ s (scan s p fuel i)) = false := by
+  intro fuel
+  induction fuel with
+  | zero =>
+    intro i hi
+    have : at_ s i = 0 := by
+      simp [at_, List.getD_eq_getElem?_getD, List.getElem?_eq_none (show s.length ≤ i by omega)]
+    simp [scan, this, h0]
+    intro j h1 h2; omega
+  | succ f ih =>
+    intro i hi
+    by_cases hp : p (at_ s i) = true
+    · have := ih (i + 1) (by omega)
+      simp only [scan, hp, ↓reduceIte]
+      refine ⟨by omega, fun j hj1 hj2 => ?_, this.2.2⟩
+      by_cases hji : j = i
+      · subst hji; exact hp
+      · exact this.2.1 j (by omega) hj2
+    · have hp' : p (at_ s i) = false := by simpa using hp
+      simp [scan, hp']
+      intro j h1 h2; omega
+
+theorem scanFrom_run (s : List Nat) (p : Nat → Bool) (h0 : p 0 = false) (i : Nat) :
+    i ≤ scanFrom s p i ∧ (∀ j, i ≤ j → j < scanFrom s p i → p (at_ s j) = true) ∧
+      p (at_ s (scanFrom s p i)) = false :=
+  scan_run s p h0 _ i (by omega)
+
+theorem isZ_zero : (fun x : Nat => x == 48) 0 = false := by decide
+
+theorem digit_nz {c : Nat} (h : isDigit c = true) (hz : (c == 48) = false) : 1 ≤ c - 48 := by
+  simp [isDigit] at h; simp at hz; omega
+
+theorem strtodParse_digits {s : List Nat} {st : Nat} {p : Parsed} (h : strtodParse s st = some p) :
+    (∀ i < p.nd, isDigit (sigChar s p.s0 p.nd0 i) = true) ∧
+      (0 < p.nd → 1 ≤ sigDig s p.s0 p.nd0 0) := by
+  unfold strtodParse at h
+  extract_lets c0 isZ at h
+  split at h
+  rename_i sg p0 hsp
+  extract_lets p1 lz0 s0a p2 ndg q0 t at h
+  have R1 := scanFrom_run s isZ isZ_zero p0
+  have R2 := scanFrom_run s isDigit (by decide) p1
+  have R3 := scanFrom_run s isZ isZ_zero q0
+  have hp1 : p1 = scanFrom s isZ p0 := rfl
+  have hp2 : p2 = scanFrom s isDigit p1 := rfl
+  have hndg : ndg = p2 - p1 := rfl
+  have hq0 : q0 = p2 + 1 := rfl
+  have hs0a : s0a = p1 := rfl
+  have ht : t = scanFrom s isZ q0 := rfl
+  rw [← hp1] at R1
+  rw [← hp2] at R2
+  rw [← ht] at R3
+  split at h
+  rename_i p3 s0 lz nd fl hT
+  extract_lets q2a q2b cc s00 c1 nd0g at h
+  have hq2a : q2a = nd := rfl
+  have hq2b : q2b = (nd : Int) - fl := rfl
+  have hnd0g : nd0g = if q2b ≤ 0 then (q2a : Int) else q2b := rfl
+  split at h
+  · simp at h
+  split at h
+  · simp at h
+  split at h
+  injection h with h
+  subst h
+  dsimp only
+  rw [hq2a]
+  split at hT
+  · rename_i hdot
+    split at hT
+    rename_i q1 s0b lz1 fl0 heq
+    extract_lets q2 at hT
+    have hq2 : q2 = scanFrom s isDigit q1 := rfl
+    split at heq
+    · rename_i hz0
+      have hz0' : ndg = 0 := by simpa using hz0
+      simp only [Prod.mk.injEq] at heq hT
+      obtain ⟨e1, e2, e3, e4⟩ := heq
+      obtain ⟨f1, f2, f3, f4, f5⟩ := hT
+      have R4 := scanFrom_run s isDigit (by decide) q1
+      rw [← hq2] at R4
+      have hnd0 : nd0g = nd := by rw [hnd0g]; split <;> omega
+      have hs0 : s0 = t := by omega
+      subst hs0
+      refine ⟨fun i hi => ?_, fun hpos => ?_⟩
+      · simp only [sigChar]
+        rw [hnd0, if_pos (by omega)]
+        exact R4.2.1 (t+i) (by omega) (by omega)
+      · simp only [sigDig, sigChar, Nat.add_zero]
+        rw [hnd0, if_pos (by omega), Nat.add_zero]
+        have := R4.2.1 t (by omega) (by omega)
+        exact digit_nz this (R3.2.2 : (at_ s t == 48) = false)
+    · rename_i hz0
+      have hz0' : ndg ≠ 0 := by simpa using hz0
+      simp only [Prod.mk.injEq] at heq hT
+      obtain ⟨e1, e2, e3, e4⟩ := heq
+      obtain ⟨f1, f2, f3, f4, f5⟩ := hT
+      have R4 := scanFrom_run s isDigit (by decide) q1
+      rw [← hq2] at R4
+      have hnd0 : nd0g = ndg := by rw [hnd0g]; split <;> omega
+      have hs0 : s0 = p1 := by omega
+      subst hs0
+      refine ⟨fun i hi => ?_, fun hpos => ?_⟩
+      · simp only [sigChar]
+        by_cases hlt : i < ndg
+        · rw [hnd0, if_pos (by omega)]
+          exact R2.2.1 (p1 + i) (by omega) (by omega)
+        · rw [hnd0, if_neg (by omega)]
+          exact R4.2.1 (p1 + (i + 1)) (by omega) (by omega)
+      · simp only [sigDig, sigChar]
+        rw [hnd0, if_pos (by omega), Nat.add_zero]
+        have := R2.2.1 p1 (by omega) (by omega)
+        exact digit_nz this (R1.2.2 : (at_ s p1 == 48) = false)
+  · rename_i hdot
+    simp only [Prod.mk.injEq] at hT
+    obtain ⟨f1, f2, f3, f4, f5⟩ := hT
+    have hnd0 : nd0g = nd := by rw [hnd0g]; split <;> omega
+    have hs0 : s0 = p1 := by omega
+    subst hs0
+    refine ⟨fun i hi => ?_, fun hpos => ?_⟩
+    · simp only [sigChar]
+      rw [hnd0, if_pos (by omega)]
+      exact R2.2.1 (p1 + i) (by omega) (by omega)
+    · simp only [sigDig, sigChar]
+      rw [hnd0, if_pos (by omega), Nat.add_zero]
+      have := R2.2.1 p1 (by omega) (by omega)
+      exact digit_nz this (R1.2.2 : (at_ s p1 == 48) = false)
+
+/-- `strtodAbs_ovfl_correct` for a parse `strtodParse` produced: the digit hypothesis is
+derived, not assumed. -/
+theorem strtodAbs_ovfl_of_parse {s : List Nat} {st : Nat} {p : Parsed}
+    (h : strtodParse s st = some p) (hnd : 0 < p.nd) (hbig : 336 ≤ p.e + (p.nd : Int)) :
+    (strtodAbs s p).map Prod.fst = some (ofRat (parsedValue s p)) :=
+  strtodAbs_ovfl_correct s p hnd ((strtodParse_digits h).2 hnd) hbig
+
+/-- `strtodAbs_undfl_correct` for a parse `strtodParse` produced. -/
+theorem strtodAbs_undfl_of_parse {s : List Nat} {st : Nat} {p : Parsed}
+    (h : strtodParse s st = some p) (hnd : 0 < p.nd) (hsmall : p.e + (p.nd : Int) ≤ -512) :
+    (strtodAbs s p).map Prod.fst = some (ofRat (parsedValue s p)) := by
+  refine strtodAbs_undfl_correct s p hnd (fun i hi => ?_) ((strtodParse_digits h).2 hnd) hsmall
+  have := (strtodParse_digits h).1 i hi
+  simp only [sigDig]
+  simp [isDigit] at this
+  omega
 
 end PyLean.Binary64
 

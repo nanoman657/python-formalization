@@ -448,7 +448,10 @@ New `Pickle/Marshal/StrtodExits.lean`, imported by `Pickle.lean`, no `sorry`:
 - Digit bounds `fold_lo`/`fold_hi` and `parsedValue_huge`/`parsedValue_tiny`.
 - `strtodAbs_ovfl_correct` (`336 ≤ p.e + p.nd`) and `strtodAbs_undfl_correct` (`p.e + p.nd ≤ -512`):
   the `StrtodCorrectlyRounded` conclusion holds in those two regimes.
-Limits: the digit hypotheses (`sigDig` below 10, first digit nonzero) are assumed, not yet derived
-from `strtodParse`; and the whole window `-512 < p.e + p.nd < 336` (every ordinary input) still
+- `strtodParse_digits` derives those digit hypotheses from `strtodParse` (every significant digit is a
+  decimal digit, and the first is nonzero when `nd > 0`), via `scan_run`; so `strtodAbs_ovfl_of_parse`
+  and `strtodAbs_undfl_of_parse` state the two exits for any parse `strtodParse` produced, with no
+  digit assumption left. Axioms: `propext`, `Classical.choice`, `Quot.sound` only.
+Limits: the whole window `-512 < p.e + p.nd < 336` (every ordinary input) still
 needs the correction loop, `bigcomp` and the borderline overflow check. **`StrtodCorrectlyRounded`
 and item 6 are NOT closed; both Pickle rows stay `.open`.**
