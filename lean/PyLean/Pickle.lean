@@ -36,6 +36,7 @@ import PyLean.Pickle.Marshal.B2dProof
 import PyLean.Pickle.Marshal.RatioGap
 import PyLean.Pickle.Marshal.RatioProof
 import PyLean.Pickle.Marshal.RatioBound
+import PyLean.Pickle.Marshal.RatioEq
 import PyLean.Pickle.Marshal.DtoaLimbs
 import PyLean.Pickle.Marshal.DtoaGlue
 import PyLean.Pickle.Marshal.DtoaMono
