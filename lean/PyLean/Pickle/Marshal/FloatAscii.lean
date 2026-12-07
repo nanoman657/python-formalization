@@ -221,7 +221,7 @@ theorem formatG17_ascii (hd : DtoaDigitsAscii) (x : F64) (ps : List Binary64.Pie
 /-- **`w_float_str` writes the length of the text modulo 256, then an ASCII text.** For every
 float and every writer state, with `PyOS_double_to_string(x, 'g', 17)` giving the text `t`: the
 output is extended by `len t % 256` and the bytes of `t`, every one below 128; when the formatter
-gives no text, `NoMemory`. This is the statement with no hypothesis on the characters;
+gives no text (the dtoa model's fuel ran out), `modelFuel`. This is the statement with no hypothesis on the characters;
 `writerFloatStr_of_digits` proves it from `DtoaDigitsAscii`, which is open (dtoa's digit
 invariants), so the entry stays open. -/
 def WriterFloatStr : Prop :=
@@ -231,12 +231,12 @@ def WriterFloatStr : Prop :=
       (wFloatStr x).run s =
         .ok ((), { s with out := s.out ++ ((Binary64.render ps).length % 256 :: Binary64.render ps) }) ∧
       (∀ c ∈ Binary64.render ps, c < 128)
-    | none => (wFloatStr x).run s = .error .noMemory
+    | none => (wFloatStr x).run s = .error (.py .modelFuel)
 
 theorem writerFloatStr_of_digits (hd : DtoaDigitsAscii) : WriterFloatStr := by
   intro x s
   cases hp : Binary64.PyOS_double_to_string x 103 17 {} with
-  | none => exact wFloatStr_noMemory x hp s
+  | none => exact wFloatStr_fuel x hp s
   | some r =>
     obtain ⟨ps, k⟩ := r
     have hb := formatG17_ascii hd x ps k hp
@@ -248,7 +248,8 @@ theorem wString_writes_mod (b : List Nat) : Writes (wString b) (b.map (· % 256)
 /-- **`w_float_str` writes the length of its text modulo 256, then the text one byte per character
 (`char` stores, so each character modulo 256), with no hypothesis on the characters.** For every
 float and writer state: the output grows by `len t % 256` and `t` reduced byte by byte, where `t` is
-the 17-digit `'g'` text; when the formatter gives no text, `NoMemory`.
+the 17-digit `'g'` text; when the formatter gives no text (the dtoa model's fuel ran out),
+`modelFuel`.
 This is the byte-level statement of `w_float_str` (C writes `char`s). It does not say the text is
 ASCII: that is `WriterFloatStr`, which is open. The two agree exactly when every character of `t` is
 below 256, which `DtoaDigitsAscii` gives. -/
@@ -259,12 +260,12 @@ def WriterFloatStrBytes : Prop :=
       (wFloatStr x).run s =
         .ok ((), { s with out := s.out ++
           ((Binary64.render ps).length % 256 :: (Binary64.render ps).map (· % 256)) })
-    | none => (wFloatStr x).run s = .error .noMemory
+    | none => (wFloatStr x).run s = .error (.py .modelFuel)
 
 theorem writerFloatStrBytes_proven : WriterFloatStrBytes := by
   intro x s
   cases hp : Binary64.PyOS_double_to_string x 103 17 {} with
-  | none => exact wFloatStr_noMemory x hp s
+  | none => exact wFloatStr_fuel x hp s
   | some r =>
     obtain ⟨ps, k⟩ := r
     unfold wFloatStr floatStr

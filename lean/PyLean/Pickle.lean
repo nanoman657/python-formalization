@@ -85,10 +85,10 @@ def entries : List Entry := [
     notes := "The hypotheses are the byte invariant (every element below 256) and the SIZE32_MAX bound that w_pstring checks. Longer w_short_pstring strings truncate by design." },
   { id := "marshal-writer-floats", pyFile := "Python/marshal.c"
     pyFns := ["w_float_bin", "w_float_str"]
-    statement := "w_float_bin writes the eight little-endian bytes of the IEEE bits; w_float_str writes the 17-digit 'g' text as a short pstring, and a formatter failure raises NoMemory."
+    statement := "w_float_bin writes the eight little-endian bytes of the IEEE bits; w_float_str writes the 17-digit 'g' text as a short pstring."
     source := "invariant: the two bodies, Python/marshal.c:360-380"
     status := .proven, prop := ``WriterFloats, thm := some ``writerFloats_proven
-    notes := "The text hypothesis (every character below 256) holds because the formatter writes ASCII. The round trip of the text is a separate open property, marshal-float-str-roundtrip." },
+    notes := "The text hypothesis (every character below 256) holds because the formatter writes ASCII. The round trip of the text is a separate open property, marshal-float-str-roundtrip. When the formatter model gives no text, the Binary64 dtoa model ran out of fuel, reported as modelFuel (never a Python outcome); C's NULL there is an allocation failure (marshal.c:374-377, WFERR_NOMEMORY), which the model does not have." },
   { id := "marshal-writer-complete", pyFile := "Python/marshal.c"
     pyFns := ["w_complete"]
     statement := "w_complete returns at once with no table, below version 3, or for a uniquely referenced value; otherwise it clears the mark bit of the table entry for the value, and only that entry."
@@ -219,16 +219,16 @@ def entries : List Entry := [
     notes := "The model's `none` from PyOS_string_to_double is the Binary64 model's strtod fuel, reported as modelFuel (never a Python outcome); C has no such branch, and 3.15.2 gives ValueError for every parse failure, which is the `.error` side already. The message embeds the text, so it carries the ~ prefix. Texts with an embedded NUL are read up to the NUL (b'1.5\\x00zz' is 1.5 on 3.15.2): covered by the difftest (FLOAT_TEXT), not by a theorem." },
   { id := "marshal-writer-float-str-bytes", pyFile := "Python/marshal.c"
     pyFns := ["w_float_str"]
-    statement := "w_float_str writes the length of the 17-digit 'g' text modulo 256 and then the text one byte per character, each character modulo 256 (C stores char), with no hypothesis on the characters; when the formatter gives no text it is NoMemory."
+    statement := "w_float_str writes the length of the 17-digit 'g' text modulo 256 and then the text one byte per character, each character modulo 256 (C stores char), with no hypothesis on the characters."
     source := "Python/marshal.c:371-380 (w_short_pstring of PyOS_double_to_string(v, 'g', 17, 0, NULL))"
     status := .proven, prop := ``WriterFloatStrBytes, thm := some ``writerFloatStrBytes_proven
-    notes := "The hypothesis of marshal-writer-floats (every character below 256) is not needed for this statement. It does not say the text is ASCII: that is marshal-writer-float-str, still open behind marshal-dtoa-digits-ascii, and the two statements agree exactly when every character is below 256." },
+    notes := "The hypothesis of marshal-writer-floats (every character below 256) is not needed for this statement. It does not say the text is ASCII: that is marshal-writer-float-str, and the two statements agree exactly when every character is below 256. When the formatter model gives no text, the Binary64 dtoa model ran out of fuel, reported as modelFuel (never a Python outcome); C's NULL there is an allocation failure (marshal.c:374-377, WFERR_NOMEMORY), which the model does not have." },
   { id := "marshal-writer-float-str", pyFile := "Python/marshal.c"
     pyFns := ["w_float_str"]
-    statement := "w_float_str writes the length of the 17-digit 'g' text modulo 256 and then the text, every byte of it ASCII (below 128), or NoMemory when the formatter fails."
+    statement := "w_float_str writes the length of the 17-digit 'g' text modulo 256 and then the text, every byte of it ASCII (below 128)."
     source := "invariant (the text is ASCII, so the byte writers see no wide character); Python/marshal.c:371-380"
     status := .proven, prop := ``WriterFloatStr, thm := some ``writerFloatStr_proven
-    notes := "Proven unconditionally (no hypothesis on the digit codes): writerFloatStr_of_digits reduces it to DtoaDigitsAscii, which dtoaDigitsAscii_proven proves. The formatter adds only ASCII itself (sign, '.', 'e', the zero padding, the exponent digits), so the 17-digit text has every byte below 128 and the one-byte length never wraps." },
+    notes := "Proven unconditionally (no hypothesis on the digit codes): writerFloatStr_of_digits reduces it to DtoaDigitsAscii, which dtoaDigitsAscii_proven proves. The formatter adds only ASCII itself (sign, '.', 'e', the zero padding, the exponent digits), so the 17-digit text has every byte below 128 and the one-byte length never wraps. When the formatter model gives no text, the Binary64 dtoa model ran out of fuel, reported as modelFuel (never a Python outcome); C's NULL there is an allocation failure (marshal.c:374-377, WFERR_NOMEMORY), which the model does not have." },
   { id := "marshal-dtoa-smallint-ascii", pyFile := "Python/dtoa.c"
     pyFns := ["_Py_dg_dtoa"]
     statement := "For every double dd for which _Py_dg_dtoa(dd, 2, 17) takes the small-integer path (dd finite and nonzero, d2b gives be >= 0, and the log10 estimate k is at most Int_max = 14), every digit character it returns is below 128."

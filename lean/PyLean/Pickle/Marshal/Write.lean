@@ -211,11 +211,15 @@ def isAscii (s : List Nat) : Bool := s.all (· < 128)
 /-- `PyUnicode_AsEncodedString(v, "utf8", "surrogatepass")`: never fails on a `str`. -/
 def utf8Bytes (s : List Nat) : List Nat := s.flatMap UnicodeObj.utf8EncodeChar
 
-/-- `PyOS_double_to_string(v, 'g', 17, 0, NULL)` (marshal.c:374). -/
+/-- `PyOS_double_to_string(v, 'g', 17, 0, NULL)` (marshal.c:373). C returns `NULL` only when an
+allocation fails (`Balloc` in `_Py_dg_dtoa`, or the buffer of `format_float_short`), and marshal.c:374-377
+then sets `WFERR_NOMEMORY`; the model has no allocator, so it has no such branch. Its `none` is the
+Binary64 dtoa model running out of fuel (`_Py_dg_dtoa`, Binary64/Dtoa.lean:244-245), reported as
+`modelFuel`, which is never a Python outcome (as `rFloatStr` does with the strtod fuel). -/
 def floatStr (x : F64) : WM (List Nat) :=
   match Binary64.PyOS_double_to_string x 103 17 {} with
   | some (ps, _) => pure (Binary64.render ps)
-  | none => wErr .noMemory
+  | none => throw (.py .modelFuel)
 
 /-- `w_float_bin` (marshal.c:360-368): `PyFloat_Pack8(v, buf, 1)` (the eight bytes
 little-endian; an IEEE build never fails), then `w_string`. -/

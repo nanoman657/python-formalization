@@ -61,8 +61,8 @@ theorem wFloatStr_writes (x : F64) (ps k) (hp : Binary64.PyOS_double_to_string x
   rw [hp]
   exact wShortPString_writes _ hb
 
-theorem wFloatStr_noMemory (x : F64) (hp : Binary64.PyOS_double_to_string x 103 17 {} = none) (s : WSt) :
-    (wFloatStr x).run s = .error .noMemory := by
+theorem wFloatStr_fuel (x : F64) (hp : Binary64.PyOS_double_to_string x 103 17 {} = none) (s : WSt) :
+    (wFloatStr x).run s = .error (.py .modelFuel) := by
   unfold wFloatStr floatStr
   rw [hp]
   rfl
@@ -387,18 +387,20 @@ theorem writerStrings_proven : WriterStrings :=
    fun b hl s => wPString_big b hl s⟩
 
 /-- The float encoders: `w_float_bin` writes the eight little-endian bits; `w_float_str` writes
-the 17-digit text as a short pstring, and a formatter failure is `NoMemory`. -/
+the 17-digit text as a short pstring. When the dtoa model runs out of fuel the result is
+`modelFuel`, never a marshal error: C's `NULL` from the formatter is an allocation failure, which
+the model does not have. -/
 def WriterFloats : Prop :=
   (∀ x : F64, Writes (wFloatBin x) (leBytes8 x)) ∧
   (∀ (x : F64) ps k, Binary64.PyOS_double_to_string x 103 17 {} = some (ps, k) →
     (∀ c ∈ Binary64.render ps, c < 256) →
     Writes (wFloatStr x) ((Binary64.render ps).length % 256 :: Binary64.render ps)) ∧
   (∀ (x : F64), Binary64.PyOS_double_to_string x 103 17 {} = none → ∀ s : WSt,
-    (wFloatStr x).run s = .error .noMemory)
+    (wFloatStr x).run s = .error (.py .modelFuel))
 
 theorem writerFloats_proven : WriterFloats :=
   ⟨wFloatBin_writes, fun x ps k hp hb => wFloatStr_writes x ps k hp hb,
-   fun x hp s => wFloatStr_noMemory x hp s⟩
+   fun x hp s => wFloatStr_fuel x hp s⟩
 
 /-- `w_complete` (marshal.c:438-456): with no table, below version 3, or for a uniquely referenced
 value it returns at once; otherwise it clears the mark bit of the entry for `v` and leaves the
