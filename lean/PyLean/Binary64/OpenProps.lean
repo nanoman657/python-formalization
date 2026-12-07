@@ -93,15 +93,9 @@ into the exponent field: `b2dSpec_wide_limbs_refuted` (`B2dGap`). -/
 def B2dSpec : Prop :=
   ∀ a : Bigint, Limbs32 a.x → (b2d a).1.bexp = 1023 ∧ (b2d a).2 = 32 - hi0bits a.top
 
-/-- `ratio(a, b)` is within 2.5 ulps of `a / b`, as the comment at dtoa.c:1084-1085 says, for
-32-bit limbs (a `ULong` in C), nonzero top limbs (C keeps a nonzero Bigint trimmed), and a scale
-`k = ka - kb + 32 * (a->wds - b->wds)` (dtoa.c:1095) with `|k| <= 1000`. `ratio` adds `k * Exp_msk1`
-to one high word, and a larger `|k|` carries out of the exponent field:
-`ratioBound_far_sizes_refuted` (`RatioGap`). The bound on `k` is not documented in
-dtoa.c, and whether its one caller (dtoa.c:1978) always keeps it is not proven here. -/
+/-- `ratio(a, b)` is within 2.5 ulps of `a / b`, as the comment at dtoa.c:1084-1085 says. -/
 def RatioBound : Prop :=
-  ∀ a b : Bigint, Limbs32 a.x → Limbs32 b.x → a.top ≠ 0 → b.top ≠ 0 →
-    ((b2d a).2 - ((b2d b).2 : Int) + 32 * ((a.wds : Int) - b.wds)).natAbs ≤ 1000 →
+  ∀ a b : Bigint, a.val ≠ 0 → b.val ≠ 0 →
     Rat.abs ((ratio a b).toRat - (a.val : Rat) / b.val) ≤
       5 / 2 * pw (ratio a b).lsbExp
 

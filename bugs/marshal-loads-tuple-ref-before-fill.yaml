@@ -3,6 +3,8 @@ title: "marshal.loads segfaults hashing a flagged tuple through a back-reference
 priority: P3
 kind: crash
 module: marshal
+status: duplicate
+duplicate_of: 'python/cpython#148653 (opened 2026-04-16, closed 2026-08-29; fixed on main by gh-155903 for 3.16, not backported: "Too late for 3.15")'
 files: [Python/marshal.c]
 functions: ["r_object", "r_ref"]
 summary: |
@@ -14,8 +16,8 @@ likelihood: |
   Low: it needs hand-crafted marshal data, which the documentation says not to load from
   untrusted sources. Still a crash rather than an exception.
 maybe_intended: |
-  No. PSRT considered it outside the threat model, not intended; it was converted to a public
-  bug and fixed on main.
+  No. PSRT judged it outside the threat model, so the report was made public as a bug; it was
+  fixed on main for 3.16 (gh-155903) and not backported to 3.15.
 reproducer: |
   import subprocess, sys
   code = "import marshal; marshal.loads(b'\\xa8\\x01\\x00\\x00\\x00{r\\x00\\x00\\x00\\x00N0')"
@@ -34,15 +36,21 @@ possible_fix: |
   `r_ref_insert`, as TYPE_FROZENSET does); this is what main does.
 reproduces:
   python3 (3.15.2): REPRODUCED (built from the 3.15.2 release tarball in this environment)
-  main: not run (no main interpreter here). main's Python/marshal.c reserves the reference
-    before filling tuples, which is the fix of the duplicate below.
+  main (3.16.0a2+dev, heads/main cc75ddb6f712, built from source in this environment): NOT REPRODUCED. The input raises ValueError("bad marshal data (invalid
+    reference)"); main's TYPE_TUPLE calls r_ref_reserve before filling the tuple and
+    r_ref_insert after, the fix of the duplicate above.
 duplicates:
-  issues: ["python/cpython#148653 (closed 2026-04-16, fixed on main; reproducer uses a set
-            instead of a dict)"]
+  issues: ["python/cpython#148653 (opened 2026-04-16, closed 2026-08-29, fixed on main by gh-155903;
+            its reproducer uses a set instead of a dict)"]
   queries: ["gh api search/issues: repo:python/cpython is:issue marshal self-referencing TYPE_TUPLE FLAG_REF",
             "marshal loads tuple reference crash", "marshal crash recursive tuple",
             "marshal loads segfault", "marshal hash tuple NULL",
-            "bugforge-results/README.md: no marshal entries checked (vendor/ not in this environment)"]
+            "gh api search/issues (2026-12-07): repo:python/cpython is:issue marshal frozenset nested",
+            "repo:python/cpython is:issue marshal tuple FLAG_REF", "repo:python/cpython is:issue marshal dumps crash",
+            "repo:python/cpython is:issue marshal loads segfault", "repo:python/cpython is:issue marshal recursion depth set",
+            "repo:python/cpython is:issue marshal stack overflow", "repo:python/cpython is:pull-request marshal nested sets",
+            "related, different cause: #158648 (stacksize overflow), #151370 and #159185 (container mutated during dumps), #151895 (allocation failure)",
+            "bugforge-results/README.md: not checked; the list is only in the maintainers' vendor/ directory, not in git or in this environment"]
 lean:
   property: PyLean.Pickle.Marshal.MarshalLoadsNoCrash
   theorem: PyLean.Pickle.Marshal.marshalLoadsNoCrash_refuted

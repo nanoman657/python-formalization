@@ -431,10 +431,10 @@ def entries : List Entry := [
     status := .proven, prop := ``B2dSpec, thm := some ``b2dSpec_proven
     notes := "Proof in PyLean.Binary64.B2dProof. Without 32-bit limbs the statement is false (b2dSpec_wide_limbs_refuted); in C a limb is a ULong. Difftested through strtod." },
   { id := "dtoa-ratio", pyFile := dtoaFile, pyFns := ["ratio"]
-    statement := "ratio(a, b) is within 2.5 ulps of a / b, for trimmed Bigints with 32-bit limbs whose scale k (dtoa.c:1095) is at most 1000 in absolute value."
+    statement := "ratio(a, b) is within 2.5 ulps of a / b."
     source := "Comment at dtoa.c:1084-1085"
-    status := .proven, prop := ``RatioBound, thm := some ``ratioBound_proven
-    notes := "Proof in PyLean.Binary64.RatioEq. Without a bound on k the statement is false (ratioBound_far_sizes_refuted): ratio adds k * Exp_msk1 to a high word. The bound is not documented in dtoa.c, and that its one caller (dtoa.c:1978) keeps it is not proven. Difftested through strtod." },
+    status := .open, prop := ``RatioBound
+    notes := "Open. As written the statement is false when a and b are far apart in size (ratioBound_far_sizes_refuted: a = 2^1280, b = 1): ratio adds k * Exp_msk1 to a high word (dtoa.c:1095-1101), and a large |k| carries out of the exponent field. C does the same, but no Python input reaches it: ratio is static and its one caller (dtoa.c:1978, the strtod correction loop) passes delta and bs, which the loop means to keep close in size (dtoa.c:1746-1757). So there is no reproducer and no refuted entry. Proven for 32-bit limbs, trimmed Bigints and |k| <= 1000: ratioBoundNear_proven (PyLean.Binary64.OpenPropsProofs, from RatioEq). Missing: that the correction loop keeps |k| <= 1000; the claim at that call then follows. Difftested through strtod." },
   { id := "complex-parts", pyFile := complexFile
     pyFns := ["_Py_c_sum", "_Py_cr_sum", "_Py_rc_sum", "_Py_c_diff", "_Py_cr_diff", "_Py_rc_diff",
       "_Py_c_neg", "complex_neg", "complex_pos", "complex_conjugate_impl",

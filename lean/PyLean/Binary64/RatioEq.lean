@@ -1,6 +1,6 @@
 /-
-`RatioBoundFixed`: the corrected 2.5-ulp bound for `ratio a b` (`_Py_dg_dtoa`, Python/dtoa.c `ratio`).
-The unrestricted `RatioBound` is refuted (`RatioGap`); here the limbs are below `2^32`, both tops
+The 2.5-ulp bound for `ratio a b` (Python/dtoa.c `ratio`) under `RatioBoundNear`'s hypotheses.
+`RatioBound` as written is refuted (`RatioGap`); here the limbs are below `2^32`, both tops
 nonzero and the exponent difference `K` satisfies `|K| ≤ 1000`.
 -/
 import PyLean.Binary64.RatioBound
@@ -226,7 +226,7 @@ theorem tri_bound (X Q R W : Rat) (h1 : 2 * Rat.abs (Q - R) ≤ W) (h2 : Rat.abs
   rcases abs_cases' (a := X - Q) with ⟨_, e2⟩ | ⟨_, e2⟩ <;>
   rcases abs_cases' (a := R - X) with ⟨_, e3⟩ | ⟨_, e3⟩ <;> grind
 
-/-- The corrected `RatioBound`: for normalised bigints (limbs below `2^32`, nonzero top limb)
+/-- `RatioBoundNear`: for normalised bigints (limbs below `2^32`, nonzero top limb)
 whose exponent difference `K` is at most 1000 in absolute value, `ratio a b` is within 2.5
 ulps of `a / b`. (The unrestricted statement is refuted by `ratioBound_far_sizes_refuted`.) -/
 theorem ratio_bound_fixed (a b : Bigint) (hxa : Limbs32 a.x) (hxb : Limbs32 b.x)

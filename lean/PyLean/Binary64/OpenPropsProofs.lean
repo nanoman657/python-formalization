@@ -5,8 +5,9 @@ import PyLean.Binary64.D2bProof
 import PyLean.Binary64.RatioEq
 
 /-!
-Proofs of four `OpenProps` statements about dtoa.c's Bigint helpers: `QuoremSpec`, `B2dSpec`,
-`D2bSpec` and `RatioBound`. The work is in `QuoremProof`, `B2dProof`, `D2bProof` and `RatioEq`
+Proofs of three `OpenProps` statements about dtoa.c's Bigint helpers, `QuoremSpec`, `B2dSpec` and
+`D2bSpec`, and of `RatioBoundNear`, the bound of `RatioBound` when `|k| <= 1000`. `RatioBound` itself
+stays open (`RatioGap` says why). The work is in `QuoremProof`, `B2dProof`, `D2bProof` and `RatioEq`
 in this directory, written while proving that marshal's `w_float_str` writes ASCII; this file
 connects it to the `OpenProps` statements.
 -/
@@ -39,7 +40,17 @@ theorem b2dSpec_proven : B2dSpec := fun a ha =>
   b2dSpecFixed_proven a (limbs32_getLastD ha) (limbs32_reverse_getD ha 1)
     (limbs32_reverse_getD ha 2)
 
-theorem ratioBound_proven : RatioBound := by
+/-- `RatioBound` for 32-bit limbs (a `ULong` in C), nonzero top limbs (C keeps a nonzero Bigint
+trimmed), and a scale `k = ka - kb + 32 * (a->wds - b->wds)` (dtoa.c:1095) with `|k| <= 1000`.
+The bound on `k` is not a documented precondition of `ratio`, so this does not settle the entry
+`dtoa-ratio`: what is missing is that its one caller (dtoa.c:1978) keeps `|k| <= 1000`. -/
+def RatioBoundNear : Prop :=
+  ∀ a b : Bigint, Limbs32 a.x → Limbs32 b.x → a.top ≠ 0 → b.top ≠ 0 →
+    ((b2d a).2 - ((b2d b).2 : Int) + 32 * ((a.wds : Int) - b.wds)).natAbs ≤ 1000 →
+    Rat.abs ((ratio a b).toRat - (a.val : Rat) / b.val) ≤
+      5 / 2 * pw (ratio a b).lsbExp
+
+theorem ratioBoundNear_proven : RatioBoundNear := by
   intro a b ha hb hta htb hk
   have ea : (b2d a).2 = 32 - hi0bits a.top := (b2dSpec_proven a ha).2
   have eb : (b2d b).2 = 32 - hi0bits b.top := (b2dSpec_proven b hb).2

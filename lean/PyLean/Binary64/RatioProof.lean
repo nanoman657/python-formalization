@@ -1,7 +1,7 @@
 import PyLean.Binary64.RatioGap
 
 /-!
-Foundation for a corrected `RatioBound`: the significand of the double that `b2d` builds.
+Foundation for `RatioBoundNear` (`OpenPropsProofs`): the significand of the double that `b2d` builds.
 -/
 
 namespace PyLean.Binary64
