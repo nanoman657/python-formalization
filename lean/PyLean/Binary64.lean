@@ -18,6 +18,7 @@ import PyLean.Binary64.DtoaProps
 import PyLean.Binary64.RatioProps
 import PyLean.Binary64.Pack4Props
 import PyLean.Binary64.OpenProps
+import PyLean.Binary64.OpenPropsProofs
 import PyLean.Binary64.Complex
 import PyLean.Binary64.ComplexProps
 import PyLean.Binary64.FloatArith
@@ -415,25 +416,25 @@ def entries : List Entry := [
     source := "struct docs; floatobject.c:2015-2029 and :2165-2172"
     status := .proven, prop := ``Pack4RoundTrip, thm := some ``pack4RoundTrip_proven },
   { id := "dtoa-quorem", pyFile := dtoaFile, pyFns := ["quorem"]
-    statement := "quorem(b, S) is the quotient digit and the remainder, given b < 10 * S and a normalized S."
-    source := "Comment at dtoa.c:1137-1139"
-    status := .open, prop := ``QuoremSpec
-    notes := "Needs a bound on the estimate q and the two subtraction loops. Difftested through dtoa." },
+    statement := "quorem(b, S) is the quotient digit and the remainder, given 32-bit limbs, b->wds <= S->wds, b < 10 * S and a normalized S."
+    source := "Comment at dtoa.c:1137-1139; the b->wds <= S->wds check at dtoa.c:1149-1152"
+    status := .proven, prop := ``QuoremSpec, thm := some ``quoremSpec_proven
+    notes := "Proof in PyLean.Pickle.Marshal.QuoremProof. Without 32-bit limbs and b->wds <= S->wds the statement is false (PyLean.Pickle.Marshal.quoremSpec_untrimmed_refuted); in C a limb is a ULong, and quorem checks b->wds <= S->wds itself under DEBUG. Difftested through dtoa." },
   { id := "dtoa-d2b", pyFile := dtoaFile, pyFns := ["d2b"]
     statement := "d2b writes a positive finite float as an odd integer times a power of two, with its bit count."
     source := "Comment at dtoa.c:1030-1037"
-    status := .open, prop := ``D2bSpec
-    notes := "Follows from Lo0bitsSpec with the word layout. Difftested through dtoa." },
+    status := .proven, prop := ``D2bSpec, thm := some ``PyLean.Pickle.Marshal.d2bSpec_proven
+    notes := "Proof in PyLean.Pickle.Marshal.D2bProof. Difftested through dtoa." },
   { id := "dtoa-b2d", pyFile := dtoaFile, pyFns := ["b2d"]
-    statement := "b2d gives the leading bits of a Bigint as a double in [1, 2), with the exponent."
+    statement := "b2d gives the leading bits of a Bigint with 32-bit limbs as a double in [1, 2), with the exponent."
     source := "Comment at dtoa.c:923"
-    status := .open, prop := ``B2dSpec
-    notes := "Needs the shifts split over two limbs. Difftested through strtod." },
+    status := .proven, prop := ``B2dSpec, thm := some ``b2dSpec_proven
+    notes := "Proof in PyLean.Pickle.Marshal.B2dProof. Without 32-bit limbs the statement is false (PyLean.Pickle.Marshal.b2dSpec_wide_limbs_refuted); in C a limb is a ULong. Difftested through strtod." },
   { id := "dtoa-ratio", pyFile := dtoaFile, pyFns := ["ratio"]
-    statement := "ratio(a, b) is within 2.5 ulps of a / b."
+    statement := "ratio(a, b) is within 2.5 ulps of a / b, for trimmed Bigints with 32-bit limbs whose scale k (dtoa.c:1095) is at most 1000 in absolute value."
     source := "Comment at dtoa.c:1084-1085"
-    status := .open, prop := ``RatioBound
-    notes := "Follows from B2dSpec and an error analysis. Difftested through strtod." },
+    status := .proven, prop := ``RatioBound, thm := some ``ratioBound_proven
+    notes := "Proof in PyLean.Pickle.Marshal.RatioEq. Without a bound on k the statement is false (PyLean.Pickle.Marshal.ratioBound_far_sizes_refuted): ratio adds k * Exp_msk1 to a high word. The bound is not documented in dtoa.c, and that its one caller (dtoa.c:1978) keeps it is not proven. Difftested through strtod." },
   { id := "complex-parts", pyFile := complexFile
     pyFns := ["_Py_c_sum", "_Py_cr_sum", "_Py_rc_sum", "_Py_c_diff", "_Py_cr_diff", "_Py_rc_diff",
       "_Py_c_neg", "complex_neg", "complex_pos", "complex_conjugate_impl",

@@ -5,7 +5,7 @@ import PyLean.Pickle.Marshal.DtoaLimbs
 /-!
 # `quorem` (dtoa.c:1141-1205): the corrected statement and its proof
 
-`QuoremSpec` in `Binary64/OpenProps.lean` leaves out two things the C code relies on: the limbs
+`QuoremSpec` in `Binary64/OpenProps.lean` first left out two things the C code relies on: the limbs
 are 32-bit (`ULong`), and `b->wds <= S->wds`, which dtoa.c checks under `#ifdef DEBUG` with
 `Bug("oversize b in quorem")`. `QuoremGap.lean` shows the row false without the second.
 This file proves the statement with both hypotheses. It touches no registry row.

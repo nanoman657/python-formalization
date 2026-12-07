@@ -6,7 +6,7 @@ import PyLean.Binary64.BigintProps
 # `d2b` (dtoa.c:1039-1082) writes a positive double as an odd integer times a power of two
 
 `D2bSpec` is the Binary64 row `dtoa-d2b`. It is proven here, in a Pickle file, because the
-Binary64 files are outside this package; the row there is left as it is.
+Binary64 files are outside this package; `PyLean.Binary64.OpenPropsProofs` credits the row with it.
 -/
 
 namespace PyLean.Pickle.Marshal

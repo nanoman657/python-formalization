@@ -13,7 +13,13 @@ namespace PyLean.Pickle.Marshal
 
 open PyLean PyLean.Binary64 PyLean.Binary64.Bigint
 
-theorem ratioBound_far_sizes_refuted : ¬ RatioBound := by
+/-- `RatioBound` as first stated, with no bound on the scale `k`. `RatioBound` now carries one. -/
+def RatioBoundUnrestricted : Prop :=
+  ∀ a b : Bigint, a.val ≠ 0 → b.val ≠ 0 →
+    Rat.abs ((ratio a b).toRat - (a.val : Rat) / b.val) ≤
+      5 / 2 * pw (ratio a b).lsbExp
+
+theorem ratioBound_far_sizes_refuted : ¬ RatioBoundUnrestricted := by
   intro h
   have := h { sign := false, x := List.replicate 40 0 ++ [1] } { sign := false, x := [1] }
     (by decide +kernel) (by decide +kernel)
