@@ -358,3 +358,13 @@ value lies in the interval its top three limbs give), is written but its three-l
 limbs below `2^32`, nonzero top limbs and the exponent gap at most 1000 as stated hypotheses). The rungs after it
 (mode-2 digit loop, `FormatTextAccurate17`, `StrtodCorrectlyRounded`) are untouched. Audit: 4556 properties,
 3866 proven, 594 refuted, 96 open, 0 failing. Item 6 is not closed; both Pickle rows stay `.open`.
+
+Stopped here at about $36 of the $60 cap. Item 6 is not closed; both Pickle rows (`marshal-float-str-roundtrip`,
+`marshal-format-text-accurate17`) stay `.open`. Proven and committed on the ladder: `RatioProof.lean`, `RatioBound.lean`
+(`ofRat_half_ulp`, `ofRat_lsb_ge`), `B2dProof`, `QuoremProof`, `RatioGap` (`ratioBound_far_sizes_refuted`).
+Blocked: `val_window` (limb-window interval for `limbsVal`). Its `[y, n1]` case exhausts memory under 16 GB. Bisecting
+the heavy step was inconclusive: the variants were run in parallel, so the memory guard killed whichever ran first. A
+fresh attempt should run one variant at a time, or restructure the low-length cases by padding to the general four-limb
+form. Not started: `ratio_eq`, `RatioBoundFixed`, mode-2 digit-loop correctness of `_Py_dg_dtoa`, `FormatTextAccurate17`,
+`StrtodCorrectlyRounded`. The last rung is by far the largest; `FloatText.marshalFloatStrRoundtrip_of` already derives
+`MarshalFloatStrRoundtrip` from it and `FormatTextAccurate17`.
