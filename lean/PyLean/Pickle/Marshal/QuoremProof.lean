@@ -228,7 +228,15 @@ def QuoremSpecFixed : Prop :=
     let r := quorem b S
     b.val = r.1 * S.val + r.2.val ∧ r.2.val < S.val
 
-theorem quoremSpecFixed_proven : QuoremSpecFixed := by
+/-- `QuoremSpecFixed` plus the two facts a loop over `quorem` needs: the remainder keeps 32-bit
+limbs and `r->wds <= S->wds`. -/
+def QuoremSpecLimbs : Prop :=
+  ∀ b S : Bigint, Limbs32 b.x → Limbs32 S.x → b.wds ≤ S.wds → 2 ^ 27 ≤ S.top → S.top < 2 ^ 28 →
+    b.val < 10 * S.val →
+    let r := quorem b S
+    (b.val = r.1 * S.val + r.2.val ∧ r.2.val < S.val) ∧ Limbs32 r.2.x ∧ r.2.wds ≤ S.wds
+
+theorem quoremSpecLimbs_proven : QuoremSpecLimbs := by
   intro b S hb hS hw ht1 ht2 hlt
   have hSne : S.x ≠ [] := by
     intro h; simp [Bigint.top, h] at ht1
@@ -248,6 +256,7 @@ theorem quoremSpecFixed_proven : QuoremSpecFixed := by
     have h6 : 2 ^ (32 * L.length) ≤ 2 ^ (32 * L.length) * t := Nat.le_mul_of_pos_right _ h5
     have : b.val = limbsVal b.x := rfl
     have : S.val = limbsVal S.x := rfl
+    refine ⟨?_, hb, by omega⟩
     constructor <;> omega
   · have hbne : b.x ≠ [] := by
       intro h
@@ -316,9 +325,19 @@ theorem quoremSpecFixed_proven : QuoremSpecFixed := by
       have hm : (q0 + 1) * S.val = q0 * S.val + S.val := by grind
       have hm2 : (q0 + 2) * S.val = q0 * S.val + 2 * S.val := by grind
       simp only [Bigint.val] at hb1v hA2' hSle hm hm2 ⊢
-      split
-      · omega
-      · omega
+      obtain ⟨hk1, hk2, hk3⟩ := hk
+      have hRl' : (R.length = b1.x.length) := hRlen
+      refine ⟨?_, ?_⟩
+      · split
+        · omega
+        · omega
+      · split
+        · exact ⟨hk3, by simp only [Bigint.wds]; omega⟩
+        · exact ⟨hRl, by simp only [Bigint.wds]; omega⟩
     · simp only [hc, ↓reduceIte]
       have hlt1 : ¬ S.val ≤ b1.val := fun h => hc (hcn.mpr h)
-      omega
+      exact ⟨by omega, hb1l, hw1⟩
+
+theorem quoremSpecFixed_proven : QuoremSpecFixed := by
+  intro b S hb hS hw ht1 ht2 hlt
+  exact (quoremSpecLimbs_proven b S hb hS hw ht1 ht2 hlt).1

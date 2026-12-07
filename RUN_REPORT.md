@@ -386,3 +386,14 @@ stays refuted by `ratioBound_far_sizes_refuted` (it is not weakened, the new the
 registers no row). Remaining rungs: mode-2 digit-loop correctness of `_Py_dg_dtoa`,
 `FormatTextAccurate17`, `StrtodCorrectlyRounded` (largest, untouched). Item 6 is not closed; both
 Pickle rows stay `.open`.
+
+## Update: `quorem` remainder facts (`QuoremSpecLimbs`)
+
+`QuoremProof.lean` now proves `quoremSpecLimbs_proven`: under the `QuoremSpecFixed` hypotheses,
+`quorem b S` also returns a remainder with `Limbs32` limbs and `r.wds ≤ S.wds`. `quoremSpecFixed_proven`
+is derived from it. This is the loop-invariant step the mode-2 digit loop `fixedDigits` needs.
+
+Still missing for item 6 (so both Pickle rows stay `.open`): a `TopNz` fact for the remainder,
+the `fixedDigits` value invariant with `bumpUp`/`stripTrailingZeros`, the quick path and
+`smallIntDigits` (F64 error analysis), the k-estimate/setup, `FormatTextAccurate17`, and
+`StrtodCorrectlyRounded` (a Binary64 row). Item 6 is not closed.
