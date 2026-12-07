@@ -455,3 +455,18 @@ New `Pickle/Marshal/StrtodExits.lean`, imported by `Pickle.lean`, no `sorry`:
 Limits: the whole window `-512 < p.e + p.nd < 336` (every ordinary input) still
 needs the correction loop, `bigcomp` and the borderline overflow check. **`StrtodCorrectlyRounded`
 and item 6 are NOT closed; both Pickle rows stay `.open`.**
+
+## Update: the Clinger fast path of `strtodAbs` (`StrtodCorrectlyRounded` slice)
+New `Pickle/Marshal/StrtodFast.lean`, imported by `Pickle.lean`, no `sorry`, standard axioms only:
+- `strtodAbs_fast_correct`: for a parse `strtodParse` produced with `0 < p.nd`, if the digits left after
+  `stripZeros` number `i0 ≤ 15` and `e = p.e + (p.nd - i0)` lies in `[-22, 22 + (15 - i0)]`, then
+  `(strtodAbs s p).map Prod.fst = some (ofRat (parsedValue s p))`. This covers all three fast-path
+  shapes (`e = 0`, one multiply or divide by `tens`, and the two-step multiply for `e > 22`).
+- Supporting lemmas: `dfold` (the digit fold) with `dfold_lt/pos/tail/congr`, `stripZeros_spec`,
+  `fd_inv` (what `firstDigits` computes), `mul_ofInt`/`add_ofInt` (exact small-integer arithmetic),
+  `rv1_val` (the starting `rv` is exactly the digit integer), `fast_value` (`strtodFast` on that
+  integer), `mk_shrink`/`mk_grow` (`mkRat` bookkeeping against `parsedValue`).
+Limits: this is one slice of the middle window. The scale-up/scale-down paths, the correction loop,
+`bigcomp`, the borderline overflow and the denormals are still unproven, and so is the whole
+`FormatTextAccurate17` ladder. **`StrtodCorrectlyRounded` and item 6 are NOT closed; both Pickle
+rows (`marshal-float-str-roundtrip`, `marshal-format-text-accurate17`) stay `.open`.**
