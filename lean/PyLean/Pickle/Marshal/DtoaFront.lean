@@ -1,4 +1,5 @@
 import PyLean.Pickle.Marshal.DtoaGlue
+import PyLean.Binary64.D2bProof
 import PyLean.Binary64.DtoaProps
 
 /-!
@@ -58,11 +59,6 @@ theorem front_normal (u : F64) (hs : u.sign = false) (h0 : u.bexp ≠ 0) (be : I
   · unfold mkWords F64.ofBits F64.frac at *
     dsimp only
     omega
-
-theorem toRat_fields (x : F64) (hs : x.sign = false) (hf : x.isFinite = true) :
-    x.toRat = (x.mant : Rat) * pw x.lsbExp := by
-  unfold F64.toRat
-  simp [hf, hs, dyadic_eq]
 
 theorem pw52 (e : Int) : pw (52 + e) = 2 ^ 52 * pw e := by
   rw [pw_add]

@@ -1,4 +1,4 @@
-import PyLean.Pickle.Marshal.RatioProof
+import PyLean.Binary64.RatioProof
 import PyLean.Binary64.Lemmas
 import PyLean.Binary64.BigintProps2
 import PyLean.Binary64.Props
@@ -8,7 +8,7 @@ The 2.5-ulp bound for `ratio` (dtoa.c:1084-1103), part 1: `ofRat` half-ulp and l
 top-three-limb window of a bigint (`val_window`), and the `b2d` interval (`val_interval`, `b2d_props`).
 -/
 
-namespace PyLean.Pickle.Marshal
+namespace PyLean.Binary64
 
 open PyLean.Binary64 PyLean.Binary64.F64 PyLean.Binary64.Bigint
 
@@ -353,4 +353,4 @@ theorem b2d_props (a : Bigint) (hx : Limbs32 a.x) (hy0 : 0 < a.top) :
   · have := F64.frac_lt (b2d a).1
     unfold F64.mant; rw [if_neg (by rw [hb]; decide)]; omega
 
-end PyLean.Pickle.Marshal
+end PyLean.Binary64

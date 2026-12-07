@@ -1,10 +1,10 @@
-import PyLean.Pickle.Marshal.RatioGap
+import PyLean.Binary64.RatioGap
 
 /-!
 Foundation for a corrected `RatioBound`: the significand of the double that `b2d` builds.
 -/
 
-namespace PyLean.Pickle.Marshal
+namespace PyLean.Binary64
 
 open PyLean.Binary64
 
@@ -269,4 +269,4 @@ theorem shift_mant (x : F64) (k : Nat) (hx : x.bits < 2 ^ 63) (hk : x.bexp + k <
   simp only [Nat.reducePow]
   omega
 
-end PyLean.Pickle.Marshal
+end PyLean.Binary64

@@ -1,6 +1,6 @@
 import PyLean.Pickle.Marshal.DtoaMono
 import PyLean.Binary64.Props2
-import PyLean.Pickle.Marshal.DtoaLimbs
+import PyLean.Binary64.DtoaLimbs
 
 /-!
 # Exact integer arithmetic on doubles, for the small-integer digit loop

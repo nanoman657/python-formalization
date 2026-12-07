@@ -1,4 +1,4 @@
-import PyLean.Pickle.Marshal.QuoremProof
+import PyLean.Binary64.QuoremProof
 
 /-!
 # Bigint facts for the mode-2 digit loop `fixedDigits` (dtoa.c:2756-2787)

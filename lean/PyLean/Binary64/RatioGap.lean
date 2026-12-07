@@ -1,4 +1,4 @@
-import PyLean.Pickle.Marshal.B2dProof
+import PyLean.Binary64.B2dProof
 
 /-!
 `RatioBound` has no hypothesis on the size difference of its arguments. `ratio` (dtoa.c:1087-1103)
@@ -9,7 +9,7 @@ This is a statement-level gap in the model; the C callers keep the operands clos
 CPython bug. The corrected statement needs a bound on `k`, so that `1023 + k` stays below 2047.
 -/
 
-namespace PyLean.Pickle.Marshal
+namespace PyLean.Binary64
 
 open PyLean PyLean.Binary64 PyLean.Binary64.Bigint
 
@@ -26,4 +26,4 @@ theorem ratioBound_far_sizes_refuted : ¬ RatioBoundUnrestricted := by
   revert this
   decide +kernel
 
-end PyLean.Pickle.Marshal
+end PyLean.Binary64

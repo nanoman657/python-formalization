@@ -1,14 +1,14 @@
 import PyLean.Binary64.OpenProps
-import PyLean.Pickle.Marshal.QuoremProof
-import PyLean.Pickle.Marshal.B2dProof
-import PyLean.Pickle.Marshal.D2bProof
-import PyLean.Pickle.Marshal.RatioEq
+import PyLean.Binary64.QuoremProof
+import PyLean.Binary64.B2dProof
+import PyLean.Binary64.D2bProof
+import PyLean.Binary64.RatioEq
 
 /-!
 Proofs of four `OpenProps` statements about dtoa.c's Bigint helpers: `QuoremSpec`, `B2dSpec`,
-`D2bSpec` and `RatioBound`. The work is in the marshal files (`PyLean.Pickle.Marshal.QuoremProof`,
-`B2dProof`, `D2bProof`, `RatioEq`), written while proving that `w_float_str` writes ASCII; this
-file connects it to the Binary64 statements.
+`D2bSpec` and `RatioBound`. The work is in `QuoremProof`, `B2dProof`, `D2bProof` and `RatioEq`
+in this directory, written while proving that marshal's `w_float_str` writes ASCII; this file
+connects it to the `OpenProps` statements.
 -/
 
 namespace PyLean.Binary64
@@ -33,10 +33,10 @@ theorem limbs32_getLastD {x : List Nat} (h : Limbs32 x) : x.getLastD 0 < 2 ^ 32 
     simp only [Option.getD_some]
     exact h v (by rw [hys]; simp)
 
-theorem quoremSpec_proven : QuoremSpec := PyLean.Pickle.Marshal.quoremSpecFixed_proven
+theorem quoremSpec_proven : QuoremSpec := quoremSpecFixed_proven
 
 theorem b2dSpec_proven : B2dSpec := fun a ha =>
-  PyLean.Pickle.Marshal.b2dSpecFixed_proven a (limbs32_getLastD ha) (limbs32_reverse_getD ha 1)
+  b2dSpecFixed_proven a (limbs32_getLastD ha) (limbs32_reverse_getD ha 1)
     (limbs32_reverse_getD ha 2)
 
 theorem ratioBound_proven : RatioBound := by
@@ -44,7 +44,7 @@ theorem ratioBound_proven : RatioBound := by
   have ea : (b2d a).2 = 32 - hi0bits a.top := (b2dSpec_proven a ha).2
   have eb : (b2d b).2 = 32 - hi0bits b.top := (b2dSpec_proven b hb).2
   rw [ea, eb] at hk
-  exact PyLean.Pickle.Marshal.ratio_bound_fixed a b ha hb (Nat.pos_of_ne_zero hta)
+  exact ratio_bound_fixed a b ha hb (Nat.pos_of_ne_zero hta)
     (Nat.pos_of_ne_zero htb) _ rfl (by omega) (by omega)
 
 end PyLean.Binary64

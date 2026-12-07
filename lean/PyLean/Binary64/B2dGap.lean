@@ -8,7 +8,7 @@ This is a statement-level gap in the model (a `Bigint` holds `Nat` limbs), not a
 limb is a `ULong`. The corrected statement needs `Limbs32` on the top three limbs.
 -/
 
-namespace PyLean.Pickle.Marshal
+namespace PyLean.Binary64
 
 open PyLean PyLean.Binary64 PyLean.Binary64.Bigint
 
@@ -22,4 +22,4 @@ theorem b2dSpec_wide_limbs_refuted : ¬ B2dSpecUnrestricted := by
   revert this
   decide +kernel
 
-end PyLean.Pickle.Marshal
+end PyLean.Binary64

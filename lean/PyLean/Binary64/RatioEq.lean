@@ -3,9 +3,9 @@
 The unrestricted `RatioBound` is refuted (`RatioGap`); here the limbs are below `2^32`, both tops
 nonzero and the exponent difference `K` satisfies `|K| ≤ 1000`.
 -/
-import PyLean.Pickle.Marshal.RatioBound
+import PyLean.Binary64.RatioBound
 
-namespace PyLean.Pickle.Marshal
+namespace PyLean.Binary64
 
 open PyLean.Binary64 PyLean.Binary64.F64 PyLean.Binary64.Bigint
 
@@ -313,4 +313,4 @@ theorem ratio_bound_fixed (a b : Bigint) (hxa : Limbs32 a.x) (hxb : Limbs32 b.x)
       pw_le (by omega)
     exact tri_bound _ _ _ _ hhalf (by grind)
 
-end PyLean.Pickle.Marshal
+end PyLean.Binary64

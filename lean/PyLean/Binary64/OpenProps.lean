@@ -72,7 +72,7 @@ def Pack2RoundTrip : Prop :=
 `Bigint` holds any `Nat`), `b->wds <= S->wds` (quorem checks it itself under `#ifdef DEBUG`,
 dtoa.c:1149-1152), `b < 10 * S`, and the top limb of `S` normalized with bit 27 set
 (dtoa.c:1137-1139). Without the first two the statement is false, because `quorem` compares by limb
-count first: `PyLean.Pickle.Marshal.quoremSpec_untrimmed_refuted`. -/
+count first: `quoremSpec_untrimmed_refuted` (`QuoremGap`). -/
 def QuoremSpec : Prop :=
   ∀ b S : Bigint, Limbs32 b.x → Limbs32 S.x → b.wds ≤ S.wds → 2 ^ 27 ≤ S.top → S.top < 2 ^ 28 →
     b.val < 10 * S.val →
@@ -89,7 +89,7 @@ def D2bSpec : Prop :=
 
 /-- `b2d` gives the leading bits of a Bigint as a double in `[1, 2)`, with the exponent, for
 32-bit limbs (a `ULong` in C; a Lean `Bigint` holds any `Nat`). Without that, a wide limb carries
-into the exponent field: `PyLean.Pickle.Marshal.b2dSpec_wide_limbs_refuted`. -/
+into the exponent field: `b2dSpec_wide_limbs_refuted` (`B2dGap`). -/
 def B2dSpec : Prop :=
   ∀ a : Bigint, Limbs32 a.x → (b2d a).1.bexp = 1023 ∧ (b2d a).2 = 32 - hi0bits a.top
 
@@ -97,7 +97,7 @@ def B2dSpec : Prop :=
 32-bit limbs (a `ULong` in C), nonzero top limbs (C keeps a nonzero Bigint trimmed), and a scale
 `k = ka - kb + 32 * (a->wds - b->wds)` (dtoa.c:1095) with `|k| <= 1000`. `ratio` adds `k * Exp_msk1`
 to one high word, and a larger `|k|` carries out of the exponent field:
-`PyLean.Pickle.Marshal.ratioBound_far_sizes_refuted`. The bound on `k` is not documented in
+`ratioBound_far_sizes_refuted` (`RatioGap`). The bound on `k` is not documented in
 dtoa.c, and whether its one caller (dtoa.c:1978) always keeps it is not proven here. -/
 def RatioBound : Prop :=
   ∀ a b : Bigint, Limbs32 a.x → Limbs32 b.x → a.top ≠ 0 → b.top ≠ 0 →

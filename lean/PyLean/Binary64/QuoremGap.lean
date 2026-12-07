@@ -1,4 +1,4 @@
-import PyLean.Pickle.Marshal.D2bProof
+import PyLean.Binary64.D2bProof
 
 /-!
 # `QuoremSpec` (Binary64 row `dtoa-quorem`) was false as first stated
@@ -11,7 +11,7 @@ and `QuoremSpec` now carries it (with 32-bit limbs); `QuoremProof.lean` proves i
 the counterexample against the first statement, `QuoremSpecUnrestricted`.
 -/
 
-namespace PyLean.Pickle.Marshal
+namespace PyLean.Binary64
 open PyLean PyLean.Binary64
 
 /-- `b = 5` written with a high zero limb, `S = 2^27`: `quorem` returns digit 1 and a remainder

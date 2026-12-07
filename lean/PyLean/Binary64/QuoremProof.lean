@@ -1,6 +1,6 @@
-import PyLean.Pickle.Marshal.QuoremGap
+import PyLean.Binary64.QuoremGap
 import PyLean.Binary64.BigintProps2
-import PyLean.Pickle.Marshal.DtoaLimbs
+import PyLean.Binary64.DtoaLimbs
 
 /-!
 # `quorem` (dtoa.c:1141-1205): the corrected statement and its proof
@@ -11,7 +11,7 @@ are 32-bit (`ULong`), and `b->wds <= S->wds`, which dtoa.c checks under `#ifdef 
 This file proves the statement with both hypotheses. It touches no registry row.
 -/
 
-namespace PyLean.Pickle.Marshal
+namespace PyLean.Binary64
 open PyLean PyLean.Binary64 PyLean.Binary64.Bigint
 
 /-- A nonempty limb list is `L ++ [t]`, with `val x = val L + 2^(32·|L|) · t`. -/

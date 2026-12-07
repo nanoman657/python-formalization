@@ -1,4 +1,4 @@
-import PyLean.Pickle.Marshal.B2dGap
+import PyLean.Binary64.B2dGap
 
 /-!
 `B2dSpec` with the hypothesis it needs: the three limbs `b2d` reads (dtoa.c:925-958) are below `2^32`,
@@ -7,7 +7,7 @@ it. The `a.val ≠ 0` hypothesis of `B2dSpec` is not needed, so it is dropped (a
 `hi0bits_spec` is the upper bound `y < 2^(32 - hi0bits y)` that all three branches of `b2d` use.
 -/
 
-namespace PyLean.Pickle.Marshal
+namespace PyLean.Binary64
 
 open PyLean PyLean.Binary64 PyLean.Binary64.Bigint
 
@@ -225,4 +225,4 @@ theorem b2dSpecFixed_proven : B2dSpecFixed := by
       have hE : Ebits = 11 := rfl
       exact bexp_mk _ _ (by have := hyk; rw [show 32 - k = 21 by omega] at this; exact this) hn1
 
-end PyLean.Pickle.Marshal
+end PyLean.Binary64

@@ -1,15 +1,15 @@
-import PyLean.Pickle.Marshal.DtoaFront
 import PyLean.Binary64.OpenProps
 import PyLean.Binary64.BigintProps
+import PyLean.Binary64.Lemmas
+import PyLean.Binary64.DtoaProps
 
 /-!
 # `d2b` (dtoa.c:1039-1082) writes a positive double as an odd integer times a power of two
 
-`D2bSpec` is the Binary64 row `dtoa-d2b`. It is proven here, in a Pickle file, because the
-Binary64 files are outside this package; `PyLean.Binary64.OpenPropsProofs` credits the row with it.
+`D2bSpec` is the Binary64 row `dtoa-d2b`; `d2bSpec_proven` below proves it.
 -/
 
-namespace PyLean.Pickle.Marshal
+namespace PyLean.Binary64
 open PyLean PyLean.Binary64
 
 theorem or_join (z y' k : Nat) (hk0 : 0 < k) (hk : k < 32) (hy : y' < 2 ^ (32 - k)) :
@@ -22,9 +22,10 @@ theorem or_join (z y' k : Nat) (hk0 : 0 < k) (hk : k < 32) (hy : y' < 2 ^ (32 - 
   rw [Nat.shiftLeft_eq] at h
   rw [Nat.or_comm, ← h, Nat.mul_comm, Nat.add_comm]
 
-theorem mant_lt (x : F64) : x.mant < 2 ^ 53 := by
-  have := F64.frac_lt x
-  unfold F64.mant; split <;> omega
+theorem toRat_fields (x : F64) (hs : x.sign = false) (hf : x.isFinite = true) :
+    x.toRat = (x.mant : Rat) * pw x.lsbExp := by
+  unfold F64.toRat
+  simp [hf, hs, dyadic_eq]
 
 theorem d2b_inputs (x : F64) (hs : x.sign = false) :
     (let z0 := word0 x &&& Frac_mask
@@ -263,7 +264,7 @@ theorem d2bSpec_proven : D2bSpec := by
     unfold F64.mant F64.isZero at *
     simp at h0
     split <;> omega
-  have hc := d2b_core x.mant hM0 (mant_lt x)
+  have hc := d2b_core x.mant hM0 (F64.mant_lt x)
   have hc' : Bigint.limbsVal (d2bLimbs x.mant).1 * 2 ^ (d2bLimbs x.mant).2 = x.mant ∧
       Bigint.limbsVal (d2bLimbs x.mant).1 % 2 = 1 ∧ (d2bLimbs x.mant).1.getLastD 0 ≠ 0 ∧
       (d2bLimbs x.mant).1.length ≤ 2 ∧ (d2bLimbs x.mant).1 ≠ [] ∧
@@ -295,7 +296,7 @@ theorem d2bSpec_proven : D2bSpec := by
         have : 1 ≤ Bigint.limbsVal r.1 := by omega
         calc 2 ^ r.2 = 1 * 2 ^ r.2 := (Nat.one_mul _).symm
           _ ≤ _ := Nat.mul_le_mul_right _ this
-      have h53 := mant_lt x
+      have h53 := F64.mant_lt x
       exact Classical.byContradiction fun hh => by
         have hh := Nat.le_of_not_lt hh
         have := Nat.pow_le_pow_right (show 0 < 2 by decide) hh
@@ -318,7 +319,7 @@ theorem d2bSpec_proven : D2bSpec := by
       refine Classical.byContradiction fun hh => ?_
       have hh := Nat.le_of_not_lt hh
       have := Nat.mul_le_mul_right (2 ^ r.2) hh
-      have h53 := mant_lt x
+      have h53 := F64.mant_lt x
       omega
   · simp only [hbx, Bool.false_eq_true, ↓reduceIte]
     simp only [Bool.not_eq_true, bne_eq_false_iff_eq] at hbx
