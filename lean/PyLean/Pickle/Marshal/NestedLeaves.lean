@@ -33,8 +33,6 @@ theorem intLeaf (cfg : Cfg) (version : Int) (x : Int) (hl : ((b15 x.natAbs).leng
   root := fun _ => rfl
   noint := rfl
 
-def bytesSpec (b : List Nat) : RSpec :=
-  ⟨115 :: (longLE b.length ++ b), fun _ => [.bytes b], fun base => .ref base, 0, 1⟩
 
 theorem bytesLeaf (cfg : Cfg) (version : Int) (b : List Nat) (hb : ∀ c ∈ b, c < 256)
     (hl : (b.length : Int) ≤ size32Max) : LeafSpec cfg version (.bytes b) (bytesSpec b) where
