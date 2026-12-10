@@ -56,7 +56,7 @@ theorem sharedTuplesRoundTrip_proven : SharedTuplesRoundTrip := by
     refine ⟨by simp [hu], by simp [marksIncomplete, hg], ?_⟩
     exact tup_W wcfg h version ac a (3 * wcfg.stack + 1) _ _ (vss a) hg hat ⟨hv, h2⟩ (by simp [maxDepth]) (by omega)
   · refine sharedG_reads cfg (fun a => 169 :: ((vss a).length :: (vss a).map aByte)) (fun a => Obj.tuple ((vss a).map some)) ((encG (fun a => 169 :: ((vss a).length :: (vss a).map aByte)) as []).length + 4) as (by omega) hpos ?_ hn hm
-    intro a ha f hf st rest hs
+    intro a ha f hf st rest hs _
     obtain ⟨hg, hu, hat, h1, h2, h3⟩ := hall a ha
     have hle := encG_item_le (fun a => 169 :: ((vss a).length :: (vss a).map aByte)) as [] a ha (by simp)
     have hl2 : (169 :: ((vss a).length :: (vss a).map aByte)).length = 2 + (vss a).length := by simp; omega
@@ -118,7 +118,7 @@ theorem sharedDictsRoundTrip_proven : SharedDictsRoundTrip := by
     refine ⟨by simp [hu], by simp [marksIncomplete, hg], ?_⟩
     exact dict_W wcfg h version ac a (3 * wcfg.stack + 1) _ _ (pss a) hg hat (by simp [maxDepth]) (by omega)
   · refine sharedG_reads cfg (fun a => 251 :: (pairBytes (pss a) ++ [48])) (fun a => Obj.dict (pss a)) ((encG (fun a => 251 :: (pairBytes (pss a) ++ [48])) as []).length + 2) as (by omega) hpos ?_ hn hm
-    intro a ha f hf st rest hs
+    intro a ha f hf st rest hs _
     obtain ⟨hg, hu, hat, hnd⟩ := hall a ha
     have hle := encG_item_le (fun a => 251 :: (pairBytes (pss a) ++ [48])) as [] a ha (by simp)
     have hl2 : (251 :: (pairBytes (pss a) ++ [48])).length = 2 * (pss a).length + 2 := by simp [pairBytes_length]
@@ -167,7 +167,7 @@ theorem sharedSetsRoundTrip_proven : SharedSetsRoundTrip := by
     have := set_node_writes_flag wcfg h version ac a (yss a) hg hat hau hl hsort (3 * wcfg.stack - 1) (0 + 1 + 1) (0 + 1 + 1) (by simp [maxDepth]) (by omega)
     rwa [show 3 * wcfg.stack - 1 + 3 + 1 = 3 * wcfg.stack + 2 + 1 by omega] at this
   · refine sharedG_reads cfg (fun a => 188 :: (longLE (yss a).length ++ (yss a).map aByte)) (fun a => Obj.set (yss a)) ((encG (fun a => 188 :: (longLE (yss a).length ++ (yss a).map aByte)) as []).length + 1) as (by omega) hpos ?_ hn hm
-    intro a ha f hf st rest hs
+    intro a ha f hf st rest hs _
     obtain ⟨hg, hu, hat, hsort, hl⟩ := hall a ha
     have hnd : (yss a).Nodup :=
       List.Pairwise.of_map aByte (fun x y (h : aByte x < aByte y) heq => by subst heq; exact absurd h (Nat.lt_irrefl _)) hsort

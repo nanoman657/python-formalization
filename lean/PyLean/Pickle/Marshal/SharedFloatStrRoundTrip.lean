@@ -43,7 +43,7 @@ theorem sharedFloatsRoundTrip_proven : SharedFloatsRoundTrip := by
     refine ⟨by simp [hu], by simp [marksIncomplete, hg], ?_⟩
     exact float_W wcfg h version ac a _ _ _ (by omega) (xs a) hg
   · refine sharedG_reads cfg (fun a => 231 :: leBytes8 (xs a)) (fun a => Obj.float (xs a)) 0 as (by omega) hpos ?_ hn hm
-    intro a ha f _ st rest hs
+    intro a ha f _ st rest hs _
     exact float_R cfg (xs a) f 1 (by simp [maxDepth]) st rest hs
 
 /-- **Sharing of strings that are not interned.** As `SharedInternedStrRoundTrip` for ASCII strings of fewer than 256
@@ -94,7 +94,7 @@ theorem sharedStrRoundTrip_proven : SharedStrRoundTrip := by
     refine ⟨by simp [hu, isInternedStr, hg], by simp [marksIncomplete, hg], ?_⟩
     exact strN_W wcfg h version ac a _ _ _ hv4 (ss a) hg hasc hlen
   · refine sharedG_reads cfg (fun a => 250 :: ((ss a).length :: ss a)) (fun a => Obj.str (ss a) false) 0 as (by omega) hpos ?_ hn hm
-    intro a ha f _ st rest hs
+    intro a ha f _ st rest hs _
     obtain ⟨hg, hu, hasc, hlen, hc⟩ := hall a ha
     exact strN_R cfg (ss a) hlen hc f 1 (by simp [maxDepth]) st rest hs
 

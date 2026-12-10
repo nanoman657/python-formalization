@@ -51,7 +51,7 @@ theorem sharedLongStrRoundTrip_proven : SharedLongStrRoundTrip := by
     refine ⟨by simp [hu, isInternedStr, hg], by simp [marksIncomplete, hg], ?_⟩
     exact strL_W wcfg h version ac a _ _ _ hv4 (ss a) hg hasc hlen hl2
   · refine sharedG_reads cfg (fun a => 225 :: (longLE (ss a).length ++ ss a)) (fun a => Obj.str (ss a) false) 0 as (by omega) hpos ?_ hn hm
-    intro a ha f _ st rest hs
+    intro a ha f _ st rest hs _
     obtain ⟨hg, hu, hasc, hlen, hl2, hc⟩ := hall a ha
     exact strL_R cfg (ss a) hl2 hc f 1 (by simp [maxDepth]) st rest hs
 
