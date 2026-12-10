@@ -31,6 +31,7 @@ import PyLean.Pickle.Marshal.RoundTrips
 import PyLean.Pickle.Marshal.ReaderContainers
 import PyLean.Pickle.Marshal.ReaderLists
 import PyLean.Pickle.Marshal.ReaderDicts
+import PyLean.Pickle.Marshal.ReaderSets
 import PyLean.Pickle.Marshal.ReaderTypes
 import PyLean.Pickle.Marshal.WriterTypes
 import PyLean.Pickle.Marshal.WriterContainers
@@ -89,7 +90,7 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   RRefBehaviour rRefBehaviour_proven WReserve wReserve_proven ReaderFloatStr readerFloatStr_proven
   WriterFloatStr writerFloatStr_proven DtoaDigitsAscii dtoaDigitsAscii_proven WriterFloatStrBytes writerFloatStrBytes_proven SmallIntPathAscii smallIntPathAscii_proven ReadObjectOutcomes readObjectOutcomes_proven ReadEntryPoint
   readEntryPoint_proven WriteEntryPoint writeEntryPoint_proven DumpsOutcomes dumpsOutcomes_proven)
-open PyLean.Pickle.Marshal (ReaderDicts readerDicts_proven ReaderLists readerLists_proven ReaderTuples readerTuples_proven LeafRoundTrips leafRoundTrips_proven WriterSets writerSets_proven WriterMappings writerMappings_proven AuditHookOutcomes auditHookOutcomes_proven NeverDisallowed neverDisallowed_proven WriterContainers writerContainers_proven WriterTypes writerTypes_proven CodeAllowedOnly codeAllowedOnly_proven RObjectTypeCodes rObjectTypeCodes_proven DumpsFuelAdequate dumpsFuelAdequate_proven LoadsFuelAdequate loadsFuelAdequate_proven
+open PyLean.Pickle.Marshal (ReaderSets readerSets_proven ReaderDicts readerDicts_proven ReaderLists readerLists_proven ReaderTuples readerTuples_proven LeafRoundTrips leafRoundTrips_proven WriterSets writerSets_proven WriterMappings writerMappings_proven AuditHookOutcomes auditHookOutcomes_proven NeverDisallowed neverDisallowed_proven WriterContainers writerContainers_proven WriterTypes writerTypes_proven CodeAllowedOnly codeAllowedOnly_proven RObjectTypeCodes rObjectTypeCodes_proven DumpsFuelAdequate dumpsFuelAdequate_proven LoadsFuelAdequate loadsFuelAdequate_proven
   StrtodFuel Utf8Fuel utf8Fuel_proven)
 open PyLean.Binary64 (DtoaBigDigits dtoaBigDigits_proven)
 
@@ -318,6 +319,12 @@ def entries : List Entry := [
     source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:500-776"
     status := .proven, prop := ``WriterTypes, thm := some ``writerTypes_proven
     notes := "Per-type content of w_complex_object for the leaf types the earlier entries do not cover (bytes, float, int are marshal-dumps-outcomes and marshal-w-pylong); tuples, lists, dicts, sets, frozensets, slices and code objects have no per-type statement yet beyond their bodies being walked by marshal-dumps-fuel. Version 0 and 1 complex numbers (text) are not stated." },
+  { id := "marshal-reader-sets", pyFile := "Python/marshal.c"
+    pyFns := ["r_object", "marshal_loads_impl", "read_object", "marshal_dumps_impl", "w_object", "w_complex_object", "_PyMarshal_WriteObjectToString"]
+    statement := "TYPE_SET ('<', or 0xbc with FLAG_REF) and TYPE_FROZENSET ('>', or 0xbe) with a 32-bit count n (within SIZE32_MAX) and n pairwise distinct atoms read one new set (frozenset) holding those atoms in order, consuming 5 + n bytes and registering it exactly when FLAG_REF is set (the hash and comparison stack depths must allow one frame; for a non-empty frozenset the reference table must have room); an empty frozenset is a new empty frozenset. And marshal.loads (marshal.dumps s) is, for such a set or frozenset s at any version with no audit hook acting on its elements, the set at address 0 with the same elements in some order (the writer sorts the elements by their dumps)."
+    source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:1535-1590"
+    status := .proven, prop := ``ReaderSets, thm := some ``readerSets_proven
+    notes := "The counted loop (setLoop) is walked for every count: each element is read, PySet_Add hashes it (hashCk) and compares it with the elements already present (pyEq), and an atom differs from every other atom, so it is appended. The round trip is up to order because w_complex_object sorts set elements by their dumps (marshal-w-sets). Sets with a repeated element (the second is dropped), non-atom elements (tuples, strings, frozensets, whose hash and comparison can recurse) are not stated." },
   { id := "marshal-reader-dicts", pyFile := "Python/marshal.c"
     pyFns := ["r_object", "marshal_loads_impl", "read_object", "marshal_dumps_impl", "w_object", "w_complex_object", "_PyMarshal_WriteObjectToString"]
     statement := "TYPE_DICT ('{', or 0xfb with FLAG_REF) followed by n pairs of atoms with pairwise distinct keys and the NULL terminator reads one new dict holding those pairs in order, from any heap and reference list, consuming 2n + 2 bytes and registering the dict exactly when FLAG_REF is set (the hash and comparison stack depths must allow one frame); and marshal.loads (marshal.dumps d) = d for such a dict at every version: the heap read is exactly the dict, at address 0."
