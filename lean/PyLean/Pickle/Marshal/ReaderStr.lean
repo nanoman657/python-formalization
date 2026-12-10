@@ -4,7 +4,7 @@ import PyLean.UnicodeObj.CodecProps
 /-!
 # `r_object`: `str` objects (`TYPE_UNICODE`, `TYPE_INTERNED`), and the round trip of every string
 
-`readUnicode` (marshal.c:1376-1406) reads a 32-bit byte count and decodes the bytes with
+`readUnicode` (marshal.c:1389-1423) reads a 32-bit byte count and decodes the bytes with
 `PyUnicode_DecodeUTF8(buf, n, "surrogatepass")`.  The writer encodes with `surrogatepass`, so a lone surrogate
 is written as the three bytes `ED A0..BF xx`.  The decoder meets those as an invalid continuation byte
 (`utf8Step` gives `err 2`) and calls the `surrogatepass` handler, which reads the surrogate back

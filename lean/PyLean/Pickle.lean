@@ -33,6 +33,7 @@ import PyLean.Pickle.Marshal.ReaderLists
 import PyLean.Pickle.Marshal.ReaderDicts
 import PyLean.Pickle.Marshal.ReaderSets
 import PyLean.Pickle.Marshal.ReaderStr
+import PyLean.Pickle.Marshal.ReaderFrozenDicts
 import PyLean.Pickle.Marshal.ReaderTypes
 import PyLean.Pickle.Marshal.WriterTypes
 import PyLean.Pickle.Marshal.WriterContainers
@@ -91,7 +92,7 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   RRefBehaviour rRefBehaviour_proven WReserve wReserve_proven ReaderFloatStr readerFloatStr_proven
   WriterFloatStr writerFloatStr_proven DtoaDigitsAscii dtoaDigitsAscii_proven WriterFloatStrBytes writerFloatStrBytes_proven SmallIntPathAscii smallIntPathAscii_proven ReadObjectOutcomes readObjectOutcomes_proven ReadEntryPoint
   readEntryPoint_proven WriteEntryPoint writeEntryPoint_proven DumpsOutcomes dumpsOutcomes_proven)
-open PyLean.Pickle.Marshal (ReaderStr readerStr_proven ReaderSets readerSets_proven ReaderDicts readerDicts_proven ReaderLists readerLists_proven ReaderTuples readerTuples_proven LeafRoundTrips leafRoundTrips_proven WriterSets writerSets_proven WriterMappings writerMappings_proven AuditHookOutcomes auditHookOutcomes_proven NeverDisallowed neverDisallowed_proven WriterContainers writerContainers_proven WriterTypes writerTypes_proven CodeAllowedOnly codeAllowedOnly_proven RObjectTypeCodes rObjectTypeCodes_proven DumpsFuelAdequate dumpsFuelAdequate_proven LoadsFuelAdequate loadsFuelAdequate_proven
+open PyLean.Pickle.Marshal (ReaderFrozenDicts readerFrozenDicts_proven ReaderStr readerStr_proven ReaderSets readerSets_proven ReaderDicts readerDicts_proven ReaderLists readerLists_proven ReaderTuples readerTuples_proven LeafRoundTrips leafRoundTrips_proven WriterSets writerSets_proven WriterMappings writerMappings_proven AuditHookOutcomes auditHookOutcomes_proven NeverDisallowed neverDisallowed_proven WriterContainers writerContainers_proven WriterTypes writerTypes_proven CodeAllowedOnly codeAllowedOnly_proven RObjectTypeCodes rObjectTypeCodes_proven DumpsFuelAdequate dumpsFuelAdequate_proven LoadsFuelAdequate loadsFuelAdequate_proven
   StrtodFuel Utf8Fuel utf8Fuel_proven)
 open PyLean.Binary64 (DtoaBigDigits dtoaBigDigits_proven)
 
@@ -320,6 +321,12 @@ def entries : List Entry := [
     source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:500-776"
     status := .proven, prop := ``WriterTypes, thm := some ``writerTypes_proven
     notes := "Per-type content of w_complex_object for the leaf types the earlier entries do not cover (bytes, float, int are marshal-dumps-outcomes and marshal-w-pylong); tuples, lists, dicts, sets, frozensets, slices and code objects have no per-type statement yet beyond their bodies being walked by marshal-dumps-fuel. Version 0 and 1 complex numbers (text) are not stated." },
+  { id := "marshal-reader-frozendicts", pyFile := "Python/marshal.c"
+    pyFns := ["r_object", "marshal_loads_impl", "read_object", "marshal_dumps_impl", "w_object", "w_complex_object", "_PyMarshal_WriteObjectToString"]
+    statement := "TYPE_FROZENDICT ('}', or 0xfd with FLAG_REF) followed by n pairs of atoms with pairwise distinct keys and the NULL terminator builds the dict as for TYPE_DICT and then a new frozendict with its items (PyFrozenDict_New), consuming 2n + 2 bytes; the reference slot reserved before the items is filled with the frozendict, not the dict. The scratch dict stays on the heap at the address before the frozendict. And marshal.loads (marshal.dumps d) = d for such a frozendict at version 6 or later: the heap read is the scratch dict at address 0 and the frozendict at address 1, which is the result."
+    source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:1488-1537"
+    status := .proven, prop := ``ReaderFrozenDicts, thm := some ``readerFrozenDicts_proven
+    notes := "Same loop as marshal-reader-dicts; the difference is r_ref_reserve before the loop and r_ref_insert after PyFrozenDict_New, so FLAG_REF registers the frozendict. The model keeps the scratch dict on the heap (it is garbage in C), so the loaded heap has two objects. Duplicate keys and non-atom keys are not stated." },
   { id := "marshal-reader-str", pyFile := "Python/marshal.c"
     pyFns := ["r_object", "marshal_loads_impl", "read_object", "marshal_dumps_impl", "w_object", "w_complex_object", "_PyMarshal_WriteObjectToString"]
     statement := "TYPE_UNICODE ('u', or 0xf5 with FLAG_REF) and TYPE_INTERNED ('t', or 0xf4) with a 32-bit byte count and the UTF-8 (surrogatepass) bytes of a string of code points read one new str holding that string, interned for 't', consuming 5 + n bytes and registering it exactly when FLAG_REF is set; the code points are any up to 0x10FFFF, lone surrogates included. And marshal.loads (marshal.dumps s) = s for every str that the writer does not write as ASCII (every str at versions 0 to 3, a non-ASCII one from version 4), at every version: the heap read is exactly the str, at address 0, interned only if it was written with 't' (from version 3, for an interned str)."
