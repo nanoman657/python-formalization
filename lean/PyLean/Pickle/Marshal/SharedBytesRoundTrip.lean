@@ -44,9 +44,9 @@ theorem sharedBytesRoundTrip_proven : SharedBytesRoundTrip := by
     obtain ⟨hg, hu, hb, hl⟩ := hall a ha
     refine ⟨by simp [hu], by simp [marksIncomplete, hg], ?_⟩
     exact bytes_W wcfg h version ac a _ _ _ (bs a) hg hb hl
-  · refine sharedG_reads cfg (fun a => 243 :: (longLE (bs a).length ++ bs a)) (fun a => Obj.bytes (bs a)) as hpos ?_ hn hm
-    intro a ha f depth hd st rest hs
+  · refine sharedG_reads cfg (fun a => 243 :: (longLE (bs a).length ++ bs a)) (fun a => Obj.bytes (bs a)) 0 as (by omega) hpos ?_ hn hm
+    intro a ha f _ st rest hs
     obtain ⟨hg, hu, hb, hl⟩ := hall a ha
-    exact bytes_R cfg (bs a) hl f depth hd st rest hs
+    exact bytes_R cfg (bs a) hl f 1 (by simp [maxDepth]) st rest hs
 
 end PyLean.Pickle.Marshal

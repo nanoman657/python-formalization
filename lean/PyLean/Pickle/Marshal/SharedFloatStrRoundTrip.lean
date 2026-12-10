@@ -42,9 +42,9 @@ theorem sharedFloatsRoundTrip_proven : SharedFloatsRoundTrip := by
     obtain ⟨hg, hu⟩ := hall a ha
     refine ⟨by simp [hu], by simp [marksIncomplete, hg], ?_⟩
     exact float_W wcfg h version ac a _ _ _ (by omega) (xs a) hg
-  · refine sharedG_reads cfg (fun a => 231 :: leBytes8 (xs a)) (fun a => Obj.float (xs a)) as hpos ?_ hn hm
-    intro a ha f depth hd st rest hs
-    exact float_R cfg (xs a) f depth hd st rest hs
+  · refine sharedG_reads cfg (fun a => 231 :: leBytes8 (xs a)) (fun a => Obj.float (xs a)) 0 as (by omega) hpos ?_ hn hm
+    intro a ha f _ st rest hs
+    exact float_R cfg (xs a) f 1 (by simp [maxDepth]) st rest hs
 
 /-- **Sharing of strings that are not interned.** As `SharedInternedStrRoundTrip` for ASCII strings of fewer than 256
 characters that are not interned, are not one of the cached singletons, and have reference counts above one: `z` with
@@ -93,9 +93,9 @@ theorem sharedStrRoundTrip_proven : SharedStrRoundTrip := by
     obtain ⟨hg, hu, hasc, hlen, hc⟩ := hall a ha
     refine ⟨by simp [hu, isInternedStr, hg], by simp [marksIncomplete, hg], ?_⟩
     exact strN_W wcfg h version ac a _ _ _ hv4 (ss a) hg hasc hlen
-  · refine sharedG_reads cfg (fun a => 250 :: ((ss a).length :: ss a)) (fun a => Obj.str (ss a) false) as hpos ?_ hn hm
-    intro a ha f depth hd st rest hs
+  · refine sharedG_reads cfg (fun a => 250 :: ((ss a).length :: ss a)) (fun a => Obj.str (ss a) false) 0 as (by omega) hpos ?_ hn hm
+    intro a ha f _ st rest hs
     obtain ⟨hg, hu, hasc, hlen, hc⟩ := hall a ha
-    exact strN_R cfg (ss a) hlen hc f depth hd st rest hs
+    exact strN_R cfg (ss a) hlen hc f 1 (by simp [maxDepth]) st rest hs
 
 end PyLean.Pickle.Marshal

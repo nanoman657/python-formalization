@@ -114,9 +114,9 @@ theorem wItemsG (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hv : 3 ≤
 
 def poolObjsG (lo : Nat → Obj) (P : List Nat) : List Obj := P.map lo
 
-theorem fillG (cfg : Cfg) (lb : Nat → List Nat) (lo : Nat → Obj) (g depth : Nat) (hd : depth + 1 ≤ maxDepth) :
+theorem fillG (cfg : Cfg) (lb : Nat → List Nat) (lo : Nat → Obj) (F0 g depth : Nat) (hF0 : F0 ≤ g + 1) (hd : depth + 1 ≤ maxDepth) :
     ∀ (suf P : List Nat) (done : List (Option Val)) (s : RSt) (rest : List Nat),
-      (∀ a ∈ suf, ∀ (f : Nat) (s : RSt) (rest : List Nat), s.data.drop s.pos = lb a ++ rest → (rObject cfg (f + 1) depth).run s = .ok (some (.ref s.heap.length), { s with pos := s.pos + (lb a).length, heap := s.heap ++ [lo a], refs := s.refs ++ [some (.ref s.heap.length)] })) →
+      (∀ a ∈ suf, ∀ (f : Nat), F0 ≤ f → ∀ (s : RSt) (rest : List Nat), s.data.drop s.pos = lb a ++ rest → (rObject cfg (f + 1) depth).run s = .ok (some (.ref s.heap.length), { s with pos := s.pos + (lb a).length, heap := s.heap ++ [lo a], refs := s.refs ++ [some (.ref s.heap.length)] })) →
       P.length + suf.length < 0x7fffffff →
       s.data.drop s.pos = encG lb suf P ++ rest →
       s.heap = [.list (done ++ List.replicate suf.length none)] ++ poolObjsG lo P →
@@ -138,7 +138,7 @@ theorem fillG (cfg : Cfg) (lb : Nat → List Nat) (lo : Nat → Obj) (g depth : 
     intro P done s rest hl hlen hs hH hR
     have hbr : ∀ {α β : Type} (m : RM α) (k : α → RM β) (st : RSt),
         (StateT.bind m k).run st = (m.run st >>= fun p => (k p.1).run p.2) := fun _ _ _ => rfl
-    have hl' : ∀ b ∈ r, ∀ (f : Nat) (s : RSt) (rest : List Nat), s.data.drop s.pos = lb b ++ rest → (rObject cfg (f + 1) depth).run s = .ok (some (.ref s.heap.length), { s with pos := s.pos + (lb b).length, heap := s.heap ++ [lo b], refs := s.refs ++ [some (.ref s.heap.length)] }) := fun b hb => hl b (by simp [hb])
+    have hl' : ∀ b ∈ r, ∀ (f : Nat), F0 ≤ f → ∀ (s : RSt) (rest : List Nat), s.data.drop s.pos = lb b ++ rest → (rObject cfg (f + 1) depth).run s = .ok (some (.ref s.heap.length), { s with pos := s.pos + (lb b).length, heap := s.heap ++ [lo b], refs := s.refs ++ [some (.ref s.heap.length)] }) := fun b hb => hl b (by simp [hb])
     have hlen1 : (a :: r).length = r.length + 1 := rfl
     obtain ⟨f, hf⟩ : ∃ f, (a :: r).length + g + 2 = f + 1 := ⟨(a :: r).length + g + 1, by omega⟩
     have hf' : f = r.length + g + 2 := by omega
@@ -179,7 +179,7 @@ theorem fillG (cfg : Cfg) (lb : Nat → List Nat) (lo : Nat → Obj) (g depth : 
       have hHl : s.heap.length = 1 + P.length := by rw [hH]; simp [poolObjsG]; omega
       have r1' : (rObject cfg (r.length + g + 2) depth).run s = .ok (some (.ref s.heap.length),
           { s with pos := s.pos + (lb a).length, heap := s.heap ++ [lo a], refs := s.refs ++ [some (.ref s.heap.length)] }) :=
-        hl a (by simp) (r.length + g + 1) s _ hs'
+        hl a (by simp) (r.length + g + 1) (by omega) s _ hs'
       have hg : Heap.get (s.heap ++ [lo a]) 0 = .list (done ++ List.replicate (r.length + 1) none) := by
         rw [hH]; rfl
       have hsl := setSlot_list 0 done.length (.ref s.heap.length)
@@ -268,9 +268,10 @@ theorem sharedG_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hv 
 
 
 
-theorem sharedG_reads (cfg : Cfg) (lb : Nat → List Nat) (lo : Nat → Obj) (as : List Nat)
+theorem sharedG_reads (cfg : Cfg) (lb : Nat → List Nat) (lo : Nat → Obj) (F0 : Nat) (as : List Nat)
+    (hF0b : F0 ≤ (encG lb as []).length + 20)
     (hpos : ∀ a, 1 ≤ (lb a).length)
-    (hl : ∀ a ∈ as, ∀ (f depth : Nat) (hd : depth + 1 ≤ maxDepth) (s : RSt) (rest : List Nat), s.data.drop s.pos = lb a ++ rest → (rObject cfg (f + 1) depth).run s = .ok (some (.ref s.heap.length), { s with pos := s.pos + (lb a).length, heap := s.heap ++ [lo a], refs := s.refs ++ [some (.ref s.heap.length)] }))
+    (hl : ∀ a ∈ as, ∀ (f : Nat), F0 ≤ f → ∀ (s : RSt) (rest : List Nat), s.data.drop s.pos = lb a ++ rest → (rObject cfg (f + 1) 1).run s = .ok (some (.ref s.heap.length), { s with pos := s.pos + (lb a).length, heap := s.heap ++ [lo a], refs := s.refs ++ [some (.ref s.heap.length)] }))
     (hn : as.length < 0x7fffffff) (hm : as.length ≤ cfg.maxSlots) :
     loads cfg ((91 % 256 :: longLE as.length) ++ encG lb as []) =
       .ok (.ref 0, [.list (slotsOf as [])] ++ poolObjsG lo (finalP as [])) := by
@@ -280,12 +281,13 @@ theorem sharedG_reads (cfg : Cfg) (lb : Nat → List Nat) (lo : Nat → Obj) (as
   have hd0 : D.drop 0 = 91 :: (longLE as.length ++ (encG lb as [] ++ [])) := by rw [← hD]; simp
   have hd5 : D.drop 5 = encG lb as [] ++ [] := by rw [← hD]; simp [longLE]
   have hN : as.length + 2 ≤ 4 * D.length + 7 := by omega
+  have hN' : as.length + F0 + 2 ≤ 4 * D.length + 7 := by omega
   exact loads_of_rObject_ge cfg D _
     { data := D, pos := D.length, refs := poolRefs (finalP as []).length,
-      heap := [.list (slotsOf as [])] ++ poolObjsG lo (finalP as []) } (as.length + 2) hN (fun fuel hf => by
+      heap := [.list (slotsOf as [])] ++ poolObjsG lo (finalP as []) } (as.length + F0 + 2) hN' (fun fuel hf => by
     obtain ⟨g, rfl⟩ : ∃ g, fuel = as.length + g + 2 := ⟨fuel - as.length - 2, by omega⟩
-    have hfill := fillG cfg lb lo g 1 (by simp [maxDepth]) as [] [] { data := D, pos := 5, heap := [] ++ [Obj.list (List.replicate as.length none)] } []
-      (fun a ha f s rest hs => hl a ha f 1 (by simp [maxDepth]) s rest hs) (by simpa using hn) hd5 (by simp [poolObjsG]) (by simp [poolRefs])
+    have hfill := fillG cfg lb lo F0 g 1 (by omega) (by simp [maxDepth]) as [] [] { data := D, pos := 5, heap := [] ++ [Obj.list (List.replicate as.length none)] } []
+      (fun a ha f hf s rest hs => hl a ha f hf s rest hs) (by simpa using hn) hd5 (by simp [poolObjsG]) (by simp [poolRefs])
     have := rListN cfg (as.length + g + 2) 0 (by simp [maxDepth]) as.length hn hm { data := D } (encG lb as [] ++ []) (by simpa using hd0) _ hfill
     simpa [hDl] using this)
 
@@ -374,9 +376,9 @@ theorem sharedInternedStrRoundTrip_proven : SharedInternedStrRoundTrip := by
     obtain ⟨hg, hasc, hlen⟩ := hall a ha
     refine ⟨by simp [isInternedStr, hg], by simp [marksIncomplete, hg], ?_⟩
     exact strI_W wcfg h version ac a _ _ _ hv4 (ss a) hg hasc hlen
-  · refine sharedG_reads cfg (fun a => 218 :: ((ss a).length :: ss a)) (fun a => Obj.str (ss a) true) as hpos ?_ hn hm
-    intro a ha f depth hd st rest hs
+  · refine sharedG_reads cfg (fun a => 218 :: ((ss a).length :: ss a)) (fun a => Obj.str (ss a) true) 0 as (by omega) hpos ?_ hn hm
+    intro a ha f _ st rest hs
     obtain ⟨hg, hasc, hlen⟩ := hall a ha
-    exact strI_R cfg (ss a) hlen f depth hd st rest hs
+    exact strI_R cfg (ss a) hlen f 1 (by simp [maxDepth]) st rest hs
 
 end PyLean.Pickle.Marshal
