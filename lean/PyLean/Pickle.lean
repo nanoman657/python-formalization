@@ -28,6 +28,7 @@ import PyLean.Pickle.Marshal.NoDisallowed
 import PyLean.Pickle.Marshal.AuditHook
 import PyLean.Pickle.Marshal.SetOrder
 import PyLean.Pickle.Marshal.RoundTrips
+import PyLean.Pickle.Marshal.ReaderContainers
 import PyLean.Pickle.Marshal.ReaderTypes
 import PyLean.Pickle.Marshal.WriterTypes
 import PyLean.Pickle.Marshal.WriterContainers
@@ -86,7 +87,7 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   RRefBehaviour rRefBehaviour_proven WReserve wReserve_proven ReaderFloatStr readerFloatStr_proven
   WriterFloatStr writerFloatStr_proven DtoaDigitsAscii dtoaDigitsAscii_proven WriterFloatStrBytes writerFloatStrBytes_proven SmallIntPathAscii smallIntPathAscii_proven ReadObjectOutcomes readObjectOutcomes_proven ReadEntryPoint
   readEntryPoint_proven WriteEntryPoint writeEntryPoint_proven DumpsOutcomes dumpsOutcomes_proven)
-open PyLean.Pickle.Marshal (LeafRoundTrips leafRoundTrips_proven WriterSets writerSets_proven WriterMappings writerMappings_proven AuditHookOutcomes auditHookOutcomes_proven NeverDisallowed neverDisallowed_proven WriterContainers writerContainers_proven WriterTypes writerTypes_proven CodeAllowedOnly codeAllowedOnly_proven RObjectTypeCodes rObjectTypeCodes_proven DumpsFuelAdequate dumpsFuelAdequate_proven LoadsFuelAdequate loadsFuelAdequate_proven
+open PyLean.Pickle.Marshal (ReaderTuples readerTuples_proven LeafRoundTrips leafRoundTrips_proven WriterSets writerSets_proven WriterMappings writerMappings_proven AuditHookOutcomes auditHookOutcomes_proven NeverDisallowed neverDisallowed_proven WriterContainers writerContainers_proven WriterTypes writerTypes_proven CodeAllowedOnly codeAllowedOnly_proven RObjectTypeCodes rObjectTypeCodes_proven DumpsFuelAdequate dumpsFuelAdequate_proven LoadsFuelAdequate loadsFuelAdequate_proven
   StrtodFuel Utf8Fuel utf8Fuel_proven)
 open PyLean.Binary64 (DtoaBigDigits dtoaBigDigits_proven)
 
@@ -315,6 +316,12 @@ def entries : List Entry := [
     source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:500-776"
     status := .proven, prop := ``WriterTypes, thm := some ``writerTypes_proven
     notes := "Per-type content of w_complex_object for the leaf types the earlier entries do not cover (bytes, float, int are marshal-dumps-outcomes and marshal-w-pylong); tuples, lists, dicts, sets, frozensets, slices and code objects have no per-type statement yet beyond their bodies being walked by marshal-dumps-fuel. Version 0 and 1 complex numbers (text) are not stated." },
+  { id := "marshal-reader-tuples", pyFile := "Python/marshal.c"
+    pyFns := ["r_object", "marshal_loads_impl", "read_object", "marshal_dumps_impl", "w_object", "w_complex_object", "_PyMarshal_WriteObjectToString"]
+    statement := "TYPE_SMALL_TUPLE (')', or 0xa9 with FLAG_REF) with a one-byte count n (1 to 255, within the allocation cap) and n atoms reads one new tuple whose slots are those atoms, from any heap and reference list, consuming 2 + n bytes and registering the tuple exactly when FLAG_REF is set; and marshal.loads (marshal.dumps t) = t for such a tuple at version 4 or later: the heap read is exactly the tuple, at address 0."
+    source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:1408-1456, :1432-1456"
+    status := .proven, prop := ``ReaderTuples, thm := some ``readerTuples_proven
+    notes := "The item loop (fillSlots) and the tuple allocation (readTuple) are walked for every length, with the slots filled one by one (setSlot) in a heap where other objects can be anywhere. The first container round trip: tuples of containers need a statement up to sharing of the heap; lists, dicts and sets of atoms are not stated for the reader (dict and set insertion hash and compare the keys)." },
   { id := "marshal-leaf-roundtrips", pyFile := "Python/marshal.c"
     pyFns := ["marshal_dumps_impl", "marshal_loads_impl", "r_object", "w_object", "w_complex_object", "_PyMarshal_WriteObjectToString", "read_object", "w_ref", "r_ref", "r_float_bin", "r_string", "r_byte", "r_long"]
     statement := "marshal.loads (marshal.dumps v) = v for the five atoms (None, StopIteration, Ellipsis, False, True) at every version, and for bytes, binary float (from version 2) and short ASCII str (from version 4) objects of every value, every version they are written at, every sharing and every reader configuration: the heap read is exactly the object, at address 0 (a one-character or empty str comes back interned, as CPython caches them)."
