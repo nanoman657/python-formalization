@@ -111,11 +111,6 @@ theorem complexLeaf (cfg : Cfg) (version : Int) (hv : 1 < version) (re im : Bina
 theorem strObj_false (s : List Nat) (hc : cachedStr s = false) : strObj s false = .str s false := by
   simp [strObj, hc]
 
-/-- A `str` that is neither interned nor one of the cached singletons (the empty string and the Latin-1
-characters), which `w_ref` treats as interned. -/
-def strSpec (version : Int) (s : List Nat) : RSpec :=
-  ⟨strCode version false s :: strPayload version s, fun _ => [.str s false], fun base => .ref base, 0, 1⟩
-
 theorem strLeaf (cfg : Cfg) (version : Int) (s : List Nat) (hs : ∀ c ∈ s, c ≤ 0x10FFFF)
     (hl : (s.length : Int) ≤ size32Max) (hu : ((utf8Bytes s).length : Int) ≤ size32Max)
     (hc : cachedStr s = false) : LeafSpec cfg version (.str s false) (strSpec version s) where
@@ -245,5 +240,18 @@ theorem nested_witness (wcfg : WCfg) (cfg : Cfg) (hu : WGood wcfg) (hm : 2 ≤ c
   refine ⟨this.1, ?_⟩
   rw [this.2]
   rfl
+
+
+/-! ### A dict with a `str` key: `{'ab': 7}` -/
+
+def wHeapD : Heap := [.dict [(.ref 1, .ref 2)], .str [97, 98] false, .int 7]
+
+theorem wRtD (cfg : Cfg) (ac : Bool) (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) :
+    Rt cfg 4 ac wHeapD (.ref 0) (dictSSpec 4 [[97, 98]] [intSpec 7]) := by
+  refine Rt.dictS 0 [[97, 98]] [.ref 1, .ref 2] [intSpec 7] (by rfl) ?_ (by rfl)
+    (by intro s hs; simp at hs; subst hs; exact (strLeaf cfg 4 [97, 98] (by decide) (by simp [size32Max]) (by simp [utf8Bytes, UnicodeObj.utf8EncodeChar, size32Max]) (by decide)).R)
+    (by simp) hs1 he1
+  exact RtL.cons _ _ _ _ (Rt.leaf 1 (.str [97, 98] false) _ (by rfl) (strLeaf cfg 4 [97, 98] (by decide) (by simp [size32Max]) (by simp [utf8Bytes, UnicodeObj.utf8EncodeChar, size32Max]) (by decide)))
+    (RtL.cons _ _ _ _ (Rt.leaf 2 (.int 7) _ (by rfl) (intLeaf cfg 4 7 (by simp [b15, size32Max]))) RtL.nil)
 
 end PyLean.Pickle.Marshal

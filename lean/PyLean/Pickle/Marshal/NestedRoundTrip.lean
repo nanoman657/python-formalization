@@ -2,6 +2,7 @@ import PyLean.Pickle.Marshal.NestedReader
 import PyLean.Pickle.Marshal.NestedCode
 import PyLean.Pickle.Marshal.NestedDict
 import PyLean.Pickle.Marshal.NestedSet
+import PyLean.Pickle.Marshal.NestedDictS
 
 /-!
 # Nested tuples and lists of atoms: `marshal.loads (marshal.dumps v)` has the shape of `v`
@@ -141,6 +142,10 @@ inductive Rt (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) : Val → RSpec 
   | setA (a : Nat) (xs : List Val) (hg : h.get a = .set xs) (hat : ∀ x ∈ xs, AtomB x)
       (hsort : (xs.map aByte).Pairwise (· < ·)) (hn : (xs.length : Int) ≤ size32Max)
       (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) : Rt cfg version ac h (.ref a) (setSpec xs)
+  | dictS (a : Nat) (css : List (List Nat)) (fs : List Val) (rs : List RSpec)
+      (hg : h.get a = .dict (pairsFlat fs)) (hl : RtL cfg version ac h fs (interleave version css rs))
+      (hlen : css.length = rs.length) (hkok : ∀ s ∈ css, (strSpec version s).ok cfg) (hnd : css.Nodup)
+      (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) : Rt cfg version ac h (.ref a) (dictSSpec version css rs)
   | tupS (a : Nat) (vs : List Val) (rs : List RSpec) (hg : h.get a = .tuple (vs.map some))
       (hl : RtL cfg version ac h vs rs) (hne : rs ≠ []) (hv : 4 ≤ version) (h2 : rs.length < 256)
       (h3 : rs.length ≤ cfg.maxSlots) : Rt cfg version ac h (.ref a) (tupleSSpec rs)
@@ -362,6 +367,23 @@ theorem rt_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : WGo
     refine wObject_node_writes wcfg h version ac (g + 4) depth cstack a (hu.1 _) (by simp [isInternedStr, hg])
       (by omega) (by omega) _ ?_
     exact set_node_writes wcfg h version ac a xs hg hat hu.2 hn hsort g (depth + 1) (cstack + 1) (by omega) (by omega)
+  | _, _, .dictS a css fs rs hg hl hlen hkok hnd hs1 he1, fuel, depth, cstack, hd, hc, hf => by
+    have hmem := interleave_hgt version css rs
+    simp only [dictSSpec] at hd hc hf ⊢
+    obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 2 := ⟨fuel - 2, by omega⟩
+    have hpar : fs.length % 2 = 0 := by
+      rw [hl.length_eq, interleave_length version css rs hlen]; omega
+    have hit := rtl_writes wcfg h version ac hu cfg hl g (depth + 1) (cstack + 1)
+      (fun r hr => ⟨by have := hmem r hr; omega, by have := hmem r hr; omega, by have := hmem r hr; omega⟩)
+    rw [← pairs_forM_eq (fun x => wObject wcfg h version ac (g + 1) (depth + 1) (cstack + 1) false x) fs hpar] at hit
+    have hnull := (wObject_atom_writes wcfg h version ac g (depth + 1) (cstack + 1) (by omega) (by omega) false none 48 rfl).out
+    refine wObject_node_writes wcfg h version ac (g + 2) depth cstack a (hu.1 _) (by simp [isInternedStr, hg])
+      (by omega) (by omega) _ ?_
+    rw [wComplexObject]
+    simp only [hg]
+    have := (Writes.out (wByte_writes (123 + 0))).seq (hit.seq hnull)
+    refine WritesOut.congr this ?_
+    simp
   | _, _, .tupS a vs rs hg hl hne hv h2 h3, fuel, depth, cstack, hd, hc, hf => by
     have hs := hgtSeq_ge rs
     simp only [tupleSSpec] at hd hc hf ⊢
@@ -458,6 +480,8 @@ theorem rt_ok (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
     ∀ {v : Val} {r : RSpec}, Rt cfg version ac h v r → r.ok cfg
   | _, _, .atom v hv => atomSpec_ok cfg v hv
   | _, _, .leaf a o sp hg hs => hs.R
+  | _, _, .dictS a css fs rs hg hl hlen hkok hnd hs1 he1 =>
+    dictSSpec_ok cfg version hs1 he1 css rs hlen hkok hnd (fun r hr => rtl_ok cfg version ac h hl r (interleave_mem_rs version css rs r hr hlen))
   | _, _, .setA a xs hg hat hsort hn hs1 he1 => setSpec_ok cfg hs1 he1 xs hat hsort hn
   | _, _, .dict a ks vs rs hg hl hkl hat hnd hs1 he1 =>
     dictSpec_ok cfg hs1 he1 ks rs (by rw [hkl]; exact hl.length_eq) hat hnd (rtl_ok cfg version ac h hl)
@@ -496,6 +520,12 @@ theorem rt_wf (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
     ∀ {v : Val} {r : RSpec}, Rt cfg version ac h v r → r.wf
   | _, _, .atom v hv => by simp [RSpec.wf, atomSpec]
   | _, _, .leaf a o sp hg hs => hs.wf
+  | _, _, .dictS a css fs rs hg hl hlen hkok hnd hs1 he1 => by
+    have wfs := rtl_wf cfg version ac h hl
+    have h1 := needSeq_le rs (fun r hr => wfs r (interleave_mem_rs version css rs r hr hlen))
+    have h2 := interleave_sers version css rs hlen
+    simp only [RSpec.wf, dictSSpec, List.length_cons, List.length_append]
+    omega
   | _, _, .setA a xs hg hat hsort hn hs1 he1 => by
     have l4 : (longLE (xs.length : Int)).length = 4 := rfl
     simp only [RSpec.wf, setSpec, List.length_cons, List.length_append, List.length_map, l4]
@@ -587,6 +617,18 @@ theorem rt_closure (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
     show Rt cfg version ac (pre ++ (setSpec xs).lay pre.length ++ post) (Val.ref pre.length) (setSpec xs)
     rw [e]
     exact Rt.setA pre.length xs (by simpa using heap_get_pre pre [] (Obj.set xs) post) hat hsort hn hs1 he1
+  | _, _, .dictS a css fs rs hg hl hlen hkok hnd hs1 he1, pre, post => by
+    have ih := rtl_closure cfg version ac h hl (pre ++ [Obj.dict (pairsFlat (rootsAll (interleave version css rs) (pre.length + 1)))]) post
+    have e : pre ++ (dictSSpec version css rs).lay pre.length ++ post =
+        (pre ++ [Obj.dict (pairsFlat (rootsAll (interleave version css rs) (pre.length + 1)))]) ++
+          layAll (interleave version css rs) (pre ++ [Obj.dict (pairsFlat (rootsAll (interleave version css rs) (pre.length + 1)))]).length ++ post := by
+      simp [dictSSpec, List.append_assoc]
+    rw [e]
+    have hlen' : (pre ++ [Obj.dict (pairsFlat (rootsAll (interleave version css rs) (pre.length + 1)))]).length = pre.length + 1 := by simp
+    rw [hlen'] at ih ⊢
+    exact Rt.dictS pre.length css _ rs (by
+      have := heap_get_pre pre (layAll (interleave version css rs) (pre.length + 1)) (Obj.dict (pairsFlat (rootsAll (interleave version css rs) (pre.length + 1)))) post
+      simpa [List.append_assoc] using this) ih hlen hkok hnd hs1 he1
   | _, _, .tupS a vs rs hg hl hne hv h2 h3, pre, post => by
     have ih := rtl_closure cfg version ac h hl (pre ++ [Obj.tuple ((rootsAll rs (pre.length + 1)).map some)]) post
     have e : pre ++ (tupleSSpec rs).lay pre.length ++ post =
