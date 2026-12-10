@@ -142,6 +142,9 @@ inductive Rt (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) : Val → RSpec 
   | setA (a : Nat) (xs : List Val) (hg : h.get a = .set xs) (hat : ∀ x ∈ xs, AtomB x)
       (hsort : (xs.map aByte).Pairwise (· < ·)) (hn : (xs.length : Int) ≤ size32Max)
       (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) : Rt cfg version ac h (.ref a) (setSpec xs)
+  | frozenA (a : Nat) (xs : List Val) (hg : h.get a = .frozenset xs) (hne : xs ≠ []) (hat : ∀ x ∈ xs, AtomB x)
+      (hsort : (xs.map aByte).Pairwise (· < ·)) (hn : (xs.length : Int) ≤ size32Max)
+      (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) : Rt cfg version ac h (.ref a) (fsetSpec xs)
   | dictS (a : Nat) (css : List (List Nat)) (fs : List Val) (rs : List RSpec)
       (hg : h.get a = .dict (pairsFlat fs)) (hl : RtL cfg version ac h fs (interleave version css rs))
       (hlen : css.length = rs.length) (hkok : ∀ s ∈ css, (strSpec version s).ok cfg) (hnd : css.Nodup)
@@ -367,6 +370,12 @@ theorem rt_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : WGo
     refine wObject_node_writes wcfg h version ac (g + 4) depth cstack a (hu.1 _) (by simp [isInternedStr, hg])
       (by omega) (by omega) _ ?_
     exact set_node_writes wcfg h version ac a xs hg hat hu.2 hn hsort g (depth + 1) (cstack + 1) (by omega) (by omega)
+  | _, _, .frozenA a xs hg hne hat hsort hn hs1 he1, fuel, depth, cstack, hd, hc, hf => by
+    simp only [fsetSpec] at hd hc hf ⊢
+    obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 4 := ⟨fuel - 4, by omega⟩
+    refine wObject_node_writes wcfg h version ac (g + 4) depth cstack a (hu.1 _) (by simp [isInternedStr, hg])
+      (by omega) (by omega) _ ?_
+    exact fset_node_writes wcfg h version ac a xs hg hat hu.2 hn hsort g (depth + 1) (cstack + 1) (by omega) (by omega)
   | _, _, .dictS a css fs rs hg hl hlen hkok hnd hs1 he1, fuel, depth, cstack, hd, hc, hf => by
     have hmem := interleave_hgt version css rs
     simp only [dictSSpec] at hd hc hf ⊢
@@ -483,6 +492,7 @@ theorem rt_ok (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
   | _, _, .dictS a css fs rs hg hl hlen hkok hnd hs1 he1 =>
     dictSSpec_ok cfg version hs1 he1 css rs hlen hkok hnd (fun r hr => rtl_ok cfg version ac h hl r (interleave_mem_rs version css rs r hr hlen))
   | _, _, .setA a xs hg hat hsort hn hs1 he1 => setSpec_ok cfg hs1 he1 xs hat hsort hn
+  | _, _, .frozenA a xs hg hne hat hsort hn hs1 he1 => fsetSpec_ok cfg hs1 he1 xs hne hat hsort hn
   | _, _, .dict a ks vs rs hg hl hkl hat hnd hs1 he1 =>
     dictSpec_ok cfg hs1 he1 ks rs (by rw [hkl]; exact hl.length_eq) hat hnd (rtl_ok cfg version ac h hl)
   | _, _, .code a n1 n2 n3 n4 n5 n6 v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 hg hac hallow r1 r2 r3 r4 r5 r6 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 hnc =>
@@ -529,6 +539,10 @@ theorem rt_wf (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
   | _, _, .setA a xs hg hat hsort hn hs1 he1 => by
     have l4 : (longLE (xs.length : Int)).length = 4 := rfl
     simp only [RSpec.wf, setSpec, List.length_cons, List.length_append, List.length_map, l4]
+    omega
+  | _, _, .frozenA a xs hg hne hat hsort hn hs1 he1 => by
+    have l4 : (longLE (xs.length : Int)).length = 4 := rfl
+    simp only [RSpec.wf, fsetSpec, List.length_cons, List.length_append, List.length_map, l4]
     omega
   | _, _, .dict a ks vs rs hg hl hkl hat hnd hs1 he1 => by
     have := needSeq_le rs (rtl_wf cfg version ac h hl)
@@ -617,6 +631,11 @@ theorem rt_closure (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
     show Rt cfg version ac (pre ++ (setSpec xs).lay pre.length ++ post) (Val.ref pre.length) (setSpec xs)
     rw [e]
     exact Rt.setA pre.length xs (by simpa using heap_get_pre pre [] (Obj.set xs) post) hat hsort hn hs1 he1
+  | _, _, .frozenA a xs hg hne hat hsort hn hs1 he1, pre, post => by
+    have e : pre ++ (fsetSpec xs).lay pre.length ++ post = pre ++ ([Obj.frozenset xs] ++ post) := by simp [fsetSpec]
+    show Rt cfg version ac (pre ++ (fsetSpec xs).lay pre.length ++ post) (Val.ref pre.length) (fsetSpec xs)
+    rw [e]
+    exact Rt.frozenA pre.length xs (by simpa using heap_get_pre pre [] (Obj.frozenset xs) post) hne hat hsort hn hs1 he1
   | _, _, .dictS a css fs rs hg hl hlen hkok hnd hs1 he1, pre, post => by
     have ih := rtl_closure cfg version ac h hl (pre ++ [Obj.dict (pairsFlat (rootsAll (interleave version css rs) (pre.length + 1)))]) post
     have e : pre ++ (dictSSpec version css rs).lay pre.length ++ post =

@@ -23,7 +23,7 @@ theorem intLeaf (cfg : Cfg) (version : Int) (x : Int) (hl : ((b15 x.natAbs).leng
   W := fun wcfg h ac fuel depth cstack a hg =>
     (wComplexObject_int wcfg h a x hg version ac fuel depth cstack false 0 (by omega) hl).out
   R := by
-    intro depth fuel s rest hd _ hs
+    intro depth fuel s rest hd _ hs _
     have := rObject_int cfg fuel depth (by simpa [intSpec] using hd) x false hl s rest (by simpa [intSpec] using hs)
     simpa [intSpec] using this
   wf := by
@@ -44,7 +44,7 @@ theorem bytesLeaf (cfg : Cfg) (version : Int) (b : List Nat) (hb : ∀ c ∈ b, 
     simp only [hg]
     exact ((Writes.out (wByte_writes (115 + 0))).seq (Writes.out (wPString_writes b hb hl))).congr (by simp [bytesSpec])
   R := by
-    intro depth fuel s rest hd _ hs
+    intro depth fuel s rest hd _ hs _
     have := rObject_bytes cfg fuel depth (by simpa [bytesSpec] using hd) false b hl s rest (by simpa [bytesSpec] using hs)
     have e : (bytesSpec b).ser.length = 5 + b.length := by
       have l4 : (longLE (b.length : Int)).length = 4 := rfl
@@ -67,7 +67,7 @@ theorem floatLeaf (cfg : Cfg) (version : Int) (hv : 1 < version) (x : Binary64.F
     simp only [hg, hv, ite_true]
     exact ((Writes.out (wByte_writes (103 + 0))).seq (Writes.out (wFloatBin_writes x))).congr (by simp [floatSpec])
   R := by
-    intro depth fuel s rest hd _ hs
+    intro depth fuel s rest hd _ hs _
     have := rObject_binfloat cfg fuel depth (by simpa [floatSpec] using hd) 103 false (Or.inl ⟨rfl, rfl⟩) x s rest
       (by simpa [floatSpec] using hs)
     have e : (floatSpec x).ser.length = 9 := by
@@ -93,7 +93,7 @@ theorem complexLeaf (cfg : Cfg) (version : Int) (hv : 1 < version) (re im : Bina
       ((Writes.out (wString_writes _ (leBytes8_lt re))).seq (Writes.out (wString_writes _ (leBytes8_lt im))))).congr
       (by simp [complexSpec])
   R := by
-    intro depth fuel s rest hd _ hs
+    intro depth fuel s rest hd _ hs _
     have := rObject_complex cfg fuel depth (by simpa [complexSpec] using hd) 121 false (Or.inl ⟨rfl, rfl⟩) re im s rest
       (by simpa [complexSpec, List.append_assoc] using hs)
     have e : (complexSpec re im).ser.length = 17 := by
@@ -134,7 +134,7 @@ theorem strLeaf (cfg : Cfg) (version : Int) (s : List Nat) (hs : ∀ c ∈ s, c 
       exact (((Writes.out (wByte_writes _)).seq (Writes.out (wPString_writes _ hb hu))).congr
         (by simp [List.cons.injEq]))
   R := by
-    intro depth fuel st rest hd _ hst
+    intro depth fuel st rest hd _ hst _
     have hobj := strObj_false s hc
     have hd1 : depth + 1 ≤ maxDepth := by simpa [strSpec] using hd
     by_cases ha : version ≥ 4 ∧ isAscii s = true

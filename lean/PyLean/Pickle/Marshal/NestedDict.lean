@@ -32,13 +32,13 @@ theorem dictLoop_specs (cfg : Cfg) (depth a : Nat) (hd : depth + 1 ≤ maxDepth)
     (∀ r ∈ rs, r.ok cfg) → (∀ r ∈ rs, depth + r.hgt ≤ maxDepth) → ks.Nodup →
     ∀ (fuel : Nat) (kvs0 : List (Val × Val)) (s : RSt) (rest : List Nat),
     (∀ p ∈ kvs0, IsAtom p.1) → (∀ k ∈ ks, ∀ q ∈ kvs0, q.1 ≠ k) → needSeq rs + 1 ≤ fuel →
-    s.data.drop s.pos = pairSer ks rs ++ 48 :: rest → Heap.get s.heap a = .dict kvs0 →
+    s.data.drop s.pos = pairSer ks rs ++ 48 :: rest → Heap.get s.heap a = .dict kvs0 → s.refs.length < 0x7ffffffe →
     (dictLoop cfg fuel depth a).run s =
       .ok ((), { s with pos := s.pos + (pairSer ks rs).length + 1, heap := (s.heap ++ layAll rs s.heap.length).set a (.dict (kvs0 ++ pairsOf ks (rootsAll rs s.heap.length))) }) := by
   intro ks
   induction ks with
   | nil =>
-    intro rs hl _ _ _ _ fuel kvs0 s rest _ _ hf hs hg
+    intro rs hl _ _ _ _ fuel kvs0 s rest _ _ hf hs hg _
     have hrs : rs = [] := List.length_eq_zero_iff.mp (by simpa using hl.symm)
     subst hrs
     obtain ⟨f, rfl⟩ : ∃ f, fuel = f + 1 := ⟨fuel - 1, by simp [needSeq] at hf; omega⟩
@@ -51,7 +51,7 @@ theorem dictLoop_specs (cfg : Cfg) (depth a : Nat) (hd : depth + 1 ≤ maxDepth)
     simp only [bind, Except.bind]
     rfl
   | cons k ks ih =>
-    intro rs hl hat hok hhg hnd fuel kvs0 s rest hkv hdis hf hs hg
+    intro rs hl hat hok hhg hnd fuel kvs0 s rest hkv hdis hf hs hg hR
     obtain ⟨r, rs', rfl⟩ : ∃ r rs', rs = r :: rs' := by
       cases rs with
       | nil => simp at hl
@@ -71,7 +71,7 @@ theorem dictLoop_specs (cfg : Cfg) (depth a : Nat) (hd : depth + 1 ≤ maxDepth)
         r.ser ++ (pairSer ks rs' ++ 48 :: rest) := by
       show s.data.drop (s.pos + 1) = _
       rw [drop_succ_of s _ _ hs0]; simp [List.append_assoc]
-    have r2 := hr depth g { s with pos := s.pos + 1 } (pairSer ks rs' ++ 48 :: rest) hrh (by omega) hs1
+    have r2 := hr depth g { s with pos := s.pos + 1 } (pairSer ks rs' ++ 48 :: rest) hrh (by omega) hs1 hR
     obtain ⟨hs', hhs⟩ : ∃ n, cfg.hashStack = n + 1 := ⟨cfg.hashStack - 1, by omega⟩
     obtain ⟨he', hes⟩ : ∃ n, cfg.eqStack = n + 1 := ⟨cfg.eqStack - 1, by omega⟩
     have hkA : IsAtom k := isAtom_of k ⟨bk, hbk, hnk⟩
@@ -127,7 +127,7 @@ theorem dictLoop_specs (cfg : Cfg) (depth a : Nat) (hd : depth + 1 ≤ maxDepth)
           intro heq
           have heq' : k = k' := heq
           exact hnd'.1 (heq' ▸ hk'))
-      (by simp [needSeq] at hf ⊢; omega) hs2 hg2
+      (by simp [needSeq] at hf ⊢; omega) hs2 hg2 hR
     rw [ihh]
     have hset2 : ∀ (R : List Obj) (T1 T2 : Obj), ((s.heap ++ r.lay s.heap.length).set a T1 ++ R).set a T2 = (s.heap ++ r.lay s.heap.length ++ R).set a T2 := by
       intro R T1 T2
@@ -148,7 +148,7 @@ def dictSpec (ks : List Val) (rs : List RSpec) : RSpec :=
 theorem dictSpec_ok (cfg : Cfg) (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) (ks : List Val) (rs : List RSpec)
     (hl : ks.length = rs.length) (hat : ∀ k ∈ ks, AtomB k) (hnd : ks.Nodup) (hok : ∀ r ∈ rs, r.ok cfg) :
     (dictSpec ks rs).ok cfg := by
-  intro depth fuel s rest hd hn hst
+  intro depth fuel s rest hd hn hst hR
   have hhg : ∀ r ∈ rs, depth + 1 + r.hgt ≤ maxDepth := by
     intro r hr; have := hgtSeq_ge rs r hr; simp only [dictSpec] at hd; omega
   have hdep : ¬ (depth + 1 > maxDepth) := by simp only [dictSpec] at hd; omega
@@ -169,7 +169,7 @@ theorem dictSpec_ok (cfg : Cfg) (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqS
   have hri : ∀ st : RSt, (rRefIf false (Val.ref s.heap.length)).run st =
       Except.ok (Val.ref s.heap.length, { st with refs := st.refs }) := fun _ => rfl
   have hl2 := dictLoop_specs cfg (depth + 1) s.heap.length (by simp only [dictSpec] at hd; omega) hs1 he1 ks rs hl hat hok hhg hnd
-    fuel [] { s with pos := s.pos + 1, heap := s.heap ++ [Obj.dict []] } rest (by simp) (by simp) (by omega) hs1' (heap_get_append _ _)
+    fuel [] { s with pos := s.pos + 1, heap := s.heap ++ [Obj.dict []] } rest (by simp) (by simp) (by omega) hs1' (heap_get_append _ _) hR
   erw [hbr, ha]
   simp only [bind, Except.bind]
   erw [hbr, hri]
