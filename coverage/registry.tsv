@@ -874,6 +874,7 @@ marshal-read-entry-never-disallowed	proven	Python/marshal.c	PyMarshal_ReadObject
 marshal-read-entry-allow-code	proven	Python/marshal.c	PyMarshal_ReadObjectFromString,r_object,read_object
 marshal-r-object-codes	proven	Python/marshal.c	r_object
 marshal-w-complex-types	proven	Python/marshal.c	w_complex_object,w_object,_PyMarshal_WriteObjectToString,w_string,w_pstring,w_short_pstring,w_float_bin,w_ref
+marshal-nested-roundtrip	proven	Python/marshal.c	r_object,marshal_loads_impl,read_object,marshal_dumps_impl,w_object,w_complex_object,_PyMarshal_WriteObjectToString,w_ref
 marshal-reader-tuple-slice	proven	Python/marshal.c	r_object,marshal_loads_impl,read_object,marshal_dumps_impl,w_object,w_complex_object,_PyMarshal_WriteObjectToString
 marshal-reader-frozendicts	proven	Python/marshal.c	r_object,marshal_loads_impl,read_object,marshal_dumps_impl,w_object,w_complex_object,_PyMarshal_WriteObjectToString
 marshal-reader-str	proven	Python/marshal.c	r_object,marshal_loads_impl,read_object,marshal_dumps_impl,w_object,w_complex_object,_PyMarshal_WriteObjectToString
