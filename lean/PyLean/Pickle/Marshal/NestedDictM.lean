@@ -19,7 +19,7 @@ inductive KD where
   | s (t : List Nat)
   | i (n : Int)
   | b (t : List Nat)
-  | t (ns : List Int)
+  | t (ns : List Obj)
   | f (x : Binary64.F64)
   deriving DecidableEq
 
@@ -55,13 +55,22 @@ def KDsep (d k : KD) : Prop :=
     (∀ x m, fnum d = some x → kn k = some m → fiEq x m = false) ∧
     (∀ m x, kn d = some m → fnum k = some x → fiEq x m = false)
 
+/-- The leaf objects a tuple key may hold: ints, (non-interned) strings and bytes. -/
+def LeafObj (o : Obj) : Prop := (∃ n, o = .int n) ∨ (∃ t, o = .str t false) ∨ ∃ t, o = .bytes t
+
+def objSpec (version : Int) : Obj → RSpec
+  | .int n => intSpec n
+  | .str t _ => strSpec version t
+  | .bytes t => bytesSpec t
+  | _ => atomSpec .none
+
 def keySpec (version : Int) : KD → RSpec
   | .a v => atomSpec v
   | .s t => strSpec version t
   | .i n => intSpec n
   | .b t => bytesSpec t
   | .f x => floatSpec x
-  | .t ns => if 4 ≤ version ∧ ns.length < 256 then tupleSSpec (ns.map intSpec) else tupleLSpec (ns.map intSpec)
+  | .t ns => if 4 ≤ version ∧ ns.length < 256 then tupleSSpec (ns.map (objSpec version)) else tupleLSpec (ns.map (objSpec version))
 
 /-- The addresses `c, c+1, ...` of `n` consecutive objects. -/
 def refsFrom : Nat → Nat → List Val
@@ -73,36 +82,44 @@ theorem refsFrom_length (c n : Nat) : (refsFrom c n).length = n := by
   | zero => rfl
   | succ n ih => simp [refsFrom, ih]
 
-theorem layAll_ints (c : Nat) : ∀ ns : List Int, layAll (ns.map intSpec) c = ns.map Obj.int
-  | [] => rfl
-  | n :: ns => by simp [layAll, intSpec, layAll_ints (c + 1) ns]
+theorem layAll_objs (version : Int) : ∀ (os : List Obj) (c : Nat), (∀ o ∈ os, LeafObj o) →
+    layAll (os.map (objSpec version)) c = os
+  | [], _, _ => rfl
+  | o :: os, c, h => by
+    have ih := layAll_objs version os (c + 1) (fun x hx => h x (by simp [hx]))
+    rcases h o (by simp) with ⟨n, rfl⟩ | ⟨t, rfl⟩ | ⟨t, rfl⟩ <;>
+      simp [layAll, objSpec, intSpec, strSpec, bytesSpec, ih]
 
-theorem rootsAll_ints : ∀ (ns : List Int) (c : Nat), rootsAll (ns.map intSpec) c = refsFrom c ns.length
-  | [], _ => rfl
-  | n :: ns, c => by simp [rootsAll, intSpec, refsFrom, rootsAll_ints ns (c + 1)]
+theorem rootsAll_objs (version : Int) : ∀ (os : List Obj) (c : Nat), (∀ o ∈ os, LeafObj o) →
+    rootsAll (os.map (objSpec version)) c = refsFrom c os.length
+  | [], _, _ => rfl
+  | o :: os, c, h => by
+    have ih := rootsAll_objs version os (c + 1) (fun x hx => h x (by simp [hx]))
+    rcases h o (by simp) with ⟨n, rfl⟩ | ⟨t, rfl⟩ | ⟨t, rfl⟩ <;>
+      simp [rootsAll, objSpec, intSpec, strSpec, bytesSpec, refsFrom, ih]
 
-theorem keySpec_t_lay (version : Int) (ns : List Int) (b : Nat) :
-    (keySpec version (.t ns)).lay b = [.tuple ((refsFrom (b + 1) ns.length).map some)] ++ ns.map Obj.int := by
+theorem keySpec_t_lay (version : Int) (ns : List Obj) (hl : ∀ o ∈ ns, LeafObj o) (b : Nat) :
+    (keySpec version (.t ns)).lay b = [.tuple ((refsFrom (b + 1) ns.length).map some)] ++ ns := by
   by_cases hc : 4 ≤ version ∧ ns.length < 256
-  · simp [keySpec, hc, tupleSSpec, layAll_ints, rootsAll_ints]
-  · simp [keySpec, hc, tupleLSpec, layAll_ints, rootsAll_ints]
+  · simp [keySpec, hc, tupleSSpec, layAll_objs version ns _ hl, rootsAll_objs version ns _ hl]
+  · simp [keySpec, hc, tupleLSpec, layAll_objs version ns _ hl, rootsAll_objs version ns _ hl]
 
-theorem keySpec_t_root (version : Int) (ns : List Int) (b : Nat) : (keySpec version (.t ns)).root b = .ref b := by
+theorem keySpec_t_root (version : Int) (ns : List Obj) (b : Nat) : (keySpec version (.t ns)).root b = .ref b := by
   by_cases hc : 4 ≤ version ∧ ns.length < 256
   · simp [keySpec, hc, tupleSSpec]
   · simp [keySpec, hc, tupleLSpec]
 
-/-- `n :: ns` are ints stored at `c, c+1, ...`. -/
-def IntsAt (h : Heap) : Nat → List Int → Prop
+/-- `os` are leaf objects stored at `c, c+1, ...`. -/
+def ObjsAt (h : Heap) : Nat → List Obj → Prop
   | _, [] => True
-  | c, n :: ns => c < h.length ∧ h.get c = .int n ∧ IntsAt h (c + 1) ns
+  | c, o :: os => c < h.length ∧ LeafObj o ∧ h.get c = o ∧ ObjsAt h (c + 1) os
 
 def KDgood : KD → Prop
   | .a v => AtomB v
   | .s _ => True
   | .i _ => True
   | .b _ => True
-  | .t _ => True
+  | .t os => ∀ o ∈ os, LeafObj o
   | .f _ => True
 
 /-- How a key of kind `kd` reads back in the heap `h`. -/
@@ -112,7 +129,7 @@ def KeyRep (h : Heap) : KD → Val → Prop
   | .i n, R => ∃ q, R = .ref q ∧ q < h.length ∧ h.get q = .int n
   | .b t, R => ∃ q, R = .ref q ∧ q < h.length ∧ h.get q = .bytes t
   | .f x, R => ∃ q, R = .ref q ∧ q < h.length ∧ h.get q = .float x
-  | .t ns, R => ∃ q, R = .ref q ∧ q < h.length ∧ h.get q = .tuple ((refsFrom (q + 1) ns.length).map some) ∧ IntsAt h (q + 1) ns
+  | .t ns, R => ∃ q, R = .ref q ∧ q < h.length ∧ h.get q = .tuple ((refsFrom (q + 1) ns.length).map some) ∧ ObjsAt h (q + 1) ns
 
 def KM (h : Heap) : List (Val × Val) → List KD → Prop
   | [], [] => True
@@ -195,11 +212,11 @@ theorem pyEq_bytess (h : Heap) (es : Nat) (p q : Nat) (s t : List Nat) (hp : h.g
   have hpq : p ≠ q := by intro e; subst e; rw [hp] at hq; cases hq; exact hne rfl
   simp [pyEq, numOf, tupleItems, hp, hq, hpq, hne]
 
-theorem IntsAt_inj (h : Heap) : ∀ (ns ms : List Int) (c : Nat), ns.length = ms.length → IntsAt h c ns → IntsAt h c ms → ns = ms
+theorem ObjsAt_inj (h : Heap) : ∀ (ns ms : List Obj) (c : Nat), ns.length = ms.length → ObjsAt h c ns → ObjsAt h c ms → ns = ms
   | [], [], _, _, _, _ => rfl
-  | n :: ns, m :: ms, c, hl, ⟨_, h1, r1⟩, ⟨_, h2, r2⟩ => by
-    rw [h1] at h2; cases h2
-    rw [IntsAt_inj h ns ms (c + 1) (by simpa using hl) r1 r2]
+  | n :: ns, m :: ms, c, hl, ⟨_, _, h1, r1⟩, ⟨_, _, h2, r2⟩ => by
+    rw [h1] at h2
+    rw [h2, ObjsAt_inj h ns ms (c + 1) (by simpa using hl) r1 r2]
   | [], _ :: _, _, hl, _, _ => by simp at hl
   | _ :: _, [], _, hl, _, _ => by simp at hl
 
@@ -241,43 +258,59 @@ theorem pyEq_tup_bytes (h : Heap) (es : Nat) (p q : Nat) (t : List Nat) (T : Lis
   have hpq : p ≠ q := by intro e; subst e; rw [hp] at hq; cases hq
   simp [pyEq, numOf, tupleItems, hp, hq, hpq]
 
-theorem eqSlots_ints (h : Heap) (e : Nat) : ∀ (ns ms : List Int) (c d : Nat), ns.length = ms.length →
-    IntsAt h c ns → IntsAt h d ms → ns ≠ ms →
+theorem pyEq_leaf_eq (h : Heap) (e : Nat) (c d : Nat) (o : Obj) (hc : h.get c = o) (hd : h.get d = o)
+    (ho : LeafObj o) : pyEq h (e + 1) (.ref c) (.ref d) = .ok true := by
+  by_cases hcd : c = d
+  · subst hcd; simp [pyEq]
+  · rcases ho with ⟨n, rfl⟩ | ⟨t, rfl⟩ | ⟨t, rfl⟩ <;> simp [pyEq, numOf, tupleItems, hc, hd, hcd, numEq, realEq]
+
+theorem pyEq_leaf_ne (h : Heap) (e : Nat) (c d : Nat) (o p : Obj) (hc : h.get c = o) (hd : h.get d = p)
+    (ho : LeafObj o) (hp : LeafObj p) (hne : o ≠ p) : pyEq h (e + 1) (.ref c) (.ref d) = .ok false := by
+  rcases ho with ⟨n, rfl⟩ | ⟨t, rfl⟩ | ⟨t, rfl⟩ <;> rcases hp with ⟨m, rfl⟩ | ⟨u, rfl⟩ | ⟨u, rfl⟩
+  · exact pyEq_ints h e c d n m hc hd (fun x => hne (by rw [x]))
+  · exact pyEq_int_str h e c d n u hc hd
+  · exact pyEq_int_bytes h e c d n u hc hd
+  · exact pyEq_str_int h e c d m t hc hd
+  · exact pyEq_strs h e c d t u hc hd (fun x => hne (by rw [x]))
+  · exact pyEq_str_bytes h e c d t u hc hd
+  · exact pyEq_bytes_int h e c d m t hc hd
+  · exact pyEq_bytes_str h e c d u t hc hd
+  · exact pyEq_bytess h e c d t u hc hd (fun x => hne (by rw [x]))
+
+theorem eqSlots_objs (h : Heap) (e : Nat) : ∀ (ns ms : List Obj) (c d : Nat), ns.length = ms.length →
+    ObjsAt h c ns → ObjsAt h d ms → ns ≠ ms →
     pyEq.eqSlots h (e + 1) (((refsFrom c ns.length).map some).zip ((refsFrom d ms.length).map some)) = .ok false
   | [], [], _, _, _, _, _, hne => absurd rfl hne
-  | n :: ns, m :: ms, c, d, hl, ⟨_, h1, r1⟩, ⟨_, h2, r2⟩, hne => by
+  | n :: ns, m :: ms, c, d, hl, ⟨_, ln, h1, r1⟩, ⟨_, lm, h2, r2⟩, hne => by
     by_cases hnm : n = m
     · subst hnm
       have hne' : ns ≠ ms := fun e => hne (by rw [e])
-      have ih := eqSlots_ints h e ns ms (c + 1) (d + 1) (by simpa using hl) r1 r2 hne'
-      have hp : pyEq h (e + 1) (.ref c) (.ref d) = .ok true := by
-        by_cases hcd : c = d
-        · subst hcd; simp [pyEq]
-        · simp [pyEq, numOf, h1, h2, numEq, realEq, hcd]
+      have ih := eqSlots_objs h e ns ms (c + 1) (d + 1) (by simpa using hl) r1 r2 hne'
+      have hp : pyEq h (e + 1) (.ref c) (.ref d) = .ok true := pyEq_leaf_eq h e c d n h1 h2 ln
       simp only [List.length_cons, refsFrom, List.map_cons, List.zip_cons_cons, pyEq.eqSlots]
       rw [hp]
       simp only [bind, Except.bind, if_true]
       exact ih
-    · have hp := pyEq_ints h e c d n m h1 h2 hnm
+    · have hp := pyEq_leaf_ne h e c d n m h1 h2 ln lm hnm
       simp [List.length_cons, refsFrom, pyEq.eqSlots, hp]
       simp only [bind, Except.bind]
       rfl
   | [], _ :: _, _, _, hl, _, _, _ => by simp at hl
   | _ :: _, [], _, _, hl, _, _, _ => by simp at hl
 
-theorem pyEq_tups (h : Heap) (es : Nat) (p q : Nat) (ns ms : List Int)
+theorem pyEq_tups (h : Heap) (es : Nat) (p q : Nat) (ns ms : List Obj)
     (hp : h.get p = .tuple ((refsFrom (p + 1) ns.length).map some))
     (hq : h.get q = .tuple ((refsFrom (q + 1) ms.length).map some))
-    (hip : IntsAt h (p + 1) ns) (hiq : IntsAt h (q + 1) ms) (hne : ns ≠ ms) :
+    (hip : ObjsAt h (p + 1) ns) (hiq : ObjsAt h (q + 1) ms) (hne : ns ≠ ms) :
     pyEq h (es + 2) (.ref p) (.ref q) = .ok false := by
   have hpq : p ≠ q := by
     intro e; subst e
     rw [hp] at hq
     have hlen := congrArg List.length (Obj.tuple.inj hq)
     simp [refsFrom_length] at hlen
-    exact hne (IntsAt_inj h ns ms (p + 1) hlen hip hiq)
+    exact hne (ObjsAt_inj h ns ms (p + 1) hlen hip hiq)
   by_cases hl : ns.length = ms.length
-  · have := eqSlots_ints h es ns ms (p + 1) (q + 1) hl hip hiq hne
+  · have := eqSlots_objs h es ns ms (p + 1) (q + 1) hl hip hiq hne
     rw [← hl] at hq
     simp [pyEq, numOf, tupleItems, hp, hq, hpq, refsFrom_length]
     rw [← hl] at this
@@ -292,25 +325,25 @@ theorem forM_ok_of {α : Type} (f : α → Py Unit) : ∀ l : List α, (∀ x �
     simp only [bind, Except.bind]
     exact ih
 
-theorem refsFrom_int (h : Heap) : ∀ (ns : List Int) (c : Nat) (y : Val), IntsAt h c ns → y ∈ refsFrom c ns.length →
-    ∃ a n, y = .ref a ∧ h.get a = .int n
+theorem refsFrom_leaf (h : Heap) : ∀ (ns : List Obj) (c : Nat) (y : Val), ObjsAt h c ns → y ∈ refsFrom c ns.length →
+    ∃ a o, y = .ref a ∧ h.get a = o ∧ LeafObj o
   | [], _, y, _, hy => by simp [refsFrom] at hy
-  | n :: ns, c, y, ⟨_, h1, r1⟩, hy => by
+  | n :: ns, c, y, ⟨_, ln, h1, r1⟩, hy => by
     simp only [List.length_cons, refsFrom, List.mem_cons] at hy
     rcases hy with rfl | hy
-    · exact ⟨c, n, rfl, h1⟩
-    · exact refsFrom_int h ns (c + 1) y r1 hy
+    · exact ⟨c, n, rfl, h1, ln⟩
+    · exact refsFrom_leaf h ns (c + 1) y r1 hy
 
-theorem hashCk_tup (h : Heap) (f : Nat) (q : Nat) (ns : List Int)
-    (hq : h.get q = .tuple ((refsFrom (q + 1) ns.length).map some)) (hi : IntsAt h (q + 1) ns) :
+theorem hashCk_tup (h : Heap) (f : Nat) (q : Nat) (ns : List Obj)
+    (hq : h.get q = .tuple ((refsFrom (q + 1) ns.length).map some)) (hi : ObjsAt h (q + 1) ns) :
     hashCk h (f + 2) [] (.ref q) = .ok () := by
   unfold hashCk
   simp only [hq, List.not_mem_nil, ite_false]
   refine forM_ok_of _ _ ?_
   intro x hx
   obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hx
-  obtain ⟨a, n, rfl, ha⟩ := refsFrom_int h ns (q + 1) y hi hy
-  simp [hashCk, ha]
+  obtain ⟨a, o, rfl, ha, lo⟩ := refsFrom_leaf h ns (q + 1) y hi hy
+  rcases lo with ⟨n, rfl⟩ | ⟨t, rfl⟩ | ⟨t, rfl⟩ <;> simp [hashCk, ha]
 
 theorem pyEq_atom_float (h : Heap) (es : Nat) (v : Val) (q : Nat) (x : Binary64.F64) (hv : IsAtom v)
     (hq : h.get q = .float x) (h0 : v = .false → fiEq x 0 = false) (h1 : v = .true → fiEq x 1 = false) :
@@ -598,26 +631,34 @@ theorem dictSetItem_M (h : Heap) (hs es : Nat) (hhs : 1 ≤ hs) (hes : 1 ≤ es)
 /-- The objects a key is read as: a `str` or an int. -/
 def objKey (o : Obj) : Prop := (∃ t, o = .str t false) ∨ (∃ n, o = .int n) ∨ (∃ t, o = .bytes t) ∨ (∃ T, o = .tuple T) ∨ ∃ x, o = .float x
 
-theorem IntsAt_mono (h h' : Heap) (hm : ∀ p o, objKey o → p < h.length → h.get p = o → h'.get p = o)
-    (hl : h.length ≤ h'.length) : ∀ (ns : List Int) (c : Nat), IntsAt h c ns → IntsAt h' c ns
-  | [], _, _ => trivial
-  | n :: ns, c, ⟨h1, h2, h3⟩ => ⟨by omega, hm c _ (Or.inr (Or.inl ⟨_, rfl⟩)) h1 h2, IntsAt_mono h h' hm hl ns (c + 1) h3⟩
+theorem objKey_of_leaf (o : Obj) (h : LeafObj o) : objKey o := by
+  rcases h with ⟨n, rfl⟩ | ⟨t, rfl⟩ | ⟨t, rfl⟩
+  · exact Or.inr (Or.inl ⟨_, rfl⟩)
+  · exact Or.inl ⟨_, rfl⟩
+  · exact Or.inr (Or.inr (Or.inl ⟨_, rfl⟩))
 
-theorem IntsAt_set (X : Heap) (a : Nat) (kvs : List (Val × Val)) (o : Obj) (hg : X.get a = .dict kvs) :
-    ∀ (ns : List Int) (c : Nat), IntsAt X c ns → IntsAt (X.set a o) c ns
+theorem ObjsAt_mono (h h' : Heap) (hm : ∀ p o, objKey o → p < h.length → h.get p = o → h'.get p = o)
+    (hl : h.length ≤ h'.length) : ∀ (ns : List Obj) (c : Nat), ObjsAt h c ns → ObjsAt h' c ns
   | [], _, _ => trivial
-  | n :: ns, c, ⟨h1, h2, h3⟩ => by
-    have hca : c ≠ a := by intro e; subst e; rw [hg] at h2; cases h2
-    exact ⟨by simpa using h1, by rw [heap_get_set_ne _ _ _ _ hca]; exact h2, IntsAt_set X a kvs o hg ns (c + 1) h3⟩
+  | n :: ns, c, ⟨h1, ln, h2, h3⟩ => ⟨by omega, ln, hm c _ (objKey_of_leaf n ln) h1 h2, ObjsAt_mono h h' hm hl ns (c + 1) h3⟩
 
-theorem IntsAt_lay : ∀ (ns : List Int) (pre post : Heap), IntsAt (pre ++ (ns.map Obj.int ++ post)) pre.length ns
+theorem ObjsAt_set (X : Heap) (a : Nat) (kvs : List (Val × Val)) (o : Obj) (hg : X.get a = .dict kvs) :
+    ∀ (ns : List Obj) (c : Nat), ObjsAt X c ns → ObjsAt (X.set a o) c ns
   | [], _, _ => trivial
-  | n :: ns, pre, post => by
-    have e : pre ++ ((n :: ns).map Obj.int ++ post) = (pre ++ [Obj.int n]) ++ (ns.map Obj.int ++ post) := by simp
+  | n :: ns, c, ⟨h1, ln, h2, h3⟩ => by
+    have hca : c ≠ a := by
+      intro e; subst e; rw [hg] at h2
+      rcases ln with ⟨k, rfl⟩ | ⟨t, rfl⟩ | ⟨t, rfl⟩ <;> cases h2
+    exact ⟨by simpa using h1, ln, by rw [heap_get_set_ne _ _ _ _ hca]; exact h2, ObjsAt_set X a kvs o hg ns (c + 1) h3⟩
+
+theorem ObjsAt_lay : ∀ (ns : List Obj) (pre post : Heap), (∀ o ∈ ns, LeafObj o) → ObjsAt (pre ++ (ns ++ post)) pre.length ns
+  | [], _, _, _ => trivial
+  | n :: ns, pre, post, hl => by
+    have e : pre ++ ((n :: ns) ++ post) = (pre ++ [n]) ++ (ns ++ post) := by simp
     rw [e]
-    refine ⟨by simp, ?_, ?_⟩
+    refine ⟨by simp, hl n (by simp), ?_, ?_⟩
     · rw [heap_get_append_left _ _ _ (by simp)]; exact heap_get_append _ _
-    · have := IntsAt_lay ns (pre ++ [Obj.int n]) post
+    · have := ObjsAt_lay ns (pre ++ [n]) post (fun x hx => hl x (by simp [hx]))
       simpa using this
 
 theorem KeyRep_mono (h h' : Heap) (hm : ∀ p o, objKey o → p < h.length → h.get p = o → h'.get p = o)
@@ -629,7 +670,7 @@ theorem KeyRep_mono (h h' : Heap) (hm : ∀ p o, objKey o → p < h.length → h
   | .i _, _, ⟨q, hR, hlt, hq⟩ => ⟨q, hR, by omega, hm q _ (Or.inr (Or.inl ⟨_, rfl⟩)) hlt hq⟩
   | .b _, _, ⟨q, hR, hlt, hq⟩ => ⟨q, hR, by omega, hm q _ (Or.inr (Or.inr (Or.inl ⟨_, rfl⟩))) hlt hq⟩
   | .f _, _, ⟨q, hR, hlt, hq⟩ => ⟨q, hR, by omega, hm q _ (Or.inr (Or.inr (Or.inr (Or.inr ⟨_, rfl⟩)))) hlt hq⟩
-  | .t _, _, ⟨q, hR, hlt, hq, hi⟩ => ⟨q, hR, by omega, hm q _ (Or.inr (Or.inr (Or.inr (Or.inl ⟨_, rfl⟩)))) hlt hq, IntsAt_mono h h' hm hl _ (q + 1) hi⟩
+  | .t _, _, ⟨q, hR, hlt, hq, hi⟩ => ⟨q, hR, by omega, hm q _ (Or.inr (Or.inr (Or.inr (Or.inl ⟨_, rfl⟩)))) hlt hq, ObjsAt_mono h h' hm hl _ (q + 1) hi⟩
 
 theorem KM_mono (h h' : Heap) (hm : ∀ p o, objKey o → p < h.length → h.get p = o → h'.get p = o)
     (hl : h.length ≤ h'.length) :
@@ -672,13 +713,13 @@ theorem KeyRep_after (version : Int) (kd : KD) (hg : KDgood kd) (h0 post : Heap)
     rw [heap_get_append_left _ _ _ (by simp)]
     exact heap_get_append _ _
   | t ns =>
-    rw [keySpec_t_root, keySpec_t_lay]
-    have e : (h0 ++ ([Obj.tuple ((refsFrom (h0.length + 1) ns.length).map some)] ++ ns.map Obj.int)) ++ post =
-        (h0 ++ [Obj.tuple ((refsFrom (h0.length + 1) ns.length).map some)]) ++ (ns.map Obj.int ++ post) := by simp
+    rw [keySpec_t_root, keySpec_t_lay version ns hg]
+    have e : (h0 ++ ([Obj.tuple ((refsFrom (h0.length + 1) ns.length).map some)] ++ ns)) ++ post =
+        (h0 ++ [Obj.tuple ((refsFrom (h0.length + 1) ns.length).map some)]) ++ (ns ++ post) := by simp
     rw [e]
     refine ⟨h0.length, rfl, by simp, ?_, ?_⟩
     · rw [heap_get_append_left _ _ _ (by simp)]; exact heap_get_append _ _
-    · have := IntsAt_lay ns (h0 ++ [Obj.tuple ((refsFrom (h0.length + 1) ns.length).map some)]) post
+    · have := ObjsAt_lay ns (h0 ++ [Obj.tuple ((refsFrom (h0.length + 1) ns.length).map some)]) post hg
       simpa using this
 
 theorem KeyRep_set (X : Heap) (a : Nat) (kvs : List (Val × Val)) (o : Obj) (hg : X.get a = .dict kvs) :
@@ -707,7 +748,7 @@ theorem KeyRep_set (X : Heap) (a : Nat) (kvs : List (Val × Val)) (o : Obj) (hg 
   | .t ns, _, ⟨q, hR, hlt, hq, hi⟩ => by
     have hqa : q ≠ a := by
       intro e; subst e; rw [hg] at hq; cases hq
-    exact ⟨q, hR, by simpa using hlt, by rw [heap_get_set_ne _ _ _ _ hqa]; exact hq, IntsAt_set X a kvs o hg ns (q + 1) hi⟩
+    exact ⟨q, hR, by simpa using hlt, by rw [heap_get_set_ne _ _ _ _ hqa]; exact hq, ObjsAt_set X a kvs o hg ns (q + 1) hi⟩
 
 /-- The items of a dict with atom or `str` keys, in the order they are read: key, value, key, value. -/
 def interleaveM (version : Int) : List KD → List RSpec → List RSpec
