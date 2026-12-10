@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Install elan and the toolchain named in lean/lean-toolchain. Safe to run again.
+source "$(dirname "$0")/_common.sh"
+if ! [ -x "$HOME/.elan/bin/elan" ]; then
+  curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+    | sh -s -- -y --default-toolchain none
+fi
+cd "$REPO/lean"
+elan toolchain install "$(cat lean-toolchain)"
+lean --version

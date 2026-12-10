@@ -1,0 +1,49 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.claude/bin/*)",
+      "Bash(./.claude/bin/*)",
+      "Bash(/home/user/python-formalization/.claude/bin/*)"
+    ],
+    "deny": [
+      "Edit(.claude/**)",
+      "Edit(//home/user/python-formalization/.claude/**)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/budget_guard.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/budget_guard.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/budget_guard.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

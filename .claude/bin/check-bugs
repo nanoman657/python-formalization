@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Run bug reproducers (scripts/check_bugs.py) against CPython 3.15.2. Optional arguments: bug ids.
+source "$(dirname "$0")/_common.sh"; need_py315
+cd "$REPO"
+exec "$PY315" scripts/check_bugs.py --python "$PY315" "$@"

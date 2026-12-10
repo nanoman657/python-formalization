@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Check Lean files with `lake env lean`. Paths may be given from the repository root
+# (lean/PyLean/X.lean) or from lean/ (PyLean/X.lean). The modules they import must be built.
+source "$(dirname "$0")/_common.sh"; need_lean
+[ $# -ge 1 ] || { echo "usage: .claude/bin/lean-check FILE.lean..." >&2; exit 2; }
+cd "$REPO/lean"
+status=0
+for f in "$@"; do
+  f="${f#./}"; f="${f#lean/}"
+  case "$f" in *.lean) ;; *) echo "not a .lean file: $f" >&2; exit 2;; esac
+  [ -f "$f" ] || { echo "no such file under lean/: $f" >&2; exit 2; }
+  echo "== $f"
+  lake env lean "$f" || status=$?
+done
+exit $status

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# The project gate from AGENTS.md: lake build, then the audit, only if the build passed.
+source "$(dirname "$0")/_common.sh"; need_lean
+cd "$REPO/lean"
+lake build
+exec lake env lean Audit.lean
