@@ -29,6 +29,7 @@ import PyLean.Pickle.Marshal.AuditHook
 import PyLean.Pickle.Marshal.SetOrder
 import PyLean.Pickle.Marshal.RoundTrips
 import PyLean.Pickle.Marshal.ReaderContainers
+import PyLean.Pickle.Marshal.ReaderLists
 import PyLean.Pickle.Marshal.ReaderTypes
 import PyLean.Pickle.Marshal.WriterTypes
 import PyLean.Pickle.Marshal.WriterContainers
@@ -87,7 +88,7 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   RRefBehaviour rRefBehaviour_proven WReserve wReserve_proven ReaderFloatStr readerFloatStr_proven
   WriterFloatStr writerFloatStr_proven DtoaDigitsAscii dtoaDigitsAscii_proven WriterFloatStrBytes writerFloatStrBytes_proven SmallIntPathAscii smallIntPathAscii_proven ReadObjectOutcomes readObjectOutcomes_proven ReadEntryPoint
   readEntryPoint_proven WriteEntryPoint writeEntryPoint_proven DumpsOutcomes dumpsOutcomes_proven)
-open PyLean.Pickle.Marshal (ReaderTuples readerTuples_proven LeafRoundTrips leafRoundTrips_proven WriterSets writerSets_proven WriterMappings writerMappings_proven AuditHookOutcomes auditHookOutcomes_proven NeverDisallowed neverDisallowed_proven WriterContainers writerContainers_proven WriterTypes writerTypes_proven CodeAllowedOnly codeAllowedOnly_proven RObjectTypeCodes rObjectTypeCodes_proven DumpsFuelAdequate dumpsFuelAdequate_proven LoadsFuelAdequate loadsFuelAdequate_proven
+open PyLean.Pickle.Marshal (ReaderLists readerLists_proven ReaderTuples readerTuples_proven LeafRoundTrips leafRoundTrips_proven WriterSets writerSets_proven WriterMappings writerMappings_proven AuditHookOutcomes auditHookOutcomes_proven NeverDisallowed neverDisallowed_proven WriterContainers writerContainers_proven WriterTypes writerTypes_proven CodeAllowedOnly codeAllowedOnly_proven RObjectTypeCodes rObjectTypeCodes_proven DumpsFuelAdequate dumpsFuelAdequate_proven LoadsFuelAdequate loadsFuelAdequate_proven
   StrtodFuel Utf8Fuel utf8Fuel_proven)
 open PyLean.Binary64 (DtoaBigDigits dtoaBigDigits_proven)
 
@@ -316,6 +317,12 @@ def entries : List Entry := [
     source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:500-776"
     status := .proven, prop := ``WriterTypes, thm := some ``writerTypes_proven
     notes := "Per-type content of w_complex_object for the leaf types the earlier entries do not cover (bytes, float, int are marshal-dumps-outcomes and marshal-w-pylong); tuples, lists, dicts, sets, frozensets, slices and code objects have no per-type statement yet beyond their bodies being walked by marshal-dumps-fuel. Version 0 and 1 complex numbers (text) are not stated." },
+  { id := "marshal-reader-lists", pyFile := "Python/marshal.c"
+    pyFns := ["r_object", "marshal_loads_impl", "read_object", "marshal_dumps_impl", "w_object", "w_complex_object", "_PyMarshal_WriteObjectToString"]
+    statement := "TYPE_LIST ('[', or 0xdb with FLAG_REF) with a 32-bit count n (any length within SIZE32_MAX and the allocation cap) and n atoms reads one new list whose slots are those atoms, from any heap and reference list, consuming 5 + n bytes and registering the list exactly when FLAG_REF is set; and marshal.loads (marshal.dumps l) = l for such a list at every version: the heap read is exactly the list, at address 0."
+    source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:1457-1470"
+    status := .proven, prop := ``ReaderLists, thm := some ``readerLists_proven
+    notes := "Same item loop as tuples (marshal-reader-tuples), with the count read as a 32-bit int and checked (checkSize) and the MemoryError of the allocation cap; the empty list is included." },
   { id := "marshal-reader-tuples", pyFile := "Python/marshal.c"
     pyFns := ["r_object", "marshal_loads_impl", "read_object", "marshal_dumps_impl", "w_object", "w_complex_object", "_PyMarshal_WriteObjectToString"]
     statement := "TYPE_SMALL_TUPLE (')', or 0xa9 with FLAG_REF) with a one-byte count n (1 to 255, within the allocation cap) and n atoms reads one new tuple whose slots are those atoms, from any heap and reference list, consuming 2 + n bytes and registering the tuple exactly when FLAG_REF is set; and marshal.loads (marshal.dumps t) = t for such a tuple at version 4 or later: the heap read is exactly the tuple, at address 0."
