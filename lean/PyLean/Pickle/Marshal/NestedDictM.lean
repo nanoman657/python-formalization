@@ -19,6 +19,7 @@ inductive KD where
   | s (t : List Nat)
   | i (n : Int)
   | b (t : List Nat)
+  | t (ns : List Int)
   deriving DecidableEq
 
 def bytesSpec (b : List Nat) : RSpec :=
@@ -34,6 +35,7 @@ def kn : KD → Option Int
   | .s _ => none
   | .i n => some n
   | .b _ => none
+  | .t _ => none
 
 /-- Two key kinds that `PyDict_SetItem` keeps apart: different kinds, and no integer value in common. -/
 def KDsep (d k : KD) : Prop := d ≠ k ∧ ∀ m, kn d = some m → kn k = some m → False
@@ -43,18 +45,48 @@ def keySpec (version : Int) : KD → RSpec
   | .s t => strSpec version t
   | .i n => intSpec n
   | .b t => bytesSpec t
+  | .t ns => if 4 ≤ version ∧ ns.length < 256 then tupleSSpec (ns.map intSpec) else tupleLSpec (ns.map intSpec)
 
-theorem keySpec_need (version : Int) (kd : KD) : (keySpec version kd).need = 0 := by
-  cases kd <;> rfl
+/-- The addresses `c, c+1, ...` of `n` consecutive objects. -/
+def refsFrom : Nat → Nat → List Val
+  | _, 0 => []
+  | c, n + 1 => .ref c :: refsFrom (c + 1) n
 
-theorem keySpec_hgt (version : Int) (kd : KD) : (keySpec version kd).hgt = 1 := by
-  cases kd <;> rfl
+theorem refsFrom_length (c n : Nat) : (refsFrom c n).length = n := by
+  induction n generalizing c with
+  | zero => rfl
+  | succ n ih => simp [refsFrom, ih]
+
+theorem layAll_ints (c : Nat) : ∀ ns : List Int, layAll (ns.map intSpec) c = ns.map Obj.int
+  | [] => rfl
+  | n :: ns => by simp [layAll, intSpec, layAll_ints (c + 1) ns]
+
+theorem rootsAll_ints : ∀ (ns : List Int) (c : Nat), rootsAll (ns.map intSpec) c = refsFrom c ns.length
+  | [], _ => rfl
+  | n :: ns, c => by simp [rootsAll, intSpec, refsFrom, rootsAll_ints ns (c + 1)]
+
+theorem keySpec_t_lay (version : Int) (ns : List Int) (b : Nat) :
+    (keySpec version (.t ns)).lay b = [.tuple ((refsFrom (b + 1) ns.length).map some)] ++ ns.map Obj.int := by
+  by_cases hc : 4 ≤ version ∧ ns.length < 256
+  · simp [keySpec, hc, tupleSSpec, layAll_ints, rootsAll_ints]
+  · simp [keySpec, hc, tupleLSpec, layAll_ints, rootsAll_ints]
+
+theorem keySpec_t_root (version : Int) (ns : List Int) (b : Nat) : (keySpec version (.t ns)).root b = .ref b := by
+  by_cases hc : 4 ≤ version ∧ ns.length < 256
+  · simp [keySpec, hc, tupleSSpec]
+  · simp [keySpec, hc, tupleLSpec]
+
+/-- `n :: ns` are ints stored at `c, c+1, ...`. -/
+def IntsAt (h : Heap) : Nat → List Int → Prop
+  | _, [] => True
+  | c, n :: ns => c < h.length ∧ h.get c = .int n ∧ IntsAt h (c + 1) ns
 
 def KDgood : KD → Prop
   | .a v => AtomB v
   | .s _ => True
   | .i _ => True
   | .b _ => True
+  | .t _ => True
 
 /-- How a key of kind `kd` reads back in the heap `h`. -/
 def KeyRep (h : Heap) : KD → Val → Prop
@@ -62,6 +94,7 @@ def KeyRep (h : Heap) : KD → Val → Prop
   | .s t, R => ∃ q, R = .ref q ∧ h.get q = .str t false
   | .i n, R => ∃ q, R = .ref q ∧ q < h.length ∧ h.get q = .int n
   | .b t, R => ∃ q, R = .ref q ∧ q < h.length ∧ h.get q = .bytes t
+  | .t ns, R => ∃ q, R = .ref q ∧ q < h.length ∧ h.get q = .tuple ((refsFrom (q + 1) ns.length).map some) ∧ IntsAt h (q + 1) ns
 
 def KM (h : Heap) : List (Val × Val) → List KD → Prop
   | [], [] => True
@@ -144,7 +177,124 @@ theorem pyEq_bytess (h : Heap) (es : Nat) (p q : Nat) (s t : List Nat) (hp : h.g
   have hpq : p ≠ q := by intro e; subst e; rw [hp] at hq; cases hq; exact hne rfl
   simp [pyEq, numOf, tupleItems, hp, hq, hpq, hne]
 
-theorem pyEq_KD (h : Heap) (es : Nat) (d kd : KD) (k R : Val) (hd : KeyRep h d k) (hk : KeyRep h kd R)
+theorem IntsAt_inj (h : Heap) : ∀ (ns ms : List Int) (c : Nat), ns.length = ms.length → IntsAt h c ns → IntsAt h c ms → ns = ms
+  | [], [], _, _, _, _ => rfl
+  | n :: ns, m :: ms, c, hl, ⟨_, h1, r1⟩, ⟨_, h2, r2⟩ => by
+    rw [h1] at h2; cases h2
+    rw [IntsAt_inj h ns ms (c + 1) (by simpa using hl) r1 r2]
+  | [], _ :: _, _, hl, _, _ => by simp at hl
+  | _ :: _, [], _, hl, _, _ => by simp at hl
+
+theorem pyEq_atom_tup (h : Heap) (es : Nat) (v : Val) (q : Nat) (T : List (Option Val)) (hv : IsAtom v)
+    (hq : h.get q = .tuple T) : pyEq h (es + 1) v (.ref q) = .ok false := by
+  rcases hv with rfl | rfl | rfl | rfl | rfl <;> simp [pyEq, numOf, tupleItems, hq]
+
+theorem pyEq_tup_atom (h : Heap) (es : Nat) (v : Val) (q : Nat) (T : List (Option Val)) (hv : IsAtom v)
+    (hq : h.get q = .tuple T) : pyEq h (es + 1) (.ref q) v = .ok false := by
+  rcases hv with rfl | rfl | rfl | rfl | rfl <;> simp [pyEq, numOf, tupleItems, hq]
+
+theorem pyEq_str_tup (h : Heap) (es : Nat) (p q : Nat) (s : List Nat) (T : List (Option Val)) (hp : h.get p = .str s false)
+    (hq : h.get q = .tuple T) : pyEq h (es + 1) (.ref p) (.ref q) = .ok false := by
+  have hpq : p ≠ q := by intro e; subst e; rw [hp] at hq; cases hq
+  simp [pyEq, numOf, tupleItems, hp, hq, hpq]
+
+theorem pyEq_tup_str (h : Heap) (es : Nat) (p q : Nat) (s : List Nat) (T : List (Option Val)) (hp : h.get p = .tuple T)
+    (hq : h.get q = .str s false) : pyEq h (es + 1) (.ref p) (.ref q) = .ok false := by
+  have hpq : p ≠ q := by intro e; subst e; rw [hp] at hq; cases hq
+  simp [pyEq, numOf, tupleItems, hp, hq, hpq]
+
+theorem pyEq_int_tup (h : Heap) (es : Nat) (p q : Nat) (n : Int) (T : List (Option Val)) (hp : h.get p = .int n)
+    (hq : h.get q = .tuple T) : pyEq h (es + 1) (.ref p) (.ref q) = .ok false := by
+  have hpq : p ≠ q := by intro e; subst e; rw [hp] at hq; cases hq
+  simp [pyEq, numOf, tupleItems, hp, hq, hpq]
+
+theorem pyEq_tup_int (h : Heap) (es : Nat) (p q : Nat) (n : Int) (T : List (Option Val)) (hp : h.get p = .tuple T)
+    (hq : h.get q = .int n) : pyEq h (es + 1) (.ref p) (.ref q) = .ok false := by
+  have hpq : p ≠ q := by intro e; subst e; rw [hp] at hq; cases hq
+  simp [pyEq, numOf, tupleItems, hp, hq, hpq]
+
+theorem pyEq_bytes_tup (h : Heap) (es : Nat) (p q : Nat) (t : List Nat) (T : List (Option Val)) (hp : h.get p = .bytes t)
+    (hq : h.get q = .tuple T) : pyEq h (es + 1) (.ref p) (.ref q) = .ok false := by
+  have hpq : p ≠ q := by intro e; subst e; rw [hp] at hq; cases hq
+  simp [pyEq, numOf, tupleItems, hp, hq, hpq]
+
+theorem pyEq_tup_bytes (h : Heap) (es : Nat) (p q : Nat) (t : List Nat) (T : List (Option Val)) (hp : h.get p = .tuple T)
+    (hq : h.get q = .bytes t) : pyEq h (es + 1) (.ref p) (.ref q) = .ok false := by
+  have hpq : p ≠ q := by intro e; subst e; rw [hp] at hq; cases hq
+  simp [pyEq, numOf, tupleItems, hp, hq, hpq]
+
+theorem eqSlots_ints (h : Heap) (e : Nat) : ∀ (ns ms : List Int) (c d : Nat), ns.length = ms.length →
+    IntsAt h c ns → IntsAt h d ms → ns ≠ ms →
+    pyEq.eqSlots h (e + 1) (((refsFrom c ns.length).map some).zip ((refsFrom d ms.length).map some)) = .ok false
+  | [], [], _, _, _, _, _, hne => absurd rfl hne
+  | n :: ns, m :: ms, c, d, hl, ⟨_, h1, r1⟩, ⟨_, h2, r2⟩, hne => by
+    by_cases hnm : n = m
+    · subst hnm
+      have hne' : ns ≠ ms := fun e => hne (by rw [e])
+      have ih := eqSlots_ints h e ns ms (c + 1) (d + 1) (by simpa using hl) r1 r2 hne'
+      have hp : pyEq h (e + 1) (.ref c) (.ref d) = .ok true := by
+        by_cases hcd : c = d
+        · subst hcd; simp [pyEq]
+        · simp [pyEq, numOf, h1, h2, numEq, realEq, hcd]
+      simp only [List.length_cons, refsFrom, List.map_cons, List.zip_cons_cons, pyEq.eqSlots]
+      rw [hp]
+      simp only [bind, Except.bind, if_true]
+      exact ih
+    · have hp := pyEq_ints h e c d n m h1 h2 hnm
+      simp [List.length_cons, refsFrom, pyEq.eqSlots, hp]
+      simp only [bind, Except.bind]
+      rfl
+  | [], _ :: _, _, _, hl, _, _, _ => by simp at hl
+  | _ :: _, [], _, _, hl, _, _, _ => by simp at hl
+
+theorem pyEq_tups (h : Heap) (es : Nat) (p q : Nat) (ns ms : List Int)
+    (hp : h.get p = .tuple ((refsFrom (p + 1) ns.length).map some))
+    (hq : h.get q = .tuple ((refsFrom (q + 1) ms.length).map some))
+    (hip : IntsAt h (p + 1) ns) (hiq : IntsAt h (q + 1) ms) (hne : ns ≠ ms) :
+    pyEq h (es + 2) (.ref p) (.ref q) = .ok false := by
+  have hpq : p ≠ q := by
+    intro e; subst e
+    rw [hp] at hq
+    have hlen := congrArg List.length (Obj.tuple.inj hq)
+    simp [refsFrom_length] at hlen
+    exact hne (IntsAt_inj h ns ms (p + 1) hlen hip hiq)
+  by_cases hl : ns.length = ms.length
+  · have := eqSlots_ints h es ns ms (p + 1) (q + 1) hl hip hiq hne
+    rw [← hl] at hq
+    simp [pyEq, numOf, tupleItems, hp, hq, hpq, refsFrom_length]
+    rw [← hl] at this
+    exact this
+  · simp [pyEq, numOf, tupleItems, hp, hq, hpq, refsFrom_length, hl]
+
+theorem forM_ok_of {α : Type} (f : α → Py Unit) : ∀ l : List α, (∀ x ∈ l, f x = .ok ()) → l.forM f = .ok ()
+  | [], _ => rfl
+  | x :: l, h => by
+    have ih := forM_ok_of f l (fun y hy => h y (by simp [hy]))
+    simp [List.forM_cons, h x (by simp)]
+    simp only [bind, Except.bind]
+    exact ih
+
+theorem refsFrom_int (h : Heap) : ∀ (ns : List Int) (c : Nat) (y : Val), IntsAt h c ns → y ∈ refsFrom c ns.length →
+    ∃ a n, y = .ref a ∧ h.get a = .int n
+  | [], _, y, _, hy => by simp [refsFrom] at hy
+  | n :: ns, c, y, ⟨_, h1, r1⟩, hy => by
+    simp only [List.length_cons, refsFrom, List.mem_cons] at hy
+    rcases hy with rfl | hy
+    · exact ⟨c, n, rfl, h1⟩
+    · exact refsFrom_int h ns (c + 1) y r1 hy
+
+theorem hashCk_tup (h : Heap) (f : Nat) (q : Nat) (ns : List Int)
+    (hq : h.get q = .tuple ((refsFrom (q + 1) ns.length).map some)) (hi : IntsAt h (q + 1) ns) :
+    hashCk h (f + 2) [] (.ref q) = .ok () := by
+  unfold hashCk
+  simp only [hq, List.not_mem_nil, ite_false]
+  refine forM_ok_of _ _ ?_
+  intro x hx
+  obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hx
+  obtain ⟨a, n, rfl, ha⟩ := refsFrom_int h ns (q + 1) y hi hy
+  simp [hashCk, ha]
+
+theorem pyEq_KD (h : Heap) (es : Nat) (hes : 1 ≤ es) (d kd : KD) (k R : Val) (hd : KeyRep h d k) (hk : KeyRep h kd R)
     (hs : KDsep d kd) : pyEq h (es + 1) k R = .ok false := by
   obtain ⟨hne, hm⟩ := hs
   cases d with
@@ -170,6 +320,10 @@ theorem pyEq_KD (h : Heap) (es : Nat) (d kd : KD) (k R : Val) (hd : KeyRep h d k
       obtain ⟨q, hR1, _, hq⟩ := hk
       rw [hR1]
       exact pyEq_atom_bytes h es v' q t hv' hq
+    | t ns =>
+      obtain ⟨q, hR1, _, hq, _⟩ := hk
+      rw [hR1]
+      exact pyEq_atom_tup h es v' q _ hv' hq
   | s t' =>
     obtain ⟨p, hk1, hp⟩ := hd
     rw [hk1]
@@ -190,6 +344,10 @@ theorem pyEq_KD (h : Heap) (es : Nat) (d kd : KD) (k R : Val) (hd : KeyRep h d k
       obtain ⟨q, hR1, _, hq⟩ := hk
       rw [hR1]
       exact pyEq_str_bytes h es p q t' t hp hq
+    | t ns =>
+      obtain ⟨q, hR1, _, hq, _⟩ := hk
+      rw [hR1]
+      exact pyEq_str_tup h es p q t' _ hp hq
   | i n' =>
     obtain ⟨p, hk1, _, hp⟩ := hd
     rw [hk1]
@@ -204,6 +362,10 @@ theorem pyEq_KD (h : Heap) (es : Nat) (d kd : KD) (k R : Val) (hd : KeyRep h d k
       obtain ⟨q, hR1, _, hq⟩ := hk
       rw [hR1]
       exact pyEq_int_bytes h es p q n' t hp hq
+    | t ns =>
+      obtain ⟨q, hR1, _, hq, _⟩ := hk
+      rw [hR1]
+      exact pyEq_int_tup h es p q n' _ hp hq
     | s t =>
       obtain ⟨q, hR1, hq⟩ := hk
       rw [hR1]
@@ -232,39 +394,94 @@ theorem pyEq_KD (h : Heap) (es : Nat) (d kd : KD) (k R : Val) (hd : KeyRep h d k
       obtain ⟨q, hR1, _, hq⟩ := hk
       rw [hR1]
       exact pyEq_bytess h es p q t' t hp hq (fun e => hne (by rw [e]))
+    | t ns =>
+      obtain ⟨q, hR1, _, hq, _⟩ := hk
+      rw [hR1]
+      exact pyEq_bytes_tup h es p q t' _ hp hq
+  | t ns' =>
+    obtain ⟨p, hk1, _, hp, hip⟩ := hd
+    rw [hk1]
+    cases kd with
+    | a v =>
+      obtain ⟨hR1, hv⟩ := hk
+      rw [hR1]
+      exact pyEq_tup_atom h es v p _ hv hp
+    | s t =>
+      obtain ⟨q, hR1, hq⟩ := hk
+      rw [hR1]
+      exact pyEq_tup_str h es p q t _ hp hq
+    | i n =>
+      obtain ⟨q, hR1, _, hq⟩ := hk
+      rw [hR1]
+      exact pyEq_tup_int h es p q n _ hp hq
+    | b t =>
+      obtain ⟨q, hR1, _, hq⟩ := hk
+      rw [hR1]
+      exact pyEq_tup_bytes h es p q t _ hp hq
+    | t ms =>
+      obtain ⟨q, hR1, _, hq, hiq⟩ := hk
+      rw [hR1]
+      obtain ⟨e', rfl⟩ : ∃ e', es = e' + 1 := ⟨es - 1, by omega⟩
+      exact pyEq_tups h e' p q ns' ms hp hq hip hiq (fun e => hne (by rw [e]))
 
-theorem hashCk_KD (h : Heap) (f : Nat) (kd : KD) (R : Val) (hk : KeyRep h kd R) :
+theorem hashCk_KD (h : Heap) (f : Nat) (hf : 1 ≤ f) (kd : KD) (R : Val) (hk : KeyRep h kd R) :
     hashCk h (f + 1) [] R = .ok () := by
   cases kd with
   | a v => obtain ⟨hR1, hv⟩ := hk; rw [hR1]; exact hashCk_atom h f [] v hv
   | s t => obtain ⟨q, hR1, hq⟩ := hk; rw [hR1]; exact hashCk_strref h f q t hq
   | i n => obtain ⟨q, hR1, _, hq⟩ := hk; rw [hR1]; simp [hashCk, hq]
   | b t => obtain ⟨q, hR1, _, hq⟩ := hk; rw [hR1]; simp [hashCk, hq]
+  | t ns =>
+    obtain ⟨q, hR1, _, hq, hi⟩ := hk; rw [hR1]
+    obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    exact hashCk_tup h f' q ns hq hi
 
-theorem dictGo_M (h : Heap) (es : Nat) (kd : KD) (R : Val) (hR : KeyRep h kd R) (v : Val) :
+theorem dictGo_M (h : Heap) (es : Nat) (hes : 1 ≤ es) (kd : KD) (R : Val) (hR : KeyRep h kd R) (v : Val) :
     ∀ (kvs : List (Val × Val)) (ds : List KD), KM h kvs ds → (∀ d ∈ ds, KDsep d kd) →
       dictSetItem.go h (es + 1) R v kvs = .ok (kvs ++ [(R, v)])
   | [], [], _, _ => by simp [dictSetItem.go]
   | (k', v') :: rest, d :: ds, hks, hsep => by
     obtain ⟨hd, hrest⟩ := hks
-    have h2 := pyEq_KD h es d kd k' R hd hR (hsep d (by simp))
+    have h2 := pyEq_KD h es hes d kd k' R hd hR (hsep d (by simp))
     unfold dictSetItem.go
     rw [h2]
     simp only [bind, Except.bind]
-    rw [dictGo_M h es kd R hR v rest ds hrest (fun d' hm => hsep d' (by simp [hm]))]
+    rw [dictGo_M h es hes kd R hR v rest ds hrest (fun d' hm => hsep d' (by simp [hm]))]
     rfl
   | [], _ :: _, hks, _ => by exact absurd hks (by simp [KM])
   | _ :: _, [], hks, _ => by exact absurd hks (by simp [KM])
 
-theorem dictSetItem_M (h : Heap) (hs es : Nat) (kd : KD) (R : Val) (hR : KeyRep h kd R) (v : Val)
+theorem dictSetItem_M (h : Heap) (hs es : Nat) (hhs : 1 ≤ hs) (hes : 1 ≤ es) (kd : KD) (R : Val) (hR : KeyRep h kd R) (v : Val)
     (kvs : List (Val × Val)) (ds : List KD) (hks : KM h kvs ds) (hsep : ∀ d ∈ ds, KDsep d kd) :
     dictSetItem h (hs + 1) (es + 1) kvs R v = .ok (kvs ++ [(R, v)]) := by
   unfold dictSetItem
-  rw [hashCk_KD h hs kd R hR]
-  exact dictGo_M h es kd R hR v kvs ds hks hsep
+  rw [hashCk_KD h hs hhs kd R hR]
+  exact dictGo_M h es hes kd R hR v kvs ds hks hsep
 
 /-- The objects a key is read as: a `str` or an int. -/
-def objKey (o : Obj) : Prop := (∃ t, o = .str t false) ∨ (∃ n, o = .int n) ∨ ∃ t, o = .bytes t
+def objKey (o : Obj) : Prop := (∃ t, o = .str t false) ∨ (∃ n, o = .int n) ∨ (∃ t, o = .bytes t) ∨ ∃ T, o = .tuple T
+
+theorem IntsAt_mono (h h' : Heap) (hm : ∀ p o, objKey o → p < h.length → h.get p = o → h'.get p = o)
+    (hl : h.length ≤ h'.length) : ∀ (ns : List Int) (c : Nat), IntsAt h c ns → IntsAt h' c ns
+  | [], _, _ => trivial
+  | n :: ns, c, ⟨h1, h2, h3⟩ => ⟨by omega, hm c _ (Or.inr (Or.inl ⟨_, rfl⟩)) h1 h2, IntsAt_mono h h' hm hl ns (c + 1) h3⟩
+
+theorem IntsAt_set (X : Heap) (a : Nat) (kvs : List (Val × Val)) (o : Obj) (hg : X.get a = .dict kvs) :
+    ∀ (ns : List Int) (c : Nat), IntsAt X c ns → IntsAt (X.set a o) c ns
+  | [], _, _ => trivial
+  | n :: ns, c, ⟨h1, h2, h3⟩ => by
+    have hca : c ≠ a := by intro e; subst e; rw [hg] at h2; cases h2
+    exact ⟨by simpa using h1, by rw [heap_get_set_ne _ _ _ _ hca]; exact h2, IntsAt_set X a kvs o hg ns (c + 1) h3⟩
+
+theorem IntsAt_lay : ∀ (ns : List Int) (pre post : Heap), IntsAt (pre ++ (ns.map Obj.int ++ post)) pre.length ns
+  | [], _, _ => trivial
+  | n :: ns, pre, post => by
+    have e : pre ++ ((n :: ns).map Obj.int ++ post) = (pre ++ [Obj.int n]) ++ (ns.map Obj.int ++ post) := by simp
+    rw [e]
+    refine ⟨by simp, ?_, ?_⟩
+    · rw [heap_get_append_left _ _ _ (by simp)]; exact heap_get_append _ _
+    · have := IntsAt_lay ns (pre ++ [Obj.int n]) post
+      simpa using this
 
 theorem KeyRep_mono (h h' : Heap) (hm : ∀ p o, objKey o → p < h.length → h.get p = o → h'.get p = o)
     (hl : h.length ≤ h'.length) :
@@ -273,7 +490,8 @@ theorem KeyRep_mono (h h' : Heap) (hm : ∀ p o, objKey o → p < h.length → h
   | .s _, _, ⟨q, hR, hq⟩ => ⟨q, hR, hm q _ (Or.inl ⟨_, rfl⟩)
       (heap_lt_of_ne h q _ (by intro hh; cases hh) hq) hq⟩
   | .i _, _, ⟨q, hR, hlt, hq⟩ => ⟨q, hR, by omega, hm q _ (Or.inr (Or.inl ⟨_, rfl⟩)) hlt hq⟩
-  | .b _, _, ⟨q, hR, hlt, hq⟩ => ⟨q, hR, by omega, hm q _ (Or.inr (Or.inr ⟨_, rfl⟩)) hlt hq⟩
+  | .b _, _, ⟨q, hR, hlt, hq⟩ => ⟨q, hR, by omega, hm q _ (Or.inr (Or.inr (Or.inl ⟨_, rfl⟩))) hlt hq⟩
+  | .t _, _, ⟨q, hR, hlt, hq, hi⟩ => ⟨q, hR, by omega, hm q _ (Or.inr (Or.inr (Or.inr ⟨_, rfl⟩))) hlt hq, IntsAt_mono h h' hm hl _ (q + 1) hi⟩
 
 theorem KM_mono (h h' : Heap) (hm : ∀ p o, objKey o → p < h.length → h.get p = o → h'.get p = o)
     (hl : h.length ≤ h'.length) :
@@ -310,6 +528,15 @@ theorem KeyRep_after (version : Int) (kd : KD) (hg : KDgood kd) (h0 post : Heap)
     show Heap.get ((h0 ++ [Obj.bytes t]) ++ post) h0.length = _
     rw [heap_get_append_left _ _ _ (by simp)]
     exact heap_get_append _ _
+  | t ns =>
+    rw [keySpec_t_root, keySpec_t_lay]
+    have e : (h0 ++ ([Obj.tuple ((refsFrom (h0.length + 1) ns.length).map some)] ++ ns.map Obj.int)) ++ post =
+        (h0 ++ [Obj.tuple ((refsFrom (h0.length + 1) ns.length).map some)]) ++ (ns.map Obj.int ++ post) := by simp
+    rw [e]
+    refine ⟨h0.length, rfl, by simp, ?_, ?_⟩
+    · rw [heap_get_append_left _ _ _ (by simp)]; exact heap_get_append _ _
+    · have := IntsAt_lay ns (h0 ++ [Obj.tuple ((refsFrom (h0.length + 1) ns.length).map some)]) post
+      simpa using this
 
 theorem KeyRep_set (X : Heap) (a : Nat) (kvs : List (Val × Val)) (o : Obj) (hg : X.get a = .dict kvs) :
     ∀ (kd : KD) (R : Val), KeyRep X kd R → KeyRep (X.set a o) kd R
@@ -329,6 +556,10 @@ theorem KeyRep_set (X : Heap) (a : Nat) (kvs : List (Val × Val)) (o : Obj) (hg 
     have hqa : q ≠ a := by
       intro e; subst e; rw [hg] at hq; cases hq
     rw [heap_get_set_ne _ _ _ _ hqa]; exact hq
+  | .t ns, _, ⟨q, hR, hlt, hq, hi⟩ => by
+    have hqa : q ≠ a := by
+      intro e; subst e; rw [hg] at hq; cases hq
+    exact ⟨q, hR, by simpa using hlt, by rw [heap_get_set_ne _ _ _ _ hqa]; exact hq, IntsAt_set X a kvs o hg ns (q + 1) hi⟩
 
 /-- The items of a dict with atom or `str` keys, in the order they are read: key, value, key, value. -/
 def interleaveM (version : Int) : List KD → List RSpec → List RSpec
@@ -336,12 +567,12 @@ def interleaveM (version : Int) : List KD → List RSpec → List RSpec
   | _, _ => []
 
 theorem dictLoopM_specs (cfg : Cfg) (version : Int) (depth a : Nat) (hd : depth + 1 ≤ maxDepth)
-    (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) :
+    (hs1 : 2 ≤ cfg.hashStack) (he1 : 2 ≤ cfg.eqStack) :
     ∀ (kds : List KD) (rs : List RSpec), kds.length = rs.length →
     (∀ d ∈ kds, (keySpec version d).ok cfg) → (∀ d ∈ kds, KDgood d) → (∀ r ∈ rs, r.ok cfg) →
-    (∀ r ∈ rs, depth + r.hgt ≤ maxDepth) →
+    (∀ r ∈ rs, depth + r.hgt ≤ maxDepth) → (∀ d ∈ kds, depth + (keySpec version d).hgt ≤ maxDepth) →
     kds.Pairwise KDsep → ∀ (fuel : Nat) (kvs0 : List (Val × Val)) (ds0 : List KD) (s : RSt) (rest : List Nat),
-    KM s.heap kvs0 ds0 → (∀ t ∈ kds, ∀ d ∈ ds0, KDsep d t) → needSeq rs + 1 ≤ fuel →
+    KM s.heap kvs0 ds0 → (∀ t ∈ kds, ∀ d ∈ ds0, KDsep d t) → needSeq (interleaveM version kds rs) + 1 ≤ fuel →
     s.data.drop s.pos = sersAll (interleaveM version kds rs) ++ 48 :: rest → Heap.get s.heap a = .dict kvs0 →
     s.refs.length < 0x7ffffffe →
     (dictLoop cfg fuel depth a).run s =
@@ -349,11 +580,11 @@ theorem dictLoopM_specs (cfg : Cfg) (version : Int) (depth a : Nat) (hd : depth 
   intro kds
   induction kds with
   | nil =>
-    intro rs hl _ _ _ _ _ fuel kvs0 ds0 s rest _ _ hf hs hg _
+    intro rs hl _ _ _ _ _ _ fuel kvs0 ds0 s rest _ _ hf hs hg _
     have hrs : rs = [] := List.length_eq_zero_iff.mp (by simpa using hl.symm)
     subst hrs
-    obtain ⟨f, rfl⟩ : ∃ f, fuel = f + 1 := ⟨fuel - 1, by simp [needSeq] at hf; omega⟩
-    obtain ⟨g, rfl⟩ : ∃ g, f = g + 1 := ⟨f - 1, by simp [needSeq] at hf; omega⟩
+    obtain ⟨f, rfl⟩ : ∃ f, fuel = f + 1 := ⟨fuel - 1, by simp [needSeq, interleaveM] at hf; omega⟩
+    obtain ⟨g, rfl⟩ : ∃ g, f = g + 1 := ⟨f - 1, by simp [needSeq, interleaveM] at hf; omega⟩
     have hn := rObject_null cfg g depth hd s 48 rest (Or.inl rfl) (by simpa [interleaveM, sersAll] using hs)
     have hset := heap_set_self s.heap a _ (heap_lt_of_dict s.heap a kvs0 hg) hg
     unfold dictLoop
@@ -362,7 +593,7 @@ theorem dictLoopM_specs (cfg : Cfg) (version : Int) (depth a : Nat) (hd : depth 
     simp only [bind, Except.bind]
     rfl
   | cons kd kds ih =>
-    intro rs hl hkok hgood hok hhg hnd fuel kvs0 ds0 s rest hks hdis hf hs hg hR
+    intro rs hl hkok hgood hok hhg hkh hnd fuel kvs0 ds0 s rest hks hdis hf hs hg hR
     obtain ⟨r, rs', rfl⟩ : ∃ r rs', rs = r :: rs' := by
       cases rs with
       | nil => simp at hl
@@ -372,14 +603,15 @@ theorem dictLoopM_specs (cfg : Cfg) (version : Int) (depth a : Nat) (hd : depth 
     have hgk := hgood kd (by simp)
     have hr := hok r (by simp)
     have hrh := hhg r (by simp)
-    simp only [needSeq] at hf
+    have hkh1 := hkh kd (by simp)
+    simp only [interleaveM, needSeq] at hf
     obtain ⟨f, rfl⟩ : ∃ f, fuel = f + 1 := ⟨fuel - 1, by omega⟩
     obtain ⟨g, rfl⟩ : ∃ g, f = g + 1 := ⟨f - 1, by omega⟩
     have hs0 : s.data.drop s.pos = (keySpec version kd).ser ++ (r.ser ++ (sersAll (interleaveM version kds rs') ++ 48 :: rest)) := by
       simpa [interleaveM, sersAll, List.append_assoc] using hs
     have e1 : (rObject cfg (g + 1) depth).run s = .ok (some ((keySpec version kd).root s.heap.length),
         { s with pos := s.pos + (keySpec version kd).ser.length, heap := s.heap ++ (keySpec version kd).lay s.heap.length }) :=
-      hkt depth g s _ (by rw [keySpec_hgt]; exact hd) (by rw [keySpec_need]; exact Nat.zero_le _) hs0 hR
+      hkt depth g s _ hkh1 (by omega) hs0 hR
     have hs1' : ({ s with pos := s.pos + (keySpec version kd).ser.length, heap := s.heap ++ (keySpec version kd).lay s.heap.length } : RSt).data.drop
         ({ s with pos := s.pos + (keySpec version kd).ser.length, heap := s.heap ++ (keySpec version kd).lay s.heap.length } : RSt).pos =
         r.ser ++ (sersAll (interleaveM version kds rs') ++ 48 :: rest) := by
@@ -400,7 +632,7 @@ theorem dictLoopM_specs (cfg : Cfg) (version : Int) (depth a : Nat) (hd : depth 
       intro p u _ hpl hp
       rw [heap_get_append_left _ _ _ (by simp; omega), heap_get_append_left _ _ _ hpl]; exact hp
     have hdn := dictSetItem_M ((s.heap ++ (keySpec version kd).lay s.heap.length) ++ r.lay (s.heap ++ (keySpec version kd).lay s.heap.length).length)
-      hs' he' kd _ hRep (r.root (s.heap ++ (keySpec version kd).lay s.heap.length).length) kvs0 ds0 hKS2 (hdis kd (by simp))
+      hs' he' (by omega) (by omega) kd _ hRep (r.root (s.heap ++ (keySpec version kd).lay s.heap.length).length) kvs0 ds0 hKS2 (hdis kd (by simp))
     unfold dictLoop
     simp only [StateT.run_bind, e1]
     simp only [bind, Except.bind]
@@ -426,7 +658,7 @@ theorem dictLoopM_specs (cfg : Cfg) (version : Int) (depth a : Nat) (hd : depth 
       refine KM_mono X _ ?_ (by simp) kvs0 ds0 hKS2
       intro p u hu _ hp
       have hpa : p ≠ a := by
-        intro hh; subst hh; rw [hg1] at hp; rcases hu with ⟨t, rfl⟩ | ⟨n, rfl⟩ | ⟨t, rfl⟩ <;> cases hp
+        intro hh; subst hh; rw [hg1] at hp; rcases hu with ⟨t, rfl⟩ | ⟨n, rfl⟩ | ⟨t, rfl⟩ | ⟨T, rfl⟩ <;> cases hp
       rw [heap_get_set_ne _ _ _ _ hpa]; exact hp
     have hRep3 := KeyRep_set X a kvs0 (Obj.dict (kvs0 ++ [((keySpec version kd).root s.heap.length, r.root (s.heap ++ (keySpec version kd).lay s.heap.length).length)])) hg1 kd _ hRep
     have hKS4 := KM_snoc (X.set a (Obj.dict (kvs0 ++ [((keySpec version kd).root s.heap.length, r.root (s.heap ++ (keySpec version kd).lay s.heap.length).length)]))) kd _ hRep3
@@ -441,14 +673,14 @@ theorem dictLoopM_specs (cfg : Cfg) (version : Int) (depth a : Nat) (hd : depth 
     have hg3 : Heap.get (X.set a (Obj.dict (kvs0 ++ [((keySpec version kd).root s.heap.length, r.root (s.heap ++ (keySpec version kd).lay s.heap.length).length)]))) a =
         .dict (kvs0 ++ [((keySpec version kd).root s.heap.length, r.root (s.heap ++ (keySpec version kd).lay s.heap.length).length)]) := heap_get_set _ _ _ hXlen
     have ihh := ih rs' hl' (fun q hq => hkok q (by simp [hq])) (fun q hq => hgood q (by simp [hq])) (fun q hq => hok q (by simp [hq]))
-      (fun q hq => hhg q (by simp [hq])) hnd'.2 (g + 1) (kvs0 ++ [((keySpec version kd).root s.heap.length, r.root (s.heap ++ (keySpec version kd).lay s.heap.length).length)]) (ds0 ++ [kd])
+      (fun q hq => hhg q (by simp [hq])) (fun q hq => hkh q (by simp [hq])) hnd'.2 (g + 1) (kvs0 ++ [((keySpec version kd).root s.heap.length, r.root (s.heap ++ (keySpec version kd).lay s.heap.length).length)]) (ds0 ++ [kd])
       { s with pos := s.pos + (keySpec version kd).ser.length + r.ser.length, heap := X.set a (Obj.dict (kvs0 ++ [((keySpec version kd).root s.heap.length, r.root (s.heap ++ (keySpec version kd).lay s.heap.length).length)])) } rest
       hKS4 (by
         intro t' ht' d hmem
         rcases List.mem_append.mp hmem with h | h
         · exact hdis t' (by simp [ht']) d h
         · rw [List.mem_singleton] at h; subst h; exact hnd'.1 t' ht')
-      (by simp [needSeq] at hf ⊢; omega) hs3 hg3 hR
+      (by simp [interleaveM, needSeq] at hf ⊢; omega) hs3 hg3 hR
     rw [ihh]
     have hset2 : ∀ (R : List Obj) (T1 T2 : Obj), (X.set a T1 ++ R).set a T2 = (X ++ R).set a T2 := by
       intro R T1 T2
@@ -460,19 +692,45 @@ theorem dictLoopM_specs (cfg : Cfg) (version : Int) (depth a : Nat) (hd : depth 
     simp only [List.length_set, hlenX, hset2, interleaveM, layAll, rootsAll, pairsFlat, sersAll]
     simp [hX, List.append_assoc, Nat.add_assoc]
 
+theorem interleaveM_mem_rs (version : Int) : ∀ (kds : List KD) (rs : List RSpec), ∀ q ∈ rs, kds.length = rs.length →
+    q ∈ interleaveM version kds rs
+  | [], [], q, hq, _ => by simp at hq
+  | s :: kds, r :: rs, q, hq, h => by
+    simp only [List.mem_cons] at hq
+    simp only [interleaveM, List.mem_cons]
+    rcases hq with rfl | hq
+    · simp
+    · exact Or.inr (Or.inr (interleaveM_mem_rs version kds rs q hq (by simpa using h)))
+  | [], _ :: _, _, _, h => by simp at h
+  | _ :: _, [], q, hq, _ => by simp at hq
+
+theorem interleaveM_mem_keys (version : Int) : ∀ (kds : List KD) (rs : List RSpec), ∀ d ∈ kds, kds.length = rs.length →
+    keySpec version d ∈ interleaveM version kds rs
+  | [], [], d, hd, _ => by simp at hd
+  | e :: kds, r :: rs, d, hd, h => by
+    simp only [List.mem_cons] at hd
+    simp only [interleaveM, List.mem_cons]
+    rcases hd with rfl | hd
+    · simp
+    · exact Or.inr (Or.inr (interleaveM_mem_keys version kds rs d hd (by simpa using h)))
+  | [], _ :: _, _, _, h => by simp at h
+  | _ :: _, [], d, hd, h => by simp at h
+
 def dictMSpec (version : Int) (kds : List KD) (rs : List RSpec) : RSpec :=
   ⟨123 :: (sersAll (interleaveM version kds rs) ++ [48]),
     fun b => [.dict (pairsFlat (rootsAll (interleaveM version kds rs) (b + 1)))] ++ layAll (interleaveM version kds rs) (b + 1),
-    fun b => .ref b, needSeq rs + 2, hgtSeq rs + 2⟩
+    fun b => .ref b, needSeq (interleaveM version kds rs) + 2, hgtSeq (interleaveM version kds rs) + 2⟩
 
-theorem dictMSpec_ok (cfg : Cfg) (version : Int) (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack)
+theorem dictMSpec_ok (cfg : Cfg) (version : Int) (hs1 : 2 ≤ cfg.hashStack) (he1 : 2 ≤ cfg.eqStack)
     (kds : List KD) (rs : List RSpec) (hl : kds.length = rs.length)
     (hkok : ∀ d ∈ kds, (keySpec version d).ok cfg) (hgood : ∀ d ∈ kds, KDgood d) (hnd : kds.Pairwise KDsep)
     (hok : ∀ r ∈ rs, r.ok cfg) :
     (dictMSpec version kds rs).ok cfg := by
   intro depth fuel s rest hd hn hst hR
   have hhg : ∀ r ∈ rs, depth + 1 + r.hgt ≤ maxDepth := by
-    intro r hr; have := hgtSeq_ge rs r hr; simp only [dictMSpec] at hd; omega
+    intro r hr; have := hgtSeq_ge _ r (interleaveM_mem_rs version kds rs r hr hl); simp only [dictMSpec] at hd; omega
+  have hkh : ∀ d ∈ kds, depth + 1 + (keySpec version d).hgt ≤ maxDepth := by
+    intro d hdm; have := hgtSeq_ge _ _ (interleaveM_mem_keys version kds rs d hdm hl); simp only [dictMSpec] at hd; omega
   have hdep : ¬ (depth + 1 > maxDepth) := by simp only [dictMSpec] at hd; omega
   have hs' : s.data.drop s.pos = 123 :: (sersAll (interleaveM version kds rs) ++ 48 :: rest) := by simpa [dictMSpec] using hst
   have hbr : ∀ {α β : Type} (m : RM α) (k : α → RM β) (st : RSt),
@@ -492,7 +750,7 @@ theorem dictMSpec_ok (cfg : Cfg) (version : Int) (hs1 : 1 ≤ cfg.hashStack) (he
   have hri : ∀ st : RSt, (rRefIf false (Val.ref s.heap.length)).run st =
       Except.ok (Val.ref s.heap.length, { st with refs := st.refs }) := fun _ => rfl
   have hl2 := dictLoopM_specs cfg version (depth + 1) s.heap.length (by simp only [dictMSpec] at hd; omega) hs1 he1 kds rs hl
-    hkok hgood hok hhg hnd fuel [] [] { s with pos := s.pos + 1, heap := s.heap ++ [Obj.dict []] } rest trivial (by simp) (by omega)
+    hkok hgood hok hhg hkh hnd fuel [] [] { s with pos := s.pos + 1, heap := s.heap ++ [Obj.dict []] } rest trivial (by simp) (by omega)
     hs1' (heap_get_append _ _) hR
   erw [hbr, ha]
   simp only [bind, Except.bind]
@@ -521,41 +779,5 @@ theorem interleaveM_length (version : Int) : ∀ (kds : List KD) (rs : List RSpe
     simp only [interleaveM, List.length_cons]; omega
   | [], _ :: _, h => by simp at h
   | _ :: _, [], h => by simp at h
-
-theorem interleaveM_hgt (version : Int) : ∀ (kds : List KD) (rs : List RSpec), ∀ q ∈ interleaveM version kds rs,
-    q.hgt ≤ hgtSeq rs + 1
-  | [], [], q, hq => by simp [interleaveM] at hq
-  | d :: kds, r :: rs, q, hq => by
-    simp only [interleaveM, List.mem_cons] at hq
-    simp only [hgtSeq]
-    rcases hq with h1 | h2 | hq
-    · rw [h1, keySpec_hgt]; omega
-    · rw [h2]; have := Nat.le_max_left r.hgt (hgtSeq rs); omega
-    · have := interleaveM_hgt version kds rs q hq
-      have := Nat.le_max_right r.hgt (hgtSeq rs); omega
-  | [], _ :: _, q, hq => by simp [interleaveM] at hq
-  | _ :: _, [], q, hq => by simp [interleaveM] at hq
-
-theorem interleaveM_sers (version : Int) : ∀ (kds : List KD) (rs : List RSpec), kds.length = rs.length →
-    (sersAll rs).length ≤ (sersAll (interleaveM version kds rs)).length
-  | [], [], _ => by simp [interleaveM]
-  | s :: kds, r :: rs, h => by
-    have := interleaveM_sers version kds rs (by simpa using h)
-    simp only [interleaveM, sersAll, List.map_cons, List.flatten_cons, List.length_append] at this ⊢
-    omega
-  | [], _ :: _, h => by simp at h
-  | s :: kds, [], h => by simp at h
-
-theorem interleaveM_mem_rs (version : Int) : ∀ (kds : List KD) (rs : List RSpec), ∀ q ∈ rs, kds.length = rs.length →
-    q ∈ interleaveM version kds rs
-  | [], [], q, hq, _ => by simp at hq
-  | s :: kds, r :: rs, q, hq, h => by
-    simp only [List.mem_cons] at hq
-    simp only [interleaveM, List.mem_cons]
-    rcases hq with rfl | hq
-    · simp
-    · exact Or.inr (Or.inr (interleaveM_mem_rs version kds rs q hq (by simpa using h)))
-  | [], _ :: _, _, _, h => by simp at h
-  | _ :: _, [], q, hq, _ => by simp at hq
 
 end PyLean.Pickle.Marshal

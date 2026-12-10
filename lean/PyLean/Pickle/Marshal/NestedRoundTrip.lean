@@ -153,7 +153,7 @@ inductive Rt (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) : Val → RSpec 
   | dictM (a : Nat) (kds : List KD) (fs : List Val) (rs : List RSpec)
       (hg : h.get a = .dict (pairsFlat fs)) (hl : RtL cfg version ac h fs (interleaveM version kds rs))
       (hlen : kds.length = rs.length) (hkok : ∀ d ∈ kds, (keySpec version d).ok cfg) (hgood : ∀ d ∈ kds, KDgood d)
-      (hnd : kds.Pairwise KDsep) (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) :
+      (hnd : kds.Pairwise KDsep) (hs1 : 2 ≤ cfg.hashStack) (he1 : 2 ≤ cfg.eqStack) :
       Rt cfg version ac h (.ref a) (dictMSpec version kds rs)
   | tupS (a : Nat) (vs : List Val) (rs : List RSpec) (hg : h.get a = .tuple (vs.map some))
       (hl : RtL cfg version ac h vs rs) (hne : rs ≠ []) (hv : 4 ≤ version) (h2 : rs.length < 256)
@@ -400,7 +400,7 @@ theorem rt_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : WGo
     refine WritesOut.congr this ?_
     simp
   | _, _, .dictM a kds fs rs hg hl hlen hkok hgood hnd hs1 he1, fuel, depth, cstack, hd, hc, hf => by
-    have hmem := interleaveM_hgt version kds rs
+    have hmem := hgtSeq_ge (interleaveM version kds rs)
     simp only [dictMSpec] at hd hc hf ⊢
     obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 2 := ⟨fuel - 2, by omega⟩
     have hpar : fs.length % 2 = 0 := by
@@ -563,8 +563,7 @@ theorem rt_wf (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
     omega
   | _, _, .dictM a kds fs rs hg hl hlen hkok hgood hnd hs1 he1 => by
     have wfs := rtl_wf cfg version ac h hl
-    have h1 := needSeq_le rs (fun r hr => wfs r (interleaveM_mem_rs version kds rs r hr hlen))
-    have h2 := interleaveM_sers version kds rs hlen
+    have h1 := needSeq_le (interleaveM version kds rs) wfs
     simp only [RSpec.wf, dictMSpec, List.length_cons, List.length_append]
     omega
   | _, _, .setA a xs hg hat hsort hn hs1 he1 => by
