@@ -876,6 +876,7 @@ marshal-r-object-codes	proven	Python/marshal.c	r_object
 marshal-w-complex-types	proven	Python/marshal.c	w_complex_object,w_object,_PyMarshal_WriteObjectToString,w_string,w_pstring,w_short_pstring,w_float_bin,w_ref
 marshal-reader-text-floats	proven	Python/marshal.c	r_object,marshal_loads_impl,read_object,w_object,w_complex_object,_PyMarshal_WriteObjectToString,w_float_str
 marshal-code-roundtrip	proven	Python/marshal.c	r_object,marshal_loads_impl,read_object,marshal_dumps_impl,w_object,w_complex_object,_PyMarshal_WriteObjectToString,w_ref
+marshal-cycle-list-tuple-long-roundtrip	proven	Python/marshal.c	r_object,marshal_loads_impl,read_object,marshal_dumps_impl,w_object,w_complex_object,_PyMarshal_WriteObjectToString,w_ref,r_ref
 marshal-cycle-list-tuple-roundtrip	proven	Python/marshal.c	r_object,marshal_loads_impl,read_object,marshal_dumps_impl,w_object,w_complex_object,_PyMarshal_WriteObjectToString,w_ref,r_ref
 marshal-shared-frozenset-roundtrip	proven	Python/marshal.c	r_object,marshal_loads_impl,read_object,marshal_dumps_impl,w_object,w_complex_object,_PyMarshal_WriteObjectToString,w_ref,r_ref
 marshal-shared-set-roundtrip	proven	Python/marshal.c	r_object,marshal_loads_impl,read_object,marshal_dumps_impl,w_object,w_complex_object,_PyMarshal_WriteObjectToString,w_ref,r_ref
