@@ -230,7 +230,7 @@ theorem wRt (cfg : Cfg) (ac : Bool) (hm : 2 ≤ cfg.maxSlots) : Rt cfg 4 ac wHea
     exact RtL.cons _ _ _ _ (Rt.atom _ (hat _ (by simp))) (RtL.cons _ _ _ _ (Rt.leaf 3 (.int 100000) _ (by rfl) (intLeaf cfg 4 100000 (by simp [b15, size32Max]))) RtL.nil)
 
 
-theorem nested_witness (wcfg : WCfg) (cfg : Cfg) (hu : ∀ x, wcfg.unique x = true) (hm : 2 ≤ cfg.maxSlots)
+theorem nested_witness (wcfg : WCfg) (cfg : Cfg) (hu : WGood wcfg) (hm : 2 ≤ cfg.maxSlots)
     (hst : 3 ≤ wcfg.stack) (ac : Bool) :
     dumpsCore wcfg wHeap (.ref 2) 4 ac = .ok [41, 2, 41, 2, 78, 84, 91, 2, 0, 0, 0, 70, 105, 160, 134, 1, 0] ∧
     loads cfg [41, 2, 41, 2, 78, 84, 91, 2, 0, 0, 0, 70, 105, 160, 134, 1, 0] =
