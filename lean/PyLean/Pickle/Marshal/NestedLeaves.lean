@@ -184,23 +184,66 @@ theorem strLeaf (cfg : Cfg) (version : Int) (s : List Nat) (hs : ∀ c ∈ s, c 
 or `str` (neither interned nor a cached singleton) object is a leaf of a tree (`Rt`), with the sizes the writer
 allows: the tree theorems (`marshal-nested-roundtrip`) then hold for any tuple or list that has them as items. -/
 def NestedLeaves : Prop :=
-  (∀ (cfg : Cfg) (version : Int) (h : Heap) (a : Nat) (x : Int), h.get a = .int x →
-    ((b15 x.natAbs).length : Int) ≤ size32Max → Rt cfg version h (.ref a) (intSpec x)) ∧
-  (∀ (cfg : Cfg) (version : Int) (h : Heap) (a : Nat) (b : List Nat), h.get a = .bytes b → (∀ c ∈ b, c < 256) →
-    (b.length : Int) ≤ size32Max → Rt cfg version h (.ref a) (bytesSpec b)) ∧
-  (∀ (cfg : Cfg) (version : Int) (h : Heap) (a : Nat) (x : Binary64.F64), h.get a = .float x → 1 < version →
-    Rt cfg version h (.ref a) (floatSpec x)) ∧
-  (∀ (cfg : Cfg) (version : Int) (h : Heap) (a : Nat) (re im : Binary64.F64), h.get a = .complex re im → 1 < version →
-    Rt cfg version h (.ref a) (complexSpec re im)) ∧
-  (∀ (cfg : Cfg) (version : Int) (h : Heap) (a : Nat) (s : List Nat), h.get a = .str s false →
+  (∀ (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) (a : Nat) (x : Int), h.get a = .int x →
+    ((b15 x.natAbs).length : Int) ≤ size32Max → Rt cfg version ac h (.ref a) (intSpec x)) ∧
+  (∀ (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) (a : Nat) (b : List Nat), h.get a = .bytes b → (∀ c ∈ b, c < 256) →
+    (b.length : Int) ≤ size32Max → Rt cfg version ac h (.ref a) (bytesSpec b)) ∧
+  (∀ (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) (a : Nat) (x : Binary64.F64), h.get a = .float x → 1 < version →
+    Rt cfg version ac h (.ref a) (floatSpec x)) ∧
+  (∀ (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) (a : Nat) (re im : Binary64.F64), h.get a = .complex re im → 1 < version →
+    Rt cfg version ac h (.ref a) (complexSpec re im)) ∧
+  (∀ (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) (a : Nat) (s : List Nat), h.get a = .str s false →
     (∀ c ∈ s, c ≤ 0x10FFFF) → (s.length : Int) ≤ size32Max → ((utf8Bytes s).length : Int) ≤ size32Max →
-    cachedStr s = false → Rt cfg version h (.ref a) (strSpec version s))
+    cachedStr s = false → Rt cfg version ac h (.ref a) (strSpec version s))
 
 theorem nestedLeaves_proven : NestedLeaves :=
-  ⟨fun cfg version h a x hg hl => Rt.leaf a _ _ hg (intLeaf cfg version x hl),
-   fun cfg version h a b hg hb hl => Rt.leaf a _ _ hg (bytesLeaf cfg version b hb hl),
-   fun cfg version h a x hg hv => Rt.leaf a _ _ hg (floatLeaf cfg version hv x),
-   fun cfg version h a re im hg hv => Rt.leaf a _ _ hg (complexLeaf cfg version hv re im),
-   fun cfg version h a s hg hs hl hu hc => Rt.leaf a _ _ hg (strLeaf cfg version s hs hl hu hc)⟩
+  ⟨fun cfg version ac h a x hg hl => Rt.leaf a _ _ hg (intLeaf cfg version x hl),
+   fun cfg version ac h a b hg hb hl => Rt.leaf a _ _ hg (bytesLeaf cfg version b hb hl),
+   fun cfg version ac h a x hg hv => Rt.leaf a _ _ hg (floatLeaf cfg version hv x),
+   fun cfg version ac h a re im hg hv => Rt.leaf a _ _ hg (complexLeaf cfg version hv re im),
+   fun cfg version ac h a s hg hs hl hu hc => Rt.leaf a _ _ hg (strLeaf cfg version s hs hl hu hc)⟩
+
+/-! ### A worked example (the trees are not vacuous)
+
+The heap below holds `((None, True), [False, 100000])`; `marshal.dumps` of that value built from fresh objects
+(`(tuple([None, True]), [False, int('100000')])`) is `)\x02)\x02NT[\x02\x00\x00\x00Fi\xa0\x86\x01\x00` at version 4
+(`0xa9` instead of `)` for the outer tuple when a variable also holds it, which is the sharing the trees exclude). -/
+
+def wHeap : Heap := [.tuple [some .none, some .true], .list [some .false, some (.ref 3)], .tuple [some (.ref 0), some (.ref 1)], .int 100000]
+
+example : (tupleSSpec [tupleSSpec [atomSpec .none, atomSpec .true], listSpec [atomSpec .false, intSpec 100000]]).ser
+    = [41, 2, 41, 2, 78, 84, 91, 2, 0, 0, 0, 70, 105, 160, 134, 1, 0] := by decide
+
+theorem wRt (cfg : Cfg) (ac : Bool) (hm : 2 ≤ cfg.maxSlots) : Rt cfg 4 ac wHeap (.ref 2)
+    (tupleSSpec [tupleSSpec [atomSpec .none, atomSpec .true], listSpec [atomSpec .false, intSpec 100000]]) := by
+  have hat : ∀ v : Val, (v = .none ∨ v = .true ∨ v = .false) → AtomB v := by
+    intro v hv
+    rcases hv with rfl | rfl | rfl
+    · exact ⟨78, rfl, by decide⟩
+    · exact ⟨84, rfl, by decide⟩
+    · exact ⟨70, rfl, by decide⟩
+  refine Rt.tupS 2 [.ref 0, .ref 1] _ (by rfl) ?_ (by simp) (by decide) (by decide) (by simpa using hm)
+  refine RtL.cons _ _ _ _ ?_ (RtL.cons _ _ _ _ ?_ RtL.nil)
+  · refine Rt.tupS 0 [.none, .true] _ (by rfl) ?_ (by simp) (by decide) (by decide) (by simpa using hm)
+    exact RtL.cons _ _ _ _ (Rt.atom _ (hat _ (by simp))) (RtL.cons _ _ _ _ (Rt.atom _ (hat _ (by simp))) RtL.nil)
+  · refine Rt.lst 1 [.false, .ref 3] _ (by rfl) ?_ (by decide) (by simpa using hm)
+    exact RtL.cons _ _ _ _ (Rt.atom _ (hat _ (by simp))) (RtL.cons _ _ _ _ (Rt.leaf 3 (.int 100000) _ (by rfl) (intLeaf cfg 4 100000 (by simp [b15, size32Max]))) RtL.nil)
+
+
+theorem nested_witness (wcfg : WCfg) (cfg : Cfg) (hu : ∀ x, wcfg.unique x = true) (hm : 2 ≤ cfg.maxSlots)
+    (hst : 3 ≤ wcfg.stack) (ac : Bool) :
+    dumpsCore wcfg wHeap (.ref 2) 4 ac = .ok [41, 2, 41, 2, 78, 84, 91, 2, 0, 0, 0, 70, 105, 160, 134, 1, 0] ∧
+    loads cfg [41, 2, 41, 2, 78, 84, 91, 2, 0, 0, 0, 70, 105, 160, 134, 1, 0] =
+      .ok (.ref 0, [.tuple [some (.ref 1), some (.ref 2)], .tuple [some .none, some .true],
+        .list [some .false, some (.ref 3)], .int 100000]) := by
+  have hh : (tupleSSpec [tupleSSpec [atomSpec .none, atomSpec .true], listSpec [atomSpec .false, intSpec 100000]]).hgt = 3 := by
+    decide
+  have := roundtrip_nested wcfg cfg wHeap 4 ac (.ref 2) _ hu (wRt cfg ac hm) (by omega) (by rw [hh]; decide)
+  have e : (tupleSSpec [tupleSSpec [atomSpec .none, atomSpec .true], listSpec [atomSpec .false, intSpec 100000]]).ser
+      = [41, 2, 41, 2, 78, 84, 91, 2, 0, 0, 0, 70, 105, 160, 134, 1, 0] := by decide
+  rw [e] at this
+  refine ⟨this.1, ?_⟩
+  rw [this.2]
+  rfl
 
 end PyLean.Pickle.Marshal
