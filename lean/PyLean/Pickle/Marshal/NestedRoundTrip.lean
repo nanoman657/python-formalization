@@ -153,7 +153,7 @@ inductive Rt (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) : Val → RSpec 
   | dictM (a : Nat) (kds : List KD) (fs : List Val) (rs : List RSpec)
       (hg : h.get a = .dict (pairsFlat fs)) (hl : RtL cfg version ac h fs (interleaveM version kds rs))
       (hlen : kds.length = rs.length) (hkok : ∀ d ∈ kds, (keySpec version d).ok cfg) (hgood : ∀ d ∈ kds, KDgood d)
-      (hnd : kds.Nodup) (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) :
+      (hnd : kds.Pairwise KDsep) (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) :
       Rt cfg version ac h (.ref a) (dictMSpec version kds rs)
   | tupS (a : Nat) (vs : List Val) (rs : List RSpec) (hg : h.get a = .tuple (vs.map some))
       (hl : RtL cfg version ac h vs rs) (hne : rs ≠ []) (hv : 4 ≤ version) (h2 : rs.length < 256)

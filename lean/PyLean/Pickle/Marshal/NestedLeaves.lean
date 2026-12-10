@@ -16,7 +16,6 @@ theorem intBytes_ne (x : Int) (flag : Nat) : 1 ≤ (intBytes x flag).length := b
   unfold intBytes
   split <;> simp
 
-def intSpec (x : Int) : RSpec := ⟨intBytes x 0, fun _ => [.int x], fun b => .ref b, 0, 1⟩
 
 theorem intLeaf (cfg : Cfg) (version : Int) (x : Int) (hl : ((b15 x.natAbs).length : Int) ≤ size32Max) :
     LeafSpec cfg version (.int x) (intSpec x) where
