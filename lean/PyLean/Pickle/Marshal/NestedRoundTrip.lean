@@ -1,6 +1,7 @@
 import PyLean.Pickle.Marshal.NestedReader
 import PyLean.Pickle.Marshal.NestedCode
 import PyLean.Pickle.Marshal.NestedDict
+import PyLean.Pickle.Marshal.NestedSet
 
 /-!
 # Nested tuples and lists of atoms: `marshal.loads (marshal.dumps v)` has the shape of `v`
@@ -13,6 +14,10 @@ the children; `rt_closure` says that the heap the reader builds realizes the sam
 -/
 namespace PyLean.Pickle.Marshal
 open PyLean
+
+/-- The writer's configuration for the tree theorems: every object is uniquely referenced (so `w_ref` writes no
+`FLAG_REF`), and no audit hook acts (the nested audit events of a set's elements pass). -/
+def WGood (wcfg : WCfg) : Prop := (∀ x, wcfg.unique x = true) ∧ (∀ x v, wcfg.audit x v = .pass)
 
 
 theorem wRef_zero (cfg : WCfg) (h : Heap) (version : Int) (v : Val) (hu : cfg.unique v = true)
@@ -133,6 +138,9 @@ inductive Rt (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) : Val → RSpec 
   | dict (a : Nat) (ks vs : List Val) (rs : List RSpec) (hg : h.get a = .dict (pairsOf ks vs))
       (hl : RtL cfg version ac h vs rs) (hkl : ks.length = vs.length) (hat : ∀ k ∈ ks, AtomB k) (hnd : ks.Nodup)
       (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) : Rt cfg version ac h (.ref a) (dictSpec ks rs)
+  | setA (a : Nat) (xs : List Val) (hg : h.get a = .set xs) (hat : ∀ x ∈ xs, AtomB x)
+      (hsort : (xs.map aByte).Pairwise (· < ·)) (hn : (xs.length : Int) ≤ size32Max)
+      (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) : Rt cfg version ac h (.ref a) (setSpec xs)
   | tupS (a : Nat) (vs : List Val) (rs : List RSpec) (hg : h.get a = .tuple (vs.map some))
       (hl : RtL cfg version ac h vs rs) (hne : rs ≠ []) (hv : 4 ≤ version) (h2 : rs.length < 256)
       (h3 : rs.length ≤ cfg.maxSlots) : Rt cfg version ac h (.ref a) (tupleSSpec rs)
@@ -293,7 +301,7 @@ theorem RtL.length_eq {cfg : Cfg} {version : Int} {h : Heap} : ∀ {vs : List Va
   | _, _, .cons v r vs rs _ hl => by simp [RtL.length_eq hl]
 
 mutual
-theorem rt_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : ∀ x, wcfg.unique x = true) (cfg : Cfg) :
+theorem rt_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : WGood wcfg) (cfg : Cfg) :
     ∀ {v : Val} {r : RSpec}, Rt cfg version ac h v r → ∀ (fuel depth cstack : Nat), depth + r.hgt ≤ maxDepth →
       cstack + r.hgt ≤ wcfg.stack → 2 * r.hgt ≤ fuel →
       WritesOut (wObject wcfg h version ac (fuel + 1) depth cstack false (some v)) r.ser
@@ -305,7 +313,7 @@ theorem rt_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : ∀
     have hh := hs.hgt
     rw [hh] at hd hc hf
     obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 2 := ⟨fuel - 2, by omega⟩
-    refine wObject_node_writes wcfg h version ac (g + 2) depth cstack a (hu _)
+    refine wObject_node_writes wcfg h version ac (g + 2) depth cstack a (hu.1 _)
       (by show objInterned (h.get a) = false; rw [hg]; exact hs.noint) (by omega) (by omega) _ ?_
     exact hs.W wcfg h ac (g + 1) (depth + 1) (cstack + 1) a hg
   | _, _, .code a n1 n2 n3 n4 n5 n6 v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 hg hac hallow r1 r2 r3 r4 r5 r6 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 hnc, fuel, depth, cstack, hd, hc, hf => by
@@ -333,7 +341,7 @@ theorem rt_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : ∀
     have w9 := rt_writes wcfg h version ac hu cfg d9 g (depth + 1) (cstack + 1)
       (by have := hs c9 (by simp); omega) (by have := hs c9 (by simp); omega) (by have := hs c9 (by simp); omega)
     exact code_writes wcfg h version ac hac a n1 n2 n3 n4 n5 n6 v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 hg
-      (hu _) depth cstack g (by omega) (by omega) w0 w1 w2 w3 w4 w5 w6 w7 w8 w9
+      (hu.1 _) depth cstack g (by omega) (by omega) w0 w1 w2 w3 w4 w5 w6 w7 w8 w9
   | _, _, .dict a ks vs rs hg hl hkl hat hnd hs1 he1, fuel, depth, cstack, hd, hc, hf => by
     have hs := hgtSeq_ge rs
     simp only [dictSpec] at hd hc hf ⊢
@@ -341,13 +349,19 @@ theorem rt_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : ∀
     have hit := rtl2_writes wcfg h version ac hu cfg hl ks hkl hat g (depth + 1) (cstack + 1)
       (fun r hr => ⟨by have := hs r hr; omega, by have := hs r hr; omega, by have := hs r hr; omega⟩) (by omega) (by omega)
     have hnull := (wObject_atom_writes wcfg h version ac g (depth + 1) (cstack + 1) (by omega) (by omega) false none 48 rfl).out
-    refine wObject_node_writes wcfg h version ac (g + 2) depth cstack a (hu _) (by simp [isInternedStr, hg])
+    refine wObject_node_writes wcfg h version ac (g + 2) depth cstack a (hu.1 _) (by simp [isInternedStr, hg])
       (by omega) (by omega) _ ?_
     rw [wComplexObject]
     simp only [hg]
     have := (Writes.out (wByte_writes (123 + 0))).seq (hit.seq hnull)
     refine WritesOut.congr this ?_
     simp
+  | _, _, .setA a xs hg hat hsort hn hs1 he1, fuel, depth, cstack, hd, hc, hf => by
+    simp only [setSpec] at hd hc hf ⊢
+    obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 4 := ⟨fuel - 4, by omega⟩
+    refine wObject_node_writes wcfg h version ac (g + 4) depth cstack a (hu.1 _) (by simp [isInternedStr, hg])
+      (by omega) (by omega) _ ?_
+    exact set_node_writes wcfg h version ac a xs hg hat hu.2 hn hsort g (depth + 1) (cstack + 1) (by omega) (by omega)
   | _, _, .tupS a vs rs hg hl hne hv h2 h3, fuel, depth, cstack, hd, hc, hf => by
     have hs := hgtSeq_ge rs
     simp only [tupleSSpec] at hd hc hf ⊢
@@ -355,7 +369,7 @@ theorem rt_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : ∀
     have hlen : vs.length = rs.length := hl.length_eq
     have hit := rtl_writes wcfg h version ac hu cfg hl g (depth + 1) (cstack + 1)
       (fun r hr => ⟨by have := hs r hr; omega, by have := hs r hr; omega, by have := hs r hr; omega⟩)
-    refine wObject_node_writes wcfg h version ac (g + 2) depth cstack a (hu _) (by simp [isInternedStr, hg])
+    refine wObject_node_writes wcfg h version ac (g + 2) depth cstack a (hu.1 _) (by simp [isInternedStr, hg])
       (by omega) (by omega) _ ?_
     rw [wComplexObject]
     simp only [hg, hlen, List.length_map]
@@ -372,7 +386,7 @@ theorem rt_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : ∀
     have hlen : vs.length = rs.length := hl.length_eq
     have hit := rtl_writes wcfg h version ac hu cfg hl g (depth + 1) (cstack + 1)
       (fun r hr => ⟨by have := hs r hr; omega, by have := hs r hr; omega, by have := hs r hr; omega⟩)
-    refine wObject_node_writes wcfg h version ac (g + 2) depth cstack a (hu _) (by simp [isInternedStr, hg])
+    refine wObject_node_writes wcfg h version ac (g + 2) depth cstack a (hu.1 _) (by simp [isInternedStr, hg])
       (by omega) (by omega) _ ?_
     rw [wComplexObject]
     simp only [hg, hlen, List.length_map]
@@ -388,7 +402,7 @@ theorem rt_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : ∀
     have hlen : vs.length = rs.length := hl.length_eq
     have hit := rtl_writes wcfg h version ac hu cfg hl g (depth + 1) (cstack + 1)
       (fun r hr => ⟨by have := hs r hr; omega, by have := hs r hr; omega, by have := hs r hr; omega⟩)
-    refine wObject_node_writes wcfg h version ac (g + 2) depth cstack a (hu _) (by simp [isInternedStr, hg])
+    refine wObject_node_writes wcfg h version ac (g + 2) depth cstack a (hu.1 _) (by simp [isInternedStr, hg])
       (by omega) (by omega) _ ?_
     rw [wComplexObject]
     simp only [hg, hlen, List.length_map]
@@ -396,7 +410,7 @@ theorem rt_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : ∀
     refine WritesOut.congr this ?_
     simp
 
-theorem rtl_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : ∀ x, wcfg.unique x = true) (cfg : Cfg) :
+theorem rtl_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : WGood wcfg) (cfg : Cfg) :
     ∀ {vs : List Val} {rs : List RSpec}, RtL cfg version ac h vs rs → ∀ (fuel depth cstack : Nat),
       (∀ r ∈ rs, depth + r.hgt ≤ maxDepth ∧ cstack + r.hgt ≤ wcfg.stack ∧ 2 * r.hgt ≤ fuel) →
       WritesOut ((vs.map some).forM fun x => wObject wcfg h version ac (fuel + 1) depth cstack false x) (sersAll rs)
@@ -410,7 +424,7 @@ theorem rtl_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : �
     refine WritesOut.congr (m := (do (wObject wcfg h version ac (fuel + 1) depth cstack false (some v)); (vs.map some).forM _)) this ?_
     simp [sersAll]
 
-theorem rtl2_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : ∀ x, wcfg.unique x = true) (cfg : Cfg) :
+theorem rtl2_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : WGood wcfg) (cfg : Cfg) :
     ∀ {vs : List Val} {rs : List RSpec}, RtL cfg version ac h vs rs → ∀ (ks : List Val), ks.length = vs.length →
       (∀ k ∈ ks, AtomB k) → ∀ (fuel depth cstack : Nat),
       (∀ r ∈ rs, depth + r.hgt ≤ maxDepth ∧ cstack + r.hgt ≤ wcfg.stack ∧ 2 * r.hgt ≤ fuel) →
@@ -444,6 +458,7 @@ theorem rt_ok (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
     ∀ {v : Val} {r : RSpec}, Rt cfg version ac h v r → r.ok cfg
   | _, _, .atom v hv => atomSpec_ok cfg v hv
   | _, _, .leaf a o sp hg hs => hs.R
+  | _, _, .setA a xs hg hat hsort hn hs1 he1 => setSpec_ok cfg hs1 he1 xs hat hsort hn
   | _, _, .dict a ks vs rs hg hl hkl hat hnd hs1 he1 =>
     dictSpec_ok cfg hs1 he1 ks rs (by rw [hkl]; exact hl.length_eq) hat hnd (rtl_ok cfg version ac h hl)
   | _, _, .code a n1 n2 n3 n4 n5 n6 v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 hg hac hallow r1 r2 r3 r4 r5 r6 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 hnc =>
@@ -481,6 +496,10 @@ theorem rt_wf (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
     ∀ {v : Val} {r : RSpec}, Rt cfg version ac h v r → r.wf
   | _, _, .atom v hv => by simp [RSpec.wf, atomSpec]
   | _, _, .leaf a o sp hg hs => hs.wf
+  | _, _, .setA a xs hg hat hsort hn hs1 he1 => by
+    have l4 : (longLE (xs.length : Int)).length = 4 := rfl
+    simp only [RSpec.wf, setSpec, List.length_cons, List.length_append, List.length_map, l4]
+    omega
   | _, _, .dict a ks vs rs hg hl hkl hat hnd hs1 he1 => by
     have := needSeq_le rs (rtl_wf cfg version ac h hl)
     have hp := pairSer_length ks rs (by rw [hkl]; exact hl.length_eq)
@@ -563,6 +582,11 @@ theorem rt_closure (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
     exact Rt.dict pre.length ks _ rs (by
       have := heap_get_pre pre (layAll rs (pre.length + 1)) (Obj.dict (pairsOf ks (rootsAll rs (pre.length + 1)))) post
       simpa [List.append_assoc] using this) ih (by rw [rootsAll_length]; exact hkl.trans hl.length_eq) hat hnd hs1 he1
+  | _, _, .setA a xs hg hat hsort hn hs1 he1, pre, post => by
+    have e : pre ++ (setSpec xs).lay pre.length ++ post = pre ++ ([Obj.set xs] ++ post) := by simp [setSpec]
+    show Rt cfg version ac (pre ++ (setSpec xs).lay pre.length ++ post) (Val.ref pre.length) (setSpec xs)
+    rw [e]
+    exact Rt.setA pre.length xs (by simpa using heap_get_pre pre [] (Obj.set xs) post) hat hsort hn hs1 he1
   | _, _, .tupS a vs rs hg hl hne hv h2 h3, pre, post => by
     have ih := rtl_closure cfg version ac h hl (pre ++ [Obj.tuple ((rootsAll rs (pre.length + 1)).map some)]) post
     have e : pre ++ (tupleSSpec rs).lay pre.length ++ post =
@@ -623,7 +647,7 @@ theorem rtl_closure (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
 end
 
 theorem roundtrip_nested (wcfg : WCfg) (cfg : Cfg) (h : Heap) (version : Int) (ac : Bool) (v : Val) (r : RSpec)
-    (hu : ∀ x, wcfg.unique x = true) (hrt : Rt cfg version ac h v r) (hst : r.hgt ≤ wcfg.stack)
+    (hu : WGood wcfg) (hrt : Rt cfg version ac h v r) (hst : r.hgt ≤ wcfg.stack)
     (hdep : r.hgt ≤ maxDepth) :
     dumpsCore wcfg h v version ac = .ok r.ser ∧ loads cfg r.ser = .ok (r.root 0, r.lay 0) := by
   have hwf := rt_wf cfg version ac h hrt
@@ -662,7 +686,7 @@ theorem roundtrip_code (wcfg : WCfg) (cfg : Cfg) (h : Heap) (version : Int) (ac 
     (d9 : Rt cfg version ac h v9 c9)
     (hnc : ∀ (H : Heap), cfg.newCode (H ++ layAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] H.length)
       (codeFieldsOf n1 n2 n3 n4 n5 n6 (rootsAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] H.length)) = .ok ())
-    (hu : ∀ x, wcfg.unique x = true)
+    (hu : WGood wcfg)
     (hst : hgtSeq [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] + 1 ≤ wcfg.stack)
     (hdep : hgtSeq [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] + 1 ≤ maxDepth) :
     dumpsCore wcfg h (.ref a) version ac = .ok (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).ser ∧
@@ -692,7 +716,7 @@ theorem roundtrip_code (wcfg : WCfg) (cfg : Cfg) (h : Heap) (version : Int) (ac 
       (by have := hs c8 (by simp); simp [maxDepth] at hdep ⊢; omega) (by have := hs c8 (by simp); omega) (by have := hs c8 (by simp); omega)
     have w9 := rt_writes wcfg h version ac hu cfg d9 (3 * wcfg.stack + 3) (0 + 1) (0 + 1)
       (by have := hs c9 (by simp); simp [maxDepth] at hdep ⊢; omega) (by have := hs c9 (by simp); omega) (by have := hs c9 (by simp); omega)
-    have K := code_writes wcfg h version ac hac a n1 n2 n3 n4 n5 n6 v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 hg (hu _) 0 0 (3 * wcfg.stack + 3)
+    have K := code_writes wcfg h version ac hac a n1 n2 n3 n4 n5 n6 v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 hg (hu.1 _) 0 0 (3 * wcfg.stack + 3)
       (by simp [maxDepth]) (by omega) w0 w1 w2 w3 w4 w5 w6 w7 w8 w9
     unfold dumpsCore dumpsFuel
     obtain ⟨t, ht, hout⟩ := K { table := if version ≥ 3 then some [] else none }
@@ -739,7 +763,7 @@ atoms (`Rt`). The reader specification `r.ok` holds from any state, with the fue
 def NestedRoundTrips : Prop :=
   (∀ (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) (v : Val) (r : RSpec), Rt cfg version ac h v r → r.ok cfg) ∧
   (∀ (wcfg : WCfg) (cfg : Cfg) (h : Heap) (version : Int) (ac : Bool) (v : Val) (r : RSpec),
-    (∀ x, wcfg.unique x = true) → Rt cfg version ac h v r → r.hgt ≤ wcfg.stack → r.hgt ≤ maxDepth →
+    WGood wcfg → Rt cfg version ac h v r → r.hgt ≤ wcfg.stack → r.hgt ≤ maxDepth →
     dumpsCore wcfg h v version ac = .ok r.ser ∧ loads cfg r.ser = .ok (r.root 0, r.lay 0) ∧
       Rt cfg version ac (r.lay 0) (r.root 0) r)
 
@@ -766,7 +790,7 @@ def CodeRoundTrip : Prop :=
     Rt cfg version ac h v0 c0 → Rt cfg version ac h v1 c1 → Rt cfg version ac h v2 c2 → Rt cfg version ac h v3 c3 → Rt cfg version ac h v4 c4 → Rt cfg version ac h v5 c5 → Rt cfg version ac h v6 c6 → Rt cfg version ac h v7 c7 → Rt cfg version ac h v8 c8 → Rt cfg version ac h v9 c9 →
     (∀ (H : Heap), cfg.newCode (H ++ layAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] H.length)
       (codeFieldsOf n1 n2 n3 n4 n5 n6 (rootsAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] H.length)) = .ok ()) →
-    (∀ x, wcfg.unique x = true) → hgtSeq [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] + 1 ≤ wcfg.stack → hgtSeq [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] + 1 ≤ maxDepth →
+    WGood wcfg → hgtSeq [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] + 1 ≤ wcfg.stack → hgtSeq [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] + 1 ≤ maxDepth →
     dumpsCore wcfg h (.ref a) version ac = .ok (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).ser ∧
     loads cfg (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).ser =
       .ok ((codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).root 0, (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).lay 0)
