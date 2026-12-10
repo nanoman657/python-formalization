@@ -19,8 +19,9 @@ and the `items` tuple hold it (:681-735).
 
 The C stack is modelled by `cstack`, the number of nested `w_object` frames, counted
 across the nested writers that a set's sort keys start (:691); past `WCfg.stack` frames
-CPython overflows its stack, the exception `segfault`. Audit hooks, `MemoryError`, sets
-that change size during the walk and buffer objects other than `bytearray` are out of scope.
+CPython overflows its stack, the exception `segfault`. `MemoryError` and buffer objects other than
+`bytearray` are out of scope. The audit hook is `WCfg.audit` (`AuditRes`); a set that changes size during the
+walk is the hook's `resizeSet`.
 -/
 
 namespace PyLean.Pickle.Marshal
@@ -39,11 +40,27 @@ inductive WErr where
   | py (e : PyExc)
   deriving Repr, DecidableEq, Inhabited
 
+/-- What an audit hook does on the event `marshal.dumps` (`PySys_Audit("marshal.dumps", "Oi", x, version)`,
+marshal.c:1933), which runs once at the start of every `_PyMarshal_WriteObjectToString`, the outermost call and
+the one a set's sort keys start for each element (:691):
+* `pass`: it returns;
+* `raise e`: it raises `e`. The outermost call returns `NULL` with `e` set, which `marshal.dumps` raises; a
+  nested call returns `NULL`, which the set branch turns into `WFERR_UNMARSHALLABLE` (:697-700), so `e` is lost;
+* `resizeSet`: it adds or removes an element of the set being walked, so the set branch ends in
+  `WFERR_SET_CHANGED_SIZE` (:704-715) unless an error comes first. Where no set is being walked it has no effect. -/
+inductive AuditRes where
+  | pass
+  | raise (e : PyExc)
+  | resizeSet
+  deriving Repr, DecidableEq, Inhabited
+
 structure WCfg where
   /-- `_PyObject_IsUniquelyReferenced(v)` when the walk first meets `v`. -/
   unique : Val → Bool
   /-- Nested `w_object` frames the C stack holds. -/
   stack : Nat
+  /-- The audit hook, per object and version. No hook is installed by default. -/
+  audit : Val → Int → AuditRes := fun _ _ => .pass
 
 structure WSt where
   /-- The bytes written so far. -/
@@ -354,12 +371,19 @@ def wComplexObject (cfg : WCfg) (h : Heap) (version : Int) (allowCode : Bool) :
       -- the sort keys: `_PyMarshal_WriteObjectToString(value, ...)` in a new writer
       let mut items : List (List Nat × Nat × Val) := []
       let mut i := 0
+      let mut changed := false
       for x in xs do
+        -- the audit event of the nested `_PyMarshal_WriteObjectToString` (:1933)
+        match cfg.audit x version with
+        | .raise _ => wErr .unmarshallable
+        | .resizeSet => changed := true
+        | .pass => pure ()
         match ← liftExcept (writeString cfg h version allowCode fuel cstack x) with
         | none => wErr .unmarshallable
         | some dump =>
           items := items ++ [(dump, i, x)]
           i := i + 1
+      if changed then wErr .setChangedSize
       for (_, _, x) in sortKeys items do
         wObject cfg h version allowCode fuel depth cstack true (some x)
     | .code c =>
@@ -431,10 +455,18 @@ def dumpsFuel (cfg : WCfg) : Nat := 3 * cfg.stack + 6
 
 /-- `marshal.dumps(value, version, allow_code=...)` (`marshal_dumps_impl`, marshal.c:2112-2117,
 and `_PyMarshal_WriteObjectToString`, :1929-1983). -/
-def dumps (cfg : WCfg) (h : Heap) (v : Val) (version : Int) (allowCode : Bool) : Py (List Nat) :=
+def dumpsCore (cfg : WCfg) (h : Heap) (v : Val) (version : Int) (allowCode : Bool) : Py (List Nat) :=
   let init : WSt := { table := if version ≥ 3 then some [] else none }
   match (wObject cfg h version allowCode (dumpsFuel cfg) 0 0 false (some v)).run init with
   | .ok (_, s) => .ok s.out
   | .error e => .error e.toPy
+
+/-- `_PyMarshal_WriteObjectToString` with its audit event (marshal.c:1933): a hook that raises ends the call
+with that exception; otherwise the walk. `dumpsCore` is the walk alone, which is `marshal.dumps` when no hook
+is installed. -/
+def dumps (cfg : WCfg) (h : Heap) (v : Val) (version : Int) (allowCode : Bool) : Py (List Nat) :=
+  match cfg.audit v version with
+  | .raise e => .error e
+  | _ => dumpsCore cfg h v version allowCode
 
 end PyLean.Pickle.Marshal

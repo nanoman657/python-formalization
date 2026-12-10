@@ -869,6 +869,8 @@ marshal-read-entry	proven	Python/marshal.c	PyMarshal_ReadObjectFromString
 marshal-write-entry	proven	Python/marshal.c	PyMarshal_WriteObjectToString
 marshal-dumps-outcomes	proven	Python/marshal.c	_PyMarshal_WriteObjectToString,marshal_dumps_impl
 marshal-dtoa-bigint-digits	proven	Python/dtoa.c	
+marshal-audit-hook	proven	Python/marshal.c	_PyMarshal_WriteObjectToString,w_complex_object
+marshal-read-entry-never-disallowed	proven	Python/marshal.c	PyMarshal_ReadObjectFromString,r_object,read_object
 marshal-read-entry-allow-code	proven	Python/marshal.c	PyMarshal_ReadObjectFromString,r_object,read_object
 marshal-r-object-codes	proven	Python/marshal.c	r_object
 marshal-w-complex-types	proven	Python/marshal.c	w_complex_object,w_object,_PyMarshal_WriteObjectToString,w_string,w_pstring,w_short_pstring,w_float_bin,w_ref

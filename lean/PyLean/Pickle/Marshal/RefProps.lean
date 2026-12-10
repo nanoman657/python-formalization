@@ -40,7 +40,7 @@ theorem wPyLongDigits_err (x : Int) (hx : x ≠ 0) (hl : size32Max < ((b15 x.nat
 `108 + flag` (`'l'`, with the flag bit), then the count and the base-`2 ^ 15` digits. Zero is
 the count `0` and no digits. A count past `SIZE32_MAX` shorts (`|x| ≥ 2 ^ (15 * (2 ^ 31))`
 roughly; no such int fits in memory) is `WFERR_UNMARSHALLABLE`.
-And through `dumps`: for an int object outside the 32-bit range, the first byte of `marshal.dumps`
+And through `dumpsCore`: for an int object outside the 32-bit range, the first byte of `marshal.dumps`
 is `0xec` exactly when `w_ref` set the flag, that is, from version 3 on when the object is not
 uniquely referenced, and `0x6c` otherwise. -/
 def WPyLongBytes : Prop :=
@@ -54,7 +54,7 @@ def WPyLongBytes : Prop :=
   (∀ (wcfg : WCfg) (h : Heap) (a : Nat) (x : Int) (version : Int) (allowCode : Bool),
     h.get a = .int x → 1 ≤ wcfg.stack → (x < -(2 ^ 31) ∨ 2 ^ 31 ≤ x) →
     ((b15 x.natAbs).length : Int) ≤ size32Max →
-    dumps wcfg h (.ref a) version allowCode =
+    dumpsCore wcfg h (.ref a) version allowCode =
       .ok ((if 3 ≤ version ∧ wcfg.unique (.ref a) = false then 236 else 108) :: longPayload x))
 
 theorem wRef_int_flag (cfg : WCfg) (h : Heap) (a : Nat) (x : Int) (hx : h.get a = .int x)
@@ -114,7 +114,7 @@ theorem wPyLongBytes_proven : WPyLongBytes := by
     obtain ⟨t, hr, ht⟩ := wRef_int_flag wcfg h a x hx version
     have hc : ¬ (0 + 1 > wcfg.stack) := by omega
     have hd : ¬ (0 + 1 > maxDepth) := by simp [maxDepth]
-    unfold dumps dumpsFuel
+    unfold dumpsCore dumpsFuel
     rw [show 3 * wcfg.stack + 6 = (3 * wcfg.stack + 4) + 1 + 1 by omega, wObject]
     simp only [StateT.run_bind, hc, hd, ite_false]
     rw [hr]
@@ -277,7 +277,7 @@ theorem wRefTwice_proven : WRefTwice := by
     rw [wbind_run, second]
     rfl
 
-/-- **`w_init_refs` creates the reference table only from version 3 on, and `dumps` starts from it.**
+/-- **`w_init_refs` creates the reference table only from version 3 on, and `dumpsCore` starts from it.**
 `initW version` (the model of `w_init_refs`, marshal.c:786-798) is an empty output and a table
 that exists exactly when `version >= 3`. `marshal.dumps` runs the walk from that state. Observable
 effects: below version 3, `w_ref` never writes a `TYPE_REF` or sets `FLAG_REF`, for any object
@@ -289,7 +289,7 @@ def WInitRefs : Prop :=
   (∀ version : Int, (initW version).out = [] ∧
       (initW version).table = (if version ≥ 3 then some [] else none)) ∧
   (∀ (cfg : WCfg) (h : Heap) (v : Val) (version : Int) (ac : Bool),
-      dumps cfg h v version ac =
+      dumpsCore cfg h v version ac =
         match (wObject cfg h version ac (dumpsFuel cfg) 0 0 false (some v)).run (initW version) with
         | .ok (_, s) => .ok s.out
         | .error e => .error e.toPy) ∧

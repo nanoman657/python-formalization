@@ -35,7 +35,7 @@ def nest (n : Nat) : Heap := (List.range n).map fun i => Obj.frozenset [.ref (i 
 theorem nest_get (n i : Nat) (hi : i < n) : (nest n).get i = .frozenset [.ref (i + 1)] := by
   simp [nest, Heap.get, List.getD, hi]
 
-theorem overflow (cfg : WCfg) (n : Nat) (version : Int) (ac : Bool) :
+theorem overflow (cfg : WCfg) (hno : cfg.audit = fun _ _ => .pass) (n : Nat) (version : Int) (ac : Bool) :
     ∀ k c i fuel sh, cfg.stack = c + k → i + k < n → 3 * k + 1 ≤ fuel →
     (wObject cfg (nest n) version ac fuel 0 c sh (some (.ref i))).run (initW version)
       = .error (.py (segfault "C stack overflow in w_object")) := by
@@ -66,18 +66,18 @@ theorem overflow (cfg : WCfg) (n : Nat) (version : Int) (ac : Bool) :
       simp only [show ({ table := if version ≥ 3 then some [] else none } : WSt) = initW version from rfl]
       rw [hw]
     simp only [hg, StateT.run_bind]
-    simp only [List.forIn_cons, List.forIn_nil, hws, liftExcept]
+    simp only [List.forIn_cons, List.forIn_nil, hws, liftExcept, hno]
     rfl
 
 
 /-- **`marshal.dumps` cannot crash once the C stack is deep enough.** The depth limit of 2000
 (`MAX_MARSHAL_STACK_DEPTH`, :54 outside Windows and WASI) exists so that some fixed C stack suffices: there is an `N`
-such that, with room for `N` nested `w_object` frames, `dumps` of any value with any version
+such that, with room for `N` nested `w_object` frames, `dumpsCore` of any value with any version
 raises (`ValueError: object too deeply nested to marshal`) instead of overflowing the stack.
 Source: invariant (no crash), and the purpose of the depth check. -/
 def MarshalDumpsStackSafe : Prop :=
   ∃ N : Nat, ∀ cfg : WCfg, N ≤ cfg.stack → ∀ (h : Heap) (v : Val) (version : Int) (ac : Bool)
-    (msg : String), dumps cfg h v version ac ≠ .error (segfault msg)
+    (msg : String), dumpsCore cfg h v version ac ≠ .error (segfault msg)
 
 /-- Refuted: whatever `N`, `N + 1` nested one-element frozensets overflow a stack of `N`
 frames, with every version and either `allow_code`. -/
@@ -85,9 +85,9 @@ theorem marshalDumpsStackSafe_refuted : ¬ MarshalDumpsStackSafe := by
   rintro ⟨N, hN⟩
   let cfg : WCfg := { unique := fun _ => false, stack := N }
   apply hN cfg (Nat.le_refl _) (nest (N + 1)) (.ref 0) 3 false "C stack overflow in w_object"
-  have := overflow cfg (N + 1) 3 false N 0 0 (dumpsFuel cfg) false (by simp [cfg]) (by omega)
+  have := overflow cfg rfl (N + 1) 3 false N 0 0 (dumpsFuel cfg) false (by simp [cfg]) (by omega)
     (by simp [dumpsFuel, cfg])
-  unfold dumps
+  unfold dumpsCore
   dsimp only
   rw [show ({ table := if (3 : Int) ≥ 3 then some [] else none } : WSt) = initW 3 from rfl, this]
   rfl

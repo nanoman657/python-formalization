@@ -2,7 +2,7 @@ import PyLean.Pickle.Marshal.RefProps
 import PyLean.Pickle.Marshal.Pieces
 
 /-!
-# `marshal`: the C entry points and what `read_object` and `dumps` report
+# `marshal`: the C entry points and what `read_object` and `dumpsCore` report
 
 * `PyMarshal_ReadObjectFromString` (Python/marshal.c:1907-1925) and `PyMarshal_WriteObjectToString`
   (:1986-1990): the C API calls. They are `marshal.loads` and `marshal.dumps` with `allow_code`
@@ -30,7 +30,7 @@ def pyMarshalReadObjectFromString (cfg : Cfg) (data : List Nat) : Py (Val × Hea
 /-- `PyMarshal_WriteObjectToString(x, version)`: `_PyMarshal_WriteObjectToString(x, version, 1)`. -/
 def pyMarshalWriteObjectToString (cfg : WCfg) (h : Heap) (v : Val) (version : Int) :
     Py (List Nat) :=
-  dumps cfg h v version true
+  dumpsCore cfg h v version true
 
 /-! ## The head of `r_object` -/
 
@@ -159,7 +159,7 @@ theorem readEntryPoint_proven : ReadEntryPoint :=
      loads_code_disallowed cfg hc 227 rest (Or.inr rfl)⟩,
    fun cfg => ⟨rfl, rfl⟩⟩
 
-/-! ## `dumps` of one object -/
+/-! ## `dumpsCore` of one object -/
 
 theorem wRef_init_any (cfg : WCfg) (h : Heap) (v : Val) (version : Int) :
     ∃ (f : Nat) (t : WSt), (f = 0 ∨ f = 128) ∧
@@ -192,12 +192,12 @@ theorem dumps_obj_ok (wcfg : WCfg) (h : Heap) (a : Nat) (version : Int) (ac : Bo
     (hw : ∀ f, (f = 0 ∨ f = 128) →
       Writes (wComplexObject wcfg h version ac (3 * wcfg.stack + 4 + 1) (0 + 1) (0 + 1) false (.ref a) f)
         (bs f)) :
-    dumps wcfg h (.ref a) version ac =
+    dumpsCore wcfg h (.ref a) version ac =
       .ok (bs (if 3 ≤ version ∧ wcfg.unique (.ref a) = false then 128 else 0)) := by
   have hc : ¬ (0 + 1 > wcfg.stack) := by omega
   have hd : ¬ (0 + 1 > maxDepth) := by simp [maxDepth]
   obtain ⟨t, hr, ht⟩ := wRef_plain wcfg h a version hi hm
-  unfold dumps dumpsFuel
+  unfold dumpsCore dumpsFuel
   rw [show 3 * wcfg.stack + 6 = (3 * wcfg.stack + 4) + 1 + 1 by omega, wObject]
   simp only [StateT.run_bind, hc, hd, ite_false]
   rw [hr]
@@ -211,11 +211,11 @@ theorem dumps_obj_err (wcfg : WCfg) (h : Heap) (a : Nat) (version : Int) (ac : B
     (hw : ∀ f, (f = 0 ∨ f = 128) → ∀ s : WSt,
       (wComplexObject wcfg h version ac (3 * wcfg.stack + 4 + 1) (0 + 1) (0 + 1) false (.ref a) f).run s =
         .error e) :
-    dumps wcfg h (.ref a) version ac = .error e.toPy := by
+    dumpsCore wcfg h (.ref a) version ac = .error e.toPy := by
   have hc : ¬ (0 + 1 > wcfg.stack) := by omega
   have hd : ¬ (0 + 1 > maxDepth) := by simp [maxDepth]
   obtain ⟨f, t, hf, hr, ht⟩ := wRef_init_any wcfg h (.ref a) version
-  unfold dumps dumpsFuel
+  unfold dumpsCore dumpsFuel
   rw [show 3 * wcfg.stack + 6 = (3 * wcfg.stack + 4) + 1 + 1 by omega, wObject]
   simp only [StateT.run_bind, hc, hd, ite_false]
   rw [hr]
@@ -225,17 +225,17 @@ theorem dumps_obj_err (wcfg : WCfg) (h : Heap) (a : Nat) (version : Int) (ac : B
 theorem dumps_atom (wcfg : WCfg) (h : Heap) (v : Val) (version : Int) (ac : Bool)
     (hst : 1 ≤ wcfg.stack) (c : Nat) (hv : v = .none ∧ c = 78 ∨ v = .stopIter ∧ c = 83 ∨
       v = .ellipsis ∧ c = 46 ∨ v = .false ∧ c = 70 ∨ v = .true ∧ c = 84) :
-    dumps wcfg h v version ac = .ok [c] := by
+    dumpsCore wcfg h v version ac = .ok [c] := by
   have hc : ¬ (0 + 1 > wcfg.stack) := by omega
   have hd : ¬ (0 + 1 > maxDepth) := by simp [maxDepth]
-  unfold dumps dumpsFuel
+  unfold dumpsCore dumpsFuel
   rw [show 3 * wcfg.stack + 6 = (3 * wcfg.stack + 5) + 1 by omega, wObject]
   simp only [StateT.run_bind, hc, hd, ite_false]
   rcases hv with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> rfl
 
 theorem dumps_other (wcfg : WCfg) (h : Heap) (a : Nat) (t : String) (hx : h.get a = .other t)
     (version : Int) (ac : Bool) (hst : 1 ≤ wcfg.stack) :
-    dumps wcfg h (.ref a) version ac = .error (.valueError "unmarshallable object") := by
+    dumpsCore wcfg h (.ref a) version ac = .error (.valueError "unmarshallable object") := by
   refine dumps_obj_err wcfg h a version ac hst .unmarshallable ?_
   intro f hf s
   rw [wComplexObject]
@@ -245,7 +245,7 @@ theorem dumps_other (wcfg : WCfg) (h : Heap) (a : Nat) (t : String) (hx : h.get 
 
 theorem dumps_code_disallowed (wcfg : WCfg) (h : Heap) (a : Nat) (c : CodeFields)
     (hx : h.get a = .code c) (version : Int) (hst : 1 ≤ wcfg.stack) :
-    dumps wcfg h (.ref a) version false = .error (.valueError "marshalling code objects is disallowed") := by
+    dumpsCore wcfg h (.ref a) version false = .error (.valueError "marshalling code objects is disallowed") := by
   refine dumps_obj_err wcfg h a version false hst .codeNotAllowed ?_
   intro f hf s
   rw [wComplexObject]
@@ -255,7 +255,7 @@ theorem dumps_code_disallowed (wcfg : WCfg) (h : Heap) (a : Nat) (c : CodeFields
 theorem dumps_bytes (wcfg : WCfg) (h : Heap) (a : Nat) (b : List Nat) (hx : h.get a = .bytes b)
     (hb : ∀ c ∈ b, c < 256) (hl : (b.length : Int) ≤ size32Max) (version : Int) (ac : Bool)
     (hst : 1 ≤ wcfg.stack) :
-    dumps wcfg h (.ref a) version ac =
+    dumpsCore wcfg h (.ref a) version ac =
       .ok ((115 + (if 3 ≤ version ∧ wcfg.unique (.ref a) = false then 128 else 0)) ::
         (longLE b.length ++ b)) := by
   refine dumps_obj_ok wcfg h a version ac hst (by simp [isInternedStr, hx]) (by simp [marksIncomplete, hx])
@@ -270,7 +270,7 @@ theorem dumps_bytes (wcfg : WCfg) (h : Heap) (a : Nat) (b : List Nat) (hx : h.ge
 
 theorem dumps_float (wcfg : WCfg) (h : Heap) (a : Nat) (x : Binary64.F64) (hx : h.get a = .float x)
     (version : Int) (hv : 1 < version) (ac : Bool) (hst : 1 ≤ wcfg.stack) :
-    dumps wcfg h (.ref a) version ac =
+    dumpsCore wcfg h (.ref a) version ac =
       .ok ((103 + (if 3 ≤ version ∧ wcfg.unique (.ref a) = false then 128 else 0)) :: leBytes8 x) := by
   refine dumps_obj_ok wcfg h a version ac hst (by simp [isInternedStr, hx]) (by simp [marksIncomplete, hx])
     (fun f => (103 + f) :: leBytes8 x) ?_
@@ -360,12 +360,12 @@ theorem dumps_obj_ok_any (wcfg : WCfg) (h : Heap) (a : Nat) (version : Int) (ac 
     (hw : ∀ f, (f = 0 ∨ f = 128) →
       WritesOut (wComplexObject wcfg h version ac (3 * wcfg.stack + 4 + 1) (0 + 1) (0 + 1) false (.ref a) f)
         (bs f)) :
-    ∃ f, (f = 0 ∨ f = 128) ∧ dumps wcfg h (.ref a) version ac = .ok (bs f) := by
+    ∃ f, (f = 0 ∨ f = 128) ∧ dumpsCore wcfg h (.ref a) version ac = .ok (bs f) := by
   have hc : ¬ (0 + 1 > wcfg.stack) := by omega
   have hd : ¬ (0 + 1 > maxDepth) := by simp [maxDepth]
   obtain ⟨f, t, hf, hr, ht⟩ := wRef_init_any wcfg h (.ref a) version
   refine ⟨f, hf, ?_⟩
-  unfold dumps dumpsFuel
+  unfold dumpsCore dumpsFuel
   rw [show 3 * wcfg.stack + 6 = (3 * wcfg.stack + 4) + 1 + 1 by omega, wObject]
   simp only [StateT.run_bind, hc, hd, ite_false]
   rw [hr]
@@ -382,12 +382,12 @@ it allowed, a code object whose object fields are `None` is written as `TYPE_COD
 and two more `N`. -/
 def WriteEntryPoint : Prop :=
   (∀ (cfg : WCfg) (h : Heap) (v : Val) (version : Int),
-    pyMarshalWriteObjectToString cfg h v version = dumps cfg h v version true) ∧
+    pyMarshalWriteObjectToString cfg h v version = dumpsCore cfg h v version true) ∧
   (∀ (cfg : WCfg) (h : Heap) (a : Nat) (c : CodeFields) (version : Int), h.get a = .code c →
     2 ≤ cfg.stack → c.code = .none → c.consts = .none → c.names = .none →
     c.localsplusnames = .none → c.localspluskinds = .none → c.filename = .none → c.name = .none →
     c.qualname = .none → c.linetable = .none → c.exceptiontable = .none →
-    dumps cfg h (.ref a) version false =
+    dumpsCore cfg h (.ref a) version false =
       .error (.valueError "marshalling code objects is disallowed") ∧
     ∃ f, (f = 0 ∨ f = 128) ∧ pyMarshalWriteObjectToString cfg h (.ref a) version =
       .ok ((99 + f) :: (longLE c.argcount ++ (longLE c.posonlyargcount ++ (longLE c.kwonlyargcount ++
@@ -417,7 +417,7 @@ theorem writeEntryPoint_proven : WriteEntryPoint := by
   `allow_code=False`;
 * `NOMEMORY` is `MemoryError` (reached by the float formatter failing or by `w_reserve`, see the
   entries for those); `SET_CHANGED_SIZE` is `RuntimeError "set changed size during iteration"`,
-  which only a hook that runs during the set's nested `dumps` (the audit event) can cause, so no
+  which only a hook that runs during the set's nested `dumpsCore` (the audit event) can cause, so no
   walk of the model reaches it.
 And for values other than ints: `None`, `StopIteration`, `Ellipsis`, `False`, `True` are the one
 bytes `N`, `S`, `.`, `F`, `T` at every version, with no reference; a `bytes` object is `s` (with
@@ -431,25 +431,25 @@ def DumpsOutcomes : Prop :=
    WErr.noMemory.toPy = .named "MemoryError" "" ∧
    WErr.setChangedSize.toPy = .named "RuntimeError" "set changed size during iteration") ∧
   (∀ (wcfg : WCfg) (h : Heap) (a : Nat) (t : String), h.get a = .other t → ∀ (version : Int) (ac : Bool),
-    1 ≤ wcfg.stack → dumps wcfg h (.ref a) version ac = .error (.valueError "unmarshallable object")) ∧
+    1 ≤ wcfg.stack → dumpsCore wcfg h (.ref a) version ac = .error (.valueError "unmarshallable object")) ∧
   (∀ (cfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (fuel depth cstack : Nat) (sh : Bool)
     (v : Option Val), maxDepth ≤ depth → cstack + 1 ≤ cfg.stack → ∀ s : WSt,
     (wObject cfg h version ac (fuel + 1) depth cstack sh v).run s = .error .nestedTooDeep) ∧
   (∀ (wcfg : WCfg) (h : Heap) (a : Nat) (c : CodeFields), h.get a = .code c → ∀ (version : Int),
-    1 ≤ wcfg.stack → dumps wcfg h (.ref a) version false =
+    1 ≤ wcfg.stack → dumpsCore wcfg h (.ref a) version false =
       .error (.valueError "marshalling code objects is disallowed")) ∧
   (∀ (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool), 1 ≤ wcfg.stack →
-    dumps wcfg h .none version ac = .ok [78] ∧ dumps wcfg h .stopIter version ac = .ok [83] ∧
-    dumps wcfg h .ellipsis version ac = .ok [46] ∧ dumps wcfg h .false version ac = .ok [70] ∧
-    dumps wcfg h .true version ac = .ok [84]) ∧
+    dumpsCore wcfg h .none version ac = .ok [78] ∧ dumpsCore wcfg h .stopIter version ac = .ok [83] ∧
+    dumpsCore wcfg h .ellipsis version ac = .ok [46] ∧ dumpsCore wcfg h .false version ac = .ok [70] ∧
+    dumpsCore wcfg h .true version ac = .ok [84]) ∧
   (∀ (wcfg : WCfg) (h : Heap) (a : Nat) (b : List Nat), h.get a = .bytes b → (∀ c ∈ b, c < 256) →
     (b.length : Int) ≤ size32Max → ∀ (version : Int) (ac : Bool), 1 ≤ wcfg.stack →
-    dumps wcfg h (.ref a) version ac =
+    dumpsCore wcfg h (.ref a) version ac =
       .ok ((115 + (if 3 ≤ version ∧ wcfg.unique (.ref a) = false then 128 else 0)) ::
         (longLE b.length ++ b))) ∧
   (∀ (wcfg : WCfg) (h : Heap) (a : Nat) (x : Binary64.F64), h.get a = .float x → ∀ (version : Int),
     1 < version → ∀ (ac : Bool), 1 ≤ wcfg.stack →
-    dumps wcfg h (.ref a) version ac =
+    dumpsCore wcfg h (.ref a) version ac =
       .ok ((103 + (if 3 ≤ version ∧ wcfg.unique (.ref a) = false then 128 else 0)) :: leBytes8 x))
 
 theorem dumpsOutcomes_proven : DumpsOutcomes := by

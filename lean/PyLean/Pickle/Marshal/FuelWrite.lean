@@ -47,6 +47,7 @@ theorem NoErr.guard' {σ ε α : Type} {bad : ε → Prop} (c : Prop) [Decidable
 theorem ne_unm : WErr.unmarshallable ≠ WErr.py .modelFuel := by intro h; cases h
 theorem ne_depth : WErr.nestedTooDeep ≠ WErr.py .modelFuel := by intro h; cases h
 theorem ne_code : WErr.codeNotAllowed ≠ WErr.py .modelFuel := by intro h; cases h
+theorem ne_set : WErr.setChangedSize ≠ WErr.py .modelFuel := by intro h; cases h
 theorem ne_seg (s : String) : WErr.py (segfault s) ≠ WErr.py .modelFuel := by intro h; cases h
 
 theorem NoErr.ite_cond {σ ε α : Type} {bad : ε → Prop} {c : Prop} [Decidable c]
@@ -99,10 +100,10 @@ macro "nf_w" : tactic => `(tactic| repeat' (first
   | with_reducible exact NoErr.get'
   | with_reducible exact NoErr.set' _
   | with_reducible exact NoErr.modify' _
-  | with_reducible exact NoErr.wErr' _ (by first | exact ne_unm | exact ne_depth | exact ne_code | exact ne_seg _)
-  | (with_reducible refine NoErr.throw' _ (by first | exact ne_unm | exact ne_depth | exact ne_code | exact ne_seg _))
-  | with_reducible exact NoErr.wErr_bind' _ (by first | exact ne_unm | exact ne_depth | exact ne_code | exact ne_seg _) _
-  | with_reducible exact NoErr.throw_bind' _ (by first | exact ne_unm | exact ne_depth | exact ne_code | exact ne_seg _) _
+  | with_reducible exact NoErr.wErr' _ (by first | exact ne_unm | exact ne_depth | exact ne_code | exact ne_set | exact ne_seg _)
+  | (with_reducible refine NoErr.throw' _ (by first | exact ne_unm | exact ne_depth | exact ne_code | exact ne_set | exact ne_seg _))
+  | with_reducible exact NoErr.wErr_bind' _ (by first | exact ne_unm | exact ne_depth | exact ne_code | exact ne_set | exact ne_seg _) _
+  | with_reducible exact NoErr.throw_bind' _ (by first | exact ne_unm | exact ne_depth | exact ne_code | exact ne_set | exact ne_seg _) _
   | with_reducible refine NoErr.ite_cond (fun _ => ?_) (fun _ => ?_)
   | with_reducible refine NoErr.dite' (fun _ => ?_) (fun _ => ?_)
   | with_reducible refine NoErr.bind' ?_ (fun _ => ?_)
@@ -216,8 +217,8 @@ value, version and `allow_code`, `marshal.dumps` in the model never ends in `mod
 outcome is bytes or one of the exceptions `WErr.toPy` lists (`ValueError`, `MemoryError`,
 `RuntimeError`) or the crash `segfault`. -/
 theorem dumps_noFuel (cfg : WCfg) (h : Heap) (v : Val) (version : Int) (ac : Bool) :
-    dumps cfg h v version ac ≠ .error .modelFuel := by
-  unfold dumps
+    dumpsCore cfg h v version ac ≠ .error .modelFuel := by
+  unfold dumpsCore
   intro hh
   generalize ({ table := if version ≥ 3 then some [] else none } : WSt) = init at hh
   dsimp only at hh
@@ -235,7 +236,7 @@ theorem dumps_noFuel (cfg : WCfg) (h : Heap) (v : Val) (version : Int) (ac : Boo
 
 
 /-- **The writer's fuel is enough.** With `cfg.stack` frames of C stack:
-* `dumps` (the entry point `marshal.dumps` and `_PyMarshal_WriteObjectToString`, fuel `dumpsFuel`) never
+* `dumpsCore` (the entry point `marshal.dumps` and `_PyMarshal_WriteObjectToString`, fuel `dumpsFuel`) never
   ends in `modelFuel`, for every heap, value, version and `allow_code`;
 * a `w_object` call that has `3 * (stack - cstack) + 1` units of fuel, at `cstack ≤ stack`, never does,
   from any writer state and whatever the depth and sharing flags;
@@ -249,7 +250,7 @@ The bound is the C-stack bound, not the depth limit: only the stack can stop a w
 about CPython; `segfault` remains a model outcome (the stack overflow). -/
 def DumpsFuelAdequate : Prop :=
   (∀ (cfg : WCfg) (h : Heap) (v : Val) (version : Int) (ac : Bool),
-      dumps cfg h v version ac ≠ .error .modelFuel) ∧
+      dumpsCore cfg h v version ac ≠ .error .modelFuel) ∧
   (∀ (cfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (n depth cstack : Nat) (sh : Bool)
       (v : Option Val), cstack ≤ cfg.stack → 3 * (cfg.stack - cstack) + 1 ≤ n →
       ∀ (s : WSt) (e : WErr), (wObject cfg h version ac n depth cstack sh v).run s = .error e →
@@ -271,5 +272,16 @@ theorem dumpsFuelAdequate_proven : DumpsFuelAdequate :=
      ((writer_noFuel cfg h version ac n).2.1 depth cstack sh v flag hc hn) s e hr,
    fun cfg h version ac n cstack x hc hn => (writer_noFuel cfg h version ac n).2.2 cstack x hc hn,
    fun x s e hr => floatStr_noFuel x s e hr⟩
+
+/-- With an audit hook: the event runs first, and a hook that raises ends the call with its exception, so the
+only way to `modelFuel` is a hook that raises it (the hook is an input; no CPython hook does). -/
+theorem dumps_noFuel_hook (cfg : WCfg) (hh : ∀ x v, cfg.audit x v ≠ .raise .modelFuel) (h : Heap) (v : Val)
+    (version : Int) (ac : Bool) : dumps cfg h v version ac ≠ .error .modelFuel := by
+  unfold dumps
+  split
+  · rename_i e he
+    intro h2; cases h2
+    exact hh v version he
+  · exact dumps_noFuel cfg h v version ac
 
 end PyLean.Pickle.Marshal

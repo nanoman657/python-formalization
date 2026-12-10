@@ -195,13 +195,13 @@ theorem dumps_float (cfg : WCfg) (h : Heap) (a : Nat) (x : F64)
     (hx : h.get a = .float x) (ps : List Binary64.Piece) (kk : Binary64.DtsType)
     (hp : Binary64.PyOS_double_to_string x 103 17 {} = some (ps, kk))
     (hb : ∀ c ∈ Binary64.render ps, c < 256) (hst : 1 ≤ cfg.stack) :
-    dumps cfg h (.ref a) 1 false =
+    dumpsCore cfg h (.ref a) 1 false =
       .ok (102 :: ((Binary64.render ps).length % 256 :: Binary64.render ps)) := by
   have hc : ¬ (0 + 1 > cfg.stack) := by omega
   have hd : ¬ (0 + 1 > maxDepth) := by simp [maxDepth]
   have hw := wComplexObject_float cfg h a x hx 1 (by decide) false
     (3 * cfg.stack + 4) (0 + 1) (0 + 1) false _ (wFloatStr_writes x ps kk hp hb)
-  unfold dumps dumpsFuel
+  unfold dumpsCore dumpsFuel
   rw [show 3 * cfg.stack + 6 = (3 * cfg.stack + 4) + 1 + 1 by omega]
   rw [wObject]
   simp only [StateT.run_bind, hc, hd, ite_false]

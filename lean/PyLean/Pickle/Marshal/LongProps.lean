@@ -1,7 +1,7 @@
 import PyLean.Pickle.Marshal.Write
 
 /-!
-# `marshal` ints: the writer's two long paths, and `dumps` then `loads`
+# `marshal` ints: the writer's two long paths, and `dumpsCore` then `loads`
 
 `w_PyLong` (Python/marshal.c:301-380) writes an int that does not fit 32 bits as `TYPE_LONG`: a
 signed count of base-`2 ^ 15` digits, then the digits. It has two paths, one from the C `long`
@@ -663,10 +663,10 @@ theorem wRef_int (cfg : WCfg) (h : Heap) (a : Nat) (x : Int) (hx : h.get a = .in
 theorem dumps_int (cfg : WCfg) (h : Heap) (a : Nat) (x : Int) (hx : h.get a = .int x)
     (version : Int) (allowCode : Bool) (hst : 1 ≤ cfg.stack)
     (hl : ((b15 x.natAbs).length : Int) ≤ size32Max) :
-    ∃ f : Bool, dumps cfg h (.ref a) version allowCode = .ok (intBytes x (if f then 128 else 0)) := by
+    ∃ f : Bool, dumpsCore cfg h (.ref a) version allowCode = .ok (intBytes x (if f then 128 else 0)) := by
   have hc : ¬ (0 + 1 > cfg.stack) := by omega
   have hd : ¬ (0 + 1 > maxDepth) := by simp [maxDepth]
-  unfold dumps dumpsFuel
+  unfold dumpsCore dumpsFuel
   rw [show 3 * cfg.stack + 6 = (3 * cfg.stack + 4) + 1 + 1 by omega]
   rw [wObject]
   simp only [StateT.run_bind, hc, hd, ite_false]
@@ -712,14 +712,14 @@ theorem marshalLongPathsAgree_proven : MarshalLongPathsAgree := by
 
 /-- **Every int survives `marshal.dumps` then `marshal.loads`.** For any int object `x` in any
 heap, any `version`, `allow_code`, writer uniqueness oracle and reader allocation cap, given a C
-stack with room for one `w_object` frame, `dumps` succeeds and `loads` of its output returns a
+stack with room for one `w_object` frame, `dumpsCore` succeeds and `loads` of its output returns a
 fresh int `x` (the only object in the new heap). Hypothesis on size (an implementation limit,
 not assumed away silently): `|x| < 2 ^ (15 * (2 ^ 31 - 1))`, the most base-`2 ^ 15` digits a
 `TYPE_LONG` count can hold; beyond it `w_PyLong` reports an unmarshallable object (:340-344). -/
 def MarshalIntRoundtrip : Prop :=
   ∀ (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (x : Int) (version : Int) (allowCode : Bool),
     h.get a = .int x → 1 ≤ wcfg.stack → x.natAbs < 2 ^ (15 * size32Max.toNat) →
-    ∃ b, dumps wcfg h (.ref a) version allowCode = .ok b ∧ loads cfg b = .ok (.ref 0, [.int x])
+    ∃ b, dumpsCore wcfg h (.ref a) version allowCode = .ok b ∧ loads cfg b = .ok (.ref 0, [.int x])
 
 theorem marshalIntRoundtrip_proven : MarshalIntRoundtrip := by
   intro wcfg cfg h a x version allowCode hx hst hbig

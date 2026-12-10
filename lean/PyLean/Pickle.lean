@@ -24,6 +24,8 @@ import PyLean.Pickle.Marshal.FuelWrite
 import PyLean.Pickle.Marshal.FuelRead
 import PyLean.Pickle.Marshal.Utf8Fuel
 import PyLean.Pickle.Marshal.CodeAllowed
+import PyLean.Pickle.Marshal.NoDisallowed
+import PyLean.Pickle.Marshal.AuditHook
 import PyLean.Pickle.Marshal.ReaderTypes
 import PyLean.Pickle.Marshal.WriterTypes
 import PyLean.Pickle.Marshal.WriterContainers
@@ -82,7 +84,7 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   RRefBehaviour rRefBehaviour_proven WReserve wReserve_proven ReaderFloatStr readerFloatStr_proven
   WriterFloatStr writerFloatStr_proven DtoaDigitsAscii dtoaDigitsAscii_proven WriterFloatStrBytes writerFloatStrBytes_proven SmallIntPathAscii smallIntPathAscii_proven ReadObjectOutcomes readObjectOutcomes_proven ReadEntryPoint
   readEntryPoint_proven WriteEntryPoint writeEntryPoint_proven DumpsOutcomes dumpsOutcomes_proven)
-open PyLean.Pickle.Marshal (WriterContainers writerContainers_proven WriterTypes writerTypes_proven CodeAllowedOnly codeAllowedOnly_proven RObjectTypeCodes rObjectTypeCodes_proven DumpsFuelAdequate dumpsFuelAdequate_proven LoadsFuelAdequate loadsFuelAdequate_proven
+open PyLean.Pickle.Marshal (AuditHookOutcomes auditHookOutcomes_proven NeverDisallowed neverDisallowed_proven WriterContainers writerContainers_proven WriterTypes writerTypes_proven CodeAllowedOnly codeAllowedOnly_proven RObjectTypeCodes rObjectTypeCodes_proven DumpsFuelAdequate dumpsFuelAdequate_proven LoadsFuelAdequate loadsFuelAdequate_proven
   StrtodFuel Utf8Fuel utf8Fuel_proven)
 open PyLean.Binary64 (DtoaBigDigits dtoaBigDigits_proven)
 
@@ -274,13 +276,25 @@ def entries : List Entry := [
     statement := "marshal.dumps raises ValueError 'unmarshallable object' for an object of an unsupported type, ValueError 'object too deeply nested to marshal' from depth 2000, ValueError 'marshalling code objects is disallowed' for a code object with allow_code=False, MemoryError for NOMEMORY and RuntimeError 'set changed size during iteration' for SET_CHANGED_SIZE; and None, StopIteration, Ellipsis, False and True are the single bytes N, S, ., F, T, a bytes object is 's' with the flag, its 32-bit length and its bytes, and a float from version 2 is 'g' with the flag and its eight bytes."
     source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:1929-1983, :2112-2117"
     status := .proven, prop := ``DumpsOutcomes, thm := some ``dumpsOutcomes_proven
-    notes := "dumpsFuel sufficiency (fuel enough for every input) is not claimed here: the statements are about objects the walk finishes in a few frames, or about one w_object step, so they do not depend on it; that proof belongs to another session. SET_CHANGED_SIZE is only reachable through an audit hook that mutates the set during the nested dumps event, which the model does not have, so no model walk produces it. The mapping and the unmarshallable, code and nesting errors are difftested by the dumps cases (the generator builds an object() inside a list, 1998-2001 nested lists, and nested frozensets)." },
+    notes := "dumpsFuel sufficiency (fuel enough for every input) is not claimed here: the statements are about objects the walk finishes in a few frames, or about one w_object step, so they do not depend on it; that proof belongs to another session. SET_CHANGED_SIZE is only reachable through an audit hook that mutates the set during the nested dumps event: WCfg.audit models that hook (marshal-audit-hook); with no hook installed no walk produces it. The mapping and the unmarshallable, code and nesting errors are difftested by the dumps cases (the generator builds an object() inside a list, 1998-2001 nested lists, and nested frozensets)." },
   { id := "marshal-dtoa-bigint-digits", pyFile := "Python/dtoa.c"
     pyFns := []
     statement := "On the multiple-precision path of _Py_dg_dtoa (dtoaBig), for every mode other than 0 and 3, so for mode 2 with 17 digits, every digit character is below 116: the quotient digit of quorem comes from the top limbs alone, with the dividend's limbs below 2**32 and the divisor's top limb at least 2**26 (dshift leaves four leading zero bits)."
     source := "invariant (dtoa returns digit strings); Python/dtoa.c:1141-1205, :1128-1135, :2543-2787"
     status := .proven, prop := ``DtoaBigDigits, thm := some ``dtoaBigDigits_proven
     notes := "Shrinks marshal-dtoa-digits-ascii: for 17 digits the floating-point quick path is not taken (ilim 17 is above Quick_max 14), so what remains open there is the small-integer path (smallIntDigits: be >= 0 and k <= 14), whose digit trunc(u / 10**k) is below 80 only if the log10 estimate k is at most one too large, a floating-point error argument. That d2b(u) has limbs below 2**32, the hypothesis on the starting bigint, is proven separately (PyLean.Binary64.limbs32_d2b). Not proven here: the assembly of the three paths into one statement about _Py_dg_dtoa (an attempt on the nested matches of _Py_dg_dtoa hit simp's step limit and was dropped). No pyFns are credited: the Python/dtoa.c rows belong to the Binary64 module." },
+  { id := "marshal-audit-hook", pyFile := "Python/marshal.c"
+    pyFns := ["_PyMarshal_WriteObjectToString", "w_complex_object"]
+    statement := "With an audit hook on the event marshal.dumps: a hook that raises on the outermost call ends marshal.dumps with that exception; a hook that raises on an element of a set being walked is replaced by ValueError 'unmarshallable object'; a hook that changes the size of the set being walked, with the element otherwise writable, ends in RuntimeError 'set changed size during iteration' (the only way to that error); a hook that does nothing gives the walk."
+    source := "Python/marshal.c:1929-1983 (PySys_Audit at :1933), :691-715; sys.audit, Doc/library/sys.rst"
+    status := .proven, prop := ``AuditHookOutcomes, thm := some ``auditHookOutcomes_proven
+    notes := "The hook is WCfg.audit (default: none installed, which is every difftest case). The two set statements are for a one-element set, for every element and hook; a hook that mutates an enclosing set is a model of the C path (dump == NULL then WFERR_UNMARSHALLABLE, and the changed flag then WFERR_SET_CHANGED_SIZE after the loop), not exercised against CPython, which would need a hook that mutates a set inside marshal.dumps. The walk's theorems (dumps_obj_ok, DumpsOutcomes, ...) are about dumpsCore, the walk with no hook installed; marshal-dumps-fuel covers both." },
+  { id := "marshal-read-entry-never-disallowed", pyFile := "Python/marshal.c"
+    pyFns := ["PyMarshal_ReadObjectFromString", "r_object", "read_object"]
+    statement := "For every input and every reader configuration whose code constructor does not itself raise it, PyMarshal_ReadObjectFromString never gives ValueError 'unmarshalling code objects is disallowed': it fixes allow_code = 1, and every other error r_object raises has another class or message."
+    source := "C API, Doc/c-api/marshal.rst; Python/marshal.c:1590, :1907-1925"
+    status := .proven, prop := ``NeverDisallowed, thm := some ``neverDisallowed_proven
+    notes := "Proven by walking rObject, readTuple, fillSlots, dictLoop, setLoop and codeField (NoDisallowed.lean, NoErr over the reader) with allow_code = 1: the guard at TYPE_CODE is dead, and the errors of the byte readers, the size checks, the reference list, the hash and compare helpers, the UTF-8 decoder and strtod are all other exceptions. The only assumption is the abstract Cfg.newCode (_PyCode_Validate, _PyCode_New), which models CPython functions that never raise that message. Together with marshal-read-entry-allow-code (the allow_code = 0 run is this run or that error) this is the all-input content of the C entry point." },
   { id := "marshal-read-entry-allow-code", pyFile := "Python/marshal.c"
     pyFns := ["PyMarshal_ReadObjectFromString", "r_object", "read_object"]
     statement := "For every input and reader configuration, marshal.loads(data, allow_code=False) either gives exactly what PyMarshal_ReadObjectFromString (allow_code=True) gives, or raises ValueError 'unmarshalling code objects is disallowed': the allow_code flag changes nothing else about what r_object reads."
@@ -289,10 +303,10 @@ def entries : List Entry := [
     notes := "Proved by walking both readers together (CodeAllowed.lean, relation Alt closed under the monad): the two runs are the same computation until TYPE_CODE, and the false run raises there. It does not say the allow_code=True run cannot raise that message: the abstract Cfg.newCode (_PyCode_Validate, _PyCode_New) is an input and could, in the model, return any error; CPython's does not. The statement replaces single examples (the lone byte c) as the all-input content of the C entry point." },
   { id := "marshal-r-object-codes", pyFile := "Python/marshal.c"
     pyFns := ["r_object"]
-    statement := "r_object: a code whose low seven bits are none of the thirty accepted type codes is ValueError 'bad marshal data (unknown type code)' for every following byte and every fuel; N, S, ., F, T with or without FLAG_REF read one byte, give None, StopIteration, Ellipsis, False, True and register nothing."
+    statement := "r_object: a code whose low seven bits are none of the thirty accepted type codes is ValueError 'bad marshal data (unknown type code)' for every following byte and every fuel; N, S, ., F, T with or without FLAG_REF read one byte, give None, StopIteration, Ellipsis, False, True and register nothing; TYPE_STRING with a 32-bit length reads one new bytes object with those bytes and registers it exactly when FLAG_REF is set."
     source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:1199-1783"
     status := .proven, prop := ``RObjectTypeCodes, thm := some ``rObjectTypeCodes_proven
-    notes := "Per-type content of r_object for the code table. The payloads of the other codes are covered by the family entries (marshal-reader-ints, -long64, -floats, -bytes, marshal-r-ref, the int round trip); containers, strings (z, Z, a, A, t, u), complex numbers and code objects have no all-input per-code statement yet." },
+    notes := "Per-type content of r_object for the code table. The payloads of the other codes are covered by the family entries (marshal-reader-ints, -long64, -floats, -bytes, marshal-r-ref, the int round trip); containers, strings (z, Z, a, A, t, u), floats, complex numbers and code objects have no all-input per-code statement yet." },
   { id := "marshal-w-complex-types", pyFile := "Python/marshal.c"
     pyFns := ["w_complex_object", "w_object", "_PyMarshal_WriteObjectToString", "w_string", "w_pstring", "w_short_pstring", "w_float_bin", "w_ref"]
     statement := "For every str (code points up to 0x10FFFF, lengths within SIZE32_MAX), bytearray and complex object, marshal.dumps writes: for a str, z or Z (ASCII under 256 characters from version 4; interned is Z), a or A (longer ASCII), t (interned, version 3 and up) or u, with FLAG_REF if w_ref asked for it, then a one-byte length and the ASCII, a 32-bit length and the ASCII, or the 32-bit length of the UTF-8 bytes and those; for a bytearray, s, the 32-bit length and the bytes; for a complex number from version 2, y and the two little-endian doubles."
