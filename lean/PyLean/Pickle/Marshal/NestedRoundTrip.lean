@@ -39,12 +39,34 @@ theorem wObject_node_writes (cfg : WCfg) (h : Heap) (version : Int) (ac : Bool) 
   simp only [bind, Except.bind]
   exact hw s
 
+def RSpec.wf (r : RSpec) : Prop := r.need ≤ 2 * r.ser.length ∧ 1 ≤ r.ser.length
+
+/-- Whether a heap object is an interned `str`. -/
+def objInterned : Obj → Bool
+  | .str _ i => i
+  | _ => false
+
+/-- What a leaf object of the heap (one `r_object` call, one `w_complex_object` call with no item) must provide
+to sit in a tree: the writer writes `sp.ser` for it with no `FLAG_REF`, the reader reads it back as one new heap
+object holding `o`, and it is not an interned `str` (whose `w_ref` takes the table path). -/
+structure LeafSpec (cfg : Cfg) (version : Int) (o : Obj) (sp : RSpec) : Prop where
+  W : ∀ (wcfg : WCfg) (h : Heap) (ac : Bool) (fuel depth cstack a : Nat), h.get a = o →
+    WritesOut (wComplexObject wcfg h version ac (fuel + 1) depth cstack false (.ref a) 0) sp.ser
+  R : sp.ok cfg
+  wf : sp.wf
+  hgt : sp.hgt = 1
+  lay : ∀ b, sp.lay b = [o]
+  root : ∀ b, sp.root b = .ref b
+  noint : objInterned o = false
+
 mutual
 /-- `Rt cfg version h v r`: in the heap `h`, the value `v` is a tree of atoms, tuples and lists whose bytes and
 reader specification are `r`, with every container within the sizes the writer (a 32-bit count, a byte count
 below version 4's 256) and the reader (`cfg.maxSlots`) allow. -/
 inductive Rt (cfg : Cfg) (version : Int) (h : Heap) : Val → RSpec → Prop
   | atom (v : Val) (hv : AtomB v) : Rt cfg version h v (atomSpec v)
+  | leaf (a : Nat) (o : Obj) (sp : RSpec) (hg : h.get a = o) (hs : LeafSpec cfg version o sp) :
+      Rt cfg version h (.ref a) sp
   | tupS (a : Nat) (vs : List Val) (rs : List RSpec) (hg : h.get a = .tuple (vs.map some))
       (hl : RtL cfg version h vs rs) (hne : rs ≠ []) (hv : 4 ≤ version) (h2 : rs.length < 256)
       (h3 : rs.length ≤ cfg.maxSlots) : Rt cfg version h (.ref a) (tupleSSpec rs)
@@ -75,6 +97,13 @@ theorem rt_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : ∀
     obtain ⟨b, hb, hn⟩ := hv
     exact (wObject_atom_writes wcfg h version ac fuel depth cstack (by simpa [atomSpec] using hd)
       (by simpa [atomSpec] using hc) false (some v) b hb).out.congr (by simp [atomSpec, aByte, hb])
+  | _, _, .leaf a o sp hg hs, fuel, depth, cstack, hd, hc, hf => by
+    have hh := hs.hgt
+    rw [hh] at hd hc hf
+    obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 2 := ⟨fuel - 2, by omega⟩
+    refine wObject_node_writes wcfg h version ac (g + 2) depth cstack a (hu _)
+      (by show objInterned (h.get a) = false; rw [hg]; exact hs.noint) (by omega) (by omega) _ ?_
+    exact hs.W wcfg h ac (g + 1) (depth + 1) (cstack + 1) a hg
   | _, _, .tupS a vs rs hg hl hne hv h2 h3, fuel, depth, cstack, hd, hc, hf => by
     have hs := hgtSeq_ge rs
     simp only [tupleSSpec] at hd hc hf ⊢
@@ -142,6 +171,7 @@ mutual
 theorem rt_ok (cfg : Cfg) (version : Int) (h : Heap) :
     ∀ {v : Val} {r : RSpec}, Rt cfg version h v r → r.ok cfg
   | _, _, .atom v hv => atomSpec_ok cfg v hv
+  | _, _, .leaf a o sp hg hs => hs.R
   | _, _, .tupS a vs rs hg hl hne hv h2 h3 => tupleSSpec_ok cfg rs (rtl_ok cfg version h hl) hne h2 h3
   | _, _, .tupL a vs rs hg hl hne hv hz h3 => tupleLSpec_ok cfg rs (rtl_ok cfg version h hl) hne hz h3
   | _, _, .lst a vs rs hg hl hz h3 => listSpec_ok cfg rs (rtl_ok cfg version h hl) hz h3
@@ -157,8 +187,6 @@ theorem rtl_ok (cfg : Cfg) (version : Int) (h : Heap) :
     · exact rtl_ok cfg version h hl q hq
 end
 
-def RSpec.wf (r : RSpec) : Prop := r.need ≤ 2 * r.ser.length ∧ 1 ≤ r.ser.length
-
 theorem needSeq_le (rs : List RSpec) (hw : ∀ r ∈ rs, r.wf) : needSeq rs ≤ 2 * (sersAll rs).length + 2 := by
   induction rs with
   | nil => simp [needSeq, sersAll]
@@ -173,6 +201,7 @@ mutual
 theorem rt_wf (cfg : Cfg) (version : Int) (h : Heap) :
     ∀ {v : Val} {r : RSpec}, Rt cfg version h v r → r.wf
   | _, _, .atom v hv => by simp [RSpec.wf, atomSpec]
+  | _, _, .leaf a o sp hg hs => hs.wf
   | _, _, .tupS a vs rs hg hl hne hv h2 h3 => by
     have := needSeq_le rs (rtl_wf cfg version h hl)
     simp only [RSpec.wf, tupleSSpec, List.length_cons]; omega
@@ -206,6 +235,10 @@ theorem rt_closure (cfg : Cfg) (version : Int) (h : Heap) :
       Rt cfg version (pre ++ r.lay pre.length ++ post) (r.root pre.length) r
   | _, _, .atom v hv, pre, post => by
     simpa [atomSpec] using (Rt.atom v hv : Rt cfg version (pre ++ [] ++ post) v (atomSpec v))
+  | _, _, .leaf a o sp hg hs, pre, post => by
+    have e : pre ++ sp.lay pre.length ++ post = pre ++ (o :: []) ++ post := by rw [hs.lay]
+    rw [e, hs.root]
+    exact Rt.leaf pre.length o sp (by simpa using heap_get_pre pre [] o post) hs
   | _, _, .tupS a vs rs hg hl hne hv h2 h3, pre, post => by
     have ih := rtl_closure cfg version h hl (pre ++ [Obj.tuple ((rootsAll rs (pre.length + 1)).map some)]) post
     have e : pre ++ (tupleSSpec rs).lay pre.length ++ post =
