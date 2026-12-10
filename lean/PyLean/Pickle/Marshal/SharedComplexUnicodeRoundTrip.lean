@@ -44,7 +44,7 @@ theorem sharedComplexRoundTrip_proven : SharedComplexRoundTrip := by
     refine ⟨by simp [hu], by simp [marksIncomplete, hg], ?_⟩
     exact complex_W wcfg h version ac a _ _ _ (by omega) (res a) (ims a) hg
   · refine sharedG_reads cfg (fun a => 249 :: (leBytes8 (res a) ++ leBytes8 (ims a))) (fun a => Obj.complex (res a) (ims a)) 0 as (by omega) hpos ?_ hn hm
-    intro a ha f _ st rest hs
+    intro a ha f _ st rest hs _
     exact complex_R cfg (res a) (ims a) f 1 (by simp [maxDepth]) st rest hs
 
 theorem uni_W (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (a fuel d c : Nat) (s : List Nat)
@@ -98,7 +98,7 @@ theorem sharedUnicodeRoundTrip_proven : SharedUnicodeRoundTrip := by
     refine ⟨by simp [hu, isInternedStr, hg], by simp [marksIncomplete, hg], ?_⟩
     exact uni_W wcfg h version ac a _ _ _ (ss a) hg hna hs hl
   · refine sharedG_reads cfg (fun a => 245 :: (longLE (utf8Bytes (ss a)).length ++ utf8Bytes (ss a))) (fun a => Obj.str (ss a) false) 0 as (by omega) hpos ?_ hn hm
-    intro a ha f _ st rest hs'
+    intro a ha f _ st rest hs' _
     obtain ⟨hg, hu, hna, hs, hl, hc⟩ := hall a ha
     exact uni_R cfg (ss a) hs hl hc f 1 (by simp [maxDepth]) st rest hs'
 

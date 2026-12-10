@@ -45,7 +45,7 @@ theorem sharedBytesRoundTrip_proven : SharedBytesRoundTrip := by
     refine ⟨by simp [hu], by simp [marksIncomplete, hg], ?_⟩
     exact bytes_W wcfg h version ac a _ _ _ (bs a) hg hb hl
   · refine sharedG_reads cfg (fun a => 243 :: (longLE (bs a).length ++ bs a)) (fun a => Obj.bytes (bs a)) 0 as (by omega) hpos ?_ hn hm
-    intro a ha f _ st rest hs
+    intro a ha f _ st rest hs _
     obtain ⟨hg, hu, hb, hl⟩ := hall a ha
     exact bytes_R cfg (bs a) hl f 1 (by simp [maxDepth]) st rest hs
 

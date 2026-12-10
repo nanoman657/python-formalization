@@ -73,7 +73,7 @@ theorem sharedListsRoundTrip_proven : SharedListsRoundTrip := by
     refine ⟨by simp [hu], by simp [marksIncomplete, hg], ?_⟩
     exact list_W wcfg h version ac a (3 * wcfg.stack + 1) _ _ (vss a) hg hat hl (by simp [maxDepth]) (by omega)
   · refine sharedG_reads cfg (fun a => 219 :: (longLE (vss a).length ++ (vss a).map aByte)) (fun a => Obj.list ((vss a).map some)) ((encG (fun a => 219 :: (longLE (vss a).length ++ (vss a).map aByte)) as []).length + 3) as (by omega) hpos ?_ hn hm
-    intro a ha f hf st rest hs
+    intro a ha f hf st rest hs _
     obtain ⟨hg, hu, hat, h3, hl⟩ := hall a ha
     have hle := encG_item_le (fun a => 219 :: (longLE (vss a).length ++ (vss a).map aByte)) as [] a ha (by simp)
     have hl5 : (219 :: (longLE (vss a).length ++ (vss a).map aByte)).length = 5 + (vss a).length := by
