@@ -30,7 +30,7 @@ theorem wRtM (cfg : Cfg) (ac : Bool) (hmax : 2 ≤ cfg.maxSlots) (hs1 : 2 ≤ cf
   have hby := bytesLeaf cfg 4 [120, 121] (by decide) (by simp [size32Max])
   have hA : ∀ v, AtomB v → (atomSpec v).ok cfg := fun v hv => atomSpec_ok cfg v hv
   have hsep : [KD.a .none, .s [97, 98], .i 100000, .b [120, 121], .a .true, .t [100001, 100002]].Pairwise KDsep := by
-    simp [KDsep, kn]
+    simp [KDsep, kn, fnum]
   refine Rt.dictM 0 [.a .none, .s [97, 98], .i 100000, .b [120, 121], .a .true, .t [100001, 100002]]
     [.none, .false, .ref 1, .none, .ref 2, .ellipsis, .ref 3, .true, .true, .stopIter, .ref 4, .none]
     [atomSpec .false, atomSpec .none, atomSpec .ellipsis, atomSpec .true, atomSpec .stopIter, atomSpec .none] (by rfl) ?_ (by rfl)
@@ -78,5 +78,43 @@ theorem mixedDict_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool) (hu : WGood wcfg
     loads cfg [123, 78, 70, 122, 2, 97, 98, 78, 105, 160, 134, 1, 0, 46, 115, 2, 0, 0, 0, 120, 121, 84, 84, 83, 41, 2, 105, 161, 134, 1, 0, 105, 162, 134, 1, 0, 78, 48] = .ok (.ref 0, wHeapM) :=
   (nestedRoundTrips_proven.2 wcfg cfg wHeapM 4 ac _ _ hu (wRtM cfg ac hmax hs1 he1) (by simpa [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, strSpec, intSpec, bytesSpec, tupleSSpec, rootsAll, layAll, needSeq] using hst)
     (by simp [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, strSpec, intSpec, bytesSpec, tupleSSpec, rootsAll, layAll, needSeq, maxDepth])).imp id (fun h => h.1) |> fun h => ⟨h.1, h.2⟩
+
+/-! ### A float key: `{0.5: None, 100000: True}` -/
+
+def wHeapF : Heap := [.dict [(.ref 1, .none), (.ref 2, .true)], .float (Binary64.F64.ofBits 0x3FE0000000000000), .int 100000]
+
+theorem wRtF (cfg : Cfg) (ac : Bool) (hs1 : 2 ≤ cfg.hashStack) (he1 : 2 ≤ cfg.eqStack) :
+    Rt cfg 4 ac wHeapF (.ref 0)
+      (dictMSpec 4 [.f (Binary64.F64.ofBits 0x3FE0000000000000), .i 100000] [atomSpec .none, atomSpec .true]) := by
+  have hfl := floatLeaf cfg 4 (by decide) (Binary64.F64.ofBits 0x3FE0000000000000)
+  have hint := intLeaf cfg 4 100000 (by simp [b15, size32Max])
+  have hsep : [KD.f (Binary64.F64.ofBits 0x3FE0000000000000), .i 100000].Pairwise KDsep := by
+    simp [KDsep, kn, fnum, fiEq]
+    decide
+  refine Rt.dictM 0 [.f (Binary64.F64.ofBits 0x3FE0000000000000), .i 100000] [.ref 1, .none, .ref 2, .true]
+    [atomSpec .none, atomSpec .true] (by rfl) ?_ (by rfl)
+    (by
+      intro d hd; simp at hd
+      rcases hd with rfl | rfl
+      · exact hfl.R
+      · exact hint.R)
+    (by
+      intro d hd; simp at hd
+      rcases hd with rfl | rfl <;> trivial)
+    hsep hs1 he1
+  exact RtL.cons _ _ _ _ (Rt.leaf 1 _ _ (by rfl) hfl)
+    (RtL.cons _ _ _ _ (Rt.atom .none ⟨_, rfl, by decide⟩)
+    (RtL.cons _ _ _ _ (Rt.leaf 2 (.int 100000) _ (by rfl) hint)
+    (RtL.cons _ _ _ _ (Rt.atom .true ⟨_, rfl, by decide⟩) RtL.nil)))
+
+/-- `marshal.dumps({0.5: None, 100000: True}, 4)` (CPython 3.15.2: `{`, `g` and the eight bytes of 0.5, `N`, `i` and
+the int, `T`, `0`) is written by the model and read back to the same heap. -/
+theorem floatKey_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool) (hu : WGood wcfg) (hst : 3 ≤ wcfg.stack)
+    (hs1 : 2 ≤ cfg.hashStack) (he1 : 2 ≤ cfg.eqStack) :
+    dumpsCore wcfg wHeapF (.ref 0) 4 ac = .ok [123, 103, 0, 0, 0, 0, 0, 0, 224, 63, 78, 105, 160, 134, 1, 0, 84, 48] ∧
+    loads cfg [123, 103, 0, 0, 0, 0, 0, 0, 224, 63, 78, 105, 160, 134, 1, 0, 84, 48] = .ok (.ref 0, wHeapF) :=
+  (nestedRoundTrips_proven.2 wcfg cfg wHeapF 4 ac _ _ hu (wRtF cfg ac hs1 he1)
+    (by simpa [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, floatSpec, intSpec] using hst)
+    (by simp [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, floatSpec, intSpec, maxDepth])).imp id (fun h => h.1) |> fun h => ⟨h.1, h.2⟩
 
 end PyLean.Pickle.Marshal

@@ -54,8 +54,6 @@ theorem bytesLeaf (cfg : Cfg) (version : Int) (b : List Nat) (hb : ∀ c ∈ b, 
   root := fun _ => rfl
   noint := rfl
 
-def floatSpec (x : Binary64.F64) : RSpec :=
-  ⟨103 :: leBytes8 x, fun _ => [.float x], fun base => .ref base, 0, 1⟩
 
 theorem floatLeaf (cfg : Cfg) (version : Int) (hv : 1 < version) (x : Binary64.F64) :
     LeafSpec cfg version (.float x) (floatSpec x) where
