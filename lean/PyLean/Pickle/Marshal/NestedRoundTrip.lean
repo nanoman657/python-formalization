@@ -111,6 +111,24 @@ inductive Rt (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) : Val → RSpec 
   | atom (v : Val) (hv : AtomB v) : Rt cfg version ac h v (atomSpec v)
   | leaf (a : Nat) (o : Obj) (sp : RSpec) (hg : h.get a = o) (hs : LeafSpec cfg version o sp) :
       Rt cfg version ac h (.ref a) sp
+  | code (a : Nat) (n1 n2 n3 n4 n5 n6 : Int) (v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 : Val) (c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 : RSpec)
+      (hg : h.get a = .code ⟨n1, n2, n3, n4, n5, v0, v1, v2, v3, v4, v5, v6, v7, n6, v8, v9⟩)
+      (hac : ac = true) (hallow : cfg.allowCode = true)
+      (r1 : -(2 ^ 31) ≤ n1 ∧ n1 < 2 ^ 31) (r2 : -(2 ^ 31) ≤ n2 ∧ n2 < 2 ^ 31) (r3 : -(2 ^ 31) ≤ n3 ∧ n3 < 2 ^ 31)
+      (r4 : -(2 ^ 31) ≤ n4 ∧ n4 < 2 ^ 31) (r5 : -(2 ^ 31) ≤ n5 ∧ n5 < 2 ^ 31) (r6 : -(2 ^ 31) ≤ n6 ∧ n6 < 2 ^ 31)
+      (d0 : Rt cfg version ac h v0 c0)
+      (d1 : Rt cfg version ac h v1 c1)
+      (d2 : Rt cfg version ac h v2 c2)
+      (d3 : Rt cfg version ac h v3 c3)
+      (d4 : Rt cfg version ac h v4 c4)
+      (d5 : Rt cfg version ac h v5 c5)
+      (d6 : Rt cfg version ac h v6 c6)
+      (d7 : Rt cfg version ac h v7 c7)
+      (d8 : Rt cfg version ac h v8 c8)
+      (d9 : Rt cfg version ac h v9 c9)
+      (hnc : ∀ (H : Heap), cfg.newCode (H ++ layAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] H.length)
+        (codeFieldsOf n1 n2 n3 n4 n5 n6 (rootsAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] H.length)) = .ok ()) :
+      Rt cfg version ac h (.ref a) (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9)
   | tupS (a : Nat) (vs : List Val) (rs : List RSpec) (hg : h.get a = .tuple (vs.map some))
       (hl : RtL cfg version ac h vs rs) (hne : rs ≠ []) (hv : 4 ≤ version) (h2 : rs.length < 256)
       (h3 : rs.length ≤ cfg.maxSlots) : Rt cfg version ac h (.ref a) (tupleSSpec rs)
@@ -126,6 +144,144 @@ inductive RtL (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) : List Val → 
   | cons (v : Val) (r : RSpec) (vs : List Val) (rs : List RSpec) (hv : Rt cfg version ac h v r)
       (hl : RtL cfg version ac h vs rs) : RtL cfg version ac h (v :: vs) (r :: rs)
 end
+
+theorem clos_in (cfg : Cfg) (version : Int) (ac : Bool) (r : RSpec)
+    (K : ∀ (pre post : Heap), Rt cfg version ac (pre ++ r.lay pre.length ++ post) (r.root pre.length) r)
+    (H : Heap) (pre post : Heap) (b : Nat) (hH : H = pre ++ r.lay pre.length ++ post) (hb : b = pre.length) :
+    Rt cfg version ac H (r.root b) r := by
+  subst hH; subst hb; exact K pre post
+
+theorem get_mid (pre X post : Heap) (o : Obj) : Heap.get (pre ++ (X ++ [o]) ++ post) (pre.length + X.length) = o := by
+  simp [Heap.get, List.getD]
+
+theorem layAll10 (c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 : RSpec) (B0 B1 B2 B3 B4 B5 B6 B7 B8 B9 : Nat)
+    (hB1 : B1 = B0 + (c0.lay B0).length)
+    (hB2 : B2 = B1 + (c1.lay B1).length)
+    (hB3 : B3 = B2 + (c2.lay B2).length)
+    (hB4 : B4 = B3 + (c3.lay B3).length)
+    (hB5 : B5 = B4 + (c4.lay B4).length)
+    (hB6 : B6 = B5 + (c5.lay B5).length)
+    (hB7 : B7 = B6 + (c6.lay B6).length)
+    (hB8 : B8 = B7 + (c7.lay B7).length)
+    (hB9 : B9 = B8 + (c8.lay B8).length)
+    : layAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] B0 = c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9 ∧
+    rootsAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] B0 = [c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, c8.root B8, c9.root B9] := by
+  simp only [layAll, rootsAll]
+  rw [← hB1, ← hB2, ← hB3, ← hB4, ← hB5, ← hB6, ← hB7, ← hB8, ← hB9]
+  simp [List.append_assoc]
+
+theorem code_closure (cfg : Cfg) (version : Int) (ac : Bool) (hac : ac = true) (hallow : cfg.allowCode = true)
+    (n1 n2 n3 n4 n5 n6 : Int)
+    (r1 : -(2 ^ 31) ≤ n1 ∧ n1 < 2 ^ 31) (r2 : -(2 ^ 31) ≤ n2 ∧ n2 < 2 ^ 31) (r3 : -(2 ^ 31) ≤ n3 ∧ n3 < 2 ^ 31)
+    (r4 : -(2 ^ 31) ≤ n4 ∧ n4 < 2 ^ 31) (r5 : -(2 ^ 31) ≤ n5 ∧ n5 < 2 ^ 31) (r6 : -(2 ^ 31) ≤ n6 ∧ n6 < 2 ^ 31)
+    (c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 : RSpec)
+    (K0 : ∀ (pre post : Heap), Rt cfg version ac (pre ++ c0.lay pre.length ++ post) (c0.root pre.length) c0)
+    (K1 : ∀ (pre post : Heap), Rt cfg version ac (pre ++ c1.lay pre.length ++ post) (c1.root pre.length) c1)
+    (K2 : ∀ (pre post : Heap), Rt cfg version ac (pre ++ c2.lay pre.length ++ post) (c2.root pre.length) c2)
+    (K3 : ∀ (pre post : Heap), Rt cfg version ac (pre ++ c3.lay pre.length ++ post) (c3.root pre.length) c3)
+    (K4 : ∀ (pre post : Heap), Rt cfg version ac (pre ++ c4.lay pre.length ++ post) (c4.root pre.length) c4)
+    (K5 : ∀ (pre post : Heap), Rt cfg version ac (pre ++ c5.lay pre.length ++ post) (c5.root pre.length) c5)
+    (K6 : ∀ (pre post : Heap), Rt cfg version ac (pre ++ c6.lay pre.length ++ post) (c6.root pre.length) c6)
+    (K7 : ∀ (pre post : Heap), Rt cfg version ac (pre ++ c7.lay pre.length ++ post) (c7.root pre.length) c7)
+    (K8 : ∀ (pre post : Heap), Rt cfg version ac (pre ++ c8.lay pre.length ++ post) (c8.root pre.length) c8)
+    (K9 : ∀ (pre post : Heap), Rt cfg version ac (pre ++ c9.lay pre.length ++ post) (c9.root pre.length) c9)
+    (hnc : ∀ (H : Heap), cfg.newCode (H ++ layAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] H.length)
+      (codeFieldsOf n1 n2 n3 n4 n5 n6 (rootsAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] H.length)) = .ok ())
+    (pre post : Heap) :
+    Rt cfg version ac (pre ++ (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).lay pre.length ++ post)
+      ((codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).root pre.length)
+      (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9) := by
+  obtain ⟨B0, hB0⟩ : ∃ B0, B0 = pre.length := ⟨_, rfl⟩
+  obtain ⟨B1, hB1⟩ : ∃ B1, B1 = B0 + (c0.lay B0).length := ⟨_, rfl⟩
+  obtain ⟨B2, hB2⟩ : ∃ B2, B2 = B1 + (c1.lay B1).length := ⟨_, rfl⟩
+  obtain ⟨B3, hB3⟩ : ∃ B3, B3 = B2 + (c2.lay B2).length := ⟨_, rfl⟩
+  obtain ⟨B4, hB4⟩ : ∃ B4, B4 = B3 + (c3.lay B3).length := ⟨_, rfl⟩
+  obtain ⟨B5, hB5⟩ : ∃ B5, B5 = B4 + (c4.lay B4).length := ⟨_, rfl⟩
+  obtain ⟨B6, hB6⟩ : ∃ B6, B6 = B5 + (c5.lay B5).length := ⟨_, rfl⟩
+  obtain ⟨B7, hB7⟩ : ∃ B7, B7 = B6 + (c6.lay B6).length := ⟨_, rfl⟩
+  obtain ⟨B8, hB8⟩ : ∃ B8, B8 = B7 + (c7.lay B7).length := ⟨_, rfl⟩
+  obtain ⟨B9, hB9⟩ : ∃ B9, B9 = B8 + (c8.lay B8).length := ⟨_, rfl⟩
+  obtain ⟨hlay, hroots⟩ := layAll10 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 B0 B1 B2 B3 B4 B5 B6 B7 B8 B9 hB1 hB2 hB3 hB4 hB5 hB6 hB7 hB8 hB9
+  have hrt : (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).root pre.length =
+      .ref (pre.length + (c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9).length) := by
+    simp only [codeSpec]; rw [← hB0, hlay]
+  have hly : (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).lay pre.length =
+      (c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) ++
+      [Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩] := by
+    simp only [codeSpec]; rw [← hB0, hlay, hroots]; rfl
+  rw [hrt, hly]
+  have hl0 : B0 = (pre ++ ([])).length := by
+    simp only [List.length_append]
+    omega
+  have hl1 : B1 = (pre ++ (c0.lay B0)).length := by
+    simp only [List.length_append]
+    omega
+  have hl2 : B2 = (pre ++ (c0.lay B0 ++ c1.lay B1)).length := by
+    simp only [List.length_append]
+    omega
+  have hl3 : B3 = (pre ++ (c0.lay B0 ++ c1.lay B1 ++ c2.lay B2)).length := by
+    simp only [List.length_append]
+    omega
+  have hl4 : B4 = (pre ++ (c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3)).length := by
+    simp only [List.length_append]
+    omega
+  have hl5 : B5 = (pre ++ (c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4)).length := by
+    simp only [List.length_append]
+    omega
+  have hl6 : B6 = (pre ++ (c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5)).length := by
+    simp only [List.length_append]
+    omega
+  have hl7 : B7 = (pre ++ (c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6)).length := by
+    simp only [List.length_append]
+    omega
+  have hl8 : B8 = (pre ++ (c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7)).length := by
+    simp only [List.length_append]
+    omega
+  have hl9 : B9 = (pre ++ (c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8)).length := by
+    simp only [List.length_append]
+    omega
+  have D0 : Rt cfg version ac (pre ++ ((c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) ++ [Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩]) ++ post) (c0.root B0) c0 := by
+    refine clos_in cfg version ac c0 K0 _ (pre ++ ([])) ((c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) ++ ([Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩] ++ post)) B0 ?_ hl0
+    rw [← hl0]
+    simp [List.append_assoc]
+  have D1 : Rt cfg version ac (pre ++ ((c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) ++ [Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩]) ++ post) (c1.root B1) c1 := by
+    refine clos_in cfg version ac c1 K1 _ (pre ++ (c0.lay B0)) ((c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) ++ ([Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩] ++ post)) B1 ?_ hl1
+    rw [← hl1]
+    simp [List.append_assoc]
+  have D2 : Rt cfg version ac (pre ++ ((c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) ++ [Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩]) ++ post) (c2.root B2) c2 := by
+    refine clos_in cfg version ac c2 K2 _ (pre ++ (c0.lay B0 ++ c1.lay B1)) ((c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) ++ ([Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩] ++ post)) B2 ?_ hl2
+    rw [← hl2]
+    simp [List.append_assoc]
+  have D3 : Rt cfg version ac (pre ++ ((c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) ++ [Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩]) ++ post) (c3.root B3) c3 := by
+    refine clos_in cfg version ac c3 K3 _ (pre ++ (c0.lay B0 ++ c1.lay B1 ++ c2.lay B2)) ((c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) ++ ([Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩] ++ post)) B3 ?_ hl3
+    rw [← hl3]
+    simp [List.append_assoc]
+  have D4 : Rt cfg version ac (pre ++ ((c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) ++ [Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩]) ++ post) (c4.root B4) c4 := by
+    refine clos_in cfg version ac c4 K4 _ (pre ++ (c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3)) ((c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) ++ ([Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩] ++ post)) B4 ?_ hl4
+    rw [← hl4]
+    simp [List.append_assoc]
+  have D5 : Rt cfg version ac (pre ++ ((c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) ++ [Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩]) ++ post) (c5.root B5) c5 := by
+    refine clos_in cfg version ac c5 K5 _ (pre ++ (c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4)) ((c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) ++ ([Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩] ++ post)) B5 ?_ hl5
+    rw [← hl5]
+    simp [List.append_assoc]
+  have D6 : Rt cfg version ac (pre ++ ((c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) ++ [Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩]) ++ post) (c6.root B6) c6 := by
+    refine clos_in cfg version ac c6 K6 _ (pre ++ (c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5)) ((c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) ++ ([Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩] ++ post)) B6 ?_ hl6
+    rw [← hl6]
+    simp [List.append_assoc]
+  have D7 : Rt cfg version ac (pre ++ ((c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) ++ [Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩]) ++ post) (c7.root B7) c7 := by
+    refine clos_in cfg version ac c7 K7 _ (pre ++ (c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6)) ((c8.lay B8 ++ c9.lay B9) ++ ([Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩] ++ post)) B7 ?_ hl7
+    rw [← hl7]
+    simp [List.append_assoc]
+  have D8 : Rt cfg version ac (pre ++ ((c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) ++ [Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩]) ++ post) (c8.root B8) c8 := by
+    refine clos_in cfg version ac c8 K8 _ (pre ++ (c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7)) ((c9.lay B9) ++ ([Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩] ++ post)) B8 ?_ hl8
+    rw [← hl8]
+    simp [List.append_assoc]
+  have D9 : Rt cfg version ac (pre ++ ((c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) ++ [Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩]) ++ post) (c9.root B9) c9 := by
+    refine clos_in cfg version ac c9 K9 _ (pre ++ (c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8)) (([]) ++ ([Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩] ++ post)) B9 ?_ hl9
+    rw [← hl9]
+    simp [List.append_assoc]
+  exact Rt.code (pre.length + (c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9).length) n1 n2 n3 n4 n5 n6 (c0.root B0) (c1.root B1) (c2.root B2) (c3.root B3) (c4.root B4) (c5.root B5) (c6.root B6) (c7.root B7) (c8.root B8) (c9.root B9) c0 c1 c2 c3 c4 c5 c6 c7 c8 c9
+    (get_mid pre (c0.lay B0 ++ c1.lay B1 ++ c2.lay B2 ++ c3.lay B3 ++ c4.lay B4 ++ c5.lay B5 ++ c6.lay B6 ++ c7.lay B7 ++ c8.lay B8 ++ c9.lay B9) post (Obj.code ⟨n1, n2, n3, n4, n5, c0.root B0, c1.root B1, c2.root B2, c3.root B3, c4.root B4, c5.root B5, c6.root B6, c7.root B7, n6, c8.root B8, c9.root B9⟩)) hac hallow r1 r2 r3 r4 r5 r6 D0 D1 D2 D3 D4 D5 D6 D7 D8 D9 hnc
 
 theorem RtL.length_eq {cfg : Cfg} {version : Int} {h : Heap} : ∀ {vs : List Val} {rs : List RSpec},
     RtL cfg version ac h vs rs → vs.length = rs.length
@@ -148,6 +304,32 @@ theorem rt_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : ∀
     refine wObject_node_writes wcfg h version ac (g + 2) depth cstack a (hu _)
       (by show objInterned (h.get a) = false; rw [hg]; exact hs.noint) (by omega) (by omega) _ ?_
     exact hs.W wcfg h ac (g + 1) (depth + 1) (cstack + 1) a hg
+  | _, _, .code a n1 n2 n3 n4 n5 n6 v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 hg hac hallow r1 r2 r3 r4 r5 r6 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 hnc, fuel, depth, cstack, hd, hc, hf => by
+    have hs := hgtSeq_ge [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9]
+    simp only [codeSpec] at hd hc hf ⊢
+    obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 2 := ⟨fuel - 2, by omega⟩
+    have w0 := rt_writes wcfg h version ac hu cfg d0 g (depth + 1) (cstack + 1)
+      (by have := hs c0 (by simp); omega) (by have := hs c0 (by simp); omega) (by have := hs c0 (by simp); omega)
+    have w1 := rt_writes wcfg h version ac hu cfg d1 g (depth + 1) (cstack + 1)
+      (by have := hs c1 (by simp); omega) (by have := hs c1 (by simp); omega) (by have := hs c1 (by simp); omega)
+    have w2 := rt_writes wcfg h version ac hu cfg d2 g (depth + 1) (cstack + 1)
+      (by have := hs c2 (by simp); omega) (by have := hs c2 (by simp); omega) (by have := hs c2 (by simp); omega)
+    have w3 := rt_writes wcfg h version ac hu cfg d3 g (depth + 1) (cstack + 1)
+      (by have := hs c3 (by simp); omega) (by have := hs c3 (by simp); omega) (by have := hs c3 (by simp); omega)
+    have w4 := rt_writes wcfg h version ac hu cfg d4 g (depth + 1) (cstack + 1)
+      (by have := hs c4 (by simp); omega) (by have := hs c4 (by simp); omega) (by have := hs c4 (by simp); omega)
+    have w5 := rt_writes wcfg h version ac hu cfg d5 g (depth + 1) (cstack + 1)
+      (by have := hs c5 (by simp); omega) (by have := hs c5 (by simp); omega) (by have := hs c5 (by simp); omega)
+    have w6 := rt_writes wcfg h version ac hu cfg d6 g (depth + 1) (cstack + 1)
+      (by have := hs c6 (by simp); omega) (by have := hs c6 (by simp); omega) (by have := hs c6 (by simp); omega)
+    have w7 := rt_writes wcfg h version ac hu cfg d7 g (depth + 1) (cstack + 1)
+      (by have := hs c7 (by simp); omega) (by have := hs c7 (by simp); omega) (by have := hs c7 (by simp); omega)
+    have w8 := rt_writes wcfg h version ac hu cfg d8 g (depth + 1) (cstack + 1)
+      (by have := hs c8 (by simp); omega) (by have := hs c8 (by simp); omega) (by have := hs c8 (by simp); omega)
+    have w9 := rt_writes wcfg h version ac hu cfg d9 g (depth + 1) (cstack + 1)
+      (by have := hs c9 (by simp); omega) (by have := hs c9 (by simp); omega) (by have := hs c9 (by simp); omega)
+    exact code_writes wcfg h version ac hac a n1 n2 n3 n4 n5 n6 v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 hg
+      (hu _) depth cstack g (by omega) (by omega) w0 w1 w2 w3 w4 w5 w6 w7 w8 w9
   | _, _, .tupS a vs rs hg hl hne hv h2 h3, fuel, depth, cstack, hd, hc, hf => by
     have hs := hgtSeq_ge rs
     simp only [tupleSSpec] at hd hc hf ⊢
@@ -216,6 +398,11 @@ theorem rt_ok (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
     ∀ {v : Val} {r : RSpec}, Rt cfg version ac h v r → r.ok cfg
   | _, _, .atom v hv => atomSpec_ok cfg v hv
   | _, _, .leaf a o sp hg hs => hs.R
+  | _, _, .code a n1 n2 n3 n4 n5 n6 v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 hg hac hallow r1 r2 r3 r4 r5 r6 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 hnc =>
+    codeSpec_ok cfg hallow n1 n2 n3 n4 n5 n6 r1 r2 r3 r4 r5 r6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9
+      (rt_ok cfg version ac h d0) (rt_ok cfg version ac h d1) (rt_ok cfg version ac h d2) (rt_ok cfg version ac h d3)
+      (rt_ok cfg version ac h d4) (rt_ok cfg version ac h d5) (rt_ok cfg version ac h d6) (rt_ok cfg version ac h d7)
+      (rt_ok cfg version ac h d8) (rt_ok cfg version ac h d9) hnc
   | _, _, .tupS a vs rs hg hl hne hv h2 h3 => tupleSSpec_ok cfg rs (rtl_ok cfg version ac h hl) hne h2 h3
   | _, _, .tupL a vs rs hg hl hne hv hz h3 => tupleLSpec_ok cfg rs (rtl_ok cfg version ac h hl) hne hz h3
   | _, _, .lst a vs rs hg hl hz h3 => listSpec_ok cfg rs (rtl_ok cfg version ac h hl) hz h3
@@ -246,6 +433,21 @@ theorem rt_wf (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
     ∀ {v : Val} {r : RSpec}, Rt cfg version ac h v r → r.wf
   | _, _, .atom v hv => by simp [RSpec.wf, atomSpec]
   | _, _, .leaf a o sp hg hs => hs.wf
+  | _, _, .code a n1 n2 n3 n4 n5 n6 v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 hg hac hallow r1 r2 r3 r4 r5 r6 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 hnc => by
+    have w0 := rt_wf cfg version ac h d0
+    have w1 := rt_wf cfg version ac h d1
+    have w2 := rt_wf cfg version ac h d2
+    have w3 := rt_wf cfg version ac h d3
+    have w4 := rt_wf cfg version ac h d4
+    have w5 := rt_wf cfg version ac h d5
+    have w6 := rt_wf cfg version ac h d6
+    have w7 := rt_wf cfg version ac h d7
+    have w8 := rt_wf cfg version ac h d8
+    have w9 := rt_wf cfg version ac h d9
+    have l4 : ∀ x : Int, (longLE x).length = 4 := fun _ => rfl
+    unfold RSpec.wf at w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 ⊢
+    simp only [codeSpec, List.length_cons, List.length_append, l4]
+    omega
   | _, _, .tupS a vs rs hg hl hne hv h2 h3 => by
     have := needSeq_le rs (rtl_wf cfg version ac h hl)
     simp only [RSpec.wf, tupleSSpec, List.length_cons]; omega
@@ -283,6 +485,19 @@ theorem rt_closure (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
     have e : pre ++ sp.lay pre.length ++ post = pre ++ (o :: []) ++ post := by rw [hs.lay]
     rw [e, hs.root]
     exact Rt.leaf pre.length o sp (by simpa using heap_get_pre pre [] o post) hs
+  | _, _, .code a n1 n2 n3 n4 n5 n6 v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 hg hac hallow r1 r2 r3 r4 r5 r6 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 hnc, pre, post => by
+    exact code_closure cfg version ac hac hallow n1 n2 n3 n4 n5 n6 r1 r2 r3 r4 r5 r6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9
+      (fun pre post => rt_closure cfg version ac h d0 pre post)
+      (fun pre post => rt_closure cfg version ac h d1 pre post)
+      (fun pre post => rt_closure cfg version ac h d2 pre post)
+      (fun pre post => rt_closure cfg version ac h d3 pre post)
+      (fun pre post => rt_closure cfg version ac h d4 pre post)
+      (fun pre post => rt_closure cfg version ac h d5 pre post)
+      (fun pre post => rt_closure cfg version ac h d6 pre post)
+      (fun pre post => rt_closure cfg version ac h d7 pre post)
+      (fun pre post => rt_closure cfg version ac h d8 pre post)
+      (fun pre post => rt_closure cfg version ac h d9 pre post)
+      hnc pre post
   | _, _, .tupS a vs rs hg hl hne hv h2 h3, pre, post => by
     have ih := rtl_closure cfg version ac h hl (pre ++ [Obj.tuple ((rootsAll rs (pre.length + 1)).map some)]) post
     have e : pre ++ (tupleSSpec rs).lay pre.length ++ post =
