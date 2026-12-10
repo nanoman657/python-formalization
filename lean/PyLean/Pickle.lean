@@ -32,6 +32,7 @@ import PyLean.Pickle.Marshal.ReaderContainers
 import PyLean.Pickle.Marshal.ReaderLists
 import PyLean.Pickle.Marshal.ReaderDicts
 import PyLean.Pickle.Marshal.ReaderSets
+import PyLean.Pickle.Marshal.ReaderStr
 import PyLean.Pickle.Marshal.ReaderTypes
 import PyLean.Pickle.Marshal.WriterTypes
 import PyLean.Pickle.Marshal.WriterContainers
@@ -90,7 +91,7 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   RRefBehaviour rRefBehaviour_proven WReserve wReserve_proven ReaderFloatStr readerFloatStr_proven
   WriterFloatStr writerFloatStr_proven DtoaDigitsAscii dtoaDigitsAscii_proven WriterFloatStrBytes writerFloatStrBytes_proven SmallIntPathAscii smallIntPathAscii_proven ReadObjectOutcomes readObjectOutcomes_proven ReadEntryPoint
   readEntryPoint_proven WriteEntryPoint writeEntryPoint_proven DumpsOutcomes dumpsOutcomes_proven)
-open PyLean.Pickle.Marshal (ReaderSets readerSets_proven ReaderDicts readerDicts_proven ReaderLists readerLists_proven ReaderTuples readerTuples_proven LeafRoundTrips leafRoundTrips_proven WriterSets writerSets_proven WriterMappings writerMappings_proven AuditHookOutcomes auditHookOutcomes_proven NeverDisallowed neverDisallowed_proven WriterContainers writerContainers_proven WriterTypes writerTypes_proven CodeAllowedOnly codeAllowedOnly_proven RObjectTypeCodes rObjectTypeCodes_proven DumpsFuelAdequate dumpsFuelAdequate_proven LoadsFuelAdequate loadsFuelAdequate_proven
+open PyLean.Pickle.Marshal (ReaderStr readerStr_proven ReaderSets readerSets_proven ReaderDicts readerDicts_proven ReaderLists readerLists_proven ReaderTuples readerTuples_proven LeafRoundTrips leafRoundTrips_proven WriterSets writerSets_proven WriterMappings writerMappings_proven AuditHookOutcomes auditHookOutcomes_proven NeverDisallowed neverDisallowed_proven WriterContainers writerContainers_proven WriterTypes writerTypes_proven CodeAllowedOnly codeAllowedOnly_proven RObjectTypeCodes rObjectTypeCodes_proven DumpsFuelAdequate dumpsFuelAdequate_proven LoadsFuelAdequate loadsFuelAdequate_proven
   StrtodFuel Utf8Fuel utf8Fuel_proven)
 open PyLean.Binary64 (DtoaBigDigits dtoaBigDigits_proven)
 
@@ -319,6 +320,12 @@ def entries : List Entry := [
     source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:500-776"
     status := .proven, prop := ``WriterTypes, thm := some ``writerTypes_proven
     notes := "Per-type content of w_complex_object for the leaf types the earlier entries do not cover (bytes, float, int are marshal-dumps-outcomes and marshal-w-pylong); tuples, lists, dicts, sets, frozensets, slices and code objects have no per-type statement yet beyond their bodies being walked by marshal-dumps-fuel. Version 0 and 1 complex numbers (text) are not stated." },
+  { id := "marshal-reader-str", pyFile := "Python/marshal.c"
+    pyFns := ["r_object", "marshal_loads_impl", "read_object", "marshal_dumps_impl", "w_object", "w_complex_object", "_PyMarshal_WriteObjectToString"]
+    statement := "TYPE_UNICODE ('u', or 0xf5 with FLAG_REF) and TYPE_INTERNED ('t', or 0xf4) with a 32-bit byte count and the UTF-8 (surrogatepass) bytes of a string of code points read one new str holding that string, interned for 't', consuming 5 + n bytes and registering it exactly when FLAG_REF is set; the code points are any up to 0x10FFFF, lone surrogates included. And marshal.loads (marshal.dumps s) = s for every str that the writer does not write as ASCII (every str at versions 0 to 3, a non-ASCII one from version 4), at every version: the heap read is exactly the str, at address 0, interned only if it was written with 't' (from version 3, for an interned str)."
+    source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:1389-1423"
+    status := .proven, prop := ``ReaderStr, thm := some ``readerStr_proven
+    notes := "readUnicode is walked for every length. The decoder meets the three bytes of a lone surrogate (ED A0..BF xx) as an invalid continuation byte and the surrogatepass handler reads the surrogate back, so the round trip covers every code point, not only the scalar values; the proof is utf8Loop_sp over the UnicodeObj decoder, with the encoding of a surrogate checked for all 2048 of them. Together with marshal-leaf-roundtrips (ASCII from version 4) every str round-trips. Text versions 0 and 1 of the other leaf types, and the interning of a repeated string in a larger object (w_ref) are not stated." },
   { id := "marshal-reader-sets", pyFile := "Python/marshal.c"
     pyFns := ["r_object", "marshal_loads_impl", "read_object", "marshal_dumps_impl", "w_object", "w_complex_object", "_PyMarshal_WriteObjectToString"]
     statement := "TYPE_SET ('<', or 0xbc with FLAG_REF) and TYPE_FROZENSET ('>', or 0xbe) with a 32-bit count n (within SIZE32_MAX) and n pairwise distinct atoms read one new set (frozenset) holding those atoms in order, consuming 5 + n bytes and registering it exactly when FLAG_REF is set (the hash and comparison stack depths must allow one frame; for a non-empty frozenset the reference table must have room); an empty frozenset is a new empty frozenset. And marshal.loads (marshal.dumps s) is, for such a set or frozenset s at any version with no audit hook acting on its elements, the set at address 0 with the same elements in some order (the writer sorts the elements by their dumps)."
@@ -388,7 +395,7 @@ def entries : List Entry := [
   { id := "marshal-utf8-fuel", pyFile := "Python/marshal.c"
     pyFns := []
     statement := "For every byte string, the UTF-8 decoder with surrogatepass (what r_object uses for TYPE_UNICODE and TYPE_INTERNED) returns a result, not an exhausted loop fuel."
-    source := "invariant (model fuel); Python/marshal.c:1376-1406"
+    source := "invariant (model fuel); Python/marshal.c:1389-1423"
     status := .proven, prop := ``Utf8Fuel, thm := some ``utf8Fuel_proven
     notes := "Each round of utf8DecodeLoop takes a character of 1 to 4 bytes (utf8Step) or hands over to the surrogatepass handler, which resumes three bytes on; the loop's fuel is the input length plus one. Statement about the UnicodeObj model that marshal.loads uses, proven in Utf8Fuel.lean." },
   { id := "marshal-dumps-stack-safe", pyFile := "Python/marshal.c"
