@@ -127,4 +127,102 @@ theorem writerContainers_proven : WriterContainers :=
   ⟨fun wcfg h a items hx hat hn version ac hst => dumps_tuple_atoms wcfg h a items hx hat hn version ac hst,
    fun wcfg h a items hx hat hn version ac hst => dumps_list_atoms wcfg h a items hx hat hn version ac hst⟩
 
+/-- The items of a dict, as the flat list of keys and values `w_complex_object` writes. -/
+def pairItems (kvs : List (Val × Val)) : List (Option Val) := kvs.flatMap fun (k, x) => [some k, some x]
+
+theorem pairs_writes (cfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (fuel depth cstack : Nat)
+    (hd : depth + 1 ≤ maxDepth) (hc : cstack + 1 ≤ cfg.stack) (sh : Bool) (kvs : List (Val × Val))
+    (hx : ∀ x ∈ pairItems kvs, (atomByte x).isSome) :
+    WritesOut (kvs.forM fun (k, x) => do
+        wObject cfg h version ac (fuel + 1) depth cstack sh (some k)
+        wObject cfg h version ac (fuel + 1) depth cstack sh (some x)) (atomBytes (pairItems kvs)) := by
+  induction kvs with
+  | nil => exact (Writes.pure).out
+  | cons kx kvs ih =>
+    obtain ⟨k, x⟩ := kx
+    have hk := hx (some k) (by simp [pairItems])
+    have hv := hx (some x) (by simp [pairItems])
+    obtain ⟨bk, hbk⟩ : ∃ b, atomByte (some k) = some b := by
+      cases hh : atomByte (some k) with
+      | none => simp [hh] at hk
+      | some b => exact ⟨b, rfl⟩
+    obtain ⟨bx, hbx⟩ : ∃ b, atomByte (some x) = some b := by
+      cases hh : atomByte (some x) with
+      | none => simp [hh] at hv
+      | some b => exact ⟨b, rfl⟩
+    have w1 := (wObject_atom_writes cfg h version ac fuel depth cstack hd hc sh (some k) bk hbk).out
+    have w2 := (wObject_atom_writes cfg h version ac fuel depth cstack hd hc sh (some x) bx hbx).out
+    have ih' := ih (fun y hy => hx y (by
+      unfold pairItems at hy ⊢
+      simp only [List.flatMap_cons, List.mem_append]
+      exact Or.inr hy))
+    have := (w1.seq w2).seq ih'
+    refine WritesOut.congr (m := (do (do wObject cfg h version ac (fuel + 1) depth cstack sh (some k)
+                                         wObject cfg h version ac (fuel + 1) depth cstack sh (some x))
+                                     (kvs.forM fun (k, x) => do
+                                       wObject cfg h version ac (fuel + 1) depth cstack sh (some k)
+                                       wObject cfg h version ac (fuel + 1) depth cstack sh (some x)))) this ?_
+    simp [atomBytes, pairItems, hbk, hbx]
+
+theorem dumps_dict_atoms (wcfg : WCfg) (h : Heap) (a : Nat) (kvs : List (Val × Val))
+    (hx : h.get a = .dict kvs) (hat : ∀ x ∈ pairItems kvs, (atomByte x).isSome) (version : Int) (ac : Bool)
+    (hst : 2 ≤ wcfg.stack) :
+    ∃ f, (f = 0 ∨ f = 128) ∧ dumpsCore wcfg h (.ref a) version ac =
+      .ok ((123 + f) :: (atomBytes (pairItems kvs) ++ [48])) := by
+  refine dumps_obj_ok_any wcfg h a version ac (by omega)
+    (fun f => (123 + f) :: (atomBytes (pairItems kvs) ++ [48])) ?_
+  intro f hf
+  have hf0 : f ≤ 128 := by rcases hf with rfl | rfl <;> omega
+  have hit := pairs_writes wcfg h version ac (3 * wcfg.stack + 3) (0 + 1) (0 + 1)
+    (by simp [maxDepth]) (by omega) false kvs hat
+  have hnull := (wObject_atom_writes wcfg h version ac (3 * wcfg.stack + 3) (0 + 1) (0 + 1)
+    (by simp [maxDepth]) (by omega) false none 48 rfl).out
+  rw [wComplexObject]
+  simp only [hx]
+  have := ((Writes.out (wByte_writes (123 + f))).seq (hit.seq hnull))
+  refine WritesOut.congr this ?_
+  simp; omega
+
+theorem dumps_slice_atoms (wcfg : WCfg) (h : Heap) (a : Nat) (s t u : Val) (bs bt bu : Nat)
+    (hx : h.get a = .slice s t u) (hs : atomByte (some s) = some bs) (ht : atomByte (some t) = some bt)
+    (hu : atomByte (some u) = some bu) (version : Int) (hv : 5 ≤ version) (ac : Bool)
+    (hst : 2 ≤ wcfg.stack) :
+    ∃ f, (f = 0 ∨ f = 128) ∧ dumpsCore wcfg h (.ref a) version ac =
+      .ok ((58 + f) :: [bs % 256, bt % 256, bu % 256]) := by
+  refine dumps_obj_ok_any wcfg h a version ac (by omega)
+    (fun f => (58 + f) :: [bs % 256, bt % 256, bu % 256]) ?_
+  intro f hf
+  have hf0 : f ≤ 128 := by rcases hf with rfl | rfl <;> omega
+  have w := fun (x : Val) (b : Nat) (hb : atomByte (some x) = some b) =>
+    (wObject_atom_writes wcfg h version ac (3 * wcfg.stack + 3) (0 + 1) (0 + 1) (by simp [maxDepth])
+      (by omega) false (some x) b hb).out
+  rw [wComplexObject]
+  have hv' : ¬ version < 5 := by omega
+  simp only [hx, hv', ite_false]
+  have := ((Writes.out (wByte_writes (58 + f))).seq ((w s bs hs).seq ((w t bt ht).seq
+    ((w u bu hu).seq (wComplete_out wcfg false version (.ref a))))))
+  refine WritesOut.congr this ?_
+  simp; omega
+
+theorem dumps_frozendict_atoms (wcfg : WCfg) (h : Heap) (a : Nat) (kvs : List (Val × Val))
+    (hx : h.get a = .frozendict kvs) (hat : ∀ x ∈ pairItems kvs, (atomByte x).isSome) (version : Int)
+    (hv : 6 ≤ version) (ac : Bool) (hst : 2 ≤ wcfg.stack) :
+    ∃ f, (f = 0 ∨ f = 128) ∧ dumpsCore wcfg h (.ref a) version ac =
+      .ok ((125 + f) :: (atomBytes (pairItems kvs) ++ [48])) := by
+  refine dumps_obj_ok_any wcfg h a version ac (by omega)
+    (fun f => (125 + f) :: (atomBytes (pairItems kvs) ++ [48])) ?_
+  intro f hf
+  have hf0 : f ≤ 128 := by rcases hf with rfl | rfl <;> omega
+  have hit := pairs_writes wcfg h version ac (3 * wcfg.stack + 3) (0 + 1) (0 + 1)
+    (by simp [maxDepth]) (by omega) false kvs hat
+  have hnull := (wObject_atom_writes wcfg h version ac (3 * wcfg.stack + 3) (0 + 1) (0 + 1)
+    (by simp [maxDepth]) (by omega) false none 48 rfl).out
+  rw [wComplexObject]
+  have hv' : ¬ version < 6 := by omega
+  simp only [hx, hv', ite_false]
+  have := ((Writes.out (wByte_writes (125 + f))).seq (hit.seq (hnull.seq
+    (wComplete_out wcfg false version (.ref a)))))
+  refine WritesOut.congr this ?_
+  simp; omega
+
 end PyLean.Pickle.Marshal

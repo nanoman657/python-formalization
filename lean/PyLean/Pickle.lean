@@ -26,6 +26,8 @@ import PyLean.Pickle.Marshal.Utf8Fuel
 import PyLean.Pickle.Marshal.CodeAllowed
 import PyLean.Pickle.Marshal.NoDisallowed
 import PyLean.Pickle.Marshal.AuditHook
+import PyLean.Pickle.Marshal.SetOrder
+import PyLean.Pickle.Marshal.RoundTrips
 import PyLean.Pickle.Marshal.ReaderTypes
 import PyLean.Pickle.Marshal.WriterTypes
 import PyLean.Pickle.Marshal.WriterContainers
@@ -84,7 +86,7 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   RRefBehaviour rRefBehaviour_proven WReserve wReserve_proven ReaderFloatStr readerFloatStr_proven
   WriterFloatStr writerFloatStr_proven DtoaDigitsAscii dtoaDigitsAscii_proven WriterFloatStrBytes writerFloatStrBytes_proven SmallIntPathAscii smallIntPathAscii_proven ReadObjectOutcomes readObjectOutcomes_proven ReadEntryPoint
   readEntryPoint_proven WriteEntryPoint writeEntryPoint_proven DumpsOutcomes dumpsOutcomes_proven)
-open PyLean.Pickle.Marshal (AuditHookOutcomes auditHookOutcomes_proven NeverDisallowed neverDisallowed_proven WriterContainers writerContainers_proven WriterTypes writerTypes_proven CodeAllowedOnly codeAllowedOnly_proven RObjectTypeCodes rObjectTypeCodes_proven DumpsFuelAdequate dumpsFuelAdequate_proven LoadsFuelAdequate loadsFuelAdequate_proven
+open PyLean.Pickle.Marshal (LeafRoundTrips leafRoundTrips_proven WriterSets writerSets_proven WriterMappings writerMappings_proven AuditHookOutcomes auditHookOutcomes_proven NeverDisallowed neverDisallowed_proven WriterContainers writerContainers_proven WriterTypes writerTypes_proven CodeAllowedOnly codeAllowedOnly_proven RObjectTypeCodes rObjectTypeCodes_proven DumpsFuelAdequate dumpsFuelAdequate_proven LoadsFuelAdequate loadsFuelAdequate_proven
   StrtodFuel Utf8Fuel utf8Fuel_proven)
 open PyLean.Binary64 (DtoaBigDigits dtoaBigDigits_proven)
 
@@ -303,16 +305,34 @@ def entries : List Entry := [
     notes := "Proved by walking both readers together (CodeAllowed.lean, relation Alt closed under the monad): the two runs are the same computation until TYPE_CODE, and the false run raises there. It does not say the allow_code=True run cannot raise that message: the abstract Cfg.newCode (_PyCode_Validate, _PyCode_New) is an input and could, in the model, return any error; CPython's does not. The statement replaces single examples (the lone byte c) as the all-input content of the C entry point." },
   { id := "marshal-r-object-codes", pyFile := "Python/marshal.c"
     pyFns := ["r_object"]
-    statement := "r_object: a code whose low seven bits are none of the thirty accepted type codes is ValueError 'bad marshal data (unknown type code)' for every following byte and every fuel; N, S, ., F, T with or without FLAG_REF read one byte, give None, StopIteration, Ellipsis, False, True and register nothing; TYPE_STRING with a 32-bit length reads one new bytes object with those bytes and registers it exactly when FLAG_REF is set."
+    statement := "r_object: a code whose low seven bits are none of the thirty accepted type codes is ValueError 'bad marshal data (unknown type code)' for every following byte and every fuel; N, S, ., F, T with or without FLAG_REF read one byte, give None, StopIteration, Ellipsis, False, True and register nothing; TYPE_STRING with a 32-bit length reads one new bytes object with those bytes, a short ASCII string (z, Z) reads one new str, and a binary float (g) reads its eight bytes as one new float, each registered exactly when FLAG_REF is set."
     source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:1199-1783"
     status := .proven, prop := ``RObjectTypeCodes, thm := some ``rObjectTypeCodes_proven
-    notes := "Per-type content of r_object for the code table. The payloads of the other codes are covered by the family entries (marshal-reader-ints, -long64, -floats, -bytes, marshal-r-ref, the int round trip); containers, strings (z, Z, a, A, t, u), floats, complex numbers and code objects have no all-input per-code statement yet." },
+    notes := "Per-type content of r_object for the code table. The payloads of the other codes are covered by the family entries (marshal-reader-ints, -long64, -floats, -bytes, marshal-r-ref, the int round trip); containers, long and UTF-8 strings (a, A, t, u), text floats, complex numbers and code objects have no all-input per-code statement yet." },
   { id := "marshal-w-complex-types", pyFile := "Python/marshal.c"
     pyFns := ["w_complex_object", "w_object", "_PyMarshal_WriteObjectToString", "w_string", "w_pstring", "w_short_pstring", "w_float_bin", "w_ref"]
     statement := "For every str (code points up to 0x10FFFF, lengths within SIZE32_MAX), bytearray and complex object, marshal.dumps writes: for a str, z or Z (ASCII under 256 characters from version 4; interned is Z), a or A (longer ASCII), t (interned, version 3 and up) or u, with FLAG_REF if w_ref asked for it, then a one-byte length and the ASCII, a 32-bit length and the ASCII, or the 32-bit length of the UTF-8 bytes and those; for a bytearray, s, the 32-bit length and the bytes; for a complex number from version 2, y and the two little-endian doubles."
     source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:500-776"
     status := .proven, prop := ``WriterTypes, thm := some ``writerTypes_proven
     notes := "Per-type content of w_complex_object for the leaf types the earlier entries do not cover (bytes, float, int are marshal-dumps-outcomes and marshal-w-pylong); tuples, lists, dicts, sets, frozensets, slices and code objects have no per-type statement yet beyond their bodies being walked by marshal-dumps-fuel. Version 0 and 1 complex numbers (text) are not stated." },
+  { id := "marshal-leaf-roundtrips", pyFile := "Python/marshal.c"
+    pyFns := ["marshal_dumps_impl", "marshal_loads_impl", "r_object", "w_object", "w_complex_object", "_PyMarshal_WriteObjectToString", "read_object", "w_ref", "r_ref", "r_float_bin", "r_string", "r_byte", "r_long"]
+    statement := "marshal.loads (marshal.dumps v) = v for the five atoms (None, StopIteration, Ellipsis, False, True) at every version, and for bytes, binary float (from version 2) and short ASCII str (from version 4) objects of every value, every version they are written at, every sharing and every reader configuration: the heap read is exactly the object, at address 0 (a one-character or empty str comes back interned, as CPython caches them)."
+    source := "marshal round trip, Doc/library/marshal.rst"
+    status := .proven, prop := ``LeafRoundTrips, thm := some ``leafRoundTrips_proven
+    notes := "Composes the writer statements (dumps_bytes, dumps_float, dumps_str) with the reader's per-type statements (marshal-r-object-codes); ints are marshal-int-roundtrip. Strings with non-ASCII characters (UTF-8), long strings, containers and the other numeric types have no round trip yet; containers need an equivalence of heaps up to sharing." },
+  { id := "marshal-w-sets", pyFile := "Python/marshal.c"
+    pyFns := ["w_complex_object", "w_object", "_PyMarshal_WriteObjectToString"]
+    statement := "For every set or frozenset of atoms (None, StopIteration, Ellipsis, False, True) of at most SIZE32_MAX elements, with no audit hook acting on its elements and room for two C frames, marshal.dumps writes '<' (set) or '>' (frozenset) with FLAG_REF if w_ref asked for it, a 32-bit count and the elements' bytes in ascending byte order (the order of sorted(v, key=marshal.dumps)), as a permutation of the atoms' bytes."
+    source := "marshal format and reproducible builds (bpo-37596), Python/marshal.c:635-735"
+    status := .proven, prop := ``WriterSets, thm := some ``writerSets_proven
+    notes := "The sort-key pass of w_complex_object is walked: the nested writer's dump of each atom is one byte, the main loop is evaluated for every list, and the model's insertion sort (SetSort.lean) is shown to return a permutation in ascending byte order. Sets of other objects (the keys are longer dumps, compared by memcmp then length) are not stated." },
+  { id := "marshal-w-mappings", pyFile := "Python/marshal.c"
+    pyFns := ["w_complex_object", "w_object", "_PyMarshal_WriteObjectToString", "w_complete"]
+    statement := "For every dict (any length) whose keys and values are atoms, with room for two C frames, marshal.dumps writes '{' (FLAG_REF if w_ref asked for it), each key's and value's byte in order and '0'; a frozendict (from version 6) is the same with '}'; a slice (from version 5) is ':' and the bytes of start, stop and step."
+    source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:593-630, :740-775"
+    status := .proven, prop := ``WriterMappings, thm := some ``writerMappings_proven
+    notes := "Containers of atoms only: containers of containers, and code objects, have no per-type statement beyond marshal-dumps-fuel and the code object with None fields (marshal-write-entry)." },
   { id := "marshal-w-containers", pyFile := "Python/marshal.c"
     pyFns := ["w_complex_object", "w_object", "_PyMarshal_WriteObjectToString", "w_long"]
     statement := "For every tuple or list of atoms (NULL, None, StopIteration, Ellipsis, False, True) of at most SIZE32_MAX items, with room for two C frames, marshal.dumps writes the header and then each atom's byte in order: a tuple is ')' and a count byte from version 4 below 256 items, '(' and a 32-bit count otherwise, a list is '[' and a 32-bit count, with FLAG_REF if w_ref asked for it."
