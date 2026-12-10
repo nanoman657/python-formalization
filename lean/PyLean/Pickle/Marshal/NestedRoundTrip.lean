@@ -1,5 +1,6 @@
 import PyLean.Pickle.Marshal.NestedReader
 import PyLean.Pickle.Marshal.NestedCode
+import PyLean.Pickle.Marshal.NestedDict
 
 /-!
 # Nested tuples and lists of atoms: `marshal.loads (marshal.dumps v)` has the shape of `v`
@@ -129,6 +130,9 @@ inductive Rt (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) : Val → RSpec 
       (hnc : ∀ (H : Heap), cfg.newCode (H ++ layAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] H.length)
         (codeFieldsOf n1 n2 n3 n4 n5 n6 (rootsAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] H.length)) = .ok ()) :
       Rt cfg version ac h (.ref a) (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9)
+  | dict (a : Nat) (ks vs : List Val) (rs : List RSpec) (hg : h.get a = .dict (pairsOf ks vs))
+      (hl : RtL cfg version ac h vs rs) (hkl : ks.length = vs.length) (hat : ∀ k ∈ ks, AtomB k) (hnd : ks.Nodup)
+      (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) : Rt cfg version ac h (.ref a) (dictSpec ks rs)
   | tupS (a : Nat) (vs : List Val) (rs : List RSpec) (hg : h.get a = .tuple (vs.map some))
       (hl : RtL cfg version ac h vs rs) (hne : rs ≠ []) (hv : 4 ≤ version) (h2 : rs.length < 256)
       (h3 : rs.length ≤ cfg.maxSlots) : Rt cfg version ac h (.ref a) (tupleSSpec rs)
@@ -330,6 +334,20 @@ theorem rt_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : ∀
       (by have := hs c9 (by simp); omega) (by have := hs c9 (by simp); omega) (by have := hs c9 (by simp); omega)
     exact code_writes wcfg h version ac hac a n1 n2 n3 n4 n5 n6 v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 hg
       (hu _) depth cstack g (by omega) (by omega) w0 w1 w2 w3 w4 w5 w6 w7 w8 w9
+  | _, _, .dict a ks vs rs hg hl hkl hat hnd hs1 he1, fuel, depth, cstack, hd, hc, hf => by
+    have hs := hgtSeq_ge rs
+    simp only [dictSpec] at hd hc hf ⊢
+    obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 2 := ⟨fuel - 2, by omega⟩
+    have hit := rtl2_writes wcfg h version ac hu cfg hl ks hkl hat g (depth + 1) (cstack + 1)
+      (fun r hr => ⟨by have := hs r hr; omega, by have := hs r hr; omega, by have := hs r hr; omega⟩) (by omega) (by omega)
+    have hnull := (wObject_atom_writes wcfg h version ac g (depth + 1) (cstack + 1) (by omega) (by omega) false none 48 rfl).out
+    refine wObject_node_writes wcfg h version ac (g + 2) depth cstack a (hu _) (by simp [isInternedStr, hg])
+      (by omega) (by omega) _ ?_
+    rw [wComplexObject]
+    simp only [hg]
+    have := (Writes.out (wByte_writes (123 + 0))).seq (hit.seq hnull)
+    refine WritesOut.congr this ?_
+    simp
   | _, _, .tupS a vs rs hg hl hne hv h2 h3, fuel, depth, cstack, hd, hc, hf => by
     have hs := hgtSeq_ge rs
     simp only [tupleSSpec] at hd hc hf ⊢
@@ -391,6 +409,34 @@ theorem rtl_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : �
     have := hhead.seq htail
     refine WritesOut.congr (m := (do (wObject wcfg h version ac (fuel + 1) depth cstack false (some v)); (vs.map some).forM _)) this ?_
     simp [sersAll]
+
+theorem rtl2_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : ∀ x, wcfg.unique x = true) (cfg : Cfg) :
+    ∀ {vs : List Val} {rs : List RSpec}, RtL cfg version ac h vs rs → ∀ (ks : List Val), ks.length = vs.length →
+      (∀ k ∈ ks, AtomB k) → ∀ (fuel depth cstack : Nat),
+      (∀ r ∈ rs, depth + r.hgt ≤ maxDepth ∧ cstack + r.hgt ≤ wcfg.stack ∧ 2 * r.hgt ≤ fuel) →
+      depth + 1 ≤ maxDepth → cstack + 1 ≤ wcfg.stack →
+      WritesOut ((pairsOf ks vs).forM fun (kx : Val × Val) => do
+          wObject wcfg h version ac (fuel + 1) depth cstack false (some kx.1)
+          wObject wcfg h version ac (fuel + 1) depth cstack false (some kx.2)) (pairSer ks rs)
+  | _, _, .nil, ks, hlen, hat, fuel, depth, cstack, hr, hd, hc => by
+    have hks : ks = [] := List.length_eq_zero_iff.mp (by simpa using hlen)
+    subst hks
+    exact (Writes.pure).out
+  | _, _, .cons v r vs rs hv hl, ks, hlen, hat, fuel, depth, cstack, hr, hd, hc => by
+    cases ks with
+    | nil => simp at hlen
+    | cons k ks' =>
+      obtain ⟨b, hb, hnn⟩ := hat k (by simp)
+      have hk := (wObject_atom_writes wcfg h version ac fuel depth cstack hd hc false (some k) b hb).out
+      obtain ⟨h1, h2, h3⟩ := hr r (by simp)
+      have hval := rt_writes wcfg h version ac hu cfg hv fuel depth cstack h1 h2 h3
+      have htail := rtl2_writes wcfg h version ac hu cfg hl ks' (by simpa using hlen) (fun q hq => hat q (by simp [hq]))
+        fuel depth cstack (fun q hq => hr q (by simp [hq])) hd hc
+      have := (hk.seq hval).seq htail
+      refine WritesOut.congr (m := ((pairsOf (k :: ks') (v :: vs)).forM fun (kx : Val × Val) => do
+          wObject wcfg h version ac (fuel + 1) depth cstack false (some kx.1)
+          wObject wcfg h version ac (fuel + 1) depth cstack false (some kx.2))) this ?_
+      simp [pairSer, aByte, hb]
 end
 
 mutual
@@ -398,6 +444,8 @@ theorem rt_ok (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
     ∀ {v : Val} {r : RSpec}, Rt cfg version ac h v r → r.ok cfg
   | _, _, .atom v hv => atomSpec_ok cfg v hv
   | _, _, .leaf a o sp hg hs => hs.R
+  | _, _, .dict a ks vs rs hg hl hkl hat hnd hs1 he1 =>
+    dictSpec_ok cfg hs1 he1 ks rs (by rw [hkl]; exact hl.length_eq) hat hnd (rtl_ok cfg version ac h hl)
   | _, _, .code a n1 n2 n3 n4 n5 n6 v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 hg hac hallow r1 r2 r3 r4 r5 r6 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 hnc =>
     codeSpec_ok cfg hallow n1 n2 n3 n4 n5 n6 r1 r2 r3 r4 r5 r6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9
       (rt_ok cfg version ac h d0) (rt_ok cfg version ac h d1) (rt_ok cfg version ac h d2) (rt_ok cfg version ac h d3)
@@ -433,6 +481,11 @@ theorem rt_wf (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
     ∀ {v : Val} {r : RSpec}, Rt cfg version ac h v r → r.wf
   | _, _, .atom v hv => by simp [RSpec.wf, atomSpec]
   | _, _, .leaf a o sp hg hs => hs.wf
+  | _, _, .dict a ks vs rs hg hl hkl hat hnd hs1 he1 => by
+    have := needSeq_le rs (rtl_wf cfg version ac h hl)
+    have hp := pairSer_length ks rs (by rw [hkl]; exact hl.length_eq)
+    simp only [RSpec.wf, dictSpec, List.length_cons, List.length_append, hp]
+    omega
   | _, _, .code a n1 n2 n3 n4 n5 n6 v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 hg hac hallow r1 r2 r3 r4 r5 r6 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 hnc => by
     have w0 := rt_wf cfg version ac h d0
     have w1 := rt_wf cfg version ac h d1
@@ -498,6 +551,18 @@ theorem rt_closure (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
       (fun pre post => rt_closure cfg version ac h d8 pre post)
       (fun pre post => rt_closure cfg version ac h d9 pre post)
       hnc pre post
+  | _, _, .dict a ks vs rs hg hl hkl hat hnd hs1 he1, pre, post => by
+    have ih := rtl_closure cfg version ac h hl (pre ++ [Obj.dict (pairsOf ks (rootsAll rs (pre.length + 1)))]) post
+    have e : pre ++ (dictSpec ks rs).lay pre.length ++ post =
+        (pre ++ [Obj.dict (pairsOf ks (rootsAll rs (pre.length + 1)))]) ++
+          layAll rs (pre ++ [Obj.dict (pairsOf ks (rootsAll rs (pre.length + 1)))]).length ++ post := by
+      simp [dictSpec, List.append_assoc]
+    rw [e]
+    have hlen : (pre ++ [Obj.dict (pairsOf ks (rootsAll rs (pre.length + 1)))]).length = pre.length + 1 := by simp
+    rw [hlen] at ih ⊢
+    exact Rt.dict pre.length ks _ rs (by
+      have := heap_get_pre pre (layAll rs (pre.length + 1)) (Obj.dict (pairsOf ks (rootsAll rs (pre.length + 1)))) post
+      simpa [List.append_assoc] using this) ih (by rw [rootsAll_length]; exact hkl.trans hl.length_eq) hat hnd hs1 he1
   | _, _, .tupS a vs rs hg hl hne hv h2 h3, pre, post => by
     have ih := rtl_closure cfg version ac h hl (pre ++ [Obj.tuple ((rootsAll rs (pre.length + 1)).map some)]) post
     have e : pre ++ (tupleSSpec rs).lay pre.length ++ post =
