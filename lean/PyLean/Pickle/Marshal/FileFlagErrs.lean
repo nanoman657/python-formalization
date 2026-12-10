@@ -104,10 +104,11 @@ theorem hashCk_notEof (h : Heap) : ∀ (fuel : Nat) (path : List Nat) (v : Val) 
     hashCk h fuel path v = .error e → NotEof e
   | 0, _, _, e, he => by
     unfold hashCk at he
-    have h' : (Except.error PyExc.modelFuel : Py Unit) = .error e := he
+    have h' : (Except.error (PyExc.named "RecursionError" "~Stack overflow while hashing") : Py Unit)
+        = .error e := he
     injection h' with h''
     subst h''
-    exact notEof_modelFuel
+    simp [NotEof, PyExc.className]
   | fuel + 1, path, v, e, he => by
     unfold hashCk at he
     cases v with
@@ -213,10 +214,11 @@ theorem pyEq_notEof (h : Heap) : ∀ (n : Nat) (a b : Val) (e : PyExc),
     pyEq h n a b = .error e → NotEof e
   | 0, _, _, e, he => by
     unfold pyEq at he
-    have h' : (Except.error PyExc.modelFuel : Py Bool) = .error e := he
+    have h' : (Except.error (PyExc.named "RecursionError" "~Stack overflow in comparison") : Py Bool)
+        = .error e := he
     injection h' with h''
     subst h''
-    exact notEof_modelFuel
+    simp [NotEof, PyExc.className]
   | n + 1, a, b, e, he => by
     have hp := pyEq_notEof h n
     unfold pyEq at he
@@ -241,14 +243,14 @@ theorem notEof_of_eq_typeError {e : PyExc} {m : String} (he : PyExc.typeError m 
 
 /-! ## `dictSetItem`, `setAdd` -/
 
-theorem dictGo_notEof (h : Heap) (k v : Val) : ∀ (l : List (Val × Val)) (e : PyExc),
-    dictSetItem.go h k v l = .error e → NotEof e
+theorem dictGo_notEof (h : Heap) (es : Nat) (k v : Val) : ∀ (l : List (Val × Val)) (e : PyExc),
+    dictSetItem.go h es k v l = .error e → NotEof e
   | [], e, he => by
     unfold dictSetItem.go at he
     cases he
   | (k', v') :: rest, e, he => by
     unfold dictSetItem.go at he
-    cases hq : pyEq h (eqFuel h) k' k with
+    cases hq : pyEq h es k' k with
     | error e1 =>
       rw [hq] at he
       have h' : (Except.error e1 : Py _) = .error e := he
@@ -262,23 +264,23 @@ theorem dictGo_notEof (h : Heap) (k v : Val) : ∀ (l : List (Val × Val)) (e : 
         have h' : (Except.ok _ : Py _) = .error e := he
         cases h'
       | false =>
-        cases hg : dictSetItem.go h k v rest with
+        cases hg : dictSetItem.go h es k v rest with
         | error e1 =>
           rw [hg] at he
           have h' : (Except.error e1 : Py _) = .error e := he
           injection h' with h''
           subst h''
-          exact dictGo_notEof h k v rest e1 hg
+          exact dictGo_notEof h es k v rest e1 hg
         | ok r =>
           rw [hg] at he
           have h' : (Except.ok _ : Py _) = .error e := he
           cases h'
 
-theorem dictSetItem_notEof (h : Heap) (kvs : List (Val × Val)) (k v : Val) (e : PyExc)
-    (he : dictSetItem h kvs k v = .error e) : NotEof e := by
+theorem dictSetItem_notEof (h : Heap) (hs es : Nat) (kvs : List (Val × Val)) (k v : Val) (e : PyExc)
+    (he : dictSetItem h hs es kvs k v = .error e) : NotEof e := by
   unfold dictSetItem at he
-  have hr := hashCk_notEof h (eqFuel h) [] k
-  generalize hk : hashCk h (eqFuel h) [] k = r at he hr
+  have hr := hashCk_notEof h hs [] k
+  generalize hk : hashCk h hs [] k = r at he hr
   cases r with
   | error e1 =>
     have hn : NotEof e1 := hr e1 rfl
@@ -291,13 +293,13 @@ theorem dictSetItem_notEof (h : Heap) (kvs : List (Val × Val)) (k v : Val) (e :
       | (rw [← he]; simp [NotEof, PyExc.className])))
     all_goals (try simp_all [NotEof, PyExc.className])
   | ok u =>
-    exact dictGo_notEof h k v kvs e he
+    exact dictGo_notEof h es k v kvs e he
 
-theorem setAdd_notEof (h : Heap) (xs : List Val) (k : Val) (e : PyExc)
-    (he : setAdd h xs k = .error e) : NotEof e := by
+theorem setAdd_notEof (h : Heap) (hs es : Nat) (xs : List Val) (k : Val) (e : PyExc)
+    (he : setAdd h hs es xs k = .error e) : NotEof e := by
   unfold setAdd at he
-  have hr := hashCk_notEof h (eqFuel h) [] k
-  generalize hk : hashCk h (eqFuel h) [] k = r at he hr
+  have hr := hashCk_notEof h hs [] k
+  generalize hk : hashCk h hs [] k = r at he hr
   cases r with
   | error e1 =>
     have hn : NotEof e1 := hr e1 rfl
@@ -310,7 +312,7 @@ theorem setAdd_notEof (h : Heap) (xs : List Val) (k : Val) (e : PyExc)
       | (rw [← he]; simp [NotEof, PyExc.className])))
     all_goals (try simp_all [NotEof, PyExc.className])
   | ok u =>
-    cases ha : xs.anyM (fun x => pyEq h (eqFuel h) x k) with
+    cases ha : xs.anyM (fun x => pyEq h es x k) with
     | error e' =>
       rw [ha] at he
       have h' : (Except.error e' : Py (List Val)) = .error e := he

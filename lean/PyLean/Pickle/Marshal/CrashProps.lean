@@ -107,7 +107,8 @@ def MarshalLoadsNoCrash : Prop :=
 at least one gives the same run). -/
 theorem marshalLoadsNoCrash_refuted : ¬ MarshalLoadsNoCrash := by
   intro hc
-  exact hc { allowCode := false, newCode := fun _ _ => .ok (), maxSlots := 1 } crashData
+  let cfg : Cfg := { allowCode := false, newCode := fun _ _ => .ok (), maxSlots := 1, hashStack := 100, eqStack := 100 }
+  exact hc cfg crashData
     "tuplehash: NULL item" rfl
 
 end PyLean.Pickle.Marshal

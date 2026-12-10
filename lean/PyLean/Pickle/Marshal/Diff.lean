@@ -86,7 +86,7 @@ or list over `2 ^ 22` slots is a `MemoryError` here, and the harness skips such 
 outcome for them depends on the machine's memory. -/
 def diffCfg (allowCode : Bool) : Cfg :=
   { allowCode, newCode := fun _ _ => .error (.named "HARNESS" "code object completed")
-    maxSlots := 2 ^ 22 }
+    maxSlots := 2 ^ 22, hashStack := 2 ^ 20, eqStack := 2 ^ 20 }
 
 def getByteList (j : Json) (key : String) : Except String (List Nat) := do
   let a ← (← field j key).getArr?
