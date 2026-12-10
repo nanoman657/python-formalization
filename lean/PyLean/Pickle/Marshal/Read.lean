@@ -114,6 +114,16 @@ structure Cfg where
   message, `PyErr_NoMemory`) when `n` exceeds this, and succeed otherwise. Where CPython's
   real limit lies depends on the machine, so properties quantify over it. -/
   maxSlots : Nat
+  /-- C stack room, in frames, for the nested hash calls of `PyObject_Hash` on a tuple, a frozendict
+  or a slice (`tuplehash` and `frozendict_hash` call `_Py_EnterRecursiveCall`, Objects/tupleobject.c:387,
+  Objects/dictobject.c:8418). A chain of tuples that refer to each other through `TYPE_REF`s is as
+  deep as the data makes it, so on CPython the hash of a long chain raises `RecursionError`
+  (`Stack overflow ... while hashing a tuple`) once the stack is used up: about 130,000 tuples on
+  an 8 MB stack. The room depends on the machine, so properties quantify over it. -/
+  hashStack : Nat
+  /-- The same for the nested `PyObject_RichCompare` calls of an equality test of loaded keys
+  (`RecursionError`, `Stack overflow ... in comparison`; about 100,000 on an 8 MB stack). -/
+  eqStack : Nat
 
 structure RSt where
   /-- The buffer, `rf.ptr` to `rf.end`. -/
@@ -300,7 +310,7 @@ stack and raises `RecursionError`. Frozenset hashes reuse the stored element has
 (no descent), frozendict keys likewise (only values are hashed), and slices hash
 start, stop and step in order (Objects/sliceobject.c:651-672). -/
 def hashCk (h : Heap) : Nat → List Nat → Val → Py Unit
-  | 0, _, _ => .error .modelFuel
+  | 0, _, _ => .error (.named "RecursionError" "~Stack overflow while hashing")
   | fuel + 1, path, v =>
     match v with
     | .ref a =>
@@ -370,7 +380,7 @@ def tupleItems (h : Heap) : Val → Option (List (Option Val))
 
 /-- `PyObject_RichCompareBool(a, b, Py_EQ)` between hashable values, identity first. -/
 def pyEq (h : Heap) : Nat → Val → Val → Py Bool
-  | 0, _, _ => .error .modelFuel
+  | 0, _, _ => .error (.named "RecursionError" "~Stack overflow in comparison")
   | fuel + 1, a, b =>
     if a = b then .ok true
     else match numOf h a, numOf h b with
@@ -407,31 +417,30 @@ where
       if ← pyEq h fuel x y then eqSlots h fuel rest else pure false
     | _ :: _ => .error (segfault "tuple_richcompare: NULL item")
 
-def eqFuel (h : Heap) : Nat := 2 * h.length + 4
-
 /-- `PyDict_SetItem(d, key, val)` for a dict being loaded: hash, then replace the value of
 an equal key (keeping the old key) or append. A hash `TypeError` is reworded by
 `dict_unhashable_type` (Objects/dictobject.c:2441-2459); other exceptions pass. -/
-def dictSetItem (h : Heap) (kvs : List (Val × Val)) (k v : Val) : Py (List (Val × Val)) := do
-  match hashCk h (eqFuel h) [] k with
+def dictSetItem (h : Heap) (hs es : Nat) (kvs : List (Val × Val)) (k v : Val) :
+    Py (List (Val × Val)) := do
+  match hashCk h hs [] k with
   | .error (.typeError m) => .error (.typeError s!"cannot use '{typeName h k}' as a dict key ({m})")
   | .error e => .error e
   | .ok () =>
     let rec go : List (Val × Val) → Py (List (Val × Val))
       | [] => .ok [(k, v)]
       | (k', v') :: rest => do
-        if ← pyEq h (eqFuel h) k' k then .ok ((k', v) :: rest)
+        if ← pyEq h es k' k then .ok ((k', v) :: rest)
         else return (k', v') :: (← go rest)
     go kvs
 
 /-- `PySet_Add(s, key)`: hash, then add unless an equal element is present. The hash
 `TypeError` is reworded by `set_unhashable_type` (Objects/setobject.c:346-358). -/
-def setAdd (h : Heap) (xs : List Val) (k : Val) : Py (List Val) := do
-  match hashCk h (eqFuel h) [] k with
+def setAdd (h : Heap) (hs es : Nat) (xs : List Val) (k : Val) : Py (List Val) := do
+  match hashCk h hs [] k with
   | .error (.typeError m) => .error (.typeError s!"cannot use '{typeName h k}' as a set element ({m})")
   | .error e => .error e
   | .ok () =>
-    if ← xs.anyM fun x => pyEq h (eqFuel h) x k then .ok xs else .ok (xs ++ [k])
+    if ← xs.anyM fun x => pyEq h es x k then .ok xs else .ok (xs ++ [k])
 
 /-! ## `r_object` -/
 
@@ -658,7 +667,7 @@ def dictLoop (cfg : Cfg) : Nat → Nat → Nat → RM Unit
     let some val ← rObject cfg fuel depth | pure ()
     let s ← get
     let .dict kvs := s.heap.get a | pure ()
-    let kvs ← liftPy (dictSetItem s.heap kvs key val)
+    let kvs ← liftPy (dictSetItem s.heap cfg.hashStack cfg.eqStack kvs key val)
     setObj a (.dict kvs)
     dictLoop cfg fuel depth a
 termination_by structural fuel _ _ => fuel
@@ -672,7 +681,7 @@ def setLoop (cfg : Cfg) : Nat → Nat → Nat → Nat → RM Unit
       | throw (.typeError "NULL object in marshal data for set")
     let s ← get
     let xs := match s.heap.get a with | .set xs | .frozenset xs => xs | _ => []
-    let xs ← liftPy (setAdd s.heap xs x)
+    let xs ← liftPy (setAdd s.heap cfg.hashStack cfg.eqStack xs x)
     match s.heap.get a with
     | .set _ => setObj a (.set xs)
     | _ => setObj a (.frozenset xs)

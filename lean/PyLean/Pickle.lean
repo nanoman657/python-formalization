@@ -20,6 +20,13 @@ import PyLean.Pickle.ToolsOpt
 import PyLean.Pickle.DecChunk
 import PyLean.Pickle.DecTwins
 import PyLean.Pickle.Marshal.LongProps
+import PyLean.Pickle.Marshal.FuelWrite
+import PyLean.Pickle.Marshal.FuelRead
+import PyLean.Pickle.Marshal.Utf8Fuel
+import PyLean.Pickle.Marshal.CodeAllowed
+import PyLean.Pickle.Marshal.ReaderTypes
+import PyLean.Pickle.Marshal.WriterTypes
+import PyLean.Pickle.Marshal.WriterContainers
 import PyLean.Pickle.Marshal.CrashProps
 import PyLean.Pickle.Marshal.Pieces
 import PyLean.Pickle.Marshal.FileFlag
@@ -75,6 +82,8 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   RRefBehaviour rRefBehaviour_proven WReserve wReserve_proven ReaderFloatStr readerFloatStr_proven
   WriterFloatStr writerFloatStr_proven DtoaDigitsAscii dtoaDigitsAscii_proven WriterFloatStrBytes writerFloatStrBytes_proven SmallIntPathAscii smallIntPathAscii_proven ReadObjectOutcomes readObjectOutcomes_proven ReadEntryPoint
   readEntryPoint_proven WriteEntryPoint writeEntryPoint_proven DumpsOutcomes dumpsOutcomes_proven)
+open PyLean.Pickle.Marshal (WriterContainers writerContainers_proven WriterTypes writerTypes_proven CodeAllowedOnly codeAllowedOnly_proven RObjectTypeCodes rObjectTypeCodes_proven DumpsFuelAdequate dumpsFuelAdequate_proven LoadsFuelAdequate loadsFuelAdequate_proven
+  StrtodFuel Utf8Fuel utf8Fuel_proven)
 open PyLean.Binary64 (DtoaBigDigits dtoaBigDigits_proven)
 
 def entries : List Entry := [
@@ -211,7 +220,7 @@ def entries : List Entry := [
     statement := "w_reserve on a bytes writer returns 0 without a new error when ptr is NULL; otherwise the new size is size + max(delta, needed) with delta = size + 1024 up to 16 MiB and size / 8 above, it is NOMEMORY exactly when that sum exceeds PY_SSIZE_T_MAX, a grown buffer holds the needed bytes, and WFERR_NOMEMORY is MemoryError."
     source := "invariant (the writer's buffer always has room for the bytes written); Python/marshal.c:138-170, :1959-1979"
     status := .proven, prop := ``WReserve, thm := some ``wReserve_proven
-    notes := "Chosen over an exclusion because the NOMEMORY outcome is deterministic arithmetic, not an allocator result. Model-only: it needs a buffer of about 2**62 bytes. A _PyBytes_Resize failure (an allocator MemoryError) and the FILE* branch (w_flush, excluded C-API writers) are not modelled; the model keeps the output as one list, so growth itself is invisible elsewhere." },
+    notes := "Chosen over an exclusion because the NOMEMORY outcome is deterministic arithmetic, not an allocator result. Model-only: it needs a buffer of about 2**62 bytes. A _PyBytes_Resize failure (an allocator MemoryError) and the FILE* branch (w_flush, excluded C-API writers) are not modelled; the model keeps the output as one list, so growth itself is invisible elsewhere. Review (HOLLOW) said wReserve is used by nothing in the writer and omits the _PyBytes_Resize failure. Not changed: making wByte and wString call wReserve would need the buffer as a size and a pointer instead of a list, and the only observable difference is the allocator's MemoryError, which no input forces (Python-level bytes cannot reach 2**62 bytes). So the row is the buffer-growth arithmetic alone and stays so; it should be read as 'models w_reserve in isolation', not as a statement about marshal.dumps." },
   { id := "marshal-reader-float-str", pyFile := "Python/marshal.c"
     pyFns := ["r_float_str"]
     statement := "r_float_str with no byte left is EOFError 'EOF read where not expected'; a length byte n with fewer than n bytes after it is EOFError ('marshal data too short' on bytes, 'EOF read where not expected' on a file); otherwise it reads the n bytes and gives what PyOS_string_to_double gives for the text and a NUL: its ValueError 'could not convert string to float' on a parse failure (the empty text, abc, 0x1p3, a leading or trailing space) or its value."
@@ -272,6 +281,54 @@ def entries : List Entry := [
     source := "invariant (dtoa returns digit strings); Python/dtoa.c:1141-1205, :1128-1135, :2543-2787"
     status := .proven, prop := ``DtoaBigDigits, thm := some ``dtoaBigDigits_proven
     notes := "Shrinks marshal-dtoa-digits-ascii: for 17 digits the floating-point quick path is not taken (ilim 17 is above Quick_max 14), so what remains open there is the small-integer path (smallIntDigits: be >= 0 and k <= 14), whose digit trunc(u / 10**k) is below 80 only if the log10 estimate k is at most one too large, a floating-point error argument. That d2b(u) has limbs below 2**32, the hypothesis on the starting bigint, is proven separately (PyLean.Binary64.limbs32_d2b). Not proven here: the assembly of the three paths into one statement about _Py_dg_dtoa (an attempt on the nested matches of _Py_dg_dtoa hit simp's step limit and was dropped). No pyFns are credited: the Python/dtoa.c rows belong to the Binary64 module." },
+  { id := "marshal-read-entry-allow-code", pyFile := "Python/marshal.c"
+    pyFns := ["PyMarshal_ReadObjectFromString", "r_object", "read_object"]
+    statement := "For every input and reader configuration, marshal.loads(data, allow_code=False) either gives exactly what PyMarshal_ReadObjectFromString (allow_code=True) gives, or raises ValueError 'unmarshalling code objects is disallowed': the allow_code flag changes nothing else about what r_object reads."
+    source := "C API, Doc/c-api/marshal.rst; Python/marshal.c:1590, :1907-1925"
+    status := .proven, prop := ``CodeAllowedOnly, thm := some ``codeAllowedOnly_proven
+    notes := "Proved by walking both readers together (CodeAllowed.lean, relation Alt closed under the monad): the two runs are the same computation until TYPE_CODE, and the false run raises there. It does not say the allow_code=True run cannot raise that message: the abstract Cfg.newCode (_PyCode_Validate, _PyCode_New) is an input and could, in the model, return any error; CPython's does not. The statement replaces single examples (the lone byte c) as the all-input content of the C entry point." },
+  { id := "marshal-r-object-codes", pyFile := "Python/marshal.c"
+    pyFns := ["r_object"]
+    statement := "r_object: a code whose low seven bits are none of the thirty accepted type codes is ValueError 'bad marshal data (unknown type code)' for every following byte and every fuel; N, S, ., F, T with or without FLAG_REF read one byte, give None, StopIteration, Ellipsis, False, True and register nothing."
+    source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:1199-1783"
+    status := .proven, prop := ``RObjectTypeCodes, thm := some ``rObjectTypeCodes_proven
+    notes := "Per-type content of r_object for the code table. The payloads of the other codes are covered by the family entries (marshal-reader-ints, -long64, -floats, -bytes, marshal-r-ref, the int round trip); containers, strings (z, Z, a, A, t, u), complex numbers and code objects have no all-input per-code statement yet." },
+  { id := "marshal-w-complex-types", pyFile := "Python/marshal.c"
+    pyFns := ["w_complex_object", "w_object", "_PyMarshal_WriteObjectToString", "w_string", "w_pstring", "w_short_pstring", "w_float_bin", "w_ref"]
+    statement := "For every str (code points up to 0x10FFFF, lengths within SIZE32_MAX), bytearray and complex object, marshal.dumps writes: for a str, z or Z (ASCII under 256 characters from version 4; interned is Z), a or A (longer ASCII), t (interned, version 3 and up) or u, with FLAG_REF if w_ref asked for it, then a one-byte length and the ASCII, a 32-bit length and the ASCII, or the 32-bit length of the UTF-8 bytes and those; for a bytearray, s, the 32-bit length and the bytes; for a complex number from version 2, y and the two little-endian doubles."
+    source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:500-776"
+    status := .proven, prop := ``WriterTypes, thm := some ``writerTypes_proven
+    notes := "Per-type content of w_complex_object for the leaf types the earlier entries do not cover (bytes, float, int are marshal-dumps-outcomes and marshal-w-pylong); tuples, lists, dicts, sets, frozensets, slices and code objects have no per-type statement yet beyond their bodies being walked by marshal-dumps-fuel. Version 0 and 1 complex numbers (text) are not stated." },
+  { id := "marshal-w-containers", pyFile := "Python/marshal.c"
+    pyFns := ["w_complex_object", "w_object", "_PyMarshal_WriteObjectToString", "w_long"]
+    statement := "For every tuple or list of atoms (NULL, None, StopIteration, Ellipsis, False, True) of at most SIZE32_MAX items, with room for two C frames, marshal.dumps writes the header and then each atom's byte in order: a tuple is ')' and a count byte from version 4 below 256 items, '(' and a 32-bit count otherwise, a list is '[' and a 32-bit count, with FLAG_REF if w_ref asked for it."
+    source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:500-776"
+    status := .proven, prop := ``WriterContainers, thm := some ``writerContainers_proven
+    notes := "Container per-type content, for atoms as items: the item loop of w_complex_object is walked for every length. Containers of containers, dicts, sets (whose sort-key pass is the interesting part), frozendicts, slices and code objects have no per-type statement yet beyond marshal-dumps-fuel." },
+  { id := "marshal-dumps-fuel", pyFile := "Python/marshal.c"
+    pyFns := ["w_object", "w_complex_object", "_PyMarshal_WriteObjectToString", "marshal_dumps_impl", "w_float_str", "w_ref", "w_complete", "w_PyLong"]
+    statement := "With cfg.stack frames of C stack, marshal.dumps never ends in the model's fuel exhaustion (modelFuel, which is not a Python outcome): for every heap, value, version and allow_code the fuel 3 * stack + 6 that dumps passes is enough; a w_object call with 3 * (stack - cstack) + 1 units, a w_complex_object call with 3 * (stack - cstack) + 3, the nested writer a set's sort keys start with 3 * (stack - cstack) + 2, and the 17-digit float formatter (every double) never run out."
+    source := "invariant (no model artefact reaches the Python-visible outcome); Python/marshal.c:462-776, :1929-1983, :2112-2117"
+    status := .proven, prop := ``DumpsFuelAdequate, thm := some ``dumpsFuelAdequate_proven
+    notes := "Proven by walking every arm of wObject and wComplexObject (FuelWrite.lean, tactic nf_w over NoErr.lean) with the invariant 'cstack <= stack and 3 * (stack - cstack) + 1 <= fuel'; the bound is the C stack, not the depth limit, since a walk through sets restarts the depth (marshal-dumps-stack-safe). The only model call outside the walk with fuel of its own is the Binary64 dtoa model: FloatTotal.lean proves `_Py_dg_dtoa dd 2 17` is never none (the digit loop of dtoaBig in mode 2 stops after at most 17 digits, with fuel 1300). A wrong writer would not satisfy this unless it never exhausted its fuel; a walk with fuel one unit shorter per level would." },
+  { id := "marshal-loads-fuel", pyFile := "Python/marshal.c"
+    pyFns := ["r_object", "marshal_loads_impl", "read_object"]
+    statement := "Assuming the Binary64 strtod model never runs out of fuel on a text of at most 255 bytes (marshal-strtod-fuel, open), and that the code constructor the reader is given is a CPython function that does not produce model fuel exhaustion, marshal.loads never ends in modelFuel on any input: the fuel 4 * len + 8 is enough, because every r_object call reads a byte first. A hashing or comparison recursion deeper than the C stack is RecursionError."
+    source := "invariant (no model artefact reaches the Python-visible outcome); Python/marshal.c:1199-1783, :1786-1806, :2135-2153"
+    status := .proven, prop := ``LoadsFuelAdequate, thm := some ``loadsFuelAdequate_proven
+    notes := "Conditional: proven for every reader configuration and input given StrtodFuel (a named open entry) and that Cfg.newCode never yields modelFuel; the UTF-8 decoder's fuel is proven (marshal-utf8-fuel). FuelRead.lean walks rObject, readTuple, fillSlots, dictLoop, setLoop and codeField with the measure: rObject with 3 * r + 1 units of fuel started with r bytes left never runs out and reads at least one byte, the loops decrease fuel by one per item while the bytes left decrease by at least one. The model change that made this provable: the fuel of hashCk and pyEq used to be 2 * |heap| + 4, which is neither the C stack nor provably enough; it is now Cfg.hashStack / Cfg.eqStack and exhaustion is RecursionError. CPython 3.15.2 does raise RecursionError for a chain of about 130,000 tuples that refer to each other through TYPE_REF (hash) or 100,000 (compare) on an 8 MB stack; the old model returned the value." },
+  { id := "marshal-strtod-fuel", pyFile := "Python/marshal.c"
+    pyFns := []
+    statement := "For every text of at most 255 bytes, the Binary64 model of PyOS_string_to_double (the text and a NUL) returns a result, not an exhausted loop fuel: its correction loop has fuel 64."
+    source := "invariant (model fuel); Python/marshal.c:1127-1143, Python/dtoa.c:1387-2110"
+    status := .open, prop := ``StrtodFuel
+    notes := "Open: it is the termination of the correctly-rounded strtod loop, a numerical claim about the Binary64 model (open there too: strtod-correctly-rounded). Exercised by the difftest (random and edge float texts at version 1, 50000 cases per seed, no model fuel exhaustion)." },
+  { id := "marshal-utf8-fuel", pyFile := "Python/marshal.c"
+    pyFns := []
+    statement := "For every byte string, the UTF-8 decoder with surrogatepass (what r_object uses for TYPE_UNICODE and TYPE_INTERNED) returns a result, not an exhausted loop fuel."
+    source := "invariant (model fuel); Python/marshal.c:1376-1406"
+    status := .proven, prop := ``Utf8Fuel, thm := some ``utf8Fuel_proven
+    notes := "Each round of utf8DecodeLoop takes a character of 1 to 4 bytes (utf8Step) or hands over to the surrogatepass handler, which resumes three bytes on; the loop's fuel is the input length plus one. Statement about the UnicodeObj model that marshal.loads uses, proven in Utf8Fuel.lean." },
   { id := "marshal-dumps-stack-safe", pyFile := "Python/marshal.c"
     pyFns := ["w_complex_object", "_PyMarshal_WriteObjectToString", "w_object", "w_ref", "w_long",
       "marshal_dumps_impl"]

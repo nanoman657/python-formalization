@@ -548,7 +548,7 @@ theorem sim_dictLoop (cfg : Cfg) (hN : NewCodeNoShort cfg) :
     repeat' (first
       | with_reducible exact sim_rObject cfg hN _ _
       | with_reducible exact sim_dictLoop cfg hN _ _ _
-      | with_reducible exact sim_liftPy (fun e he => notEof_toFileErr (dictSetItem_notEof _ _ _ _ e he))
+      | with_reducible exact sim_liftPy (fun e he => notEof_toFileErr (dictSetItem_notEof _ _ _ _ _ _ e he))
       | sim_rm_step)
 
 theorem sim_setLoop (cfg : Cfg) (hN : NewCodeNoShort cfg) :
@@ -565,7 +565,7 @@ theorem sim_setLoop (cfg : Cfg) (hN : NewCodeNoShort cfg) :
     repeat' (first
       | with_reducible exact sim_rObject cfg hN _ _
       | with_reducible exact sim_setLoop cfg hN _ _ _ _
-      | with_reducible exact sim_liftPy (fun e he => notEof_toFileErr (setAdd_notEof _ _ _ e he))
+      | with_reducible exact sim_liftPy (fun e he => notEof_toFileErr (setAdd_notEof _ _ _ _ _ e he))
       | sim_rm_step)
 
 theorem sim_codeField (cfg : Cfg) (hN : NewCodeNoShort cfg) :
