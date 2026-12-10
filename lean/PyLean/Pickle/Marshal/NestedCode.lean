@@ -26,13 +26,13 @@ theorem rLong_step (x : Int) (lo : -(2 ^ 31) ≤ x) (hi : x < 2 ^ 31) (s : RSt) 
   simp [longLE]
 
 theorem codeField_step (cfg : Cfg) (r : RSpec) (hok : r.ok cfg) (depth g : Nat) (hd : depth + r.hgt ≤ maxDepth)
-    (hn : r.need ≤ g) (s : RSt) (rest : List Nat) (hs : s.data.drop s.pos = r.ser ++ rest) :
+    (hn : r.need ≤ g) (s : RSt) (rest : List Nat) (hs : s.data.drop s.pos = r.ser ++ rest) (hR : s.refs.length < 0x7ffffffe) :
     (codeField cfg (g + 2) depth).run s = .ok (r.root s.heap.length, { s with pos := s.pos + r.ser.length, heap := s.heap ++ r.lay s.heap.length }) ∧
     ({ s with pos := s.pos + r.ser.length, heap := s.heap ++ r.lay s.heap.length } : RSt).data.drop
       ({ s with pos := s.pos + r.ser.length, heap := s.heap ++ r.lay s.heap.length } : RSt).pos = rest := by
   refine ⟨?_, ?_⟩
   · unfold codeField
-    have e := hok depth g s rest hd hn hs
+    have e := hok depth g s rest hd hn hs hR
     rw [StateT.run_bind, e]
     simp only [bind, Except.bind]
     rfl
@@ -44,6 +44,9 @@ theorem codeField_step (cfg : Cfg) (r : RSpec) (hok : r.ok cfg) (depth g : Nat) 
 /-- `s'` is `s` after reading `n` bytes and appending `g` to the heap. -/
 def Adv (s s' : RSt) (n : Nat) (g : List Obj) : Prop :=
   s'.data = s.data ∧ s'.pos = s.pos + n ∧ s'.refs = s.refs ∧ s'.heap = s.heap ++ g ∧ s'.readable = s.readable
+
+theorem Adv_lt {s s' : RSt} {n : Nat} {g : List Obj} (h : Adv s s' n g) {B : Nat} (hB : s.refs.length < B) :
+    s'.refs.length < B := by rw [h.2.2.1]; exact hB
 
 theorem Adv.trans {s s1 s2 : RSt} {n m : Nat} {g g' : List Obj} (h1 : Adv s s1 n g) (h2 : Adv s1 s2 m g') :
     Adv s s2 (n + m) (g ++ g') := by
@@ -58,10 +61,10 @@ theorem rLong_step2 (x : Int) (lo : -(2 ^ 31) ≤ x) (hi : x < 2 ^ 31) (s : RSt)
   exact ⟨_, e, ⟨rfl, rfl, rfl, by simp, rfl⟩, d⟩
 
 theorem codeField_step2 (cfg : Cfg) (r : RSpec) (hok : r.ok cfg) (depth g : Nat) (hd : depth + r.hgt ≤ maxDepth)
-    (hn : r.need ≤ g) (s : RSt) (rest : List Nat) (hs : s.data.drop s.pos = r.ser ++ rest) :
+    (hn : r.need ≤ g) (s : RSt) (rest : List Nat) (hs : s.data.drop s.pos = r.ser ++ rest) (hR : s.refs.length < 0x7ffffffe) :
     ∃ s', (codeField cfg (g + 2) depth).run s = .ok (r.root s.heap.length, s') ∧
       Adv s s' r.ser.length (r.lay s.heap.length) ∧ s'.data.drop s'.pos = rest := by
-  obtain ⟨e, d⟩ := codeField_step cfg r hok depth g hd hn s rest hs
+  obtain ⟨e, d⟩ := codeField_step cfg r hok depth g hd hn s rest hs hR
   exact ⟨_, e, ⟨rfl, rfl, rfl, rfl, rfl⟩, d⟩
 
 theorem get_run (s : RSt) : (get : RM RSt).run s = .ok (s, s) := rfl
@@ -100,7 +103,7 @@ theorem codeSpec_ok (cfg : Cfg) (hallow : cfg.allowCode = true) (a p k s f fl : 
     (hnc : ∀ (H : Heap), cfg.newCode (H ++ layAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] H.length)
       (codeFieldsOf a p k s f fl (rootsAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] H.length)) = .ok ()) :
     (codeSpec a p k s f fl c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).ok cfg := by
-  intro depth fuel st rest hd hn hst
+  intro depth fuel st rest hd hn hst hR
   have hser : st.data.drop st.pos = 99 :: (longLE a ++ (longLE p ++ (longLE k ++ (longLE s ++ (longLE f ++ (c0.ser ++ (c1.ser ++ (c2.ser ++ (c3.ser ++ (c4.ser ++ (c5.ser ++ (c6.ser ++ (c7.ser ++ (longLE fl ++ (c8.ser ++ (c9.ser ++ rest)))))))))))))))) := by
     simpa [codeSpec] using hst
   simp only [codeSpec] at hd hn
@@ -138,27 +141,43 @@ theorem codeSpec_ok (cfg : Cfg) (hallow : cfg.allowCode = true) (a p k s f fl : 
   refine runs_bind e4 ?_
   obtain ⟨s5, e5, a5, d5⟩ := rLong_step2 f hf.1 hf.2 s4 (c0.ser ++ (c1.ser ++ (c2.ser ++ (c3.ser ++ (c4.ser ++ (c5.ser ++ (c6.ser ++ (c7.ser ++ (longLE fl ++ (c8.ser ++ (c9.ser ++ rest))))))))))) d4
   refine runs_bind e5 ?_
-  obtain ⟨s6, e6, a6, d6⟩ := codeField_step2 cfg c0 o0 (depth + 1) g hh0 (by omega) s5 (c1.ser ++ (c2.ser ++ (c3.ser ++ (c4.ser ++ (c5.ser ++ (c6.ser ++ (c7.ser ++ (longLE fl ++ (c8.ser ++ (c9.ser ++ rest)))))))))) d5
+  have hR0 : st0.refs.length < 0x7ffffffe := Adv_lt a0 hR
+  have hR1 : s1.refs.length < 0x7ffffffe := Adv_lt a1 hR0
+  have hR2 : s2.refs.length < 0x7ffffffe := Adv_lt a2 hR1
+  have hR3 : s3.refs.length < 0x7ffffffe := Adv_lt a3 hR2
+  have hR4 : s4.refs.length < 0x7ffffffe := Adv_lt a4 hR3
+  have hR5 : s5.refs.length < 0x7ffffffe := Adv_lt a5 hR4
+  obtain ⟨s6, e6, a6, d6⟩ := codeField_step2 cfg c0 o0 (depth + 1) g hh0 (by omega) s5 (c1.ser ++ (c2.ser ++ (c3.ser ++ (c4.ser ++ (c5.ser ++ (c6.ser ++ (c7.ser ++ (longLE fl ++ (c8.ser ++ (c9.ser ++ rest)))))))))) d5 hR5
   refine runs_bind e6 ?_
-  obtain ⟨s7, e7, a7, d7⟩ := codeField_step2 cfg c1 o1 (depth + 1) g hh1 (by omega) s6 (c2.ser ++ (c3.ser ++ (c4.ser ++ (c5.ser ++ (c6.ser ++ (c7.ser ++ (longLE fl ++ (c8.ser ++ (c9.ser ++ rest))))))))) d6
+  have hR6 : s6.refs.length < 0x7ffffffe := Adv_lt a6 hR5
+  obtain ⟨s7, e7, a7, d7⟩ := codeField_step2 cfg c1 o1 (depth + 1) g hh1 (by omega) s6 (c2.ser ++ (c3.ser ++ (c4.ser ++ (c5.ser ++ (c6.ser ++ (c7.ser ++ (longLE fl ++ (c8.ser ++ (c9.ser ++ rest))))))))) d6 hR6
   refine runs_bind e7 ?_
-  obtain ⟨s8, e8, a8, d8⟩ := codeField_step2 cfg c2 o2 (depth + 1) g hh2 (by omega) s7 (c3.ser ++ (c4.ser ++ (c5.ser ++ (c6.ser ++ (c7.ser ++ (longLE fl ++ (c8.ser ++ (c9.ser ++ rest)))))))) d7
+  have hR7 : s7.refs.length < 0x7ffffffe := Adv_lt a7 hR6
+  obtain ⟨s8, e8, a8, d8⟩ := codeField_step2 cfg c2 o2 (depth + 1) g hh2 (by omega) s7 (c3.ser ++ (c4.ser ++ (c5.ser ++ (c6.ser ++ (c7.ser ++ (longLE fl ++ (c8.ser ++ (c9.ser ++ rest)))))))) d7 hR7
   refine runs_bind e8 ?_
-  obtain ⟨s9, e9, a9, d9⟩ := codeField_step2 cfg c3 o3 (depth + 1) g hh3 (by omega) s8 (c4.ser ++ (c5.ser ++ (c6.ser ++ (c7.ser ++ (longLE fl ++ (c8.ser ++ (c9.ser ++ rest))))))) d8
+  have hR8 : s8.refs.length < 0x7ffffffe := Adv_lt a8 hR7
+  obtain ⟨s9, e9, a9, d9⟩ := codeField_step2 cfg c3 o3 (depth + 1) g hh3 (by omega) s8 (c4.ser ++ (c5.ser ++ (c6.ser ++ (c7.ser ++ (longLE fl ++ (c8.ser ++ (c9.ser ++ rest))))))) d8 hR8
   refine runs_bind e9 ?_
-  obtain ⟨s10, e10, a10, d10⟩ := codeField_step2 cfg c4 o4 (depth + 1) g hh4 (by omega) s9 (c5.ser ++ (c6.ser ++ (c7.ser ++ (longLE fl ++ (c8.ser ++ (c9.ser ++ rest)))))) d9
+  have hR9 : s9.refs.length < 0x7ffffffe := Adv_lt a9 hR8
+  obtain ⟨s10, e10, a10, d10⟩ := codeField_step2 cfg c4 o4 (depth + 1) g hh4 (by omega) s9 (c5.ser ++ (c6.ser ++ (c7.ser ++ (longLE fl ++ (c8.ser ++ (c9.ser ++ rest)))))) d9 hR9
   refine runs_bind e10 ?_
-  obtain ⟨s11, e11, a11, d11⟩ := codeField_step2 cfg c5 o5 (depth + 1) g hh5 (by omega) s10 (c6.ser ++ (c7.ser ++ (longLE fl ++ (c8.ser ++ (c9.ser ++ rest))))) d10
+  have hR10 : s10.refs.length < 0x7ffffffe := Adv_lt a10 hR9
+  obtain ⟨s11, e11, a11, d11⟩ := codeField_step2 cfg c5 o5 (depth + 1) g hh5 (by omega) s10 (c6.ser ++ (c7.ser ++ (longLE fl ++ (c8.ser ++ (c9.ser ++ rest))))) d10 hR10
   refine runs_bind e11 ?_
-  obtain ⟨s12, e12, a12, d12⟩ := codeField_step2 cfg c6 o6 (depth + 1) g hh6 (by omega) s11 (c7.ser ++ (longLE fl ++ (c8.ser ++ (c9.ser ++ rest)))) d11
+  have hR11 : s11.refs.length < 0x7ffffffe := Adv_lt a11 hR10
+  obtain ⟨s12, e12, a12, d12⟩ := codeField_step2 cfg c6 o6 (depth + 1) g hh6 (by omega) s11 (c7.ser ++ (longLE fl ++ (c8.ser ++ (c9.ser ++ rest)))) d11 hR11
   refine runs_bind e12 ?_
-  obtain ⟨s13, e13, a13, d13⟩ := codeField_step2 cfg c7 o7 (depth + 1) g hh7 (by omega) s12 (longLE fl ++ (c8.ser ++ (c9.ser ++ rest))) d12
+  have hR12 : s12.refs.length < 0x7ffffffe := Adv_lt a12 hR11
+  obtain ⟨s13, e13, a13, d13⟩ := codeField_step2 cfg c7 o7 (depth + 1) g hh7 (by omega) s12 (longLE fl ++ (c8.ser ++ (c9.ser ++ rest))) d12 hR12
   refine runs_bind e13 ?_
   obtain ⟨s14, e14, a14, d14⟩ := rLong_step2 fl hfl.1 hfl.2 s13 (c8.ser ++ (c9.ser ++ rest)) d13
   refine runs_bind e14 ?_
-  obtain ⟨s15, e15, a15, d15⟩ := codeField_step2 cfg c8 o8 (depth + 1) g hh8 (by omega) s14 (c9.ser ++ rest) d14
+  have hR13 : s13.refs.length < 0x7ffffffe := Adv_lt a13 hR12
+  have hR14 : s14.refs.length < 0x7ffffffe := Adv_lt a14 hR13
+  obtain ⟨s15, e15, a15, d15⟩ := codeField_step2 cfg c8 o8 (depth + 1) g hh8 (by omega) s14 (c9.ser ++ rest) d14 hR14
   refine runs_bind e15 ?_
-  obtain ⟨s16, e16, a16, d16⟩ := codeField_step2 cfg c9 o9 (depth + 1) g hh9 (by omega) s15 rest d15
+  have hR15 : s15.refs.length < 0x7ffffffe := Adv_lt a15 hR14
+  obtain ⟨s16, e16, a16, d16⟩ := codeField_step2 cfg c9 o9 (depth + 1) g hh9 (by omega) s15 rest d15 hR15
   refine runs_bind e16 ?_
   refine runs_bind (get_run _) ?_
   obtain ⟨L0, hL0⟩ : ∃ L0, L0 = st0.heap.length := ⟨_, rfl⟩

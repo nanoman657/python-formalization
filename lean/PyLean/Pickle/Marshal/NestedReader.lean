@@ -25,7 +25,7 @@ structure RSpec where
 heap, from any state. -/
 def RSpec.ok (cfg : Cfg) (r : RSpec) : Prop :=
   ∀ (depth fuel : Nat) (s : RSt) (rest : List Nat), depth + r.hgt ≤ maxDepth → r.need ≤ fuel →
-    s.data.drop s.pos = r.ser ++ rest →
+    s.data.drop s.pos = r.ser ++ rest → s.refs.length < 0x7ffffffe →
     (rObject cfg (fuel + 1) depth).run s = .ok (some (r.root s.heap.length),
       { s with pos := s.pos + r.ser.length, heap := s.heap ++ r.lay s.heap.length })
 
@@ -33,7 +33,7 @@ def atomSpec (v : Val) : RSpec := ⟨[aByte v], fun _ => [], fun _ => v, 0, 1⟩
 
 theorem atomSpec_ok (cfg : Cfg) (v : Val) (h : AtomB v) : (atomSpec v).ok cfg := by
   obtain ⟨b, hb, hn⟩ := h
-  intro depth fuel s rest hd _ hs
+  intro depth fuel s rest hd _ hs _
   have hs' : s.data.drop s.pos = aByte v :: rest := by simpa [atomSpec] using hs
   have := rObject_atom cfg fuel depth (by simpa [atomSpec] using hd) s (aByte v) rest hs' v
     (atom_hv v b hb hn) (by simp only [aByte]; omega)
@@ -66,25 +66,25 @@ theorem fillSlots_specs (cfg : Cfg) (depth a : Nat) (what : String) (mk : List (
     (hne : ∀ items, mk items ≠ default) :
     ∀ (rs : List RSpec), (∀ r ∈ rs, r.ok cfg) → (∀ r ∈ rs, depth + r.hgt ≤ maxDepth) →
     ∀ (fuel i : Nat) (items : List (Option Val)) (s : RSt) (rest : List Nat),
-    needSeq rs ≤ fuel → s.data.drop s.pos = sersAll rs ++ rest → Heap.get s.heap a = mk items →
+    needSeq rs ≤ fuel → s.data.drop s.pos = sersAll rs ++ rest → Heap.get s.heap a = mk items → s.refs.length < 0x7ffffffe →
     (fillSlots cfg fuel depth a what i rs.length).run s =
       .ok ((), { s with pos := s.pos + (sersAll rs).length, heap := (s.heap ++ layAll rs s.heap.length).set a (mk (fillT items i (rootsAll rs s.heap.length))) }) := by
   intro rs
   induction rs with
   | nil =>
-    intro _ _ fuel i items s rest hf hs hg
+    intro _ _ fuel i items s rest hf hs hg _
     obtain ⟨f, rfl⟩ : ∃ f, fuel = f + 1 := ⟨fuel - 1, by simp [needSeq] at hf; omega⟩
     have := heap_set_self s.heap a _ (heap_lt_of_ne s.heap a _ (hne items) hg) hg
     simp [fillSlots, fillT, layAll, rootsAll, sersAll, this]
     rfl
   | cons r rs ih =>
-    intro hok hhg fuel i items s rest hf hs hg
+    intro hok hhg fuel i items s rest hf hs hg hR
     obtain ⟨f, rfl⟩ : ∃ f, fuel = f + 1 := ⟨fuel - 1, by simp [needSeq] at hf; omega⟩
     obtain ⟨g, rfl⟩ : ∃ g, f = g + 1 := ⟨f - 1, by simp [needSeq] at hf; omega⟩
     have hr := hok r (by simp)
     have hh := hhg r (by simp)
     have hs' : s.data.drop s.pos = r.ser ++ (sersAll rs ++ rest) := by simpa [sersAll] using hs
-    have e1 := hr depth g s (sersAll rs ++ rest) hh (by simp [needSeq] at hf; omega) hs'
+    have e1 := hr depth g s (sersAll rs ++ rest) hh (by simp [needSeq] at hf; omega) hs' hR
     have hlt : a < s.heap.length := heap_lt_of_ne s.heap a _ (hne items) hg
     have hg1 : Heap.get (s.heap ++ r.lay s.heap.length) a = mk items := by
       rw [heap_get_append_left _ _ _ hlt]; exact hg
@@ -102,7 +102,7 @@ theorem fillSlots_specs (cfg : Cfg) (depth a : Nat) (what : String) (mk : List (
     have ihh := ih (fun q hq => hok q (by simp [hq])) (fun q hq => hhg q (by simp [hq])) (g + 1) (i + 1)
       (items.set i (some (r.root s.heap.length)))
       { s with pos := s.pos + r.ser.length, heap := (s.heap ++ r.lay s.heap.length).set a (mk (items.set i (some (r.root s.heap.length)))) } rest
-      (by simp [needSeq] at hf; omega) hs2 hg2
+      (by simp [needSeq] at hf; omega) hs2 hg2 hR
     unfold fillSlots
     simp only [List.length_cons]
     simp only [StateT.run_bind, e1]
@@ -130,7 +130,7 @@ theorem rootsAll_length : ∀ (rs : List RSpec) (b : Nat), (rootsAll rs b).lengt
 theorem readTuple_specs (cfg : Cfg) (f depth : Nat) (hd : depth + 1 ≤ maxDepth) (rs : List RSpec)
     (hok : ∀ r ∈ rs, r.ok cfg) (hhg : ∀ r ∈ rs, depth + 1 + r.hgt ≤ maxDepth) (h1 : rs ≠ [])
     (h3 : rs.length ≤ cfg.maxSlots) (hf : needSeq rs ≤ f) (s : RSt) (rest : List Nat)
-    (hs : s.data.drop s.pos = sersAll rs ++ rest) :
+    (hs : s.data.drop s.pos = sersAll rs ++ rest) (hR : s.refs.length < 0x7ffffffe) :
     (readTuple cfg (f + 1) (depth + 1) false rs.length).run s =
       .ok (some (.ref s.heap.length), { s with pos := s.pos + (sersAll rs).length, heap := s.heap ++ ([.tuple ((rootsAll rs (s.heap.length + 1)).map some)] ++ layAll rs (s.heap.length + 1)) }) := by
   unfold readTuple
@@ -149,7 +149,7 @@ theorem readTuple_specs (cfg : Cfg) (f depth : Nat) (hd : depth + 1 ≤ maxDepth
   have hfill := fillSlots_specs cfg (depth + 1) s.heap.length "tuple" Obj.tuple
     (fun st i x items hg => setSlot_tuple s.heap.length i x st items hg) (by intro items hh; cases hh) rs hok hhg f 0
     (List.replicate rs.length none) { s with refs := s.refs, heap := s.heap ++ [Obj.tuple (List.replicate rs.length none)] } rest
-    hf hs (heap_get_append _ _)
+    hf hs (heap_get_append _ _) hR
   change (fillSlots cfg f (depth + 1) s.heap.length "tuple" 0 rs.length >>= fun _ => pure (some (Val.ref s.heap.length)) : RM (Option Val)).run _ = _
   rw [StateT.run_bind, hfill]
   simp only [bind, Except.bind]
@@ -182,7 +182,7 @@ theorem hgtSeq_ge (rs : List RSpec) : ∀ r ∈ rs, r.hgt ≤ hgtSeq rs := by
 
 theorem tupleSSpec_ok (cfg : Cfg) (rs : List RSpec) (hok : ∀ r ∈ rs, r.ok cfg) (h1 : rs ≠ [])
     (h2 : rs.length < 256) (h3 : rs.length ≤ cfg.maxSlots) : (tupleSSpec rs).ok cfg := by
-  intro depth fuel s rest hd hf hs
+  intro depth fuel s rest hd hf hs hR
   have hhg : ∀ r ∈ rs, depth + 1 + r.hgt ≤ maxDepth := by
     intro r hr; have := hgtSeq_ge rs r hr; simp only [tupleSSpec] at hd; omega
   have hdep : ¬ (depth + 1 > maxDepth) := by simp only [tupleSSpec] at hd; omega
@@ -210,7 +210,7 @@ theorem tupleSSpec_ok (cfg : Cfg) (rs : List RSpec) (hok : ∀ r ∈ rs, r.ok cf
   have hsr : ({ s with pos := s.pos + 1 + 1 } : RSt).data.drop ({ s with pos := s.pos + 1 + 1 } : RSt).pos = sersAll rs ++ rest := by
     show s.data.drop (s.pos + 1 + 1) = _
     exact drop_succ_of _ _ _ hs1
-  have := readTuple_specs cfg f depth (by omega) rs hok hhg h1 h3 (by simp only [tupleSSpec] at hf; omega) { s with pos := s.pos + 1 + 1 } rest hsr
+  have := readTuple_specs cfg f depth (by omega) rs hok hhg h1 h3 (by simp only [tupleSSpec] at hf; omega) { s with pos := s.pos + 1 + 1 } rest hsr hR
   erw [this]
   simp [tupleSSpec, Nat.add_assoc]
   omega
@@ -221,7 +221,7 @@ def tupleLSpec (rs : List RSpec) : RSpec :=
 
 theorem tupleLSpec_ok (cfg : Cfg) (rs : List RSpec) (hok : ∀ r ∈ rs, r.ok cfg) (h1 : rs ≠ [])
     (hl : (rs.length : Int) ≤ size32Max) (h3 : rs.length ≤ cfg.maxSlots) : (tupleLSpec rs).ok cfg := by
-  intro depth fuel s rest hd hf hs
+  intro depth fuel s rest hd hf hs hR
   have hhg : ∀ r ∈ rs, depth + 1 + r.hgt ≤ maxDepth := by
     intro r hr; have := hgtSeq_ge rs r hr; simp only [tupleLSpec] at hd; omega
   have hdep : ¬ (depth + 1 > maxDepth) := by simp only [tupleLSpec] at hd; omega
@@ -261,7 +261,7 @@ theorem tupleLSpec_ok (cfg : Cfg) (rs : List RSpec) (hok : ∀ r ∈ rs, r.ok cf
     show s.data.drop (s.pos + 1 + 4) = _
     rw [← List.drop_drop, drop_succ_of s _ _ hs']
     simp [longLE]
-  have := readTuple_specs cfg f depth (by omega) rs hok hhg h1 h3 (by simp only [tupleLSpec] at hf; omega) { s with pos := s.pos + 1 + 4 } rest hsr
+  have := readTuple_specs cfg f depth (by omega) rs hok hhg h1 h3 (by simp only [tupleLSpec] at hf; omega) { s with pos := s.pos + 1 + 4 } rest hsr hR
   erw [this]
   simp [tupleLSpec, Nat.add_assoc]
   omega
@@ -269,7 +269,7 @@ theorem tupleLSpec_ok (cfg : Cfg) (rs : List RSpec) (hok : ∀ r ∈ rs, r.ok cf
 theorem readList_specs (cfg : Cfg) (f depth : Nat) (rs : List RSpec)
     (hok : ∀ r ∈ rs, r.ok cfg) (hhg : ∀ r ∈ rs, depth + r.hgt ≤ maxDepth)
     (h3 : rs.length ≤ cfg.maxSlots) (hf : needSeq rs ≤ f) (s : RSt) (rest : List Nat)
-    (hs : s.data.drop s.pos = sersAll rs ++ rest) :
+    (hs : s.data.drop s.pos = sersAll rs ++ rest) (hR : s.refs.length < 0x7ffffffe) :
     (StateT.bind (alloc (Obj.list (List.replicate rs.length none))) fun v => StateT.bind (rRefIf false v) fun v =>
         match v with
         | Val.ref a => StateT.bind (fillSlots cfg f depth a "list" 0 rs.length) fun _ => pure (some v)
@@ -288,7 +288,7 @@ theorem readList_specs (cfg : Cfg) (f depth : Nat) (rs : List RSpec)
   have hfill := fillSlots_specs cfg depth s.heap.length "list" Obj.list
     (fun st i x items hg => setSlot_list s.heap.length i x st items hg) (by intro items hh; cases hh) rs hok hhg f 0
     (List.replicate rs.length none) { s with refs := s.refs, heap := s.heap ++ [Obj.list (List.replicate rs.length none)] } rest
-    hf hs (heap_get_append _ _)
+    hf hs (heap_get_append _ _) hR
   change (fillSlots cfg f depth s.heap.length "list" 0 rs.length >>= fun _ => pure (some (Val.ref s.heap.length)) : RM (Option Val)).run _ = _
   rw [StateT.run_bind, hfill]
   simp only [bind, Except.bind]
@@ -310,7 +310,7 @@ def listSpec (rs : List RSpec) : RSpec :=
 
 theorem listSpec_ok (cfg : Cfg) (rs : List RSpec) (hok : ∀ r ∈ rs, r.ok cfg)
     (hl : (rs.length : Int) ≤ size32Max) (h3 : rs.length ≤ cfg.maxSlots) : (listSpec rs).ok cfg := by
-  intro depth fuel s rest hd hf hs
+  intro depth fuel s rest hd hf hs hR
   have hhg : ∀ r ∈ rs, depth + 1 + r.hgt ≤ maxDepth := by
     intro r hr; have := hgtSeq_ge rs r hr; simp only [listSpec] at hd; omega
   have hdep : ¬ (depth + 1 > maxDepth) := by simp only [listSpec] at hd; omega
@@ -352,7 +352,7 @@ theorem listSpec_ok (cfg : Cfg) (rs : List RSpec) (hok : ∀ r ∈ rs, r.ok cfg)
     show s.data.drop (s.pos + 1 + 4) = _
     rw [← List.drop_drop, drop_succ_of s _ _ hs']
     simp [longLE]
-  have := readList_specs cfg (f + 1) (depth + 1) rs hok hhg h3 (by simp only [listSpec] at hf; omega) { s with pos := s.pos + 1 + 4 } rest hsr
+  have := readList_specs cfg (f + 1) (depth + 1) rs hok hhg h3 (by simp only [listSpec] at hf; omega) { s with pos := s.pos + 1 + 4 } rest hsr hR
   simp only [show decide (91 ≥ 128) = false from rfl]
   erw [this]
   simp [listSpec, Nat.add_assoc]
