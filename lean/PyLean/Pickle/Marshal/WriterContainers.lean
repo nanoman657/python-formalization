@@ -63,7 +63,7 @@ def tupleHeader (version : Int) (n f : Nat) : List Nat :=
 theorem dumps_tuple_atoms (wcfg : WCfg) (h : Heap) (a : Nat) (items : List (Option Val))
     (hx : h.get a = .tuple items) (hat : ∀ x ∈ items, (atomByte x).isSome)
     (hn : (items.length : Int) ≤ size32Max) (version : Int) (ac : Bool) (hst : 2 ≤ wcfg.stack) :
-    ∃ f, (f = 0 ∨ f = 128) ∧ dumps wcfg h (.ref a) version ac =
+    ∃ f, (f = 0 ∨ f = 128) ∧ dumpsCore wcfg h (.ref a) version ac =
       .ok (tupleHeader version items.length f ++ atomBytes items) := by
   refine dumps_obj_ok_any wcfg h a version ac (by omega)
     (fun f => tupleHeader version items.length f ++ atomBytes items) ?_
@@ -92,7 +92,7 @@ theorem dumps_tuple_atoms (wcfg : WCfg) (h : Heap) (a : Nat) (items : List (Opti
 theorem dumps_list_atoms (wcfg : WCfg) (h : Heap) (a : Nat) (items : List (Option Val))
     (hx : h.get a = .list items) (hat : ∀ x ∈ items, (atomByte x).isSome)
     (hn : (items.length : Int) ≤ size32Max) (version : Int) (ac : Bool) (hst : 2 ≤ wcfg.stack) :
-    ∃ f, (f = 0 ∨ f = 128) ∧ dumps wcfg h (.ref a) version ac =
+    ∃ f, (f = 0 ∨ f = 128) ∧ dumpsCore wcfg h (.ref a) version ac =
       .ok ((91 + f) :: (longLE items.length ++ atomBytes items)) := by
   refine dumps_obj_ok_any wcfg h a version ac (by omega)
     (fun f => (91 + f) :: (longLE items.length ++ atomBytes items)) ?_
@@ -115,12 +115,12 @@ def WriterContainers : Prop :=
   (∀ (wcfg : WCfg) (h : Heap) (a : Nat) (items : List (Option Val)), h.get a = .tuple items →
     (∀ x ∈ items, (atomByte x).isSome) → (items.length : Int) ≤ size32Max →
     ∀ (version : Int) (ac : Bool), 2 ≤ wcfg.stack →
-    ∃ f, (f = 0 ∨ f = 128) ∧ dumps wcfg h (.ref a) version ac =
+    ∃ f, (f = 0 ∨ f = 128) ∧ dumpsCore wcfg h (.ref a) version ac =
       .ok (tupleHeader version items.length f ++ atomBytes items)) ∧
   (∀ (wcfg : WCfg) (h : Heap) (a : Nat) (items : List (Option Val)), h.get a = .list items →
     (∀ x ∈ items, (atomByte x).isSome) → (items.length : Int) ≤ size32Max →
     ∀ (version : Int) (ac : Bool), 2 ≤ wcfg.stack →
-    ∃ f, (f = 0 ∨ f = 128) ∧ dumps wcfg h (.ref a) version ac =
+    ∃ f, (f = 0 ∨ f = 128) ∧ dumpsCore wcfg h (.ref a) version ac =
       .ok ((91 + f) :: (longLE items.length ++ atomBytes items)))
 
 theorem writerContainers_proven : WriterContainers :=

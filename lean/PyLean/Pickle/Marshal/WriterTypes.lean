@@ -45,7 +45,7 @@ theorem dumps_str (wcfg : WCfg) (h : Heap) (a : Nat) (s : List Nat) (interned : 
     (hx : h.get a = .str s interned) (hs : ∀ c ∈ s, c ≤ 0x10FFFF)
     (hl : (s.length : Int) ≤ size32Max) (hu : ((utf8Bytes s).length : Int) ≤ size32Max)
     (version : Int) (ac : Bool) (hst : 1 ≤ wcfg.stack) :
-    ∃ f, (f = 0 ∨ f = 128) ∧ dumps wcfg h (.ref a) version ac =
+    ∃ f, (f = 0 ∨ f = 128) ∧ dumpsCore wcfg h (.ref a) version ac =
       .ok ((strCode version interned s + f) :: strPayload version s) := by
   refine dumps_obj_ok_any wcfg h a version ac hst (fun f => (strCode version interned s + f) :: strPayload version s) ?_
   intro f hf
@@ -81,7 +81,7 @@ theorem dumps_str (wcfg : WCfg) (h : Heap) (a : Nat) (s : List Nat) (interned : 
 theorem dumps_bytearray (wcfg : WCfg) (h : Heap) (a : Nat) (b : List Nat) (hx : h.get a = .bytearray b)
     (hb : ∀ c ∈ b, c < 256) (hl : (b.length : Int) ≤ size32Max) (version : Int) (ac : Bool)
     (hst : 1 ≤ wcfg.stack) :
-    dumps wcfg h (.ref a) version ac =
+    dumpsCore wcfg h (.ref a) version ac =
       .ok ((115 + (if 3 ≤ version ∧ wcfg.unique (.ref a) = false then 128 else 0)) ::
         (longLE b.length ++ b)) := by
   refine dumps_obj_ok wcfg h a version ac hst (by simp [isInternedStr, hx]) (by simp [marksIncomplete, hx])
@@ -96,7 +96,7 @@ theorem dumps_bytearray (wcfg : WCfg) (h : Heap) (a : Nat) (b : List Nat) (hx : 
 
 theorem dumps_complex (wcfg : WCfg) (h : Heap) (a : Nat) (re im : F64) (hx : h.get a = .complex re im)
     (version : Int) (hv : 1 < version) (ac : Bool) (hst : 1 ≤ wcfg.stack) :
-    dumps wcfg h (.ref a) version ac =
+    dumpsCore wcfg h (.ref a) version ac =
       .ok ((121 + (if 3 ≤ version ∧ wcfg.unique (.ref a) = false then 128 else 0)) ::
         (leBytes8 re ++ leBytes8 im)) := by
   refine dumps_obj_ok wcfg h a version ac hst (by simp [isInternedStr, hx]) (by simp [marksIncomplete, hx])
@@ -120,16 +120,16 @@ def WriterTypes : Prop :=
   (∀ (wcfg : WCfg) (h : Heap) (a : Nat) (s : List Nat) (interned : Bool), h.get a = .str s interned →
     (∀ c ∈ s, c ≤ 0x10FFFF) → (s.length : Int) ≤ size32Max → ((utf8Bytes s).length : Int) ≤ size32Max →
     ∀ (version : Int) (ac : Bool), 1 ≤ wcfg.stack →
-    ∃ f, (f = 0 ∨ f = 128) ∧ dumps wcfg h (.ref a) version ac =
+    ∃ f, (f = 0 ∨ f = 128) ∧ dumpsCore wcfg h (.ref a) version ac =
       .ok ((strCode version interned s + f) :: strPayload version s)) ∧
   (∀ (wcfg : WCfg) (h : Heap) (a : Nat) (b : List Nat), h.get a = .bytearray b → (∀ c ∈ b, c < 256) →
     (b.length : Int) ≤ size32Max → ∀ (version : Int) (ac : Bool), 1 ≤ wcfg.stack →
-    dumps wcfg h (.ref a) version ac =
+    dumpsCore wcfg h (.ref a) version ac =
       .ok ((115 + (if 3 ≤ version ∧ wcfg.unique (.ref a) = false then 128 else 0)) ::
         (longLE b.length ++ b))) ∧
   (∀ (wcfg : WCfg) (h : Heap) (a : Nat) (re im : F64), h.get a = .complex re im → ∀ (version : Int),
     1 < version → ∀ (ac : Bool), 1 ≤ wcfg.stack →
-    dumps wcfg h (.ref a) version ac =
+    dumpsCore wcfg h (.ref a) version ac =
       .ok ((121 + (if 3 ≤ version ∧ wcfg.unique (.ref a) = false then 128 else 0)) ::
         (leBytes8 re ++ leBytes8 im)))
 

@@ -178,16 +178,16 @@ theorem rRefInsert_false (o : Val) (idx : Nat) (s : RSt) :
 def marshalDumpFile {α : Type} (cfg : WCfg) (h : Heap) (v : Val) (version : Int) (allowCode : Bool)
     (write : List Nat → Py α) : Py α :=
   do
-    let s ← dumps cfg h v version allowCode
+    let s ← dumpsCore cfg h v version allowCode
     write s
 
-/-- **`marshal.dump` writes exactly what `dumps` produces, and nothing when it fails.** On
-success `file.write` receives the `dumps` bytes and its result is returned; on failure the
+/-- **`marshal.dump` writes exactly what `dumpsCore` produces, and nothing when it fails.** On
+success `file.write` receives the `dumpsCore` bytes and its result is returned; on failure the
 exception is returned and `file.write` is not called (the `NULL` check at marshal.c:2022-2024). -/
 theorem marshalDumpFile_spec {α : Type} (cfg : WCfg) (h : Heap) (v : Val) (version : Int)
     (allowCode : Bool) (write : List Nat → Py α) :
-    (∀ s, dumps cfg h v version allowCode = .ok s → marshalDumpFile cfg h v version allowCode write = write s) ∧
-    (∀ e, dumps cfg h v version allowCode = .error e →
+    (∀ s, dumpsCore cfg h v version allowCode = .ok s → marshalDumpFile cfg h v version allowCode write = write s) ∧
+    (∀ e, dumpsCore cfg h v version allowCode = .error e →
       marshalDumpFile cfg h v version allowCode write = .error e) := by
   constructor
   · intro s hs
@@ -488,11 +488,11 @@ theorem refSlots_proven : RefSlots :=
    fun s => rRefReserve_false s, fun o idx s => rRefInsert_true o idx s,
    fun o idx s => rRefInsert_false o idx s⟩
 
-/-- `marshal.dump`: the bytes of `dumps` go to `file.write`, and nothing is written on failure. -/
+/-- `marshal.dump`: the bytes of `dumpsCore` go to `file.write`, and nothing is written on failure. -/
 def FileDump : Prop :=
   ∀ (cfg : WCfg) (h : Heap) (v : Val) (version : Int) (ac : Bool) (write : List Nat → Py Unit),
-    (∀ s, dumps cfg h v version ac = .ok s → marshalDumpFile cfg h v version ac write = write s) ∧
-    (∀ e, dumps cfg h v version ac = .error e →
+    (∀ s, dumpsCore cfg h v version ac = .ok s → marshalDumpFile cfg h v version ac write = write s) ∧
+    (∀ e, dumpsCore cfg h v version ac = .error e →
       marshalDumpFile cfg h v version ac write = .error e)
 
 theorem fileDump_proven : FileDump := fun cfg h v version ac write =>
@@ -511,7 +511,7 @@ float, for every finite float, sign of zero included. Reduced, not proven:
 (open, Binary64) and `FloatText.FormatTextAccurate17` (open). -/
 def MarshalFloatStrRoundtrip : Prop :=
   ∀ (wcfg : WCfg) (cfg : Cfg) (x : F64), x.isFinite = true → 1 ≤ wcfg.stack →
-    ∃ b, dumps wcfg [Obj.float x] (.ref 0) 1 false = .ok b ∧
+    ∃ b, dumpsCore wcfg [Obj.float x] (.ref 0) 1 false = .ok b ∧
       loads cfg b = .ok (.ref 0, [Obj.float x])
 
 end PyLean.Pickle.Marshal

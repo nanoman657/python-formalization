@@ -84,9 +84,9 @@ inductive Obj where
   | frozenset (xs : List Val)
   | slice (start stop step : Val)
   | code (c : CodeFields)
-  /-- Only as `dumps` input: a `bytearray` (a buffer object that is not `bytes`). -/
+  /-- Only as `dumpsCore` input: a `bytearray` (a buffer object that is not `bytes`). -/
   | bytearray (b : List Nat)
-  /-- Only as `dumps` input: an object of a type marshal does not support. -/
+  /-- Only as `dumpsCore` input: an object of a type marshal does not support. -/
   | other (tname : String)
   deriving Repr, DecidableEq, Inhabited
 
