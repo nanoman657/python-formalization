@@ -18,7 +18,11 @@ inductive KD where
   | a (v : Val)
   | s (t : List Nat)
   | i (n : Int)
+  | b (t : List Nat)
   deriving DecidableEq
+
+def bytesSpec (b : List Nat) : RSpec :=
+  ⟨115 :: (longLE b.length ++ b), fun _ => [.bytes b], fun base => .ref base, 0, 1⟩
 
 def intSpec (x : Int) : RSpec := ⟨intBytes x 0, fun _ => [.int x], fun b => .ref b, 0, 1⟩
 
@@ -29,6 +33,7 @@ def kn : KD → Option Int
   | .a _ => none
   | .s _ => none
   | .i n => some n
+  | .b _ => none
 
 /-- Two key kinds that `PyDict_SetItem` keeps apart: different kinds, and no integer value in common. -/
 def KDsep (d k : KD) : Prop := d ≠ k ∧ ∀ m, kn d = some m → kn k = some m → False
@@ -37,6 +42,7 @@ def keySpec (version : Int) : KD → RSpec
   | .a v => atomSpec v
   | .s t => strSpec version t
   | .i n => intSpec n
+  | .b t => bytesSpec t
 
 theorem keySpec_need (version : Int) (kd : KD) : (keySpec version kd).need = 0 := by
   cases kd <;> rfl
@@ -48,12 +54,14 @@ def KDgood : KD → Prop
   | .a v => AtomB v
   | .s _ => True
   | .i _ => True
+  | .b _ => True
 
 /-- How a key of kind `kd` reads back in the heap `h`. -/
 def KeyRep (h : Heap) : KD → Val → Prop
   | .a v, R => R = v ∧ IsAtom v
   | .s t, R => ∃ q, R = .ref q ∧ h.get q = .str t false
   | .i n, R => ∃ q, R = .ref q ∧ q < h.length ∧ h.get q = .int n
+  | .b t, R => ∃ q, R = .ref q ∧ q < h.length ∧ h.get q = .bytes t
 
 def KM (h : Heap) : List (Val × Val) → List KD → Prop
   | [], [] => True
@@ -103,6 +111,39 @@ theorem pyEq_ints (h : Heap) (es : Nat) (p q : Nat) (n m : Int) (hp : h.get p = 
   have hpq : p ≠ q := by intro e; subst e; rw [hp] at hq; cases hq; exact hne rfl
   simp [pyEq, numOf, tupleItems, hp, hq, hpq, numEq, realEq, hne]
 
+theorem pyEq_atom_bytes (h : Heap) (es : Nat) (v : Val) (q : Nat) (t : List Nat) (hv : IsAtom v)
+    (hq : h.get q = .bytes t) : pyEq h (es + 1) v (.ref q) = .ok false := by
+  rcases hv with rfl | rfl | rfl | rfl | rfl <;> simp [pyEq, numOf, tupleItems, hq]
+
+theorem pyEq_bytes_atom (h : Heap) (es : Nat) (v : Val) (q : Nat) (t : List Nat) (hv : IsAtom v)
+    (hq : h.get q = .bytes t) : pyEq h (es + 1) (.ref q) v = .ok false := by
+  rcases hv with rfl | rfl | rfl | rfl | rfl <;> simp [pyEq, numOf, tupleItems, hq]
+
+theorem pyEq_str_bytes (h : Heap) (es : Nat) (p q : Nat) (s t : List Nat) (hp : h.get p = .str s false)
+    (hq : h.get q = .bytes t) : pyEq h (es + 1) (.ref p) (.ref q) = .ok false := by
+  have hpq : p ≠ q := by intro e; subst e; rw [hp] at hq; cases hq
+  simp [pyEq, numOf, tupleItems, hp, hq, hpq]
+
+theorem pyEq_bytes_str (h : Heap) (es : Nat) (p q : Nat) (s t : List Nat) (hp : h.get p = .bytes t)
+    (hq : h.get q = .str s false) : pyEq h (es + 1) (.ref p) (.ref q) = .ok false := by
+  have hpq : p ≠ q := by intro e; subst e; rw [hp] at hq; cases hq
+  simp [pyEq, numOf, tupleItems, hp, hq, hpq]
+
+theorem pyEq_int_bytes (h : Heap) (es : Nat) (p q : Nat) (n : Int) (t : List Nat) (hp : h.get p = .int n)
+    (hq : h.get q = .bytes t) : pyEq h (es + 1) (.ref p) (.ref q) = .ok false := by
+  have hpq : p ≠ q := by intro e; subst e; rw [hp] at hq; cases hq
+  simp [pyEq, numOf, tupleItems, hp, hq, hpq]
+
+theorem pyEq_bytes_int (h : Heap) (es : Nat) (p q : Nat) (n : Int) (t : List Nat) (hp : h.get p = .bytes t)
+    (hq : h.get q = .int n) : pyEq h (es + 1) (.ref p) (.ref q) = .ok false := by
+  have hpq : p ≠ q := by intro e; subst e; rw [hp] at hq; cases hq
+  simp [pyEq, numOf, tupleItems, hp, hq, hpq]
+
+theorem pyEq_bytess (h : Heap) (es : Nat) (p q : Nat) (s t : List Nat) (hp : h.get p = .bytes s)
+    (hq : h.get q = .bytes t) (hne : s ≠ t) : pyEq h (es + 1) (.ref p) (.ref q) = .ok false := by
+  have hpq : p ≠ q := by intro e; subst e; rw [hp] at hq; cases hq; exact hne rfl
+  simp [pyEq, numOf, tupleItems, hp, hq, hpq, hne]
+
 theorem pyEq_KD (h : Heap) (es : Nat) (d kd : KD) (k R : Val) (hd : KeyRep h d k) (hk : KeyRep h kd R)
     (hs : KDsep d kd) : pyEq h (es + 1) k R = .ok false := by
   obtain ⟨hne, hm⟩ := hs
@@ -125,6 +166,10 @@ theorem pyEq_KD (h : Heap) (es : Nat) (d kd : KD) (k R : Val) (hd : KeyRep h d k
       exact pyEq_atom_int h es v' q n hv' hq
         (fun e => by subst e; exact fun hn => hm 0 rfl (by simp [kn, hn]))
         (fun e => by subst e; exact fun hn => hm 1 rfl (by simp [kn, hn]))
+    | b t =>
+      obtain ⟨q, hR1, _, hq⟩ := hk
+      rw [hR1]
+      exact pyEq_atom_bytes h es v' q t hv' hq
   | s t' =>
     obtain ⟨p, hk1, hp⟩ := hd
     rw [hk1]
@@ -141,6 +186,10 @@ theorem pyEq_KD (h : Heap) (es : Nat) (d kd : KD) (k R : Val) (hd : KeyRep h d k
       obtain ⟨q, hR1, _, hq⟩ := hk
       rw [hR1]
       exact pyEq_str_int h es p q n t' hp hq
+    | b t =>
+      obtain ⟨q, hR1, _, hq⟩ := hk
+      rw [hR1]
+      exact pyEq_str_bytes h es p q t' t hp hq
   | i n' =>
     obtain ⟨p, hk1, _, hp⟩ := hd
     rw [hk1]
@@ -151,6 +200,10 @@ theorem pyEq_KD (h : Heap) (es : Nat) (d kd : KD) (k R : Val) (hd : KeyRep h d k
       exact pyEq_int_atom h es v p n' hv hp
         (fun e => by subst e; exact fun hn => hm 0 (by simp [kn, hn]) rfl)
         (fun e => by subst e; exact fun hn => hm 1 (by simp [kn, hn]) rfl)
+    | b t =>
+      obtain ⟨q, hR1, _, hq⟩ := hk
+      rw [hR1]
+      exact pyEq_int_bytes h es p q n' t hp hq
     | s t =>
       obtain ⟨q, hR1, hq⟩ := hk
       rw [hR1]
@@ -159,6 +212,26 @@ theorem pyEq_KD (h : Heap) (es : Nat) (d kd : KD) (k R : Val) (hd : KeyRep h d k
       obtain ⟨q, hR1, _, hq⟩ := hk
       rw [hR1]
       exact pyEq_ints h es p q n' n hp hq (fun e => hne (by rw [e]))
+  | b t' =>
+    obtain ⟨p, hk1, _, hp⟩ := hd
+    rw [hk1]
+    cases kd with
+    | a v =>
+      obtain ⟨hR1, hv⟩ := hk
+      rw [hR1]
+      exact pyEq_bytes_atom h es v p t' hv hp
+    | s t =>
+      obtain ⟨q, hR1, hq⟩ := hk
+      rw [hR1]
+      exact pyEq_bytes_str h es p q t t' hp hq
+    | i n =>
+      obtain ⟨q, hR1, _, hq⟩ := hk
+      rw [hR1]
+      exact pyEq_bytes_int h es p q n t' hp hq
+    | b t =>
+      obtain ⟨q, hR1, _, hq⟩ := hk
+      rw [hR1]
+      exact pyEq_bytess h es p q t' t hp hq (fun e => hne (by rw [e]))
 
 theorem hashCk_KD (h : Heap) (f : Nat) (kd : KD) (R : Val) (hk : KeyRep h kd R) :
     hashCk h (f + 1) [] R = .ok () := by
@@ -166,6 +239,7 @@ theorem hashCk_KD (h : Heap) (f : Nat) (kd : KD) (R : Val) (hk : KeyRep h kd R) 
   | a v => obtain ⟨hR1, hv⟩ := hk; rw [hR1]; exact hashCk_atom h f [] v hv
   | s t => obtain ⟨q, hR1, hq⟩ := hk; rw [hR1]; exact hashCk_strref h f q t hq
   | i n => obtain ⟨q, hR1, _, hq⟩ := hk; rw [hR1]; simp [hashCk, hq]
+  | b t => obtain ⟨q, hR1, _, hq⟩ := hk; rw [hR1]; simp [hashCk, hq]
 
 theorem dictGo_M (h : Heap) (es : Nat) (kd : KD) (R : Val) (hR : KeyRep h kd R) (v : Val) :
     ∀ (kvs : List (Val × Val)) (ds : List KD), KM h kvs ds → (∀ d ∈ ds, KDsep d kd) →
@@ -190,7 +264,7 @@ theorem dictSetItem_M (h : Heap) (hs es : Nat) (kd : KD) (R : Val) (hR : KeyRep 
   exact dictGo_M h es kd R hR v kvs ds hks hsep
 
 /-- The objects a key is read as: a `str` or an int. -/
-def objKey (o : Obj) : Prop := (∃ t, o = .str t false) ∨ ∃ n, o = .int n
+def objKey (o : Obj) : Prop := (∃ t, o = .str t false) ∨ (∃ n, o = .int n) ∨ ∃ t, o = .bytes t
 
 theorem KeyRep_mono (h h' : Heap) (hm : ∀ p o, objKey o → p < h.length → h.get p = o → h'.get p = o)
     (hl : h.length ≤ h'.length) :
@@ -198,7 +272,8 @@ theorem KeyRep_mono (h h' : Heap) (hm : ∀ p o, objKey o → p < h.length → h
   | .a _, _, hk => hk
   | .s _, _, ⟨q, hR, hq⟩ => ⟨q, hR, hm q _ (Or.inl ⟨_, rfl⟩)
       (heap_lt_of_ne h q _ (by intro hh; cases hh) hq) hq⟩
-  | .i _, _, ⟨q, hR, hlt, hq⟩ => ⟨q, hR, by omega, hm q _ (Or.inr ⟨_, rfl⟩) hlt hq⟩
+  | .i _, _, ⟨q, hR, hlt, hq⟩ => ⟨q, hR, by omega, hm q _ (Or.inr (Or.inl ⟨_, rfl⟩)) hlt hq⟩
+  | .b _, _, ⟨q, hR, hlt, hq⟩ => ⟨q, hR, by omega, hm q _ (Or.inr (Or.inr ⟨_, rfl⟩)) hlt hq⟩
 
 theorem KM_mono (h h' : Heap) (hm : ∀ p o, objKey o → p < h.length → h.get p = o → h'.get p = o)
     (hl : h.length ≤ h'.length) :
@@ -230,6 +305,11 @@ theorem KeyRep_after (version : Int) (kd : KD) (hg : KDgood kd) (h0 post : Heap)
     show Heap.get ((h0 ++ [Obj.int n]) ++ post) h0.length = _
     rw [heap_get_append_left _ _ _ (by simp)]
     exact heap_get_append _ _
+  | b t =>
+    refine ⟨h0.length, rfl, by simp [keySpec, bytesSpec], ?_⟩
+    show Heap.get ((h0 ++ [Obj.bytes t]) ++ post) h0.length = _
+    rw [heap_get_append_left _ _ _ (by simp)]
+    exact heap_get_append _ _
 
 theorem KeyRep_set (X : Heap) (a : Nat) (kvs : List (Val × Val)) (o : Obj) (hg : X.get a = .dict kvs) :
     ∀ (kd : KD) (R : Val), KeyRep X kd R → KeyRep (X.set a o) kd R
@@ -240,6 +320,11 @@ theorem KeyRep_set (X : Heap) (a : Nat) (kvs : List (Val × Val)) (o : Obj) (hg 
       intro e; subst e; rw [hg] at hq; cases hq
     rw [heap_get_set_ne _ _ _ _ hqa]; exact hq
   | .i _, _, ⟨q, hR, hlt, hq⟩ => by
+    refine ⟨q, hR, by simpa using hlt, ?_⟩
+    have hqa : q ≠ a := by
+      intro e; subst e; rw [hg] at hq; cases hq
+    rw [heap_get_set_ne _ _ _ _ hqa]; exact hq
+  | .b _, _, ⟨q, hR, hlt, hq⟩ => by
     refine ⟨q, hR, by simpa using hlt, ?_⟩
     have hqa : q ≠ a := by
       intro e; subst e; rw [hg] at hq; cases hq
@@ -341,7 +426,7 @@ theorem dictLoopM_specs (cfg : Cfg) (version : Int) (depth a : Nat) (hd : depth 
       refine KM_mono X _ ?_ (by simp) kvs0 ds0 hKS2
       intro p u hu _ hp
       have hpa : p ≠ a := by
-        intro hh; subst hh; rw [hg1] at hp; rcases hu with ⟨t, rfl⟩ | ⟨n, rfl⟩ <;> cases hp
+        intro hh; subst hh; rw [hg1] at hp; rcases hu with ⟨t, rfl⟩ | ⟨n, rfl⟩ | ⟨t, rfl⟩ <;> cases hp
       rw [heap_get_set_ne _ _ _ _ hpa]; exact hp
     have hRep3 := KeyRep_set X a kvs0 (Obj.dict (kvs0 ++ [((keySpec version kd).root s.heap.length, r.root (s.heap ++ (keySpec version kd).lay s.heap.length).length)])) hg1 kd _ hRep
     have hKS4 := KM_snoc (X.set a (Obj.dict (kvs0 ++ [((keySpec version kd).root s.heap.length, r.root (s.heap ++ (keySpec version kd).lay s.heap.length).length)]))) kd _ hRep3
