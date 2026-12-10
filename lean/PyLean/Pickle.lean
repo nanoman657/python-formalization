@@ -34,6 +34,7 @@ import PyLean.Pickle.Marshal.ReaderDicts
 import PyLean.Pickle.Marshal.ReaderSets
 import PyLean.Pickle.Marshal.ReaderStr
 import PyLean.Pickle.Marshal.ReaderFrozenDicts
+import PyLean.Pickle.Marshal.ReaderTupleSlice
 import PyLean.Pickle.Marshal.ReaderTypes
 import PyLean.Pickle.Marshal.WriterTypes
 import PyLean.Pickle.Marshal.WriterContainers
@@ -92,7 +93,7 @@ open PyLean.Pickle.Marshal (MarshalLongPathsAgree marshalLongPathsAgree_proven M
   RRefBehaviour rRefBehaviour_proven WReserve wReserve_proven ReaderFloatStr readerFloatStr_proven
   WriterFloatStr writerFloatStr_proven DtoaDigitsAscii dtoaDigitsAscii_proven WriterFloatStrBytes writerFloatStrBytes_proven SmallIntPathAscii smallIntPathAscii_proven ReadObjectOutcomes readObjectOutcomes_proven ReadEntryPoint
   readEntryPoint_proven WriteEntryPoint writeEntryPoint_proven DumpsOutcomes dumpsOutcomes_proven)
-open PyLean.Pickle.Marshal (ReaderFrozenDicts readerFrozenDicts_proven ReaderStr readerStr_proven ReaderSets readerSets_proven ReaderDicts readerDicts_proven ReaderLists readerLists_proven ReaderTuples readerTuples_proven LeafRoundTrips leafRoundTrips_proven WriterSets writerSets_proven WriterMappings writerMappings_proven AuditHookOutcomes auditHookOutcomes_proven NeverDisallowed neverDisallowed_proven WriterContainers writerContainers_proven WriterTypes writerTypes_proven CodeAllowedOnly codeAllowedOnly_proven RObjectTypeCodes rObjectTypeCodes_proven DumpsFuelAdequate dumpsFuelAdequate_proven LoadsFuelAdequate loadsFuelAdequate_proven
+open PyLean.Pickle.Marshal (ReaderTupleSlice readerTupleSlice_proven ReaderFrozenDicts readerFrozenDicts_proven ReaderStr readerStr_proven ReaderSets readerSets_proven ReaderDicts readerDicts_proven ReaderLists readerLists_proven ReaderTuples readerTuples_proven LeafRoundTrips leafRoundTrips_proven WriterSets writerSets_proven WriterMappings writerMappings_proven AuditHookOutcomes auditHookOutcomes_proven NeverDisallowed neverDisallowed_proven WriterContainers writerContainers_proven WriterTypes writerTypes_proven CodeAllowedOnly codeAllowedOnly_proven RObjectTypeCodes rObjectTypeCodes_proven DumpsFuelAdequate dumpsFuelAdequate_proven LoadsFuelAdequate loadsFuelAdequate_proven
   StrtodFuel Utf8Fuel utf8Fuel_proven)
 open PyLean.Binary64 (DtoaBigDigits dtoaBigDigits_proven)
 
@@ -321,6 +322,12 @@ def entries : List Entry := [
     source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:500-776"
     status := .proven, prop := ``WriterTypes, thm := some ``writerTypes_proven
     notes := "Per-type content of w_complex_object for the leaf types the earlier entries do not cover (bytes, float, int are marshal-dumps-outcomes and marshal-w-pylong); tuples, lists, dicts, sets, frozensets, slices and code objects have no per-type statement yet beyond their bodies being walked by marshal-dumps-fuel. Version 0 and 1 complex numbers (text) are not stated." },
+  { id := "marshal-reader-tuple-slice", pyFile := "Python/marshal.c"
+    pyFns := ["r_object", "marshal_loads_impl", "read_object", "marshal_dumps_impl", "w_object", "w_complex_object", "_PyMarshal_WriteObjectToString"]
+    statement := "TYPE_TUPLE ('(', or 0xa8 with FLAG_REF) with a 32-bit count n and n atoms reads one new tuple, consuming 5 + n bytes; a count of 0 (with '(' or ')', or their FLAG_REF forms) reads the empty-tuple singleton, registered when FLAG_REF is set and allocating nothing. TYPE_SLICE (':', or 0xba) followed by three atoms (the reference slot reserved before them, so the reference table must have room) reads one new slice of the three, consuming 4 bytes. And marshal.loads (marshal.dumps v) = v at every version for a tuple of atoms that the writer does not write with ')' (every tuple below version 4, one of 256 or more items from version 4), for the empty tuple (which loads as the singleton, with an empty heap), and for a slice of atoms from version 5."
+    source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:1426-1459, :1745-1771"
+    status := .proven, prop := ``ReaderTupleSlice, thm := some ``readerTupleSlice_proven
+    notes := "Completes the tuple of atoms round trip begun in marshal-reader-tuples (small tuples from version 4): large tuples, the empty tuple, whose singleton is a value rather than a heap object, and slices. A slice with a NULL part (which returns NULL without an exception) and slices of non-atoms are not stated." },
   { id := "marshal-reader-frozendicts", pyFile := "Python/marshal.c"
     pyFns := ["r_object", "marshal_loads_impl", "read_object", "marshal_dumps_impl", "w_object", "w_complex_object", "_PyMarshal_WriteObjectToString"]
     statement := "TYPE_FROZENDICT ('}', or 0xfd with FLAG_REF) followed by n pairs of atoms with pairwise distinct keys and the NULL terminator builds the dict as for TYPE_DICT and then a new frozendict with its items (PyFrozenDict_New), consuming 2n + 2 bytes; the reference slot reserved before the items is filled with the frozendict, not the dict. The scratch dict stays on the heap at the address before the frozendict. And marshal.loads (marshal.dumps d) = d for such a frozendict at version 6 or later: the heap read is the scratch dict at address 0 and the frozendict at address 1, which is the result."
