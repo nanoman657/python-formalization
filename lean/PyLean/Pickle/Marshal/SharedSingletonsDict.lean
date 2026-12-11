@@ -204,6 +204,24 @@ theorem wRef_first_run (wcfg : WCfg) (h : Heap) (version : Int) (v : Val) (tab :
   simp [htab, hv3, hu, hmiss, hlt, hmi]
   rfl
 
+theorem wObject_node_first_writesR (cfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (fuel depth cstack a : Nat)
+    (hv : 3 ≤ version) (hu : cfg.unique (.ref a) = false)
+    (t0 t1 : List (Val × Nat)) (hmiss : tableGet t0 (.ref a) = none) (hlen : t0.length < 0x7fffffff)
+    (hmi : marksIncomplete h (.ref a) = false)
+    (hd : depth + 1 ≤ maxDepth) (hc : cstack + 1 ≤ cfg.stack) (b : List Nat)
+    (hw : WritesR (wComplexObject cfg h version ac fuel (depth + 1) (cstack + 1) false (.ref a) 0x80)
+      (t0 ++ [(.ref a, t0.length)]) t1 b) :
+    WritesR (wObject cfg h version ac (fuel + 1) depth cstack false (some (.ref a))) t0 t1 b := by
+  have hc' : ¬ (cstack + 1 > cfg.stack) := by omega
+  have hd' : ¬ (depth + 1 > maxDepth) := by omega
+  intro s htab
+  rw [wObject]; simp only [hc', hd', ite_false]
+  have hbr : ∀ {α β : Type} (m : WM α) (k : α → WM β) (st : WSt),
+      (StateT.bind m k).run st = (m.run st >>= fun p => (k p.1).run p.2) := fun _ _ _ => rfl
+  erw [hbr, wRef_first_run cfg h version (.ref a) t0 hv hu hmiss hlen hmi s htab]
+  simp only [bind, Except.bind]
+  exact hw { s with table := some (t0 ++ [(.ref a, t0.length)]) } rfl
+
 theorem wObject_emptyTuple_first_writesR (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool)
     (tab : List (Val × Nat)) (hv : 3 ≤ version) (hu : wcfg.unique .emptyTuple = false)
     (hmiss : tableGet tab .emptyTuple = none) (hlen : tab.length < 0x7fffffff)
@@ -725,6 +743,247 @@ theorem dictMSSpec_okR (cfg : Cfg) (version : Int) (p : Nat) (kds : List KD) (rs
   show Except.ok _ = Except.ok _
   congr 3; omega
 
+/-! ## Shared container (`FLAG_REF`) specs: tuples, lists, and `KD`-keyed dicts (including cycles) -/
+
+def tupleSRefSpec (rs : List RSpec) : RSpec :=
+  ⟨169 :: rs.length :: sersAll rs, fun b => [.tuple ((rootsAll rs (b + 1)).map some)] ++ layAll rs (b + 1),
+    fun b => .ref b, needSeq rs + 1, hgtSeq rs + 1⟩
+
+def tupleLRefSpec (rs : List RSpec) : RSpec :=
+  ⟨168 :: longLE rs.length ++ sersAll rs, fun b => [.tuple ((rootsAll rs (b + 1)).map some)] ++ layAll rs (b + 1),
+    fun b => .ref b, needSeq rs + 1, hgtSeq rs + 1⟩
+
+def listRefSpec (rs : List RSpec) : RSpec :=
+  ⟨219 :: longLE rs.length ++ sersAll rs, fun b => [.list ((rootsAll rs (b + 1)).map some)] ++ layAll rs (b + 1),
+    fun b => .ref b, needSeq rs + 1, hgtSeq rs + 1⟩
+
+def dictMSRefSpec (ivs : List RSpec) : RSpec :=
+  ⟨251 :: sersAll ivs ++ [48],
+   fun p => .dict (pairsFlat (rootsAll ivs (p + 1))) :: layAll ivs (p + 1),
+   fun p => .ref p,
+   needSeq ivs + 2,
+   max 1 (hgtSeq ivs) + 1⟩
+
+theorem readTuple_ref_specsR (cfg : Cfg) (depth p : Nat) (rs : List RSpec) (refs0 refs1 : List (Option Val))
+    (hok : OkRL cfg rs (p + 1) (refs0 ++ [some (.ref p)]) refs1) (h1 : rs ≠ []) (h3 : rs.length ≤ cfg.maxSlots)
+    (hhg : ∀ r ∈ rs, depth + 1 + r.hgt ≤ maxDepth)
+    (fuel : Nat) (s : RSt) (rest : List Nat) (hf : needSeq rs ≤ fuel)
+    (hs : s.data.drop s.pos = sersAll rs ++ rest) (hrefs : s.refs = refs0) (hp : s.heap.length = p) :
+    (readTuple cfg (fuel + 1) (depth + 1) true rs.length).run s =
+      .ok (some (.ref p),
+        { s with
+          pos := s.pos + (sersAll rs).length
+          heap := s.heap ++ ([.tuple ((rootsAll rs (p + 1)).map some)] ++ layAll rs (p + 1))
+          refs := refs1 }) := by
+  have hne : ¬ (rs.length = 0) := by intro hz; exact h1 (List.length_eq_zero_iff.mp hz)
+  have hm : ¬ (rs.length > cfg.maxSlots) := by omega
+  rw [readTuple]; simp only [hne, hm, ite_false, StateT.run_bind]
+  have ha : (alloc (Obj.tuple (List.replicate rs.length none))).run s =
+      .ok (.ref p, { s with heap := s.heap ++ [Obj.tuple (List.replicate rs.length none)] }) := by
+    simp [alloc, hp]; rfl
+  erw [ha]; simp only [bind, Except.bind]
+  have hri : ∀ st : RSt, (rRefIf true (Val.ref p)).run st =
+      Except.ok (Val.ref p, { st with refs := st.refs ++ [some (Val.ref p)] }) := fun _ => rfl
+  erw [hri]; simp only [Except.bind]
+  have hp1 : ({ s with refs := s.refs ++ [some (Val.ref p)], heap := s.heap ++ [Obj.tuple (List.replicate rs.length none)] } : RSt).heap.length = p + 1 := by
+    simp [hp]
+  have hfill := fillSlots_specsR cfg (depth + 1) p "tuple" Obj.tuple
+    (fun st i x items hg => setSlot_tuple p i x st items hg) (by intro items hh; cases hh) rs (p + 1)
+    (refs0 ++ [some (.ref p)]) refs1 hok hhg fuel 0
+    (List.replicate rs.length none) { s with refs := s.refs ++ [some (Val.ref p)], heap := s.heap ++ [Obj.tuple (List.replicate rs.length none)] } rest
+    hf hs (by rw [← hp]; exact heap_get_append _ _) (by simp [hrefs]) hp1
+  change (fillSlots cfg fuel (depth + 1) p "tuple" 0 rs.length >>= fun _ => pure (some (Val.ref p)) : RM (Option Val)).run _ = _
+  rw [StateT.run_bind, hfill]; simp only [bind, Except.bind]
+  have hrl := rootsAll_length rs (p + 1)
+  have hfr := fillT_replicate (rootsAll rs (p + 1)) 0 rfl
+  rw [hrl] at hfr
+  have hset2 : (s.heap ++ [Obj.tuple (List.replicate rs.length none)] ++ layAll rs (p + 1)).set p
+      (Obj.tuple ((rootsAll rs (p + 1)).map some)) =
+      s.heap ++ ([Obj.tuple ((rootsAll rs (p + 1)).map some)] ++ layAll rs (p + 1)) := by
+    rw [← hp, List.set_append_left s.heap.length _ (by simp), heap_set_append]; simp
+  rw [hfr, hset2]; rfl
+
+theorem tupleSRefSpec_okR (cfg : Cfg) (p : Nat) (rs : List RSpec) (refs0 refs1 : List (Option Val))
+    (hok : OkRL cfg rs (p + 1) (refs0 ++ [some (.ref p)]) refs1) (h1 : rs ≠ []) (h2 : rs.length < 256) (h3 : rs.length ≤ cfg.maxSlots) :
+    ∀ (depth fuel : Nat) (s : RSt) (rest : List Nat), depth + (tupleSRefSpec rs).hgt ≤ maxDepth →
+      (tupleSRefSpec rs).need ≤ fuel → s.data.drop s.pos = (tupleSRefSpec rs).ser ++ rest →
+      s.refs = refs0 → s.heap.length = p →
+      (rObject cfg (fuel + 1) depth).run s = .ok (some ((tupleSRefSpec rs).root p),
+        { s with pos := s.pos + (tupleSRefSpec rs).ser.length, heap := s.heap ++ (tupleSRefSpec rs).lay p, refs := refs1 }) := by
+  intro depth fuel s rest hd hf hs hrefs hp
+  have hhg : ∀ r ∈ rs, depth + 1 + r.hgt ≤ maxDepth := by
+    intro r hr; have := hgtSeq_ge rs r hr; simp only [tupleSRefSpec] at hd; omega
+  have hdep : ¬ (depth + 1 > maxDepth) := by simp only [tupleSRefSpec] at hd; omega
+  have hs' : s.data.drop s.pos = 169 :: rs.length :: (sersAll rs ++ rest) := by simpa [tupleSRefSpec] using hs
+  obtain ⟨f, rfl⟩ : ∃ f, fuel = f + 1 := ⟨fuel - 1, by simp only [tupleSRefSpec] at hf; omega⟩
+  have hs1 : ({ s with pos := s.pos + 1 } : RSt).data.drop ({ s with pos := s.pos + 1 } : RSt).pos = rs.length :: (sersAll rs ++ rest) := by
+    show s.data.drop (s.pos + 1) = _; rw [drop_succ_of s _ _ hs']
+  have e1 := rByte_run { s with pos := s.pos + 1 } rs.length (sersAll rs ++ rest) hs1 (by omega)
+  rw [rObject]; simp only [StateT.run_bind]; rw [rCode_run s _ _ hs' (by omega)]
+  simp only [hdep, ite_false, bind, Except.bind, Nat.reduceMod]
+  show (StateT.bind rByte fun n => readTuple cfg (f + 1) (depth + 1) true n : RM (Option Val)).run _ = _
+  have hb : ∀ {α β : Type} (m : RM α) (k : α → RM β) (st : RSt),
+      (StateT.bind m k).run st = (m.run st >>= fun p => (k p.1).run p.2) := fun _ _ _ => rfl
+  erw [hb, e1]; simp only [bind, Except.bind]
+  have hsr : ({ s with pos := s.pos + 1 + 1 } : RSt).data.drop ({ s with pos := s.pos + 1 + 1 } : RSt).pos = sersAll rs ++ rest := by
+    show s.data.drop (s.pos + 1 + 1) = _; rw [drop_succ_of { s with pos := s.pos + 1 } _ _ hs1]
+  have hrt := readTuple_ref_specsR cfg depth p rs refs0 refs1 hok h1 h3 hhg f { s with pos := s.pos + 1 + 1 } rest
+    (by simp only [tupleSRefSpec] at hf; omega) hsr hrefs hp
+  rw [hrt]
+  simp only [tupleSRefSpec, List.length_cons]
+  show Except.ok _ = Except.ok _
+  congr 3; omega
+
+theorem tupleLRefSpec_okR (cfg : Cfg) (p : Nat) (rs : List RSpec) (refs0 refs1 : List (Option Val))
+    (hok : OkRL cfg rs (p + 1) (refs0 ++ [some (.ref p)]) refs1) (h1 : rs ≠ []) (hl : (rs.length : Int) ≤ size32Max) (h3 : rs.length ≤ cfg.maxSlots) :
+    ∀ (depth fuel : Nat) (s : RSt) (rest : List Nat), depth + (tupleLRefSpec rs).hgt ≤ maxDepth →
+      (tupleLRefSpec rs).need ≤ fuel → s.data.drop s.pos = (tupleLRefSpec rs).ser ++ rest →
+      s.refs = refs0 → s.heap.length = p →
+      (rObject cfg (fuel + 1) depth).run s = .ok (some ((tupleLRefSpec rs).root p),
+        { s with pos := s.pos + (tupleLRefSpec rs).ser.length, heap := s.heap ++ (tupleLRefSpec rs).lay p, refs := refs1 }) := by
+  intro depth fuel s rest hd hf hs hrefs hp
+  have hhg : ∀ r ∈ rs, depth + 1 + r.hgt ≤ maxDepth := by
+    intro r hr; have := hgtSeq_ge rs r hr; simp only [tupleLRefSpec] at hd; omega
+  have hdep : ¬ (depth + 1 > maxDepth) := by simp only [tupleLRefSpec] at hd; omega
+  have hs' : s.data.drop s.pos = 168 :: (longLE rs.length ++ (sersAll rs ++ rest)) := by simpa [tupleLRefSpec] using hs
+  obtain ⟨f, rfl⟩ : ∃ f, fuel = f + 1 := ⟨fuel - 1, by simp only [tupleLRefSpec] at hf; omega⟩
+  have hs1 : ({ s with pos := s.pos + 1 } : RSt).data.drop ({ s with pos := s.pos + 1 } : RSt).pos =
+      longLE rs.length ++ (sersAll rs ++ rest) := by
+    show s.data.drop (s.pos + 1) = _; rw [drop_succ_of s _ _ hs']
+  have hlo : -(2 ^ 31) ≤ (rs.length : Int) ∧ (rs.length : Int) < 2 ^ 31 := by simp only [size32Max] at hl; omega
+  have hcs : checkSize (rs.length : Int) "tuple" = (pure rs.length : RM Nat) := by
+    unfold checkSize
+    have h1' : ¬ ((rs.length : Int) < 0 ∨ (rs.length : Int) > size32Max) := by simp only [size32Max] at hl ⊢; omega
+    simp only [h1', ite_false]; simp
+  rw [rObject]; simp only [StateT.run_bind]; rw [rCode_run s _ _ hs' (by omega)]
+  simp only [hdep, ite_false, bind, Except.bind, Nat.reduceMod]
+  change (rLong >>= fun lift => _ : RM (Option Val)).run _ = _
+  rw [StateT.run_bind, rLong_reads _ hlo.1 hlo.2 _ _ hs1]; simp only [bind, Except.bind]
+  rw [hcs]
+  have hbp : ∀ {α β : Type} (x : α) (k : α → RM β) (st : RSt), (StateT.bind (pure x : RM α) k).run st = (k x).run st := fun _ _ _ => rfl
+  have hp4 : (longLE (rs.length : Int)).length = 4 := rfl
+  simp only [hp4]; erw [hbp]
+  have hsr : ({ s with pos := s.pos + 1 + 4 } : RSt).data.drop ({ s with pos := s.pos + 1 + 4 } : RSt).pos = sersAll rs ++ rest := by
+    show s.data.drop (s.pos + 1 + 4) = _; rw [← List.drop_drop, hs1]; simp [longLE]
+  have hrt := readTuple_ref_specsR cfg depth p rs refs0 refs1 hok h1 h3 hhg f { s with pos := s.pos + 1 + 4 } rest
+    (by simp only [tupleLRefSpec] at hf; omega) hsr hrefs hp
+  erw [hrt]
+  simp only [tupleLRefSpec, longLE, List.length_cons, List.length_append, List.length_nil]
+  show Except.ok _ = Except.ok _
+  congr 3; omega
+
+theorem listRefSpec_okR (cfg : Cfg) (p : Nat) (rs : List RSpec) (refs0 refs1 : List (Option Val))
+    (hok : OkRL cfg rs (p + 1) (refs0 ++ [some (.ref p)]) refs1) (hl : (rs.length : Int) ≤ size32Max) (h3 : rs.length ≤ cfg.maxSlots) :
+    ∀ (depth fuel : Nat) (s : RSt) (rest : List Nat), depth + (listRefSpec rs).hgt ≤ maxDepth →
+      (listRefSpec rs).need ≤ fuel → s.data.drop s.pos = (listRefSpec rs).ser ++ rest →
+      s.refs = refs0 → s.heap.length = p →
+      (rObject cfg (fuel + 1) depth).run s = .ok (some ((listRefSpec rs).root p),
+        { s with pos := s.pos + (listRefSpec rs).ser.length, heap := s.heap ++ (listRefSpec rs).lay p, refs := refs1 }) := by
+  intro depth fuel s rest hd hf hs hrefs hp
+  have hhg : ∀ r ∈ rs, depth + 1 + r.hgt ≤ maxDepth := by
+    intro r hr; have := hgtSeq_ge rs r hr; simp only [listRefSpec] at hd; omega
+  have hdep : ¬ (depth + 1 > maxDepth) := by simp only [listRefSpec] at hd; omega
+  have hm : ¬ (rs.length > cfg.maxSlots) := by omega
+  have hs' : s.data.drop s.pos = 219 :: (longLE rs.length ++ (sersAll rs ++ rest)) := by simpa [listRefSpec] using hs
+  have hs1 : ({ s with pos := s.pos + 1 } : RSt).data.drop ({ s with pos := s.pos + 1 } : RSt).pos =
+      longLE rs.length ++ (sersAll rs ++ rest) := by
+    show s.data.drop (s.pos + 1) = _; rw [drop_succ_of s _ _ hs']
+  have hlo : -(2 ^ 31) ≤ (rs.length : Int) ∧ (rs.length : Int) < 2 ^ 31 := by simp only [size32Max] at hl; omega
+  have hcs : checkSize (rs.length : Int) "list" = (pure rs.length : RM Nat) := by
+    unfold checkSize
+    have h1' : ¬ ((rs.length : Int) < 0 ∨ (rs.length : Int) > size32Max) := by simp only [size32Max] at hl ⊢; omega
+    simp only [h1', ite_false]; simp
+  rw [rObject]; simp only [StateT.run_bind]; rw [rCode_run s _ _ hs' (by omega)]
+  simp only [hdep, ite_false, bind, Except.bind, Nat.reduceMod]
+  change (rLong >>= fun lift => _ : RM (Option Val)).run _ = _
+  rw [StateT.run_bind, rLong_reads _ hlo.1 hlo.2 _ _ hs1]; simp only [bind, Except.bind]
+  rw [hcs]
+  have hbp : ∀ {α β : Type} (x : α) (k : α → RM β) (st : RSt), (StateT.bind (pure x : RM α) k).run st = (k x).run st := fun _ _ _ => rfl
+  have hp4 : (longLE (rs.length : Int)).length = 4 := rfl
+  simp only [hp4]; erw [hbp]
+  simp only [hm, ite_false, StateT.run_bind]
+  have hbr : ∀ {α β : Type} (m : RM α) (k : α → RM β) (st : RSt),
+      (StateT.bind m k).run st = (m.run st >>= fun p => (k p.1).run p.2) := fun _ _ _ => rfl
+  have ha : (alloc (Obj.list (List.replicate rs.length none))).run { s with pos := s.pos + 1 + 4 } =
+      .ok (.ref p, { s with pos := s.pos + 1 + 4, heap := s.heap ++ [Obj.list (List.replicate rs.length none)] }) := by
+    simp [alloc, hp]; rfl
+  erw [hbr, ha]; simp only [bind, Except.bind]
+  have hri : ∀ st : RSt, (rRefIf true (Val.ref p)).run st =
+      Except.ok (Val.ref p, { st with refs := st.refs ++ [some (Val.ref p)] }) := fun _ => rfl
+  erw [hbr, hri]; simp only [bind, Except.bind]
+  have hsr : ({ s with pos := s.pos + 1 + 4, refs := s.refs ++ [some (Val.ref p)], heap := s.heap ++ [Obj.list (List.replicate rs.length none)] } : RSt).data.drop
+      ({ s with pos := s.pos + 1 + 4, refs := s.refs ++ [some (Val.ref p)], heap := s.heap ++ [Obj.list (List.replicate rs.length none)] } : RSt).pos = sersAll rs ++ rest := by
+    show s.data.drop (s.pos + 1 + 4) = _; rw [← List.drop_drop, hs1]; simp [longLE]
+  have hp1 : ({ s with pos := s.pos + 1 + 4, refs := s.refs ++ [some (Val.ref p)], heap := s.heap ++ [Obj.list (List.replicate rs.length none)] } : RSt).heap.length = p + 1 := by
+    simp [hp]
+  have hfill := fillSlots_specsR cfg (depth + 1) p "list" Obj.list
+    (fun st i x items hg => setSlot_list p i x st items hg) (by intro items hh; cases hh) rs (p + 1)
+    (refs0 ++ [some (.ref p)]) refs1 hok hhg fuel 0
+    (List.replicate rs.length none) { s with pos := s.pos + 1 + 4, refs := s.refs ++ [some (Val.ref p)], heap := s.heap ++ [Obj.list (List.replicate rs.length none)] } rest
+    (by simp only [listRefSpec] at hf; omega) hsr (by rw [← hp]; exact heap_get_append _ _) (by simp [hrefs]) hp1
+  change (fillSlots cfg fuel (depth + 1) p "list" 0 rs.length >>= fun _ => pure (some (Val.ref p)) : RM (Option Val)).run _ = _
+  rw [StateT.run_bind, hfill]; simp only [bind, Except.bind]
+  have hrl := rootsAll_length rs (p + 1)
+  have hfr := fillT_replicate (rootsAll rs (p + 1)) 0 rfl
+  rw [hrl] at hfr
+  have hset2 : (s.heap ++ [Obj.list (List.replicate rs.length none)] ++ layAll rs (p + 1)).set p
+      (Obj.list ((rootsAll rs (p + 1)).map some)) =
+      s.heap ++ ([Obj.list ((rootsAll rs (p + 1)).map some)] ++ layAll rs (p + 1)) := by
+    rw [← hp, List.set_append_left s.heap.length _ (by simp), heap_set_append]; simp
+  rw [hfr, hset2]
+  simp only [listRefSpec, longLE, List.length_cons, List.length_append, List.length_nil]
+  show Except.ok _ = Except.ok _
+  congr 3; omega
+
+theorem dictMSRefSpec_okR (cfg : Cfg) (version : Int) (p : Nat) (kds : List KD) (rs : List RSpec)
+    (refs0 refs1 : List (Option Val)) (ivs : List RSpec)
+    (hpok : PairsOkR cfg version kds rs (p + 1) (refs0 ++ [some (.ref p)]) refs1 ivs)
+    (hgood : ∀ d ∈ kds, KDgood d)
+    (hhs : ∀ d ∈ kds, kdDepth d + 1 ≤ cfg.hashStack)
+    (hhe : ∀ d ∈ kds, kdDepth d + 1 ≤ cfg.eqStack)
+    (hnd : kds.Pairwise KDsep2) :
+    ∀ (depth fuel : Nat) (s : RSt) (rest : List Nat), depth + (dictMSRefSpec ivs).hgt ≤ maxDepth →
+      (dictMSRefSpec ivs).need ≤ fuel → s.data.drop s.pos = (dictMSRefSpec ivs).ser ++ rest →
+      s.refs = refs0 → s.heap.length = p →
+      (rObject cfg (fuel + 1) depth).run s = .ok (some ((dictMSRefSpec ivs).root p),
+        { s with pos := s.pos + (dictMSRefSpec ivs).ser.length, heap := s.heap ++ (dictMSRefSpec ivs).lay p, refs := refs1 }) := by
+  intro depth fuel s rest hd hf hs hrefs hp
+  have hhg : ∀ r ∈ ivs, depth + 1 + r.hgt ≤ maxDepth := by
+    intro r hr; have := hgtSeq_ge ivs r hr; simp only [dictMSRefSpec] at hd; omega
+  have hdep : ¬ (depth + 1 > maxDepth) := by simp only [dictMSRefSpec] at hd; omega
+  have hs' : s.data.drop s.pos = 251 :: (sersAll ivs ++ 48 :: rest) := by simpa [dictMSRefSpec] using hs
+  have hbr : ∀ {α β : Type} (m : RM α) (k : α → RM β) (st : RSt),
+      (StateT.bind m k).run st = (m.run st >>= fun p => (k p.1).run p.2) := fun _ _ _ => rfl
+  have hs1' : ({ s with pos := s.pos + 1 } : RSt).data.drop ({ s with pos := s.pos + 1 } : RSt).pos =
+      sersAll ivs ++ 48 :: rest := by
+    show s.data.drop (s.pos + 1) = _; rw [drop_succ_of s _ _ hs']
+  simp only [dictMSRefSpec] at hf
+  rw [rObject]; simp only [StateT.run_bind]; rw [rCode_run s _ _ hs' (by omega)]
+  simp only [hdep, ite_false, bind, Except.bind, Nat.reduceMod]
+  have ha : (alloc (Obj.dict [])).run { s with pos := s.pos + 1 } =
+      .ok (.ref p, { s with pos := s.pos + 1, heap := s.heap ++ [Obj.dict []] }) := by
+    simp [alloc, hp]; rfl
+  have hri : ∀ st : RSt, (rRefIf true (Val.ref p)).run st =
+      Except.ok (Val.ref p, { st with refs := st.refs ++ [some (Val.ref p)] }) := fun _ => rfl
+  have hp1 : ({ s with pos := s.pos + 1, refs := s.refs ++ [some (Val.ref p)], heap := s.heap ++ [Obj.dict []] } : RSt).heap.length = p + 1 := by
+    simp [hp]
+  have hdl := dictLoopMR_specs cfg version (depth + 1) p (by simp only [dictMSRefSpec] at hd; omega)
+    kds rs (p + 1) (refs0 ++ [some (.ref p)]) refs1 ivs hpok hgood hhg hhs hhe hnd fuel [] []
+    { s with pos := s.pos + 1, refs := s.refs ++ [some (Val.ref p)], heap := s.heap ++ [Obj.dict []] } rest
+    trivial (by simp) (by simp) (by omega) hs1' (by rw [← hp]; exact heap_get_append _ _) (by simp [hrefs]) hp1
+  erw [hbr, ha]; simp only [bind, Except.bind]
+  erw [hbr, hri]; simp only [bind, Except.bind]
+  change (dictLoop cfg fuel (depth + 1) p >>= fun _ => pure (some (Val.ref p)) : RM (Option Val)).run _ = _
+  rw [StateT.run_bind, hdl]; simp only [bind, Except.bind]
+  have hset2 : (s.heap ++ [Obj.dict []] ++ layAll ivs (p + 1)).set p
+      (Obj.dict ([] ++ pairsFlat (rootsAll ivs (p + 1)))) =
+      s.heap ++ ([Obj.dict (pairsFlat (rootsAll ivs (p + 1)))] ++ layAll ivs (p + 1)) := by
+    rw [← hp, List.set_append_left s.heap.length _ (by simp), heap_set_append]; simp
+  rw [hset2]
+  simp [dictMSRefSpec, Nat.add_assoc]
+  show Except.ok _ = Except.ok _
+  congr 3; omega
+
 /-! ## General realization predicate `RtR` (arbitrary `wcfg.unique`, arbitrary `tab`/`refs`) -/
 
 mutual
@@ -778,6 +1037,38 @@ mutual
         (∀ d ∈ kds, kdDepth d + 1 ≤ cfg.hashStack) →
         (∀ d ∈ kds, kdDepth d + 1 ≤ cfg.eqStack) →
         RtR wcfg cfg version ac h (.ref a) (dictMSSpec ivs) p t0 t1 r0 r1
+    | tupSRef (a : Nat) (vs : List Val) (rs : List RSpec) (p : Nat)
+        (t0 t1 : List (Val × Nat)) (r0 r1 : List (Option Val)) :
+        h.get a = .tuple (vs.map some) → wcfg.unique (.ref a) = false →
+        tableGet t0 (.ref a) = none → t0.length < 0x7fffffff →
+        RtRL wcfg cfg version ac h vs rs (p + 1) (t0 ++ [(.ref a, t0.length)]) t1 (r0 ++ [some (.ref p)]) r1 →
+        rs ≠ [] → 4 ≤ version → rs.length < 256 → rs.length ≤ cfg.maxSlots →
+        RtR wcfg cfg version ac h (.ref a) (tupleSRefSpec rs) p t0 t1 r0 r1
+    | tupLRef (a : Nat) (vs : List Val) (rs : List RSpec) (p : Nat)
+        (t0 t1 : List (Val × Nat)) (r0 r1 : List (Option Val)) :
+        h.get a = .tuple (vs.map some) → wcfg.unique (.ref a) = false →
+        tableGet t0 (.ref a) = none → t0.length < 0x7fffffff →
+        RtRL wcfg cfg version ac h vs rs (p + 1) (t0 ++ [(.ref a, t0.length)]) t1 (r0 ++ [some (.ref p)]) r1 →
+        rs ≠ [] → ¬ (4 ≤ version ∧ rs.length < 256) → (rs.length : Int) ≤ size32Max → rs.length ≤ cfg.maxSlots →
+        RtR wcfg cfg version ac h (.ref a) (tupleLRefSpec rs) p t0 t1 r0 r1
+    | lstRef (a : Nat) (vs : List Val) (rs : List RSpec) (p : Nat)
+        (t0 t1 : List (Val × Nat)) (r0 r1 : List (Option Val)) :
+        h.get a = .list (vs.map some) → wcfg.unique (.ref a) = false →
+        tableGet t0 (.ref a) = none → t0.length < 0x7fffffff →
+        RtRL wcfg cfg version ac h vs rs (p + 1) (t0 ++ [(.ref a, t0.length)]) t1 (r0 ++ [some (.ref p)]) r1 →
+        (rs.length : Int) ≤ size32Max → rs.length ≤ cfg.maxSlots →
+        RtR wcfg cfg version ac h (.ref a) (listRefSpec rs) p t0 t1 r0 r1
+    | dictMSRef (a : Nat) (kds : List KD) (flat : List Val) (rs ivs : List RSpec) (p : Nat)
+        (t0 t1 : List (Val × Nat)) (r0 r1 : List (Option Val)) :
+        h.get a = .dict (pairsFlat flat) → wcfg.unique (.ref a) = false →
+        tableGet t0 (.ref a) = none → t0.length < 0x7fffffff →
+        RtRL wcfg cfg version ac h flat ivs (p + 1) (t0 ++ [(.ref a, t0.length)]) t1 (r0 ++ [some (.ref p)]) r1 →
+        PairsOkR cfg version kds rs (p + 1) (r0 ++ [some (.ref p)]) r1 ivs →
+        (∀ d ∈ kds, KDgood d) →
+        kds.Pairwise KDsep2 →
+        (∀ d ∈ kds, kdDepth d + 1 ≤ cfg.hashStack) →
+        (∀ d ∈ kds, kdDepth d + 1 ≤ cfg.eqStack) →
+        RtR wcfg cfg version ac h (.ref a) (dictMSRefSpec ivs) p t0 t1 r0 r1
 
   inductive RtRL (wcfg : WCfg) (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
       List Val → List RSpec → Nat → List (Val × Nat) → List (Val × Nat) → List (Option Val) → List (Option Val) → Prop
@@ -825,6 +1116,14 @@ mutual
         listSpec_okR cfg p rs r0 r1 (rtRL_okR wcfg cfg version ac h hl) h2 h3
     | _, _, _, _, _, _, _, .dictMS _ kds _ rs ivs p _ _ r0 r1 _ _ _ hpok hgood hnd hhs hhe =>
         dictMSSpec_okR cfg version p kds rs r0 r1 ivs hpok hgood hhs hhe hnd
+    | _, _, _, _, _, _, _, .tupSRef _ _ rs p _ _ r0 r1 _ _ _ _ hl h1 _ h2 h3 =>
+        tupleSRefSpec_okR cfg p rs r0 r1 (rtRL_okR wcfg cfg version ac h hl) h1 h2 h3
+    | _, _, _, _, _, _, _, .tupLRef _ _ rs p _ _ r0 r1 _ _ _ _ hl h1 _ h2 h3 =>
+        tupleLRefSpec_okR cfg p rs r0 r1 (rtRL_okR wcfg cfg version ac h hl) h1 h2 h3
+    | _, _, _, _, _, _, _, .lstRef _ _ rs p _ _ r0 r1 _ _ _ _ hl h2 h3 =>
+        listRefSpec_okR cfg p rs r0 r1 (rtRL_okR wcfg cfg version ac h hl) h2 h3
+    | _, _, _, _, _, _, _, .dictMSRef _ kds _ rs ivs p _ _ r0 r1 _ _ _ _ _ hpok hgood hnd hhs hhe =>
+        dictMSRefSpec_okR cfg version p kds rs r0 r1 ivs hpok hgood hhs hhe hnd
 
   theorem rtRL_okR (wcfg : WCfg) (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
       ∀ {vs : List Val} {rs : List RSpec} {p : Nat} {t0 t1 : List (Val × Nat)} {r0 r1 : List (Option Val)},
@@ -853,6 +1152,14 @@ mutual
         have hw := rtRL_wf wcfg cfg version ac h hl; simp [RSpec.wf, listSpec, longLE]; omega
     | _, _, _, _, _, _, _, .dictMS _ _ _ _ ivs _ _ _ _ _ _ _ hl _ _ _ _ _ => by
         have hw := rtRL_wf wcfg cfg version ac h hl; simp [RSpec.wf, dictMSSpec]; omega
+    | _, _, _, _, _, _, _, .tupSRef _ _ rs _ _ _ _ _ _ _ _ _ hl _ _ _ _ => by
+        have hw := rtRL_wf wcfg cfg version ac h hl; simp [RSpec.wf, tupleSRefSpec]; omega
+    | _, _, _, _, _, _, _, .tupLRef _ _ rs _ _ _ _ _ _ _ _ _ hl _ _ _ _ => by
+        have hw := rtRL_wf wcfg cfg version ac h hl; simp [RSpec.wf, tupleLRefSpec, longLE]; omega
+    | _, _, _, _, _, _, _, .lstRef _ _ rs _ _ _ _ _ _ _ _ _ hl _ _ => by
+        have hw := rtRL_wf wcfg cfg version ac h hl; simp [RSpec.wf, listRefSpec, longLE]; omega
+    | _, _, _, _, _, _, _, .dictMSRef _ _ _ _ ivs _ _ _ _ _ _ _ _ _ hl _ _ _ _ _ => by
+        have hw := rtRL_wf wcfg cfg version ac h hl; simp [RSpec.wf, dictMSRefSpec]; omega
 
   theorem rtRL_wf (wcfg : WCfg) (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
       ∀ {vs : List Val} {rs : List RSpec} {p : Nat} {t0 t1 : List (Val × Nat)} {r0 r1 : List (Option Val)},
@@ -951,6 +1258,63 @@ mutual
           exact pairs_forM_eq _ flat heven
         rw [hflat]
         exact (((wByte_writes (123 + 0)).toR t0).seq (hit.seq hnull)).congr (by simp)
+    | _, _, _, _, _, _, _, .tupSRef a vs rs _ t0 t1 _ _ hg hu hmiss hlenT hl _ hv h2 _, fuel, depth, cstack, hd, hc, hf => by
+        have hs := hgtSeq_ge rs
+        simp only [tupleSRefSpec] at hd hc hf ⊢
+        obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 2 := ⟨fuel - 2, by omega⟩
+        have hlen : vs.length = rs.length := hl.length_eq
+        have hit := rtRL_writes wcfg h version ac hv3 cfg hl g (depth + 1) (cstack + 1)
+          (fun r hr => ⟨by have := hs r hr; omega, by have := hs r hr; omega, by have := hs r hr; omega⟩)
+        refine wObject_node_first_writesR wcfg h version ac (g + 2) depth cstack a hv3 hu t0 t1 hmiss hlenT
+          (by simp [marksIncomplete, hg]) (by omega) (by omega) _ ?_
+        rw [wComplexObject]; simp only [hg, hlen, List.length_map]
+        have hnn : rs.length % 256 = rs.length := Nat.mod_eq_of_lt h2
+        have hv' : version ≥ 4 ∧ rs.length < 256 := ⟨hv, h2⟩
+        simp only [hv', decide_true, Bool.and_true, ite_true]
+        exact (((wByte_writes (41 + 0x80)).toR _).seq (((wByte_writes rs.length).toR _).seq hit)).congr (by simp [hnn])
+    | _, _, _, _, _, _, _, .tupLRef a vs rs _ t0 t1 _ _ hg hu hmiss hlenT hl _ hv hz _, fuel, depth, cstack, hd, hc, hf => by
+        have hs := hgtSeq_ge rs
+        simp only [tupleLRefSpec] at hd hc hf ⊢
+        obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 2 := ⟨fuel - 2, by omega⟩
+        have hlen : vs.length = rs.length := hl.length_eq
+        have hit := rtRL_writes wcfg h version ac hv3 cfg hl g (depth + 1) (cstack + 1)
+          (fun r hr => ⟨by have := hs r hr; omega, by have := hs r hr; omega, by have := hs r hr; omega⟩)
+        refine wObject_node_first_writesR wcfg h version ac (g + 2) depth cstack a hv3 hu t0 t1 hmiss hlenT
+          (by simp [marksIncomplete, hg]) (by omega) (by omega) _ ?_
+        rw [wComplexObject]; simp only [hg, hlen, List.length_map]
+        have hv' : ¬ (decide (version ≥ 4) && decide (rs.length < 256)) = true := by simpa using hv
+        simp only [hv']
+        exact (((wByte_writes (40 + 0x80)).toR _).seq (((wSize_writes rs.length hz).toR _).seq hit)).congr (by simp)
+    | _, _, _, _, _, _, _, .lstRef a vs rs _ t0 t1 _ _ hg hu hmiss hlenT hl hz _, fuel, depth, cstack, hd, hc, hf => by
+        have hs := hgtSeq_ge rs
+        simp only [listRefSpec] at hd hc hf ⊢
+        obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 2 := ⟨fuel - 2, by omega⟩
+        have hlen : vs.length = rs.length := hl.length_eq
+        have hit := rtRL_writes wcfg h version ac hv3 cfg hl g (depth + 1) (cstack + 1)
+          (fun r hr => ⟨by have := hs r hr; omega, by have := hs r hr; omega, by have := hs r hr; omega⟩)
+        refine wObject_node_first_writesR wcfg h version ac (g + 2) depth cstack a hv3 hu t0 t1 hmiss hlenT
+          (by simp [marksIncomplete, hg]) (by omega) (by omega) _ ?_
+        rw [wComplexObject]; simp only [hg, hlen, List.length_map]
+        exact (((wByte_writes (91 + 0x80)).toR _).seq (((wSize_writes rs.length hz).toR _).seq hit)).congr (by simp)
+    | _, _, _, _, _, _, _, .dictMSRef a kds flat rs ivs _ t0 t1 _ _ hg hu hmiss hlenT hl hpok _ _ _ _, fuel, depth, cstack, hd, hc, hf => by
+        have hs := hgtSeq_ge ivs
+        simp only [dictMSRefSpec] at hd hc hf ⊢
+        obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 2 := ⟨fuel - 2, by omega⟩
+        have hit := rtRL_writes wcfg h version ac hv3 cfg hl g (depth + 1) (cstack + 1)
+          (fun r hr => ⟨by have := hs r hr; omega, by have := hs r hr; omega, by have := hs r hr; omega⟩)
+        have hnull : WritesR (wObject wcfg h version ac (g + 1) (depth + 1) (cstack + 1) false none) t1 t1 [48] :=
+          (wObject_atom_writes wcfg h version ac g (depth + 1) (cstack + 1) (by omega) (by omega) false none 48 rfl).toR t1
+        refine wObject_node_first_writesR wcfg h version ac (g + 2) depth cstack a hv3 hu t0 t1 hmiss hlenT
+          (by simp [marksIncomplete, hg]) (by omega) (by omega) _ ?_
+        rw [wComplexObject]; simp only [hg]
+        have hflat : ((pairsFlat flat).forM fun (kx : Val × Val) => do
+            wObject wcfg h version ac (g + 1) (depth + 1) (cstack + 1) false (some kx.1)
+            wObject wcfg h version ac (g + 1) (depth + 1) (cstack + 1) false (some kx.2)) =
+            (flat.map some).forM (fun x => wObject wcfg h version ac (g + 1) (depth + 1) (cstack + 1) false x) := by
+          have heven : flat.length % 2 = 0 := by rw [hl.length_eq]; exact hpok.even_len
+          exact pairs_forM_eq _ flat heven
+        rw [hflat]
+        exact (((wByte_writes (123 + 0x80)).toR _).seq (hit.seq hnull)).congr (by simp)
 
   theorem rtRL_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool)
       (hv3 : 3 ≤ version) (cfg : Cfg) :
@@ -1135,6 +1499,53 @@ theorem edgeTupDict_v4_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool)
     simp [ivs, k0, k1, k2, k3, dictMSSpec, sersAll, emptyTupleRefSpec, backrefSpec, intRefSpec, atomSpec, tupleSSpec, intSpec, intBytes, fitsLong, longLE, aByte, atomByte]
   have hlay : (dictMSSpec ivs).lay 0 = wHeapEdgeV4 := by
     simp [ivs, k0, k1, k2, k3, dictMSSpec, layAll, rootsAll, pairsFlat, emptyTupleRefSpec, backrefSpec, intRefSpec, atomSpec, tupleSSpec, intSpec, wHeapEdgeV4]
+  rw [hser, hlay] at h
+  exact h
+
+/-! ## CPython 3.15.2 verified cyclic dict witness (`d = {}; d[()] = d`, version 4) -/
+
+/-- Heap for `d = {}; d[()] = d`. -/
+def wHeapCyclicDict : Heap :=
+  [ .dict [(.emptyTuple, .ref 0)] ]
+
+/-- `d = {}; d[()] = d; marshal.dumps(d, 4)` in CPython 3.15.2 is `[251, 169, 0, 114, 0, 0, 0, 0, 48]`:
+`d` is registered at ref 0 (`251`), `()` at ref 1 (`169, 0`), and the value is `TYPE_REF 0` (`114, 0,0,0,0`). -/
+theorem cyclicEmptyTupDict_v4_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool)
+    (huDict : wcfg.unique (.ref 0) = false) (huEmpty : wcfg.unique .emptyTuple = false)
+    (hst : 2 ≤ wcfg.stack) (hs1 : 2 ≤ cfg.hashStack) (he1 : 2 ≤ cfg.eqStack) :
+    dumpsCore wcfg wHeapCyclicDict (.ref 0) 4 ac = .ok [251, 169, 0, 114, 0, 0, 0, 0, 48] ∧
+    loads cfg [251, 169, 0, 114, 0, 0, 0, 0, 48] = .ok (.ref 0, wHeapCyclicDict) := by
+  let ivs : List RSpec := [emptyTupleRefSpec 4, backrefSpec 0 (.ref 0)]
+  let r1 : List (Option Val) := [some (.ref 0)]
+  let r2 : List (Option Val) := [some (.ref 0), some .emptyTuple]
+  let t1 : List (Val × Nat) := [(.ref 0, 0)]
+  let t2 : List (Val × Nat) := [(.ref 0, 0), (.emptyTuple, 1)]
+  have hpok : PairsOkR cfg 4 [.t []] [backrefSpec 0 (.ref 0)] 1 r1 r2 ivs := by
+    refine PairsOkR.cons (.t []) [] (emptyTupleRefSpec 4) (backrefSpec 0 (.ref 0)) [] 1 r1 r2 r2 r2 []
+      (by simp [emptyTupleRefSpec, keySpec, emptyTupleSpec])
+      (by simp [emptyTupleRefSpec, keySpec, emptyTupleSpec])
+      (fun d f s rem hd hf hs hrefs hp => by simpa [hp, r1, r2] using emptyTupleRefSpec_okR cfg 4 r1 d f s rem hd hf hs hrefs)
+      (fun d f s rem hd hf hs hrefs hp => by simpa [hp] using backrefSpec_okR cfg 0 (.ref 0) r2 (by decide) (by decide) rfl d f s rem hd hf hs hrefs)
+      (PairsOkR.nil 1 r2)
+  have hrt : RtR wcfg cfg 4 ac wHeapCyclicDict (.ref 0) (dictMSRefSpec ivs) 0 [] t2 [] r2 := by
+    refine RtR.dictMSRef 0 [.t []] [.emptyTuple, .ref 0] [backrefSpec 0 (.ref 0)] ivs 0 [] t2 [] r2
+      rfl huDict rfl (by decide) ?_ hpok ?_ ?_ ?_ ?_
+    · exact RtRL.cons _ _ _ _ 1 t1 t2 t2 r1 r2 r2
+        (RtR.emptyTupFirst 1 t1 r1 huEmpty rfl (by decide))
+        (RtRL.cons _ _ _ _ 1 t2 t2 t2 r2 r2 r2
+          (RtR.backref (.ref 0) (.ref 0) 0 1 t2 r2 huDict rfl (by simp [bit31]) (by decide) (by decide) rfl (by simp))
+          (RtRL.nil 1 t2 r2))
+    · intro d hd; simp at hd; subst hd; intro i hi; simp at hi
+    · simp
+    · intro d hd; simp at hd; subst hd; simp [kdDepth, tisDepth]; omega
+    · intro d hd; simp at hd; subst hd; simp [kdDepth, tisDepth]; omega
+  have h := sharedSingletonsDictRoundTrip_proven wcfg cfg wHeapCyclicDict 4 ac (.ref 0) (dictMSRefSpec ivs) t2 r2 (by decide) hrt
+    (by simpa [ivs, dictMSRefSpec, hgtSeq, emptyTupleRefSpec, backrefSpec] using hst)
+    (by simp [ivs, dictMSRefSpec, hgtSeq, emptyTupleRefSpec, backrefSpec, maxDepth])
+  have hser : (dictMSRefSpec ivs).ser = [251, 169, 0, 114, 0, 0, 0, 0, 48] := by
+    simp [ivs, dictMSRefSpec, sersAll, emptyTupleRefSpec, backrefSpec, longLE]
+  have hlay : (dictMSRefSpec ivs).lay 0 = wHeapCyclicDict := by
+    simp [ivs, dictMSRefSpec, layAll, rootsAll, pairsFlat, emptyTupleRefSpec, backrefSpec, wHeapCyclicDict]
   rw [hser, hlay] at h
   exact h
 
