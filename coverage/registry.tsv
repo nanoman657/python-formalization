@@ -880,6 +880,7 @@ marshal-shared-frozensets-roundtrip	proven	Python/marshal.c	r_object,marshal_loa
 marshal-shared-graph-roundtrip	proven	Python/marshal.c	r_object,marshal_loads_impl,read_object,marshal_dumps_impl,w_object,w_complex_object,_PyMarshal_WriteObjectToString,w_ref,r_ref
 marshal-mixed-sharing-roundtrip	proven	Python/marshal.c	r_object,marshal_loads_impl,read_object,marshal_dumps_impl,w_object,w_complex_object,_PyMarshal_WriteObjectToString,w_ref,r_ref
 marshal-shared-empty-tuple-dict	proven	Python/marshal.c	r_object,marshal_loads_impl,read_object,marshal_dumps_impl,w_object,w_complex_object,_PyMarshal_WriteObjectToString,w_ref,r_ref
+marshal-shared-singletons-dict	proven	Python/marshal.c	r_object,marshal_loads_impl,read_object,marshal_dumps_impl,w_object,w_complex_object,_PyMarshal_WriteObjectToString,w_ref,r_ref
 marshal-shared-long-str-roundtrip	proven	Python/marshal.c	r_object,marshal_loads_impl,read_object,marshal_dumps_impl,w_object,w_complex_object,_PyMarshal_WriteObjectToString,w_ref,r_ref
 marshal-shared-tuples-roundtrip	proven	Python/marshal.c	r_object,marshal_loads_impl,read_object,marshal_dumps_impl,w_object,w_complex_object,_PyMarshal_WriteObjectToString,w_ref,r_ref
 marshal-shared-dicts-roundtrip	proven	Python/marshal.c	r_object,marshal_loads_impl,read_object,marshal_dumps_impl,w_object,w_complex_object,_PyMarshal_WriteObjectToString,w_ref,r_ref
