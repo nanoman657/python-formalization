@@ -49,6 +49,22 @@ theorem wObject_node_writes (cfg : WCfg) (h : Heap) (version : Int) (ac : Bool) 
   simp only [bind, Except.bind]
   exact hw s
 
+theorem wObject_emptyTuple_writes (cfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (fuel depth cstack : Nat)
+    (hu : cfg.unique .emptyTuple = true) (hi : isInternedStr h .emptyTuple = false)
+    (hd : depth + 1 ≤ maxDepth) (hc : cstack + 1 ≤ cfg.stack) (b : List Nat)
+    (hw : WritesOut (wComplexObject cfg h version ac fuel (depth + 1) (cstack + 1) false .emptyTuple 0) b) :
+    WritesOut (wObject cfg h version ac (fuel + 1) depth cstack false (some .emptyTuple)) b := by
+  have hc' : ¬ (cstack + 1 > cfg.stack) := by omega
+  have hd' : ¬ (depth + 1 > maxDepth) := by omega
+  intro s
+  rw [wObject]
+  simp only [hc', hd', ite_false]
+  have hbr : ∀ {α β : Type} (m : WM α) (k : α → WM β) (st : WSt),
+      (StateT.bind m k).run st = (m.run st >>= fun p => (k p.1).run p.2) := fun _ _ _ => rfl
+  erw [hbr, wRef_zero cfg h version .emptyTuple hu hi s]
+  simp only [bind, Except.bind]
+  exact hw s
+
 theorem code_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hac : ac = true)
     (a : Nat) (n1 n2 n3 n4 n5 n6 : Int) (v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 : Val)
     (c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 : RSpec)
@@ -165,6 +181,7 @@ inductive Rt (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) : Val → RSpec 
   | lst (a : Nat) (vs : List Val) (rs : List RSpec) (hg : h.get a = .list (vs.map some))
       (hl : RtL cfg version ac h vs rs) (hz : (rs.length : Int) ≤ size32Max) (h3 : rs.length ≤ cfg.maxSlots) :
       Rt cfg version ac h (.ref a) (listSpec rs)
+  | emptyTup : Rt cfg version ac h .emptyTuple (emptyTupleSpec version)
 inductive RtL (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) : List Val → List RSpec → Prop
   | nil : RtL cfg version ac h [] []
   | cons (v : Val) (r : RSpec) (vs : List Val) (rs : List RSpec) (hv : Rt cfg version ac h v r)
@@ -463,6 +480,22 @@ theorem rt_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : WGo
     have := (Writes.out (wByte_writes (91 + 0))).seq ((Writes.out (wSize_writes rs.length hz)).seq hit)
     refine WritesOut.congr this ?_
     simp
+  | _, _, .emptyTup, fuel, depth, cstack, hd, hc, hf => by
+    obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 2 := ⟨fuel - 2, by by_cases hv : 4 ≤ version <;> simp [emptyTupleSpec, hv] at hf <;> omega⟩
+    have hd1 : ¬ (depth + 1 > maxDepth) := by by_cases hv : 4 ≤ version <;> simp [emptyTupleSpec, hv] at hd <;> omega
+    have hc1 : ¬ (cstack + 1 > wcfg.stack) := by by_cases hv : 4 ≤ version <;> simp [emptyTupleSpec, hv] at hc <;> omega
+    have hi : isInternedStr h .emptyTuple = false := by simp [isInternedStr]
+    refine wObject_emptyTuple_writes wcfg h version ac (g + 1) depth cstack (hu.1 _) hi
+      (by omega) (by omega) _ ?_
+    rw [wComplexObject]
+    by_cases hv : 4 ≤ version
+    · simp only [emptyTupleSpec, hv, ite_true]
+      simp only [hv, show (0 : Nat) < 256 by omega, and_self, decide_true, Bool.and_true, ite_true,
+        List.length_nil]
+      exact (Writes.out (wByte_writes 41)).seq (Writes.out (wByte_writes 0))
+    · simp only [emptyTupleSpec, hv, ite_false]
+      simp only [hv, false_and, decide_false, Bool.false_and, ite_false, List.length_nil]
+      exact (Writes.out (wByte_writes 40)).seq (Writes.out (wSize_writes 0 (by simp [size32Max])))
 
 theorem rtl_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (hu : WGood wcfg) (cfg : Cfg) :
     ∀ {vs : List Val} {rs : List RSpec}, RtL cfg version ac h vs rs → ∀ (fuel depth cstack : Nat),
@@ -528,6 +561,7 @@ theorem rt_ok (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
   | _, _, .tupS a vs rs hg hl hne hv h2 h3 => tupleSSpec_ok cfg rs (rtl_ok cfg version ac h hl) hne h2 h3
   | _, _, .tupL a vs rs hg hl hne hv hz h3 => tupleLSpec_ok cfg rs (rtl_ok cfg version ac h hl) hne hz h3
   | _, _, .lst a vs rs hg hl hz h3 => listSpec_ok cfg rs (rtl_ok cfg version ac h hl) hz h3
+  | _, _, .emptyTup => emptyTupleSpec_ok cfg version
 
 theorem rtl_ok (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
     ∀ {vs : List Val} {rs : List RSpec}, RtL cfg version ac h vs rs → ∀ r ∈ rs, r.ok cfg
@@ -605,6 +639,8 @@ theorem rt_wf (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
     have := needSeq_le rs (rtl_wf cfg version ac h hl)
     have hl4 : (longLE (rs.length : Int)).length = 4 := rfl
     simp only [RSpec.wf, listSpec, List.length_cons, List.length_append, hl4]; omega
+  | _, _, .emptyTup => by
+    by_cases hv : 4 ≤ version <;> simp [RSpec.wf, emptyTupleSpec, hv, longLE]
 
 theorem rtl_wf (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
     ∀ {vs : List Val} {rs : List RSpec}, RtL cfg version ac h vs rs → ∀ r ∈ rs, r.wf
@@ -627,6 +663,9 @@ theorem rt_closure (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
       Rt cfg version ac (pre ++ r.lay pre.length ++ post) (r.root pre.length) r
   | _, _, .atom v hv, pre, post => by
     simpa [atomSpec] using (Rt.atom v hv : Rt cfg version ac (pre ++ [] ++ post) v (atomSpec v))
+  | _, _, .emptyTup, pre, post => by
+    by_cases hv : 4 ≤ version <;>
+      simpa [emptyTupleSpec, hv] using (Rt.emptyTup : Rt cfg version ac (pre ++ [] ++ post) .emptyTuple (emptyTupleSpec version))
   | _, _, .leaf a o sp hg hs, pre, post => by
     have e : pre ++ sp.lay pre.length ++ post = pre ++ (o :: []) ++ post := by rw [hs.lay]
     rw [e, hs.root]

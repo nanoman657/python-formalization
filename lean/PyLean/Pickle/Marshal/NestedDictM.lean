@@ -73,13 +73,15 @@ def toKD : TI → KD
 def itemRoot : TI → Nat → Val
   | .a v, _ => v
   | .o _, c => .ref c
-  | .t _, c => .ref c
+  | .t [], _ => .emptyTuple
+  | .t (_ :: _), c => .ref c
 
 mutual
   def adv : TI → Nat
     | .a _ => 0
     | .o _ => 1
-    | .t ns => 1 + advL ns
+    | .t [] => 0
+    | .t (i :: r) => 1 + adv i + advL r
 
   def advL : List TI → Nat
     | [] => 0
@@ -110,10 +112,10 @@ mutual
     | i, j => KDsep (toKD i) (toKD j)
 
   /-- Two item lists of a tuple key that `tuple_richcompare` tells apart: the lists have different lengths, or
-  the first items that are not identical are separate (`TIsep`). -/
+  some position has separate items (`TIsep`), even if earlier items are equal across types (e.g. `True` and `1`). -/
   def TSep : List TI → List TI → Prop
     | [], [] => False
-    | i :: r, j :: s => TIsep i j ∨ (i = j ∧ TSep r s)
+    | i :: r, j :: s => TIsep i j ∨ TSep r s
     | [], _ :: _ => True
     | _ :: _, [] => True
 end
@@ -129,7 +131,7 @@ mutual
     | i :: r => by
       intro h
       simp only [TSep] at h
-      rcases h with h | ⟨_, h⟩
+      rcases h with h | h
       · exact TIsep_irrefl i h
       · exact TSep_irrefl r h
 end
@@ -186,10 +188,65 @@ theorem LeafTIs_iff : ∀ ns : List TI, LeafTIs ns ↔ ∀ i ∈ ns, LeafTI i
   | [] => by simp [LeafTIs]
   | i :: r => by simp [LeafTIs, LeafTIs_iff r]
 
+def emptyTupleSpec (version : Int) : RSpec :=
+  if 4 ≤ version then ⟨[41, 0], fun _ => [], fun _ => .emptyTuple, 1, 1⟩
+  else ⟨40 :: longLE 0, fun _ => [], fun _ => .emptyTuple, 1, 1⟩
+
+theorem emptyTupleSpec_ok (cfg : Cfg) (version : Int) : (emptyTupleSpec version).ok cfg := by
+  intro depth fuel s rest hd hf hs hR
+  by_cases hv : 4 ≤ version
+  · simp only [emptyTupleSpec, hv, ite_true] at hd hf hs ⊢
+    obtain ⟨f, rfl⟩ : ∃ f, fuel = f + 1 := ⟨fuel - 1, by omega⟩
+    have hdep : ¬ (depth + 1 > maxDepth) := by omega
+    have hs1 : ({ s with pos := s.pos + 1 } : RSt).data.drop ({ s with pos := s.pos + 1 } : RSt).pos = 0 :: rest := by
+      show s.data.drop (s.pos + 1) = _
+      exact drop_succ_of s _ _ hs
+    have e1 := rByte_run { s with pos := s.pos + 1 } 0 rest hs1 (by omega)
+    rw [rObject]
+    simp only [StateT.run_bind]
+    rw [rCode_run s _ _ hs (by omega)]
+    simp only [hdep, ite_false, bind, Except.bind, Nat.reduceMod]
+    show (StateT.bind rByte fun n => readTuple cfg (f + 1) (depth + 1) false n : RM (Option Val)).run _ = _
+    have hb : ∀ {α β : Type} (m : RM α) (k : α → RM β) (st : RSt),
+        (StateT.bind m k).run st = (m.run st >>= fun p => (k p.1).run p.2) := fun _ _ _ => rfl
+    erw [hb, e1]
+    simp only [bind, Except.bind]
+    show (readTuple cfg (f + 1) (depth + 1) false 0).run { s with pos := s.pos + 1 + 1 } = _
+    simp [readTuple, rRefIf, Nat.add_assoc]; rfl
+  · simp only [emptyTupleSpec, hv, ite_false] at hd hf hs ⊢
+    obtain ⟨f, rfl⟩ : ∃ f, fuel = f + 1 := ⟨fuel - 1, by omega⟩
+    have hdep : ¬ (depth + 1 > maxDepth) := by omega
+    have hs1 : ({ s with pos := s.pos + 1 } : RSt).data.drop ({ s with pos := s.pos + 1 } : RSt).pos = longLE 0 ++ rest := by
+      show s.data.drop (s.pos + 1) = _
+      exact drop_succ_of s _ _ hs
+    have hlen : 4 ≤ s.data.length - (s.pos + 1) := by
+      have := congrArg List.length hs1
+      simp [longLE] at this
+      omega
+    have e1 : rLong.run { s with pos := s.pos + 1 } = .ok (0, { s with pos := s.pos + 1 + 4 }) := by
+      rw [rLong_run]
+      simp [hs1, show ¬ (s.data.length - (s.pos + 1) < 4) by omega, longLE, leNat, signed]
+    rw [rObject]
+    simp only [StateT.run_bind]
+    rw [rCode_run s _ _ hs (by omega)]
+    simp only [hdep, ite_false, bind, Except.bind, Nat.reduceMod]
+    show (StateT.bind rLong fun n => StateT.bind (checkSize n "tuple") fun n' => readTuple cfg (f + 1) (depth + 1) false n' : RM (Option Val)).run _ = _
+    have hb : ∀ {α β : Type} (m : RM α) (k : α → RM β) (st : RSt),
+        (StateT.bind m k).run st = (m.run st >>= fun p => (k p.1).run p.2) := fun _ _ _ => rfl
+    erw [hb, e1]
+    simp only [bind, Except.bind]
+    erw [hb]
+    simp only [checkSize, show ¬ ((0 : Int) < 0) by omega, ite_false, pure, StateT.pure, Except.pure, bind, Except.bind]
+    show (readTuple cfg (f + 1) (depth + 1) false 0).run { s with pos := s.pos + 1 + 4 } = _
+    simp [readTuple, rRefIf, longLE, Nat.add_assoc]; rfl
+
 def tiSpec (version : Int) : TI → RSpec
   | .a v => atomSpec v
   | .o ob => objSpec version ob
-  | .t ns => if 4 ≤ version ∧ ns.length < 256 then tupleSSpec (ns.map (tiSpec version)) else tupleLSpec (ns.map (tiSpec version))
+  | .t ns =>
+    if ns.isEmpty then emptyTupleSpec version
+    else if 4 ≤ version ∧ ns.length < 256 then tupleSSpec (ns.map (tiSpec version))
+    else tupleLSpec (ns.map (tiSpec version))
 
 /-- The values of a tuple key's items when its objects are read from address `c` on. -/
 def rootsT : Nat → List TI → List Val
@@ -201,7 +258,8 @@ mutual
   def layTI (c : Nat) : TI → List Obj
     | .a _ => []
     | .o ob => [ob]
-    | .t ns => .tuple ((rootsT (c + 1) ns).map some) :: layT (c + 1) ns
+    | .t [] => []
+    | .t (i :: r) => .tuple ((rootsT (c + 1) (i :: r)).map some) :: layT (c + 1) (i :: r)
 
   /-- The objects a tuple key's items allocate, starting at address `c`. -/
   def layT (c : Nat) : List TI → List Obj
@@ -213,7 +271,8 @@ mutual
   theorem layTI_length (c : Nat) : ∀ i : TI, (layTI c i).length = adv i
     | .a _ => rfl
     | .o _ => rfl
-    | .t ns => by simp [layTI, adv, layT_length (c + 1) ns, Nat.add_comm]
+    | .t [] => rfl
+    | .t (i :: r) => by simp [layTI, adv, advL, layT_length (c + 1) (i :: r), Nat.add_comm, Nat.add_assoc]
 
   theorem layT_length (c : Nat) : ∀ ns : List TI, (layT c ns).length = advL ns
     | [] => rfl
@@ -230,7 +289,10 @@ def keySpec (version : Int) : KD → RSpec
   | .i n => intSpec n
   | .b t => bytesSpec t
   | .f x => floatSpec x
-  | .t ns => if 4 ≤ version ∧ ns.length < 256 then tupleSSpec (ns.map (tiSpec version)) else tupleLSpec (ns.map (tiSpec version))
+  | .t [] => emptyTupleSpec version
+  | .t (i :: r) =>
+    if 4 ≤ version ∧ (i :: r).length < 256 then tupleSSpec ((i :: r).map (tiSpec version))
+    else tupleLSpec ((i :: r).map (tiSpec version))
 
 /-- The addresses `c, c+1, ...` of `n` consecutive objects. -/
 def refsFrom : Nat → Nat → List Val
@@ -250,7 +312,10 @@ theorem tiSpec_root (version : Int) (i : TI) (hl : LeafTI i) (c : Nat) :
     rcases hl with ⟨n, rfl⟩ | ⟨t, rfl⟩ | ⟨t, rfl⟩ | ⟨x, rfl⟩ <;>
       simp [tiSpec, objSpec, intSpec, strSpec, bytesSpec, floatSpec, itemRoot]
   | t ns =>
-    by_cases hc : 4 ≤ version ∧ ns.length < 256 <;> simp [tiSpec, hc, tupleSSpec, tupleLSpec, itemRoot]
+    cases ns with
+    | nil => by_cases hv : 4 ≤ version <;> simp [tiSpec, emptyTupleSpec, hv, itemRoot]
+    | cons i r =>
+      by_cases hc : 4 ≤ version ∧ r.length + 1 < 256 <;> simp [tiSpec, hc, tupleSSpec, tupleLSpec, itemRoot]
 
 mutual
   theorem tiSpec_lay (version : Int) : ∀ (i : TI) (c : Nat), LeafTI i →
@@ -259,11 +324,14 @@ mutual
     | .o ob, _, hl => by
       rcases hl with ⟨n, rfl⟩ | ⟨t, rfl⟩ | ⟨t, rfl⟩ | ⟨x, rfl⟩ <;>
         simp [tiSpec, objSpec, intSpec, strSpec, bytesSpec, floatSpec, layTI]
-    | .t ns, c, hl => by
-      have hlay := layAll_tis version ns (c + 1) hl
-      have hrt := rootsAll_tis version ns (c + 1) hl
-      by_cases hc : 4 ≤ version ∧ ns.length < 256 <;>
-        simp [tiSpec, hc, tupleSSpec, tupleLSpec, layTI, hlay, hrt]
+    | .t [], _, _ => by
+      by_cases hv : 4 ≤ version <;> simp [tiSpec, emptyTupleSpec, hv, layTI]
+    | .t (i :: r), c, hl => by
+      have hlay := layAll_tis version (i :: r) (c + 1) hl
+      have hrt := rootsAll_tis version (i :: r) (c + 1) hl
+      by_cases hc : 4 ≤ version ∧ r.length + 1 < 256 <;>
+        simp only [tiSpec, List.isEmpty_cons, Bool.false_eq_true, ite_false, List.length_cons, hc, and_self, ite_true,
+          tupleSSpec, tupleLSpec, layTI, hlay, hrt, List.singleton_append]
 
   theorem layAll_tis (version : Int) : ∀ (its : List TI) (c : Nat), LeafTIs its →
       layAll (its.map (tiSpec version)) c = layT c its
@@ -282,15 +350,16 @@ mutual
       simp [rootsAll, rootsT, tiSpec_root version i hi c, h1, layTI_length c i, h2]
 end
 
-theorem keySpec_t_lay (version : Int) (ns : List TI) (hl : ∀ i ∈ ns, LeafTI i) (b : Nat) :
-    (keySpec version (.t ns)).lay b = [.tuple ((rootsT (b + 1) ns).map some)] ++ layT (b + 1) ns := by
-  have hl' : LeafTIs ns := (LeafTIs_iff ns).mpr hl
-  by_cases hc : 4 ≤ version ∧ ns.length < 256
-  · simp [keySpec, hc, tupleSSpec, layAll_tis version ns _ hl', rootsAll_tis version ns _ hl']
-  · simp [keySpec, hc, tupleLSpec, layAll_tis version ns _ hl', rootsAll_tis version ns _ hl']
+theorem keySpec_t_lay (version : Int) (i : TI) (r : List TI) (hl : ∀ x ∈ i :: r, LeafTI x) (b : Nat) :
+    (keySpec version (.t (i :: r))).lay b = [.tuple ((rootsT (b + 1) (i :: r)).map some)] ++ layT (b + 1) (i :: r) := by
+  have hl' : LeafTIs (i :: r) := (LeafTIs_iff (i :: r)).mpr hl
+  by_cases hc : 4 ≤ version ∧ r.length + 1 < 256
+  · simp only [keySpec, List.length_cons, hc, and_self, ite_true, tupleSSpec, layAll_tis version (i :: r) _ hl', rootsAll_tis version (i :: r) _ hl']
+  · simp only [keySpec, List.length_cons, hc, ite_false, tupleLSpec, layAll_tis version (i :: r) _ hl', rootsAll_tis version (i :: r) _ hl']
 
-theorem keySpec_t_root (version : Int) (ns : List TI) (b : Nat) : (keySpec version (.t ns)).root b = .ref b := by
-  by_cases hc : 4 ≤ version ∧ ns.length < 256
+theorem keySpec_t_root (version : Int) (i : TI) (r : List TI) (b : Nat) :
+    (keySpec version (.t (i :: r))).root b = .ref b := by
+  by_cases hc : 4 ≤ version ∧ r.length + 1 < 256
   · simp [keySpec, hc, tupleSSpec]
   · simp [keySpec, hc, tupleLSpec]
 
@@ -299,7 +368,8 @@ mutual
   def TiAt (h : Heap) (c : Nat) : TI → Prop
     | .a v => IsAtom v
     | .o ob => c < h.length ∧ LeafObj ob ∧ h.get c = ob
-    | .t ns => c < h.length ∧ h.get c = .tuple ((rootsT (c + 1) ns).map some) ∧ TisAt h (c + 1) ns
+    | .t [] => True
+    | .t (i :: r) => c < h.length ∧ h.get c = .tuple ((rootsT (c + 1) (i :: r)).map some) ∧ TisAt h (c + 1) (i :: r)
 
   /-- The items are realized consecutively starting at `c`. -/
   def TisAt (h : Heap) : Nat → List TI → Prop
@@ -322,7 +392,8 @@ def KeyRep (h : Heap) : KD → Val → Prop
   | .i n, R => ∃ q, R = .ref q ∧ q < h.length ∧ h.get q = .int n
   | .b t, R => ∃ q, R = .ref q ∧ q < h.length ∧ h.get q = .bytes t
   | .f x, R => ∃ q, R = .ref q ∧ q < h.length ∧ h.get q = .float x
-  | .t ns, R => ∃ q, R = .ref q ∧ q < h.length ∧ h.get q = .tuple ((rootsT (q + 1) ns).map some) ∧ TisAt h (q + 1) ns
+  | .t [], R => R = .emptyTuple
+  | .t (i :: r), R => ∃ q, R = .ref q ∧ q < h.length ∧ h.get q = .tuple ((rootsT (q + 1) (i :: r)).map some) ∧ TisAt h (q + 1) (i :: r)
 
 def KM (h : Heap) : List (Val × Val) → List KD → Prop
   | [], [] => True
@@ -416,41 +487,59 @@ theorem map_some_inj : ∀ (l l' : List Val), l.map some = l'.map some → l = l
 theorem rootsT_inj (h : Heap) : ∀ (ns ms : List TI) (c : Nat), TisAt h c ns → TisAt h c ms →
     rootsT c ns = rootsT c ms → ns = ms
   | [], [], _, _, _, _ => rfl
-  | .a v :: ns, .a w :: ms, c, ⟨_, r1⟩, ⟨_, r2⟩, he => by
-    simp only [rootsT, itemRoot, adv, Nat.add_zero, List.cons.injEq] at he
-    rw [he.1, rootsT_inj h ns ms c r1 r2 he.2]
-  | .a v :: _, .o _ :: _, _, ⟨hv, _⟩, _, he => by
-    simp only [rootsT, itemRoot, List.cons.injEq] at he
-    rcases hv with rfl | rfl | rfl | rfl | rfl <;> cases he.1
-  | .a v :: _, .t _ :: _, _, ⟨hv, _⟩, _, he => by
-    simp only [rootsT, itemRoot, List.cons.injEq] at he
-    rcases hv with rfl | rfl | rfl | rfl | rfl <;> cases he.1
-  | .o _ :: _, .a w :: _, _, _, ⟨hw, _⟩, he => by
-    simp only [rootsT, itemRoot, List.cons.injEq] at he
-    rcases hw with rfl | rfl | rfl | rfl | rfl <;> cases he.1
-  | .t _ :: _, .a w :: _, _, _, ⟨hw, _⟩, he => by
-    simp only [rootsT, itemRoot, List.cons.injEq] at he
-    rcases hw with rfl | rfl | rfl | rfl | rfl <;> cases he.1
-  | .o ob :: ns, .o ob' :: ms, c, ⟨⟨_, _, h1⟩, r1⟩, ⟨⟨_, _, h2⟩, r2⟩, he => by
-    simp only [rootsT, itemRoot, adv, List.cons.injEq] at he
-    rw [h1] at h2
-    rw [h2, rootsT_inj h ns ms (c + 1) r1 r2 he.2]
-  | .o ob :: _, .t _ :: _, c, ⟨⟨_, lo, h1⟩, _⟩, ⟨⟨_, h2, _⟩, _⟩, _ => by
-    rw [h1] at h2
-    rcases lo with ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ <;> cases h2
-  | .t _ :: _, .o ob' :: _, c, ⟨⟨_, h1, _⟩, _⟩, ⟨⟨_, lo, h2⟩, _⟩, _ => by
-    rw [h1] at h2
-    rcases lo with ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ <;> cases h2
-  | .t ns1 :: ns, .t ms1 :: ms, c, ⟨⟨_, h1, hi1⟩, r1⟩, ⟨⟨_, h2, hi2⟩, r2⟩, he => by
-    simp only [rootsT, itemRoot, List.cons.injEq] at he
-    rw [h1] at h2
-    have hsub : ns1 = ms1 := rootsT_inj h ns1 ms1 (c + 1) hi1 hi2 (map_some_inj _ _ (Obj.tuple.inj h2))
-    subst hsub
-    rw [rootsT_inj h ns ms (c + adv (.t ns1)) r1 r2 he.2]
   | [], _ :: _, _, _, _, he => by
     have := congrArg List.length he; simp [rootsT_length] at this
   | _ :: _, [], _, _, _, he => by
     have := congrArg List.length he; simp [rootsT_length] at this
+  | i :: ns, j :: ms, c, ⟨hi, r1⟩, ⟨hj, r2⟩, he => by
+    simp only [rootsT, List.cons.injEq] at he
+    have hij : i = j := by
+      cases i with
+      | a v =>
+        cases j with
+        | a w => simp only [itemRoot] at he; exact congrArg TI.a he.1
+        | o _ => rcases hi with rfl | rfl | rfl | rfl | rfl <;> cases he.1
+        | t ms1 =>
+          cases ms1 <;> (rcases hi with rfl | rfl | rfl | rfl | rfl <;> cases he.1)
+      | o ob =>
+        cases j with
+        | a w => rcases hj with rfl | rfl | rfl | rfl | rfl <;> cases he.1
+        | o ob' =>
+          obtain ⟨_, _, h1⟩ := hi; obtain ⟨_, _, h2⟩ := hj
+          rw [h1] at h2; exact congrArg TI.o h2
+        | t ms1 =>
+          cases ms1 with
+          | nil => cases he.1
+          | cons i2 r2' =>
+            obtain ⟨_, lo, h1⟩ := hi; obtain ⟨_, h2, _⟩ := hj
+            rw [h1] at h2
+            rcases lo with ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ <;> cases h2
+      | t ns1 =>
+        cases ns1 with
+        | nil =>
+          cases j with
+          | a w => rcases hj with rfl | rfl | rfl | rfl | rfl <;> cases he.1
+          | o _ => cases he.1
+          | t ms1 =>
+            cases ms1 with
+            | nil => rfl
+            | cons _ _ => cases he.1
+        | cons i1 r1' =>
+          cases j with
+          | a w => rcases hj with rfl | rfl | rfl | rfl | rfl <;> cases he.1
+          | o ob' =>
+            obtain ⟨_, h1, _⟩ := hi; obtain ⟨_, lo, h2⟩ := hj
+            rw [h1] at h2
+            rcases lo with ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ <;> cases h2
+          | t ms1 =>
+            cases ms1 with
+            | nil => cases he.1
+            | cons i2 r2' =>
+              obtain ⟨_, h1, hi1⟩ := hi; obtain ⟨_, h2, hi2⟩ := hj
+              rw [h1] at h2
+              exact congrArg TI.t (rootsT_inj h (i1 :: r1') (i2 :: r2') (c + 1) hi1 hi2 (map_some_inj _ _ (Obj.tuple.inj h2)))
+    subst hij
+    exact congrArg (List.cons i) (rootsT_inj h ns ms (c + adv i) r1 r2 he.2)
 
 theorem pyEq_atom_tup (h : Heap) (es : Nat) (v : Val) (q : Nat) (T : List (Option Val)) (hv : IsAtom v)
     (hq : h.get q = .tuple T) : pyEq h (es + 1) v (.ref q) = .ok false := by
@@ -508,12 +597,15 @@ mutual
     | .o ob, c, f, path, ⟨_, lo, hc⟩, _, hf => by
       obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
       rcases lo with ⟨n, rfl⟩ | ⟨t, rfl⟩ | ⟨t, rfl⟩ | ⟨x, rfl⟩ <;> simp [hashCk, itemRoot, hc]
-    | .t ns, c, f, path, ⟨_, hc, hi⟩, hpath, hf => by
+    | .t [], _, f, path, _, _, hf => by
+      obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by simp [tiDepth] at hf; omega⟩
+      simp [hashCk, itemRoot]
+    | .t (i :: r), c, f, path, ⟨_, hc, hi⟩, hpath, hf => by
       obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by simp [tiDepth] at hf; omega⟩
       have hnot : c ∉ path := fun hm => Nat.lt_irrefl c (hpath c hm)
       unfold hashCk
       simp only [itemRoot, hc, hnot, ite_false]
-      exact hashCk_tis h ns (c + 1) f' (c :: path) hi
+      exact hashCk_tis h (i :: r) (c + 1) f' (c :: path) hi
         (fun p hp => by
           simp only [List.mem_cons] at hp
           rcases hp with rfl | hp
@@ -613,9 +705,9 @@ theorem pyEq_tup_float (h : Heap) (es : Nat) (p q : Nat) (x : Binary64.F64) (T :
 
 theorem pyEq_KD (h : Heap) (es : Nat) (d kd : KD) (k R : Val) (hd : KeyRep h d k) (hk : KeyRep h kd R)
     (hs : KDsep d kd)
-    (hT : ∀ (p q : Nat) (ns ms : List TI), d = .t ns → kd = .t ms →
-      h.get p = .tuple ((rootsT (p + 1) ns).map some) → h.get q = .tuple ((rootsT (q + 1) ms).map some) →
-      TisAt h (p + 1) ns → TisAt h (q + 1) ms → pyEq h (es + 1) (.ref p) (.ref q) = .ok false) :
+    (hT : ∀ (p q : Nat) (i1 : TI) (r1 : List TI) (i2 : TI) (r2 : List TI), d = .t (i1 :: r1) → kd = .t (i2 :: r2) →
+      h.get p = .tuple ((rootsT (p + 1) (i1 :: r1)).map some) → h.get q = .tuple ((rootsT (q + 1) (i2 :: r2)).map some) →
+      TisAt h (p + 1) (i1 :: r1) → TisAt h (q + 1) (i2 :: r2) → pyEq h (es + 1) (.ref p) (.ref q) = .ok false) :
     pyEq h (es + 1) k R = .ok false := by
   obtain ⟨hne, hm, hff, hfi, hif⟩ := hs
   cases d with
@@ -642,9 +734,12 @@ theorem pyEq_KD (h : Heap) (es : Nat) (d kd : KD) (k R : Val) (hd : KeyRep h d k
       rw [hR1]
       exact pyEq_atom_bytes h es v' q t hv' hq
     | t ns =>
-      obtain ⟨q, hR1, _, hq, _⟩ := hk
-      rw [hR1]
-      exact pyEq_atom_tup h es v' q _ hv' hq
+      cases ns with
+      | nil => rw [hk]; rcases hv' with rfl | rfl | rfl | rfl | rfl <;> simp [pyEq, numOf, tupleItems]
+      | cons i r =>
+        obtain ⟨q, hR1, _, hq, _⟩ := hk
+        rw [hR1]
+        exact pyEq_atom_tup h es v' q _ hv' hq
     | f x =>
       obtain ⟨q, hR1, _, hq⟩ := hk
       rw [hR1]
@@ -672,9 +767,12 @@ theorem pyEq_KD (h : Heap) (es : Nat) (d kd : KD) (k R : Val) (hd : KeyRep h d k
       rw [hR1]
       exact pyEq_str_bytes h es p q t' t hp hq
     | t ns =>
-      obtain ⟨q, hR1, _, hq, _⟩ := hk
-      rw [hR1]
-      exact pyEq_str_tup h es p q t' _ hp hq
+      cases ns with
+      | nil => rw [hk]; simp [pyEq, numOf, tupleItems, hp]
+      | cons i r =>
+        obtain ⟨q, hR1, _, hq, _⟩ := hk
+        rw [hR1]
+        exact pyEq_str_tup h es p q t' _ hp hq
     | f x =>
       obtain ⟨q, hR1, _, hq⟩ := hk
       rw [hR1]
@@ -694,9 +792,12 @@ theorem pyEq_KD (h : Heap) (es : Nat) (d kd : KD) (k R : Val) (hd : KeyRep h d k
       rw [hR1]
       exact pyEq_int_bytes h es p q n' t hp hq
     | t ns =>
-      obtain ⟨q, hR1, _, hq, _⟩ := hk
-      rw [hR1]
-      exact pyEq_int_tup h es p q n' _ hp hq
+      cases ns with
+      | nil => rw [hk]; simp [pyEq, numOf, tupleItems, hp]
+      | cons i r =>
+        obtain ⟨q, hR1, _, hq, _⟩ := hk
+        rw [hR1]
+        exact pyEq_int_tup h es p q n' _ hp hq
     | f x =>
       obtain ⟨q, hR1, _, hq⟩ := hk
       rw [hR1]
@@ -730,41 +831,66 @@ theorem pyEq_KD (h : Heap) (es : Nat) (d kd : KD) (k R : Val) (hd : KeyRep h d k
       rw [hR1]
       exact pyEq_bytess h es p q t' t hp hq (fun e => hne (by rw [e]))
     | t ns =>
-      obtain ⟨q, hR1, _, hq, _⟩ := hk
-      rw [hR1]
-      exact pyEq_bytes_tup h es p q t' _ hp hq
+      cases ns with
+      | nil => rw [hk]; simp [pyEq, numOf, tupleItems, hp]
+      | cons i r =>
+        obtain ⟨q, hR1, _, hq, _⟩ := hk
+        rw [hR1]
+        exact pyEq_bytes_tup h es p q t' _ hp hq
     | f x =>
       obtain ⟨q, hR1, _, hq⟩ := hk
       rw [hR1]
       exact pyEq_bytes_float h es p q x t' hp hq
   | t ns' =>
-    obtain ⟨p, hk1, _, hp, hip⟩ := hd
-    rw [hk1]
-    cases kd with
-    | a v =>
-      obtain ⟨hR1, hv⟩ := hk
-      rw [hR1]
-      exact pyEq_tup_atom h es v p _ hv hp
-    | s t =>
-      obtain ⟨q, hR1, hq⟩ := hk
-      rw [hR1]
-      exact pyEq_tup_str h es p q t _ hp hq
-    | i n =>
-      obtain ⟨q, hR1, _, hq⟩ := hk
-      rw [hR1]
-      exact pyEq_tup_int h es p q n _ hp hq
-    | b t =>
-      obtain ⟨q, hR1, _, hq⟩ := hk
-      rw [hR1]
-      exact pyEq_tup_bytes h es p q t _ hp hq
-    | t ms =>
-      obtain ⟨q, hR1, _, hq, hiq⟩ := hk
-      rw [hR1]
-      exact hT p q ns' ms rfl rfl hp hq hip hiq
-    | f x =>
-      obtain ⟨q, hR1, _, hq⟩ := hk
-      rw [hR1]
-      exact pyEq_tup_float h es p q x _ hp hq
+    cases ns' with
+    | nil =>
+      rw [hd]
+      cases kd with
+      | a v => obtain ⟨hR1, hv⟩ := hk; rw [hR1]; rcases hv with rfl | rfl | rfl | rfl | rfl <;> simp [pyEq, numOf, tupleItems]
+      | s t => obtain ⟨q, hR1, hq⟩ := hk; rw [hR1]; simp [pyEq, numOf, tupleItems, hq]
+      | i n => obtain ⟨q, hR1, _, hq⟩ := hk; rw [hR1]; simp [pyEq, numOf, tupleItems, hq]
+      | b t => obtain ⟨q, hR1, _, hq⟩ := hk; rw [hR1]; simp [pyEq, numOf, tupleItems, hq]
+      | f x => obtain ⟨q, hR1, _, hq⟩ := hk; rw [hR1]; simp [pyEq, numOf, tupleItems, hq]
+      | t ms =>
+        cases ms with
+        | nil => exact absurd rfl hne
+        | cons i2 r2 =>
+          obtain ⟨q, hR1, _, hq, _⟩ := hk
+          rw [hR1]
+          simp [pyEq, numOf, tupleItems, hq, rootsT]
+    | cons i1 r1 =>
+      obtain ⟨p, hk1, _, hp, hip⟩ := hd
+      rw [hk1]
+      cases kd with
+      | a v =>
+        obtain ⟨hR1, hv⟩ := hk
+        rw [hR1]
+        exact pyEq_tup_atom h es v p _ hv hp
+      | s t =>
+        obtain ⟨q, hR1, hq⟩ := hk
+        rw [hR1]
+        exact pyEq_tup_str h es p q t _ hp hq
+      | i n =>
+        obtain ⟨q, hR1, _, hq⟩ := hk
+        rw [hR1]
+        exact pyEq_tup_int h es p q n _ hp hq
+      | b t =>
+        obtain ⟨q, hR1, _, hq⟩ := hk
+        rw [hR1]
+        exact pyEq_tup_bytes h es p q t _ hp hq
+      | t ms =>
+        cases ms with
+        | nil =>
+          rw [hk]
+          simp [pyEq, numOf, tupleItems, hp, rootsT]
+        | cons i2 r2 =>
+          obtain ⟨q, hR1, _, hq, hiq⟩ := hk
+          rw [hR1]
+          exact hT p q i1 r1 i2 r2 rfl rfl hp hq hip hiq
+      | f x =>
+        obtain ⟨q, hR1, _, hq⟩ := hk
+        rw [hR1]
+        exact pyEq_tup_float h es p q x _ hp hq
   | f x' =>
     obtain ⟨p, hk1, _, hp⟩ := hd
     rw [hk1]
@@ -788,9 +914,12 @@ theorem pyEq_KD (h : Heap) (es : Nat) (d kd : KD) (k R : Val) (hd : KeyRep h d k
       rw [hR1]
       exact pyEq_float_bytes h es p q x' t hp hq
     | t ns =>
-      obtain ⟨q, hR1, _, hq, _⟩ := hk
-      rw [hR1]
-      exact pyEq_float_tup h es p q x' _ hp hq
+      cases ns with
+      | nil => rw [hk]; simp [pyEq, numOf, tupleItems, hp]
+      | cons i r =>
+        obtain ⟨q, hR1, _, hq, _⟩ := hk
+        rw [hR1]
+        exact pyEq_float_tup h es p q x' _ hp hq
     | f y =>
       obtain ⟨q, hR1, _, hq⟩ := hk
       rw [hR1]
@@ -808,50 +937,178 @@ theorem TiAt_kr (h : Heap) (c : Nat) (i : TI) (ht : TiAt h c i) :
     · exact ⟨c, rfl, hlt, hg⟩
     · exact ⟨c, rfl, hlt, hg⟩
   | t ns =>
-    obtain ⟨hlt, hg, hi⟩ := ht
-    exact ⟨c, rfl, hlt, hg, hi⟩
+    cases ns with
+    | nil => rfl
+    | cons i r =>
+      obtain ⟨hlt, hg, hi⟩ := ht
+      exact ⟨c, rfl, hlt, hg, hi⟩
 
 theorem TisAt_head_kr (h : Heap) (c : Nat) (i : TI) (r : List TI) (ht : TisAt h c (i :: r)) :
     KeyRep h (toKD i) (itemRoot i c) :=
   TiAt_kr h c i ht.1
 
+theorem pyEq_ok_nonRef_left (h : Heap) (e' : Nat) (a b : Val)
+    (ha : tupleItems h a = none) (hnr : ∀ p, a ≠ .ref p) :
+    ∃ r : Bool, pyEq h (e' + 1) a b = .ok r := by
+  unfold pyEq
+  by_cases hab : a = b
+  · exact ⟨true, by simp [hab]⟩
+  · simp only [hab, ite_false]
+    cases numOf h a <;> cases numOf h b
+    · simp only [ha]
+      cases tupleItems h b
+      · cases a with
+        | ref p => exact absurd rfl (hnr p)
+        | _ => exact ⟨false, rfl⟩
+      · exact ⟨false, rfl⟩
+    · exact ⟨false, rfl⟩
+    · exact ⟨false, rfl⟩
+    · exact ⟨_, rfl⟩
+
+theorem pyEq_ok_nonRef_right (h : Heap) (e' : Nat) (a b : Val)
+    (hb : tupleItems h b = none) (hnr : ∀ q, b ≠ .ref q) :
+    ∃ r : Bool, pyEq h (e' + 1) a b = .ok r := by
+  unfold pyEq
+  by_cases hab : a = b
+  · exact ⟨true, by simp [hab]⟩
+  · simp only [hab, ite_false]
+    cases numOf h a <;> cases numOf h b
+    · simp only [hb]
+      cases tupleItems h a
+      · cases b with
+        | ref q => exact absurd rfl (hnr q)
+        | _ => cases a <;> exact ⟨false, rfl⟩
+      · exact ⟨false, rfl⟩
+    · exact ⟨false, rfl⟩
+    · exact ⟨false, rfl⟩
+    · exact ⟨_, rfl⟩
+
+theorem pyEq_ok_leaf_left (h : Heap) (e' : Nat) (p : Nat) (ob : Obj) (b : Val)
+    (lo : LeafObj ob) (hp : h.get p = ob) :
+    ∃ r : Bool, pyEq h (e' + 1) (.ref p) b = .ok r := by
+  unfold pyEq
+  by_cases hab : Val.ref p = b
+  · exact ⟨true, by simp [hab]⟩
+  · simp only [hab, ite_false]
+    rcases lo with ⟨n, rfl⟩ | ⟨t, rfl⟩ | ⟨t, rfl⟩ | ⟨x, rfl⟩
+    · have hn : numOf h (.ref p) = some (.int n) := by simp [numOf, hp]
+      rw [hn]; cases numOf h b <;> exact ⟨_, rfl⟩
+    · have hn : numOf h (.ref p) = none := by simp [numOf, hp]
+      have ht : tupleItems h (.ref p) = none := by simp [tupleItems, hp]
+      rw [hn]
+      cases numOf h b
+      · rw [ht]
+        cases tupleItems h b
+        · cases b with
+          | ref q => dsimp only; rw [hp]; cases h.get q <;> exact ⟨_, rfl⟩
+          | _ => exact ⟨false, rfl⟩
+        · exact ⟨false, rfl⟩
+      · exact ⟨false, rfl⟩
+    · have hn : numOf h (.ref p) = none := by simp [numOf, hp]
+      have ht : tupleItems h (.ref p) = none := by simp [tupleItems, hp]
+      rw [hn]
+      cases numOf h b
+      · rw [ht]
+        cases tupleItems h b
+        · cases b with
+          | ref q => dsimp only; rw [hp]; cases h.get q <;> exact ⟨_, rfl⟩
+          | _ => exact ⟨false, rfl⟩
+        · exact ⟨false, rfl⟩
+      · exact ⟨false, rfl⟩
+    · have hn : numOf h (.ref p) = some (.flt x) := by simp [numOf, hp]
+      rw [hn]; cases numOf h b <;> exact ⟨_, rfl⟩
+
+theorem pyEq_ok_leaf_right (h : Heap) (e' : Nat) (a : Val) (q : Nat) (ob : Obj)
+    (lo : LeafObj ob) (hq : h.get q = ob) :
+    ∃ r : Bool, pyEq h (e' + 1) a (.ref q) = .ok r := by
+  unfold pyEq
+  by_cases hab : a = Val.ref q
+  · exact ⟨true, by simp [hab]⟩
+  · simp only [hab, ite_false]
+    rcases lo with ⟨n, rfl⟩ | ⟨t, rfl⟩ | ⟨t, rfl⟩ | ⟨x, rfl⟩
+    · have hn : numOf h (.ref q) = some (.int n) := by simp [numOf, hq]
+      rw [hn]; cases numOf h a <;> exact ⟨_, rfl⟩
+    · have hn : numOf h (.ref q) = none := by simp [numOf, hq]
+      have ht : tupleItems h (.ref q) = none := by simp [tupleItems, hq]
+      rw [hn]
+      cases numOf h a
+      · rw [ht]
+        cases tupleItems h a
+        · cases a with
+          | ref p => dsimp only; rw [hq]; cases h.get p <;> exact ⟨_, rfl⟩
+          | _ => exact ⟨false, rfl⟩
+        · exact ⟨false, rfl⟩
+      · exact ⟨false, rfl⟩
+    · have hn : numOf h (.ref q) = none := by simp [numOf, hq]
+      have ht : tupleItems h (.ref q) = none := by simp [tupleItems, hq]
+      rw [hn]
+      cases numOf h a
+      · rw [ht]
+        cases tupleItems h a
+        · cases a with
+          | ref p => dsimp only; rw [hq]; cases h.get p <;> exact ⟨_, rfl⟩
+          | _ => exact ⟨false, rfl⟩
+        · exact ⟨false, rfl⟩
+      · exact ⟨false, rfl⟩
+    · have hn : numOf h (.ref q) = some (.flt x) := by simp [numOf, hq]
+      rw [hn]; cases numOf h a <;> exact ⟨_, rfl⟩
+
 mutual
-  theorem pyEq_ti_same (h : Heap) : ∀ (i : TI) (e c d : Nat),
-      TiAt h c i → TiAt h d i → tiDepth i + 1 ≤ e →
-      pyEq h e (itemRoot i c) (itemRoot i d) = .ok true ∨
-      pyEq h e (itemRoot i c) (itemRoot i d) = .ok false
-    | .a v, e, _, _, _, _, he => by
+  theorem pyEq_ti_ok (h : Heap) : ∀ (i j : TI) (e c d : Nat),
+      TiAt h c i → TiAt h d j → tiDepth i + 1 ≤ e →
+      ∃ b : Bool, pyEq h e (itemRoot i c) (itemRoot j d) = .ok b
+    | .a v, _, e, _, _, hv, _, he => by
       obtain ⟨e', rfl⟩ : ∃ e', e = e' + 1 := ⟨e - 1, by omega⟩
-      left; unfold pyEq; simp [itemRoot]
-    | .o ob, e, c, d, ⟨_, lo, hc⟩, ⟨_, _, hd⟩, he => by
+      refine pyEq_ok_nonRef_left h e' _ _ ?_ ?_
+      · rcases hv with rfl | rfl | rfl | rfl | rfl <;> rfl
+      · intro p hp; rcases hv with rfl | rfl | rfl | rfl | rfl <;> cases hp
+    | .o ob, _, e, c, _, ⟨_, lo, hc⟩, _, he => by
       obtain ⟨e', rfl⟩ : ∃ e', e = e' + 1 := ⟨e - 1, by omega⟩
-      by_cases hcd : c = d
-      · subst hcd; left; simp [pyEq, itemRoot]
-      · rcases lo with ⟨n, rfl⟩ | ⟨t, rfl⟩ | ⟨t, rfl⟩ | ⟨x, rfl⟩
-        · left; simp [pyEq, itemRoot, numOf, tupleItems, hc, hd, hcd, numEq, realEq]
-        · left; simp [pyEq, itemRoot, numOf, tupleItems, hc, hd, hcd]
-        · left; simp [pyEq, itemRoot, numOf, tupleItems, hc, hd, hcd]
-        · cases hb : fEq x x
-          · right; simp [pyEq, itemRoot, numOf, tupleItems, hc, hd, hcd, numEq, realEq, hb]
-          · left; simp [pyEq, itemRoot, numOf, tupleItems, hc, hd, hcd, numEq, realEq, hb]
-    | .t ns, e, c, d, ⟨_, hc, hi1⟩, ⟨_, hd, hi2⟩, he => by
+      exact pyEq_ok_leaf_left h e' c ob _ lo hc
+    | .t _, .a w, e, _, _, _, hw, he => by
+      obtain ⟨e', rfl⟩ : ∃ e', e = e' + 1 := ⟨e - 1, by omega⟩
+      refine pyEq_ok_nonRef_right h e' _ _ ?_ ?_
+      · rcases hw with rfl | rfl | rfl | rfl | rfl <;> rfl
+      · intro q hq; rcases hw with rfl | rfl | rfl | rfl | rfl <;> cases hq
+    | .t _, .o ob, e, _, d, _, ⟨_, lo, hd⟩, he => by
+      obtain ⟨e', rfl⟩ : ∃ e', e = e' + 1 := ⟨e - 1, by omega⟩
+      exact pyEq_ok_leaf_right h e' _ d ob lo hd
+    | .t [], .t [], e, _, _, _, _, he => by
+      obtain ⟨e', rfl⟩ : ∃ e', e = e' + 1 := ⟨e - 1, by omega⟩
+      exact ⟨true, by simp [pyEq, itemRoot]⟩
+    | .t [], .t (_ :: _), e, _, d, _, ⟨_, hd, _⟩, he => by
+      obtain ⟨e', rfl⟩ : ∃ e', e = e' + 1 := ⟨e - 1, by omega⟩
+      exact ⟨false, by simp [pyEq, itemRoot, numOf, tupleItems, hd, rootsT]⟩
+    | .t (_ :: _), .t [], e, c, _, ⟨_, hc, _⟩, _, he => by
+      obtain ⟨e', rfl⟩ : ∃ e', e = e' + 1 := ⟨e - 1, by omega⟩
+      exact ⟨false, by simp [pyEq, itemRoot, numOf, tupleItems, hc, rootsT]⟩
+    | .t (i1 :: r1), .t (i2 :: r2), e, c, d, ⟨_, hc, hi1⟩, ⟨_, hd, hi2⟩, he => by
       obtain ⟨e', rfl⟩ : ∃ e', e = e' + 1 := ⟨e - 1, by simp [tiDepth] at he; omega⟩
       by_cases hcd : c = d
-      · subst hcd; left; simp [pyEq, itemRoot]
-      · simp [pyEq, itemRoot, numOf, tupleItems, hc, hd, hcd, rootsT_length]
-        exact eqSlots_same h ns e' (c + 1) (d + 1) hi1 hi2 (by simp [tiDepth] at he; omega)
+      · subst hcd; exact ⟨true, by simp [pyEq, itemRoot]⟩
+      · by_cases hl : (i1 :: r1).length = (i2 :: r2).length
+        · have heq : pyEq h (e' + 1) (itemRoot (.t (i1 :: r1)) c) (itemRoot (.t (i2 :: r2)) d) =
+              pyEq.eqSlots h e' (((rootsT (c + 1) (i1 :: r1)).map some).zip ((rootsT (d + 1) (i2 :: r2)).map some)) := by
+            simp [pyEq, itemRoot, numOf, tupleItems, hc, hd, hcd, rootsT_length, hl]
+          rw [heq]
+          exact eqSlots_ok h (i1 :: r1) (i2 :: r2) e' (c + 1) (d + 1) hl hi1 hi2 (by simp [tiDepth] at he; omega)
+        · have hne : r1.length ≠ r2.length := by simpa using hl
+          exact ⟨false, by simp [pyEq, itemRoot, numOf, tupleItems, hc, hd, hcd, rootsT_length, hne]⟩
 
-  theorem eqSlots_same (h : Heap) : ∀ (ns : List TI) (e c d : Nat),
-      TisAt h c ns → TisAt h d ns → tisDepth ns + 1 ≤ e →
-      pyEq.eqSlots h e (((rootsT c ns).map some).zip ((rootsT d ns).map some)) = .ok true ∨
-      pyEq.eqSlots h e (((rootsT c ns).map some).zip ((rootsT d ns).map some)) = .ok false
-    | [], _, _, _, _, _, _ => Or.inl (by simp [rootsT, pyEq.eqSlots])
-    | i :: r, e, c, d, ⟨hi1, hr1⟩, ⟨hi2, hr2⟩, he => by
+  theorem eqSlots_ok (h : Heap) : ∀ (ns ms : List TI) (e c d : Nat), ns.length = ms.length →
+      TisAt h c ns → TisAt h d ms → tisDepth ns + 1 ≤ e →
+      ∃ b : Bool, pyEq.eqSlots h e (((rootsT c ns).map some).zip ((rootsT d ms).map some)) = .ok b
+    | [], [], _, _, _, _, _, _, _ => ⟨true, by simp [rootsT, pyEq.eqSlots]⟩
+    | i :: r, j :: s, e, c, d, hl, ⟨hi1, hr1⟩, ⟨hi2, hr2⟩, he => by
       simp only [rootsT, List.map_cons, List.zip_cons_cons, pyEq.eqSlots]
-      rcases pyEq_ti_same h i e c d hi1 hi2 (by simp [tisDepth] at he; omega) with hp | hp
-      · rw [hp]; simp only [bind, Except.bind, ite_true]
-        exact eqSlots_same h r e (c + adv i) (d + adv i) hr1 hr2 (by simp [tisDepth] at he; omega)
-      · rw [hp]; simp only [bind, Except.bind]; exact Or.inr rfl
+      obtain ⟨b, hp⟩ := pyEq_ti_ok h i j e c d hi1 hi2 (by simp [tisDepth] at he; omega)
+      rw [hp]
+      cases b
+      · exact ⟨false, rfl⟩
+      · simp only [bind, Except.bind, ite_true]
+        exact eqSlots_ok h r s e (c + adv i) (d + adv j) (by simpa using hl) hr1 hr2 (by simp [tisDepth] at he; omega)
+    | [], _ :: _, _, _, _, hl, _, _, _ => by simp at hl
+    | _ :: _, [], _, _, _, hl, _, _, _ => by simp at hl
 end
 
 theorem rootsT_cons (c : Nat) (i : TI) (r : List TI) :
@@ -869,12 +1126,12 @@ mutual
       rw [rootsT_cons, rootsT_cons]
       simp only [List.map_cons, List.zip_cons_cons, pyEq.eqSlots]
       simp only [TSep] at hs
-      rcases hs with hs | ⟨rfl, hs⟩
+      rcases hs with hs | hs
       · obtain ⟨e', rfl⟩ : ∃ e', e = e' + 1 := ⟨e - 1, by omega⟩
         have hsep2 := TIsep_to_KDsep2 i j hs
         have hp : pyEq h (e' + 1) (itemRoot i c) (itemRoot j d) = .ok false := by
           refine pyEq_KD h e' (toKD i) (toKD j) _ _ (TisAt_head_kr h c i ns hti) (TisAt_head_kr h d j ms htj) hsep2.1 ?_
-          intro p q ns' ms' h1 h2 hp hq hip hiq
+          intro p q i1 r1 i2 r2 h1 h2 hp hq hip hiq
           cases i with
           | a _ => simp [toKD] at h1
           | o ob => cases ob <;> simp [toKD] at h1
@@ -884,19 +1141,26 @@ mutual
             | o ob => cases ob <;> simp [toKD] at h2
             | t ms1 =>
               simp [toKD] at h1 h2; subst h1; subst h2
-              exact pyEq_tups h ns1 ms1 (e' + 1) p q hp hq hip hiq (hsep2.2 ns1 ms1 rfl rfl) (by simp [tisDepth, tiDepth] at he; omega)
+              have hdep : tisDepth (i1 :: r1) + 2 ≤ e' + 1 := by
+                simp only [tisDepth, tiDepth] at he ⊢
+                omega
+              exact pyEq_tups h (i1 :: r1) (i2 :: r2) (e' + 1) p q hp hq hip hiq (hsep2.2 _ _ rfl rfl) hdep
         rw [hp]
         simp only [bind, Except.bind]
         rfl
-      · rcases pyEq_ti_same h i e c d hti.1 htj.1 (by simp [tisDepth] at he; omega) with hp | hp
-        · rw [hp]
-          simp only [bind, Except.bind, if_true]
-          exact eqSlots_tis h ns ms e (c + adv i) (d + adv i) (by simpa using hl) hti.2 htj.2 hs (by simp [tisDepth] at he; omega)
-        · rw [hp]
-          simp only [bind, Except.bind]
+      · obtain ⟨b, hp⟩ := pyEq_ti_ok h i j e c d hti.1 htj.1 (by simp [tisDepth] at he; omega)
+        rw [hp]
+        cases b
+        · simp only [bind, Except.bind]
           rfl
+        · simp only [bind, Except.bind, ite_true]
+          exact eqSlots_tis h ns ms e (c + adv i) (d + adv j) (by simpa using hl) hti.2 htj.2 hs (by simp [tisDepth] at he; omega)
     | [], _ :: _, _, _, _, hl, _, _, _, _ => by simp at hl
     | _ :: _, [], _, _, _, hl, _, _, _, _ => by simp at hl
+  termination_by ns _ _ _ _ _ _ _ _ _ => 2 * sizeOf ns
+  decreasing_by
+    · simp_wf; subst_vars; simp [toKD] at *; subst_vars; simp; omega
+    · simp_wf; omega
 
   theorem pyEq_tups (h : Heap) (ns ms : List TI) (e p q : Nat)
       (hp : h.get p = .tuple ((rootsT (p + 1) ns).map some))
@@ -915,15 +1179,17 @@ mutual
       simp [pyEq, numOf, tupleItems, hp, hq, hpq, rootsT_length, hl]
       exact this
     · simp [pyEq, numOf, tupleItems, hp, hq, hpq, rootsT_length, hl]
+  termination_by 2 * sizeOf ns + 1
+  decreasing_by simp_wf
 end
 
 theorem pyEq_KD' (h : Heap) (es : Nat) (d kd : KD) (k R : Val) (hd : KeyRep h d k)
     (hk : KeyRep h kd R) (hs : KDsep2 d kd) (hes : kdDepth d + 1 ≤ es + 1) :
     pyEq h (es + 1) k R = .ok false := by
   refine pyEq_KD h es d kd k R hd hk hs.1 ?_
-  intro p q ns ms hd' hk' hp hq hip hiq
+  intro p q i1 r1 i2 r2 hd' hk' hp hq hip hiq
   subst hd'; subst hk'
-  exact pyEq_tups h ns ms (es + 1) p q hp hq hip hiq (hs.2 ns ms rfl rfl) (by simp [kdDepth] at hes; omega)
+  exact pyEq_tups h (i1 :: r1) (i2 :: r2) (es + 1) p q hp hq hip hiq (hs.2 _ _ rfl rfl) (by simp [kdDepth] at hes; omega)
 
 theorem hashCk_KD (h : Heap) (f : Nat) (kd : KD) (R : Val) (hk : KeyRep h kd R) (hf : kdDepth kd + 1 ≤ f + 1) :
     hashCk h (f + 1) [] R = .ok () := by
@@ -934,8 +1200,11 @@ theorem hashCk_KD (h : Heap) (f : Nat) (kd : KD) (R : Val) (hk : KeyRep h kd R) 
   | b t => obtain ⟨q, hR1, _, hq⟩ := hk; rw [hR1]; simp [hashCk, hq]
   | f x => obtain ⟨q, hR1, _, hq⟩ := hk; rw [hR1]; simp [hashCk, hq]
   | t ns =>
-    obtain ⟨q, hR1, _, hq, hi⟩ := hk; rw [hR1]
-    exact hashCk_tup h (f + 1) q ns hq hi (by simp [kdDepth] at hf; omega)
+    cases ns with
+    | nil => rw [hk]; simp [hashCk]
+    | cons i r =>
+      obtain ⟨q, hR1, _, hq, hi⟩ := hk; rw [hR1]
+      exact hashCk_tup h (f + 1) q (i :: r) hq hi (by simp [kdDepth] at hf; omega)
 
 theorem dictGo_M (h : Heap) (es : Nat) (kd : KD) (R : Val) (hR : KeyRep h kd R) (v : Val) :
     ∀ (kvs : List (Val × Val)) (ds : List KD), KM h kvs ds → (∀ d ∈ ds, KDsep2 d kd) →
@@ -976,7 +1245,8 @@ mutual
       (hl : h.length ≤ h'.length) : ∀ (i : TI) (c : Nat), TiAt h c i → TiAt h' c i
     | .a _, _, hv => hv
     | .o n, c, ⟨h1, ln, h2⟩ => ⟨by omega, ln, hm c _ (objKey_of_leaf n ln) h1 h2⟩
-    | .t ns, c, ⟨h1, h2, h3⟩ => ⟨by omega, hm c _ (Or.inr (Or.inr (Or.inr (Or.inl ⟨_, rfl⟩)))) h1 h2, TisAt_mono h h' hm hl ns (c + 1) h3⟩
+    | .t [], _, _ => trivial
+    | .t (i :: r), c, ⟨h1, h2, h3⟩ => ⟨by omega, hm c _ (Or.inr (Or.inr (Or.inr (Or.inl ⟨_, rfl⟩)))) h1 h2, TisAt_mono h h' hm hl (i :: r) (c + 1) h3⟩
 
   theorem TisAt_mono (h h' : Heap) (hm : ∀ p o, objKey o → p < h.length → h.get p = o → h'.get p = o)
       (hl : h.length ≤ h'.length) : ∀ (ns : List TI) (c : Nat), TisAt h c ns → TisAt h' c ns
@@ -993,9 +1263,10 @@ mutual
         intro e; subst e; rw [hg] at h2
         rcases ln with ⟨k, rfl⟩ | ⟨t, rfl⟩ | ⟨t, rfl⟩ | ⟨x, rfl⟩ <;> cases h2
       exact ⟨by simpa using h1, ln, by rw [heap_get_set_ne _ _ _ _ hca]; exact h2⟩
-    | .t ns, c, ⟨h1, h2, h3⟩ => by
+    | .t [], _, _ => trivial
+    | .t (i :: r), c, ⟨h1, h2, h3⟩ => by
       have hca : c ≠ a := by intro e; subst e; rw [hg] at h2; cases h2
-      exact ⟨by simpa using h1, by rw [heap_get_set_ne _ _ _ _ hca]; exact h2, TisAt_set X a kvs o hg ns (c + 1) h3⟩
+      exact ⟨by simpa using h1, by rw [heap_get_set_ne _ _ _ _ hca]; exact h2, TisAt_set X a kvs o hg (i :: r) (c + 1) h3⟩
 
   theorem TisAt_set (X : Heap) (a : Nat) (kvs : List (Val × Val)) (o : Obj) (hg : X.get a = .dict kvs) :
       ∀ (ns : List TI) (c : Nat), TisAt X c ns → TisAt (X.set a o) c ns
@@ -1013,14 +1284,15 @@ mutual
       rw [show pre ++ n :: post = (pre ++ [n]) ++ post by simp]
       rw [heap_get_append_left _ _ _ (by simp)]
       exact heap_get_append _ _
-    | .t ns, pre, post, hl => by
-      have e : pre ++ (layTI pre.length (.t ns) ++ post) =
-          (pre ++ [.tuple ((rootsT (pre.length + 1) ns).map some)]) ++ (layT (pre.length + 1) ns ++ post) := by
+    | .t [], _, _, _ => trivial
+    | .t (i :: r), pre, post, hl => by
+      have e : pre ++ (layTI pre.length (.t (i :: r)) ++ post) =
+          (pre ++ [.tuple ((rootsT (pre.length + 1) (i :: r)).map some)]) ++ (layT (pre.length + 1) (i :: r) ++ post) := by
         simp [layTI]
       rw [e]
       refine ⟨by simp, ?_, ?_⟩
       · rw [heap_get_append_left _ _ _ (by simp)]; exact heap_get_append _ _
-      · have := TisAt_lay ns (pre ++ [.tuple ((rootsT (pre.length + 1) ns).map some)]) post hl
+      · have := TisAt_lay (i :: r) (pre ++ [.tuple ((rootsT (pre.length + 1) (i :: r)).map some)]) post hl
         simpa using this
 
   theorem TisAt_lay : ∀ (ns : List TI) (pre post : Heap), LeafTIs ns →
@@ -1048,7 +1320,8 @@ theorem KeyRep_mono (h h' : Heap) (hm : ∀ p o, objKey o → p < h.length → h
   | .i _, _, ⟨q, hR, hlt, hq⟩ => ⟨q, hR, by omega, hm q _ (Or.inr (Or.inl ⟨_, rfl⟩)) hlt hq⟩
   | .b _, _, ⟨q, hR, hlt, hq⟩ => ⟨q, hR, by omega, hm q _ (Or.inr (Or.inr (Or.inl ⟨_, rfl⟩))) hlt hq⟩
   | .f _, _, ⟨q, hR, hlt, hq⟩ => ⟨q, hR, by omega, hm q _ (Or.inr (Or.inr (Or.inr (Or.inr ⟨_, rfl⟩)))) hlt hq⟩
-  | .t _, _, ⟨q, hR, hlt, hq, hi⟩ => ⟨q, hR, by omega, hm q _ (Or.inr (Or.inr (Or.inr (Or.inl ⟨_, rfl⟩)))) hlt hq, TisAt_mono h h' hm hl _ (q + 1) hi⟩
+  | .t [], _, hk => hk
+  | .t (_ :: _), _, ⟨q, hR, hlt, hq, hi⟩ => ⟨q, hR, by omega, hm q _ (Or.inr (Or.inr (Or.inr (Or.inl ⟨_, rfl⟩)))) hlt hq, TisAt_mono h h' hm hl _ (q + 1) hi⟩
 
 theorem KM_mono (h h' : Heap) (hm : ∀ p o, objKey o → p < h.length → h.get p = o → h'.get p = o)
     (hl : h.length ≤ h'.length) :
@@ -1091,14 +1364,18 @@ theorem KeyRep_after (version : Int) (kd : KD) (hg : KDgood kd) (h0 post : Heap)
     rw [heap_get_append_left _ _ _ (by simp)]
     exact heap_get_append _ _
   | t ns =>
-    rw [keySpec_t_root, keySpec_t_lay version ns hg]
-    have e : (h0 ++ ([Obj.tuple ((rootsT (h0.length + 1) ns).map some)] ++ layT (h0.length + 1) ns)) ++ post =
-        (h0 ++ [Obj.tuple ((rootsT (h0.length + 1) ns).map some)]) ++ (layT (h0.length + 1) ns ++ post) := by simp
-    rw [e]
-    refine ⟨h0.length, rfl, by simp, ?_, ?_⟩
-    · rw [heap_get_append_left _ _ _ (by simp)]; exact heap_get_append _ _
-    · have := TisAt_lay ns (h0 ++ [Obj.tuple ((rootsT (h0.length + 1) ns).map some)]) post ((LeafTIs_iff ns).mpr hg)
-      simpa using this
+    cases ns with
+    | nil =>
+      by_cases hv : 4 ≤ version <;> simp [KeyRep, keySpec, emptyTupleSpec, hv]
+    | cons i r =>
+      rw [keySpec_t_root, keySpec_t_lay version i r hg]
+      have e : (h0 ++ ([Obj.tuple ((rootsT (h0.length + 1) (i :: r)).map some)] ++ layT (h0.length + 1) (i :: r))) ++ post =
+          (h0 ++ [Obj.tuple ((rootsT (h0.length + 1) (i :: r)).map some)]) ++ (layT (h0.length + 1) (i :: r) ++ post) := by simp
+      rw [e]
+      refine ⟨h0.length, rfl, by simp, ?_, ?_⟩
+      · rw [heap_get_append_left _ _ _ (by simp)]; exact heap_get_append _ _
+      · have := TisAt_lay (i :: r) (h0 ++ [Obj.tuple ((rootsT (h0.length + 1) (i :: r)).map some)]) post ((LeafTIs_iff (i :: r)).mpr hg)
+        simpa using this
 
 theorem KeyRep_set (X : Heap) (a : Nat) (kvs : List (Val × Val)) (o : Obj) (hg : X.get a = .dict kvs) :
     ∀ (kd : KD) (R : Val), KeyRep X kd R → KeyRep (X.set a o) kd R
@@ -1123,10 +1400,11 @@ theorem KeyRep_set (X : Heap) (a : Nat) (kvs : List (Val × Val)) (o : Obj) (hg 
     have hqa : q ≠ a := by
       intro e; subst e; rw [hg] at hq; cases hq
     rw [heap_get_set_ne _ _ _ _ hqa]; exact hq
-  | .t ns, _, ⟨q, hR, hlt, hq, hi⟩ => by
+  | .t [], _, hk => hk
+  | .t (i :: r), _, ⟨q, hR, hlt, hq, hi⟩ => by
     have hqa : q ≠ a := by
       intro e; subst e; rw [hg] at hq; cases hq
-    exact ⟨q, hR, by simpa using hlt, by rw [heap_get_set_ne _ _ _ _ hqa]; exact hq, TisAt_set X a kvs o hg ns (q + 1) hi⟩
+    exact ⟨q, hR, by simpa using hlt, by rw [heap_get_set_ne _ _ _ _ hqa]; exact hq, TisAt_set X a kvs o hg (i :: r) (q + 1) hi⟩
 
 /-- The items of a dict with atom or `str` keys, in the order they are read: key, value, key, value. -/
 def interleaveM (version : Int) : List KD → List RSpec → List RSpec
