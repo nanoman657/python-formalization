@@ -67,6 +67,7 @@ import PyLean.Pickle.Marshal.SharedLongStrRoundTrip
 import PyLean.Pickle.Marshal.SharedFrozensetsRoundTrip
 import PyLean.Pickle.Marshal.SharedGraphRoundTrip
 import PyLean.Pickle.Marshal.MixedSharingRoundTrip
+import PyLean.Pickle.Marshal.SharedEmptyTupleDict
 import PyLean.Pickle.Marshal.ReaderTextFloats
 import PyLean.Pickle.Marshal.ReaderTypes
 import PyLean.Pickle.Marshal.WriterTypes
@@ -388,6 +389,13 @@ def entries : List Entry := [
     source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:383-435, :462-497, :500-776, :1186-1196, :1199-1783"
     status := .proven, prop := ``PyLean.Pickle.Marshal.MixedSharingRoundTrip, thm := some ``PyLean.Pickle.Marshal.mixedSharingRoundTrip_proven
     notes := "Covers arbitrary trees (MixTree) mixing unique and shared lists, ints and constants: mixVal tracks the next loaded heap address separately from the shared-object reference table P. Checked against CPython 3.15.2: y=int('100001'); marshal.dumps([[y, None], [y, int('100002')]], 4) is [91, 2, 0, 0, 0, 91, 2, 0, 0, 0, 233, 161, 134, 1, 0, 78, 91, 2, 0, 0, 0, 114, 0, 0, 0, 0, 105, 162, 134, 1, 0] and loads preserves y's identity across both sublists."
+  },
+  { id := "marshal-shared-empty-tuple-dict", pyFile := "Python/marshal.c"
+    pyFns := ["r_object", "marshal_loads_impl", "read_object", "marshal_dumps_impl", "w_object", "w_complex_object", "_PyMarshal_WriteObjectToString", "w_ref", "r_ref"]
+    statement := "For every version 3 or later and every tree or KD-keyed dict (including empty-tuple keys, nested tuples containing empty tuples, and tuples with cross-type-equal earlier items) under CPython's real sharing of the empty-tuple singleton (WGoodE: wcfg.unique Val.emptyTuple = false while all other objects are unique): marshal.dumps registers () with FLAG_REF on its first occurrence ([169, 0] from version 4, [168, 0, 0, 0, 0] at version 3) and emits TYPE_REF ([114, 0, 0, 0, 0]) on every subsequent occurrence, and marshal.loads of those bytes recovers the root and heap."
+    source := "marshal format, Doc/library/marshal.rst; Python/marshal.c:412-436, :1426-1459, :1745-1771"
+    status := .proven, prop := ``PyLean.Pickle.Marshal.SharedEmptyTupleDictRoundTrip, thm := some ``PyLean.Pickle.Marshal.sharedEmptyTupleDictRoundTrip_proven
+    notes := "Threads the 1-bit empty-tuple reference table state (refsOf/tableOf, RSpec.okS, WritesS, RtS, PairsOkS, dictLoopMS_specs) through KD-keyed dicts and nested tuples. Witnesses sharedEmptyTupDict_v4_witness and sharedEmptyTupDict_v3_witness match CPython 3.15.2 bytes for {(): None, ((), 100001): True} at versions 4 ([123, 169, 0, 78, 41, 2, 114, 0, 0, 0, 0, 105, 161, 134, 1, 0, 84, 48]) and 3 ([123, 168, 0, 0, 0, 0, 78, 40, 2, 0, 0, 0, 114, 0, 0, 0, 0, 105, 161, 134, 1, 0, 84, 48])."
   },
   { id := "marshal-shared-long-str-roundtrip", pyFile := "Python/marshal.c"
     pyFns := ["r_object", "marshal_loads_impl", "read_object", "marshal_dumps_impl", "w_object", "w_complex_object", "_PyMarshal_WriteObjectToString", "w_ref", "r_ref"]
