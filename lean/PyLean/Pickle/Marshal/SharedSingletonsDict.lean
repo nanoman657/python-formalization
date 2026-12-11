@@ -50,6 +50,14 @@ theorem strLeafS (cfg : Cfg) (version : Int) (s : List Nat) (hs : ∀ c ∈ s, c
       simp [ha]
       exact ((wByte_writes _).seq (wPString_writes _ hb hu)).congr (by simp [List.cons.injEq])
 
+theorem complexLeafS (cfg : Cfg) (version : Int) (hv : 1 < version) (re im : Binary64.F64) :
+    LeafSpecS cfg version (.complex re im) (complexSpec re im) where
+  toLeafSpec := complexLeaf cfg version hv re im
+  WS := fun wcfg h ac fuel depth cstack a hg => by
+    rw [wComplexObject]
+    simp only [hg, hv, ite_true]
+    exact ((wByte_writes (121 + 0)).seq ((wFloatBin_writes re).seq (wFloatBin_writes im))).congr (by simp [complexSpec])
+
 /-! ## General reference-table specs (`RSpec.okR` and `WritesR`) -/
 
 /-- Reader spec threading an arbitrary reference table `refs0 → refs1`. -/
@@ -98,6 +106,10 @@ def intRefSpec (x : Int) : RSpec :=
 /-- `TYPE_STRING | FLAG_REF` for a shared `bytes` object (e.g. 1-byte `bytes` singletons). -/
 def bytesRefSpec (b : List Nat) : RSpec :=
   ⟨(115 + 128) :: longLE b.length ++ b, fun _ => [.bytes b], fun p => .ref p, 0, 1⟩
+
+/-- `TYPE_BINARY_FLOAT | FLAG_REF` for a shared `float` object (version ≥ 2). -/
+def floatRefSpec (x : Binary64.F64) : RSpec :=
+  ⟨(103 + 128) :: leBytes8 x, fun _ => [.float x], fun p => .ref p, 0, 1⟩
 
 /-- `TYPE_REF idx` (`'r'`) backreference to any previously registered value `v'`. -/
 def backrefSpec (idx : Nat) (v' : Val) : RSpec :=
@@ -152,6 +164,36 @@ theorem intRefSpec_okR (cfg : Cfg) (x : Int) (hl : ((b15 x.natAbs).length : Int)
   intro depth fuel s rest hd _ hs hrefs hp
   have e := rObject_int cfg fuel depth (by simpa [intRefSpec] using hd) x true hl s rest (by simpa [intRefSpec] using hs)
   simpa [intRefSpec, hrefs, hp] using e
+
+theorem bytesRefSpec_okR (cfg : Cfg) (b : List Nat) (hl : (b.length : Int) ≤ size32Max)
+    (refs : List (Option Val)) (p : Nat) :
+    ∀ (depth fuel : Nat) (s : RSt) (rest : List Nat), depth + (bytesRefSpec b).hgt ≤ maxDepth →
+      (bytesRefSpec b).need ≤ fuel → s.data.drop s.pos = (bytesRefSpec b).ser ++ rest →
+      s.refs = refs → s.heap.length = p →
+      (rObject cfg (fuel + 1) depth).run s = .ok (some (.ref p),
+        { s with pos := s.pos + (bytesRefSpec b).ser.length, heap := s.heap ++ [.bytes b], refs := refs ++ [some (.ref p)] }) := by
+  intro depth fuel s rest hd _ hs hrefs hp
+  have e := rObject_bytes cfg fuel depth (by simpa [bytesRefSpec] using hd) true b hl s rest (by simpa [bytesRefSpec] using hs)
+  have elen : (bytesRefSpec b).ser.length = 5 + b.length := by
+    have l4 : (longLE (b.length : Int)).length = 4 := rfl
+    simp [bytesRefSpec, l4]; omega
+  rw [elen]
+  simpa [bytesRefSpec, hrefs, hp, Nat.add_assoc] using e
+
+theorem floatRefSpec_okR (cfg : Cfg) (x : Binary64.F64) (refs : List (Option Val)) (p : Nat) :
+    ∀ (depth fuel : Nat) (s : RSt) (rest : List Nat), depth + (floatRefSpec x).hgt ≤ maxDepth →
+      (floatRefSpec x).need ≤ fuel → s.data.drop s.pos = (floatRefSpec x).ser ++ rest →
+      s.refs = refs → s.heap.length = p →
+      (rObject cfg (fuel + 1) depth).run s = .ok (some (.ref p),
+        { s with pos := s.pos + (floatRefSpec x).ser.length, heap := s.heap ++ [.float x], refs := refs ++ [some (.ref p)] }) := by
+  intro depth fuel s rest hd _ hs hrefs hp
+  have e := rObject_binfloat cfg fuel depth (by simpa [floatRefSpec] using hd) (103 + 128) true (Or.inr ⟨rfl, rfl⟩) x s rest
+    (by simpa [floatRefSpec] using hs)
+  have elen : (floatRefSpec x).ser.length = 9 := by
+    have l8 : (leBytes8 x).length = 8 := rfl
+    simp [floatRefSpec, l8]
+  rw [elen]
+  simpa [floatRefSpec, hrefs, hp] using e
 
 theorem backrefSpec_okR (cfg : Cfg) (idx : Nat) (v' : Val) (refs : List (Option Val))
     (hlt : idx < refs.length) (h2 : (idx : Int) < 2 ^ 31) (hget : refs.getD idx none = some v') :
@@ -265,6 +307,32 @@ theorem wObject_intRef_first_writesR (wcfg : WCfg) (h : Heap) (version : Int) (a
   have e := (wComplexObject_int wcfg h a x hg version ac fuel (depth + 1) (cstack + 1) false 0x80 (by omega) hl)
     { s with table := some (tab ++ [(.ref a, tab.length)]) }
   exact ⟨_, e, by simp [intRefSpec], rfl⟩
+
+theorem wObject_bytesRef_first_writesR (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool)
+    (tab : List (Val × Nat)) (a : Nat) (b : List Nat) (hg : h.get a = .bytes b)
+    (hb : ∀ c ∈ b, c < 256) (hl : (b.length : Int) ≤ size32Max)
+    (hv : 3 ≤ version) (hu : wcfg.unique (.ref a) = false)
+    (hmiss : tableGet tab (.ref a) = none) (hlen : tab.length < 0x7fffffff)
+    (fuel depth cstack : Nat) (hd : depth + 1 ≤ maxDepth) (hc : cstack + 1 ≤ wcfg.stack) :
+    WritesR (wObject wcfg h version ac (fuel + 2) depth cstack false (some (.ref a)))
+      tab (tab ++ [(.ref a, tab.length)]) (bytesRefSpec b).ser := by
+  refine wObject_node_first_writesR wcfg h version ac (fuel + 1) depth cstack a hv hu tab _ hmiss hlen
+    (by simp [marksIncomplete, hg]) hd hc _ ?_
+  rw [wComplexObject]; simp only [hg]
+  exact (((wByte_writes (115 + 0x80)).toR _).seq ((wPString_writes b hb hl).toR _)).congr (by simp [bytesRefSpec])
+
+theorem wObject_floatRef_first_writesR (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool)
+    (tab : List (Val × Nat)) (a : Nat) (x : Binary64.F64) (hg : h.get a = .float x)
+    (hv : 3 ≤ version) (hu : wcfg.unique (.ref a) = false)
+    (hmiss : tableGet tab (.ref a) = none) (hlen : tab.length < 0x7fffffff)
+    (fuel depth cstack : Nat) (hd : depth + 1 ≤ maxDepth) (hc : cstack + 1 ≤ wcfg.stack) :
+    WritesR (wObject wcfg h version ac (fuel + 2) depth cstack false (some (.ref a)))
+      tab (tab ++ [(.ref a, tab.length)]) (floatRefSpec x).ser := by
+  have hv1 : 1 < version := by omega
+  refine wObject_node_first_writesR wcfg h version ac (fuel + 1) depth cstack a hv hu tab _ hmiss hlen
+    (by simp [marksIncomplete, hg]) hd hc _ ?_
+  rw [wComplexObject]; simp only [hg, hv1, ite_true]
+  exact (((wByte_writes (103 + 0x80)).toR _).seq ((wFloatBin_writes x).toR _)).congr (by simp [floatRefSpec])
 
 theorem wObject_backref_writesR (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool)
     (tab : List (Val × Nat)) (v : Val) (idx : Nat) (v' : Val)
@@ -1004,6 +1072,16 @@ mutual
         wcfg.unique (.ref a) = false → tableGet tab (.ref a) = none → tab.length < 0x7fffffff →
         RtR wcfg cfg version ac h (.ref a) (intRefSpec x) p
           tab (tab ++ [(.ref a, tab.length)]) refs (refs ++ [some (.ref p)])
+    | bytesRefFirst (a : Nat) (b : List Nat) (p : Nat) (tab : List (Val × Nat)) (refs : List (Option Val)) :
+        h.get a = .bytes b → (∀ c ∈ b, c < 256) → (b.length : Int) ≤ size32Max →
+        wcfg.unique (.ref a) = false → tableGet tab (.ref a) = none → tab.length < 0x7fffffff →
+        RtR wcfg cfg version ac h (.ref a) (bytesRefSpec b) p
+          tab (tab ++ [(.ref a, tab.length)]) refs (refs ++ [some (.ref p)])
+    | floatRefFirst (a : Nat) (x : Binary64.F64) (p : Nat) (tab : List (Val × Nat)) (refs : List (Option Val)) :
+        h.get a = .float x →
+        wcfg.unique (.ref a) = false → tableGet tab (.ref a) = none → tab.length < 0x7fffffff →
+        RtR wcfg cfg version ac h (.ref a) (floatRefSpec x) p
+          tab (tab ++ [(.ref a, tab.length)]) refs (refs ++ [some (.ref p)])
     | backref (v v' : Val) (idx p : Nat) (tab : List (Val × Nat)) (refs : List (Option Val)) :
         wcfg.unique v = false → tableGet tab v = some idx → idx < bit31 →
         idx < refs.length → (idx : Int) < 2 ^ 31 → refs.getD idx none = some v' →
@@ -1105,6 +1183,8 @@ mutual
         have e := emptyTupleRefSpec_okR cfg version refs depth fuel s rest hd hf hs hrefs
         simpa [hp] using e
     | _, _, _, _, _, _, _, .intRefFirst _ x p _ refs _ hl _ _ _ => intRefSpec_okR cfg x hl refs p
+    | _, _, _, _, _, _, _, .bytesRefFirst _ b p _ refs _ _ hl _ _ _ => bytesRefSpec_okR cfg b hl refs p
+    | _, _, _, _, _, _, _, .floatRefFirst _ x p _ refs _ _ _ _ => floatRefSpec_okR cfg x refs p
     | _, _, _, _, _, _, _, .backref _ v' idx p _ refs _ _ _ hlt h2 hget _ => fun depth fuel s rest hd hf hs hrefs hp => by
         have e := backrefSpec_okR cfg idx v' refs hlt h2 hget depth fuel s rest hd hf hs hrefs
         simpa [hp] using e
@@ -1143,6 +1223,10 @@ mutual
         by_cases hv : 4 ≤ version <;> simp [RSpec.wf, emptyTupleRefSpec, hv, longLE]
     | _, _, _, _, _, _, _, .intRefFirst _ x _ _ _ _ _ _ _ _ => by
         have := intBytes_ne x 128; simp only [RSpec.wf, intRefSpec]; omega
+    | _, _, _, _, _, _, _, .bytesRefFirst _ b _ _ _ _ _ _ _ _ _ => by
+        simp [RSpec.wf, bytesRefSpec, longLE]
+    | _, _, _, _, _, _, _, .floatRefFirst _ x _ _ _ _ _ _ _ => by
+        simp [RSpec.wf, floatRefSpec, leBytes8]
     | _, _, _, _, _, _, _, .backref _ _ _ _ _ _ _ _ _ _ _ _ _ => by simp [RSpec.wf, backrefSpec, longLE]
     | _, _, _, _, _, _, _, .tupS _ _ rs _ _ _ _ _ _ _ hl _ _ _ _ => by
         have hw := rtRL_wf wcfg cfg version ac h hl; simp [RSpec.wf, tupleSSpec]; omega
@@ -1198,6 +1282,14 @@ mutual
         simp only [intRefSpec] at hd hc hf ⊢
         obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 2 := ⟨fuel - 2, by omega⟩
         exact wObject_intRef_first_writesR wcfg h version ac tab a x hg hl hv3 hu hmiss hlen (g + 1) depth cstack hd hc
+    | _, _, _, _, _, _, _, .bytesRefFirst a b _ tab _ hg hb hl hu hmiss hlen, fuel, depth, cstack, hd, hc, hf => by
+        simp only [bytesRefSpec] at hd hc hf ⊢
+        obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 2 := ⟨fuel - 2, by omega⟩
+        exact wObject_bytesRef_first_writesR wcfg h version ac tab a b hg hb hl hv3 hu hmiss hlen (g + 1) depth cstack hd hc
+    | _, _, _, _, _, _, _, .floatRefFirst a x _ tab _ hg hu hmiss hlen, fuel, depth, cstack, hd, hc, hf => by
+        simp only [floatRefSpec] at hd hc hf ⊢
+        obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 2 := ⟨fuel - 2, by omega⟩
+        exact wObject_floatRef_first_writesR wcfg h version ac tab a x hg hv3 hu hmiss hlen (g + 1) depth cstack hd hc
     | _, _, _, _, _, _, _, .backref v v' idx _ tab _ hu hhit hidx _ _ _ hna, fuel, depth, cstack, hd, hc, _ => by
         simp only [backrefSpec] at hd hc ⊢
         exact wObject_backref_writesR wcfg h version ac tab v idx v' hv3 hu hhit hidx hna fuel depth cstack hd hc
@@ -1546,6 +1638,73 @@ theorem cyclicEmptyTupDict_v4_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool)
     simp [ivs, dictMSRefSpec, sersAll, emptyTupleRefSpec, backrefSpec, longLE]
   have hlay : (dictMSRefSpec ivs).lay 0 = wHeapCyclicDict := by
     simp [ivs, dictMSRefSpec, layAll, rootsAll, pairsFlat, emptyTupleRefSpec, backrefSpec, wHeapCyclicDict]
+  rw [hser, hlay] at h
+  exact h
+
+/-! ## CPython 3.15.2 verified shared 1-byte `bytes` singleton witness (`{b'a': [b'a', 100001]}`, version 4) -/
+
+/-- Heap for `{b'a': [b'a', 100001]}`. -/
+def wHeapBytesDictList : Heap :=
+  [ .dict [(.ref 1, .ref 2)],
+    .bytes [97],
+    .list [some (.ref 1), some (.ref 3)],
+    .int 100001 ]
+
+/-- `marshal.dumps({b'a': [b'a', int('100001')]}, 4)` in CPython 3.15.2 is
+`[123, 243, 1, 0, 0, 0, 97, 91, 2, 0, 0, 0, 114, 0, 0, 0, 0, 105, 161, 134, 1, 0, 48]`:
+the 1-byte `bytes` singleton `b'a'` is registered at ref 0 (`243, 1,0,0,0, 97`) and reused via `TYPE_REF 0`. -/
+theorem sharedBytesDictList_v4_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool)
+    (huBytes : wcfg.unique (.ref 1) = false)
+    (huOther : ∀ a ∈ ([0, 2, 3] : List Nat), wcfg.unique (.ref a) = true)
+    (hst : 3 ≤ wcfg.stack) (hmax : 2 ≤ cfg.maxSlots)
+    (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) :
+    dumpsCore wcfg wHeapBytesDictList (.ref 0) 4 ac =
+      .ok [123, 243, 1, 0, 0, 0, 97, 91, 2, 0, 0, 0, 114, 0, 0, 0, 0, 105, 161, 134, 1, 0, 48] ∧
+    loads cfg [123, 243, 1, 0, 0, 0, 97, 91, 2, 0, 0, 0, 114, 0, 0, 0, 0, 105, 161, 134, 1, 0, 48] =
+      .ok (.ref 0, wHeapBytesDictList) := by
+  have hi1 := intLeafS cfg 4 100001 (by simp [b15, size32Max])
+  let vSpec := listSpec [backrefSpec 0 (.ref 1), intSpec 100001]
+  let ivs : List RSpec := [bytesRefSpec [97], vSpec]
+  let r1 : List (Option Val) := [some (.ref 1)]
+  let t1 : List (Val × Nat) := [(.ref 1, 0)]
+  have hpok : PairsOkR cfg 4 [.b [97]] [vSpec] 1 [] r1 ivs := by
+    refine PairsOkR.cons (.b [97]) [] (bytesRefSpec [97]) vSpec [] 1 [] r1 r1 r1 []
+      (by simp [bytesRefSpec, keySpec, bytesSpec])
+      (by simp [bytesRefSpec, keySpec, bytesSpec])
+      (bytesRefSpec_okR cfg [97] (by simp [size32Max]) [] 1)
+      (listSpec_okR cfg 2 [backrefSpec 0 (.ref 1), intSpec 100001] r1 r1
+        (OkRL.cons _ _ 3 r1 r1 r1
+          (fun d f s rem hd hf hs hrefs hp => by simpa [hp] using backrefSpec_okR cfg 0 (.ref 1) r1 (by decide) (by decide) rfl d f s rem hd hf hs hrefs)
+          (OkRL.cons _ _ 3 r1 r1 r1
+            (fun d f s rem hd hf hs hrefs hp => by simpa [hp] using RSpec.ok_to_okR hi1.R r1 (by decide) d f s rem hd hf hs hrefs)
+            (OkRL.nil 4 r1)))
+        (by simp [size32Max]) hmax)
+      (PairsOkR.nil 4 r1)
+  have hrt : RtR wcfg cfg 4 ac wHeapBytesDictList (.ref 0) (dictMSSpec ivs) 0 [] t1 [] r1 := by
+    refine RtR.dictMS 0 [.b [97]] [.ref 1, .ref 2] [vSpec] ivs 0 [] t1 [] r1
+      rfl (huOther 0 (by simp)) ?_ hpok ?_ ?_ ?_ ?_
+    · exact RtRL.cons _ _ _ _ 1 [] t1 t1 [] r1 r1
+        (RtR.bytesRefFirst 1 [97] 1 [] [] rfl (by decide) (by simp [size32Max]) huBytes rfl (by decide))
+        (RtRL.cons _ _ _ _ 2 t1 t1 t1 r1 r1 r1
+          (RtR.lst 2 [.ref 1, .ref 3] [backrefSpec 0 (.ref 1), intSpec 100001] 2 t1 t1 r1 r1 rfl (huOther 2 (by simp))
+            (RtRL.cons _ _ _ _ 3 t1 t1 t1 r1 r1 r1
+              (RtR.backref (.ref 1) (.ref 1) 0 3 t1 r1 huBytes rfl (by simp [bit31]) (by decide) (by decide) rfl (by simp))
+              (RtRL.cons _ _ _ _ 3 t1 t1 t1 r1 r1 r1
+                (RtR.leaf 3 (.int 100001) _ 3 t1 r1 rfl (huOther 3 (by simp)) hi1 (by decide))
+                (RtRL.nil 4 t1 r1)))
+            (by simp [size32Max]) hmax)
+          (RtRL.nil 4 t1 r1))
+    · intro d hd; simp at hd; subst hd; trivial
+    · simp
+    · intro d hd; simp at hd; subst hd; simp [kdDepth]; omega
+    · intro d hd; simp at hd; subst hd; simp [kdDepth]; omega
+  have h := sharedSingletonsDictRoundTrip_proven wcfg cfg wHeapBytesDictList 4 ac (.ref 0) (dictMSSpec ivs) t1 r1 (by decide) hrt
+    (by simpa [ivs, vSpec, dictMSSpec, hgtSeq, bytesRefSpec, listSpec, backrefSpec, intSpec] using hst)
+    (by simp [ivs, vSpec, dictMSSpec, hgtSeq, bytesRefSpec, listSpec, backrefSpec, intSpec, maxDepth])
+  have hser : (dictMSSpec ivs).ser = [123, 243, 1, 0, 0, 0, 97, 91, 2, 0, 0, 0, 114, 0, 0, 0, 0, 105, 161, 134, 1, 0, 48] := by
+    simp [ivs, vSpec, dictMSSpec, sersAll, bytesRefSpec, listSpec, backrefSpec, intSpec, intBytes, fitsLong, longLE]
+  have hlay : (dictMSSpec ivs).lay 0 = wHeapBytesDictList := by
+    simp [ivs, vSpec, dictMSSpec, layAll, rootsAll, pairsFlat, bytesRefSpec, listSpec, backrefSpec, intSpec, wHeapBytesDictList]
   rw [hser, hlay] at h
   exact h
 
