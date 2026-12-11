@@ -153,7 +153,7 @@ inductive Rt (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) : Val → RSpec 
   | dictM (a : Nat) (kds : List KD) (fs : List Val) (rs : List RSpec)
       (hg : h.get a = .dict (pairsFlat fs)) (hl : RtL cfg version ac h fs (interleaveM version kds rs))
       (hlen : kds.length = rs.length) (hkok : ∀ d ∈ kds, (keySpec version d).ok cfg) (hgood : ∀ d ∈ kds, KDgood d)
-      (hnd : kds.Pairwise KDsep2) (hs1 : 2 ≤ cfg.hashStack) (he1 : 2 ≤ cfg.eqStack) :
+      (hnd : kds.Pairwise KDsep2) (hs1 : ∀ d ∈ kds, kdDepth d + 1 ≤ cfg.hashStack) (he1 : ∀ d ∈ kds, kdDepth d + 1 ≤ cfg.eqStack) :
       Rt cfg version ac h (.ref a) (dictMSpec version kds rs)
   | tupS (a : Nat) (vs : List Val) (rs : List RSpec) (hg : h.get a = .tuple (vs.map some))
       (hl : RtL cfg version ac h vs rs) (hne : rs ≠ []) (hv : 4 ≤ version) (h2 : rs.length < 256)
@@ -515,7 +515,7 @@ theorem rt_ok (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) :
   | _, _, .dictS a css fs rs hg hl hlen hkok hnd hs1 he1 =>
     dictSSpec_ok cfg version hs1 he1 css rs hlen hkok hnd (fun r hr => rtl_ok cfg version ac h hl r (interleave_mem_rs version css rs r hr hlen))
   | _, _, .dictM a kds fs rs hg hl hlen hkok hgood hnd hs1 he1 =>
-    dictMSpec_ok cfg version hs1 he1 kds rs hlen hkok hgood hnd (fun r hr => rtl_ok cfg version ac h hl r (interleaveM_mem_rs version kds rs r hr hlen))
+    dictMSpec_ok cfg version kds rs hlen hkok hgood hnd hs1 he1 (fun r hr => rtl_ok cfg version ac h hl r (interleaveM_mem_rs version kds rs r hr hlen))
   | _, _, .setA a xs hg hat hsort hn hs1 he1 => setSpec_ok cfg hs1 he1 xs hat hsort hn
   | _, _, .frozenA a xs hg hne hat hsort hn hs1 he1 => fsetSpec_ok cfg hs1 he1 xs hne hat hsort hn
   | _, _, .dict a ks vs rs hg hl hkl hat hnd hs1 he1 =>

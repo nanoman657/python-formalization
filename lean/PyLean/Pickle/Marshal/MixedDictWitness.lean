@@ -33,6 +33,9 @@ theorem wRtM (cfg : Cfg) (ac : Bool) (hmax : 5 ≤ cfg.maxSlots) (hs1 : 2 ≤ cf
   have hA : ∀ v, AtomB v → (atomSpec v).ok cfg := fun v hv => atomSpec_ok cfg v hv
   have hsep : [KD.a .none, .s [97, 98], .i 100000, .b [120, 121], .a .true, .t [.a .none, .a .true, .o (.int 100001), .o (.str [99, 100] false), .o (.float (Binary64.F64.ofBits 0x3FE0000000000000))]].Pairwise KDsep2 := by
     simp [KDsep2, KDsep, kn, fnum, TSep, toKD]
+  have hks : keySpec 4 (.t [.a .none, .a .true, .o (.int 100001), .o (.str [99, 100] false), .o (.float (Binary64.F64.ofBits 0x3FE0000000000000))]) =
+      tupleSSpec [atomSpec .none, atomSpec .true, intSpec 100001, strSpec 4 [99, 100], floatSpec (Binary64.F64.ofBits 0x3FE0000000000000)] := by
+    simp [keySpec, tiSpec, objSpec]
   refine Rt.dictM 0 [.a .none, .s [97, 98], .i 100000, .b [120, 121], .a .true, .t [.a .none, .a .true, .o (.int 100001), .o (.str [99, 100] false), .o (.float (Binary64.F64.ofBits 0x3FE0000000000000))]]
     [.none, .false, .ref 1, .none, .ref 2, .ellipsis, .ref 3, .true, .true, .stopIter, .ref 4, .none]
     [atomSpec .false, atomSpec .none, atomSpec .ellipsis, atomSpec .true, atomSpec .stopIter, atomSpec .none] (by rfl) ?_ (by rfl)
@@ -44,7 +47,8 @@ theorem wRtM (cfg : Cfg) (ac : Bool) (hmax : 5 ≤ cfg.maxSlots) (hs1 : 2 ≤ cf
       · exact hint.R
       · exact hby.R
       · exact hA _ ⟨_, rfl, by decide⟩
-      · exact tupleSSpec_ok cfg [atomSpec .none, atomSpec .true, intSpec 100001, strSpec 4 [99, 100], floatSpec (Binary64.F64.ofBits 0x3FE0000000000000)]
+      · rw [hks]
+        exact tupleSSpec_ok cfg [atomSpec .none, atomSpec .true, intSpec 100001, strSpec 4 [99, 100], floatSpec (Binary64.F64.ofBits 0x3FE0000000000000)]
           (by intro r hr; simp at hr; rcases hr with rfl | rfl | rfl | rfl | rfl; exact hA _ ⟨_, rfl, by decide⟩; exact hA _ ⟨_, rfl, by decide⟩; exact hi1.R; exact hi2.R; exact hfl.R) (by simp) (by simp) hmax)
     (by
       intro d hd; simp at hd
@@ -61,7 +65,10 @@ theorem wRtM (cfg : Cfg) (ac : Bool) (hmax : 5 ≤ cfg.maxSlots) (hs1 : 2 ≤ cf
         · exact Or.inl ⟨_, rfl⟩
         · exact Or.inr (Or.inl ⟨_, rfl⟩)
         · exact Or.inr (Or.inr (Or.inr ⟨_, rfl⟩)))
-    hsep hs1 he1
+    hsep
+    (by intro d hd; simp at hd; rcases hd with rfl | rfl | rfl | rfl | rfl | rfl <;> simp [kdDepth, tisDepth, tiDepth] <;> omega)
+    (by intro d hd; simp at hd; rcases hd with rfl | rfl | rfl | rfl | rfl | rfl <;> simp [kdDepth, tisDepth, tiDepth] <;> omega)
+  simp only [interleaveM, hks]
   exact RtL.cons _ _ _ _ (Rt.atom .none ⟨_, rfl, by decide⟩)
     (RtL.cons _ _ _ _ (Rt.atom .false ⟨_, rfl, by decide⟩)
     (RtL.cons _ _ _ _ (Rt.leaf 1 (.str [97, 98] false) _ (by rfl) hstr)
@@ -86,9 +93,20 @@ dict back, with the `str`, the int, the bytes, the tuple key and its two leaf it
 theorem mixedDict_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool) (hu : WGood wcfg) (hst : 4 ≤ wcfg.stack) (hmax : 5 ≤ cfg.maxSlots)
     (hs1 : 2 ≤ cfg.hashStack) (he1 : 2 ≤ cfg.eqStack) :
     dumpsCore wcfg wHeapM (.ref 0) 4 ac = .ok [123, 78, 70, 122, 2, 97, 98, 78, 105, 160, 134, 1, 0, 46, 115, 2, 0, 0, 0, 120, 121, 84, 84, 83, 41, 5, 78, 84, 105, 161, 134, 1, 0, 122, 2, 99, 100, 103, 0, 0, 0, 0, 0, 0, 224, 63, 78, 48] ∧
-    loads cfg [123, 78, 70, 122, 2, 97, 98, 78, 105, 160, 134, 1, 0, 46, 115, 2, 0, 0, 0, 120, 121, 84, 84, 83, 41, 5, 78, 84, 105, 161, 134, 1, 0, 122, 2, 99, 100, 103, 0, 0, 0, 0, 0, 0, 224, 63, 78, 48] = .ok (.ref 0, wHeapM) :=
-  (nestedRoundTrips_proven.2 wcfg cfg wHeapM 4 ac _ _ hu (wRtM cfg ac hmax hs1 he1) (by simpa [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, strSpec, intSpec, bytesSpec, tupleSSpec, rootsAll, layAll, needSeq, objSpec, tiSpec, floatSpec] using hst)
-    (by simp [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, strSpec, intSpec, bytesSpec, tupleSSpec, rootsAll, layAll, needSeq, objSpec, tiSpec, floatSpec, maxDepth])).imp id (fun h => h.1) |> fun h => ⟨h.1, h.2⟩
+    loads cfg [123, 78, 70, 122, 2, 97, 98, 78, 105, 160, 134, 1, 0, 46, 115, 2, 0, 0, 0, 120, 121, 84, 84, 83, 41, 5, 78, 84, 105, 161, 134, 1, 0, 122, 2, 99, 100, 103, 0, 0, 0, 0, 0, 0, 224, 63, 78, 48] = .ok (.ref 0, wHeapM) := by
+  have h := nestedRoundTrips_proven.2 wcfg cfg wHeapM 4 ac _ _ hu (wRtM cfg ac hmax hs1 he1)
+    (by simpa [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, strSpec, intSpec, bytesSpec, tupleSSpec, rootsAll, layAll, needSeq, objSpec, tiSpec, floatSpec] using hst)
+    (by simp [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, strSpec, intSpec, bytesSpec, tupleSSpec, rootsAll, layAll, needSeq, objSpec, tiSpec, floatSpec, maxDepth])
+  have hser : (dictMSpec 4 [.a .none, .s [97, 98], .i 100000, .b [120, 121], .a .true, .t [.a .none, .a .true, .o (.int 100001), .o (.str [99, 100] false), .o (.float (Binary64.F64.ofBits 0x3FE0000000000000))]]
+      [atomSpec .false, atomSpec .none, atomSpec .ellipsis, atomSpec .true, atomSpec .stopIter, atomSpec .none]).ser =
+      [123, 78, 70, 122, 2, 97, 98, 78, 105, 160, 134, 1, 0, 46, 115, 2, 0, 0, 0, 120, 121, 84, 84, 83, 41, 5, 78, 84, 105, 161, 134, 1, 0, 122, 2, 99, 100, 103, 0, 0, 0, 0, 0, 0, 224, 63, 78, 48] := by
+    simp [dictMSpec, sersAll, interleaveM, keySpec, tiSpec, objSpec, tupleSSpec, atomSpec, strSpec, intSpec, bytesSpec, floatSpec, intBytes, fitsLong, longLE, leBytes8, aByte, atomByte]
+    decide
+  have hlay : (dictMSpec 4 [.a .none, .s [97, 98], .i 100000, .b [120, 121], .a .true, .t [.a .none, .a .true, .o (.int 100001), .o (.str [99, 100] false), .o (.float (Binary64.F64.ofBits 0x3FE0000000000000))]]
+      [atomSpec .false, atomSpec .none, atomSpec .ellipsis, atomSpec .true, atomSpec .stopIter, atomSpec .none]).lay 0 = wHeapM := by
+    simp [dictMSpec, layAll, rootsAll, pairsFlat, interleaveM, keySpec, tiSpec, objSpec, tupleSSpec, atomSpec, strSpec, intSpec, bytesSpec, floatSpec, wHeapM]
+  rw [hser, hlay] at h
+  exact ⟨h.1, h.2.1⟩
 
 /-! ### A float key: `{0.5: None, 100000: True}` -/
 
@@ -112,7 +130,9 @@ theorem wRtF (cfg : Cfg) (ac : Bool) (hs1 : 2 ≤ cfg.hashStack) (he1 : 2 ≤ cf
     (by
       intro d hd; simp at hd
       rcases hd with rfl | rfl <;> trivial)
-    hsep hs1 he1
+    hsep
+    (by intro d hd; simp at hd; rcases hd with rfl | rfl <;> simp [kdDepth] <;> omega)
+    (by intro d hd; simp at hd; rcases hd with rfl | rfl <;> simp [kdDepth] <;> omega)
   exact RtL.cons _ _ _ _ (Rt.leaf 1 _ _ (by rfl) hfl)
     (RtL.cons _ _ _ _ (Rt.atom .none ⟨_, rfl, by decide⟩)
     (RtL.cons _ _ _ _ (Rt.leaf 2 (.int 100000) _ (by rfl) hint)
@@ -127,5 +147,107 @@ theorem floatKey_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool) (hu : WGood wcfg)
   (nestedRoundTrips_proven.2 wcfg cfg wHeapF 4 ac _ _ hu (wRtF cfg ac hs1 he1)
     (by simpa [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, floatSpec, intSpec] using hst)
     (by simp [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, floatSpec, intSpec, maxDepth])).imp id (fun h => h.1) |> fun h => ⟨h.1, h.2⟩
+
+/-! ### Nested tuple keys: `{((None, 100001), True): False, ((None, 100002), True): None}` -/
+
+def wHeapNT : Heap :=
+  [.dict [(.ref 1, .false), (.ref 4, .none)],
+   .tuple [some (.ref 2), some .true], .tuple [some .none, some (.ref 3)], .int 100001,
+   .tuple [some (.ref 5), some .true], .tuple [some .none, some (.ref 6)], .int 100002]
+
+theorem wRtNT (cfg : Cfg) (ac : Bool) (hmax : 2 ≤ cfg.maxSlots) (hs1 : 3 ≤ cfg.hashStack) (he1 : 3 ≤ cfg.eqStack) :
+    Rt cfg 4 ac wHeapNT (.ref 0)
+      (dictMSpec 4
+        [.t [.t [.a .none, .o (.int 100001)], .a .true],
+         .t [.t [.a .none, .o (.int 100002)], .a .true]]
+        [atomSpec .false, atomSpec .none]) := by
+  have hi1 := intLeaf cfg 4 100001 (by simp [b15, size32Max])
+  have hi2 := intLeaf cfg 4 100002 (by simp [b15, size32Max])
+  have hA : ∀ v, AtomB v → (atomSpec v).ok cfg := fun v hv => atomSpec_ok cfg v hv
+  have hsep : [KD.t [.t [.a .none, .o (.int 100001)], .a .true],
+               KD.t [.t [.a .none, .o (.int 100002)], .a .true]].Pairwise KDsep2 := by
+    simp [KDsep2, KDsep, kn, fnum, TSep, TIsep, toKD]
+  have hks1 : keySpec 4 (.t [.t [.a .none, .o (.int 100001)], .a .true]) =
+      tupleSSpec [tupleSSpec [atomSpec .none, intSpec 100001], atomSpec .true] := by
+    simp [keySpec, tiSpec, objSpec]
+  have hks2 : keySpec 4 (.t [.t [.a .none, .o (.int 100002)], .a .true]) =
+      tupleSSpec [tupleSSpec [atomSpec .none, intSpec 100002], atomSpec .true] := by
+    simp [keySpec, tiSpec, objSpec]
+  refine Rt.dictM 0
+    [.t [.t [.a .none, .o (.int 100001)], .a .true],
+     .t [.t [.a .none, .o (.int 100002)], .a .true]]
+    [.ref 1, .false, .ref 4, .none]
+    [atomSpec .false, atomSpec .none] (by rfl) ?_ (by rfl)
+    (by
+      intro d hd; simp at hd
+      rcases hd with rfl | rfl
+      · rw [hks1]
+        exact tupleSSpec_ok cfg [tupleSSpec [atomSpec .none, intSpec 100001], atomSpec .true]
+          (by intro r hr; simp at hr; rcases hr with rfl | rfl
+              · exact tupleSSpec_ok cfg [atomSpec .none, intSpec 100001]
+                  (by intro r hr; simp at hr; rcases hr with rfl | rfl; exact hA _ ⟨_, rfl, by decide⟩; exact hi1.R) (by simp) (by simp) hmax
+              · exact hA _ ⟨_, rfl, by decide⟩) (by simp) (by simp) hmax
+      · rw [hks2]
+        exact tupleSSpec_ok cfg [tupleSSpec [atomSpec .none, intSpec 100002], atomSpec .true]
+          (by intro r hr; simp at hr; rcases hr with rfl | rfl
+              · exact tupleSSpec_ok cfg [atomSpec .none, intSpec 100002]
+                  (by intro r hr; simp at hr; rcases hr with rfl | rfl; exact hA _ ⟨_, rfl, by decide⟩; exact hi2.R) (by simp) (by simp) hmax
+              · exact hA _ ⟨_, rfl, by decide⟩) (by simp) (by simp) hmax)
+    (by
+      intro d hd; simp at hd
+      rcases hd with rfl | rfl
+      · intro i hi; simp at hi; rcases hi with rfl | rfl
+        · exact ⟨Or.inl rfl, ⟨Or.inl ⟨_, rfl⟩, trivial⟩⟩
+        · exact Or.inr (Or.inr (Or.inr (Or.inr rfl)))
+      · intro i hi; simp at hi; rcases hi with rfl | rfl
+        · exact ⟨Or.inl rfl, ⟨Or.inl ⟨_, rfl⟩, trivial⟩⟩
+        · exact Or.inr (Or.inr (Or.inr (Or.inr rfl))))
+    hsep
+    (by intro d hd; simp at hd; rcases hd with rfl | rfl <;> simp [kdDepth, tisDepth, tiDepth] <;> omega)
+    (by intro d hd; simp at hd; rcases hd with rfl | rfl <;> simp [kdDepth, tisDepth, tiDepth] <;> omega)
+  simp only [interleaveM, hks1, hks2]
+  exact RtL.cons _ _ _ _
+    (Rt.tupS 1 [.ref 2, .true] [tupleSSpec [atomSpec .none, intSpec 100001], atomSpec .true] (by rfl)
+      (RtL.cons _ _ _ _
+        (Rt.tupS 2 [.none, .ref 3] [atomSpec .none, intSpec 100001] (by rfl)
+          (RtL.cons _ _ _ _ (Rt.atom .none ⟨_, rfl, by decide⟩)
+          (RtL.cons _ _ _ _ (Rt.leaf 3 (.int 100001) _ (by rfl) hi1) RtL.nil))
+          (by simp) (by decide) (by simp) hmax)
+      (RtL.cons _ _ _ _ (Rt.atom .true ⟨_, rfl, by decide⟩) RtL.nil))
+      (by simp) (by decide) (by simp) hmax)
+    (RtL.cons _ _ _ _ (Rt.atom .false ⟨_, rfl, by decide⟩)
+    (RtL.cons _ _ _ _
+      (Rt.tupS 4 [.ref 5, .true] [tupleSSpec [atomSpec .none, intSpec 100002], atomSpec .true] (by rfl)
+        (RtL.cons _ _ _ _
+          (Rt.tupS 5 [.none, .ref 6] [atomSpec .none, intSpec 100002] (by rfl)
+            (RtL.cons _ _ _ _ (Rt.atom .none ⟨_, rfl, by decide⟩)
+            (RtL.cons _ _ _ _ (Rt.leaf 6 (.int 100002) _ (by rfl) hi2) RtL.nil))
+            (by simp) (by decide) (by simp) hmax)
+        (RtL.cons _ _ _ _ (Rt.atom .true ⟨_, rfl, by decide⟩) RtL.nil))
+        (by simp) (by decide) (by simp) hmax)
+    (RtL.cons _ _ _ _ (Rt.atom .none ⟨_, rfl, by decide⟩) RtL.nil)))
+
+/-- `marshal.dumps({((None, 100001), True): False, ((None, 100002), True): None}, 4)` (CPython 3.15.2) is written
+by the model and read back to the same heap. -/
+theorem nestedTupDict_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool) (hu : WGood wcfg) (hst : 5 ≤ wcfg.stack)
+    (hmax : 2 ≤ cfg.maxSlots) (hs1 : 3 ≤ cfg.hashStack) (he1 : 3 ≤ cfg.eqStack) :
+    dumpsCore wcfg wHeapNT (.ref 0) 4 ac = .ok [123, 41, 2, 41, 2, 78, 105, 161, 134, 1, 0, 84, 70, 41, 2, 41, 2, 78, 105, 162, 134, 1, 0, 84, 78, 48] ∧
+    loads cfg [123, 41, 2, 41, 2, 78, 105, 161, 134, 1, 0, 84, 70, 41, 2, 41, 2, 78, 105, 162, 134, 1, 0, 84, 78, 48] = .ok (.ref 0, wHeapNT) := by
+  have h := nestedRoundTrips_proven.2 wcfg cfg wHeapNT 4 ac _ _ hu (wRtNT cfg ac hmax hs1 he1)
+    (by simpa [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, intSpec, tupleSSpec, rootsAll, layAll, needSeq, objSpec, tiSpec] using hst)
+    (by simp [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, intSpec, tupleSSpec, rootsAll, layAll, needSeq, objSpec, tiSpec, maxDepth])
+  have hser : (dictMSpec 4
+      [.t [.t [.a .none, .o (.int 100001)], .a .true],
+       .t [.t [.a .none, .o (.int 100002)], .a .true]]
+      [atomSpec .false, atomSpec .none]).ser =
+      [123, 41, 2, 41, 2, 78, 105, 161, 134, 1, 0, 84, 70, 41, 2, 41, 2, 78, 105, 162, 134, 1, 0, 84, 78, 48] := by
+    simp [dictMSpec, sersAll, interleaveM, keySpec, tiSpec, objSpec, tupleSSpec, atomSpec, intSpec, intBytes, fitsLong, longLE, aByte, atomByte]
+  have hlay : (dictMSpec 4
+      [.t [.t [.a .none, .o (.int 100001)], .a .true],
+       .t [.t [.a .none, .o (.int 100002)], .a .true]]
+      [atomSpec .false, atomSpec .none]).lay 0 = wHeapNT := by
+    simp [dictMSpec, layAll, rootsAll, pairsFlat, interleaveM, keySpec, tiSpec, objSpec, tupleSSpec, atomSpec, intSpec, wHeapNT]
+  rw [hser, hlay] at h
+  exact ⟨h.1, h.2.1⟩
 
 end PyLean.Pickle.Marshal
