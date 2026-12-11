@@ -250,4 +250,126 @@ theorem nestedTupDict_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool) (hu : WGood 
   rw [hser, hlay] at h
   exact ⟨h.1, h.2.1⟩
 
+/-- The heap of `{(): None, ((), 100001): True, (True, 100001): False, (1, 100002): None}` as `marshal.loads` allocates it. -/
+def wHeapEdge : Heap :=
+  [ .dict [(.emptyTuple, .none), (.ref 1, .true), (.ref 3, .false), (.ref 5, .none)],
+    .tuple [some .emptyTuple, some (.ref 2)],
+    .int 100001,
+    .tuple [some .true, some (.ref 4)],
+    .int 100001,
+    .tuple [some (.ref 6), some (.ref 7)],
+    .int 1,
+    .int 100002 ]
+
+theorem wRtEdge (cfg : Cfg) (ac : Bool) (hmax : 2 ≤ cfg.maxSlots) (hs1 : 3 ≤ cfg.hashStack) (he1 : 3 ≤ cfg.eqStack) :
+    Rt cfg 2 ac wHeapEdge (.ref 0)
+      (dictMSpec 2
+        [.t [],
+         .t [.t [], .o (.int 100001)],
+         .t [.a .true, .o (.int 100001)],
+         .t [.o (.int 1), .o (.int 100002)]]
+        [atomSpec .none, atomSpec .true, atomSpec .false, atomSpec .none]) := by
+  have hi1 : LeafSpec cfg 2 (.int 100001) (intSpec 100001) := intLeaf cfg 2 100001 (by simp [b15, size32Max])
+  have hi2 : LeafSpec cfg 2 (.int 100002) (intSpec 100002) := intLeaf cfg 2 100002 (by simp [b15, size32Max])
+  have hiOne : LeafSpec cfg 2 (.int 1) (intSpec 1) := intLeaf cfg 2 1 (by simp [b15, size32Max])
+  have hA : ∀ v, AtomB v → (atomSpec v).ok cfg := fun v hv => atomSpec_ok cfg v hv
+  have hks0 : keySpec 2 (.t []) = emptyTupleSpec 2 := rfl
+  have hks1 : keySpec 2 (.t [.t [], .o (.int 100001)]) =
+      tupleLSpec [emptyTupleSpec 2, intSpec 100001] := by
+    simp [keySpec, tiSpec, objSpec]
+  have hks2 : keySpec 2 (.t [.a .true, .o (.int 100001)]) =
+      tupleLSpec [atomSpec .true, intSpec 100001] := by
+    simp [keySpec, tiSpec, objSpec]
+  have hks3 : keySpec 2 (.t [.o (.int 1), .o (.int 100002)]) =
+      tupleLSpec [intSpec 1, intSpec 100002] := by
+    simp [keySpec, tiSpec, objSpec]
+  have hsep : ([.t [],
+                .t [.t [], .o (.int 100001)],
+                .t [.a .true, .o (.int 100001)],
+                .t [.o (.int 1), .o (.int 100002)]] : List KD).Pairwise KDsep2 := by
+    simp [List.pairwise_cons, KDsep2, KDsep, kn, fnum, TSep, TIsep, toKD, fiEq]
+  refine Rt.dictM 0
+    [.t [],
+     .t [.t [], .o (.int 100001)],
+     .t [.a .true, .o (.int 100001)],
+     .t [.o (.int 1), .o (.int 100002)]]
+    [.emptyTuple, .none, .ref 1, .true, .ref 3, .false, .ref 5, .none]
+    [atomSpec .none, atomSpec .true, atomSpec .false, atomSpec .none] (by rfl) ?_ (by rfl)
+    (by
+      intro d hd; simp at hd
+      rcases hd with rfl | rfl | rfl | rfl
+      · rw [hks0]; exact emptyTupleSpec_ok cfg 2
+      · rw [hks1]
+        exact tupleLSpec_ok cfg [emptyTupleSpec 2, intSpec 100001]
+          (by intro r hr; simp at hr; rcases hr with rfl | rfl; exact emptyTupleSpec_ok cfg 2; exact hi1.R)
+          (by simp) (by simp [size32Max]) hmax
+      · rw [hks2]
+        exact tupleLSpec_ok cfg [atomSpec .true, intSpec 100001]
+          (by intro r hr; simp at hr; rcases hr with rfl | rfl; exact hA _ ⟨_, rfl, by decide⟩; exact hi1.R)
+          (by simp) (by simp [size32Max]) hmax
+      · rw [hks3]
+        exact tupleLSpec_ok cfg [intSpec 1, intSpec 100002]
+          (by intro r hr; simp at hr; rcases hr with rfl | rfl; exact hiOne.R; exact hi2.R)
+          (by simp) (by simp [size32Max]) hmax)
+    (by
+      intro d hd; simp at hd
+      rcases hd with rfl | rfl | rfl | rfl
+      · intro i hi; simp at hi
+      · intro i hi; simp at hi; rcases hi with rfl | rfl; trivial; exact Or.inl ⟨_, rfl⟩
+      · intro i hi; simp at hi; rcases hi with rfl | rfl; exact Or.inr (Or.inr (Or.inr (Or.inr rfl))); exact Or.inl ⟨_, rfl⟩
+      · intro i hi; simp at hi; rcases hi with rfl | rfl; exact Or.inl ⟨_, rfl⟩; exact Or.inl ⟨_, rfl⟩)
+    hsep
+    (by intro d hd; simp at hd; rcases hd with rfl | rfl | rfl | rfl <;> simp [kdDepth, tisDepth, tiDepth] <;> omega)
+    (by intro d hd; simp at hd; rcases hd with rfl | rfl | rfl | rfl <;> simp [kdDepth, tisDepth, tiDepth] <;> omega)
+  simp only [interleaveM, hks0, hks1, hks2, hks3]
+  exact RtL.cons _ _ _ _ Rt.emptyTup
+    (RtL.cons _ _ _ _ (Rt.atom .none ⟨_, rfl, by decide⟩)
+    (RtL.cons _ _ _ _
+      (Rt.tupL 1 [.emptyTuple, .ref 2] [emptyTupleSpec 2, intSpec 100001] (by rfl)
+        (RtL.cons _ _ _ _ Rt.emptyTup
+        (RtL.cons _ _ _ _ (Rt.leaf 2 (.int 100001) _ (by rfl) hi1) RtL.nil))
+        (by simp) (by decide) (by simp [size32Max]) hmax)
+    (RtL.cons _ _ _ _ (Rt.atom .true ⟨_, rfl, by decide⟩)
+    (RtL.cons _ _ _ _
+      (Rt.tupL 3 [.true, .ref 4] [atomSpec .true, intSpec 100001] (by rfl)
+        (RtL.cons _ _ _ _ (Rt.atom .true ⟨_, rfl, by decide⟩)
+        (RtL.cons _ _ _ _ (Rt.leaf 4 (.int 100001) _ (by rfl) hi1) RtL.nil))
+        (by simp) (by decide) (by simp [size32Max]) hmax)
+    (RtL.cons _ _ _ _ (Rt.atom .false ⟨_, rfl, by decide⟩)
+    (RtL.cons _ _ _ _
+      (Rt.tupL 5 [.ref 6, .ref 7] [intSpec 1, intSpec 100002] (by rfl)
+        (RtL.cons _ _ _ _ (Rt.leaf 6 (.int 1) _ (by rfl) hiOne)
+        (RtL.cons _ _ _ _ (Rt.leaf 7 (.int 100002) _ (by rfl) hi2) RtL.nil))
+        (by simp) (by decide) (by simp [size32Max]) hmax)
+    (RtL.cons _ _ _ _ (Rt.atom .none ⟨_, rfl, by decide⟩) RtL.nil)))))))
+
+/-- `marshal.dumps({(): None, ((), 100001): True, (True, 100001): False, (1, 100002): None}, 2)` (CPython 3.15.2)
+exercises empty tuple keys, nested empty tuple items, and cross-type numeric equality (`True == 1`) on earlier items. -/
+theorem edgeTupDict_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool) (hu : WGood wcfg) (hst : 4 ≤ wcfg.stack)
+    (hmax : 2 ≤ cfg.maxSlots) (hs1 : 3 ≤ cfg.hashStack) (he1 : 3 ≤ cfg.eqStack) :
+    dumpsCore wcfg wHeapEdge (.ref 0) 2 ac =
+      .ok [123, 40, 0, 0, 0, 0, 78, 40, 2, 0, 0, 0, 40, 0, 0, 0, 0, 105, 161, 134, 1, 0, 84, 40, 2, 0, 0, 0, 84, 105, 161, 134, 1, 0, 70, 40, 2, 0, 0, 0, 105, 1, 0, 0, 0, 105, 162, 134, 1, 0, 78, 48] ∧
+    loads cfg [123, 40, 0, 0, 0, 0, 78, 40, 2, 0, 0, 0, 40, 0, 0, 0, 0, 105, 161, 134, 1, 0, 84, 40, 2, 0, 0, 0, 84, 105, 161, 134, 1, 0, 70, 40, 2, 0, 0, 0, 105, 1, 0, 0, 0, 105, 162, 134, 1, 0, 78, 48] =
+      .ok (.ref 0, wHeapEdge) := by
+  have h := nestedRoundTrips_proven.2 wcfg cfg wHeapEdge 2 ac _ _ hu (wRtEdge cfg ac hmax hs1 he1)
+    (by simpa [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, intSpec, tupleLSpec, emptyTupleSpec, rootsAll, layAll, needSeq, objSpec, tiSpec] using hst)
+    (by simp [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, intSpec, tupleLSpec, emptyTupleSpec, rootsAll, layAll, needSeq, objSpec, tiSpec, maxDepth])
+  have hser : (dictMSpec 2
+      [.t [],
+       .t [.t [], .o (.int 100001)],
+       .t [.a .true, .o (.int 100001)],
+       .t [.o (.int 1), .o (.int 100002)]]
+      [atomSpec .none, atomSpec .true, atomSpec .false, atomSpec .none]).ser =
+      [123, 40, 0, 0, 0, 0, 78, 40, 2, 0, 0, 0, 40, 0, 0, 0, 0, 105, 161, 134, 1, 0, 84, 40, 2, 0, 0, 0, 84, 105, 161, 134, 1, 0, 70, 40, 2, 0, 0, 0, 105, 1, 0, 0, 0, 105, 162, 134, 1, 0, 78, 48] := by
+    simp [dictMSpec, sersAll, interleaveM, keySpec, tiSpec, objSpec, tupleLSpec, emptyTupleSpec, atomSpec, intSpec, intBytes, fitsLong, longLE, aByte, atomByte]
+  have hlay : (dictMSpec 2
+      [.t [],
+       .t [.t [], .o (.int 100001)],
+       .t [.a .true, .o (.int 100001)],
+       .t [.o (.int 1), .o (.int 100002)]]
+      [atomSpec .none, atomSpec .true, atomSpec .false, atomSpec .none]).lay 0 = wHeapEdge := by
+    simp [dictMSpec, layAll, rootsAll, pairsFlat, interleaveM, keySpec, tiSpec, objSpec, tupleLSpec, emptyTupleSpec, atomSpec, intSpec, wHeapEdge]
+  rw [hser, hlay] at h
+  exact ⟨h.1, h.2.1⟩
+
 end PyLean.Pickle.Marshal
