@@ -122,6 +122,10 @@ def strRefSpec (s : List Nat) : RSpec :=
 def sliceSpec (x y z : Val) : RSpec :=
   ⟨[58, aByte x, aByte y, aByte z], fun _ => [.slice x y z], fun p => .ref p, 4, 2⟩
 
+/-- `TYPE_FROZENDICT` (`125`) for an unshared frozendict of atom pairs (version ≥ 6). -/
+def fdictSpec (ps : List (Val × Val)) : RSpec :=
+  ⟨125 :: pairBytes ps ++ [48], fun _ => [.dict ps, .frozendict ps], fun p => .ref (p + 1), ps.length + 2, 2⟩
+
 /-- `TYPE_REF idx` (`'r'`) backreference to any previously registered value `v'`. -/
 def backrefSpec (idx : Nat) (v' : Val) : RSpec :=
   ⟨114 :: longLE idx, fun _ => [], fun _ => v', 0, 1⟩
@@ -228,6 +232,25 @@ theorem sliceSpec_okR (cfg : Cfg) (x y z : Val) (hx : AtomB x) (hy : AtomB y) (h
   have e := rObject_slice cfg fuel depth (by simpa [sliceSpec] using hd) (58 + 0) false (Or.inl ⟨rfl, rfl⟩)
     x y z hx hy hz (by simpa [sliceSpec] using hf) st rest (by rw [hrefs]; exact hlt) (by simpa [sliceSpec] using hs)
   simpa [sliceSpec, hrefs, hp] using e
+
+theorem fdictSpec_okR (cfg : Cfg) (ps : List (Val × Val))
+    (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack)
+    (hat : ∀ q ∈ ps, AtomB q.1 ∧ AtomB q.2) (hnd : (ps.map Prod.fst).Nodup)
+    (refs : List (Option Val)) (hlt : refs.length < 0x7ffffffe) (p : Nat) :
+    ∀ (depth fuel : Nat) (st : RSt) (rest : List Nat), depth + (fdictSpec ps).hgt ≤ maxDepth →
+      (fdictSpec ps).need ≤ fuel → st.data.drop st.pos = (fdictSpec ps).ser ++ rest →
+      st.refs = refs → st.heap.length = p →
+      (rObject cfg (fuel + 1) depth).run st = .ok (some (.ref (p + 1)),
+        { st with pos := st.pos + (fdictSpec ps).ser.length, heap := st.heap ++ [.dict ps, .frozendict ps], refs := refs }) := by
+  intro depth fuel st rest hd hf hs hrefs hp
+  have hs' : st.data.drop st.pos = 125 :: (pairBytes ps ++ 48 :: rest) := by
+    simpa [fdictSpec, List.append_assoc] using hs
+  have e := rObject_frozendict cfg fuel depth (by simpa [fdictSpec] using hd) 125 false (Or.inl ⟨rfl, rfl⟩)
+    ps hs1 he1 hat hnd (by simpa [fdictSpec] using hf) st rest (by rw [hrefs]; exact hlt) hs'
+  have hlen : (fdictSpec ps).ser.length = 2 * ps.length + 2 := by
+    simp [fdictSpec, pairBytes_length]
+  rw [hlen]
+  simpa [fdictSpec, hrefs, hp, Nat.add_assoc] using e
 
 theorem backrefSpec_okR (cfg : Cfg) (idx : Nat) (v' : Val) (refs : List (Option Val))
     (hlt : idx < refs.length) (h2 : (idx : Int) < 2 ^ 31) (hget : refs.getD idx none = some v') :
@@ -403,6 +426,133 @@ theorem wObject_slice_writesR (wcfg : WCfg) (h : Heap) (version : Int) (ac : Boo
     exact ⟨st, rfl, by simp, htab⟩
   exact (((wByte_writes (58 + 0)).toR tab).seq ((wx.toR tab).seq ((wy.toR tab).seq ((wz.toR tab).seq hcomp)))).congr
     (by simp [sliceSpec, aByte, hbx, hby, hbz])
+
+theorem set_node_writesR (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (a : Nat) (xs : List Val)
+    (tab : List (Val × Nat)) (hg : h.get a = .set xs) (hat : ∀ x ∈ xs, AtomB x)
+    (hau : ∀ x v, wcfg.audit x v = .pass) (hn : (xs.length : Int) ≤ size32Max)
+    (hsort : (xs.map aByte).Pairwise (· < ·)) (g depth cstack : Nat)
+    (hd : depth + 1 ≤ maxDepth) (hc : cstack + 1 ≤ wcfg.stack) :
+    WritesR (wComplexObject wcfg h version ac (g + 3 + 1) depth cstack false (.ref a) 0)
+      tab tab (60 :: (longLE xs.length ++ xs.map aByte)) := by
+  have hat' : ∀ x ∈ xs, (atomByte (some x)).isSome := fun x hx => by
+    obtain ⟨b, hb, _⟩ := hat x hx; simp [hb]
+  have hsortid : (sortKeys (keysOf xs 0)) = keysOf xs 0 := sortKeys_id _ (keysOf_pairwise xs 0 hsort)
+  have hkb : (keysOf xs 0).map keyByte = xs.map aByte := by
+    have := (sortedElems xs).2; rw [hsortid] at this; rw [this, keysOf_map]
+  rw [wComplexObject]; simp only [hg]
+  refine WritesR.congr (o1 := [(60 + 0) % 256] ++ (longLE xs.length ++ (sortKeys (keysOf xs 0)).map keyByte))
+    (((wByte_writes (60 + 0)).toR tab).seq
+    (((wSize_writes xs.length hn).toR tab).seq ?_)) (by rw [hsortid, hkb]; simp)
+  intro s htab
+  rw [StateT.run_bind, forIn_ok_of_step xs _
+    (fun x r => (r.1 ++ [([aByte x], r.2.1, x)], r.2.1 + 1, r.2.2)) ?hF ([], 0, false) s]
+  · rw [foldl_keys]; simp only [List.nil_append, Bool.false_eq_true, ite_false]
+    have hfm : ∀ ks : List Key, ks.flatMap (fun t => [keyByte t]) = ks.map keyByte := by
+      intro ks; induction ks <;> simp [*]
+    have hM : ∀ t ∈ sortKeys (keysOf xs 0),
+        Writes (wObject wcfg h version ac (g + 3) depth cstack true (some t.2.2)) [keyByte t] := by
+      intro t ht
+      have hk := keysOf_prop xs 0 hat' t ((sortKeys_sorted_perm _ (fun u hu => (keysOf_prop xs 0 hat' u hu).1)).1.mem_iff.mp ht)
+      obtain ⟨_, b, hb, ht1⟩ := hk
+      have := wObject_atom_writes wcfg h version ac (g + 2) depth cstack hd hc true (some t.2.2) b hb
+      have hkb' : keyByte t = b % 256 := by simp [keyByte, ht1]
+      rw [hkb']; exact this
+    have hw := forIn_writes (sortKeys (keysOf xs 0))
+      (fun t => wObject wcfg h version ac (g + 3) depth cstack true (some t.2.2))
+      (fun t => [keyByte t]) hM
+    rw [hfm] at hw
+    refine ⟨{ s with out := s.out ++ (sortKeys (keysOf xs 0)).map keyByte }, ?_, rfl, htab⟩
+    simp only [bind, Except.bind, Bool.false_eq_true, ite_false]
+    have e := hw s
+    have e2 : ∀ (m : WM PUnit), (StateT.bind m (fun _ => (pure () : WM Unit))).run s =
+        (m.run s >>= fun p => (pure () : WM Unit).run p.2) := fun m => rfl
+    rw [e2]; erw [e]; rfl
+  · intro x hxs r s'
+    obtain ⟨b, hbx, _⟩ := hat x hxs
+    simp only [hau x version, liftExcept]
+    rw [writeString_atom' wcfg h version ac (g + 1) cstack x b hbx hc]
+    simp [aByte, hbx]; rfl
+
+theorem fset_node_writesR (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (a : Nat) (xs : List Val)
+    (tab : List (Val × Nat)) (hg : h.get a = .frozenset xs) (hat : ∀ x ∈ xs, AtomB x)
+    (hau : ∀ x v, wcfg.audit x v = .pass) (hn : (xs.length : Int) ≤ size32Max)
+    (hsort : (xs.map aByte).Pairwise (· < ·)) (g depth cstack : Nat)
+    (hd : depth + 1 ≤ maxDepth) (hc : cstack + 1 ≤ wcfg.stack) :
+    WritesR (wComplexObject wcfg h version ac (g + 3 + 1) depth cstack false (.ref a) 0)
+      tab tab (62 :: (longLE xs.length ++ xs.map aByte)) := by
+  have hat' : ∀ x ∈ xs, (atomByte (some x)).isSome := fun x hx => by
+    obtain ⟨b, hb, _⟩ := hat x hx; simp [hb]
+  have hsortid : (sortKeys (keysOf xs 0)) = keysOf xs 0 := sortKeys_id _ (keysOf_pairwise xs 0 hsort)
+  have hkb : (keysOf xs 0).map keyByte = xs.map aByte := by
+    have := (sortedElems xs).2; rw [hsortid] at this; rw [this, keysOf_map]
+  rw [wComplexObject]; simp only [hg]
+  refine WritesR.congr (o1 := [(62 + 0) % 256] ++ (longLE xs.length ++ (sortKeys (keysOf xs 0)).map keyByte))
+    (((wByte_writes (62 + 0)).toR tab).seq
+    (((wSize_writes xs.length hn).toR tab).seq ?_)) (by rw [hsortid, hkb]; simp)
+  intro s htab
+  rw [StateT.run_bind, forIn_ok_of_step xs _
+    (fun x r => (r.1 ++ [([aByte x], r.2.1, x)], r.2.1 + 1, r.2.2)) ?hF ([], 0, false) s]
+  · rw [foldl_keys]; simp only [List.nil_append, Bool.false_eq_true, ite_false]
+    have hfm : ∀ ks : List Key, ks.flatMap (fun t => [keyByte t]) = ks.map keyByte := by
+      intro ks; induction ks <;> simp [*]
+    have hM : ∀ t ∈ sortKeys (keysOf xs 0),
+        Writes (wObject wcfg h version ac (g + 3) depth cstack true (some t.2.2)) [keyByte t] := by
+      intro t ht
+      have hk := keysOf_prop xs 0 hat' t ((sortKeys_sorted_perm _ (fun u hu => (keysOf_prop xs 0 hat' u hu).1)).1.mem_iff.mp ht)
+      obtain ⟨_, b, hb, ht1⟩ := hk
+      have := wObject_atom_writes wcfg h version ac (g + 2) depth cstack hd hc true (some t.2.2) b hb
+      have hkb' : keyByte t = b % 256 := by simp [keyByte, ht1]
+      rw [hkb']; exact this
+    have hw := forIn_writes (sortKeys (keysOf xs 0))
+      (fun t => wObject wcfg h version ac (g + 3) depth cstack true (some t.2.2))
+      (fun t => [keyByte t]) hM
+    rw [hfm] at hw
+    refine ⟨{ s with out := s.out ++ (sortKeys (keysOf xs 0)).map keyByte }, ?_, rfl, htab⟩
+    simp only [bind, Except.bind, Bool.false_eq_true, ite_false]
+    have e := hw s
+    have e2 : ∀ (m : WM PUnit), (StateT.bind m (fun _ => (pure () : WM Unit))).run s =
+        (m.run s >>= fun p => (pure () : WM Unit).run p.2) := fun m => rfl
+    rw [e2]; erw [e]; rfl
+  · intro x hxs r s'
+    obtain ⟨b, hbx, _⟩ := hat x hxs
+    simp only [hau x version, liftExcept]
+    rw [writeString_atom' wcfg h version ac (g + 1) cstack x b hbx hc]
+    simp [aByte, hbx]; rfl
+
+theorem pairs_atom_writesR (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool)
+    (tab : List (Val × Nat)) (fuel depth cstack : Nat)
+    (hd : depth + 1 ≤ maxDepth) (hc : cstack + 1 ≤ wcfg.stack) :
+    ∀ (ps : List (Val × Val)), (∀ q ∈ ps, AtomB q.1 ∧ AtomB q.2) →
+    WritesR (ps.forM fun (kx : Val × Val) => do
+        wObject wcfg h version ac (fuel + 1) depth cstack false (some kx.1)
+        wObject wcfg h version ac (fuel + 1) depth cstack false (some kx.2))
+      tab tab (pairBytes ps)
+  | [], _ => WritesR.pure tab
+  | (k, v) :: rest, hat => by
+    obtain ⟨⟨bk, hbk, _⟩, ⟨bv, hbv, _⟩⟩ := hat (k, v) (by simp)
+    have hk := (wObject_atom_writes wcfg h version ac fuel depth cstack hd hc false (some k) bk hbk).toR tab
+    have hv := (wObject_atom_writes wcfg h version ac fuel depth cstack hd hc false (some v) bv hbv).toR tab
+    have ht := pairs_atom_writesR wcfg h version ac tab fuel depth cstack hd hc rest (fun q hq => hat q (by simp [hq]))
+    exact ((hk.seq hv).seq ht).congr (by simp [pairBytes, aByte, hbk, hbv])
+
+theorem wObject_fdict_writesR (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool)
+    (tab : List (Val × Nat)) (a : Nat) (ps : List (Val × Val)) (hg : h.get a = .frozendict ps)
+    (hat : ∀ q ∈ ps, AtomB q.1 ∧ AtomB q.2) (hv6 : 6 ≤ version) (hu : wcfg.unique (.ref a) = true)
+    (fuel depth cstack : Nat) (hd : depth + 2 ≤ maxDepth) (hc : cstack + 2 ≤ wcfg.stack) :
+    WritesR (wObject wcfg h version ac (fuel + 3) depth cstack false (some (.ref a)))
+      tab tab (fdictSpec ps).ser := by
+  refine wObject_node_writesR wcfg h version ac (fuel + 2) depth cstack a hu
+    (by simp [isInternedStr, hg]) (by omega) (by omega) tab tab _ ?_
+  rw [wComplexObject]; simp only [hg, show ¬ (version < 6) by omega, ite_false]
+  have hp := pairs_atom_writesR wcfg h version ac tab fuel (depth + 1) (cstack + 1) (by omega) (by omega) ps hat
+  have hnull := (wObject_atom_writes wcfg h version ac fuel (depth + 1) (cstack + 1) (by omega) (by omega) false none 48 rfl).toR tab
+  have hcomp : WritesR (wComplete wcfg false version (.ref a)) tab tab [] := by
+    intro st htab
+    unfold wComplete
+    have hv3 : ¬ (version < 3) := by omega
+    simp [htab, hv3, hu]
+    exact ⟨st, rfl, by simp, htab⟩
+  exact (((wByte_writes (125 + 0)).toR tab).seq (hp.seq (hnull.seq hcomp))).congr (by simp [fdictSpec])
 
 theorem wObject_backref_writesR (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool)
     (tab : List (Val × Nat)) (v : Val) (idx : Nat) (v' : Val)
@@ -1161,6 +1311,23 @@ mutual
         h.get a = .slice x y z → AtomB x → AtomB y → AtomB z → 5 ≤ version →
         wcfg.unique (.ref a) = true → refs.length < 0x7ffffffe →
         RtR wcfg cfg version ac h (.ref a) (sliceSpec x y z) p tab tab refs refs
+    | set (a : Nat) (xs : List Val) (p : Nat) (tab : List (Val × Nat)) (refs : List (Option Val)) :
+        h.get a = .set xs → (∀ x ∈ xs, AtomB x) → (∀ x v, wcfg.audit x v = .pass) →
+        (xs.length : Int) ≤ size32Max → (xs.map aByte).Pairwise (· < ·) →
+        1 ≤ cfg.hashStack → 1 ≤ cfg.eqStack →
+        wcfg.unique (.ref a) = true → refs.length < 0x7ffffffe →
+        RtR wcfg cfg version ac h (.ref a) (setSpec xs) p tab tab refs refs
+    | fset (a : Nat) (xs : List Val) (p : Nat) (tab : List (Val × Nat)) (refs : List (Option Val)) :
+        h.get a = .frozenset xs → xs ≠ [] → (∀ x ∈ xs, AtomB x) → (∀ x v, wcfg.audit x v = .pass) →
+        (xs.length : Int) ≤ size32Max → (xs.map aByte).Pairwise (· < ·) →
+        1 ≤ cfg.hashStack → 1 ≤ cfg.eqStack →
+        wcfg.unique (.ref a) = true → refs.length < 0x7ffffffe →
+        RtR wcfg cfg version ac h (.ref a) (fsetSpec xs) p tab tab refs refs
+    | fdict (a : Nat) (ps : List (Val × Val)) (p : Nat) (tab : List (Val × Nat)) (refs : List (Option Val)) :
+        h.get a = .frozendict ps → (∀ q ∈ ps, AtomB q.1 ∧ AtomB q.2) → (ps.map Prod.fst).Nodup →
+        6 ≤ version → 1 ≤ cfg.hashStack → 1 ≤ cfg.eqStack →
+        wcfg.unique (.ref a) = true → refs.length < 0x7ffffffe →
+        RtR wcfg cfg version ac h (.ref a) (fdictSpec ps) p tab tab refs refs
     | backref (v v' : Val) (idx p : Nat) (tab : List (Val × Nat)) (refs : List (Option Val)) :
         wcfg.unique v = false → tableGet tab v = some idx → idx < bit31 →
         idx < refs.length → (idx : Int) < 2 ^ 31 → refs.getD idx none = some v' →
@@ -1266,6 +1433,13 @@ mutual
     | _, _, _, _, _, _, _, .floatRefFirst _ x p _ refs _ _ _ _ => floatRefSpec_okR cfg x refs p
     | _, _, _, _, _, _, _, .strRefFirst _ s p _ refs _ _ hl hc _ _ _ _ => strRefSpec_okR cfg s hl hc refs p
     | _, _, _, _, _, _, _, .slice _ x y z p _ refs _ hx hy hz _ _ hlt => sliceSpec_okR cfg x y z hx hy hz refs hlt p
+    | _, _, _, _, _, _, _, .set _ xs p _ refs _ hat _ hn hsort hs1 he1 _ hlt => fun depth fuel st rest hd hf hs hrefs hp => by
+        have e := RSpec.ok_to_okR (setSpec_ok cfg hs1 he1 xs hat hsort hn) refs hlt depth fuel st rest hd hf hs hrefs
+        simpa [hp] using e
+    | _, _, _, _, _, _, _, .fset _ xs p _ refs _ hne hat _ hn hsort hs1 he1 _ hlt => fun depth fuel st rest hd hf hs hrefs hp => by
+        have e := RSpec.ok_to_okR (fsetSpec_ok cfg hs1 he1 xs hne hat hsort hn) refs hlt depth fuel st rest hd hf hs hrefs
+        simpa [hp] using e
+    | _, _, _, _, _, _, _, .fdict _ ps p _ refs _ hat hnd _ hs1 he1 _ hlt => fdictSpec_okR cfg ps hs1 he1 hat hnd refs hlt p
     | _, _, _, _, _, _, _, .backref _ v' idx p _ refs _ _ _ hlt h2 hget _ => fun depth fuel s rest hd hf hs hrefs hp => by
         have e := backrefSpec_okR cfg idx v' refs hlt h2 hget depth fuel s rest hd hf hs hrefs
         simpa [hp] using e
@@ -1312,6 +1486,12 @@ mutual
         simp [RSpec.wf, strRefSpec]
     | _, _, _, _, _, _, _, .slice _ x y z _ _ _ _ _ _ _ _ _ _ => by
         simp [RSpec.wf, sliceSpec]
+    | _, _, _, _, _, _, _, .set _ xs _ _ _ _ _ _ _ _ _ _ _ _ => by
+        simp [RSpec.wf, setSpec, longLE]; omega
+    | _, _, _, _, _, _, _, .fset _ xs _ _ _ _ _ _ _ _ _ _ _ _ _ => by
+        simp [RSpec.wf, fsetSpec, longLE]; omega
+    | _, _, _, _, _, _, _, .fdict _ ps _ _ _ _ _ _ _ _ _ _ _ => by
+        simp [RSpec.wf, fdictSpec, pairBytes_length]; omega
     | _, _, _, _, _, _, _, .backref _ _ _ _ _ _ _ _ _ _ _ _ _ => by simp [RSpec.wf, backrefSpec, longLE]
     | _, _, _, _, _, _, _, .tupS _ _ rs _ _ _ _ _ _ _ hl _ _ _ _ => by
         have hw := rtRL_wf wcfg cfg version ac h hl; simp [RSpec.wf, tupleSSpec]; omega
@@ -1383,6 +1563,22 @@ mutual
         simp only [sliceSpec] at hd hc hf ⊢
         obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 2 := ⟨fuel - 2, by omega⟩
         exact wObject_slice_writesR wcfg h version ac tab a x y z hg hx hy hz hv5 hu g depth cstack hd hc
+    | _, _, _, _, _, _, _, .set a xs _ tab _ hg hat hau hn hsort _ _ hu _, fuel, depth, cstack, hd, hc, hf => by
+        simp only [setSpec] at hd hc hf ⊢
+        obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 4 := ⟨fuel - 4, by omega⟩
+        refine wObject_node_writesR wcfg h version ac (g + 4) depth cstack a hu
+          (by simp [isInternedStr, hg]) (by omega) (by omega) tab tab _ ?_
+        exact set_node_writesR wcfg h version ac a xs tab hg hat hau hn hsort g (depth + 1) (cstack + 1) (by omega) (by omega)
+    | _, _, _, _, _, _, _, .fset a xs _ tab _ hg _ hat hau hn hsort _ _ hu _, fuel, depth, cstack, hd, hc, hf => by
+        simp only [fsetSpec] at hd hc hf ⊢
+        obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 4 := ⟨fuel - 4, by omega⟩
+        refine wObject_node_writesR wcfg h version ac (g + 4) depth cstack a hu
+          (by simp [isInternedStr, hg]) (by omega) (by omega) tab tab _ ?_
+        exact fset_node_writesR wcfg h version ac a xs tab hg hat hau hn hsort g (depth + 1) (cstack + 1) (by omega) (by omega)
+    | _, _, _, _, _, _, _, .fdict a ps _ tab _ hg hat _ hv6 _ _ hu _, fuel, depth, cstack, hd, hc, hf => by
+        simp only [fdictSpec] at hd hc hf ⊢
+        obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 2 := ⟨fuel - 2, by omega⟩
+        exact wObject_fdict_writesR wcfg h version ac tab a ps hg hat hv6 hu g depth cstack hd hc
     | _, _, _, _, _, _, _, .backref v v' idx _ tab _ hu hhit hidx _ _ _ hna, fuel, depth, cstack, hd, hc, _ => by
         simp only [backrefSpec] at hd hc ⊢
         exact wObject_backref_writesR wcfg h version ac tab v idx v' hv3 hu hhit hidx hna fuel depth cstack hd hc
