@@ -1328,6 +1328,27 @@ mutual
         6 ≤ version → 1 ≤ cfg.hashStack → 1 ≤ cfg.eqStack →
         wcfg.unique (.ref a) = true → refs.length < 0x7ffffffe →
         RtR wcfg cfg version ac h (.ref a) (fdictSpec ps) p tab tab refs refs
+    | code (a : Nat) (n1 n2 n3 n4 n5 n6 : Int) (v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 : Val)
+        (c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 : RSpec) (p : Nat) (tab : List (Val × Nat)) (refs : List (Option Val)) :
+        h.get a = .code ⟨n1, n2, n3, n4, n5, v0, v1, v2, v3, v4, v5, v6, v7, n6, v8, v9⟩ →
+        ac = true → cfg.allowCode = true → wcfg.unique (.ref a) = true → refs.length < 0x7ffffffe →
+        (-(2 ^ 31) ≤ n1 ∧ n1 < 2 ^ 31) → (-(2 ^ 31) ≤ n2 ∧ n2 < 2 ^ 31) → (-(2 ^ 31) ≤ n3 ∧ n3 < 2 ^ 31) →
+        (-(2 ^ 31) ≤ n4 ∧ n4 < 2 ^ 31) → (-(2 ^ 31) ≤ n5 ∧ n5 < 2 ^ 31) → (-(2 ^ 31) ≤ n6 ∧ n6 < 2 ^ 31) →
+        c0.ok cfg → c1.ok cfg → c2.ok cfg → c3.ok cfg → c4.ok cfg →
+        c5.ok cfg → c6.ok cfg → c7.ok cfg → c8.ok cfg → c9.ok cfg →
+        RtR wcfg cfg version ac h v0 c0 p tab tab refs refs →
+        RtR wcfg cfg version ac h v1 c1 p tab tab refs refs →
+        RtR wcfg cfg version ac h v2 c2 p tab tab refs refs →
+        RtR wcfg cfg version ac h v3 c3 p tab tab refs refs →
+        RtR wcfg cfg version ac h v4 c4 p tab tab refs refs →
+        RtR wcfg cfg version ac h v5 c5 p tab tab refs refs →
+        RtR wcfg cfg version ac h v6 c6 p tab tab refs refs →
+        RtR wcfg cfg version ac h v7 c7 p tab tab refs refs →
+        RtR wcfg cfg version ac h v8 c8 p tab tab refs refs →
+        RtR wcfg cfg version ac h v9 c9 p tab tab refs refs →
+        (∀ (H : Heap), cfg.newCode (H ++ layAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] H.length)
+          (codeFieldsOf n1 n2 n3 n4 n5 n6 (rootsAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] H.length)) = .ok ()) →
+        RtR wcfg cfg version ac h (.ref a) (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9) p tab tab refs refs
     | backref (v v' : Val) (idx p : Nat) (tab : List (Val × Nat)) (refs : List (Option Val)) :
         wcfg.unique v = false → tableGet tab v = some idx → idx < bit31 →
         idx < refs.length → (idx : Int) < 2 ^ 31 → refs.getD idx none = some v' →
@@ -1440,6 +1461,12 @@ mutual
         have e := RSpec.ok_to_okR (fsetSpec_ok cfg hs1 he1 xs hne hat hsort hn) refs hlt depth fuel st rest hd hf hs hrefs
         simpa [hp] using e
     | _, _, _, _, _, _, _, .fdict _ ps p _ refs _ hat hnd _ hs1 he1 _ hlt => fdictSpec_okR cfg ps hs1 he1 hat hnd refs hlt p
+    | _, _, _, _, _, _, _, .code _ n1 n2 n3 n4 n5 n6 _ _ _ _ _ _ _ _ _ _ c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 _ _ refs
+        _ _ hallow _ hlt r1 r2 r3 r4 r5 r6 o0 o1 o2 o3 o4 o5 o6 o7 o8 o9 _ _ _ _ _ _ _ _ _ _ hnc =>
+        fun depth fuel st rest hd hf hs hrefs hp => by
+          have e := RSpec.ok_to_okR (codeSpec_ok cfg hallow n1 n2 n3 n4 n5 n6 r1 r2 r3 r4 r5 r6
+            c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 o0 o1 o2 o3 o4 o5 o6 o7 o8 o9 hnc) refs hlt depth fuel st rest hd hf hs hrefs
+          simpa [hp] using e
     | _, _, _, _, _, _, _, .backref _ v' idx p _ refs _ _ _ hlt h2 hget _ => fun depth fuel s rest hd hf hs hrefs hp => by
         have e := backrefSpec_okR cfg idx v' refs hlt h2 hget depth fuel s rest hd hf hs hrefs
         simpa [hp] using e
@@ -1492,6 +1519,20 @@ mutual
         simp [RSpec.wf, fsetSpec, longLE]; omega
     | _, _, _, _, _, _, _, .fdict _ ps _ _ _ _ _ _ _ _ _ _ _ => by
         simp [RSpec.wf, fdictSpec, pairBytes_length]; omega
+    | _, _, _, _, _, _, _, .code _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 _ _ _
+        _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 _ => by
+        have h0 := rtR_wf wcfg cfg version ac h d0
+        have h1 := rtR_wf wcfg cfg version ac h d1
+        have h2 := rtR_wf wcfg cfg version ac h d2
+        have h3 := rtR_wf wcfg cfg version ac h d3
+        have h4 := rtR_wf wcfg cfg version ac h d4
+        have h5 := rtR_wf wcfg cfg version ac h d5
+        have h6 := rtR_wf wcfg cfg version ac h d6
+        have h7 := rtR_wf wcfg cfg version ac h d7
+        have h8 := rtR_wf wcfg cfg version ac h d8
+        have h9 := rtR_wf wcfg cfg version ac h d9
+        simp only [RSpec.wf, codeSpec, longLE, needSeq, sersAll, List.length_cons, List.length_append, List.length_nil] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 ⊢
+        omega
     | _, _, _, _, _, _, _, .backref _ _ _ _ _ _ _ _ _ _ _ _ _ => by simp [RSpec.wf, backrefSpec, longLE]
     | _, _, _, _, _, _, _, .tupS _ _ rs _ _ _ _ _ _ _ hl _ _ _ _ => by
         have hw := rtRL_wf wcfg cfg version ac h hl; simp [RSpec.wf, tupleSSpec]; omega
@@ -1579,6 +1620,49 @@ mutual
         simp only [fdictSpec] at hd hc hf ⊢
         obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 2 := ⟨fuel - 2, by omega⟩
         exact wObject_fdict_writesR wcfg h version ac tab a ps hg hat hv6 hu g depth cstack hd hc
+    | _, _, _, _, _, _, _, .code a n1 n2 n3 n4 n5 n6 _ _ _ _ _ _ _ _ _ _ c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 _ tab _
+        hg hac _ hu _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 _, fuel, depth, cstack, hd, hc, hf => by
+        have hs := hgtSeq_ge [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9]
+        simp only [codeSpec] at hd hc hf ⊢
+        obtain ⟨g, rfl⟩ : ∃ g, fuel = g + 2 := ⟨fuel - 2, by omega⟩
+        have w0 := rtR_writes wcfg h version ac hv3 cfg d0 g (depth + 1) (cstack + 1) (by have := hs c0 (by simp); omega) (by have := hs c0 (by simp); omega) (by have := hs c0 (by simp); omega)
+        have w1 := rtR_writes wcfg h version ac hv3 cfg d1 g (depth + 1) (cstack + 1) (by have := hs c1 (by simp); omega) (by have := hs c1 (by simp); omega) (by have := hs c1 (by simp); omega)
+        have w2 := rtR_writes wcfg h version ac hv3 cfg d2 g (depth + 1) (cstack + 1) (by have := hs c2 (by simp); omega) (by have := hs c2 (by simp); omega) (by have := hs c2 (by simp); omega)
+        have w3 := rtR_writes wcfg h version ac hv3 cfg d3 g (depth + 1) (cstack + 1) (by have := hs c3 (by simp); omega) (by have := hs c3 (by simp); omega) (by have := hs c3 (by simp); omega)
+        have w4 := rtR_writes wcfg h version ac hv3 cfg d4 g (depth + 1) (cstack + 1) (by have := hs c4 (by simp); omega) (by have := hs c4 (by simp); omega) (by have := hs c4 (by simp); omega)
+        have w5 := rtR_writes wcfg h version ac hv3 cfg d5 g (depth + 1) (cstack + 1) (by have := hs c5 (by simp); omega) (by have := hs c5 (by simp); omega) (by have := hs c5 (by simp); omega)
+        have w6 := rtR_writes wcfg h version ac hv3 cfg d6 g (depth + 1) (cstack + 1) (by have := hs c6 (by simp); omega) (by have := hs c6 (by simp); omega) (by have := hs c6 (by simp); omega)
+        have w7 := rtR_writes wcfg h version ac hv3 cfg d7 g (depth + 1) (cstack + 1) (by have := hs c7 (by simp); omega) (by have := hs c7 (by simp); omega) (by have := hs c7 (by simp); omega)
+        have w8 := rtR_writes wcfg h version ac hv3 cfg d8 g (depth + 1) (cstack + 1) (by have := hs c8 (by simp); omega) (by have := hs c8 (by simp); omega) (by have := hs c8 (by simp); omega)
+        have w9 := rtR_writes wcfg h version ac hv3 cfg d9 g (depth + 1) (cstack + 1) (by have := hs c9 (by simp); omega) (by have := hs c9 (by simp); omega) (by have := hs c9 (by simp); omega)
+        have hcomp : WritesR (wComplete wcfg false version (.ref a)) tab tab [] := by
+          intro st htab
+          unfold wComplete
+          have hv3' : ¬ (version < 3) := by omega
+          simp [htab, hv3', hu]
+          exact ⟨st, rfl, by simp, htab⟩
+        refine wObject_node_writesR wcfg h version ac (g + 2) depth cstack a hu
+          (by simp [isInternedStr, hg]) (by omega) (by omega) tab tab _ ?_
+        subst hac
+        rw [wComplexObject]; simp only [hg, Bool.not_true, Bool.false_eq_true, ite_false]
+        have k0 := w9.seq hcomp
+        have k1 := w8.seq k0
+        have k2 := ((wLong_writes n6).toR tab).seq k1
+        have k3 := w7.seq k2
+        have k4 := w6.seq k3
+        have k5 := w5.seq k4
+        have k6 := w4.seq k5
+        have k7 := w3.seq k6
+        have k8 := w2.seq k7
+        have k9 := w1.seq k8
+        have k10 := w0.seq k9
+        have k11 := ((wLong_writes n5).toR tab).seq k10
+        have k12 := ((wLong_writes n4).toR tab).seq k11
+        have k13 := ((wLong_writes n3).toR tab).seq k12
+        have k14 := ((wLong_writes n2).toR tab).seq k13
+        have k15 := ((wLong_writes n1).toR tab).seq k14
+        have k16 := ((wByte_writes (99 + 0)).toR tab).seq k15
+        exact k16.congr (by simp [List.append_assoc])
     | _, _, _, _, _, _, _, .backref v v' idx _ tab _ hu hhit hidx _ _ _ hna, fuel, depth, cstack, hd, hc, _ => by
         simp only [backrefSpec] at hd hc ⊢
         exact wObject_backref_writesR wcfg h version ac tab v idx v' hv3 hu hhit hidx hna fuel depth cstack hd hc
