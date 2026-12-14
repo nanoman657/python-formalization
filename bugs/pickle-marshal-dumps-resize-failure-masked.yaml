@@ -1,0 +1,74 @@
+id: pickle-marshal-dumps-resize-failure-masked
+title: "marshal.dumps: a later error code replaces the MemoryError of a failed output-buffer resize"
+priority: P3
+kind: wrong-exception
+module: marshal
+status: duplicate
+duplicate_of: python/cpython#156942 (closed 2026-09-18; fixed on main by gh-156944 for 3.16 only, not backported to 3.15)
+files: [Python/marshal.c]
+functions: ["w_reserve", "w_string", "w_object", "w_complex_object", "_PyMarshal_WriteObjectToString"]
+summary: |
+  When `_PyBytes_Resize` fails in `w_reserve` (marshal.c:163-166), the writer sets
+  `ptr = end = buf = NULL` (the bytes object is gone) and returns 0, but leaves `wf.error`
+  at `WFERR_OK` and the walk goes on, writing nothing. `_PyMarshal_WriteObjectToString` returns
+  `NULL` with the pending `MemoryError` only if no error code is set later (:1980-1983). Any
+  later error code, for example `WFERR_UNMARSHALLABLE` from an object marshal cannot write,
+  goes through the `switch` at :1959-1979, and `PyErr_SetString` replaces the `MemoryError`.
+  So `marshal.dumps([b'x' * N, object()])` under a memory limit raises
+  `ValueError: unmarshallable object`, while `marshal.dumps([b'x' * N])` raises `MemoryError`.
+  The walk also keeps calling Python code after the failure: the `__buffer__` method of a buffer
+  object in the list still runs. (CPython main sets an error flag in `w_reserve` and stops.)
+likelihood: |
+  Very low: it needs a memory limit hit exactly while the output buffer grows, and an
+  unmarshallable object after it. The effect is a misleading exception, not a crash.
+maybe_intended: |
+  No: the failed resize already raised the right exception, and the later error hides it.
+reproducer: |
+  import subprocess, sys
+  code = """
+  import marshal, resource
+  N = 200 * 1024 * 1024
+  def vm():
+      with open('/proc/self/statm') as f:
+          return int(f.read().split()[0]) * resource.getpagesize()
+  lim = vm() + N + N // 2
+  resource.setrlimit(resource.RLIMIT_AS, (lim, lim))
+  x = b'x' * N
+  for name, v in (('control', [x]), ('masked', [x, object()])):
+      try:
+          marshal.dumps(v)
+          print(name, 'ok')
+      except BaseException as e:
+          print(name, type(e).__name__, e)
+  """
+  r = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True, timeout=100)
+  print(r.stdout, r.stderr[-200:])
+  lines = r.stdout.splitlines()
+  if 'control MemoryError ' in lines and 'masked ValueError unmarshallable object' in lines:
+      print('REPRODUCED pickle-marshal-dumps-resize-failure-masked')
+expected: MemoryError for both lists (the second one fails the same resize first).
+promised_by: |
+  Invariant: an allocation failure is reported as MemoryError and not replaced by an unrelated
+  error (Python/marshal.c:163-166 sets up the failure; :1980-1983 returns it).
+cause: |
+  Python/marshal.c:163-166 (`w_reserve` clears ptr/end/buf and returns 0 without setting
+  `p->error`), so the walk continues (:462-497 only stops on `p->error`); a later
+  `p->error = WFERR_UNMARSHALLABLE` is turned into an exception at :1959-1979, after
+  `Py_XDECREF(wf.str)` and before any check of the pending exception.
+possible_fix: |
+  Set an error flag in `w_reserve` when the resize fails, as the fix on main does, so `w_object`
+  stops and the `MemoryError` is the one returned.
+reproduces:
+  python3 (3.15.2): REPRODUCED (built from the 3.15.2 release tarball in this environment)
+  main: not run here (no main interpreter in this environment); python/cpython#156942 is closed and fixed on main by gh-156944 for 3.16 only.
+duplicates:
+  issues: ["python/cpython#156942 (closed 2026-09-18): the same masking; fixed on main by gh-156944 for 3.16 only, not backported. Status as given in the task brief; the issue itself could not be read here."]
+  queries: ["gh api repos/python/cpython/issues/156942: refused, GitHub access to python/cpython is not enabled for this session (only git reads are served), so the issue was not read",
+            "gh api search/issues repo:python/cpython marshal dumps MemoryError resize: refused the same way",
+            "gh api search/issues repo:python/cpython w_reserve marshal: refused the same way",
+            "gh api search/issues repo:python/cpython marshal.dumps MemoryError masked unmarshallable: refused the same way",
+            "related, different cause: #151895 (allocation failure), listed in bugs/pickle-marshal-dumps-set-depth-reset.yaml"]
+  bugforge: "not checked; the list is only in the maintainers' vendor/ directory, not in git or in this environment"
+lean:
+  property: PyLean.Pickle.Marshal.Wf.ResizeRefusedRaisesMemoryError
+  theorem: PyLean.Pickle.Marshal.Wf.resizeRefusedRaisesMemoryError_refuted

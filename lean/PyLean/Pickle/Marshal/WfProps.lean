@@ -1,4 +1,5 @@
 import PyLean.Pickle.Marshal.WriteWf
+import PyLean.Pickle.Marshal.RefProps
 
 /-!
 Properties of the `WFILE`-mirroring writer of `WriteWf.lean`: the buffer steps of `w_reserve`, `w_byte` and
@@ -262,5 +263,12 @@ theorem resizeRefusedRaisesMemoryError_refuted : ¬ ResizeRefusedRaisesMemoryErr
     decide +kernel
   rw [h2] at h
   cases h
+
+/-- **`w_reserve` and the writers that call it.** The arithmetic of `w_reserve` (`WReserve`: the new size, the
+`PY_SSIZE_T_MAX` overflow, `WFERR_NOMEMORY` as `MemoryError`) together with the buffer steps `w_byte` and
+`w_string` take through it, including the refused `_PyBytes_Resize` (`WfBufferSteps`). -/
+def WfReserveRow : Prop := WReserve ∧ WfBufferSteps
+
+theorem wfReserveRow_proven : WfReserveRow := ⟨wReserve_proven, wfBufferSteps_proven⟩
 
 end PyLean.Pickle.Marshal.Wf
