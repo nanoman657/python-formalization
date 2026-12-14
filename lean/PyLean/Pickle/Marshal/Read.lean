@@ -114,28 +114,6 @@ inductive LoadEv where
   | load
   deriving Repr, DecidableEq, Inhabited
 
-/-- The read-only part of a load: `rf.allow_code`, the abstract code constructor and the audit hook. -/
-structure Cfg where
-  allowCode : Bool
-  /-- `_PyCode_Validate(&con)` then `_PyCode_New(&con)` (marshal.c:1641-1664). -/
-  newCode : Heap → CodeFields → Py Unit
-  /-- Allocation is abstract: `PyTuple_New(n)` and `PyList_New(n)` raise `MemoryError` (no
-  message, `PyErr_NoMemory`) when `n` exceeds this, and succeed otherwise. Where CPython's
-  real limit lies depends on the machine, so properties quantify over it. -/
-  maxSlots : Nat
-  /-- C stack room, in frames, for the nested hash calls of `PyObject_Hash` on a tuple, a frozendict
-  or a slice (`tuplehash` and `frozendict_hash` call `_Py_EnterRecursiveCall`, Objects/tupleobject.c:387,
-  Objects/dictobject.c:8418). A chain of tuples that refer to each other through `TYPE_REF`s is as
-  deep as the data makes it, so on CPython the hash of a long chain raises `RecursionError`
-  (`Stack overflow ... while hashing a tuple`) once the stack is used up: about 130,000 tuples on
-  an 8 MB stack. The room depends on the machine, so properties quantify over it. -/
-  hashStack : Nat
-  /-- The same for the nested `PyObject_RichCompare` calls of an equality test of loaded keys
-  (`RecursionError`, `Stack overflow ... in comparison`; about 100,000 on an 8 MB stack). -/
-  eqStack : Nat
-  /-- The audit hook on `LoadEv`: it returns or raises. No hook is installed by default. -/
-  audit : LoadEv → Py Unit := fun _ => .ok ()
-
 structure RSt where
   /-- The buffer, `rf.ptr` to `rf.end`. -/
   data : List Nat
@@ -147,6 +125,11 @@ structure RSt where
   /-- `rf.readable` is set (a file, `marshal.load`). A short `r_string` read then reports
   `EOF read where not expected` (marshal.c:926-927), not `marshal data too short` (:873-874). -/
   readable : Bool := false
+  /-- The tuples and frozendicts whose hash is cached: `ob_hash` of a tuple
+  (Objects/tupleobject.c:375-378) and `ma_hash` of a frozendict (Objects/dictobject.c:8406-8409)
+  are stored once a hash call succeeds, and a later `PyObject_Hash` returns them before the
+  recursion guard. -/
+  hashed : List Nat := []
   deriving Repr, Inhabited
 
 abbrev RM := StateT RSt (Except PyExc)
@@ -314,33 +297,53 @@ def typeName (h : Heap) : Val → String
 
 def unhashable (h : Heap) (v : Val) : PyExc := .typeError s!"unhashable type: '{typeName h v}'"
 
-/-- Whether `PyObject_Hash(v)` succeeds. `path` holds the tuples and frozendicts being
-hashed: their hash functions guard the descent with `_Py_EnterRecursiveCall`
-(Objects/tupleobject.c:387, Objects/dictobject.c:8418), so a cycle through them exhausts the
-stack and raises `RecursionError`. Frozenset hashes reuse the stored element hashes
-(no descent), frozendict keys likewise (only values are hashed), and slices hash
-start, stop and step in order (Objects/sliceobject.c:651-672). -/
-def hashCk (h : Heap) : Nat → List Nat → Val → Py Unit
-  | 0, _, _ => .error (.named "RecursionError" "~Stack overflow while hashing")
-  | fuel + 1, path, v =>
+/-- Whether `PyObject_Hash(v)` succeeds, and the cache afterwards. `hc` is the set of tuples and
+frozendicts whose hash is already stored (`RSt.hashed`): `tuple_hash` and `frozendict_hash` return
+the stored hash before anything else (Objects/tupleobject.c:375-378, Objects/dictobject.c:8406-8409),
+so a cached object costs no stack and cannot overflow it. Otherwise they guard the descent with
+`_Py_EnterRecursiveCall` (Objects/tupleobject.c:387, Objects/dictobject.c:8418), so a cycle
+through them exhausts the stack and raises `RecursionError`; `fuel` is the stack room left, in
+frames (`Cfg.hashStack`), and `path` holds the tuples and frozendicts being hashed. The hash is
+stored only when every item hashed (tupleobject.c:405-411, dictobject.c:8419-8444).
+Frozenset hashes reuse the stored element hashes (no descent), frozendict keys likewise (only
+values are hashed). A slice hashes start, stop and step in order and has NO recursion guard
+(Objects/sliceobject.c:651-672): its frames use the same stack room, but nothing refuses at the
+end, so on a chain of slices CPython overflows the C stack, the exception `segfault`. -/
+def hashCk (h : Heap) : List Nat → Nat → List Nat → Val → Py (List Nat)
+  | hc, fuel, path, v =>
     match v with
     | .ref a =>
       match h.get a with
       | .list _ | .dict _ | .set _ | .bytearray _ => .error (unhashable h v)
       | .tuple items =>
-        if a ∈ path then .error (.named "RecursionError" "~Stack overflow while hashing a tuple")
-        else items.forM fun
-          | none => .error (segfault "tuplehash: NULL item")
-          | some x => hashCk h fuel (a :: path) x
+        if a ∈ hc then .ok hc
+        else if a ∈ path then .error (.named "RecursionError" "~Stack overflow while hashing a tuple")
+        else match fuel with
+          | 0 => .error (.named "RecursionError" "~Stack overflow while hashing a tuple")
+          | fuel + 1 => do
+            let hc' ← items.foldlM (fun hc x =>
+              match x with
+              | none => .error (segfault "tuplehash: NULL item")
+              | some x => hashCk h hc fuel (a :: path) x) hc
+            return a :: hc'
       | .frozendict kvs =>
-        if a ∈ path then .error (.named "RecursionError" "~Stack overflow while hashing a frozendict")
-        else kvs.forM fun (_, x) => hashCk h fuel (a :: path) x
-      | .slice s t u => do
-        hashCk h fuel path s
-        hashCk h fuel path t
-        hashCk h fuel path u
-      | _ => .ok ()
-    | _ => .ok ()
+        if a ∈ hc then .ok hc
+        else if a ∈ path then .error (.named "RecursionError" "~Stack overflow while hashing a frozendict")
+        else match fuel with
+          | 0 => .error (.named "RecursionError" "~Stack overflow while hashing a frozendict")
+          | fuel + 1 => do
+            let hc' ← kvs.foldlM (fun hc (_, x) => hashCk h hc fuel (a :: path) x) hc
+            return a :: hc'
+      | .slice s t u =>
+        match fuel with
+        | 0 => .error (segfault "slice_hash: C stack overflow")
+        | fuel + 1 => do
+          let hc ← hashCk h hc fuel path s
+          let hc ← hashCk h hc fuel path t
+          hashCk h hc fuel path u
+      | _ => .ok hc
+    | _ => .ok hc
+termination_by structural _ fuel => fuel
 
 /-- A numeric view: `bool`, `int`, `float` and `complex` compare by value across types. -/
 inductive Num where
@@ -428,30 +431,69 @@ where
       if ← pyEq h fuel x y then eqSlots h fuel rest else pure false
     | _ :: _ => .error (segfault "tuple_richcompare: NULL item")
 
+/-- The key comparison of a dict or set lookup (`_Py_dict_lookup`, Objects/dictobject.c, `set_lookkey`,
+Objects/setobject.c): a stored key that is the same object is found at once, and otherwise
+`PyObject_RichCompare` runs only on an entry whose stored hash equals the hash of the key looked
+up. `hv` is `Cfg.hashVal` of the heap. -/
+def keyEq (hv : Val → Nat) (h : Heap) (es : Nat) (k' k : Val) : Py Bool :=
+  if k' = k then .ok true
+  else if hv k' = hv k then pyEq h es k' k else .ok false
+
 /-- `PyDict_SetItem(d, key, val)` for a dict being loaded: hash, then replace the value of
-an equal key (keeping the old key) or append. A hash `TypeError` is reworded by
-`dict_unhashable_type` (Objects/dictobject.c:2441-2459); other exceptions pass. -/
-def dictSetItem (h : Heap) (hs es : Nat) (kvs : List (Val × Val)) (k v : Val) :
-    Py (List (Val × Val)) := do
-  match hashCk h hs [] k with
+an equal key (keeping the old key) or append, comparing only keys with the same hash. A hash
+`TypeError` is reworded by `dict_unhashable_type` (Objects/dictobject.c:2441-2459); other
+exceptions pass. The result also carries the hash cache `hc` after the hash. -/
+def dictSetItem (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat)
+    (kvs : List (Val × Val)) (k v : Val) : Py (List (Val × Val) × List Nat) := do
+  match hashCk h hc hs [] k with
   | .error (.typeError m) => .error (.typeError s!"cannot use '{typeName h k}' as a dict key ({m})")
   | .error e => .error e
-  | .ok () =>
+  | .ok hc' =>
     let rec go : List (Val × Val) → Py (List (Val × Val))
       | [] => .ok [(k, v)]
       | (k', v') :: rest => do
-        if ← pyEq h es k' k then .ok ((k', v) :: rest)
+        if ← keyEq hv h es k' k then .ok ((k', v) :: rest)
         else return (k', v') :: (← go rest)
-    go kvs
+    return (← go kvs, hc')
 
-/-- `PySet_Add(s, key)`: hash, then add unless an equal element is present. The hash
-`TypeError` is reworded by `set_unhashable_type` (Objects/setobject.c:346-358). -/
-def setAdd (h : Heap) (hs es : Nat) (xs : List Val) (k : Val) : Py (List Val) := do
-  match hashCk h hs [] k with
+/-- `PySet_Add(s, key)`: hash, then add unless an equal element with the same hash is present.
+The hash `TypeError` is reworded by `set_unhashable_type` (Objects/setobject.c:346-358). -/
+def setAdd (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat) (xs : List Val) (k : Val) :
+    Py (List Val × List Nat) := do
+  match hashCk h hc hs [] k with
   | .error (.typeError m) => .error (.typeError s!"cannot use '{typeName h k}' as a set element ({m})")
   | .error e => .error e
-  | .ok () =>
-    if ← xs.anyM fun x => pyEq h es x k then .ok xs else .ok (xs ++ [k])
+  | .ok hc' =>
+    if ← xs.anyM fun x => keyEq hv h es x k then .ok (xs, hc') else .ok (xs ++ [k], hc')
+
+/-- The read-only part of a load: `rf.allow_code`, the abstract code constructor and the audit hook. -/
+structure Cfg where
+  allowCode : Bool
+  /-- `_PyCode_Validate(&con)` then `_PyCode_New(&con)` (marshal.c:1641-1664). -/
+  newCode : Heap → CodeFields → Py Unit
+  /-- Allocation is abstract: `PyTuple_New(n)` and `PyList_New(n)` raise `MemoryError` (no
+  message, `PyErr_NoMemory`) when `n` exceeds this, and succeed otherwise. Where CPython's
+  real limit lies depends on the machine, so properties quantify over it. -/
+  maxSlots : Nat
+  /-- C stack room, in frames, for the nested hash calls of `PyObject_Hash` on a tuple, a frozendict
+  or a slice (`tuplehash` and `frozendict_hash` call `_Py_EnterRecursiveCall`, Objects/tupleobject.c:387,
+  Objects/dictobject.c:8418). A chain of tuples that refer to each other through `TYPE_REF`s is as
+  deep as the data makes it, so on CPython the hash of a long chain raises `RecursionError`
+  (`Stack overflow ... while hashing a tuple`) once the stack is used up: about 130,000 tuples on
+  an 8 MB stack. The room depends on the machine, so properties quantify over it. -/
+  hashStack : Nat
+  /-- The same for the nested `PyObject_RichCompare` calls of an equality test of loaded keys
+  (`RecursionError`, `Stack overflow ... in comparison`; about 100,000 on an 8 MB stack). -/
+  eqStack : Nat
+  /-- The audit hook on `LoadEv`: it returns or raises. No hook is installed by default. -/
+  audit : LoadEv → Py Unit := fun _ => .ok ()
+  /-- `PyObject_Hash` of a loaded value that hashes, as a number: the string hashes are
+  randomized per process, so the values are abstract. `hash_congr` is the contract of the
+  builtin types: objects that compare equal have equal hashes (so `1`, `True` and `1.0`, and
+  equal tuples, collide). Dict and set lookups compare only keys with equal hashes (`keyEq`). -/
+  hashVal : Heap → Val → Nat := fun _ _ => 0
+  hash_congr : ∀ (h : Heap) (fuel : Nat) (a b : Val), pyEq h fuel a b = .ok true → hashVal h a = hashVal h b := by
+    intros; rfl
 
 /-! ## `r_object` -/
 
@@ -678,8 +720,9 @@ def dictLoop (cfg : Cfg) : Nat → Nat → Nat → RM Unit
     let some val ← rObject cfg fuel depth | pure ()
     let s ← get
     let .dict kvs := s.heap.get a | pure ()
-    let kvs ← liftPy (dictSetItem s.heap cfg.hashStack cfg.eqStack kvs key val)
+    let (kvs, hc) ← liftPy (dictSetItem s.heap s.hashed (cfg.hashVal s.heap) cfg.hashStack cfg.eqStack kvs key val)
     setObj a (.dict kvs)
+    modify fun s => { s with hashed := hc }
     dictLoop cfg fuel depth a
 termination_by structural fuel _ _ => fuel
 
@@ -692,10 +735,11 @@ def setLoop (cfg : Cfg) : Nat → Nat → Nat → Nat → RM Unit
       | throw (.typeError "NULL object in marshal data for set")
     let s ← get
     let xs := match s.heap.get a with | .set xs | .frozenset xs => xs | _ => []
-    let xs ← liftPy (setAdd s.heap cfg.hashStack cfg.eqStack xs x)
+    let (xs, hc) ← liftPy (setAdd s.heap s.hashed (cfg.hashVal s.heap) cfg.hashStack cfg.eqStack xs x)
     match s.heap.get a with
     | .set _ => setObj a (.set xs)
     | _ => setObj a (.frozenset xs)
+    modify fun s => { s with hashed := hc }
     setLoop cfg fuel depth a k
 termination_by structural fuel _ _ _ => fuel
 
