@@ -56,7 +56,7 @@ def SharedListsRoundTrip : Prop :=
     wcfg.unique (.ref 0) = true → 3 ≤ wcfg.stack → as.length < 0x7fffffff → as.length ≤ cfg.maxSlots →
     dumpsCore wcfg h (.ref 0) version ac =
         .ok ((91 % 256 :: longLE as.length) ++ encG (fun a => 219 :: (longLE (vss a).length ++ (vss a).map aByte)) as []) ∧
-      loads cfg ((91 % 256 :: longLE as.length) ++ encG (fun a => 219 :: (longLE (vss a).length ++ (vss a).map aByte)) as []) =
+      loadsCore cfg ((91 % 256 :: longLE as.length) ++ encG (fun a => 219 :: (longLE (vss a).length ++ (vss a).map aByte)) as []) =
         .ok (.ref 0, [.list (slotsOf as [])] ++ poolObjsG (fun a => Obj.list ((vss a).map some)) (finalP as [])) ∧
       (∀ (i j a b : Nat), as[i]? = some a → as[j]? = some b →
         ((slotsOf as [])[i]? = (slotsOf as [])[j]? ↔ a = b)) ∧

@@ -477,7 +477,7 @@ theorem roundtrip_set_atoms (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (xs :
     (version : Int) (ac : Bool) (hx : h.get a = .set xs) (hat : ∀ x ∈ xs, AtomB x) (hnd : xs.Nodup)
     (hno : ∀ x ∈ xs, wcfg.audit x version = .pass) (hn : (xs.length : Int) ≤ size32Max)
     (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) (hst : 2 ≤ wcfg.stack) :
-    ∃ D ys, ys.Perm xs ∧ dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.set ys]) := by
+    ∃ D ys, ys.Perm xs ∧ dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.set ys]) := by
   obtain ⟨f, hf, hd⟩ := dumps_set_atoms wcfg h a xs version ac hx (fun x hx' => atomB_isSome x (hat x hx')) hno hn hst
   obtain ⟨hperm, hbytes⟩ := sortedElems xs
   rw [hbytes, ← hperm.length_eq] at hd
@@ -500,7 +500,7 @@ theorem roundtrip_frozenset_atoms (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat)
     (version : Int) (ac : Bool) (hx : h.get a = .frozenset xs) (hat : ∀ x ∈ xs, AtomB x) (hnd : xs.Nodup)
     (hno : ∀ x ∈ xs, wcfg.audit x version = .pass) (hn : (xs.length : Int) ≤ size32Max)
     (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) (hst : 2 ≤ wcfg.stack) :
-    ∃ D ys, ys.Perm xs ∧ dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.frozenset ys]) := by
+    ∃ D ys, ys.Perm xs ∧ dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.frozenset ys]) := by
   obtain ⟨f, hf, hd⟩ := dumps_frozenset_atoms wcfg h a xs version ac hx (fun x hx' => atomB_isSome x (hat x hx')) hno hn hst
   obtain ⟨hperm, hbytes⟩ := sortedElems xs
   rw [hbytes, ← hperm.length_eq] at hd
@@ -564,11 +564,11 @@ def ReaderSets : Prop :=
   (∀ (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (xs : List Val) (version : Int) (ac : Bool),
     h.get a = .set xs → (∀ x ∈ xs, AtomB x) → xs.Nodup → (∀ x ∈ xs, wcfg.audit x version = .pass) →
     (xs.length : Int) ≤ size32Max → 1 ≤ cfg.hashStack → 1 ≤ cfg.eqStack → 2 ≤ wcfg.stack →
-    ∃ D ys, ys.Perm xs ∧ dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.set ys])) ∧
+    ∃ D ys, ys.Perm xs ∧ dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.set ys])) ∧
   (∀ (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (xs : List Val) (version : Int) (ac : Bool),
     h.get a = .frozenset xs → (∀ x ∈ xs, AtomB x) → xs.Nodup → (∀ x ∈ xs, wcfg.audit x version = .pass) →
     (xs.length : Int) ≤ size32Max → 1 ≤ cfg.hashStack → 1 ≤ cfg.eqStack → 2 ≤ wcfg.stack →
-    ∃ D ys, ys.Perm xs ∧ dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.frozenset ys]))
+    ∃ D ys, ys.Perm xs ∧ dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.frozenset ys]))
 
 theorem readerSets_proven : ReaderSets :=
   ⟨fun cfg fuel depth hd c fl hc ys hs1 he1 hat hnd hl hf s rest hs =>

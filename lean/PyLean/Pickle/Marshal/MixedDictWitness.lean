@@ -93,7 +93,7 @@ dict back, with the `str`, the int, the bytes, the tuple key and its two leaf it
 theorem mixedDict_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool) (hu : WGood wcfg) (hst : 4 ≤ wcfg.stack) (hmax : 5 ≤ cfg.maxSlots)
     (hs1 : 2 ≤ cfg.hashStack) (he1 : 2 ≤ cfg.eqStack) :
     dumpsCore wcfg wHeapM (.ref 0) 4 ac = .ok [123, 78, 70, 122, 2, 97, 98, 78, 105, 160, 134, 1, 0, 46, 115, 2, 0, 0, 0, 120, 121, 84, 84, 83, 41, 5, 78, 84, 105, 161, 134, 1, 0, 122, 2, 99, 100, 103, 0, 0, 0, 0, 0, 0, 224, 63, 78, 48] ∧
-    loads cfg [123, 78, 70, 122, 2, 97, 98, 78, 105, 160, 134, 1, 0, 46, 115, 2, 0, 0, 0, 120, 121, 84, 84, 83, 41, 5, 78, 84, 105, 161, 134, 1, 0, 122, 2, 99, 100, 103, 0, 0, 0, 0, 0, 0, 224, 63, 78, 48] = .ok (.ref 0, wHeapM) := by
+    loadsCore cfg [123, 78, 70, 122, 2, 97, 98, 78, 105, 160, 134, 1, 0, 46, 115, 2, 0, 0, 0, 120, 121, 84, 84, 83, 41, 5, 78, 84, 105, 161, 134, 1, 0, 122, 2, 99, 100, 103, 0, 0, 0, 0, 0, 0, 224, 63, 78, 48] = .ok (.ref 0, wHeapM) := by
   have h := nestedRoundTrips_proven.2 wcfg cfg wHeapM 4 ac _ _ hu (wRtM cfg ac hmax hs1 he1)
     (by simpa [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, strSpec, intSpec, bytesSpec, tupleSSpec, rootsAll, layAll, needSeq, objSpec, tiSpec, floatSpec] using hst)
     (by simp [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, strSpec, intSpec, bytesSpec, tupleSSpec, rootsAll, layAll, needSeq, objSpec, tiSpec, floatSpec, maxDepth])
@@ -143,7 +143,7 @@ the int, `T`, `0`) is written by the model and read back to the same heap. -/
 theorem floatKey_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool) (hu : WGood wcfg) (hst : 3 ≤ wcfg.stack)
     (hs1 : 2 ≤ cfg.hashStack) (he1 : 2 ≤ cfg.eqStack) :
     dumpsCore wcfg wHeapF (.ref 0) 4 ac = .ok [123, 103, 0, 0, 0, 0, 0, 0, 224, 63, 78, 105, 160, 134, 1, 0, 84, 48] ∧
-    loads cfg [123, 103, 0, 0, 0, 0, 0, 0, 224, 63, 78, 105, 160, 134, 1, 0, 84, 48] = .ok (.ref 0, wHeapF) :=
+    loadsCore cfg [123, 103, 0, 0, 0, 0, 0, 0, 224, 63, 78, 105, 160, 134, 1, 0, 84, 48] = .ok (.ref 0, wHeapF) :=
   (nestedRoundTrips_proven.2 wcfg cfg wHeapF 4 ac _ _ hu (wRtF cfg ac hs1 he1)
     (by simpa [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, floatSpec, intSpec] using hst)
     (by simp [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, floatSpec, intSpec, maxDepth])).imp id (fun h => h.1) |> fun h => ⟨h.1, h.2⟩
@@ -232,7 +232,7 @@ by the model and read back to the same heap. -/
 theorem nestedTupDict_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool) (hu : WGood wcfg) (hst : 5 ≤ wcfg.stack)
     (hmax : 2 ≤ cfg.maxSlots) (hs1 : 3 ≤ cfg.hashStack) (he1 : 3 ≤ cfg.eqStack) :
     dumpsCore wcfg wHeapNT (.ref 0) 4 ac = .ok [123, 41, 2, 41, 2, 78, 105, 161, 134, 1, 0, 84, 70, 41, 2, 41, 2, 78, 105, 162, 134, 1, 0, 84, 78, 48] ∧
-    loads cfg [123, 41, 2, 41, 2, 78, 105, 161, 134, 1, 0, 84, 70, 41, 2, 41, 2, 78, 105, 162, 134, 1, 0, 84, 78, 48] = .ok (.ref 0, wHeapNT) := by
+    loadsCore cfg [123, 41, 2, 41, 2, 78, 105, 161, 134, 1, 0, 84, 70, 41, 2, 41, 2, 78, 105, 162, 134, 1, 0, 84, 78, 48] = .ok (.ref 0, wHeapNT) := by
   have h := nestedRoundTrips_proven.2 wcfg cfg wHeapNT 4 ac _ _ hu (wRtNT cfg ac hmax hs1 he1)
     (by simpa [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, intSpec, tupleSSpec, rootsAll, layAll, needSeq, objSpec, tiSpec] using hst)
     (by simp [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, intSpec, tupleSSpec, rootsAll, layAll, needSeq, objSpec, tiSpec, maxDepth])
@@ -349,7 +349,7 @@ theorem edgeTupDict_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool) (hu : WGood wc
     (hmax : 2 ≤ cfg.maxSlots) (hs1 : 3 ≤ cfg.hashStack) (he1 : 3 ≤ cfg.eqStack) :
     dumpsCore wcfg wHeapEdge (.ref 0) 2 ac =
       .ok [123, 40, 0, 0, 0, 0, 78, 40, 2, 0, 0, 0, 40, 0, 0, 0, 0, 105, 161, 134, 1, 0, 84, 40, 2, 0, 0, 0, 84, 105, 161, 134, 1, 0, 70, 40, 2, 0, 0, 0, 105, 1, 0, 0, 0, 105, 162, 134, 1, 0, 78, 48] ∧
-    loads cfg [123, 40, 0, 0, 0, 0, 78, 40, 2, 0, 0, 0, 40, 0, 0, 0, 0, 105, 161, 134, 1, 0, 84, 40, 2, 0, 0, 0, 84, 105, 161, 134, 1, 0, 70, 40, 2, 0, 0, 0, 105, 1, 0, 0, 0, 105, 162, 134, 1, 0, 78, 48] =
+    loadsCore cfg [123, 40, 0, 0, 0, 0, 78, 40, 2, 0, 0, 0, 40, 0, 0, 0, 0, 105, 161, 134, 1, 0, 84, 40, 2, 0, 0, 0, 84, 105, 161, 134, 1, 0, 70, 40, 2, 0, 0, 0, 105, 1, 0, 0, 0, 105, 162, 134, 1, 0, 78, 48] =
       .ok (.ref 0, wHeapEdge) := by
   have h := nestedRoundTrips_proven.2 wcfg cfg wHeapEdge 2 ac _ _ hu (wRtEdge cfg ac hmax hs1 he1)
     (by simpa [dictMSpec, hgtSeq, interleaveM, keySpec, atomSpec, intSpec, tupleLSpec, emptyTupleSpec, rootsAll, layAll, needSeq, objSpec, tiSpec] using hst)

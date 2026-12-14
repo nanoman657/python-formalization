@@ -101,7 +101,7 @@ documentation's warning that marshal "is not intended to be secure against erron
 maliciously constructed data" (Doc/library/marshal.rst) is about trust, and CPython treats
 crashes on bad input as bugs. Source: invariant (no crash). -/
 def MarshalLoadsNoCrash : Prop :=
-  ∀ (cfg : Cfg) (data : List Nat) (msg : String), loads cfg data ≠ .error (segfault msg)
+  ∀ (cfg : Cfg) (data : List Nat) (msg : String), loadsCore cfg data ≠ .error (segfault msg)
 
 /-- Refuted by `crashData`, with code disallowed and an allocation cap of one slot (any cap of
 at least one gives the same run). -/

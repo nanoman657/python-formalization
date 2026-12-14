@@ -550,10 +550,10 @@ theorem reader_rg (cfg : Cfg) (hNew : ∀ h c, cfg.newCode h c ≠ .error .model
       nf_r
 
 theorem readObject_rg (cfg : Cfg) (hNew : ∀ h c, cfg.newCode h c ≠ .error .modelFuel) (hS : StrtodFuel)
-    (hU : Utf8Fuel) (r N : Nat) (hN : 3 * r + 1 ≤ N) : RG r (readObject cfg N) := by
+    (hU : Utf8Fuel) (r N : Nat) (hN : 3 * r + 1 ≤ N) : RG r (readObjectCore cfg N) := by
   have ih1 : ∀ depth r', 3 * r' + 1 ≤ N → RG r' (rObject cfg N depth) ∧ RAdvAt r' (rObject cfg N depth) :=
     (reader_rg cfg hNew hS hU N).1
-  unfold readObject
+  unfold readObjectCore
   refine RG.bnd (ih1 _ _ hN).1 ?_
   intro x
   nf_r
@@ -563,11 +563,11 @@ code constructor does not produce `modelFuel` (`hNew`: it models a CPython funct
 ends `marshal.loads` in `modelFuel`, if the Binary64 `strtod` model (`StrtodFuel`, open) and the UTF-8 decoder
 (`Utf8Fuel`) do not either. -/
 theorem loads_noFuel (cfg : Cfg) (hNew : ∀ h c, cfg.newCode h c ≠ .error .modelFuel) (hS : StrtodFuel)
-    (hU : Utf8Fuel) (data : List Nat) : loads cfg data ≠ .error .modelFuel := by
+    (hU : Utf8Fuel) (data : List Nat) : loadsCore cfg data ≠ .error .modelFuel := by
   have hg := readObject_rg cfg hNew hS hU data.length (loadsFuel data) (by unfold loadsFuel; omega)
-  unfold loads
+  unfold loadsCore
   intro hh
-  generalize hrun : (readObject cfg (loadsFuel data)).run { data } = x at hh
+  generalize hrun : (readObjectCore cfg (loadsFuel data)).run { data } = x at hh
   have hd := (hg { data } (by simp [remB]))
   cases x with
   | ok p => cases hh

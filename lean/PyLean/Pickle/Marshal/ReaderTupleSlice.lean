@@ -214,7 +214,7 @@ theorem roundtrip_tuple_large (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (vs
     (hx : h.get a = .tuple (vs.map some)) (hat : ∀ v ∈ vs, ∃ b, atomByte (some v) = some b ∧ b ≠ 48)
     (h1 : 1 ≤ vs.length) (h3 : vs.length ≤ cfg.maxSlots) (hl : (vs.length : Int) ≤ size32Max) (version : Int)
     (hna : ¬ (4 ≤ version ∧ vs.length < 256)) (ac : Bool) (hst : 2 ≤ wcfg.stack) :
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.tuple (vs.map some)]) := by
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.tuple (vs.map some)]) := by
   have hat' : ∀ x ∈ vs.map some, (atomByte x).isSome := by
     intro x hx'
     obtain ⟨v, hv', rfl⟩ := List.mem_map.mp hx'
@@ -240,7 +240,7 @@ theorem roundtrip_tuple_large (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (vs
 
 theorem roundtrip_tuple_empty (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (hx : h.get a = .tuple [])
     (version : Int) (ac : Bool) (hst : 2 ≤ wcfg.stack) :
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.emptyTuple, []) := by
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.emptyTuple, []) := by
   have hn : (([] : List (Option Val)).length : Int) ≤ size32Max := by simp [size32Max]
   obtain ⟨f, hf, hd⟩ := dumps_tuple_atoms wcfg h a [] hx (by simp) hn version ac hst
   refine ⟨_, hd, ?_⟩
@@ -359,7 +359,7 @@ theorem rObject_slice (cfg : Cfg) (fuel depth : Nat) (hd : depth + 2 ≤ maxDept
 theorem roundtrip_slice_atoms (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (x y z : Val)
     (hx : h.get a = .slice x y z) (hax : AtomB x) (hay : AtomB y) (haz : AtomB z) (version : Int) (hv : 5 ≤ version)
     (ac : Bool) (hst : 2 ≤ wcfg.stack) :
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.slice x y z]) := by
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.slice x y z]) := by
   obtain ⟨bx, hbx, hnx⟩ := hax
   obtain ⟨by', hby, hny⟩ := hay
   obtain ⟨bz, hbz, hnz⟩ := haz
@@ -414,13 +414,13 @@ def ReaderTupleSlice : Prop :=
     (∀ v ∈ vs, ∃ b, atomByte (some v) = some b ∧ b ≠ 48) → 1 ≤ vs.length → vs.length ≤ cfg.maxSlots →
     (vs.length : Int) ≤ size32Max → ∀ (version : Int), ¬ (4 ≤ version ∧ vs.length < 256) → ∀ (ac : Bool),
     2 ≤ wcfg.stack →
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.tuple (vs.map some)])) ∧
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.tuple (vs.map some)])) ∧
   (∀ (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat), h.get a = .tuple [] → ∀ (version : Int) (ac : Bool),
     2 ≤ wcfg.stack →
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.emptyTuple, [])) ∧
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.emptyTuple, [])) ∧
   (∀ (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (x y z : Val), h.get a = .slice x y z →
     AtomB x → AtomB y → AtomB z → ∀ (version : Int), 5 ≤ version → ∀ (ac : Bool), 2 ≤ wcfg.stack →
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.slice x y z]))
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.slice x y z]))
 
 theorem readerTupleSlice_proven : ReaderTupleSlice :=
   ⟨fun cfg fuel depth hd c fl hc vs hat h1 h3 hl hf s rest hs =>

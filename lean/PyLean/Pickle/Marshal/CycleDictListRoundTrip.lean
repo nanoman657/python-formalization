@@ -88,7 +88,7 @@ theorem cycLD_loop (cfg : Cfg) (g depth : Nat) (hd : depth + 2 ≤ maxDepth) (hm
 
 theorem cycLD_reads (cfg : Cfg) (k : Val) (hk : AtomB k) (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack)
     (hm : 1 ≤ cfg.maxSlots) :
-    loads cfg (251 :: (aByte k :: (219 :: (longLE 1 ++ (114 :: (longLE 0 ++ [48])))))) =
+    loadsCore cfg (251 :: (aByte k :: (219 :: (longLE 1 ++ (114 :: (longLE 0 ++ [48])))))) =
       .ok (.ref 0, [.dict [(k, .ref 1)], .list [some (.ref 0)]]) := by
   generalize hD : (251 :: (aByte k :: (219 :: (longLE 1 ++ (114 :: (longLE 0 ++ [48])))))) = D
   have hlen : D.length = 13 := by rw [← hD]; simp [longLE]
@@ -163,7 +163,7 @@ def CycleDictListRoundTrip : Prop :=
     1 ≤ cfg.hashStack → 1 ≤ cfg.eqStack → 1 ≤ cfg.maxSlots →
     dumpsCore wcfg h (.ref 0) version ac =
         .ok (251 :: (aByte k :: (219 :: (longLE 1 ++ (114 :: (longLE 0 ++ [48])))))) ∧
-      loads cfg (251 :: (aByte k :: (219 :: (longLE 1 ++ (114 :: (longLE 0 ++ [48])))))) =
+      loadsCore cfg (251 :: (aByte k :: (219 :: (longLE 1 ++ (114 :: (longLE 0 ++ [48])))))) =
         .ok (.ref 0, [.dict [(k, .ref 1)], .list [some (.ref 0)]])
 
 theorem cycleDictListRoundTrip_proven : CycleDictListRoundTrip := by

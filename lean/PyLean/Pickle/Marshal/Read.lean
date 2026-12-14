@@ -18,7 +18,8 @@ are filled (`Obj.tuple` keeps `NULL` slots as `none`). Python's own operations t
 Scope, stated as limits:
 * `MemoryError` is not modelled: `PyTuple_New(n)`, `PyList_New(n)` and `PyLongWriter_Create`
   allocate the declared size before any element is read.
-* Audit hooks are not modelled (`read_object` calls `PySys_Audit`): none is installed.
+* The audit hook of `read_object` (`PySys_Audit`, :1793-1801) is `Cfg.audit`, on the event `LoadEv`;
+  `readObjectCore` and `loadsCore` are the walk after it, the reader with no hook installed.
 * A code object (`TYPE_CODE` with `allow_code=True` and every field read) goes through
   `_PyCode_Validate` and `_PyCode_New`, given here as the abstract `Cfg.newCode`. A code
   object then hashes and compares by identity only.
@@ -105,7 +106,15 @@ def maxDepth : Nat := 2000
 /-- `SIZE32_MAX` (marshal.c:213). -/
 def size32Max : Int := 0x7FFFFFFF
 
-/-- The read-only part of a load: `rf.allow_code` and the abstract code constructor. -/
+/-- The audit event `read_object` raises before it reads (marshal.c:1793-1801): `marshal.loads` with the bytes
+from `rf.ptr` to `rf.end` (all of them, trailing bytes included) on the in-memory path, `marshal.load` with no
+arguments when reading a file. -/
+inductive LoadEv where
+  | loads (data : List Nat)
+  | load
+  deriving Repr, DecidableEq, Inhabited
+
+/-- The read-only part of a load: `rf.allow_code`, the abstract code constructor and the audit hook. -/
 structure Cfg where
   allowCode : Bool
   /-- `_PyCode_Validate(&con)` then `_PyCode_New(&con)` (marshal.c:1641-1664). -/
@@ -124,6 +133,8 @@ structure Cfg where
   /-- The same for the nested `PyObject_RichCompare` calls of an equality test of loaded keys
   (`RecursionError`, `Stack overflow ... in comparison`; about 100,000 on an 8 MB stack). -/
   eqStack : Nat
+  /-- The audit hook on `LoadEv`: it returns or raises. No hook is installed by default. -/
+  audit : LoadEv → Py Unit := fun _ => .ok ()
 
 structure RSt where
   /-- The buffer, `rf.ptr` to `rf.end`. -/
@@ -700,21 +711,61 @@ termination_by structural fuel _ => fuel
 
 end
 
-/-- `read_object` (marshal.c:1786-1806) without the audit hook. -/
-def readObject (cfg : Cfg) (fuel : Nat) : RM Val := do
+/-- `read_object` after its audit event (marshal.c:1802-1805): `r_object`, and `TypeError` for a `NULL` with no
+exception set. -/
+def readObjectCore (cfg : Cfg) (fuel : Nat) : RM Val := do
   let some v ← rObject cfg fuel 0
     | throw (.typeError "NULL object in marshal data for object")
   return v
+
+/-- `read_object` (marshal.c:1786-1806). The audit event comes first: `marshal.loads` with the unread bytes when
+the buffer is in memory (`rf.ptr && rf.end`), else `marshal.load` (a file, `rf.readable`); a hook that raises ends
+the call with its exception. The `PyErr_Occurred()` check at :1789-1792 never fires from `marshal.loads`,
+`marshal.load` or `PyMarshal_ReadObjectFromString`, which call it with no exception set. -/
+def readObject (cfg : Cfg) (fuel : Nat) : RM Val := do
+  let s ← get
+  liftPy (cfg.audit (if s.readable then .load else .loads (s.data.drop s.pos)))
+  readObjectCore cfg fuel
 
 /-- Enough fuel: every `r_object` call reads a byte first, and every model call along a
 path is an `r_object` call or one of its loops. -/
 def loadsFuel (data : List Nat) : Nat := 4 * data.length + 8
 
+/-- `marshal.loads` with no audit hook installed: the walk of `read_object` after its event. -/
+def loadsCore (cfg : Cfg) (data : List Nat) : Py (Val × Heap) :=
+  match (readObjectCore cfg (loadsFuel data)).run { data } with
+  | .ok (v, s) => .ok (v, s.heap)
+  | .error e => .error e
+
 /-- `marshal.loads(bytes, allow_code=...)` (`marshal_loads_impl`, marshal.c:2135-2153): the
-value and the heap it lives in. Trailing bytes are ignored. -/
+value and the heap it lives in. Trailing bytes are ignored (but are part of the audit event). -/
 def loads (cfg : Cfg) (data : List Nat) : Py (Val × Heap) :=
   match (readObject cfg (loadsFuel data)).run { data } with
   | .ok (v, s) => .ok (v, s.heap)
   | .error e => .error e
+
+/-- `read_object` is its audit event, then `readObjectCore`. -/
+theorem readObject_run (cfg : Cfg) (fuel : Nat) (s : RSt) :
+    (readObject cfg fuel).run s = (match cfg.audit (if s.readable then .load else .loads (s.data.drop s.pos)) with
+      | .error e => .error e
+      | .ok () => (readObjectCore cfg fuel).run s) := by
+  unfold readObject
+  simp only [StateT.run_bind, StateT.run_get, pure_bind]
+  cases cfg.audit (if s.readable then .load else .loads (s.data.drop s.pos)) <;> rfl
+
+/-- `marshal.loads` is its audit event, then `loadsCore`. -/
+theorem loads_eq (cfg : Cfg) (data : List Nat) :
+    loads cfg data = (match cfg.audit (.loads data) with
+      | .error e => .error e
+      | .ok () => loadsCore cfg data) := by
+  unfold loads loadsCore
+  rw [readObject_run]
+  simp only [show ({ data } : RSt).readable = false from rfl, show ({ data } : RSt).pos = 0 from rfl,
+    List.drop_zero, Bool.false_eq_true, ite_false]
+  cases cfg.audit (.loads data) <;> rfl
+
+theorem loads_noHook (cfg : Cfg) (data : List Nat) (h : cfg.audit (.loads data) = .ok ()) :
+    loads cfg data = loadsCore cfg data := by
+  rw [loads_eq, h]
 
 end PyLean.Pickle.Marshal

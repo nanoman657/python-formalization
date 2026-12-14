@@ -340,30 +340,42 @@ theorem reader_nd (cfg : Cfg) (hA : cfg.allowCode = true)
     · intro d; unfold codeField; nf_nm
 
 /-- **`PyMarshal_ReadObjectFromString` never raises "unmarshalling code objects is disallowed".** For every
-input and every reader configuration whose code constructor does not raise that message, `loads` with
+input and every reader configuration whose code constructor and audit hook do not raise that message, `loads` with
 `allow_code = 1` is never that error. With `allow_code = 0` the same input gives it exactly when the walk meets
 a `TYPE_CODE` before anything else fails (`CodeAllowedOnly`). -/
 def NeverDisallowed : Prop :=
-  ∀ (cfg : Cfg), (∀ h c e, cfg.newCode h c = .error e → e ≠ disallowedExc) → ∀ data : List Nat,
+  ∀ (cfg : Cfg), (∀ h c e, cfg.newCode h c = .error e → e ≠ disallowedExc) →
+    (∀ ev e, cfg.audit ev = .error e → e ≠ disallowedExc) → ∀ data : List Nat,
     pyMarshalReadObjectFromString cfg data ≠ .error disallowedExc
 
 theorem neverDisallowed_proven : NeverDisallowed := by
-  intro cfg hNewD data hh
+  intro cfg hNewD hAud data hh
   have hA : ({ cfg with allowCode := true } : Cfg).allowCode = true := rfl
   have hn := (reader_nd { cfg with allowCode := true } hA
     (fun h c e he => hNewD h c e he) (loadsFuel data)).1 0
-  have hr : NoD (readObject { cfg with allowCode := true } (loadsFuel data)) := by
-    unfold readObject
+  have hr : NoD (readObjectCore { cfg with allowCode := true } (loadsFuel data)) := by
+    unfold readObjectCore
     refine NoErr.bind' hn (fun r => ?_)
     split
     · exact NoErr.pure' _
     · exact NoErr.throw' _ (nd_type _)
-  unfold pyMarshalReadObjectFromString at hh
-  generalize hrun : (readObject { cfg with allowCode := true } (loadsFuel data)).run { data } = x at hh
-  cases x with
-  | ok p => cases hh
+  rw [show pyMarshalReadObjectFromString cfg data = loads { cfg with allowCode := true } data from rfl,
+    loads_eq] at hh
+  change (match cfg.audit (.loads data) with
+    | .error e => (Except.error e : Py (Val × Heap))
+    | .ok () => loadsCore { cfg with allowCode := true } data) = .error disallowedExc at hh
+  cases hau : cfg.audit (.loads data) with
   | error e =>
-    cases hh
-    exact hr { data } _ hrun rfl
+    rw [hau] at hh
+    exact hAud _ e hau (by cases hh; rfl)
+  | ok u =>
+    rw [hau] at hh
+    unfold loadsCore at hh
+    generalize hrun : (readObjectCore { cfg with allowCode := true } (loadsFuel data)).run { data } = x at hh
+    cases x with
+    | ok p => cases hh
+    | error e =>
+      cases hh
+      exact hr { data } _ hrun rfl
 
 end PyLean.Pickle.Marshal

@@ -975,7 +975,7 @@ def SharedEmptyTupleDictRoundTrip : Prop :=
     3 ≤ version → WGoodE wcfg → RtS cfg version ac h v r false b1 →
     r.hgt ≤ wcfg.stack → r.hgt ≤ maxDepth →
     dumpsCore wcfg h v version ac = .ok r.ser ∧
-    loads cfg r.ser = .ok (r.root 0, r.lay 0)
+    loadsCore cfg r.ser = .ok (r.root 0, r.lay 0)
 
 theorem sharedEmptyTupleDictRoundTrip_proven : SharedEmptyTupleDictRoundTrip := by
   intro wcfg cfg h version ac v r b1 hv3 hu hrt hst hmd
@@ -993,7 +993,7 @@ theorem sharedEmptyTupleDictRoundTrip_proven : SharedEmptyTupleDictRoundTrip := 
     have hfuel : dumpsFuel wcfg - 1 + 1 = dumpsFuel wcfg := by unfold dumpsFuel; omega
     rw [hfuel] at ht
     simp [ht, hout]
-  · unfold loads readObject
+  · unfold loadsCore readObjectCore
     have hf : r.need ≤ loadsFuel r.ser - 1 := by
       have := hwf.1; unfold loadsFuel; omega
     have e := hok 0 (loadsFuel r.ser - 1) { data := r.ser } [] (by omega) hf (by simp) rfl
@@ -1015,7 +1015,7 @@ theorem sharedEmptyTupDict_v4_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool)
     (hs1 : 3 ≤ cfg.hashStack) (he1 : 3 ≤ cfg.eqStack) :
     dumpsCore wcfg wHeapSE (.ref 0) 4 ac =
       .ok [123, 169, 0, 78, 41, 2, 114, 0, 0, 0, 0, 105, 161, 134, 1, 0, 84, 48] ∧
-    loads cfg [123, 169, 0, 78, 41, 2, 114, 0, 0, 0, 0, 105, 161, 134, 1, 0, 84, 48] =
+    loadsCore cfg [123, 169, 0, 78, 41, 2, 114, 0, 0, 0, 0, 105, 161, 134, 1, 0, 84, 48] =
       .ok (.ref 0, wHeapSE) := by
   have hi1 := intLeafS cfg 4 100001 (by simp [b15, size32Max])
   let ivs : List RSpec := [emptyTupleRefSpec 4, atomSpec .none, tupleSSpec [emptyTupleBackrefSpec, intSpec 100001], atomSpec .true]
@@ -1061,7 +1061,7 @@ theorem sharedEmptyTupDict_v3_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool)
     (hs1 : 3 ≤ cfg.hashStack) (he1 : 3 ≤ cfg.eqStack) :
     dumpsCore wcfg wHeapSE (.ref 0) 3 ac =
       .ok [123, 168, 0, 0, 0, 0, 78, 40, 2, 0, 0, 0, 114, 0, 0, 0, 0, 105, 161, 134, 1, 0, 84, 48] ∧
-    loads cfg [123, 168, 0, 0, 0, 0, 78, 40, 2, 0, 0, 0, 114, 0, 0, 0, 0, 105, 161, 134, 1, 0, 84, 48] =
+    loadsCore cfg [123, 168, 0, 0, 0, 0, 78, 40, 2, 0, 0, 0, 114, 0, 0, 0, 0, 105, 161, 134, 1, 0, 84, 48] =
       .ok (.ref 0, wHeapSE) := by
   have hi1 := intLeafS cfg 3 100001 (by simp [b15, size32Max])
   let ivs : List RSpec := [emptyTupleRefSpec 3, atomSpec .none, tupleLSpec [emptyTupleBackrefSpec, intSpec 100001], atomSpec .true]

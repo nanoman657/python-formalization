@@ -213,7 +213,7 @@ theorem sharedN_body (cfg : Cfg) (g depth : Nat) (hd : depth + 2 ≤ maxDepth) (
 
 theorem sharedN_reads (cfg : Cfg) (vs : List Val) (hat : ∀ v ∈ vs, ∃ b, atomByte (some v) = some b ∧ b ≠ 48)
     (hl : (vs.length : Int) ≤ size32Max) (h3 : vs.length ≤ cfg.maxSlots) (hm : 2 ≤ cfg.maxSlots) :
-    loads cfg ((91 % 256 :: longLE 2) ++ ((219 :: (longLE vs.length ++ vs.map aByte)) ++ ([114 % 256] ++ longLE 0))) =
+    loadsCore cfg ((91 % 256 :: longLE 2) ++ ((219 :: (longLE vs.length ++ vs.map aByte)) ++ ([114 % 256] ++ longLE 0))) =
       .ok (.ref 0, [.list [some (.ref 1), some (.ref 1)], .list (vs.map some)]) := by
   have hN : vs.length + 5 ≤ 4 * ((91 % 256 :: longLE 2) ++ ((219 :: (longLE vs.length ++ vs.map aByte)) ++ ([114 % 256] ++ longLE 0))).length + 7 := by
     simp [longLE]
@@ -254,7 +254,7 @@ def SharedListRoundTrip : Prop :=
     vs.length ≤ cfg.maxSlots → 2 ≤ cfg.maxSlots →
     dumpsCore wcfg h (.ref 0) version ac =
         .ok ((91 % 256 :: longLE 2) ++ ((219 :: (longLE vs.length ++ vs.map aByte)) ++ ([114 % 256] ++ longLE 0))) ∧
-      loads cfg ((91 % 256 :: longLE 2) ++ ((219 :: (longLE vs.length ++ vs.map aByte)) ++ ([114 % 256] ++ longLE 0))) =
+      loadsCore cfg ((91 % 256 :: longLE 2) ++ ((219 :: (longLE vs.length ++ vs.map aByte)) ++ ([114 % 256] ++ longLE 0))) =
         .ok (.ref 0, [.list [some (.ref 1), some (.ref 1)], .list (vs.map some)])
 
 theorem sharedListRoundTrip_proven : SharedListRoundTrip := by

@@ -71,7 +71,7 @@ theorem selfList_fill (cfg : Cfg) (g depth : Nat) (hd : depth + 1 ≤ maxDepth) 
 
 
 theorem selfList_reads (cfg : Cfg) (hm : 1 ≤ cfg.maxSlots) :
-    loads cfg (219 :: (longLE 1 ++ ([114 % 256] ++ longLE 0))) = .ok (.ref 0, [.list [some (.ref 0)]]) := by
+    loadsCore cfg (219 :: (longLE 1 ++ ([114 % 256] ++ longLE 0))) = .ok (.ref 0, [.list [some (.ref 0)]]) := by
   have hN : 4 ≤ 4 * (219 :: (longLE 1 ++ ([114 % 256] ++ longLE 0))).length + 7 := by
     simp [longLE]
   exact loads_of_rObject_ge cfg _ _
@@ -128,7 +128,7 @@ def SelfListRoundTrip : Prop :=
   ∀ (wcfg : WCfg) (cfg : Cfg) (h : Heap) (version : Int) (ac : Bool), 3 ≤ version →
     h.get 0 = .list [some (.ref 0)] → wcfg.unique (.ref 0) = false → 2 ≤ wcfg.stack → 1 ≤ cfg.maxSlots →
     dumpsCore wcfg h (.ref 0) version ac = .ok (219 :: (longLE 1 ++ ([114 % 256] ++ longLE 0))) ∧
-      loads cfg (219 :: (longLE 1 ++ ([114 % 256] ++ longLE 0))) = .ok (.ref 0, [.list [some (.ref 0)]])
+      loadsCore cfg (219 :: (longLE 1 ++ ([114 % 256] ++ longLE 0))) = .ok (.ref 0, [.list [some (.ref 0)]])
 
 theorem selfListRoundTrip_proven : SelfListRoundTrip :=
   fun wcfg cfg h version ac hv h0 hu hst hm =>

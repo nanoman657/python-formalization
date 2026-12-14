@@ -247,11 +247,14 @@ same bytes, with the file's message for a short read (`toFileErr`). The model re
 the same reader and `readable` set, so the claim is that the flag changes only that message.
 Proved as `fileLoadBytes_proven` (FileFlag.lean) by a two-sided simulation of the mutual reader.
 The one step outside the reader is the code constructor, whose precondition is `NewCodeNoShort`,
-so the statement is quantified over it. -/
+so the statement is quantified over it. The two raise different audit events (`marshal.load` with no
+arguments, `marshal.loads` with the bytes, marshal.c:1793-1801), so the comparison is with the walk of
+`marshal.loads` (`loadsCore`) under a hook that returns on `marshal.load`; `ReaderAudit` says what a hook
+that raises does. -/
 def FileLoadBytes : Prop :=
-  ∀ (cfg : Cfg), NewCodeNoShort cfg → ∀ (contents : List Nat),
+  ∀ (cfg : Cfg), NewCodeNoShort cfg → cfg.audit .load = .ok () → ∀ (contents : List Nat),
     (marshalLoadFile cfg .bytes contents).map (fun r => (r.1, r.2.1)) =
-      (loads cfg contents).mapError toFileErr
+      (loadsCore cfg contents).mapError toFileErr
 
 /-! ## Reader end-of-input errors
 
@@ -515,6 +518,6 @@ float, for every finite float, sign of zero included. Reduced, not proven:
 def MarshalFloatStrRoundtrip : Prop :=
   ∀ (wcfg : WCfg) (cfg : Cfg) (x : F64), x.isFinite = true → 1 ≤ wcfg.stack →
     ∃ b, dumpsCore wcfg [Obj.float x] (.ref 0) 1 false = .ok b ∧
-      loads cfg b = .ok (.ref 0, [Obj.float x])
+      loadsCore cfg b = .ok (.ref 0, [Obj.float x])
 
 end PyLean.Pickle.Marshal

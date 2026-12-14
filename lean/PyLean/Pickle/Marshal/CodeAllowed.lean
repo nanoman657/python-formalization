@@ -135,13 +135,22 @@ def CodeAllowedOnly : Prop :=
 
 theorem codeAllowedOnly_proven : CodeAllowedOnly := by
   intro cfg data
-  have hb : Alt (readObject (cfgF cfg) (loadsFuel data)) (readObject (cfgT cfg) (loadsFuel data)) := by
-    unfold readObject
+  have hb : Alt (readObjectCore (cfgF cfg) (loadsFuel data)) (readObjectCore (cfgT cfg) (loadsFuel data)) := by
+    unfold readObjectCore
     refine Alt.bnd (fun s => ?_) (fun _ => Alt.refl _)
     exact (reader_alt cfg (loadsFuel data)).1 0 s
-  unfold loads pyMarshalReadObjectFromString
-  rcases hb { data } with h | h
-  · left; rw [h]; rfl
-  · right; rw [h]
+  rw [show pyMarshalReadObjectFromString cfg data = loads (cfgT cfg) data from rfl,
+    show loads { cfg with allowCode := false } data = loads (cfgF cfg) data from rfl, loads_eq, loads_eq]
+  show (match cfg.audit (.loads data) with | .error e => (Except.error e : Py (Val × Heap)) | .ok () => loadsCore (cfgF cfg) data) =
+      (match cfg.audit (.loads data) with | .error e => (Except.error e : Py (Val × Heap)) | .ok () => loadsCore (cfgT cfg) data) ∨
+    (match cfg.audit (.loads data) with | .error e => (Except.error e : Py (Val × Heap)) | .ok () => loadsCore (cfgF cfg) data) =
+      .error disallowedExc
+  cases cfg.audit (.loads data) with
+  | error e => left; rfl
+  | ok u =>
+    unfold loadsCore
+    rcases hb { data } with h | h
+    · left; rw [h]
+    · right; rw [h]
 
 end PyLean.Pickle.Marshal

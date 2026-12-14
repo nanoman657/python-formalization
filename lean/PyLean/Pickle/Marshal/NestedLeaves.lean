@@ -223,7 +223,7 @@ theorem wRt (cfg : Cfg) (ac : Bool) (hm : 2 ≤ cfg.maxSlots) : Rt cfg 4 ac wHea
 theorem nested_witness (wcfg : WCfg) (cfg : Cfg) (hu : WGood wcfg) (hm : 2 ≤ cfg.maxSlots)
     (hst : 3 ≤ wcfg.stack) (ac : Bool) :
     dumpsCore wcfg wHeap (.ref 2) 4 ac = .ok [41, 2, 41, 2, 78, 84, 91, 2, 0, 0, 0, 70, 105, 160, 134, 1, 0] ∧
-    loads cfg [41, 2, 41, 2, 78, 84, 91, 2, 0, 0, 0, 70, 105, 160, 134, 1, 0] =
+    loadsCore cfg [41, 2, 41, 2, 78, 84, 91, 2, 0, 0, 0, 70, 105, 160, 134, 1, 0] =
       .ok (.ref 0, [.tuple [some (.ref 1), some (.ref 2)], .tuple [some .none, some .true],
         .list [some .false, some (.ref 3)], .int 100000]) := by
   have hh : (tupleSSpec [tupleSSpec [atomSpec .none, atomSpec .true], listSpec [atomSpec .false, intSpec 100000]]).hgt = 3 := by

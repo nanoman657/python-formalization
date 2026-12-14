@@ -173,7 +173,7 @@ theorem sharedD_body (cfg : Cfg) (g depth : Nat) (hd : depth + 2 ≤ maxDepth) (
 
 theorem sharedD_reads (cfg : Cfg) (ps : List (Val × Val)) (hat : ∀ p ∈ ps, AtomB p.1 ∧ AtomB p.2) (hnd : (ps.map Prod.fst).Nodup)
     (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) (hm : 2 ≤ cfg.maxSlots) :
-    loads cfg ((91 % 256 :: longLE 2) ++ ((251 :: (pairBytes ps ++ [48])) ++ ([114 % 256] ++ longLE 0))) =
+    loadsCore cfg ((91 % 256 :: longLE 2) ++ ((251 :: (pairBytes ps ++ [48])) ++ ([114 % 256] ++ longLE 0))) =
       .ok (.ref 0, [.list [some (.ref 1), some (.ref 1)], .dict ps]) := by
   have hN : ps.length + 4 ≤ 4 * ((91 % 256 :: longLE 2) ++ ((251 :: (pairBytes ps ++ [48])) ++ ([114 % 256] ++ longLE 0))).length + 7 := by
     simp [longLE, pairBytes_length]
@@ -213,7 +213,7 @@ def SharedDictRoundTrip : Prop :=
     1 ≤ cfg.hashStack → 1 ≤ cfg.eqStack → 2 ≤ cfg.maxSlots →
     dumpsCore wcfg h (.ref 0) version ac =
         .ok ((91 % 256 :: longLE 2) ++ ((251 :: (pairBytes ps ++ [48])) ++ ([114 % 256] ++ longLE 0))) ∧
-      loads cfg ((91 % 256 :: longLE 2) ++ ((251 :: (pairBytes ps ++ [48])) ++ ([114 % 256] ++ longLE 0))) =
+      loadsCore cfg ((91 % 256 :: longLE 2) ++ ((251 :: (pairBytes ps ++ [48])) ++ ([114 % 256] ++ longLE 0))) =
         .ok (.ref 0, [.list [some (.ref 1), some (.ref 1)], .dict ps])
 
 theorem sharedDictRoundTrip_proven : SharedDictRoundTrip := by

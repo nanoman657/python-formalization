@@ -200,7 +200,7 @@ theorem shared_list_body (cfg : Cfg) (g depth : Nat) (hd : depth + 1 ≤ maxDept
   try rfl
 
 theorem shared_list_reads (cfg : Cfg) (x : Int) (hl : ((b15 x.natAbs).length : Int) ≤ size32Max) (hm : 2 ≤ cfg.maxSlots) :
-    loads cfg ((91 % 256 :: longLE 2) ++ (intBytes x 128 ++ ([114 % 256] ++ longLE 0))) =
+    loadsCore cfg ((91 % 256 :: longLE 2) ++ (intBytes x 128 ++ ([114 % 256] ++ longLE 0))) =
       .ok (.ref 0, [.list [some (.ref 1), some (.ref 1)], .int x]) := by
   have hlen : (intBytes x 128).length ≥ 1 := intBytes_ne x 128
   have hN : 4 ≤ 4 * ((91 % 256 :: longLE 2) ++ (intBytes x 128 ++ ([114 % 256] ++ longLE 0))).length + 7 := by
@@ -236,7 +236,7 @@ def SharedRoundTrip : Prop :=
     wcfg.unique (.ref 0) = true → wcfg.unique (.ref 1) = false → 2 ≤ wcfg.stack → 2 ≤ cfg.maxSlots →
     dumpsCore wcfg h (.ref 0) version ac =
         .ok ((91 % 256 :: longLE 2) ++ (intBytes x 128 ++ ([114 % 256] ++ longLE 0))) ∧
-      loads cfg ((91 % 256 :: longLE 2) ++ (intBytes x 128 ++ ([114 % 256] ++ longLE 0))) =
+      loadsCore cfg ((91 % 256 :: longLE 2) ++ (intBytes x 128 ++ ([114 % 256] ++ longLE 0))) =
         .ok (.ref 0, [.list [some (.ref 1), some (.ref 1)], .int x])
 
 theorem sharedRoundTrip_proven : SharedRoundTrip :=

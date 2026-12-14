@@ -2657,7 +2657,7 @@ def SharedSingletonsDictRoundTrip : Prop :=
     3 ≤ version → RtR wcfg cfg version ac h v r 0 [] t1 [] r1 →
     r.hgt ≤ wcfg.stack → r.hgt ≤ maxDepth →
     dumpsCore wcfg h v version ac = .ok r.ser ∧
-    loads cfg r.ser = .ok (r.root 0, r.lay 0)
+    loadsCore cfg r.ser = .ok (r.root 0, r.lay 0)
 
 theorem sharedSingletonsDictRoundTrip_proven : SharedSingletonsDictRoundTrip := by
   intro wcfg cfg h version ac v r t1 r1 hv3 hrt hst hmd
@@ -2673,7 +2673,7 @@ theorem sharedSingletonsDictRoundTrip_proven : SharedSingletonsDictRoundTrip := 
     have hfuel : dumpsFuel wcfg - 1 + 1 = dumpsFuel wcfg := by unfold dumpsFuel; omega
     rw [hfuel] at ht
     simp [ht, hout]
-  · unfold loads readObject
+  · unfold loadsCore readObjectCore
     have hf : r.need ≤ loadsFuel r.ser - 1 := by have := hwf.1; unfold loadsFuel; omega
     have e := hok 0 (loadsFuel r.ser - 1) { data := r.ser } [] (by omega) hf (by simp) rfl rfl
     have hfuel : loadsFuel r.ser - 1 + 1 = loadsFuel r.ser := by unfold loadsFuel; omega
@@ -2705,7 +2705,7 @@ theorem edgeTupDict_v4_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool)
     (hs1 : 3 ≤ cfg.hashStack) (he1 : 3 ≤ cfg.eqStack) :
     dumpsCore wcfg wHeapEdgeV4 (.ref 0) 4 ac =
       .ok [123, 169, 0, 78, 41, 2, 114, 0, 0, 0, 0, 105, 161, 134, 1, 0, 84, 41, 2, 84, 105, 161, 134, 1, 0, 70, 41, 2, 233, 1, 0, 0, 0, 105, 162, 134, 1, 0, 78, 48] ∧
-    loads cfg [123, 169, 0, 78, 41, 2, 114, 0, 0, 0, 0, 105, 161, 134, 1, 0, 84, 41, 2, 84, 105, 161, 134, 1, 0, 70, 41, 2, 233, 1, 0, 0, 0, 105, 162, 134, 1, 0, 78, 48] =
+    loadsCore cfg [123, 169, 0, 78, 41, 2, 114, 0, 0, 0, 0, 105, 161, 134, 1, 0, 84, 41, 2, 84, 105, 161, 134, 1, 0, 70, 41, 2, 233, 1, 0, 0, 0, 105, 162, 134, 1, 0, 78, 48] =
       .ok (.ref 0, wHeapEdgeV4) := by
   have hi1 := intLeafS cfg 4 100001 (by simp [b15, size32Max])
   have hi2 := intLeafS cfg 4 100002 (by simp [b15, size32Max])
@@ -2833,7 +2833,7 @@ theorem cyclicEmptyTupDict_v4_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool)
     (huDict : wcfg.unique (.ref 0) = false) (huEmpty : wcfg.unique .emptyTuple = false)
     (hst : 2 ≤ wcfg.stack) (hs1 : 2 ≤ cfg.hashStack) (he1 : 2 ≤ cfg.eqStack) :
     dumpsCore wcfg wHeapCyclicDict (.ref 0) 4 ac = .ok [251, 169, 0, 114, 0, 0, 0, 0, 48] ∧
-    loads cfg [251, 169, 0, 114, 0, 0, 0, 0, 48] = .ok (.ref 0, wHeapCyclicDict) := by
+    loadsCore cfg [251, 169, 0, 114, 0, 0, 0, 0, 48] = .ok (.ref 0, wHeapCyclicDict) := by
   let ivs : List RSpec := [emptyTupleRefSpec 4, backrefSpec 0 (.ref 0)]
   let r1 : List (Option Val) := [some (.ref 0)]
   let r2 : List (Option Val) := [some (.ref 0), some .emptyTuple]
@@ -2887,7 +2887,7 @@ theorem sharedBytesDictList_v4_witness (wcfg : WCfg) (cfg : Cfg) (ac : Bool)
     (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) :
     dumpsCore wcfg wHeapBytesDictList (.ref 0) 4 ac =
       .ok [123, 243, 1, 0, 0, 0, 97, 91, 2, 0, 0, 0, 114, 0, 0, 0, 0, 105, 161, 134, 1, 0, 48] ∧
-    loads cfg [123, 243, 1, 0, 0, 0, 97, 91, 2, 0, 0, 0, 114, 0, 0, 0, 0, 105, 161, 134, 1, 0, 48] =
+    loadsCore cfg [123, 243, 1, 0, 0, 0, 97, 91, 2, 0, 0, 0, 114, 0, 0, 0, 0, 105, 161, 134, 1, 0, 48] =
       .ok (.ref 0, wHeapBytesDictList) := by
   have hi1 := intLeafS cfg 4 100001 (by simp [b15, size32Max])
   let vSpec := listSpec [backrefSpec 0 (.ref 1), intSpec 100001]

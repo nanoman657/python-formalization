@@ -39,7 +39,7 @@ def SharedTuplesRoundTrip : Prop :=
     wcfg.unique (.ref 0) = true → 3 ≤ wcfg.stack → as.length < 0x7fffffff → as.length ≤ cfg.maxSlots →
     dumpsCore wcfg h (.ref 0) version ac =
         .ok ((91 % 256 :: longLE as.length) ++ encG (fun a => 169 :: ((vss a).length :: (vss a).map aByte)) as []) ∧
-      loads cfg ((91 % 256 :: longLE as.length) ++ encG (fun a => 169 :: ((vss a).length :: (vss a).map aByte)) as []) =
+      loadsCore cfg ((91 % 256 :: longLE as.length) ++ encG (fun a => 169 :: ((vss a).length :: (vss a).map aByte)) as []) =
         .ok (.ref 0, [.list (slotsOf as [])] ++ poolObjsG (fun a => Obj.tuple ((vss a).map some)) (finalP as [])) ∧
       (∀ (i j a b : Nat), as[i]? = some a → as[j]? = some b →
         ((slotsOf as [])[i]? = (slotsOf as [])[j]? ↔ a = b)) ∧
@@ -101,7 +101,7 @@ def SharedDictsRoundTrip : Prop :=
     as.length < 0x7fffffff → as.length ≤ cfg.maxSlots →
     dumpsCore wcfg h (.ref 0) version ac =
         .ok ((91 % 256 :: longLE as.length) ++ encG (fun a => 251 :: (pairBytes (pss a) ++ [48])) as []) ∧
-      loads cfg ((91 % 256 :: longLE as.length) ++ encG (fun a => 251 :: (pairBytes (pss a) ++ [48])) as []) =
+      loadsCore cfg ((91 % 256 :: longLE as.length) ++ encG (fun a => 251 :: (pairBytes (pss a) ++ [48])) as []) =
         .ok (.ref 0, [.list (slotsOf as [])] ++ poolObjsG (fun a => Obj.dict (pss a)) (finalP as [])) ∧
       (∀ (i j a b : Nat), as[i]? = some a → as[j]? = some b →
         ((slotsOf as [])[i]? = (slotsOf as [])[j]? ↔ a = b)) ∧
@@ -149,7 +149,7 @@ def SharedSetsRoundTrip : Prop :=
     as.length < 0x7fffffff → as.length ≤ cfg.maxSlots →
     dumpsCore wcfg h (.ref 0) version ac =
         .ok ((91 % 256 :: longLE as.length) ++ encG (fun a => 188 :: (longLE (yss a).length ++ (yss a).map aByte)) as []) ∧
-      loads cfg ((91 % 256 :: longLE as.length) ++ encG (fun a => 188 :: (longLE (yss a).length ++ (yss a).map aByte)) as []) =
+      loadsCore cfg ((91 % 256 :: longLE as.length) ++ encG (fun a => 188 :: (longLE (yss a).length ++ (yss a).map aByte)) as []) =
         .ok (.ref 0, [.list (slotsOf as [])] ++ poolObjsG (fun a => Obj.set (yss a)) (finalP as [])) ∧
       (∀ (i j a b : Nat), as[i]? = some a → as[j]? = some b →
         ((slotsOf as [])[i]? = (slotsOf as [])[j]? ↔ a = b)) ∧

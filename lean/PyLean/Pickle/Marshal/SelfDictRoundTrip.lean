@@ -115,7 +115,7 @@ theorem selfDict_loop (cfg : Cfg) (g depth : Nat) (hd : depth + 1 ≤ maxDepth) 
 
 
 theorem selfDict_reads (cfg : Cfg) (k : Val) (hk : AtomB k) (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) :
-    loads cfg (251 :: (aByte k :: 114 :: (longLE 0 ++ [48]))) = .ok (.ref 0, [.dict [(k, .ref 0)]]) := by
+    loadsCore cfg (251 :: (aByte k :: 114 :: (longLE 0 ++ [48]))) = .ok (.ref 0, [.dict [(k, .ref 0)]]) := by
   have hN : 3 ≤ 4 * (251 :: (aByte k :: 114 :: (longLE 0 ++ [48]))).length + 7 := by simp
   exact loads_of_rObject_ge cfg _ _
     { data := 251 :: (aByte k :: 114 :: (longLE 0 ++ [48])), pos := 8, refs := [some (.ref 0)], heap := [.dict [(k, .ref 0)]] } 3 hN (fun fuel hf => by
@@ -161,7 +161,7 @@ def SelfDictRoundTrip : Prop :=
     h.get 0 = .dict [(k, .ref 0)] → wcfg.unique (.ref 0) = false → 2 ≤ wcfg.stack →
     1 ≤ cfg.hashStack → 1 ≤ cfg.eqStack →
     dumpsCore wcfg h (.ref 0) version ac = .ok (251 :: (aByte k :: 114 :: (longLE 0 ++ [48]))) ∧
-      loads cfg (251 :: (aByte k :: 114 :: (longLE 0 ++ [48]))) = .ok (.ref 0, [.dict [(k, .ref 0)]])
+      loadsCore cfg (251 :: (aByte k :: 114 :: (longLE 0 ++ [48]))) = .ok (.ref 0, [.dict [(k, .ref 0)]])
 
 theorem selfDictRoundTrip_proven : SelfDictRoundTrip := by
   intro wcfg cfg h version ac k hk hv h0 hu hst hs1 he1

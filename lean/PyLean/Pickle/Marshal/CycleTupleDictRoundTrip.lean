@@ -99,7 +99,7 @@ theorem cycTU_fill (cfg : Cfg) (g depth : Nat) (hd : depth + 2 ≤ maxDepth) (hs
 
 theorem cycTU_reads (cfg : Cfg) (k : Val) (hk : AtomB k) (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack)
     (hm : 1 ≤ cfg.maxSlots) :
-    loads cfg (169 :: 1 :: (251 :: (aByte k :: 114 :: (longLE 0 ++ [48])))) =
+    loadsCore cfg (169 :: 1 :: (251 :: (aByte k :: 114 :: (longLE 0 ++ [48])))) =
       .ok (.ref 0, [.tuple [some (.ref 1)], .dict [(k, .ref 0)]]) := by
   generalize hD : (169 :: 1 :: (251 :: (aByte k :: 114 :: (longLE 0 ++ [48])))) = D
   have hlen : D.length = 10 := by rw [← hD]; simp [longLE]
@@ -176,7 +176,7 @@ def CycleTupleDictRoundTrip : Prop :=
     1 ≤ cfg.hashStack → 1 ≤ cfg.eqStack → 1 ≤ cfg.maxSlots →
     dumpsCore wcfg h (.ref 0) version ac =
         .ok (169 :: 1 :: (251 :: (aByte k :: 114 :: (longLE 0 ++ [48])))) ∧
-      loads cfg (169 :: 1 :: (251 :: (aByte k :: 114 :: (longLE 0 ++ [48])))) =
+      loadsCore cfg (169 :: 1 :: (251 :: (aByte k :: 114 :: (longLE 0 ++ [48])))) =
         .ok (.ref 0, [.tuple [some (.ref 1)], .dict [(k, .ref 0)]])
 
 theorem cycleTupleDictRoundTrip_proven : CycleTupleDictRoundTrip := by

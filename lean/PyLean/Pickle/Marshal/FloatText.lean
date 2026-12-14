@@ -237,13 +237,13 @@ theorem rObject_float (cfg : Cfg) (fuel depth : Nat) (hd : depth + 1 ≤ maxDept
 
 theorem loads_float (cfg : Cfg) (x : F64) (b : List Nat) (hb : b.length < 256) (p : Nat)
     (hp : Binary64.PyOS_string_to_double (b ++ [0]) 0 false none = some (.ok x, p)) :
-    loads cfg (102 :: (b.length :: b)) = .ok (.ref 0, [Obj.float x]) := by
+    loadsCore cfg (102 :: (b.length :: b)) = .ok (.ref 0, [Obj.float x]) := by
   have hL : loadsFuel (102 :: (b.length :: b)) = (4 * (102 :: (b.length :: b)).length + 7) + 1 := by
     unfold loadsFuel
     omega
   have := rObject_float cfg (4 * (102 :: (b.length :: b)).length + 7) 0 (by simp [maxDepth])
     x b p hb hp { data := 102 :: (b.length :: b) } [] (by simp)
-  unfold loads readObject
+  unfold loadsCore readObjectCore
   rw [hL]
   simp only [StateT.run_bind]
   rw [this]

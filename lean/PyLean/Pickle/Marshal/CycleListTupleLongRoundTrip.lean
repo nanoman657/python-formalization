@@ -72,7 +72,7 @@ theorem cycTLOuter_fill (cfg : Cfg) (g depth : Nat) (hd : depth + 2 ≤ maxDepth
 
 
 theorem cycLTL_reads (cfg : Cfg) (hm : 1 ≤ cfg.maxSlots) :
-    loads cfg (219 :: (longLE 1 ++ (168 :: (longLE 1 ++ ([114 % 256] ++ longLE 0))))) =
+    loadsCore cfg (219 :: (longLE 1 ++ (168 :: (longLE 1 ++ ([114 % 256] ++ longLE 0))))) =
       .ok (.ref 0, [.list [some (.ref 1)], .tuple [some (.ref 0)]]) := by
   generalize hD : (219 :: (longLE 1 ++ (168 :: (longLE 1 ++ ([114 % 256] ++ longLE 0))))) = D
   have hlen : D.length = 15 := by rw [← hD]; simp [longLE]
@@ -178,7 +178,7 @@ def CycleListTupleLongRoundTrip : Prop :=
     wcfg.unique (.ref 0) = false → wcfg.unique (.ref 1) = false → 3 ≤ wcfg.stack → 1 ≤ cfg.maxSlots →
     dumpsCore wcfg h (.ref 0) 3 ac =
         .ok (219 :: (longLE 1 ++ (168 :: (longLE 1 ++ ([114 % 256] ++ longLE 0))))) ∧
-      loads cfg (219 :: (longLE 1 ++ (168 :: (longLE 1 ++ ([114 % 256] ++ longLE 0))))) =
+      loadsCore cfg (219 :: (longLE 1 ++ (168 :: (longLE 1 ++ ([114 % 256] ++ longLE 0))))) =
         .ok (.ref 0, [.list [some (.ref 1)], .tuple [some (.ref 0)]])
 
 theorem cycleListTupleLongRoundTrip_proven : CycleListTupleLongRoundTrip := by

@@ -204,7 +204,7 @@ theorem sharedSet_body (cfg : Cfg) (g depth : Nat) (hd : depth + 2 ≤ maxDepth)
 theorem sharedSet_reads (cfg : Cfg) (ys : List Val) (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack)
     (hat : ∀ y ∈ ys, AtomB y) (hnd : ys.Nodup)
     (hl : (ys.length : Int) ≤ size32Max) (hm : 2 ≤ cfg.maxSlots) :
-    loads cfg ((91 % 256 :: longLE 2) ++ ((188 :: (longLE ys.length ++ ys.map aByte)) ++ ([114 % 256] ++ longLE 0))) =
+    loadsCore cfg ((91 % 256 :: longLE 2) ++ ((188 :: (longLE ys.length ++ ys.map aByte)) ++ ([114 % 256] ++ longLE 0))) =
       .ok (.ref 0, [.list [some (.ref 1), some (.ref 1)], .set ys]) := by
   have hN : ys.length + 3 ≤ 4 * ((91 % 256 :: longLE 2) ++ ((188 :: (longLE ys.length ++ ys.map aByte)) ++ ([114 % 256] ++ longLE 0))).length + 7 := by
     simp [longLE]
@@ -246,7 +246,7 @@ def SharedSetRoundTrip : Prop :=
     1 ≤ cfg.hashStack → 1 ≤ cfg.eqStack → 2 ≤ cfg.maxSlots →
     dumpsCore wcfg h (.ref 0) version ac =
         .ok ((91 % 256 :: longLE 2) ++ ((188 :: (longLE xs.length ++ xs.map aByte)) ++ ([114 % 256] ++ longLE 0))) ∧
-      loads cfg ((91 % 256 :: longLE 2) ++ ((188 :: (longLE xs.length ++ xs.map aByte)) ++ ([114 % 256] ++ longLE 0))) =
+      loadsCore cfg ((91 % 256 :: longLE 2) ++ ((188 :: (longLE xs.length ++ xs.map aByte)) ++ ([114 % 256] ++ longLE 0))) =
         .ok (.ref 0, [.list [some (.ref 1), some (.ref 1)], .set xs])
 
 theorem sharedSetRoundTrip_proven : SharedSetRoundTrip := by

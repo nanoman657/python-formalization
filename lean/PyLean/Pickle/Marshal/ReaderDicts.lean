@@ -247,7 +247,7 @@ theorem pairBytes_length (kvs : List (Val × Val)) : (pairBytes kvs).length = 2 
 theorem roundtrip_dict_atoms (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (kvs : List (Val × Val))
     (hx : h.get a = .dict kvs) (hat : ∀ p ∈ kvs, AtomB p.1 ∧ AtomB p.2) (hnd : (kvs.map Prod.fst).Nodup)
     (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) (version : Int) (ac : Bool) (hst : 2 ≤ wcfg.stack) :
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.dict kvs]) := by
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.dict kvs]) := by
   have hat' : ∀ x ∈ pairItems kvs, (atomByte x).isSome := by
     intro x hx'
     obtain ⟨p, hp, hxe⟩ : ∃ p ∈ kvs, x = some p.1 ∨ x = some p.2 := by
@@ -289,7 +289,7 @@ def ReaderDicts : Prop :=
   (∀ (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (kvs : List (Val × Val)), h.get a = .dict kvs →
     (∀ p ∈ kvs, AtomB p.1 ∧ AtomB p.2) → (kvs.map Prod.fst).Nodup → 1 ≤ cfg.hashStack → 1 ≤ cfg.eqStack →
     ∀ (version : Int) (ac : Bool), 2 ≤ wcfg.stack →
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.dict kvs]))
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.dict kvs]))
 
 theorem readerDicts_proven : ReaderDicts :=
   ⟨fun cfg fuel depth hd c fl hc ps hs1 he1 hat hnd hf s rest hs =>

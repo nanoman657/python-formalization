@@ -134,7 +134,7 @@ of fuel on a marshal float text (`StrtodFuel`: open), then for every input `mars
 ends in `modelFuel`, and neither does `rObject` with fuel `3 * r + 1` when at most `r` bytes are left. -/
 def LoadsFuelAdequate : Prop :=
   ∀ (cfg : Cfg), (∀ h c, cfg.newCode h c ≠ .error .modelFuel) → StrtodFuel →
-    (∀ data : List Nat, loads cfg data ≠ .error .modelFuel) ∧
+    (∀ data : List Nat, loadsCore cfg data ≠ .error .modelFuel) ∧
     (∀ (N depth r : Nat), 3 * r + 1 ≤ N → ∀ s, remB s ≤ r → ∀ e,
       (rObject cfg N depth).run s = .error e → e ≠ .modelFuel)
 

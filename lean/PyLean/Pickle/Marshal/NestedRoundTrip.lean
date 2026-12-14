@@ -791,7 +791,7 @@ end
 theorem roundtrip_nested (wcfg : WCfg) (cfg : Cfg) (h : Heap) (version : Int) (ac : Bool) (v : Val) (r : RSpec)
     (hu : WGood wcfg) (hrt : Rt cfg version ac h v r) (hst : r.hgt ≤ wcfg.stack)
     (hdep : r.hgt ≤ maxDepth) :
-    dumpsCore wcfg h v version ac = .ok r.ser ∧ loads cfg r.ser = .ok (r.root 0, r.lay 0) := by
+    dumpsCore wcfg h v version ac = .ok r.ser ∧ loadsCore cfg r.ser = .ok (r.root 0, r.lay 0) := by
   have hwf := rt_wf cfg version ac h hrt
   refine ⟨?_, ?_⟩
   · have hw := rt_writes wcfg h version ac hu cfg hrt (3 * wcfg.stack + 5) 0 0 (by omega) (by omega) (by omega)
@@ -832,7 +832,7 @@ theorem roundtrip_code (wcfg : WCfg) (cfg : Cfg) (h : Heap) (version : Int) (ac 
     (hst : hgtSeq [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] + 1 ≤ wcfg.stack)
     (hdep : hgtSeq [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] + 1 ≤ maxDepth) :
     dumpsCore wcfg h (.ref a) version ac = .ok (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).ser ∧
-    loads cfg (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).ser =
+    loadsCore cfg (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).ser =
       .ok ((codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).root 0,
         (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).lay 0) := by
   have hs := hgtSeq_ge [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9]
@@ -906,7 +906,7 @@ def NestedRoundTrips : Prop :=
   (∀ (cfg : Cfg) (version : Int) (ac : Bool) (h : Heap) (v : Val) (r : RSpec), Rt cfg version ac h v r → r.ok cfg) ∧
   (∀ (wcfg : WCfg) (cfg : Cfg) (h : Heap) (version : Int) (ac : Bool) (v : Val) (r : RSpec),
     WGood wcfg → Rt cfg version ac h v r → r.hgt ≤ wcfg.stack → r.hgt ≤ maxDepth →
-    dumpsCore wcfg h v version ac = .ok r.ser ∧ loads cfg r.ser = .ok (r.root 0, r.lay 0) ∧
+    dumpsCore wcfg h v version ac = .ok r.ser ∧ loadsCore cfg r.ser = .ok (r.root 0, r.lay 0) ∧
       Rt cfg version ac (r.lay 0) (r.root 0) r)
 
 theorem nestedRoundTrips_proven : NestedRoundTrips :=
@@ -934,7 +934,7 @@ def CodeRoundTrip : Prop :=
       (codeFieldsOf n1 n2 n3 n4 n5 n6 (rootsAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] H.length)) = .ok ()) →
     WGood wcfg → hgtSeq [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] + 1 ≤ wcfg.stack → hgtSeq [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] + 1 ≤ maxDepth →
     dumpsCore wcfg h (.ref a) version ac = .ok (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).ser ∧
-    loads cfg (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).ser =
+    loadsCore cfg (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).ser =
       .ok ((codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).root 0, (codeSpec n1 n2 n3 n4 n5 n6 c0 c1 c2 c3 c4 c5 c6 c7 c8 c9).lay 0)
 
 theorem codeRoundTrip_proven : CodeRoundTrip := by

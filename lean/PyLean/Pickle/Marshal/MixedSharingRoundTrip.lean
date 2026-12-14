@@ -559,7 +559,7 @@ def MixedSharingRoundTrip : Prop :=
     d ≤ maxDepth →
     d ≤ wcfg.stack →
     dumpsCore wcfg h root version ac = .ok (mixVal wcfg h d root 0 []).1 ∧
-    loads cfg (mixVal wcfg h d root 0 []).1 = .ok ((mixVal wcfg h d root 0 []).2.1, (mixVal wcfg h d root 0 []).2.2.1)
+    loadsCore cfg (mixVal wcfg h d root 0 []).1 = .ok ((mixVal wcfg h d root 0 []).2.1, (mixVal wcfg h d root 0 []).2.2.1)
 
 theorem mixedSharingRoundTrip_proven : MixedSharingRoundTrip := by
   intro wcfg cfg h version ac d root hv ht hP hdep hstk
@@ -575,7 +575,7 @@ theorem mixedSharingRoundTrip_proven : MixedSharingRoundTrip := by
       | .ok (_, s) => Except.ok s.out
       | .error e => Except.error e.toPy) = _
     rw [hw]; simp
-  · unfold loads readObject
+  · unfold loadsCore readObjectCore
     have hbr : ∀ {α β : Type} (m : RM α) (k : α → RM β) (st : RSt),
         (StateT.bind m k).run st = (m.run st >>= fun p => (k p.1).run p.2) := fun _ _ _ => rfl
     erw [hbr, hr]

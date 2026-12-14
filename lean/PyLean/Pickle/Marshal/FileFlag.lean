@@ -585,8 +585,8 @@ end
 /-- `read_object` (marshal.c:1786-1806) without the audit hook: a `NULL` top-level object raises
 `TypeError`, which is not `EOFError`, so `toFileErr` leaves it alone. -/
 theorem sim_readObject (cfg : Cfg) (hN : NewCodeNoShort cfg) (fuel : Nat) :
-    SimPair Eq (readObject cfg fuel) (readObject cfg fuel) := by
-  unfold readObject
+    SimPair Eq (readObjectCore cfg fuel) (readObjectCore cfg fuel) := by
+  unfold readObjectCore
   refine sim_dbind (sim_rObject cfg hN fuel 0) fun o => ?_
   cases o with
   | none => exact sim_throw (notEof_toFileErr (notEof_of_eq_typeError rfl))
@@ -598,14 +598,15 @@ The bytes run starts with `readable = false`; `marshal.load` starts with `readab
 (the `r_string` short-read path). Both start from the same buffer, so the runs agree on their
 results except that the file run reports `EOFError` through `toFileErr`. -/
 theorem fileLoadBytes_proven : FileLoadBytes := by
-  intro cfg hN contents
+  intro cfg hN hA contents
   have hs := sim_readObject cfg hN (loadsFuel contents) { data := contents }
     { data := contents, readable := true } rfl rfl ⟨rfl, rfl, rfl, rfl⟩
-  unfold marshalLoadFile loads
-  dsimp only
+  unfold marshalLoadFile loadsCore
+  rw [readObject_run]
+  simp only [show ({ data := contents, readable := true } : RSt).readable = true from rfl, ite_true, hA]
   revert hs
-  generalize (readObject cfg (loadsFuel contents)).run { data := contents } = A
-  generalize (readObject cfg (loadsFuel contents)).run { data := contents, readable := true } = B
+  generalize (readObjectCore cfg (loadsFuel contents)).run { data := contents } = A
+  generalize (readObjectCore cfg (loadsFuel contents)).run { data := contents, readable := true } = B
   intro hs
   cases A with
   | error e =>

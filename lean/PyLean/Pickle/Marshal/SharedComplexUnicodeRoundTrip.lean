@@ -27,7 +27,7 @@ def SharedComplexRoundTrip : Prop :=
     wcfg.unique (.ref 0) = true → 2 ≤ wcfg.stack → as.length < 0x7fffffff → as.length ≤ cfg.maxSlots →
     dumpsCore wcfg h (.ref 0) version ac =
         .ok ((91 % 256 :: longLE as.length) ++ encG (fun a => 249 :: (leBytes8 (res a) ++ leBytes8 (ims a))) as []) ∧
-      loads cfg ((91 % 256 :: longLE as.length) ++ encG (fun a => 249 :: (leBytes8 (res a) ++ leBytes8 (ims a))) as []) =
+      loadsCore cfg ((91 % 256 :: longLE as.length) ++ encG (fun a => 249 :: (leBytes8 (res a) ++ leBytes8 (ims a))) as []) =
         .ok (.ref 0, [.list (slotsOf as [])] ++ poolObjsG (fun a => Obj.complex (res a) (ims a)) (finalP as [])) ∧
       (∀ (i j a b : Nat), as[i]? = some a → as[j]? = some b →
         ((slotsOf as [])[i]? = (slotsOf as [])[j]? ↔ a = b)) ∧
@@ -81,7 +81,7 @@ def SharedUnicodeRoundTrip : Prop :=
     wcfg.unique (.ref 0) = true → 2 ≤ wcfg.stack → as.length < 0x7fffffff → as.length ≤ cfg.maxSlots →
     dumpsCore wcfg h (.ref 0) version ac =
         .ok ((91 % 256 :: longLE as.length) ++ encG (fun a => 245 :: (longLE (utf8Bytes (ss a)).length ++ utf8Bytes (ss a))) as []) ∧
-      loads cfg ((91 % 256 :: longLE as.length) ++ encG (fun a => 245 :: (longLE (utf8Bytes (ss a)).length ++ utf8Bytes (ss a))) as []) =
+      loadsCore cfg ((91 % 256 :: longLE as.length) ++ encG (fun a => 245 :: (longLE (utf8Bytes (ss a)).length ++ utf8Bytes (ss a))) as []) =
         .ok (.ref 0, [.list (slotsOf as [])] ++ poolObjsG (fun a => Obj.str (ss a) false) (finalP as [])) ∧
       (∀ (i j a b : Nat), as[i]? = some a → as[j]? = some b →
         ((slotsOf as [])[i]? = (slotsOf as [])[j]? ↔ a = b)) ∧

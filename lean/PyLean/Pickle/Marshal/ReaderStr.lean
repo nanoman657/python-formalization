@@ -237,7 +237,7 @@ theorem roundtrip_unicode (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (s : St
     (hl : (s.length : Int) ≤ size32Max) (hu : ((utf8Bytes s).length : Int) ≤ size32Max)
     (version : Int) (hna : ¬ (4 ≤ version ∧ isAscii s = true)) (ac : Bool) (hst : 1 ≤ wcfg.stack) :
     ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧
-      loads cfg D = .ok (.ref 0, [strObj s (decide (3 ≤ version) && interned)]) := by
+      loadsCore cfg D = .ok (.ref 0, [strObj s (decide (3 ≤ version) && interned)]) := by
   obtain ⟨f, hf, hd⟩ := dumps_str wcfg h a s interned hx hs hl hu version ac hst
   refine ⟨_, hd, ?_⟩
   have hna' : ¬ (version ≥ 4 ∧ isAscii s = true) := hna
@@ -293,7 +293,7 @@ def ReaderStr : Prop :=
     ((utf8Bytes s).length : Int) ≤ size32Max → ∀ (version : Int), ¬ (4 ≤ version ∧ isAscii s = true) →
     ∀ (ac : Bool), 1 ≤ wcfg.stack →
     ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧
-      loads cfg D = .ok (.ref 0, [strObj s (decide (3 ≤ version) && interned)]))
+      loadsCore cfg D = .ok (.ref 0, [strObj s (decide (3 ≤ version) && interned)]))
 
 theorem readerStr_proven : ReaderStr :=
   ⟨fun cfg fuel depth hd c f i hc s hs hl st rest hst =>

@@ -360,7 +360,7 @@ theorem encS_length_ge (val : Nat → Int) : ∀ (as P : List Nat), as.length �
 theorem sharedLeaves_reads (cfg : Cfg) (val : Nat → Int) (as : List Nat)
     (hl : ∀ a ∈ as, ((b15 (val a).natAbs).length : Int) ≤ size32Max)
     (hn : as.length < 0x7fffffff) (hm : as.length ≤ cfg.maxSlots) :
-    loads cfg ((91 % 256 :: longLE as.length) ++ encS val as []) =
+    loadsCore cfg ((91 % 256 :: longLE as.length) ++ encS val as []) =
       .ok (.ref 0, [.list (slotsOf as [])] ++ poolObjs val (finalP as [])) := by
   generalize hD : ((91 % 256 :: longLE as.length) ++ encS val as []) = D
   have hlen := encS_length_ge val as []
@@ -461,7 +461,7 @@ def SharedLeavesRoundTrip : Prop :=
     (∀ a ∈ as, h.get a = .int (val a) ∧ wcfg.unique (.ref a) = false ∧ ((b15 (val a).natAbs).length : Int) ≤ size32Max) →
     wcfg.unique (.ref 0) = true → 2 ≤ wcfg.stack → as.length < 0x7fffffff → as.length ≤ cfg.maxSlots →
     dumpsCore wcfg h (.ref 0) version ac = .ok ((91 % 256 :: longLE as.length) ++ encS val as []) ∧
-      loads cfg ((91 % 256 :: longLE as.length) ++ encS val as []) =
+      loadsCore cfg ((91 % 256 :: longLE as.length) ++ encS val as []) =
         .ok (.ref 0, [.list (slotsOf as [])] ++ poolObjs val (finalP as [])) ∧
       (∀ (i j a b : Nat), as[i]? = some a → as[j]? = some b →
         ((slotsOf as [])[i]? = (slotsOf as [])[j]? ↔ a = b)) ∧

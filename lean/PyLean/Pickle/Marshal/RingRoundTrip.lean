@@ -221,7 +221,7 @@ theorem ring_fill (cfg : Cfg) (n : Nat) (hn : 1 ≤ n) (hm : 1 ≤ cfg.maxSlots)
 
 
 theorem ring_reads (cfg : Cfg) (n : Nat) (hn : 1 ≤ n) (hm : 1 ≤ cfg.maxSlots) (hdep : n + 1 ≤ maxDepth) :
-    loads cfg (ringB n) = .ok (.ref 0, ringT n 0 n) := by
+    loadsCore cfg (ringB n) = .ok (.ref 0, ringT n 0 n) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   have hlen : (ringB (m + 1)).length = 5 * (m + 1) + 5 := ringB_length _
   have hD : ringB (m + 1) = 219 :: (longLE 1 ++ (ringB m ++ [])) := by simp [ringB]
@@ -270,7 +270,7 @@ def RingRoundTrip : Prop :=
     (∀ i, i < n → h.get i = .list [some (Val.ref ((i + 1) % n))]) →
     (∀ i, i < n → wcfg.unique (.ref i) = false) → n + 1 ≤ maxDepth → n + 1 ≤ wcfg.stack → 1 ≤ cfg.maxSlots →
     dumpsCore wcfg h (.ref 0) version ac = .ok (ringB n) ∧
-      loads cfg (ringB n) = .ok (.ref 0, ringT n 0 n) ∧
+      loadsCore cfg (ringB n) = .ok (.ref 0, ringT n 0 n) ∧
       (ringT n 0 n).length = n ∧
       ∀ i, i < n → (ringT n 0 n)[i]? = some (Obj.list [some (Val.ref ((i + 1) % n))])
 

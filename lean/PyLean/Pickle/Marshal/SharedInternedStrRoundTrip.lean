@@ -273,7 +273,7 @@ theorem sharedG_reads (cfg : Cfg) (lb : Nat → List Nat) (lo : Nat → Obj) (F0
     (hpos : ∀ a, 1 ≤ (lb a).length)
     (hl : ∀ a ∈ as, ∀ (f : Nat), F0 ≤ f → ∀ (s : RSt) (rest : List Nat), s.data.drop s.pos = lb a ++ rest → s.refs.length < 0x7ffffffe → (rObject cfg (f + 1) 1).run s = .ok (some (.ref s.heap.length), { s with pos := s.pos + (lb a).length, heap := s.heap ++ [lo a], refs := s.refs ++ [some (.ref s.heap.length)] }))
     (hn : as.length < 0x7fffffff) (hm : as.length ≤ cfg.maxSlots) :
-    loads cfg ((91 % 256 :: longLE as.length) ++ encG lb as []) =
+    loadsCore cfg ((91 % 256 :: longLE as.length) ++ encG lb as []) =
       .ok (.ref 0, [.list (slotsOf as [])] ++ poolObjsG lo (finalP as [])) := by
   generalize hD : ((91 % 256 :: longLE as.length) ++ encG lb as []) = D
   have hlen := encG_length_ge lb hpos as []
@@ -360,7 +360,7 @@ def SharedInternedStrRoundTrip : Prop :=
     wcfg.unique (.ref 0) = true → 2 ≤ wcfg.stack → as.length < 0x7fffffff → as.length ≤ cfg.maxSlots →
     dumpsCore wcfg h (.ref 0) version ac =
         .ok ((91 % 256 :: longLE as.length) ++ encG (fun a => 218 :: ((ss a).length :: ss a)) as []) ∧
-      loads cfg ((91 % 256 :: longLE as.length) ++ encG (fun a => 218 :: ((ss a).length :: ss a)) as []) =
+      loadsCore cfg ((91 % 256 :: longLE as.length) ++ encG (fun a => 218 :: ((ss a).length :: ss a)) as []) =
         .ok (.ref 0, [.list (slotsOf as [])] ++ poolObjsG (fun a => Obj.str (ss a) true) (finalP as [])) ∧
       (∀ (i j a b : Nat), as[i]? = some a → as[j]? = some b →
         ((slotsOf as [])[i]? = (slotsOf as [])[j]? ↔ a = b)) ∧

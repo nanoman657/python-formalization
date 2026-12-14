@@ -607,8 +607,8 @@ open PyLean
 
 theorem loads_intBytes (cfg : Cfg) (x : Int) (f : Bool)
     (hl : ((b15 x.natAbs).length : Int) ≤ size32Max) :
-    loads cfg (intBytes x (if f then 128 else 0)) = .ok (.ref 0, [.int x]) := by
-  unfold loads readObject loadsFuel
+    loadsCore cfg (intBytes x (if f then 128 else 0)) = .ok (.ref 0, [.int x]) := by
+  unfold loadsCore readObjectCore loadsFuel
   rw [show 4 * (intBytes x (if f then 128 else 0)).length + 8
       = (4 * (intBytes x (if f then 128 else 0)).length + 7) + 1 by omega]
   have := rObject_int cfg (4 * (intBytes x (if f then 128 else 0)).length + 7) 0 (by simp [maxDepth]) x f hl
@@ -719,7 +719,7 @@ not assumed away silently): `|x| < 2 ^ (15 * (2 ^ 31 - 1))`, the most base-`2 ^ 
 def MarshalIntRoundtrip : Prop :=
   ∀ (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (x : Int) (version : Int) (allowCode : Bool),
     h.get a = .int x → 1 ≤ wcfg.stack → x.natAbs < 2 ^ (15 * size32Max.toNat) →
-    ∃ b, dumpsCore wcfg h (.ref a) version allowCode = .ok b ∧ loads cfg b = .ok (.ref 0, [.int x])
+    ∃ b, dumpsCore wcfg h (.ref a) version allowCode = .ok b ∧ loadsCore cfg b = .ok (.ref 0, [.int x])
 
 theorem marshalIntRoundtrip_proven : MarshalIntRoundtrip := by
   intro wcfg cfg h a x version allowCode hx hst hbig

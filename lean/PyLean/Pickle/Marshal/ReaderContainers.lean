@@ -207,8 +207,8 @@ theorem rObject_smalltuple (cfg : Cfg) (fuel depth : Nat) (hd : depth + 2 ≤ ma
 theorem loads_of_rObject_ge (cfg : Cfg) (D : List Nat) (v : Val) (s' : RSt) (N : Nat)
     (hN : N ≤ 4 * D.length + 7)
     (h : ∀ fuel, N ≤ fuel → (rObject cfg (fuel + 1) 0).run { data := D } = .ok (some v, s')) :
-    loads cfg D = .ok (v, s'.heap) := by
-  unfold loads readObject loadsFuel
+    loadsCore cfg D = .ok (v, s'.heap) := by
+  unfold loadsCore readObjectCore loadsFuel
   rw [show 4 * D.length + 8 = (4 * D.length + 7) + 1 by omega]
   simp only [StateT.run_bind]
   rw [h _ hN]
@@ -232,7 +232,7 @@ theorem roundtrip_tuple_atoms (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (vs
     (hx : h.get a = .tuple (vs.map some)) (hat : ∀ v ∈ vs, ∃ b, atomByte (some v) = some b ∧ b ≠ 48)
     (h1 : 1 ≤ vs.length) (h2 : vs.length < 256) (h3 : vs.length ≤ cfg.maxSlots) (version : Int)
     (hv : 4 ≤ version) (ac : Bool) (hst : 2 ≤ wcfg.stack) :
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.tuple (vs.map some)]) := by
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.tuple (vs.map some)]) := by
   have hat' : ∀ x ∈ vs.map some, (atomByte x).isSome := by
     intro x hx'
     obtain ⟨v, hv', rfl⟩ := List.mem_map.mp hx'
@@ -272,7 +272,7 @@ def ReaderTuples : Prop :=
   (∀ (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (vs : List Val), h.get a = .tuple (vs.map some) →
     (∀ v ∈ vs, ∃ b, atomByte (some v) = some b ∧ b ≠ 48) → 1 ≤ vs.length → vs.length < 256 →
     vs.length ≤ cfg.maxSlots → ∀ (version : Int), 4 ≤ version → ∀ (ac : Bool), 2 ≤ wcfg.stack →
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.tuple (vs.map some)]))
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.tuple (vs.map some)]))
 
 theorem readerTuples_proven : ReaderTuples :=
   ⟨fun cfg fuel depth hd c fl hc vs hat h1 h2 h3 hf s rest hs =>

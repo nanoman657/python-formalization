@@ -11,8 +11,9 @@ import PyLean.Pickle.Marshal.Pieces
   set, and the depth check of `r_object` (:1208-1223).
 * `_PyMarshal_WriteObjectToString` (:1929-1983): the exception for each error code.
 
-The audit events (`marshal.loads`, `marshal.load`, `marshal.dumps`) run Python code in a hook; the
-model has no audit hooks, so none of the statements below says anything about a hook raising.
+The audit events (`marshal.loads`, `marshal.load`, `marshal.dumps`) run Python code in a hook (`Cfg.audit`,
+`WCfg.audit`). Statements about `loadsCore` and `dumpsCore` are about the walk with no hook installed;
+`ReaderAudit` (below) and `AuditHookOutcomes` (AuditHook.lean) say what a hook does.
 -/
 
 namespace PyLean.Pickle.Marshal
@@ -81,9 +82,9 @@ theorem loadsFuel_cons (c : Nat) (rest : List Nat) :
   simp [loadsFuel]; omega
 
 theorem loads_null (cfg : Cfg) (c : Nat) (rest : List Nat) (hc : c = 48 ∨ c = 176) :
-    loads cfg (c :: rest) = .error (.typeError "NULL object in marshal data for object") := by
+    loadsCore cfg (c :: rest) = .error (.typeError "NULL object in marshal data for object") := by
   have hc' : c < 256 := by omega
-  unfold loads readObject
+  unfold loadsCore readObjectCore
   rw [loadsFuel_cons]
   have h := rObject_null cfg (4 * rest.length + 11) 0 (by simp [maxDepth]) { data := c :: rest } c rest hc
     (by simp)
@@ -91,11 +92,11 @@ theorem loads_null (cfg : Cfg) (c : Nat) (rest : List Nat) (hc : c = 48 ∨ c = 
   rw [h]
   rfl
 
-theorem loads_empty (cfg : Cfg) : loads cfg [] = .error (eofError "EOF read where object expected") := by
+theorem loads_empty (cfg : Cfg) : loadsCore cfg [] = .error (eofError "EOF read where object expected") := by
   rfl
 
-theorem loads_none (cfg : Cfg) (rest : List Nat) : loads cfg (78 :: rest) = .ok (.none, []) := by
-  unfold loads readObject
+theorem loads_none (cfg : Cfg) (rest : List Nat) : loadsCore cfg (78 :: rest) = .ok (.none, []) := by
+  unfold loadsCore readObjectCore
   rw [loadsFuel_cons]
   have h := rObject_none cfg (4 * rest.length + 11) 0 (by simp [maxDepth]) { data := 78 :: rest } rest (by simp)
   simp only [StateT.run_bind]
@@ -104,8 +105,8 @@ theorem loads_none (cfg : Cfg) (rest : List Nat) : loads cfg (78 :: rest) = .ok 
 
 theorem loads_code_disallowed (cfg : Cfg) (hc : cfg.allowCode = false) (c : Nat) (rest : List Nat)
     (hcc : c = 99 ∨ c = 227) :
-    loads cfg (c :: rest) = .error (.valueError "unmarshalling code objects is disallowed") := by
-  unfold loads readObject
+    loadsCore cfg (c :: rest) = .error (.valueError "unmarshalling code objects is disallowed") := by
+  unfold loadsCore readObjectCore
   rw [loadsFuel_cons]
   have h := rObject_code_disallowed cfg hc (4 * rest.length + 11) 0 (by simp [maxDepth]) { data := c :: rest }
     c rest hcc (by simp)
@@ -121,10 +122,10 @@ exception, and `read_object` turns that into `TypeError "NULL object in marshal 
 type byte is that error; one below, `TYPE_NONE` reads. The model has no audit hook, so the
 `marshal.loads` event is not in the statement. -/
 def ReadObjectOutcomes : Prop :=
-  (∀ cfg : Cfg, loads cfg [] = .error (eofError "EOF read where object expected")) ∧
+  (∀ cfg : Cfg, loadsCore cfg [] = .error (eofError "EOF read where object expected")) ∧
   (∀ (cfg : Cfg) (c : Nat) (rest : List Nat), (c = 48 ∨ c = 176) →
-    loads cfg (c :: rest) = .error (.typeError "NULL object in marshal data for object")) ∧
-  (∀ (cfg : Cfg) (rest : List Nat), loads cfg (78 :: rest) = .ok (.none, [])) ∧
+    loadsCore cfg (c :: rest) = .error (.typeError "NULL object in marshal data for object")) ∧
+  (∀ (cfg : Cfg) (rest : List Nat), loadsCore cfg (78 :: rest) = .ok (.none, [])) ∧
   (∀ (cfg : Cfg) (fuel depth : Nat), maxDepth ≤ depth → ∀ (s : RSt) (c : Nat) (rest : List Nat),
     c < 256 → s.data.drop s.pos = c :: rest →
     (rObject cfg (fuel + 1) depth).run s = .error (.valueError "recursion limit exceeded")) ∧
@@ -148,16 +149,50 @@ def ReadEntryPoint : Prop :=
   (∀ (cfg : Cfg) (data : List Nat),
     pyMarshalReadObjectFromString cfg data = loads { cfg with allowCode := true } data) ∧
   (∀ (cfg : Cfg) (rest : List Nat), cfg.allowCode = false →
-    loads cfg (99 :: rest) = .error (.valueError "unmarshalling code objects is disallowed") ∧
-    loads cfg (227 :: rest) = .error (.valueError "unmarshalling code objects is disallowed")) ∧
-  (∀ cfg : Cfg, pyMarshalReadObjectFromString cfg [99] = .error (eofError "marshal data too short") ∧
+    loadsCore cfg (99 :: rest) = .error (.valueError "unmarshalling code objects is disallowed") ∧
+    loadsCore cfg (227 :: rest) = .error (.valueError "unmarshalling code objects is disallowed")) ∧
+  (∀ cfg : Cfg, cfg.audit (.loads [99]) = .ok () → cfg.audit (.loads [227]) = .ok () →
+    pyMarshalReadObjectFromString cfg [99] = .error (eofError "marshal data too short") ∧
     pyMarshalReadObjectFromString cfg [227] = .error (eofError "marshal data too short"))
 
 theorem readEntryPoint_proven : ReadEntryPoint :=
   ⟨fun _ _ => rfl,
    fun cfg rest hc => ⟨loads_code_disallowed cfg hc 99 rest (Or.inl rfl),
      loads_code_disallowed cfg hc 227 rest (Or.inr rfl)⟩,
-   fun cfg => ⟨rfl, rfl⟩⟩
+   fun cfg h1 h2 => ⟨by
+      rw [show pyMarshalReadObjectFromString cfg [99] = loads { cfg with allowCode := true } [99] from rfl,
+        loads_noHook { cfg with allowCode := true } [99] h1]; rfl,
+    by
+      rw [show pyMarshalReadObjectFromString cfg [227] = loads { cfg with allowCode := true } [227] from rfl,
+        loads_noHook { cfg with allowCode := true } [227] h2]; rfl⟩⟩
+
+/-- **What the audit hook of `read_object` does** (marshal.c:1793-1801). For every reader configuration and
+input: `marshal.loads` and `PyMarshal_ReadObjectFromString` raise the event `marshal.loads` with all the bytes
+given, trailing bytes included, and a hook that raises ends them with its exception before anything is read; a
+hook that returns gives the walk (`loadsCore`). `marshal.load`, once `file.read(0)` has given bytes, raises
+`marshal.load` instead, and a hook that raises ends it with its exception. Source: invariant (the event and its
+failure path, :1793-1801), sys.audit (Doc/library/sys.rst) and the audit events table. -/
+def ReaderAudit : Prop :=
+  (∀ (cfg : Cfg) (data : List Nat) (e : PyExc), cfg.audit (.loads data) = .error e →
+    loads cfg data = .error e ∧ pyMarshalReadObjectFromString cfg data = .error e) ∧
+  (∀ (cfg : Cfg) (data : List Nat), cfg.audit (.loads data) = .ok () →
+    loads cfg data = loadsCore cfg data ∧
+    pyMarshalReadObjectFromString cfg data = loadsCore { cfg with allowCode := true } data) ∧
+  (∀ (cfg : Cfg) (contents : List Nat) (e : PyExc), cfg.audit .load = .error e →
+    marshalLoadFile cfg .bytes contents = .error e)
+
+theorem readerAudit_proven : ReaderAudit := by
+  refine ⟨fun cfg data e he => ?_, fun cfg data hp => ?_, fun cfg contents e he => ?_⟩
+  · refine ⟨by rw [loads_eq, he], ?_⟩
+    rw [show pyMarshalReadObjectFromString cfg data = loads { cfg with allowCode := true } data from rfl,
+      loads_eq]
+    exact (show ({ cfg with allowCode := true } : Cfg).audit (.loads data) = .error e from he) ▸ rfl
+  · refine ⟨loads_noHook cfg data hp, ?_⟩
+    rw [show pyMarshalReadObjectFromString cfg data = loads { cfg with allowCode := true } data from rfl]
+    exact loads_noHook { cfg with allowCode := true } data hp
+  · unfold marshalLoadFile
+    rw [readObject_run]
+    simp only [show ({ data := contents, readable := true } : RSt).readable = true from rfl, ite_true, he]
 
 /-! ## `dumpsCore` of one object -/
 

@@ -16,8 +16,8 @@ open PyLean
 
 theorem loads_of_rObject (cfg : Cfg) (D : List Nat) (v : Val) (s' : RSt)
     (h : ∀ fuel, (rObject cfg (fuel + 1) 0).run { data := D } = .ok (some v, s')) :
-    loads cfg D = .ok (v, s'.heap) := by
-  unfold loads readObject loadsFuel
+    loadsCore cfg D = .ok (v, s'.heap) := by
+  unfold loadsCore readObjectCore loadsFuel
   rw [show 4 * D.length + 8 = (4 * D.length + 7) + 1 by omega]
   simp only [StateT.run_bind]
   rw [h]
@@ -26,7 +26,7 @@ theorem loads_of_rObject (cfg : Cfg) (D : List Nat) (v : Val) (s' : RSt)
 theorem roundtrip_bytes (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (b : List Nat) (hx : h.get a = .bytes b)
     (hb : ∀ c ∈ b, c < 256) (hl : (b.length : Int) ≤ size32Max) (version : Int) (ac : Bool)
     (hst : 1 ≤ wcfg.stack) :
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.bytes b]) := by
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.bytes b]) := by
   refine ⟨_, dumps_bytes wcfg h a b hx hb hl version ac hst, ?_⟩
   by_cases hc : 3 ≤ version ∧ wcfg.unique (.ref a) = false
   · simp only [hc, and_self, ite_true]
@@ -38,7 +38,7 @@ theorem roundtrip_bytes (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (b : List
 
 theorem roundtrip_float (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (x : Binary64.F64) (hx : h.get a = .float x)
     (version : Int) (hv : 1 < version) (ac : Bool) (hst : 1 ≤ wcfg.stack) :
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.float x]) := by
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.float x]) := by
   refine ⟨_, dumps_float wcfg h a x hx version hv ac hst, ?_⟩
   by_cases hc : 3 ≤ version ∧ wcfg.unique (.ref a) = false
   · simp only [hc, and_self, ite_true]
@@ -65,7 +65,7 @@ theorem roundtrip_ascii (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (s : List
     (hx : h.get a = .str s interned) (hs : ∀ c ∈ s, c ≤ 0x10FFFF) (ha : isAscii s = true) (hlen : s.length < 256)
     (version : Int) (hv : 4 ≤ version) (ac : Bool) (hst : 1 ≤ wcfg.stack) :
     ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧
-      loads cfg D = .ok (.ref 0, [strObj s interned]) := by
+      loadsCore cfg D = .ok (.ref 0, [strObj s interned]) := by
   have hl : (s.length : Int) ≤ size32Max := by simp only [size32Max]; omega
   have hu : ((utf8Bytes s).length : Int) ≤ size32Max := by
     have := utf8Bytes_ascii s ha
@@ -90,7 +90,7 @@ theorem roundtrip_ascii (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (s : List
 theorem roundtrip_atom (wcfg : WCfg) (cfg : Cfg) (h : Heap) (version : Int) (ac : Bool) (hst : 1 ≤ wcfg.stack)
     (v : Val) (c : Nat) (hv : (v = .none ∧ c = 78) ∨ (v = .stopIter ∧ c = 83) ∨ (v = .ellipsis ∧ c = 46) ∨
       (v = .false ∧ c = 70) ∨ (v = .true ∧ c = 84)) :
-    dumpsCore wcfg h v version ac = .ok [c] ∧ loads cfg [c] = .ok (v, []) := by
+    dumpsCore wcfg h v version ac = .ok [c] ∧ loadsCore cfg [c] = .ok (v, []) := by
   refine ⟨dumps_atom wcfg h v version ac hst c (by rcases hv with h | h | h | h | h <;> simp [h]), ?_⟩
   have hc : c < 256 := by rcases hv with ⟨_, h⟩ | ⟨_, h⟩ | ⟨_, h⟩ | ⟨_, h⟩ | ⟨_, h⟩ <;> omega
   have hv' : (c % 128 = 78 ∧ v = .none) ∨ (c % 128 = 83 ∧ v = .stopIter) ∨ (c % 128 = 46 ∧ v = .ellipsis) ∨
@@ -152,7 +152,7 @@ theorem rObject_complex (cfg : Cfg) (fuel depth : Nat) (hd : depth + 1 ≤ maxDe
 
 theorem roundtrip_complex (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (re im : Binary64.F64)
     (hx : h.get a = .complex re im) (version : Int) (hv : 1 < version) (ac : Bool) (hst : 1 ≤ wcfg.stack) :
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.complex re im]) := by
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.complex re im]) := by
   refine ⟨_, dumps_complex wcfg h a re im hx version hv ac hst, ?_⟩
   by_cases hc : 3 ≤ version ∧ wcfg.unique (.ref a) = false
   · simp only [hc, and_self, ite_true]
@@ -255,7 +255,7 @@ theorem roundtrip_asciiLong (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (s : 
     (hx : h.get a = .str s interned) (hs : ∀ c ∈ s, c ≤ 0x10FFFF) (ha : isAscii s = true) (hlen : 256 ≤ s.length)
     (hl : (s.length : Int) ≤ size32Max) (version : Int) (hv : 4 ≤ version) (ac : Bool) (hst : 1 ≤ wcfg.stack) :
     ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧
-      loads cfg D = .ok (.ref 0, [strObj s interned]) := by
+      loadsCore cfg D = .ok (.ref 0, [strObj s interned]) := by
   have hu : ((utf8Bytes s).length : Int) ≤ size32Max := by
     rw [utf8Bytes_ascii s ha]; exact hl
   obtain ⟨f, hf, hd⟩ := dumps_str wcfg h a s interned hx hs hl hu version ac hst
@@ -285,20 +285,20 @@ def LeafRoundTrips : Prop :=
   (∀ (wcfg : WCfg) (cfg : Cfg) (h : Heap) (version : Int) (ac : Bool), 1 ≤ wcfg.stack → ∀ (v : Val) (c : Nat),
     ((v = .none ∧ c = 78) ∨ (v = .stopIter ∧ c = 83) ∨ (v = .ellipsis ∧ c = 46) ∨
       (v = .false ∧ c = 70) ∨ (v = .true ∧ c = 84)) →
-    dumpsCore wcfg h v version ac = .ok [c] ∧ loads cfg [c] = .ok (v, [])) ∧
+    dumpsCore wcfg h v version ac = .ok [c] ∧ loadsCore cfg [c] = .ok (v, [])) ∧
   (∀ (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (b : List Nat), h.get a = .bytes b → (∀ c ∈ b, c < 256) →
     (b.length : Int) ≤ size32Max → ∀ (version : Int) (ac : Bool), 1 ≤ wcfg.stack →
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.bytes b])) ∧
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.bytes b])) ∧
   (∀ (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (x : Binary64.F64), h.get a = .float x → ∀ (version : Int),
     1 < version → ∀ (ac : Bool), 1 ≤ wcfg.stack →
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.float x])) ∧
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.float x])) ∧
   (∀ (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (s : List Nat) (interned : Bool), h.get a = .str s interned →
     (∀ c ∈ s, c ≤ 0x10FFFF) → isAscii s = true → s.length < 256 → ∀ (version : Int), 4 ≤ version →
     ∀ (ac : Bool), 1 ≤ wcfg.stack →
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [strObj s interned])) ∧
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [strObj s interned])) ∧
   (∀ (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (re im : Binary64.F64), h.get a = .complex re im →
     ∀ (version : Int), 1 < version → ∀ (ac : Bool), 1 ≤ wcfg.stack →
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.complex re im])) ∧
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.complex re im])) ∧
   (∀ (cfg : Cfg) (fuel depth : Nat), depth + 1 ≤ maxDepth → ∀ (c : Nat) (f : Bool),
     ((c = 121 ∧ f = false) ∨ (c = 249 ∧ f = true)) → ∀ (re im : Binary64.F64) (s : RSt) (rest : List Nat),
     s.data.drop s.pos = c :: (leBytes8 re ++ (leBytes8 im ++ rest)) →
@@ -308,7 +308,7 @@ def LeafRoundTrips : Prop :=
   (∀ (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (s : List Nat) (interned : Bool), h.get a = .str s interned →
     (∀ c ∈ s, c ≤ 0x10FFFF) → isAscii s = true → 256 ≤ s.length → (s.length : Int) ≤ size32Max →
     ∀ (version : Int), 4 ≤ version → ∀ (ac : Bool), 1 ≤ wcfg.stack →
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [strObj s interned]))
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [strObj s interned]))
 
 theorem leafRoundTrips_proven : LeafRoundTrips :=
   ⟨fun wcfg cfg h version ac hst v c hv => roundtrip_atom wcfg cfg h version ac hst v c hv,

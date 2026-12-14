@@ -99,7 +99,7 @@ theorem roundtrip_frozendict_atoms (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat
     (hx : h.get a = .frozendict kvs) (hat : ∀ p ∈ kvs, AtomB p.1 ∧ AtomB p.2) (hnd : (kvs.map Prod.fst).Nodup)
     (hs1 : 1 ≤ cfg.hashStack) (he1 : 1 ≤ cfg.eqStack) (version : Int) (hv : 6 ≤ version) (ac : Bool)
     (hst : 2 ≤ wcfg.stack) :
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 1, [.dict kvs, .frozendict kvs]) := by
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 1, [.dict kvs, .frozendict kvs]) := by
   have hat' : ∀ x ∈ pairItems kvs, (atomByte x).isSome := by
     intro x hx'
     obtain ⟨p, hp, hxe⟩ : ∃ p ∈ kvs, x = some p.1 ∨ x = some p.2 := by
@@ -142,7 +142,7 @@ def ReaderFrozenDicts : Prop :=
     (∀ p ∈ kvs, AtomB p.1 ∧ AtomB p.2) → (kvs.map Prod.fst).Nodup → 1 ≤ cfg.hashStack → 1 ≤ cfg.eqStack →
     ∀ (version : Int), 6 ≤ version → ∀ (ac : Bool), 2 ≤ wcfg.stack →
     ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧
-      loads cfg D = .ok (.ref 1, [.dict kvs, .frozendict kvs]))
+      loadsCore cfg D = .ok (.ref 1, [.dict kvs, .frozendict kvs]))
 
 theorem readerFrozenDicts_proven : ReaderFrozenDicts :=
   ⟨fun cfg fuel depth hd c fl hc ps hs1 he1 hat hnd hf s rest hr hs =>

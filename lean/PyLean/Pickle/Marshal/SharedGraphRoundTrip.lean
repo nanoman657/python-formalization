@@ -554,7 +554,7 @@ def SharedGraphRoundTrip : Prop :=
     V.length + 1 ≤ wcfg.stack →
     let r := dfsVal h (V.length + 1) root []
     dumpsCore wcfg h root version ac = .ok r.1 ∧
-    loads cfg r.1 = .ok (renumVal r.2 root, r.2.map (fun a => renumObj r.2 (h.get a)))
+    loadsCore cfg r.1 = .ok (renumVal r.2 root, r.2.map (fun a => renumObj r.2 (h.get a)))
 
 theorem sharedGraphRoundTrip_proven : SharedGraphRoundTrip := by
   intro wcfg cfg h version ac V root hv hG hroot hV hdep hstk
@@ -573,7 +573,7 @@ theorem sharedGraphRoundTrip_proven : SharedGraphRoundTrip := by
       | .error e => Except.error e.toPy) = _
     rw [hw]
     simp
-  · unfold loads readObject
+  · unfold loadsCore readObjectCore
     have hbr : ∀ {α β : Type} (m : RM α) (k : α → RM β) (st : RSt),
         (StateT.bind m k).run st = (m.run st >>= fun p => (k p.1).run p.2) := fun _ _ _ => rfl
     erw [hbr, hr_eq]

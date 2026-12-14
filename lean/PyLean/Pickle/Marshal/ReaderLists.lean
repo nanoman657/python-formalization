@@ -191,7 +191,7 @@ theorem roundtrip_list_atoms (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (vs 
     (hx : h.get a = .list (vs.map some)) (hat : ∀ v ∈ vs, ∃ b, atomByte (some v) = some b ∧ b ≠ 48)
     (h3 : vs.length ≤ cfg.maxSlots) (hl : (vs.length : Int) ≤ size32Max) (version : Int) (ac : Bool)
     (hst : 2 ≤ wcfg.stack) :
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.list (vs.map some)]) := by
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.list (vs.map some)]) := by
   have hat' : ∀ x ∈ vs.map some, (atomByte x).isSome := by
     intro x hx'
     obtain ⟨v, hv', rfl⟩ := List.mem_map.mp hx'
@@ -230,7 +230,7 @@ def ReaderLists : Prop :=
   (∀ (wcfg : WCfg) (cfg : Cfg) (h : Heap) (a : Nat) (vs : List Val), h.get a = .list (vs.map some) →
     (∀ v ∈ vs, ∃ b, atomByte (some v) = some b ∧ b ≠ 48) → vs.length ≤ cfg.maxSlots →
     (vs.length : Int) ≤ size32Max → ∀ (version : Int) (ac : Bool), 2 ≤ wcfg.stack →
-    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loads cfg D = .ok (.ref 0, [.list (vs.map some)]))
+    ∃ D, dumpsCore wcfg h (.ref a) version ac = .ok D ∧ loadsCore cfg D = .ok (.ref 0, [.list (vs.map some)]))
 
 theorem readerLists_proven : ReaderLists :=
   ⟨fun cfg fuel depth hd c fl hc vs hat h3 hl hf s rest hs =>

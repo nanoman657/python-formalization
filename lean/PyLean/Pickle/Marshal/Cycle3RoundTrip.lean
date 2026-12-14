@@ -84,7 +84,7 @@ theorem cyc3A_fill (cfg : Cfg) (g depth : Nat) (hd : depth + 3 ≤ maxDepth) (hm
 
 
 theorem cyc3_reads (cfg : Cfg) (hm : 1 ≤ cfg.maxSlots) :
-    loads cfg (219 :: (longLE 1 ++ (219 :: (longLE 1 ++ (219 :: (longLE 1 ++ ([114 % 256] ++ longLE 0))))))) =
+    loadsCore cfg (219 :: (longLE 1 ++ (219 :: (longLE 1 ++ (219 :: (longLE 1 ++ ([114 % 256] ++ longLE 0))))))) =
       .ok (.ref 0, [.list [some (.ref 1)], .list [some (.ref 2)], .list [some (.ref 0)]]) := by
   generalize hD : (219 :: (longLE 1 ++ (219 :: (longLE 1 ++ (219 :: (longLE 1 ++ ([114 % 256] ++ longLE 0))))))) = D
   have hlen : D.length = 20 := by rw [← hD]; simp [longLE]
@@ -174,7 +174,7 @@ def Cycle3RoundTrip : Prop :=
     4 ≤ wcfg.stack → 1 ≤ cfg.maxSlots →
     dumpsCore wcfg h (.ref 0) version ac =
         .ok (219 :: (longLE 1 ++ (219 :: (longLE 1 ++ (219 :: (longLE 1 ++ ([114 % 256] ++ longLE 0))))))) ∧
-      loads cfg (219 :: (longLE 1 ++ (219 :: (longLE 1 ++ (219 :: (longLE 1 ++ ([114 % 256] ++ longLE 0))))))) =
+      loadsCore cfg (219 :: (longLE 1 ++ (219 :: (longLE 1 ++ (219 :: (longLE 1 ++ ([114 % 256] ++ longLE 0))))))) =
         .ok (.ref 0, [.list [some (.ref 1)], .list [some (.ref 2)], .list [some (.ref 0)]])
 
 theorem cycle3RoundTrip_proven : Cycle3RoundTrip := by
