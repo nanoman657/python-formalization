@@ -858,7 +858,9 @@ marshal-w-ref	proven	Python/marshal.c	w_ref
 marshal-w-ref-twice	proven	Python/marshal.c	w_ref
 marshal-w-init-refs	proven	Python/marshal.c	w_init_refs
 marshal-r-ref	proven	Python/marshal.c	r_ref
-marshal-w-reserve	proven	Python/marshal.c	w_reserve
+marshal-w-reserve	proven	Python/marshal.c	w_reserve,w_string
+marshal-dumps-end	proven	Python/marshal.c	_PyMarshal_WriteObjectToString,PyMarshal_WriteObjectToString,marshal_dumps_impl
+marshal-dumps-resize-refused-memoryerror	refuted	Python/marshal.c	marshal_dumps_impl,_PyMarshal_WriteObjectToString,w_object,w_complex_object,w_ref,w_reserve,w_string,w_long,w_pstring,w_init_refs
 marshal-reader-float-str	proven	Python/marshal.c	r_float_str
 marshal-writer-float-str-bytes	proven	Python/marshal.c	w_float_str
 marshal-writer-float-str	proven	Python/marshal.c	w_float_str

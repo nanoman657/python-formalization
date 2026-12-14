@@ -312,22 +312,24 @@ def wComplexObject (cfg : WCfg) (h : Heap) (version : Int) (allowCode : Bool) :
     | .set xs | .frozenset xs =>
       wByte ((if obj matches .set _ then 60 else 62) + flag)
       wSize xs.length
-      -- the sort keys: `_PyMarshal_WriteObjectToString(value, ...)` in a new writer
+      -- the sort keys: `_PyMarshal_WriteObjectToString(value, ...)` in a new writer (:681-703)
       let mut items : List (List Nat × Nat × Val) := []
       let mut i := 0
       let mut changed := false
-      for x in xs do
+      for x in setEntries (cfg.audit · version) (obj matches .set _) xs.length xs do
+        if i == xs.length then
+          changed := true
+          break
         -- the audit event of the nested `_PyMarshal_WriteObjectToString` (:1933)
         match cfg.audit x version with
         | .raise _ => wErr .unmarshallable
-        | .resizeSet => changed := true
-        | .pass => pure ()
+        | _ => pure ()
         match ← liftExcept (writeString cfg h version allowCode (← get).limit fuel cstack x) with
         | none => wErr .unmarshallable
         | some dump =>
           items := items ++ [(dump, i, x)]
           i := i + 1
-      if changed then wErr .setChangedSize
+      if changed || i != xs.length then wErr .setChangedSize
       for (_, _, x) in sortKeys items do
         wObject cfg h version allowCode fuel depth cstack true (some x)
     | .code c =>

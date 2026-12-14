@@ -60,10 +60,12 @@ possible_fix: |
   stops and the `MemoryError` is the one returned.
 reproduces:
   python3 (3.15.2): REPRODUCED (built from the 3.15.2 release tarball in this environment)
-  main: not run here (no main interpreter in this environment); python/cpython#156942 is closed and fixed on main by gh-156944 for 3.16 only.
+  main: not reproduced on 3.16.0a2+dev (heads/main:cc75ddb, built in the coordinating session); both lists raise MemoryError there, and __buffer__ of a later element is not called, as gh-156944 sets an error flag in w_reserve.
 duplicates:
-  issues: ["python/cpython#156942 (closed 2026-09-18): the same masking; fixed on main by gh-156944 for 3.16 only, not backported. Status as given in the task brief; the issue itself could not be read here."]
-  queries: ["gh api repos/python/cpython/issues/156942: refused, GitHub access to python/cpython is not enabled for this session (only git reads are served), so the issue was not read",
+  issues: ["python/cpython#156942 'marshal replaces the exception raised while writing with a generic ValueError' (closed 2026-09-18, labels type-bug, interpreter-core, 3.16): the same masking; fixed on main by gh-156944 for 3.16 only, not backported. Found by the coordinating session's search below."]
+  queries: ["gh api search/issues -f q='repo:python/cpython is:issue marshal replaces the exception raised while writing ValueError' (coordinating session): python/cpython#156942",
+            "gh api search/issues -f q='repo:python/cpython is:issue marshal allocation failure' (coordinating session): #151895, a different cause",
+            "gh api repos/python/cpython/issues/156942: refused, GitHub access to python/cpython is not enabled for this session (only git reads are served), so the issue was not read",
             "gh api search/issues repo:python/cpython marshal dumps MemoryError resize: refused the same way",
             "gh api search/issues repo:python/cpython w_reserve marshal: refused the same way",
             "gh api search/issues repo:python/cpython marshal.dumps MemoryError masked unmarshallable: refused the same way",
