@@ -81,11 +81,41 @@ def encVal (h : Heap) : Nat → Bool → Val → EM Json
 def loadsJson (r : Py (Val × Heap)) : Json :=
   encPy (fun (v, h) => (encVal h (h.length + 4) false v).run' []) r
 
-/-- The difftest never completes a code object; reaching `newCode` is a harness error. A tuple
-or list over `2 ^ 22` slots is a `MemoryError` here, and the harness skips such cases: CPython's
-outcome for them depends on the machine's memory. -/
+/-- The size of a `bytes` value and of a `tuple` value on the heap, for the harness's code constructor. -/
+def bytesLenV (h : Heap) : Val → Option Nat
+  | .ref a => match h.get a with | .bytes b => some b.length | _ => none
+  | _ => none
+
+def tupleLenV (h : Heap) : Val → Option Nat
+  | .emptyTuple => some 0
+  | .ref a => match h.get a with | .tuple xs => some xs.length | _ => none
+  | _ => none
+
+def isStrV (h : Heap) : Val → Bool
+  | .ref a => match h.get a with | .str _ _ => true | _ => false
+  | _ => false
+
+/-- The first check of `_PyCode_Validate` (Objects/codeobject.c:446-466), which `r_object` calls on a code object
+it has read in full (Python/marshal.c:1697): counts and the types of the fields; a failure is
+`PyErr_BadInternalCall`, `SystemError` with the file and line. The rest of `_PyCode_Validate` and `_PyCode_New`
+are not modelled, so a code object that passes this check is a harness error. -/
+def diffNewCode (h : Heap) (c : CodeFields) : Py Unit :=
+  if c.argcount < c.posonlyargcount || c.posonlyargcount < 0 || c.kwonlyargcount < 0 ||
+      c.stacksize < 0 || c.flags < 0 || (bytesLenV h c.code).isNone || (tupleLenV h c.consts).isNone ||
+      (tupleLenV h c.names).isNone || (tupleLenV h c.localsplusnames).isNone ||
+      (bytesLenV h c.localspluskinds).isNone ||
+      tupleLenV h c.localsplusnames != bytesLenV h c.localspluskinds ||
+      !isStrV h c.name || !isStrV h c.qualname || !isStrV h c.filename ||
+      (bytesLenV h c.linetable).isNone || (bytesLenV h c.exceptiontable).isNone then
+    .error (.named "SystemError" "Objects/codeobject.c:465: bad argument to internal function")
+  else .error (.named "HARNESS" "code object completed")
+
+/-- The difftest never builds a code object: `diffNewCode` refuses one whose fields fail the first check of
+`_PyCode_Validate`, and reaching the rest is a harness error. A tuple or list over `2 ^ 22` slots is a
+`MemoryError` here, and the harness skips such cases: CPython's outcome for them depends on the machine's
+memory. -/
 def diffCfg (allowCode : Bool) : Cfg :=
-  { allowCode, newCode := fun _ _ => .error (.named "HARNESS" "code object completed")
+  { allowCode, newCode := diffNewCode
     maxSlots := 2 ^ 22, hashStack := 2 ^ 20, eqStack := 2 ^ 20 }
 
 def getByteList (j : Json) (key : String) : Except String (List Nat) := do
