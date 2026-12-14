@@ -79,6 +79,7 @@ import PyLean.Pickle.Marshal.FileFlag
 import PyLean.Pickle.Marshal.FloatText
 import PyLean.Pickle.Marshal.ReadLong
 import PyLean.Pickle.Marshal.RefProps
+import PyLean.Pickle.Marshal.WfProps
 import PyLean.Pickle.Marshal.ReadFloatStr
 import PyLean.Pickle.Marshal.FloatAscii
 import PyLean.Pickle.Marshal.Entry
@@ -263,11 +264,27 @@ def entries : List Entry := [
     status := .proven, prop := ``RRefBehaviour, thm := some ``rRefBehaviour_proven
     notes := "The R_REF macro with a NULL object is the caller's error path (the exception is already set) and PyList_Append failure is an allocation failure; neither is in the model. Difftest: loads of streams with flagged objects and TYPE_REF to valid, placeholder and missing slots." },
   { id := "marshal-w-reserve", pyFile := "Python/marshal.c"
-    pyFns := ["w_reserve"]
-    statement := "w_reserve on a bytes writer returns 0 without a new error when ptr is NULL; otherwise the new size is size + max(delta, needed) with delta = size + 1024 up to 16 MiB and size / 8 above, it is NOMEMORY exactly when that sum exceeds PY_SSIZE_T_MAX, a grown buffer holds the needed bytes, and WFERR_NOMEMORY is MemoryError."
-    source := "invariant (the writer's buffer always has room for the bytes written); Python/marshal.c:138-170, :1959-1979"
-    status := .proven, prop := ``WReserve, thm := some ``wReserve_proven
-    notes := "Chosen over an exclusion because the NOMEMORY outcome is deterministic arithmetic, not an allocator result. Model-only: it needs a buffer of about 2**62 bytes. A _PyBytes_Resize failure (an allocator MemoryError) and the FILE* branch (w_flush, excluded C-API writers) are not modelled; the model keeps the output as one list, so growth itself is invisible elsewhere. Review (HOLLOW) said wReserve is used by nothing in the writer and omits the _PyBytes_Resize failure. Not changed: making wByte and wString call wReserve would need the buffer as a size and a pointer instead of a list, and the only observable difference is the allocator's MemoryError, which no input forces (Python-level bytes cannot reach 2**62 bytes). So the row is the buffer-growth arithmetic alone and stays so; it should be read as 'models w_reserve in isolation', not as a statement about marshal.dumps." },
+    pyFns := ["w_reserve", "w_string"]
+    statement := "On a bytes writer, w_reserve returns 0 without a new error when ptr is NULL; otherwise the new size is size + max(delta, needed) with delta = size + 1024 up to 16 MiB and size / 8 above, it is NOMEMORY exactly when that sum exceeds PY_SSIZE_T_MAX, a grown buffer holds the needed bytes, and WFERR_NOMEMORY is MemoryError. w_byte and w_string write nothing once ptr is NULL, append without w_reserve while the buffer has room (w_byte: ptr != end; w_string: n <= end - ptr, nothing for n == 0), and otherwise reserve 1 (w_byte) or n - (end - ptr) (w_string): a grown buffer takes the bytes, a refused _PyBytes_Resize makes ptr NULL with no error code and writes nothing, and the PY_SSIZE_T_MAX overflow is WFERR_NOMEMORY."
+    source := "invariant (the writer's buffer always has room for the bytes written); Python/marshal.c:124-127, :138-170, :173-195, :1959-1979"
+    status := .proven, prop := ``PyLean.Pickle.Marshal.Wf.WfReserveRow, thm := some ``PyLean.Pickle.Marshal.Wf.wfReserveRow_proven
+    notes := "Mirrors the bytes writer in WriteWf.lean: the writer state is the buffer size (50 at :1937), ptr (= output length) and a NULL-ptr flag, and wByte/wString call wReserveM, which is wReserve plus the _PyBytes_Resize step. The allocator is a stated abstraction: _PyBytes_Resize to a size above an optional limit fails, and no limit (the default) never fails. The theorems quantify over every writer state and every limit; the NOMEMORY outcome needs a buffer of about 2**62 bytes, so it is a model-only branch. The FILE* branch (w_flush, excluded C-API writers) is not modelled, and the walk stops at the first error code where C goes on to the end of the frame (a later W_SIZE in the same frame could overwrite NOMEMORY; unreachable below 2**62 bytes). The abstract writer of Write.lean (output as one list) is the same walk on an allocator that never fails, and Diff.lean checks on every case that the two give the same dumps. Earlier review (HOLLOW): wReserve was used by nothing and omitted the _PyBytes_Resize failure; both are now in the walk." },
+  { id := "marshal-dumps-end", pyFile := "Python/marshal.c"
+    pyFns := ["_PyMarshal_WriteObjectToString", "PyMarshal_WriteObjectToString", "marshal_dumps_impl"]
+    statement := "marshal.dumps raises MemoryError when the 50-byte result cannot be allocated, or when the walk ends with no error code and a resize failed; an error code set by the walk decides the exception even when a resize failed before it; otherwise it returns the bytes written."
+    source := "Python/marshal.c:1936-1983, :2112-2117"
+    status := .proven, prop := ``PyLean.Pickle.Marshal.Wf.WfDumpsEnd, thm := some ``PyLean.Pickle.Marshal.Wf.wfDumpsEnd_proven
+    notes := "The end of _PyMarshal_WriteObjectToString on the writer of WriteWf.lean (a NULL str with wf.error == WFERR_OK returns NULL with the pending MemoryError; an error code replaces it). The final shrinking _PyBytes_Resize is taken not to fail (the allocator abstraction refuses only sizes above the limit, and the shrink is below the buffer). The set branch's nested writers use the same allocator; their NULL return becomes WFERR_UNMARSHALLABLE (:697-700)." },
+  { id := "marshal-dumps-resize-refused-memoryerror", pyFile := "Python/marshal.c"
+    pyFns := ["marshal_dumps_impl", "_PyMarshal_WriteObjectToString", "w_object", "w_complex_object", "w_ref",
+      "w_reserve", "w_string", "w_long", "w_pstring", "w_init_refs"]
+    statement := "If a _PyBytes_Resize of the output buffer is refused during marshal.dumps, marshal.dumps raises MemoryError."
+    source := "invariant (an allocation failure is reported as MemoryError, not replaced by another error); Python/marshal.c:163-166, :1980-1983"
+    status := .refuted
+    prop := ``PyLean.Pickle.Marshal.Wf.ResizeRefusedRaisesMemoryError
+    thm := some ``PyLean.Pickle.Marshal.Wf.resizeRefusedRaisesMemoryError_refuted
+    bug := some "pickle-marshal-dumps-resize-failure-masked"
+    notes := "[bytes of 100 bytes, object()] on an allocator that refuses sizes above 100: the bytes object makes w_reserve fail (ptr NULL, no error code), the walk goes on, object() sets WFERR_UNMARSHALLABLE and :1962-1979 replaces the pending MemoryError with ValueError('unmarshallable object'). Reproduced on 3.15.2 with RLIMIT_AS. python/cpython#156942 (closed 2026-09-18), fixed on main by gh-156944 for 3.16 only, not backported." },
   { id := "marshal-reader-float-str", pyFile := "Python/marshal.c"
     pyFns := ["r_float_str"]
     statement := "r_float_str with no byte left is EOFError 'EOF read where not expected'; a length byte n with fewer than n bytes after it is EOFError ('marshal data too short' on bytes, 'EOF read where not expected' on a file); otherwise it reads the n bytes and gives what PyOS_string_to_double gives for the text and a NUL: its ValueError 'could not convert string to float' on a parse failure (the empty text, abc, 0x1p3, a leading or trailing space) or its value."
