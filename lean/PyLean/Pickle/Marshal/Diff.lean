@@ -1,5 +1,5 @@
 import PyLean.DiffCore
-import PyLean.Pickle.Marshal.Write
+import PyLean.Pickle.Marshal.WriteWf
 
 /-!
 Differential-testing cases for `marshal` (`"mod": "pickle"`, `fn` starting `marshal_`).
@@ -193,7 +193,11 @@ def run (fn : String) (j : Json) : Except String Json := do
     let version ← getInt j "version"
     let ac ← getBool j "allow_code"
     -- PyMarshal_WriteObjectToString: code always allowed (the case carries allow_code = true)
-    let out := dumps diffWCfg heap root version ac
+    -- the writer that mirrors the WFILE buffer, on the allocator that never fails, must agree with the
+    -- abstract writer on every case; a disagreement is reported as a harness error
+    let out := Wf.dumps diffWCfg none heap root version ac
+    if decide (out = dumps diffWCfg heap root version ac) = false then
+      throw "Wf.dumps (WFILE buffer) and dumps (abstract writer) disagree"
     if fn == "marshal_dumps" || fn == "marshal_pydump" then return encPy (fun b => toJson b) out
     else return loadsJson (out >>= loads (diffCfg ac))
   | _ => throw s!"unknown fn {fn}"
