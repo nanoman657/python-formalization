@@ -74,10 +74,11 @@ theorem set_node_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (a 
     ((Writes.out (wByte_writes (60 + 0))).seq
     ((Writes.out (wSize_writes xs.length hn)).seq (b₂ := (sortKeys (keysOf xs 0)).map keyByte) ?_)) ?_
   · intro s
-    rw [StateT.run_bind, forIn_ok_of_step xs _
-      (fun x r => (r.1 ++ [([aByte x], r.2.1, x)], r.2.1 + 1, r.2.2)) ?hF ([], 0, false) s]
+    rw [setEntries_pass _ _ xs (fun x hx => hau x version), StateT.run_bind, forIn_ok_of_step_lt xs _
+      (fun x r => (r.1 ++ [([aByte x], r.2.1, x)], r.2.1 + 1, r.2.2)) (fun r => r.2.1) xs.length ?hF
+      (fun _ _ => rfl) ([], 0, false) (by simp) s]
     · rw [foldl_keys]
-      simp only [List.nil_append, Bool.false_eq_true, ite_false]
+      simp only [List.nil_append, Nat.zero_add, setLoop_end, Bool.false_eq_true, ite_false]
       have hfm : ∀ ks : List Key, ks.flatMap (fun t => [keyByte t]) = ks.map keyByte := by
         intro ks; induction ks <;> simp [*]
       have hM : ∀ t ∈ sortKeys (keysOf xs 0),
@@ -93,16 +94,17 @@ theorem set_node_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (a 
         (fun t => [keyByte t]) hM
       rw [hfm] at hw
       refine ⟨{ s with out := s.out ++ (sortKeys (keysOf xs 0)).map keyByte }, ?_, rfl⟩
-      simp only [bind, Except.bind, Bool.false_eq_true, ite_false]
+      simp only [bind, Except.bind, Nat.zero_add, setLoop_end, Bool.false_eq_true, ite_false]
       have e := hw s
       have e2 : ∀ (m : WM PUnit), (StateT.bind m (fun _ => (pure () : WM Unit))).run s =
           (m.run s >>= fun p => (pure () : WM Unit).run p.2) := fun m => rfl
       rw [e2]
       erw [e]
       rfl
-    · intro x hxs r s'
+    · intro x hxs r s' hi
+      have hne : (r.2.1 == xs.length) = false := by simp; omega
       obtain ⟨b, hbx, _⟩ := hat x hxs
-      simp only [hau x version, liftExcept]
+      simp only [hne, Bool.false_eq_true, ↓reduceIte, hau x version, liftExcept]
       rw [writeString_atom' wcfg h version ac (g + 1) cstack x b hbx hc]
       simp [aByte, hbx]
       rfl
@@ -144,10 +146,11 @@ theorem fset_node_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (a
     ((Writes.out (wByte_writes (62 + 0))).seq
     ((Writes.out (wSize_writes xs.length hn)).seq (b₂ := (sortKeys (keysOf xs 0)).map keyByte) ?_)) ?_
   · intro s
-    rw [StateT.run_bind, forIn_ok_of_step xs _
-      (fun x r => (r.1 ++ [([aByte x], r.2.1, x)], r.2.1 + 1, r.2.2)) ?hF ([], 0, false) s]
+    rw [setEntries_pass _ _ xs (fun x hx => hau x version), StateT.run_bind, forIn_ok_of_step_lt xs _
+      (fun x r => (r.1 ++ [([aByte x], r.2.1, x)], r.2.1 + 1, r.2.2)) (fun r => r.2.1) xs.length ?hF
+      (fun _ _ => rfl) ([], 0, false) (by simp) s]
     · rw [foldl_keys]
-      simp only [List.nil_append, Bool.false_eq_true, ite_false]
+      simp only [List.nil_append, Nat.zero_add, setLoop_end, Bool.false_eq_true, ite_false]
       have hfm : ∀ ks : List Key, ks.flatMap (fun t => [keyByte t]) = ks.map keyByte := by
         intro ks; induction ks <;> simp [*]
       have hM : ∀ t ∈ sortKeys (keysOf xs 0),
@@ -163,16 +166,17 @@ theorem fset_node_writes (wcfg : WCfg) (h : Heap) (version : Int) (ac : Bool) (a
         (fun t => [keyByte t]) hM
       rw [hfm] at hw
       refine ⟨{ s with out := s.out ++ (sortKeys (keysOf xs 0)).map keyByte }, ?_, rfl⟩
-      simp only [bind, Except.bind, Bool.false_eq_true, ite_false]
+      simp only [bind, Except.bind, Nat.zero_add, setLoop_end, Bool.false_eq_true, ite_false]
       have e := hw s
       have e2 : ∀ (m : WM PUnit), (StateT.bind m (fun _ => (pure () : WM Unit))).run s =
           (m.run s >>= fun p => (pure () : WM Unit).run p.2) := fun m => rfl
       rw [e2]
       erw [e]
       rfl
-    · intro x hxs r s'
+    · intro x hxs r s' hi
+      have hne : (r.2.1 == xs.length) = false := by simp; omega
       obtain ⟨b, hbx, _⟩ := hat x hxs
-      simp only [hau x version, liftExcept]
+      simp only [hne, Bool.false_eq_true, ↓reduceIte, hau x version, liftExcept]
       rw [writeString_atom' wcfg h version ac (g + 1) cstack x b hbx hc]
       simp [aByte, hbx]
       rfl

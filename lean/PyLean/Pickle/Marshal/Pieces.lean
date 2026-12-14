@@ -174,20 +174,22 @@ theorem rRefInsert_false (o : Val) (idx : Nat) (s : RSt) :
 /-! ## The file entry points -/
 
 /-- `marshal.dump(value, file)` (`marshal_dump_impl`, marshal.c:2014-2028): the bytes of
-`_PyMarshal_WriteObjectToString`, passed to `file.write`, whose result is returned. -/
+`_PyMarshal_WriteObjectToString` (`dumps`, with its audit event, :1933), passed to `file.write`, whose result is
+returned; `file.write` is Python code and can raise. -/
 def marshalDumpFile {α : Type} (cfg : WCfg) (h : Heap) (v : Val) (version : Int) (allowCode : Bool)
     (write : List Nat → Py α) : Py α :=
   do
-    let s ← dumpsCore cfg h v version allowCode
+    let s ← dumps cfg h v version allowCode
     write s
 
-/-- **`marshal.dump` writes exactly what `dumpsCore` produces, and nothing when it fails.** On
-success `file.write` receives the `dumpsCore` bytes and its result is returned; on failure the
-exception is returned and `file.write` is not called (the `NULL` check at marshal.c:2022-2024). -/
+/-- **`marshal.dump` writes exactly what `marshal.dumps` produces, and nothing when it fails.** On
+success `file.write` receives the `dumps` bytes and its result (or its exception) is returned; on failure,
+the audit hook's exception included, the exception is returned and `file.write` is not called (the `NULL`
+check at marshal.c:2022-2024). -/
 theorem marshalDumpFile_spec {α : Type} (cfg : WCfg) (h : Heap) (v : Val) (version : Int)
     (allowCode : Bool) (write : List Nat → Py α) :
-    (∀ s, dumpsCore cfg h v version allowCode = .ok s → marshalDumpFile cfg h v version allowCode write = write s) ∧
-    (∀ e, dumpsCore cfg h v version allowCode = .error e →
+    (∀ s, dumps cfg h v version allowCode = .ok s → marshalDumpFile cfg h v version allowCode write = write s) ∧
+    (∀ e, dumps cfg h v version allowCode = .error e →
       marshalDumpFile cfg h v version allowCode write = .error e) := by
   constructor
   · intro s hs
@@ -488,11 +490,12 @@ theorem refSlots_proven : RefSlots :=
    fun s => rRefReserve_false s, fun o idx s => rRefInsert_true o idx s,
    fun o idx s => rRefInsert_false o idx s⟩
 
-/-- `marshal.dump`: the bytes of `dumpsCore` go to `file.write`, and nothing is written on failure. -/
+/-- `marshal.dump`: the bytes of `marshal.dumps` (audit event included) go to `file.write`, whose result or
+exception is the result, and nothing is written on failure. -/
 def FileDump : Prop :=
   ∀ (cfg : WCfg) (h : Heap) (v : Val) (version : Int) (ac : Bool) (write : List Nat → Py Unit),
-    (∀ s, dumpsCore cfg h v version ac = .ok s → marshalDumpFile cfg h v version ac write = write s) ∧
-    (∀ e, dumpsCore cfg h v version ac = .error e →
+    (∀ s, dumps cfg h v version ac = .ok s → marshalDumpFile cfg h v version ac write = write s) ∧
+    (∀ e, dumps cfg h v version ac = .error e →
       marshalDumpFile cfg h v version ac write = .error e)
 
 theorem fileDump_proven : FileDump := fun cfg h v version ac write =>

@@ -20,8 +20,8 @@ and the `items` tuple hold it (:681-735).
 The C stack is modelled by `cstack`, the number of nested `w_object` frames, counted
 across the nested writers that a set's sort keys start (:691); past `WCfg.stack` frames
 CPython overflows its stack, the exception `segfault`. `MemoryError` and buffer objects other than
-`bytearray` are out of scope. The audit hook is `WCfg.audit` (`AuditRes`); a set that changes size during the
-walk is the hook's `resizeSet`.
+`bytearray` are out of scope. The audit hook is `WCfg.audit` (`AuditRes`); a set that changes during the
+walk is the hook's `mutate`, and `setEntries` the entries the walk then meets.
 -/
 
 namespace PyLean.Pickle.Marshal
@@ -46,12 +46,16 @@ the one a set's sort keys start for each element (:691):
 * `pass`: it returns;
 * `raise e`: it raises `e`. The outermost call returns `NULL` with `e` set, which `marshal.dumps` raises; a
   nested call returns `NULL`, which the set branch turns into `WFERR_UNMARSHALLABLE` (:697-700), so `e` is lost;
-* `resizeSet`: it adds or removes an element of the set being walked, so the set branch ends in
-  `WFERR_SET_CHANGED_SIZE` (:704-715) unless an error comes first. Where no set is being walked it has no effect. -/
+* `mutate rest`: it returns after adding elements to, or removing them from, the `set` whose element it was
+  called for, so that the entries `_PySet_NextEntryRef` meets after that element (:682) are `rest`, in order.
+  Which entries those are depends on the hash table (an element added in a slot before the cursor is never met,
+  one removed after it is skipped, a resize rehashes), so the hook names them. A frozenset cannot change, and
+  the outermost call walks no set yet, so there it has no effect: the heap of `dumps` is the one the walk
+  sees. A hook that changes some other set, or `__buffer__` code that changes a set, is out of scope. -/
 inductive AuditRes where
   | pass
   | raise (e : PyExc)
-  | resizeSet
+  | mutate (rest : List Val)
   deriving Repr, DecidableEq, Inhabited
 
 structure WCfg where
@@ -269,6 +273,18 @@ where
     | [] => [x]
     | y :: ys => if keyLt x y then x :: y :: ys else y :: insertKey x ys
 
+/-- The entries `_PySet_NextEntryRef(v, &pos, &value, &hash)` returns to the set branch's loop (marshal.c:682), from
+the `n` entries `xs` of the set: after an element whose audit event (:691) the hook answers with `mutate rest`, the
+entries left are `rest` when `isSet` (a frozenset cannot change). The loop breaks at the entry after its `n`th
+(:683-687), so no entry past that one is asked for: `k` counts the entries still allowed before it. -/
+def setEntries (audit : Val → AuditRes) (isSet : Bool) : Nat → List Val → List Val
+  | _, [] => []
+  | 0, x :: _ => [x]
+  | k + 1, x :: rest =>
+    x :: setEntries audit isSet k (match audit x with
+      | .mutate r => if isSet then r else rest
+      | _ => rest)
+
 mutual
 
 /-- `w_object` (marshal.c:462-497). `depth` is `p->depth` on entry, `cstack` the C frames
@@ -368,22 +384,24 @@ def wComplexObject (cfg : WCfg) (h : Heap) (version : Int) (allowCode : Bool) :
     | .set xs | .frozenset xs =>
       wByte ((if obj matches .set _ then 60 else 62) + flag)
       wSize xs.length
-      -- the sort keys: `_PyMarshal_WriteObjectToString(value, ...)` in a new writer
+      -- the sort keys: `_PyMarshal_WriteObjectToString(value, ...)` in a new writer (:681-703)
       let mut items : List (List Nat × Nat × Val) := []
       let mut i := 0
       let mut changed := false
-      for x in xs do
+      for x in setEntries (cfg.audit · version) (obj matches .set _) xs.length xs do
+        if i == xs.length then
+          changed := true
+          break
         -- the audit event of the nested `_PyMarshal_WriteObjectToString` (:1933)
         match cfg.audit x version with
         | .raise _ => wErr .unmarshallable
-        | .resizeSet => changed := true
-        | .pass => pure ()
+        | _ => pure ()
         match ← liftExcept (writeString cfg h version allowCode fuel cstack x) with
         | none => wErr .unmarshallable
         | some dump =>
           items := items ++ [(dump, i, x)]
           i := i + 1
-      if changed then wErr .setChangedSize
+      if changed || i != xs.length then wErr .setChangedSize
       for (_, _, x) in sortKeys items do
         wObject cfg h version allowCode fuel depth cstack true (some x)
     | .code c =>

@@ -66,7 +66,7 @@ theorem overflow (cfg : WCfg) (hno : cfg.audit = fun _ _ => .pass) (n : Nat) (ve
       simp only [show ({ table := if version ≥ 3 then some [] else none } : WSt) = initW version from rfl]
       rw [hw]
     simp only [hg, StateT.run_bind]
-    simp only [List.forIn_cons, List.forIn_nil, hws, liftExcept, hno]
+    simp only [List.length_singleton, setEntries, hno, List.forIn_cons, List.forIn_nil, hws, liftExcept]
     rfl
 
 
