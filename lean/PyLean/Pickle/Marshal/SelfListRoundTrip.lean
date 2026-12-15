@@ -58,7 +58,7 @@ theorem selfList_fill (cfg : Cfg) (g depth : Nat) (hd : depth + 1 ≤ maxDepth) 
   have hbr : ∀ {α β : Type} (m : RM α) (k : α → RM β) (st : RSt),
       (StateT.bind m k).run st = (m.run st >>= fun p => (k p.1).run p.2) := fun _ _ _ => rfl
   have hg : Heap.get s.heap 0 = .list [none] := by rw [hH]; rfl
-  have hsl := setSlot_list 0 0 (.ref 0) { data := s.data, pos := s.pos + 5, refs := [some (.ref 0)], heap := s.heap, readable := s.readable } [none] hg
+  have hsl := setSlot_list 0 0 (.ref 0) { data := s.data, pos := s.pos + 5, refs := [some (.ref 0)], heap := s.heap, readable := s.readable, hashed := s.hashed } [none] hg
   unfold fillSlots
   simp only [StateT.run_bind]
   simp [hr] at r

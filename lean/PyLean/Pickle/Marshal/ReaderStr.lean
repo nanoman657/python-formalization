@@ -156,7 +156,7 @@ theorem unicodeBody (fl i : Bool) (s : Str) (hs : ∀ c ∈ s, c ≤ maxUnicode)
     subst hs0
     simp only [h0, ne_eq, not_true_eq_false, ite_false]
     erw [hbp]
-    have := alloc_ref_run (strObj [] i) fl { data := st.data, pos := st.pos + (longLE ((utf8Bytes []).length : Int)).length, refs := st.refs, heap := st.heap, readable := st.readable }
+    have := alloc_ref_run (strObj [] i) fl { data := st.data, pos := st.pos + (longLE ((utf8Bytes []).length : Int)).length, refs := st.refs, heap := st.heap, readable := st.readable, hashed := st.hashed }
     erw [this]
     simp [h0]
     rfl

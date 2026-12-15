@@ -25,7 +25,7 @@ theorem cycDL_loop (cfg : Cfg) (g depth : Nat) (hd : depth + 1 ≤ maxDepth) (hs
   obtain ⟨hs'', hhs⟩ : ∃ n, cfg.hashStack = n + 1 := ⟨cfg.hashStack - 1, by omega⟩
   obtain ⟨he'', hes⟩ : ∃ n, cfg.eqStack = n + 1 := ⟨cfg.eqStack - 1, by omega⟩
   have hkA : IsAtom k := isAtom_of k ⟨bk, hbk, hnk⟩
-  have hdn := dictSetItem_new s.heap hs'' he'' [] k (.ref 0) hkA (by simp)
+  have hdn := dictSetItem_new s.heap s.hashed (cfg.hashVal s.heap) (hs'' + 1) he'' [] k (.ref 0) hkA (by simp)
   have hg : s.heap.get 1 = .dict [] := by rw [hH]; rfl
   have hnull : ∀ st : RSt, st.data.drop st.pos = 48 :: rest →
       (dictLoop cfg (g + 2) depth 1).run st = .ok ((), { st with pos := st.pos + 1 }) := by
@@ -48,6 +48,8 @@ theorem cycDL_loop (cfg : Cfg) (g depth : Nat) (hd : depth + 1 ≤ maxDepth) (hs
   erw [hbr, hlp]
   simp only [bind, Except.bind]
   erw [hbr, setObj_run]
+  simp only [bind, Except.bind]
+  erw [hbr, modify_hashed_run]
   simp only [bind, Except.bind]
   have hdr : ({ s with pos := s.pos + 1 + 5, heap := s.heap.set 1 (Obj.dict ([] ++ [(k, Val.ref 0)])) } : RSt).data.drop
       ({ s with pos := s.pos + 1 + 5, heap := s.heap.set 1 (Obj.dict ([] ++ [(k, Val.ref 0)])) } : RSt).pos = 48 :: rest := by

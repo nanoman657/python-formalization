@@ -13,22 +13,23 @@ the round trip is up to order: the set read is a permutation of the one written.
 namespace PyLean.Pickle.Marshal
 open PyLean
 
-theorem anyM_false (h : Heap) (es : Nat) (k : Val) :
-    ∀ xs : List Val, (∀ x ∈ xs, pyEq h (es + 1) x k = .ok false) →
-      xs.anyM (fun x => pyEq h (es + 1) x k) = .ok false
+theorem anyM_false (hv : Val → Nat) (h : Heap) (es : Nat) (k : Val) :
+    ∀ xs : List Val, (∀ x ∈ xs, keyEq hv h (es + 1) x k = .ok false) →
+      xs.anyM (fun x => keyEq hv h (es + 1) x k) = .ok false
   | [], _ => rfl
   | x :: xs, hp => by
     rw [List.anyM_cons, hp x (by simp)]
     simp only [bind, Except.bind]
-    exact anyM_false h es k xs (fun y hy => hp y (by simp [hy]))
+    exact anyM_false hv h es k xs (fun y hy => hp y (by simp [hy]))
 
-theorem setAdd_new (h : Heap) (hs es : Nat) (xs : List Val) (k : Val) (hk : IsAtom k)
-    (hp : ∀ x ∈ xs, IsAtom x ∧ x ≠ k) :
-    setAdd h (hs + 1) (es + 1) xs k = .ok (xs ++ [k]) := by
+theorem setAdd_new (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat) (xs : List Val) (k : Val)
+    (hk : IsAtom k) (hp : ∀ x ∈ xs, IsAtom x ∧ x ≠ k) :
+    setAdd h hc hv hs (es + 1) xs k = .ok (xs ++ [k], hc) := by
   unfold setAdd
-  rw [hashCk_atom h hs [] k hk]
+  rw [hashCk_atom h hc hs [] k hk]
   simp only []
-  rw [anyM_false h es k xs (fun x hx => pyEq_atoms h es x k (hp x hx).1 hk (hp x hx).2)]
+  rw [anyM_false hv h es k xs (fun x hx =>
+    keyEq_false hv h _ x k (hp x hx).2 (pyEq_atoms h es x k (hp x hx).1 hk (hp x hx).2))]
   rfl
 
 
@@ -68,7 +69,7 @@ theorem setLoop_atoms (cfg : Cfg) (depth a : Nat) (hd : depth + 1 ≤ maxDepth) 
     obtain ⟨hs', hhs⟩ : ∃ n, cfg.hashStack = n + 1 := ⟨cfg.hashStack - 1, by omega⟩
     obtain ⟨he', hes⟩ : ∃ n, cfg.eqStack = n + 1 := ⟨cfg.eqStack - 1, by omega⟩
     have hkA : IsAtom y := isAtom_of y ⟨bk, hbk, hnk⟩
-    have hdn := setAdd_new s.heap hs' he' xs0 y hkA (fun x hx => ⟨hkv x hx, hdis y (by simp) x hx⟩)
+    have hdn := setAdd_new s.heap s.hashed (cfg.hashVal s.heap) (hs' + 1) he' xs0 y hkA (fun x hx => ⟨hkv x hx, hdis y (by simp) x hx⟩)
     have hbr : ∀ {α β : Type} (m : RM α) (k : α → RM β) (st : RSt),
         (StateT.bind m k).run st = (m.run st >>= fun p => (k p.1).run p.2) := fun _ _ _ => rfl
     have hget : ∀ st : RSt, (get : RM RSt).run st = .ok (st, st) := fun _ => rfl
@@ -121,6 +122,8 @@ theorem setLoop_atoms (cfg : Cfg) (depth a : Nat) (hd : depth + 1 ≤ maxDepth) 
       simp only [bind, Except.bind]
       erw [hbr, setObj_run]
       simp only [bind, Except.bind]
+      erw [hbr, modify_hashed_run]
+      simp only [bind, Except.bind]
       exact fin _ (by simp [hm])
     · rw [hm xs0]
       dsimp only
@@ -128,6 +131,8 @@ theorem setLoop_atoms (cfg : Cfg) (depth a : Nat) (hd : depth + 1 ≤ maxDepth) 
       erw [hbr, hlp]
       simp only [bind, Except.bind]
       erw [hbr, setObj_run]
+      simp only [bind, Except.bind]
+      erw [hbr, modify_hashed_run]
       simp only [bind, Except.bind]
       exact fin _ (by simp [hm])
 

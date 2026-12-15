@@ -12,7 +12,7 @@ theorem cycLD_inner (cfg : Cfg) (g depth a : Nat) (ha : a = 1) (hd : depth + 1 �
   have hbr : ∀ {α β : Type} (m : RM α) (k : α → RM β) (st : RSt),
       (StateT.bind m k).run st = (m.run st >>= fun p => (k p.1).run p.2) := fun _ _ _ => rfl
   have hg : Heap.get s.heap 1 = .list [none] := by rw [hH]; rfl
-  have hsl := setSlot_list 1 0 (.ref 0) { data := s.data, pos := s.pos + 5, refs := [some (.ref 0), some (.ref 1)], heap := s.heap, readable := s.readable } [none] hg
+  have hsl := setSlot_list 1 0 (.ref 0) { data := s.data, pos := s.pos + 5, refs := [some (.ref 0), some (.ref 1)], heap := s.heap, readable := s.readable, hashed := s.hashed } [none] hg
   unfold fillSlots
   simp only [StateT.run_bind]
   simp [hr] at r
@@ -53,7 +53,7 @@ theorem cycLD_loop (cfg : Cfg) (g depth : Nat) (hd : depth + 2 ≤ maxDepth) (hm
   obtain ⟨he'', hes⟩ : ∃ n, cfg.eqStack = n + 1 := ⟨cfg.eqStack - 1, by omega⟩
   have hkA : IsAtom k := isAtom_of k ⟨bk, hbk, hnk⟩
   have hg : Heap.get [Obj.dict [], Obj.list [some (Val.ref 0)]] 0 = .dict [] := rfl
-  have hdn := dictSetItem_new [Obj.dict [], Obj.list [some (Val.ref 0)]] hs'' he'' [] k (.ref 1) hkA (by simp)
+  have hdn := dictSetItem_new [Obj.dict [], Obj.list [some (Val.ref 0)]] s.hashed (cfg.hashVal [Obj.dict [], Obj.list [some (Val.ref 0)]]) (hs'' + 1) he'' [] k (.ref 1) hkA (by simp)
   have hnull : ∀ st : RSt, st.data.drop st.pos = 48 :: rest →
       (dictLoop cfg (g + 3) depth 0).run st = .ok ((), { st with pos := st.pos + 1 }) := by
     intro st hst
@@ -76,8 +76,10 @@ theorem cycLD_loop (cfg : Cfg) (g depth : Nat) (hd : depth + 2 ≤ maxDepth) (hm
   simp only [bind, Except.bind]
   erw [hbr, setObj_run]
   simp only [bind, Except.bind]
-  have hdr : ({ data := s1.data, pos := s1.pos + 5 + 5, refs := s1.refs ++ [some (Val.ref 1)], heap := [Obj.dict [], Obj.list [some (Val.ref 0)]].set 0 (Obj.dict ([] ++ [(k, Val.ref 1)])), readable := s1.readable } : RSt).data.drop
-      ({ data := s1.data, pos := s1.pos + 5 + 5, refs := s1.refs ++ [some (Val.ref 1)], heap := [Obj.dict [], Obj.list [some (Val.ref 0)]].set 0 (Obj.dict ([] ++ [(k, Val.ref 1)])), readable := s1.readable } : RSt).pos = 48 :: rest := by
+  erw [hbr, modify_hashed_run]
+  simp only [bind, Except.bind]
+  have hdr : ({ data := s1.data, pos := s1.pos + 5 + 5, refs := s1.refs ++ [some (Val.ref 1)], heap := [Obj.dict [], Obj.list [some (Val.ref 0)]].set 0 (Obj.dict ([] ++ [(k, Val.ref 1)])), readable := s1.readable, hashed := s1.hashed } : RSt).data.drop
+      ({ data := s1.data, pos := s1.pos + 5 + 5, refs := s1.refs ++ [some (Val.ref 1)], heap := [Obj.dict [], Obj.list [some (Val.ref 0)]].set 0 (Obj.dict ([] ++ [(k, Val.ref 1)])), readable := s1.readable, hashed := s1.hashed } : RSt).pos = 48 :: rest := by
     show s.data.drop (s.pos + 1 + 5 + 5) = _
     have h0 : s.data.drop (s.pos + 1 + 5 + 5) = (s.data.drop s.pos).drop 11 := by rw [List.drop_drop]
     rw [h0, hs]

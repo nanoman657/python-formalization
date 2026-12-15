@@ -25,8 +25,8 @@ theorem pyEq_strs (h : Heap) (es : Nat) (p q : Nat) (s t : List Nat) (hp : h.get
   unfold pyEq
   simp [hpq, numOf, tupleItems, hp, hq, hne]
 
-theorem hashCk_strref (h : Heap) (f : Nat) (q : Nat) (t : List Nat) (hq : h.get q = .str t false) :
-    hashCk h (f + 1) [] (.ref q) = .ok () := by
+theorem hashCk_strref (h : Heap) (hc : List Nat) (f : Nat) (q : Nat) (t : List Nat)
+    (hq : h.get q = .str t false) : hashCk h hc f [] (.ref q) = .ok hc := by
   simp [hashCk, hq]
 
 def KS (h : Heap) : List (Val × Val) → List (List Nat) → Prop
@@ -34,29 +34,34 @@ def KS (h : Heap) : List (Val × Val) → List (List Nat) → Prop
   | (k, _) :: kvs, s :: ss => (∃ p, k = .ref p ∧ h.get p = .str s false) ∧ KS h kvs ss
   | _, _ => False
 
-theorem dictGo_str (h : Heap) (es : Nat) (q : Nat) (t : List Nat) (hq : h.get q = .str t false) (v : Val) :
+theorem dictGo_str (h : Heap) (hv : Val → Nat) (es : Nat) (q : Nat) (t : List Nat) (hq : h.get q = .str t false) (v : Val) :
     ∀ (kvs : List (Val × Val)) (ss : List (List Nat)), KS h kvs ss → t ∉ ss →
-      dictSetItem.go h (es + 1) (.ref q) v kvs = .ok (kvs ++ [(.ref q, v)])
+      dictSetItem.go h hv (es + 1) (.ref q) v kvs = .ok (kvs ++ [(.ref q, v)])
   | [], [], _, _ => by simp [dictSetItem.go]
   | (k', v') :: rest, s :: ss, hks, hnot => by
     obtain ⟨⟨p, hk, hp⟩, hrest⟩ := hks
     subst hk
     have hst : s ≠ t := fun e => hnot (by simp [e])
-    have h2 := pyEq_strs h es p q s t hp hq hst
+    have h2 : keyEq hv h (es + 1) (.ref p) (.ref q) = .ok false :=
+      keyEq_false hv h _ _ _ (fun e => hst (by
+        have := e
+        injection this with e1; subst e1; rw [hp] at hq; cases hq; rfl)) (pyEq_strs h es p q s t hp hq hst)
     unfold dictSetItem.go
     rw [h2]
     simp only [bind, Except.bind]
-    rw [dictGo_str h es q t hq v rest ss hrest (fun hm => hnot (by simp [hm]))]
+    rw [dictGo_str h hv es q t hq v rest ss hrest (fun hm => hnot (by simp [hm]))]
     rfl
   | [], _ :: _, hks, _ => by exact absurd hks (by simp [KS])
   | _ :: _, [], hks, _ => by exact absurd hks (by simp [KS])
 
-theorem dictSetItem_str (h : Heap) (hs es : Nat) (q : Nat) (t : List Nat) (hq : h.get q = .str t false) (v : Val)
+theorem dictSetItem_str (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat) (q : Nat) (t : List Nat) (hq : h.get q = .str t false) (v : Val)
     (kvs : List (Val × Val)) (ss : List (List Nat)) (hks : KS h kvs ss) (hnot : t ∉ ss) :
-    dictSetItem h (hs + 1) (es + 1) kvs (.ref q) v = .ok (kvs ++ [(.ref q, v)]) := by
+    dictSetItem h hc hv hs (es + 1) kvs (.ref q) v = .ok (kvs ++ [(.ref q, v)], hc) := by
   unfold dictSetItem
-  rw [hashCk_strref h hs q t hq]
-  exact dictGo_str h es q t hq v kvs ss hks hnot
+  rw [hashCk_strref h hc hs q t hq]
+  simp only [bind, Except.bind]
+  rw [dictGo_str h hv es q t hq v kvs ss hks hnot]
+  rfl
 
 theorem KS_mono (h h' : Heap) (hm : ∀ p s, h.get p = .str s false → h'.get p = .str s false) :
     ∀ (kvs : List (Val × Val)) (ss : List (List Nat)), KS h kvs ss → KS h' kvs ss
@@ -158,7 +163,7 @@ theorem dictLoopS_specs (cfg : Cfg) (version : Int) (depth a : Nat) (hd : depth 
       intro p u hp
       have hpl : p < s.heap.length := heap_lt_of_ne s.heap p _ (by intro hh; cases hh) hp
       rw [heap_get_append_left _ _ _ (by simp; omega), heap_get_append_left _ _ _ hpl]; exact hp
-    have hdn := dictSetItem_str ((s.heap ++ [Obj.str t false]) ++ r.lay (s.heap ++ [Obj.str t false]).length) hs' he'
+    have hdn := dictSetItem_str ((s.heap ++ [Obj.str t false]) ++ r.lay (s.heap ++ [Obj.str t false]).length) s.hashed (cfg.hashVal ((s.heap ++ [Obj.str t false]) ++ r.lay (s.heap ++ [Obj.str t false]).length)) (hs' + 1) he'
       s.heap.length t hgL (r.root (s.heap ++ [Obj.str t false]).length) kvs0 ss0 hKS2 (hdis t (by simp))
     unfold dictLoop
     simp only [StateT.run_bind, e1]
@@ -177,6 +182,8 @@ theorem dictLoopS_specs (cfg : Cfg) (version : Int) (depth a : Nat) (hd : depth 
     erw [hbr, hlp]
     simp only [bind, Except.bind]
     erw [hbr, setObj_run]
+    simp only [bind, Except.bind]
+    erw [hbr, modify_hashed_run]
     simp only [bind, Except.bind]
     obtain ⟨X, hX⟩ : ∃ X, X = (s.heap ++ [Obj.str t false]) ++ r.lay (s.heap ++ [Obj.str t false]).length := ⟨_, rfl⟩
     rw [← hX] at hg1 hgL hKS2 ⊢

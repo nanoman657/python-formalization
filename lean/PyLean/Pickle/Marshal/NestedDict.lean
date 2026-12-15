@@ -78,7 +78,7 @@ theorem dictLoop_specs (cfg : Cfg) (depth a : Nat) (hd : depth + 1 ≤ maxDepth)
     have hlt : a < s.heap.length := heap_lt_of_dict s.heap a kvs0 hg
     have hg1 : Heap.get (s.heap ++ r.lay s.heap.length) a = .dict kvs0 := by
       rw [heap_get_append_left _ _ _ hlt]; exact hg
-    have hdn := dictSetItem_new (s.heap ++ r.lay s.heap.length) hs' he' kvs0 k (r.root s.heap.length) hkA
+    have hdn := dictSetItem_new (s.heap ++ r.lay s.heap.length) s.hashed (cfg.hashVal (s.heap ++ r.lay s.heap.length)) (hs' + 1) he' kvs0 k (r.root s.heap.length) hkA
       (fun q hq => ⟨hkv q hq, hdis k (by simp) q hq⟩)
     unfold dictLoop
     simp only [StateT.run_bind, r1]
@@ -98,6 +98,8 @@ theorem dictLoop_specs (cfg : Cfg) (depth a : Nat) (hd : depth + 1 ≤ maxDepth)
     erw [hbr, hlp]
     simp only [bind, Except.bind]
     erw [hbr, setObj_run]
+    simp only [bind, Except.bind]
+    erw [hbr, modify_hashed_run]
     simp only [bind, Except.bind]
     have hs2 : ({ s with pos := s.pos + 1 + r.ser.length, heap := (s.heap ++ r.lay s.heap.length).set a (Obj.dict (kvs0 ++ [(k, r.root s.heap.length)])) } : RSt).data.drop
         ({ s with pos := s.pos + 1 + r.ser.length, heap := (s.heap ++ r.lay s.heap.length).set a (Obj.dict (kvs0 ++ [(k, r.root s.heap.length)])) } : RSt).pos =

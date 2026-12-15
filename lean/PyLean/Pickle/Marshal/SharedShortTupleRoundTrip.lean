@@ -91,7 +91,7 @@ theorem sharedS_fill (cfg : Cfg) (g depth : Nat) (hd : depth + 2 ≤ maxDepth) (
   have hH2 : List.set (s.heap ++ [Obj.tuple (vs.map some)]) 0 (Obj.list ([none, none].set 0 (some (Val.ref 1)))) =
       [Obj.list [some (Val.ref 1), none], Obj.tuple (vs.map some)] := by rw [hH]; rfl
   rw [hH2]
-  have hs2 : ({ data := s.data, pos := s.pos + 2 + vs.length, refs := s.refs ++ [some (Val.ref 1)], heap := [Obj.list [some (Val.ref 1), none], Obj.tuple (vs.map some)], readable := s.readable } : RSt).data.drop ({ data := s.data, pos := s.pos + 2 + vs.length, refs := s.refs ++ [some (Val.ref 1)], heap := [Obj.list [some (Val.ref 1), none], Obj.tuple (vs.map some)], readable := s.readable } : RSt).pos = 114 :: (longLE 0 ++ rest) := by
+  have hs2 : ({ data := s.data, pos := s.pos + 2 + vs.length, refs := s.refs ++ [some (Val.ref 1)], heap := [Obj.list [some (Val.ref 1), none], Obj.tuple (vs.map some)], readable := s.readable, hashed := s.hashed } : RSt).data.drop ({ data := s.data, pos := s.pos + 2 + vs.length, refs := s.refs ++ [some (Val.ref 1)], heap := [Obj.list [some (Val.ref 1), none], Obj.tuple (vs.map some)], readable := s.readable, hashed := s.hashed } : RSt).pos = 114 :: (longLE 0 ++ rest) := by
     show s.data.drop (s.pos + 2 + vs.length) = _
     rw [Nat.add_assoc, ← List.drop_drop, hs]
     have : (2 + vs.length) = (169 :: (vs.length :: vs.map aByte)).length := by simp [longLE]; omega

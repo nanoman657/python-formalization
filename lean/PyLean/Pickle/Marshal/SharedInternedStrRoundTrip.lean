@@ -165,7 +165,7 @@ theorem fillG (cfg : Cfg) (lb : Nat → List Nat) (lo : Nat → Obj) (F0 g depth
           = [.list ((done ++ [some (Val.ref (1 + P.idxOf a))]) ++ List.replicate r.length none)] ++ poolObjsG lo P := by
         rw [hH, set_replicate_none]; rfl
       have ih' := ih P (done ++ [some (Val.ref (1 + P.idxOf a))])
-        { data := s.data, pos := s.pos + 5, refs := s.refs, heap := List.set s.heap 0 (Obj.list ((done ++ List.replicate (r.length + 1) none).set done.length (some (Val.ref (1 + List.idxOf a P))))), readable := s.readable }
+        { data := s.data, pos := s.pos + 5, refs := s.refs, heap := List.set s.heap 0 (Obj.list ((done ++ List.replicate (r.length + 1) none).set done.length (some (Val.ref (1 + List.idxOf a P))))), readable := s.readable, hashed := s.hashed }
         rest hl' (by omega) (by
           show s.data.drop (s.pos + 5) = _
           rw [← List.drop_drop, hs]; simp [encG, hm, longLE]) hh2 hR
@@ -197,7 +197,7 @@ theorem fillG (cfg : Cfg) (lb : Nat → List Nat) (lo : Nat → Obj) (F0 g depth
         rw [hH]
         simp [poolObjsG]
       have ih' := ih (P ++ [a]) (done ++ [some (Val.ref (1 + P.length))])
-        { data := s.data, pos := s.pos + (lb a).length, refs := s.refs ++ [some (Val.ref (List.length s.heap))], heap := List.set (s.heap ++ [lo a]) 0 (Obj.list ((done ++ List.replicate (r.length + 1) none).set done.length (some (Val.ref (List.length s.heap))))), readable := s.readable }
+        { data := s.data, pos := s.pos + (lb a).length, refs := s.refs ++ [some (Val.ref (List.length s.heap))], heap := List.set (s.heap ++ [lo a]) 0 (Obj.list ((done ++ List.replicate (r.length + 1) none).set done.length (some (Val.ref (List.length s.heap))))), readable := s.readable, hashed := s.hashed }
         rest hl' (by simp; omega) (by
           show s.data.drop (s.pos + (lb a).length) = _
           rw [← List.drop_drop, hs]
