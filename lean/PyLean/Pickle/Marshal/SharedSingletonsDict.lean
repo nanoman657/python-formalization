@@ -943,6 +943,7 @@ theorem dictLoopMR_specs (cfg : Cfg) (version : Int) (depth a : Nat) (hd : depth
     rw [hg1, hhs, hes]; dsimp only; rw [hdn]
     erw [hbr, hlp]; simp only [bind, Except.bind]
     erw [hbr, setObj_run]; simp only [bind, Except.bind]
+    erw [hbr, modify_hashed_run]; simp only [bind, Except.bind]
     have hXlen : a < h2.length := by simp [h2]; omega
     let kvs1 := kvs0 ++ [(ks.root p, r.root (p + (ks.lay p).length))]
     have hKS3 : KM (h2.set a (Obj.dict kvs1)) kvs0 ds0 := by
