@@ -600,4 +600,211 @@ theorem parse_ZeroDot (b : Bool) (m : Nat) (D Y : List Nat) (hD : D ≠ []) (hD0
     case hn => rfl
     case hg' => exact hg
 
+/-! ## `format_float_short` for `'g'`, precision 17 -/
+
+def dd (R : List Nat) : List Nat := if (R.getLast? == some 46) = true then R.dropLast else R
+
+theorem render_append (a b : List Piece) : render (a ++ b) = render a ++ render b := by
+  simp [render]
+
+theorem render_rev_cons (p : Piece) (l : List Piece) :
+    render (p :: l).reverse = render l.reverse ++ p.render := by
+  simp [render]
+
+theorem dd_append_ne {X c : List Nat} (hc : c ≠ []) :
+    dd (X ++ c) = X ++ dd c := by
+  unfold dd
+  cases hy : c.getLast? with
+  | none => exact absurd (List.getLast?_eq_none_iff.1 hy) hc
+  | some y =>
+    have h1 : (X ++ c).getLast? = some y := by simp [List.getLast?_append, hy]
+    by_cases hx : y = 46
+    · subst hx
+      simp [h1, List.dropLast_append_of_ne_nil hc]
+    · have : (some y == some 46) = false := by simpa using hx
+      simp [h1, this]
+
+theorem go_render (l : List Piece) :
+    render (format_float_short.dropDot.go l).reverse = dd (render l.reverse) := by
+  induction l with
+  | nil => rfl
+  | cons p rest ih =>
+    cases p with
+    | zeros n =>
+      cases n with
+      | zero =>
+        simp only [format_float_short.dropDot.go]
+        rw [ih, render_rev_cons]
+        simp [Piece.render]
+      | succ n =>
+        simp only [format_float_short.dropDot.go]
+        rw [render_rev_cons]
+        have : dd (List.replicate (n + 1) 48) = List.replicate (n + 1) 48 := by
+          simp [dd, List.getLast?_replicate]
+        have hne : List.replicate (n + 1) 48 ≠ [] := by simp
+        simp only [Piece.render]
+        rw [dd_append_ne hne, this]
+    | chars c =>
+      cases hc : c with
+      | nil =>
+        simp only [format_float_short.dropDot.go]
+        rw [ih, render_rev_cons]
+        simp [Piece.render]
+      | cons a t =>
+        have hne : a :: t ≠ [] := by simp
+        simp only [format_float_short.dropDot.go]
+        rw [render_rev_cons]
+        simp only [Piece.render]
+        rw [dd_append_ne hne]
+        split <;> simp_all [render, dd, Piece.render]
+
+theorem render_dropDot (B : List Piece) :
+    render (format_float_short.dropDot B) = dd (render B) := by
+  simp only [format_float_short.dropDot]
+  rw [go_render]
+  simp
+
+theorem dd_noDot (R : List Nat) (h : ∀ x ∈ R, x ≠ 46) : dd R = R := by
+  unfold dd
+  cases hl : R.getLast? with
+  | none => simp
+  | some y =>
+    have := h y (List.mem_of_getLast? hl)
+    simp [this]
+
+theorem dd_dot (X : List Nat) : dd (X ++ [46]) = X := by
+  unfold dd
+  simp
+
+theorem dd_digits (X L : List Nat) (hL : L ≠ []) (h : ∀ x ∈ L, x ≠ 46) : dd (X ++ L) = X ++ L := by
+  rw [dd_append_ne hL, dd_noDot L h]
+
+theorem isDigit_ne_46 (x : Nat) (h : isDigit x = true) : x ≠ 46 := by
+  simp only [isDigit, Bool.and_eq_true, decide_eq_true_eq] at h
+  omega
+
+theorem fmt_exp (d : F64) (out : DtoaOut) (h : _Py_dg_dtoa d 2 17 = some out)
+    (c : Nat) (D' : List Nat) (hD' : out.digits = c :: D')
+    (hc : isDigit c = true) (hDd : ∀ x ∈ D', isDigit x = true) (hex : out.decpt ≤ -4 ∨ 17 < out.decpt) :
+    ∃ ps, format_float_short d 103 2 17 {} false = some (ps, .finite) ∧
+      render ps = sgnP out.sign ++ (c :: ((if D' = [] then [] else 46 :: D') ++
+        (101 :: fmtExp (out.decpt - 1)))) := by
+  rw [format_float_short, h]
+  simp only [hD']
+  simp [hex, hc]
+  rw [render_append, render_dropDot]
+  have hsg : ∀ b : Bool, (List.map Piece.render (if b = true then [Piece.chars [45]] else [])).flatten =
+      sgnP b := by intro b; cases b <;> simp [sgnP, Piece.render]
+  cases D' with
+  | nil =>
+    simp only [List.length_nil]
+    simp [render, Piece.render, hsg]
+    rw [show sgnP out.sign ++ [c, 46] = (sgnP out.sign ++ [c]) ++ [46] by simp, dd_dot]
+    simp
+  | cons e t =>
+    have h1 : ¬ ((t.length : Int) + 1 + 1 < 1) := by omega
+    have h2 : (1 : Int) ≤ t.length + 1 + 1 := by omega
+    have h3 : (1 : Int) < t.length + 1 + 1 := by omega
+    simp [render, Piece.render, hsg, h1, h2, h3]
+    rw [show sgnP out.sign ++ c :: 46 :: e :: t = (sgnP out.sign ++ [c, 46]) ++ (e :: t) by simp,
+      dd_digits _ _ (by simp) (fun x hx => isDigit_ne_46 x (hDd x hx))]
+    simp
+
+theorem hsg (b : Bool) : (List.map Piece.render (if b = true then [Piece.chars [45]] else [])).flatten =
+    sgnP b := by cases b <;> simp [sgnP, Piece.render]
+
+theorem fmt_a (d : F64) (out : DtoaOut) (h : _Py_dg_dtoa d 2 17 = some out)
+    (c : Nat) (D' : List Nat) (hD' : out.digits = c :: D')
+    (hc : isDigit c = true) (hDd : ∀ x ∈ D', isDigit x = true)
+    (hex : ¬ (out.decpt ≤ -4 ∨ 17 < out.decpt)) (h0 : out.decpt ≤ 0) :
+    ∃ ps, format_float_short d 103 2 17 {} false = some (ps, .finite) ∧
+      render ps = sgnP out.sign ++ ([48] ++ (46 :: (List.replicate (-out.decpt).toNat 48 ++
+        (c :: D')))) := by
+  rw [format_float_short, h]
+  simp only [hD']
+  have h1 : ¬ (out.decpt ≤ -4 ∨ 17 < out.decpt) := hex
+  have n1 : ¬ (0 < out.decpt ∧ out.decpt ≤ (D'.length : Int) + 1) := by omega
+  have n2 : ¬ ((D'.length : Int) + 1 < out.decpt) := by omega
+  have n3 : out.decpt < (D'.length : Int) + 1 := by omega
+  have e1 : (out.decpt - (out.decpt - 1)).toNat = 1 := by omega
+  simp [h1, h0, hc, n1, n2, n3, e1]
+  rw [render_dropDot]
+  simp [render, Piece.render, hsg]
+  rw [show sgnP out.sign ++ 48 :: 46 :: (List.replicate (-out.decpt).toNat 48 ++ c :: D') =
+    (sgnP out.sign ++ (48 :: 46 :: List.replicate (-out.decpt).toNat 48)) ++ (c :: D') by simp,
+    dd_digits _ _ (by simp) (fun x hx => by
+      simp at hx; rcases hx with rfl | hx
+      · exact isDigit_ne_46 _ hc
+      · exact isDigit_ne_46 _ (hDd x hx))]
+
+
+theorem fmt_b (d : F64) (out : DtoaOut) (h : _Py_dg_dtoa d 2 17 = some out)
+    (c : Nat) (D' : List Nat) (hD' : out.digits = c :: D')
+    (hc : isDigit c = true) (hDd : ∀ x ∈ D', isDigit x = true)
+    (hex : ¬ (out.decpt ≤ -4 ∨ 17 < out.decpt)) (h0 : 0 < out.decpt)
+    (h1 : out.decpt < (D'.length : Int) + 1) :
+    ∃ ps, format_float_short d 103 2 17 {} false = some (ps, .finite) ∧
+      render ps = sgnP out.sign ++ ((c :: D').take out.decpt.toNat ++
+        (46 :: (c :: D').drop out.decpt.toNat)) := by
+  rw [format_float_short, h]
+  simp only [hD']
+  have n0 : ¬ (out.decpt ≤ 0) := by omega
+  have n1 : (0 < out.decpt ∧ out.decpt ≤ (D'.length : Int) + 1) := by omega
+  have n2 : ¬ ((D'.length : Int) + 1 < out.decpt) := by omega
+  have n3 : out.decpt < (D'.length : Int) + 1 := h1
+  simp [hex, n0, n1, n2, n3, hc]
+  rw [render_dropDot]
+  simp [render, Piece.render, hsg]
+  have hne : (c :: D').drop out.decpt.toNat ≠ [] := by
+    intro hh
+    have := congrArg List.length hh
+    simp at this; omega
+  rw [show sgnP out.sign ++ ((c :: D').take out.decpt.toNat ++ 46 :: (c :: D').drop out.decpt.toNat) =
+    (sgnP out.sign ++ ((c :: D').take out.decpt.toNat ++ [46])) ++ (c :: D').drop out.decpt.toNat by simp,
+    dd_digits _ _ hne (fun x hx => by
+      have := List.mem_of_mem_drop hx
+      simp at this; rcases this with rfl | hx
+      · exact isDigit_ne_46 _ hc
+      · exact isDigit_ne_46 _ (hDd x hx))]
+
+
+theorem fmt_c (d : F64) (out : DtoaOut) (h : _Py_dg_dtoa d 2 17 = some out)
+    (c : Nat) (D' : List Nat) (hD' : out.digits = c :: D')
+    (hc : isDigit c = true) (hDd : ∀ x ∈ D', isDigit x = true)
+    (hex : ¬ (out.decpt ≤ -4 ∨ 17 < out.decpt))
+    (h1 : out.decpt = (D'.length : Int) + 1) :
+    ∃ ps, format_float_short d 103 2 17 {} false = some (ps, .finite) ∧
+      render ps = sgnP out.sign ++ (c :: D') := by
+  rw [format_float_short, h]
+  simp only [hD']
+  have n0 : ¬ (out.decpt ≤ 0) := by omega
+  have n1 : (0 < out.decpt ∧ out.decpt ≤ (D'.length : Int) + 1) := by omega
+  have n2 : ¬ ((D'.length : Int) + 1 < out.decpt) := by omega
+  have n3 : ¬ (out.decpt < (D'.length : Int) + 1) := by omega
+  have e2 : out.decpt.toNat = D'.length + 1 := by omega
+  have e3 : (out.decpt - ((D'.length : Int) + 1)).toNat = 0 := by omega
+  simp [hex, n0, n1, n2, n3, hc, e2, e3]
+  rw [render_dropDot]
+  simp [render, Piece.render, hsg]
+  rw [show sgnP out.sign ++ c :: (D' ++ [46]) = (sgnP out.sign ++ c :: D') ++ [46] by simp, dd_dot]
+
+theorem fmt_d (d : F64) (out : DtoaOut) (h : _Py_dg_dtoa d 2 17 = some out)
+    (c : Nat) (D' : List Nat) (hD' : out.digits = c :: D')
+    (hc : isDigit c = true) (hDd : ∀ x ∈ D', isDigit x = true)
+    (hex : ¬ (out.decpt ≤ -4 ∨ 17 < out.decpt))
+    (h1 : (D'.length : Int) + 1 < out.decpt) :
+    ∃ ps, format_float_short d 103 2 17 {} false = some (ps, .finite) ∧
+      render ps = sgnP out.sign ++ ((c :: D') ++ List.replicate (out.decpt - ((D'.length : Int) + 1)).toNat 48) := by
+  rw [format_float_short, h]
+  simp only [hD']
+  have n0 : ¬ (out.decpt ≤ 0) := by omega
+  have n1 : ¬ (0 < out.decpt ∧ out.decpt ≤ (D'.length : Int) + 1) := by omega
+  have n3 : ¬ (out.decpt < (D'.length : Int) + 1) := by omega
+  simp [hex, n0, n1, h1, n3, hc]
+  rw [render_dropDot]
+  simp [render, Piece.render, hsg]
+  rw [show sgnP out.sign ++ c :: (D' ++ (List.replicate (out.decpt - (↑D'.length + 1)).toNat 48 ++ [46])) =
+    (sgnP out.sign ++ c :: (D' ++ List.replicate (out.decpt - (↑D'.length + 1)).toNat 48)) ++ [46] by simp, dd_dot]
+
+
 end PyLean.Pickle.Marshal.FloatLayout
