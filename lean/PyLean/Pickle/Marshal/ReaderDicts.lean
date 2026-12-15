@@ -1,3 +1,4 @@
+import PyLean.Pickle.Marshal.HashErrs
 import PyLean.Pickle.Marshal.ReaderLists
 
 /-!
@@ -15,8 +16,8 @@ open PyLean
 /-- The atoms the reader can build without allocating (not `NULL`). -/
 def IsAtom (v : Val) : Prop := v = .none ∨ v = .stopIter ∨ v = .ellipsis ∨ v = .false ∨ v = .true
 
-theorem hashCk_atom (h : Heap) (f : Nat) (path : List Nat) (v : Val) (hv : IsAtom v) :
-    hashCk h (f + 1) path v = .ok () := by
+theorem hashCk_atom (h : Heap) (hc : List Nat) (f : Nat) (path : List Nat) (v : Val) (hv : IsAtom v) :
+    hashCk h hc f path v = .ok hc := by
   rcases hv with rfl | rfl | rfl | rfl | rfl <;> simp [hashCk]
 
 theorem pyEq_atoms (h : Heap) (f : Nat) (a b : Val) (ha : IsAtom a) (hb : IsAtom b) (hne : a ≠ b) :
@@ -24,25 +25,29 @@ theorem pyEq_atoms (h : Heap) (f : Nat) (a b : Val) (ha : IsAtom a) (hb : IsAtom
   rcases ha with rfl | rfl | rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl | rfl | rfl <;>
     first | exact absurd rfl hne | (simp [pyEq, numOf, numEq, realEq, tupleItems]; done) | skip
 
-theorem dictGo_new (h : Heap) (es : Nat) (k v : Val) (hk : IsAtom k) :
+theorem dictGo_new (h : Heap) (hv : Val → Nat) (es : Nat) (k v : Val) (hk : IsAtom k) :
     ∀ kvs : List (Val × Val), (∀ p ∈ kvs, IsAtom p.1 ∧ p.1 ≠ k) →
-      dictSetItem.go h (es + 1) k v kvs = .ok (kvs ++ [(k, v)])
+      dictSetItem.go h hv (es + 1) k v kvs = .ok (kvs ++ [(k, v)])
   | [], _ => by simp [dictSetItem.go]
   | (k', v') :: rest, hp => by
     have h1 := hp (k', v') (by simp)
-    have h2 : pyEq h (es + 1) k' k = .ok false := pyEq_atoms h es k' k h1.1 hk h1.2
+    have h2 : keyEq hv h (es + 1) k' k = .ok false :=
+      keyEq_false hv h _ k' k h1.2 (pyEq_atoms h es k' k h1.1 hk h1.2)
     unfold dictSetItem.go
     rw [h2]
     simp only [bind, Except.bind]
-    rw [dictGo_new h es k v hk rest (fun p hpm => hp p (by simp [hpm]))]
+    rw [dictGo_new h hv es k v hk rest (fun p hpm => hp p (by simp [hpm]))]
     rfl
 
-theorem dictSetItem_new (h : Heap) (hs es : Nat) (kvs : List (Val × Val)) (k v : Val) (hk : IsAtom k)
+theorem dictSetItem_new (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat)
+    (kvs : List (Val × Val)) (k v : Val) (hk : IsAtom k)
     (hp : ∀ p ∈ kvs, IsAtom p.1 ∧ p.1 ≠ k) :
-    dictSetItem h (hs + 1) (es + 1) kvs k v = .ok (kvs ++ [(k, v)]) := by
+    dictSetItem h hc hv hs (es + 1) kvs k v = .ok (kvs ++ [(k, v)], hc) := by
   unfold dictSetItem
-  rw [hashCk_atom h hs [] k hk]
-  exact dictGo_new h es k v hk kvs hp
+  rw [hashCk_atom h hc hs [] k hk]
+  simp only [bind, Except.bind]
+  rw [dictGo_new h hv es k v hk kvs hp]
+  rfl
 
 
 /-- An atom the reader builds from one byte: not `NULL`. -/
@@ -65,6 +70,9 @@ theorem heap_lt_of_dict (h : Heap) (a : Nat) (kvs : List (Val × Val)) (hg : Hea
 
 theorem setObj_run (a : Nat) (o : Obj) (s : RSt) :
     (setObj a o).run s = .ok ((), { s with heap := s.heap.set a o }) := rfl
+
+theorem modify_hashed_run (c : List Nat) (st : RSt) :
+    (modify fun s : RSt => { s with hashed := c } : RM Unit).run st = .ok ((), { st with hashed := c }) := rfl
 
 theorem dictLoop_atoms (cfg : Cfg) (depth a : Nat) (hd : depth + 1 ≤ maxDepth) (hs1 : 1 ≤ cfg.hashStack)
     (he1 : 1 ≤ cfg.eqStack) :
@@ -108,7 +116,7 @@ theorem dictLoop_atoms (cfg : Cfg) (depth a : Nat) (hd : depth + 1 ≤ maxDepth)
     obtain ⟨hs', hhs⟩ : ∃ n, cfg.hashStack = n + 1 := ⟨cfg.hashStack - 1, by omega⟩
     obtain ⟨he', hes⟩ : ∃ n, cfg.eqStack = n + 1 := ⟨cfg.eqStack - 1, by omega⟩
     have hkA : IsAtom k := isAtom_of k ⟨bk, hbk, hnk⟩
-    have hdn := dictSetItem_new s.heap hs' he' kvs0 k v hkA (fun q hq => ⟨hkv q hq, hdis (k, v) (by simp) q hq⟩)
+    have hdn := dictSetItem_new s.heap s.hashed (cfg.hashVal s.heap) (hs' + 1) he' kvs0 k v hkA (fun q hq => ⟨hkv q hq, hdis (k, v) (by simp) q hq⟩)
     unfold dictLoop
     simp only [StateT.run_bind, r1]
     simp only [bind, Except.bind]
@@ -127,6 +135,8 @@ theorem dictLoop_atoms (cfg : Cfg) (depth a : Nat) (hd : depth + 1 ≤ maxDepth)
     erw [hbr, hlp]
     simp only [bind, Except.bind]
     erw [hbr, setObj_run]
+    simp only [bind, Except.bind]
+    erw [hbr, modify_hashed_run]
     simp only [bind, Except.bind]
     have hg2 : Heap.get (s.heap.set a (Obj.dict (kvs0 ++ [(k, v)]))) a = .dict (kvs0 ++ [(k, v)]) :=
       heap_get_set _ _ _ (heap_lt_of_dict s.heap a kvs0 hg)

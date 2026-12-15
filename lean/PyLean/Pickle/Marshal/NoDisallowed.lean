@@ -200,8 +200,8 @@ macro "nf_n" : tactic => `(tactic| repeat' (first
   | with_reducible exact ih _ _
   | with_reducible exact ih _
   | with_reducible exact ih
-  | with_reducible exact NoD.liftPy _ (fun e he => dictSetItem_notDis _ _ _ _ _ _ e he)
-  | with_reducible exact NoD.liftPy _ (fun e he => setAdd_notDis _ _ _ _ _ e he)
+  | with_reducible exact NoD.liftPy _ (fun e he => dictSetItem_notDis _ _ _ _ _ _ _ _ e he)
+  | with_reducible exact NoD.liftPy _ (fun e he => setAdd_notDis _ _ _ _ _ _ _ e he)
   | with_reducible exact NoD.liftPy _ (fun e he => utf8_nd e he)
   | dsimp only
   | split))
@@ -239,8 +239,8 @@ macro "nf_nm" : tactic => `(tactic| repeat' (first
   | with_reducible exact readUnicode_nd _ _
   | with_reducible exact lowDigits_nd _
   | with_reducible exact digitShorts_nd _ _ _ _ _
-  | with_reducible exact NoD.liftPy _ (fun e he => dictSetItem_notDis _ _ _ _ _ _ e he)
-  | with_reducible exact NoD.liftPy _ (fun e he => setAdd_notDis _ _ _ _ _ e he)
+  | with_reducible exact NoD.liftPy _ (fun e he => dictSetItem_notDis _ _ _ _ _ _ _ _ e he)
+  | with_reducible exact NoD.liftPy _ (fun e he => setAdd_notDis _ _ _ _ _ _ _ e he)
   | with_reducible exact NoD.liftPy _ (fun e he => utf8_nd e he)
   | with_reducible exact NoD.liftPy _ (fun e he => hNewD _ _ e he)
   | with_reducible exact ih1 _

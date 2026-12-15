@@ -20,9 +20,9 @@ namespace PyLean.Pickle.Marshal
 
 open PyLean
 
-/-- The reader fields that a bytes run and a file run share: everything but `readable`. -/
+/-- The reader fields that a bytes run and a file run share: everything but `readable` (the hash cache is a reader field, so a bytes run and a file run keep it equal). -/
 def Agree (s t : RSt) : Prop :=
-  s.data = t.data ∧ s.pos = t.pos ∧ s.refs = t.refs ∧ s.heap = t.heap
+  s.data = t.data ∧ s.pos = t.pos ∧ s.refs = t.refs ∧ s.heap = t.heap ∧ s.hashed = t.hashed
 
 /-- Snapshots from `get`: agreeing states whose flags are the bytes flag and the file flag. -/
 def AgreeR (a b : RSt) : Prop := Agree a b ∧ a.readable = false ∧ b.readable = true
@@ -129,7 +129,7 @@ theorem rString_run (n : Nat) (s : RSt) :
 
 theorem sim_rString (n : Nat) : SimPair Eq (rString n) (rString n) := by
   intro s t hs ht hst
-  obtain ⟨hd, hp, hr, hh⟩ := hst
+  obtain ⟨hd, hp, hr, hh, hc⟩ := hst
   have hlen : s.data.length - s.pos = t.data.length - t.pos := by rw [hd, hp]
   rw [rString_run, rString_run, hs, ht]
   by_cases h : s.data.length - s.pos < n
@@ -140,7 +140,7 @@ theorem sim_rString (n : Nat) : SimPair Eq (rString n) (rString n) := by
     simp only [h, h', if_false]
     refine ⟨?_, ?_, by simpa using hs, by simpa using ht⟩
     · rw [hd, hp]
-    · exact ⟨hd, by simp only [hp], hr, hh⟩
+    · exact ⟨hd, by simp only [hp], hr, hh, hc⟩
 
 /-- The run of `rByte` on any state (marshal.c:935-959). -/
 theorem rByte_step (s : RSt) : rByte.run s =
@@ -151,14 +151,14 @@ theorem rByte_step (s : RSt) : rByte.run s =
 
 theorem sim_rByte : SimPair Eq rByte rByte := by
   intro s t hs ht hst
-  obtain ⟨hd, hp, hr, hh⟩ := hst
+  obtain ⟨hd, hp, hr, hh, hc⟩ := hst
   rw [rByte_step, rByte_step]
   by_cases h : s.pos < s.data.length
   · have h' : t.pos < t.data.length := by rw [← hp, ← hd]; exact h
     simp only [h, h', if_true]
     refine ⟨?_, ?_, by simpa using hs, by simpa using ht⟩
     · rw [hd, hp]
-    · exact ⟨hd, by simp only [hp], hr, hh⟩
+    · exact ⟨hd, by simp only [hp], hr, hh, hc⟩
   · have h' : ¬ t.pos < t.data.length := by rw [← hp, ← hd]; exact h
     simp only [h, h', if_false]
     exact rfl
@@ -197,25 +197,32 @@ theorem sim_modify_refs (idx : Nat) (o : Option Val) :
       (modify fun st : RSt => { st with refs := st.refs.set idx o }) := by
   refine sim_modify (fun st => { st with refs := st.refs.set idx o }) ?_ fun st => rfl
   intro a b h
-  exact ⟨h.1, h.2.1, by simp only [h.2.2.1], h.2.2.2⟩
+  exact ⟨h.1, h.2.1, by simp only [h.2.2.1], h.2.2.2.1, h.2.2.2.2⟩
 
 theorem sim_modify_refs_app (o : Option Val) :
     SimPair Eq (modify fun st : RSt => { st with refs := st.refs ++ [o] })
       (modify fun st : RSt => { st with refs := st.refs ++ [o] }) := by
   refine sim_modify (fun st => { st with refs := st.refs ++ [o] }) ?_ fun st => rfl
   intro a b h
-  exact ⟨h.1, h.2.1, by simp only [h.2.2.1], h.2.2.2⟩
+  exact ⟨h.1, h.2.1, by simp only [h.2.2.1], h.2.2.2.1, h.2.2.2.2⟩
 
 theorem sim_modify_heap (n : Nat) (o : Obj) :
     SimPair Eq (modify fun st : RSt => { st with heap := st.heap.set n o })
       (modify fun st : RSt => { st with heap := st.heap.set n o }) := by
   refine sim_modify (fun st => { st with heap := st.heap.set n o }) ?_ fun st => rfl
   intro a b h
-  exact ⟨h.1, h.2.1, h.2.2.1, by simp only [h.2.2.2]⟩
+  exact ⟨h.1, h.2.1, h.2.2.1, by simp only [h.2.2.2.1], h.2.2.2.2⟩
+
+theorem sim_modify_hashed (c : List Nat) :
+    SimPair Eq (modify fun st : RSt => { st with hashed := c })
+      (modify fun st : RSt => { st with hashed := c }) := by
+  refine sim_modify (fun st => { st with hashed := c }) ?_ fun st => rfl
+  intro a b h
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, rfl⟩
 
 theorem sim_getObj (n : Nat) : SimPair Eq (getObj n) (getObj n) := by
   unfold getObj
-  exact sim_bind sim_get fun a b h => sim_pure (by rw [h.1.2.2.2])
+  exact sim_bind sim_get fun a b h => sim_pure (by rw [h.1.2.2.2.1])
 
 theorem sim_setObj (n : Nat) (o : Obj) : SimPair Eq (setObj n o) (setObj n o) := by
   unfold setObj
@@ -225,10 +232,10 @@ theorem sim_alloc (o : Obj) : SimPair Eq (alloc o) (alloc o) := by
   unfold alloc
   refine sim_bind sim_get fun a b h => ?_
   have hag : Agree { a with heap := a.heap ++ [o] } { b with heap := b.heap ++ [o] } := by
-    obtain ⟨d, p, r, hh⟩ := h.1
-    exact ⟨d, p, r, by rw [hh]⟩
+    obtain ⟨d, p, r, hh, hc⟩ := h.1
+    exact ⟨d, p, r, by rw [hh], hc⟩
   refine sim_bind (sim_set hag h.2.1 h.2.2) fun _ _ _ => ?_
-  exact sim_pure (by rw [h.1.2.2.2])
+  exact sim_pure (by rw [h.1.2.2.2.1])
 
 theorem sim_rRef (o : Val) : SimPair Eq (rRef o) (rRef o) := by
   unfold rRef
@@ -407,10 +414,10 @@ agree on every field. For a continuation that reads only some fields, the macro 
 second state's fields to the first's, so that both sides become the same term. -/
 theorem sim_bindGet {γ : Type} (F : RSt → RM γ)
     (hF : ∀ s t : RSt, s.data = t.data → s.pos = t.pos → s.refs = t.refs → s.heap = t.heap →
-      SimPair Eq (F s) (F t)) :
+      s.hashed = t.hashed → SimPair Eq (F s) (F t)) :
     SimPair Eq (get >>= F) (get >>= F) := by
   intro s t hs ht hst
-  have h := hF s t hst.1 hst.2.1 hst.2.2.1 hst.2.2.2 s t hs ht hst
+  have h := hF s t hst.1 hst.2.1 hst.2.2.1 hst.2.2.2.1 hst.2.2.2.2 s t hs ht hst
   show SimRes Eq ((F s).run s) ((F t).run t)
   exact h
 
@@ -430,7 +437,7 @@ theorem sim_rRefReserve (flag : Bool) :
   rw [← h.1.2.2.1]
   dsimp only
   have hag : Agree { a with refs := a.refs ++ [none] } { b with refs := a.refs ++ [none] } :=
-    ⟨h.1.1, h.1.2.1, rfl, h.1.2.2.2⟩
+    ⟨h.1.1, h.1.2.1, rfl, h.1.2.2.2.1, h.1.2.2.2.2⟩
   by_cases hc : a.refs.length ≥ 2147483646
   · rw [if_pos hc, if_pos hc]
     exact sim_bind (sim_dthrow (by simp [shortExc])) fun _ _ _ =>
@@ -471,13 +478,15 @@ macro "sim_rm_step" : tactic => `(tactic| first
   | with_reducible apply sim_readUnicode
   | with_reducible apply sim_setSlot
   | with_reducible apply sim_setObj
+  | with_reducible apply sim_modify_hashed
   | with_reducible apply sim_getObj
   | with_reducible apply sim_rRef
   | with_reducible apply sim_map
   | with_reducible apply sim_dite
-  | with_reducible_and_instances refine sim_bindGet _ (fun s t hd hp hr hh => ?_)
+  | with_reducible_and_instances refine sim_bindGet _ (fun s t hd hp hr hh hc => ?_)
     try dsimp only
     try rw [hh]
+    try rw [hc]
     try rw [hr]
     try rw [hd]
     try rw [hp]
@@ -548,7 +557,7 @@ theorem sim_dictLoop (cfg : Cfg) (hN : NewCodeNoShort cfg) :
     repeat' (first
       | with_reducible exact sim_rObject cfg hN _ _
       | with_reducible exact sim_dictLoop cfg hN _ _ _
-      | with_reducible exact sim_liftPy (fun e he => notEof_toFileErr (dictSetItem_notEof _ _ _ _ _ _ e he))
+      | with_reducible exact sim_liftPy (fun e he => notEof_toFileErr (dictSetItem_notEof _ _ _ _ _ _ _ _ e he))
       | sim_rm_step)
 
 theorem sim_setLoop (cfg : Cfg) (hN : NewCodeNoShort cfg) :
@@ -565,7 +574,7 @@ theorem sim_setLoop (cfg : Cfg) (hN : NewCodeNoShort cfg) :
     repeat' (first
       | with_reducible exact sim_rObject cfg hN _ _
       | with_reducible exact sim_setLoop cfg hN _ _ _ _
-      | with_reducible exact sim_liftPy (fun e he => notEof_toFileErr (setAdd_notEof _ _ _ _ _ e he))
+      | with_reducible exact sim_liftPy (fun e he => notEof_toFileErr (setAdd_notEof _ _ _ _ _ _ _ e he))
       | sim_rm_step)
 
 theorem sim_codeField (cfg : Cfg) (hN : NewCodeNoShort cfg) :
@@ -600,7 +609,7 @@ results except that the file run reports `EOFError` through `toFileErr`. -/
 theorem fileLoadBytes_proven : FileLoadBytes := by
   intro cfg hN hA contents
   have hs := sim_readObject cfg hN (loadsFuel contents) { data := contents }
-    { data := contents, readable := true } rfl rfl ⟨rfl, rfl, rfl, rfl⟩
+    { data := contents, readable := true } rfl rfl ⟨rfl, rfl, rfl, rfl, rfl⟩
   unfold marshalLoadFile loadsCore
   rw [readObject_run]
   simp only [show ({ data := contents, readable := true } : RSt).readable = true from rfl, ite_true, hA]

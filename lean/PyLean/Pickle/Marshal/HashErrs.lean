@@ -107,3 +107,134 @@ theorem hashCk_pure (h : Heap) : ∀ (fuel : Nat) (hc : List Nat) (path : List N
           · exact ih _ _ _ e h3
           · exact ih _ _ _ e h4
     | _ => cases he
+
+/-- A stored key that is a different object and does not compare equal is passed over, whatever the
+hashes say: with equal hashes `pyEq` runs and says `false`, with different hashes it is not run. -/
+theorem keyEq_false (hv : Val → Nat) (h : Heap) (es : Nat) (k' k : Val) (hne : k' ≠ k)
+    (hp : pyEq h es k' k = .ok false) : keyEq hv h es k' k = .ok false := by
+  unfold keyEq
+  by_cases h2 : hv k' = hv k
+  · simp [hne, h2, hp]
+  · simp [hne, h2]
+
+/-! ## Any predicate `P` of exceptions that the stack errors satisfy -/
+
+section generic
+variable {P : PyExc → Prop} (hpure : ∀ e, PureErr e → P e)
+  (hpy : ∀ (h : Heap) (n : Nat) (a b : Val) (e : PyExc), pyEq h n a b = .error e → P e)
+include hpure
+
+theorem hashCk_P (h : Heap) (hc : List Nat) (fuel : Nat) (path : List Nat) (v : Val) (e : PyExc)
+    (he : hashCk h hc fuel path v = .error e) : P e :=
+  hpure e (hashCk_pure h fuel hc path v e he)
+
+include hpy in
+theorem keyEq_P (hv : Val → Nat) (h : Heap) (es : Nat) (k' k : Val) (e : PyExc)
+    (he : keyEq hv h es k' k = .error e) : P e := by
+  unfold keyEq at he
+  by_cases h1 : k' = k
+  · simp only [h1, ite_true] at he; cases he
+  · by_cases h2 : hv k' = hv k
+    · simp only [h1, h2, ite_false, ite_true] at he; exact hpy _ _ _ _ _ he
+    · simp only [h1, h2, ite_false] at he; cases he
+
+include hpy in
+theorem dictGo_P (hv : Val → Nat) (h : Heap) (es : Nat) (k v : Val) :
+    ∀ (l : List (Val × Val)) (e : PyExc),
+    dictSetItem.go h hv es k v l = .error e → P e
+  | [], e, he => by
+    unfold dictSetItem.go at he
+    cases he
+  | (k', v') :: rest, e, he => by
+    unfold dictSetItem.go at he
+    cases hq : keyEq hv h es k' k with
+    | error e1 =>
+      rw [hq] at he
+      have h' : (Except.error e1 : Py _) = .error e := he
+      injection h' with h''
+      subst h''
+      exact keyEq_P hpure hpy hv h es k' k e1 hq
+    | ok b =>
+      rw [hq] at he
+      cases b with
+      | true =>
+        have h' : (Except.ok _ : Py _) = .error e := he
+        cases h'
+      | false =>
+        cases hg : dictSetItem.go h hv es k v rest with
+        | error e1 =>
+          rw [hg] at he
+          have h' : (Except.error e1 : Py _) = .error e := he
+          injection h' with h''
+          subst h''
+          exact dictGo_P hv h es k v rest e1 hg
+        | ok r =>
+          rw [hg] at he
+          have h' : (Except.ok _ : Py _) = .error e := he
+          cases h'
+
+include hpy in
+theorem dictSetItem_P (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat)
+    (kvs : List (Val × Val)) (k v : Val) (e : PyExc)
+    (he : dictSetItem h hc hv hs es kvs k v = .error e) : P e := by
+  unfold dictSetItem at he
+  cases hr : hashCk h hc hs [] k with
+  | error e1 =>
+    simp only [hr] at he
+    split at he
+    · cases he; exact hpure _ (Or.inr (Or.inr ⟨_, rfl⟩))
+    · rename_i e' _ heq
+      injection heq with h3
+      subst h3
+      cases he
+      exact hashCk_P hpure h hc hs [] k _ hr
+    · rename_i heq
+      cases heq
+  | ok hc' =>
+    simp only [hr] at he
+    rcases bind_err _ _ _ he with h1 | ⟨a, _, h2⟩
+    · exact dictGo_P hpure hpy hv h es k v kvs e h1
+    · cases h2
+
+include hpy in
+theorem setAdd_P (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat) (xs : List Val) (k : Val)
+    (e : PyExc) (he : setAdd h hc hv hs es xs k = .error e) : P e := by
+  unfold setAdd at he
+  cases hr : hashCk h hc hs [] k with
+  | error e1 =>
+    simp only [hr] at he
+    split at he
+    · cases he; exact hpure _ (Or.inr (Or.inr ⟨_, rfl⟩))
+    · rename_i e' _ heq
+      injection heq with h3
+      subst h3
+      cases he
+      exact hashCk_P hpure h hc hs [] k _ hr
+    · rename_i heq
+      cases heq
+  | ok hc' =>
+    simp only [hr] at he
+    rcases bind_err _ _ _ he with h1 | ⟨a, _, h2⟩
+    · have key : ∀ (l : List Val) (e : PyExc), l.anyM (fun x => keyEq hv h es x k) = .error e → P e := by
+        intro l
+        induction l with
+        | nil => intro e h'; cases h'
+        | cons x xs ih =>
+          intro e h'
+          simp only [List.anyM] at h'
+          cases hq : keyEq hv h es x k with
+          | error e1 =>
+            rw [hq] at h'
+            have h'' : (Except.error e1 : Py Bool) = .error e := h'
+            injection h'' with h3
+            subst h3
+            exact keyEq_P hpure hpy hv h es x k _ hq
+          | ok b =>
+            rw [hq] at h'
+            cases b with
+            | true => cases h'
+            | false => exact ih e h'
+      exact key xs e h1
+    · cases a <;> simp at h2
+
+end generic

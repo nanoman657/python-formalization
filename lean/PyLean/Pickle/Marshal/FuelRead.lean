@@ -373,8 +373,8 @@ macro "nf_r" : tactic => `(tactic| repeat' (first
   | with_reducible exact digitShorts_rg _ _ _ _ _ _
   | with_reducible exact RG.liftPy _ _ (fun e he => utf8_ne hU _ e he)
   | with_reducible exact RG.liftPy _ _ (fun e he => newCode_ne hNew _ _ e he)
-  | with_reducible exact RG.liftPy _ _ (fun e he => dictSetItem_notFuel _ _ _ _ _ _ e he)
-  | with_reducible exact RG.liftPy _ _ (fun e he => setAdd_notFuel _ _ _ _ _ e he)
+  | with_reducible exact RG.liftPy _ _ (fun e he => dictSetItem_notFuel _ _ _ _ _ _ _ _ e he)
+  | with_reducible exact RG.liftPy _ _ (fun e he => setAdd_notFuel _ _ _ _ _ _ _ e he)
   | with_reducible exact (ih1 _ _ (by omega)).1
   | with_reducible exact ih2 _ _ _ _ (by omega)
   | with_reducible exact ih3 _ _ _ _ _ _ (by omega)

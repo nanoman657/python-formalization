@@ -1,4 +1,5 @@
 import PyLean.Pickle.Marshal.Read
+import PyLean.Pickle.Marshal.HashErrs
 
 /-!
 # The reader's pure helpers never end in `modelFuel`
@@ -82,61 +83,12 @@ theorem anyM_notFuel {α : Type} (p : α → Py Bool) (hp : ∀ x e, p x = .erro
 
 /-! ## `hashCk` and `pyEq` -/
 
-theorem hashCk_notFuel (h : Heap) : ∀ (fuel : Nat) (path : List Nat) (v : Val) (e : PyExc),
-    hashCk h fuel path v = .error e → NotFuel e
-  | 0, _, _, e, he => by
-    unfold hashCk at he
-    have h' : (Except.error (PyExc.named "RecursionError" "~Stack overflow while hashing") : Py Unit)
-        = .error e := he
-    injection h' with h''
-    subst h''
-    simp [NotFuel]
-  | fuel + 1, path, v, e, he => by
-    unfold hashCk at he
-    cases v with
-    | ref a =>
-      cases hg : h.get a with
-      | list _ => simp only [hg] at he; cases he; simp [NotFuel, unhashable]
-      | dict _ => simp only [hg] at he; cases he; simp [NotFuel, unhashable]
-      | set _ => simp only [hg] at he; cases he; simp [NotFuel, unhashable]
-      | bytearray _ => simp only [hg] at he; cases he; simp [NotFuel, unhashable]
-      | tuple items =>
-        simp only [hg] at he
-        split at he
-        · cases he; simp [NotFuel]
-        · refine forM_notFuel _ (fun x e' hx => ?_) items e he
-          cases x with
-          | none => cases hx; simp [NotFuel, segfault]
-          | some y => exact hashCk_notFuel h fuel (a :: path) y e' hx
-      | frozendict kvs =>
-        simp only [hg] at he
-        split at he
-        · cases he; simp [NotFuel]
-        · refine forM_notFuel _ (fun x e' hx => ?_) kvs e he
-          exact hashCk_notFuel h fuel (a :: path) x.2 e' hx
-      | slice s t u =>
-        simp only [hg] at he
-        cases hs : hashCk h fuel path s with
-        | error e1 =>
-          rw [hs] at he
-          have h' : (Except.error e1 : Py Unit) = .error e := he
-          injection h' with h''
-          subst h''
-          exact hashCk_notFuel h fuel path s e1 hs
-        | ok _ =>
-          rw [hs] at he
-          cases ht : hashCk h fuel path t with
-          | error e2 =>
-            rw [ht] at he
-            have h' : (Except.error e2 : Py Unit) = .error e := he
-            injection h' with h''
-            subst h''
-            exact hashCk_notFuel h fuel path t e2 ht
-          | ok _ =>
-            rw [ht] at he
-            exact hashCk_notFuel h fuel path u e he
-      | _ => simp only [hg] at he; cases he
-    | _ => cases he
+theorem pure_notFuel : ∀ e, PureErr e → NotFuel e := by
+  rintro e (⟨m, rfl⟩ | ⟨m, rfl⟩ | ⟨m, rfl⟩) <;> simp [NotFuel, segfault]
+
+theorem hashCk_notFuel (h : Heap) (hc : List Nat) (fuel : Nat) (path : List Nat) (v : Val) (e : PyExc)
+    (he : hashCk h hc fuel path v = .error e) : NotFuel e :=
+  hashCk_P pure_notFuel h hc fuel path v e he
 
 /-- `if ← A then B else pure false`: an error from either condition or branch. -/
 theorem ifM_notFuel {A B : Py Bool} (hA : ∀ e, A = .error e → NotFuel e)
@@ -225,90 +177,13 @@ theorem notFuel_of_eq_typeError {e : PyExc} {m : String} (he : PyExc.typeError m
 
 /-! ## `dictSetItem`, `setAdd` -/
 
-theorem dictGo_notFuel (h : Heap) (es : Nat) (k v : Val) : ∀ (l : List (Val × Val)) (e : PyExc),
-    dictSetItem.go h es k v l = .error e → NotFuel e
-  | [], e, he => by
-    unfold dictSetItem.go at he
-    cases he
-  | (k', v') :: rest, e, he => by
-    unfold dictSetItem.go at he
-    cases hq : pyEq h es k' k with
-    | error e1 =>
-      rw [hq] at he
-      have h' : (Except.error e1 : Py _) = .error e := he
-      injection h' with h''
-      subst h''
-      exact pyEq_notFuel h _ _ _ _ hq
-    | ok b =>
-      rw [hq] at he
-      cases b with
-      | true =>
-        have h' : (Except.ok _ : Py _) = .error e := he
-        cases h'
-      | false =>
-        cases hg : dictSetItem.go h es k v rest with
-        | error e1 =>
-          rw [hg] at he
-          have h' : (Except.error e1 : Py _) = .error e := he
-          injection h' with h''
-          subst h''
-          exact dictGo_notFuel h es k v rest e1 hg
-        | ok r =>
-          rw [hg] at he
-          have h' : (Except.ok _ : Py _) = .error e := he
-          cases h'
+theorem dictSetItem_notFuel (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat)
+    (kvs : List (Val × Val)) (k v : Val) (e : PyExc)
+    (he : dictSetItem h hc hv hs es kvs k v = .error e) : NotFuel e :=
+  dictSetItem_P pure_notFuel (fun h n a b e he => pyEq_notFuel h n a b e he) h hc hv hs es kvs k v e he
 
-theorem dictSetItem_notFuel (h : Heap) (hs es : Nat) (kvs : List (Val × Val)) (k v : Val) (e : PyExc)
-    (he : dictSetItem h hs es kvs k v = .error e) : NotFuel e := by
-  unfold dictSetItem at he
-  have hr := hashCk_notFuel h hs [] k
-  generalize hk : hashCk h hs [] k = r at he hr
-  cases r with
-  | error e1 =>
-    have hn : NotFuel e1 := hr e1 rfl
-    split at he
-    all_goals (try contradiction)
-    all_goals (try (first
-      | exact notFuel_of_eq_typeError he
-      | (cases he; exact notFuel_of_eq_typeError rfl)
-      | (cases he; simp [NotFuel])
-      | (rw [← he]; simp [NotFuel])))
-    all_goals (try simp_all [NotFuel, PyExc.className])
-  | ok u =>
-    exact dictGo_notFuel h es k v kvs e he
-
-theorem setAdd_notFuel (h : Heap) (hs es : Nat) (xs : List Val) (k : Val) (e : PyExc)
-    (he : setAdd h hs es xs k = .error e) : NotFuel e := by
-  unfold setAdd at he
-  have hr := hashCk_notFuel h hs [] k
-  generalize hk : hashCk h hs [] k = r at he hr
-  cases r with
-  | error e1 =>
-    have hn : NotFuel e1 := hr e1 rfl
-    split at he
-    all_goals (try contradiction)
-    all_goals (try (first
-      | exact notFuel_of_eq_typeError he
-      | (cases he; exact notFuel_of_eq_typeError rfl)
-      | (cases he; simp [NotFuel])
-      | (rw [← he]; simp [NotFuel])))
-    all_goals (try simp_all [NotFuel, PyExc.className])
-  | ok u =>
-    cases ha : xs.anyM (fun x => pyEq h es x k) with
-    | error e' =>
-      rw [ha] at he
-      have h' : (Except.error e' : Py (List Val)) = .error e := he
-      injection h' with h''
-      subst h''
-      exact anyM_notFuel _ (fun x e'' hx => pyEq_notFuel h _ x k e'' hx) xs e' ha
-    | ok b =>
-      rw [ha] at he
-      cases b with
-      | true =>
-        have h' : (Except.ok xs : Py (List Val)) = .error e := he
-        cases h'
-      | false =>
-        have h' : (Except.ok (xs ++ [k]) : Py (List Val)) = .error e := he
-        cases h'
+theorem setAdd_notFuel (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat) (xs : List Val) (k : Val)
+    (e : PyExc) (he : setAdd h hc hv hs es xs k = .error e) : NotFuel e :=
+  setAdd_P pure_notFuel (fun h n a b e he => pyEq_notFuel h n a b e he) h hc hv hs es xs k e he
 
 end PyLean.Pickle.Marshal

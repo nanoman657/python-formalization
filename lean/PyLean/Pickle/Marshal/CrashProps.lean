@@ -109,6 +109,6 @@ theorem marshalLoadsNoCrash_refuted : ¬ MarshalLoadsNoCrash := by
   intro hc
   let cfg : Cfg := { allowCode := false, newCode := fun _ _ => .ok (), maxSlots := 1, hashStack := 100, eqStack := 100 }
   exact hc cfg crashData
-    "tuplehash: NULL item" rfl
+    "tuplehash: NULL item" (by decide +kernel)
 
 end PyLean.Pickle.Marshal
