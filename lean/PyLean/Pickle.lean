@@ -707,7 +707,7 @@ def entries : List Entry := [
   { id := "marshal-w-sets", pyFile := "Python/marshal.c"
     pyFns := ["w_complex_object", "w_object", "_PyMarshal_WriteObjectToString"]
     statement := "For every set or frozenset of atoms (None, StopIteration, Ellipsis, False, True) of at most SIZE32_MAX elements, with no audit hook acting on its elements and room for two C frames, marshal.dumps writes '<' (set) or '>' (frozenset) with FLAG_REF if w_ref asked for it, a 32-bit count and the elements' bytes in ascending byte order (the order of sorted(v, key=marshal.dumps)), as a permutation of the atoms' bytes."
-    source := "marshal format and reproducible builds (bpo-37596), Python/marshal.c:635-735"
+    source := "marshal format and reproducible builds (bpo-37596), Python/marshal.c:635-714"
     status := .proven, prop := ``WriterSets, thm := some ``writerSets_proven
     notes := "The sort-key pass of w_complex_object is walked: the nested writer's dump of each atom is one byte, the main loop is evaluated for every list, and the model's insertion sort (SetSort.lean) is shown to return a permutation in ascending byte order. Sets of other objects (the keys are longer dumps, compared by memcmp then length) are not stated." },
   { id := "marshal-w-mappings", pyFile := "Python/marshal.c"
