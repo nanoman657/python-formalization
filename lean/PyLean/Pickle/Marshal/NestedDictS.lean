@@ -54,13 +54,14 @@ theorem dictGo_str (h : Heap) (hv : Val → Nat) (es : Nat) (q : Nat) (t : List 
   | [], _ :: _, hks, _ => by exact absurd hks (by simp [KS])
   | _ :: _, [], hks, _ => by exact absurd hks (by simp [KS])
 
-theorem dictSetItem_str (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat) (q : Nat) (t : List Nat) (hq : h.get q = .str t false) (v : Val)
+theorem dictSetItem_str (h : Heap) (hd : List Nat) (hv : Val → Nat) (hs es : Nat) (q : Nat) (t : List Nat) (hq : h.get q = .str t false) (v : Val)
     (kvs : List (Val × Val)) (ss : List (List Nat)) (hks : KS h kvs ss) (hnot : t ∉ ss) :
-    dictSetItem h hc hv hs (es + 1) kvs (.ref q) v = .ok (kvs ++ [(.ref q, v)], hc) := by
+    dictSetItem h hd hv hs (es + 1) kvs (.ref q) v = .ok (kvs ++ [(.ref q, v)], hd) := by
   unfold dictSetItem
-  rw [hashCk_strref h hc hs q t hq]
+  rw [hashCk_strref h (cacheOf h ++ hd) hs q t hq]
   simp only [bind, Except.bind]
   rw [dictGo_str h hv es q t hq v kvs ss hks hnot]
+  simp
   rfl
 
 theorem KS_mono (h h' : Heap) (hm : ∀ p s, h.get p = .str s false → h'.get p = .str s false) :

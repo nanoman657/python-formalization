@@ -43,29 +43,30 @@ theorem codeField_step (cfg : Cfg) (r : RSpec) (hok : r.ok cfg) (depth g : Nat) 
 
 /-- `s'` is `s` after reading `n` bytes and appending `g` to the heap. -/
 def Adv (s s' : RSt) (n : Nat) (g : List Obj) : Prop :=
-  s'.data = s.data ∧ s'.pos = s.pos + n ∧ s'.refs = s.refs ∧ s'.heap = s.heap ++ g ∧ s'.readable = s.readable
+  s'.data = s.data ∧ s'.pos = s.pos + n ∧ s'.refs = s.refs ∧ s'.heap = s.heap ++ g ∧ s'.readable = s.readable ∧
+    s'.hashed = s.hashed
 
 theorem Adv_lt {s s' : RSt} {n : Nat} {g : List Obj} (h : Adv s s' n g) {B : Nat} (hB : s.refs.length < B) :
     s'.refs.length < B := by rw [h.2.2.1]; exact hB
 
 theorem Adv.trans {s s1 s2 : RSt} {n m : Nat} {g g' : List Obj} (h1 : Adv s s1 n g) (h2 : Adv s1 s2 m g') :
     Adv s s2 (n + m) (g ++ g') := by
-  obtain ⟨a1, b1, c1, d1, e1⟩ := h1
-  obtain ⟨a2, b2, c2, d2, e2⟩ := h2
-  refine ⟨by rw [a2, a1], by rw [b2, b1]; omega, by rw [c2, c1], by rw [d2, d1]; simp, by rw [e2, e1]⟩
+  obtain ⟨a1, b1, c1, d1, e1, f1⟩ := h1
+  obtain ⟨a2, b2, c2, d2, e2, f2⟩ := h2
+  refine ⟨by rw [a2, a1], by rw [b2, b1]; omega, by rw [c2, c1], by rw [d2, d1]; simp, by rw [e2, e1], by rw [f2, f1]⟩
 
 theorem rLong_step2 (x : Int) (lo : -(2 ^ 31) ≤ x) (hi : x < 2 ^ 31) (s : RSt) (rest : List Nat)
     (hs : s.data.drop s.pos = longLE x ++ rest) :
     ∃ s', rLong.run s = .ok (x, s') ∧ Adv s s' 4 [] ∧ s'.data.drop s'.pos = rest := by
   obtain ⟨e, d⟩ := rLong_step x lo hi s rest hs
-  exact ⟨_, e, ⟨rfl, rfl, rfl, by simp, rfl⟩, d⟩
+  exact ⟨_, e, ⟨rfl, rfl, rfl, by simp, rfl, rfl⟩, d⟩
 
 theorem codeField_step2 (cfg : Cfg) (r : RSpec) (hok : r.ok cfg) (depth g : Nat) (hd : depth + r.hgt ≤ maxDepth)
     (hn : r.need ≤ g) (s : RSt) (rest : List Nat) (hs : s.data.drop s.pos = r.ser ++ rest) (hR : s.refs.length < 0x7ffffffe) :
     ∃ s', (codeField cfg (g + 2) depth).run s = .ok (r.root s.heap.length, s') ∧
       Adv s s' r.ser.length (r.lay s.heap.length) ∧ s'.data.drop s'.pos = rest := by
   obtain ⟨e, d⟩ := codeField_step cfg r hok depth g hd hn s rest hs hR
-  exact ⟨_, e, ⟨rfl, rfl, rfl, rfl, rfl⟩, d⟩
+  exact ⟨_, e, ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, d⟩
 
 theorem get_run (s : RSt) : (get : RM RSt).run s = .ok (s, s) := rfl
 theorem alloc_run (o : Obj) (s : RSt) :
@@ -90,7 +91,7 @@ theorem liftPy_run_ok {α : Type} {x : Py α} {y : α} (e : x = .ok y) (s : RSt)
   subst e; rfl
 
 theorem rsT_ext (x y : RSt) (h1 : x.data = y.data) (h2 : x.pos = y.pos) (h3 : x.refs = y.refs)
-    (h4 : x.heap = y.heap) (h5 : x.readable = y.readable) : x = y := by
+    (h4 : x.heap = y.heap) (h5 : x.readable = y.readable) (h6 : x.hashed = y.hashed) : x = y := by
   cases x; cases y; simp_all
 
 set_option maxHeartbeats 4000000 in
@@ -127,7 +128,7 @@ theorem codeSpec_ok (cfg : Cfg) (hallow : cfg.allowCode = true) (a p k s f fl : 
   simp only [bind, Except.bind, Nat.reduceMod]
   simp only [hallow, Bool.not_true, Bool.false_eq_true, ite_false]
   generalize hst0 : ({ st with pos := st.pos + 1 } : RSt) = st0
-  have a0 : Adv st st0 1 [] := by rw [← hst0]; exact ⟨rfl, rfl, rfl, by simp, rfl⟩
+  have a0 : Adv st st0 1 [] := by rw [← hst0]; exact ⟨rfl, rfl, rfl, by simp, rfl, rfl⟩
   have d0 : st0.data.drop st0.pos = (longLE a ++ (longLE p ++ (longLE k ++ (longLE s ++ (longLE f ++ (c0.ser ++ (c1.ser ++ (c2.ser ++ (c3.ser ++ (c4.ser ++ (c5.ser ++ (c6.ser ++ (c7.ser ++ (longLE fl ++ (c8.ser ++ (c9.ser ++ rest)))))))))))))))) := by
     rw [← hst0]; show st.data.drop (st.pos + 1) = _; rw [drop_succ_of st _ _ hser]
   refine runs_bind (rRefReserve_false _) ?_
@@ -252,7 +253,8 @@ theorem codeSpec_ok (cfg : Cfg) (hallow : cfg.allowCode = true) (a p k s f fl : 
   refine runs_bind (alloc_run _ _) ?_
   have hdata : s16.data = st.data := by rw [a16.1, a15.1, a14.1, a13.1, a12.1, a11.1, a10.1, a9.1, a8.1, a7.1, a6.1, a5.1, a4.1, a3.1, a2.1, a1.1, a0.1]
   have hrefs : s16.refs = st.refs := by rw [a16.2.2.1, a15.2.2.1, a14.2.2.1, a13.2.2.1, a12.2.2.1, a11.2.2.1, a10.2.2.1, a9.2.2.1, a8.2.2.1, a7.2.2.1, a6.2.2.1, a5.2.2.1, a4.2.2.1, a3.2.2.1, a2.2.2.1, a1.2.2.1, a0.2.2.1]
-  have hread : s16.readable = st.readable := by rw [a16.2.2.2.2, a15.2.2.2.2, a14.2.2.2.2, a13.2.2.2.2, a12.2.2.2.2, a11.2.2.2.2, a10.2.2.2.2, a9.2.2.2.2, a8.2.2.2.2, a7.2.2.2.2, a6.2.2.2.2, a5.2.2.2.2, a4.2.2.2.2, a3.2.2.2.2, a2.2.2.2.2, a1.2.2.2.2, a0.2.2.2.2]
+  have hread : s16.readable = st.readable := by rw [a16.2.2.2.2.1, a15.2.2.2.2.1, a14.2.2.2.2.1, a13.2.2.2.2.1, a12.2.2.2.2.1, a11.2.2.2.2.1, a10.2.2.2.2.1, a9.2.2.2.2.1, a8.2.2.2.2.1, a7.2.2.2.2.1, a6.2.2.2.2.1, a5.2.2.2.2.1, a4.2.2.2.2.1, a3.2.2.2.2.1, a2.2.2.2.2.1, a1.2.2.2.2.1, a0.2.2.2.2.1]
+  have hhash : s16.hashed = st.hashed := by rw [a16.2.2.2.2.2, a15.2.2.2.2.2, a14.2.2.2.2.2, a13.2.2.2.2.2, a12.2.2.2.2.2, a11.2.2.2.2.2, a10.2.2.2.2.2, a9.2.2.2.2.2, a8.2.2.2.2.2, a7.2.2.2.2.2, a6.2.2.2.2.2, a5.2.2.2.2.2, a4.2.2.2.2.2, a3.2.2.2.2.2, a2.2.2.2.2.2, a1.2.2.2.2.2, a0.2.2.2.2.2]
   have hpos : s16.pos = st.pos + 1 + 4 * 6 + c0.ser.length + c1.ser.length + c2.ser.length + c3.ser.length + c4.ser.length +
       c5.ser.length + c6.ser.length + c7.ser.length + c8.ser.length + c9.ser.length := by
     rw [a16.2.1, a15.2.1, a14.2.1, a13.2.1, a12.2.1, a11.2.1, a10.2.1, a9.2.1, a8.2.1, a7.2.1, a6.2.1, a5.2.1, a4.2.1, a3.2.1, a2.2.1, a1.2.1, a0.2.1]
@@ -267,7 +269,7 @@ theorem codeSpec_ok (cfg : Cfg) (hallow : cfg.allowCode = true) (a p k s f fl : 
   have hroot : s16.heap.length = st.heap.length + (layAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] st.heap.length).length := hlen16
   have hcon : ({ argcount := a, posonlyargcount := p, kwonlyargcount := k, stacksize := s, flags := f, code := c0.root s5.heap.length, consts := c1.root s6.heap.length, names := c2.root s7.heap.length, localsplusnames := c3.root s8.heap.length, localspluskinds := c4.root s9.heap.length, filename := c5.root s10.heap.length, name := c6.root s11.heap.length, qualname := c7.root s12.heap.length, firstlineno := fl, linetable := c8.root s14.heap.length, exceptiontable := c9.root s15.heap.length } : CodeFields) = codeFieldsOf a p k s f fl (rootsAll [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] st.heap.length) := by
     rw [← hst0h]; exact e2.symm
-  rw [hcon, hdata, hrefs, hread, hpos, hroot, e1, hst0h]
+  rw [hcon, hdata, hrefs, hread, hhash, hpos, hroot, e1, hst0h]
   have l4 : ∀ x : Int, (longLE x).length = 4 := fun _ => rfl
   simp [List.length_append, l4, Nat.add_assoc]
   omega

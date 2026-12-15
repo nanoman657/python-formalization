@@ -587,55 +587,69 @@ theorem forM_ok_of {α : Type} (f : α → Py Unit) : ∀ l : List α, (∀ x �
     simp only [bind, Except.bind]
     exact ih
 
+-- Hashing a key that is a nested tuple of leaves succeeds from any cache: a cached tuple
+-- returns at once, and an uncached one is descended, within the stack room `f`.
 mutual
   theorem hashCk_ti (h : Heap) : ∀ (i : TI) (c f : Nat) (path : List Nat),
       TiAt h c i → (∀ p ∈ path, p < c) → tiDepth i + 1 ≤ f →
-      hashCk h f path (itemRoot i c) = .ok ()
-    | .a v, _, f, path, hv, _, hf => by
-      obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
-      exact hashCk_atom h f' path v hv
-    | .o ob, c, f, path, ⟨_, lo, hc⟩, _, hf => by
-      obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+      ∀ hk0 : List Nat, ∃ hk1, hashCk h hk0 f path (itemRoot i c) = .ok hk1
+    | .a v, _, f, path, hv, _, hf, hk0 => ⟨hk0, hashCk_atom h hk0 f path v hv⟩
+    | .o ob, c, f, path, ⟨_, lo, hc⟩, _, hf, hk0 => by
+      refine ⟨hk0, ?_⟩
       rcases lo with ⟨n, rfl⟩ | ⟨t, rfl⟩ | ⟨t, rfl⟩ | ⟨x, rfl⟩ <;> simp [hashCk, itemRoot, hc]
-    | .t [], _, f, path, _, _, hf => by
-      obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by simp [tiDepth] at hf; omega⟩
-      simp [hashCk, itemRoot]
-    | .t (i :: r), c, f, path, ⟨_, hc, hi⟩, hpath, hf => by
+    | .t [], _, f, path, _, _, hf, hk0 => ⟨hk0, by simp [hashCk, itemRoot]⟩
+    | .t (i :: r), c, f, path, ⟨_, hc, hi⟩, hpath, hf, hk0 => by
       obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by simp [tiDepth] at hf; omega⟩
       have hnot : c ∉ path := fun hm => Nat.lt_irrefl c (hpath c hm)
-      unfold hashCk
-      simp only [itemRoot, hc, hnot, ite_false]
-      exact hashCk_tis h (i :: r) (c + 1) f' (c :: path) hi
-        (fun p hp => by
-          simp only [List.mem_cons] at hp
-          rcases hp with rfl | hp
-          · omega
-          · have := hpath p hp; omega)
-        (by simp [tiDepth] at hf; omega)
+      by_cases hcache : c ∈ hk0
+      · refine ⟨hk0, ?_⟩
+        unfold hashCk
+        simp only [itemRoot, hc, hcache, ite_true]
+      · obtain ⟨hk1, e1⟩ := hashCk_tis h (i :: r) (c + 1) f' (c :: path) hi
+          (fun p hp => by
+            simp only [List.mem_cons] at hp
+            rcases hp with rfl | hp
+            · omega
+            · have := hpath p hp; omega)
+          (by simp [tiDepth] at hf; omega) hk0
+        refine ⟨c :: hk1, ?_⟩
+        unfold hashCk
+        simp only [itemRoot, hc, hcache, hnot, ite_false]
+        erw [e1]
+        rfl
 
   theorem hashCk_tis (h : Heap) : ∀ (ns : List TI) (c f : Nat) (path : List Nat),
       TisAt h c ns → (∀ p ∈ path, p < c) → tisDepth ns + 1 ≤ f →
-      ((rootsT c ns).map some).forM (fun
+      ∀ hk0 : List Nat, ∃ hk1, ((rootsT c ns).map some).foldlM (fun hc x =>
+        match x with
         | none => Except.error (segfault "tuplehash: NULL item")
-        | some x => hashCk h f path x) = .ok ()
-    | [], _, _, _, _, _, _ => rfl
-    | i :: r, c, f, path, ⟨hi, hr⟩, hpath, hf => by
-      have h1 := hashCk_ti h i c f path hi hpath (by simp [tisDepth] at hf; omega)
-      simp [rootsT, List.forM_cons, h1]
-      simp only [bind, Except.bind]
-      simpa using hashCk_tis h r (c + adv i) f path hr
+        | some x => hashCk h hc f path x) hk0 = .ok hk1
+    | [], _, _, _, _, _, _, hk0 => ⟨hk0, rfl⟩
+    | i :: r, c, f, path, ⟨hi, hr⟩, hpath, hf, hk0 => by
+      obtain ⟨h1, e1⟩ := hashCk_ti h i c f path hi hpath (by simp [tisDepth] at hf; omega) hk0
+      obtain ⟨h2, e2⟩ := hashCk_tis h r (c + adv i) f path hr
         (fun p hp => by have := hpath p hp; omega)
-        (by simp [tisDepth] at hf; omega)
+        (by simp [tisDepth] at hf; omega) h1
+      refine ⟨h2, ?_⟩
+      simp only [rootsT, List.map_cons, List.foldlM_cons, e1, bind, Except.bind]
+      exact e2
 end
 
 theorem hashCk_tup (h : Heap) (f : Nat) (q : Nat) (ns : List TI)
     (hq : h.get q = .tuple ((rootsT (q + 1) ns).map some)) (hi : TisAt h (q + 1) ns)
-    (hf : tisDepth ns + 2 ≤ f) :
-    hashCk h f [] (.ref q) = .ok () := by
-  obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
-  unfold hashCk
-  simp only [hq, List.not_mem_nil, ite_false]
-  exact hashCk_tis h ns (q + 1) f' [q] hi (fun p hp => by simp at hp; omega) (by omega)
+    (hf : tisDepth ns + 2 ≤ f) (hk0 : List Nat) :
+    ∃ hk1, hashCk h hk0 f [] (.ref q) = .ok hk1 := by
+  by_cases hcache : q ∈ hk0
+  · refine ⟨hk0, ?_⟩
+    unfold hashCk
+    simp only [hq, hcache, ite_true]
+  · obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by omega⟩
+    obtain ⟨hk1, e1⟩ := hashCk_tis h ns (q + 1) f' [q] hi (fun p hp => by simp at hp; omega) (by omega) hk0
+    refine ⟨q :: hk1, ?_⟩
+    unfold hashCk
+    simp only [hq, hcache, List.not_mem_nil, ite_false]
+    erw [e1]
+    rfl
 
 theorem pyEq_atom_float (h : Heap) (es : Nat) (v : Val) (q : Nat) (x : Binary64.F64) (hv : IsAtom v)
     (hq : h.get q = .float x) (h0 : v = .false → fiEq x 0 = false) (h1 : v = .true → fiEq x 1 = false) :
@@ -1191,44 +1205,49 @@ theorem pyEq_KD' (h : Heap) (es : Nat) (d kd : KD) (k R : Val) (hd : KeyRep h d 
   subst hd'; subst hk'
   exact pyEq_tups h (i1 :: r1) (i2 :: r2) (es + 1) p q hp hq hip hiq (hs.2 _ _ rfl rfl) (by simp [kdDepth] at hes; omega)
 
-theorem hashCk_KD (h : Heap) (f : Nat) (kd : KD) (R : Val) (hk : KeyRep h kd R) (hf : kdDepth kd + 1 ≤ f + 1) :
-    hashCk h (f + 1) [] R = .ok () := by
+theorem hashCk_KD (h : Heap) (f : Nat) (kd : KD) (R : Val) (hk : KeyRep h kd R) (hf : kdDepth kd + 1 ≤ f + 1)
+    (hk0 : List Nat) : ∃ hk1, hashCk h hk0 (f + 1) [] R = .ok hk1 := by
   cases kd with
-  | a v => obtain ⟨hR1, hv⟩ := hk; rw [hR1]; exact hashCk_atom h f [] v hv
-  | s t => obtain ⟨q, hR1, hq⟩ := hk; rw [hR1]; exact hashCk_strref h f q t hq
-  | i n => obtain ⟨q, hR1, _, hq⟩ := hk; rw [hR1]; simp [hashCk, hq]
-  | b t => obtain ⟨q, hR1, _, hq⟩ := hk; rw [hR1]; simp [hashCk, hq]
-  | f x => obtain ⟨q, hR1, _, hq⟩ := hk; rw [hR1]; simp [hashCk, hq]
+  | a v => obtain ⟨hR1, hv⟩ := hk; rw [hR1]; exact ⟨hk0, hashCk_atom h hk0 _ [] v hv⟩
+  | s t => obtain ⟨q, hR1, hq⟩ := hk; rw [hR1]; exact ⟨hk0, hashCk_strref h hk0 _ q t hq⟩
+  | i n => obtain ⟨q, hR1, _, hq⟩ := hk; rw [hR1]; exact ⟨hk0, by simp [hashCk, hq]⟩
+  | b t => obtain ⟨q, hR1, _, hq⟩ := hk; rw [hR1]; exact ⟨hk0, by simp [hashCk, hq]⟩
+  | f x => obtain ⟨q, hR1, _, hq⟩ := hk; rw [hR1]; exact ⟨hk0, by simp [hashCk, hq]⟩
   | t ns =>
     cases ns with
-    | nil => rw [hk]; simp [hashCk]
+    | nil => rw [hk]; exact ⟨hk0, by simp [hashCk]⟩
     | cons i r =>
       obtain ⟨q, hR1, _, hq, hi⟩ := hk; rw [hR1]
-      exact hashCk_tup h (f + 1) q (i :: r) hq hi (by simp [kdDepth] at hf; omega)
+      exact hashCk_tup h (f + 1) q (i :: r) hq hi (by simp [kdDepth] at hf; omega) hk0
 
-theorem dictGo_M (h : Heap) (es : Nat) (kd : KD) (R : Val) (hR : KeyRep h kd R) (v : Val) :
+theorem dictGo_M (h : Heap) (hv : Val → Nat) (es : Nat) (kd : KD) (R : Val) (hR : KeyRep h kd R) (v : Val) :
     ∀ (kvs : List (Val × Val)) (ds : List KD), KM h kvs ds → (∀ d ∈ ds, KDsep2 d kd) →
       (∀ d ∈ ds, kdDepth d + 1 ≤ es + 1) →
-      dictSetItem.go h (es + 1) R v kvs = .ok (kvs ++ [(R, v)])
+      dictSetItem.go h hv (es + 1) R v kvs = .ok (kvs ++ [(R, v)])
   | [], [], _, _, _ => by simp [dictSetItem.go]
   | (k', v') :: rest, d :: ds, hks, hsep, hdep => by
     obtain ⟨hd, hrest⟩ := hks
     have h2 := pyEq_KD' h es d kd k' R hd hR (hsep d (by simp)) (hdep d (by simp))
+    have h2' : keyEq hv h (es + 1) k' R = .ok false := keyEq_of_pyEq hv h es k' R h2
     unfold dictSetItem.go
-    rw [h2]
+    rw [h2']
     simp only [bind, Except.bind]
-    rw [dictGo_M h es kd R hR v rest ds hrest (fun d' hm => hsep d' (by simp [hm])) (fun d' hm => hdep d' (by simp [hm]))]
+    rw [dictGo_M h hv es kd R hR v rest ds hrest (fun d' hm => hsep d' (by simp [hm])) (fun d' hm => hdep d' (by simp [hm]))]
     rfl
   | [], _ :: _, hks, _, _ => by exact absurd hks (by simp [KM])
   | _ :: _, [], hks, _, _ => by exact absurd hks (by simp [KM])
 
-theorem dictSetItem_M (h : Heap) (hs es : Nat) (kd : KD) (R : Val) (hR : KeyRep h kd R) (v : Val)
+theorem dictSetItem_M (h : Heap) (hd : List Nat) (hv : Val → Nat) (hs es : Nat) (kd : KD) (R : Val) (hR : KeyRep h kd R) (v : Val)
     (kvs : List (Val × Val)) (ds : List KD) (hks : KM h kvs ds) (hsep : ∀ d ∈ ds, KDsep2 d kd)
     (hhs : kdDepth kd + 1 ≤ hs + 1) (hes : ∀ d ∈ ds, kdDepth d + 1 ≤ es + 1) :
-    dictSetItem h (hs + 1) (es + 1) kvs R v = .ok (kvs ++ [(R, v)]) := by
+    dictSetItem h hd hv (hs + 1) (es + 1) kvs R v = .ok (kvs ++ [(R, v)], hd) := by
   unfold dictSetItem
-  rw [hashCk_KD h hs kd R hR hhs]
-  exact dictGo_M h es kd R hR v kvs ds hks hsep hes
+  obtain ⟨hk1, e1⟩ := hashCk_KD h hs kd R hR hhs (cacheOf h ++ hd)
+  rw [e1]
+  simp only [bind, Except.bind]
+  rw [dictGo_M h hv es kd R hR v kvs ds hks hsep hes]
+  simp
+  rfl
 
 /-- The objects a key is read as: a `str`, int, bytes, tuple or float. -/
 def objKey (o : Obj) : Prop := (∃ t, o = .str t false) ∨ (∃ n, o = .int n) ∨ (∃ t, o = .bytes t) ∨ (∃ T, o = .tuple T) ∨ ∃ x, o = .float x
@@ -1479,7 +1498,7 @@ theorem dictLoopM_specs (cfg : Cfg) (version : Int) (depth a : Nat) (hd : depth 
       refine KM_mono s.heap _ ?_ (by simp) kvs0 ds0 hks
       intro p u _ hpl hp
       rw [heap_get_append_left _ _ _ (by simp; omega), heap_get_append_left _ _ _ hpl]; exact hp
-    have hdn := dictSetItem_M ((s.heap ++ (keySpec version kd).lay s.heap.length) ++ r.lay (s.heap ++ (keySpec version kd).lay s.heap.length).length)
+    have hdn := dictSetItem_M ((s.heap ++ (keySpec version kd).lay s.heap.length) ++ r.lay (s.heap ++ (keySpec version kd).lay s.heap.length).length) s.hashed (cfg.hashVal ((s.heap ++ (keySpec version kd).lay s.heap.length) ++ r.lay (s.heap ++ (keySpec version kd).lay s.heap.length).length))
       hs' he' kd _ hRep (r.root (s.heap ++ (keySpec version kd).lay s.heap.length).length) kvs0 ds0 hKS2 (hdis kd (by simp))
       (by omega) (fun d hm => by have := hds0 d hm; omega)
     unfold dictLoop
@@ -1499,6 +1518,8 @@ theorem dictLoopM_specs (cfg : Cfg) (version : Int) (depth a : Nat) (hd : depth 
     erw [hbr, hlp]
     simp only [bind, Except.bind]
     erw [hbr, setObj_run]
+    simp only [bind, Except.bind]
+    erw [hbr, modify_hashed_run]
     simp only [bind, Except.bind]
     obtain ⟨X, hX⟩ : ∃ X, X = (s.heap ++ (keySpec version kd).lay s.heap.length) ++ r.lay (s.heap ++ (keySpec version kd).lay s.heap.length).length := ⟨_, rfl⟩
     rw [← hX] at hg1 hRep hKS2 ⊢

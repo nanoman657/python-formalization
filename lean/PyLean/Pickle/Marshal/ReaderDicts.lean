@@ -39,14 +39,15 @@ theorem dictGo_new (h : Heap) (hv : Val → Nat) (es : Nat) (k v : Val) (hk : Is
     rw [dictGo_new h hv es k v hk rest (fun p hpm => hp p (by simp [hpm]))]
     rfl
 
-theorem dictSetItem_new (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat)
+theorem dictSetItem_new (h : Heap) (hd : List Nat) (hv : Val → Nat) (hs es : Nat)
     (kvs : List (Val × Val)) (k v : Val) (hk : IsAtom k)
     (hp : ∀ p ∈ kvs, IsAtom p.1 ∧ p.1 ≠ k) :
-    dictSetItem h hc hv hs (es + 1) kvs k v = .ok (kvs ++ [(k, v)], hc) := by
+    dictSetItem h hd hv hs (es + 1) kvs k v = .ok (kvs ++ [(k, v)], hd) := by
   unfold dictSetItem
-  rw [hashCk_atom h hc hs [] k hk]
+  rw [hashCk_atom h (cacheOf h ++ hd) hs [] k hk]
   simp only [bind, Except.bind]
   rw [dictGo_new h hv es k v hk kvs hp]
+  simp
   rfl
 
 

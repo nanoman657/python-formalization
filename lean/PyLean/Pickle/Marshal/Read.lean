@@ -125,10 +125,10 @@ structure RSt where
   /-- `rf.readable` is set (a file, `marshal.load`). A short `r_string` read then reports
   `EOF read where not expected` (marshal.c:926-927), not `marshal data too short` (:873-874). -/
   readable : Bool := false
-  /-- The tuples and frozendicts whose hash is cached: `ob_hash` of a tuple
-  (Objects/tupleobject.c:375-378) and `ma_hash` of a frozendict (Objects/dictobject.c:8406-8409)
-  are stored once a hash call succeeds, and a later `PyObject_Hash` returns them before the
-  recursion guard. -/
+  /-- Tuples and frozendicts whose hash is cached although no dict key or set element reaches them: the
+  tuples under a key that `PyDict_SetItem` or `PySet_Add` found equal to a stored one and dropped
+  (the hash was computed and stored on the dropped key's tuples, but only the stored key is kept).
+  The full cache is `cacheOf heap ++ hashed`. -/
   hashed : List Nat := []
   deriving Repr, Inhabited
 
@@ -297,8 +297,31 @@ def typeName (h : Heap) : Val → String
 
 def unhashable (h : Heap) (v : Val) : PyExc := .typeError s!"unhashable type: '{typeName h v}'"
 
+/-- The tuples and frozendicts that hashing `v` caches: `v` itself when it is one, and what its hash
+descends into: the items of a tuple, the values of a frozendict (its keys were hashed when they were
+inserted), the three parts of a slice. `f` bounds the descent; a hashed object is acyclic, so
+`heap.length` suffices. -/
+def reach (h : Heap) : Nat → Val → List Nat
+  | 0, _ => []
+  | f + 1, .ref a =>
+    match h.get a with
+    | .tuple items => a :: items.flatMap (fun | some x => reach h f x | none => [])
+    | .frozendict kvs => a :: kvs.flatMap (fun (_, x) => reach h f x)
+    | .slice s t u => reach h f s ++ reach h f t ++ reach h f u
+    | _ => []
+  | _, _ => []
+
+/-- The hashes `ob_hash`/`ma_hash` that are stored because a dict or set holds the key: every key of a
+dict or frozendict and every element of a set or frozenset was hashed when it was added, so the
+tuples and frozendicts under it are cached. -/
+def cacheOf (h : Heap) : List Nat :=
+  h.flatMap fun
+    | .dict kvs | .frozendict kvs => kvs.flatMap fun (k, _) => reach h h.length k
+    | .set xs | .frozenset xs => xs.flatMap (reach h h.length)
+    | _ => []
+
 /-- Whether `PyObject_Hash(v)` succeeds, and the cache afterwards. `hc` is the set of tuples and
-frozendicts whose hash is already stored (`RSt.hashed`): `tuple_hash` and `frozendict_hash` return
+frozendicts whose hash is already stored (`cacheOf heap ++ RSt.hashed`): `tuple_hash` and `frozendict_hash` return
 the stored hash before anything else (Objects/tupleobject.c:375-378, Objects/dictobject.c:8406-8409),
 so a cached object costs no stack and cannot overflow it. Otherwise they guard the descent with
 `_Py_EnterRecursiveCall` (Objects/tupleobject.c:387, Objects/dictobject.c:8418), so a cycle
@@ -442,10 +465,10 @@ def keyEq (hv : Val → Nat) (h : Heap) (es : Nat) (k' k : Val) : Py Bool :=
 /-- `PyDict_SetItem(d, key, val)` for a dict being loaded: hash, then replace the value of
 an equal key (keeping the old key) or append, comparing only keys with the same hash. A hash
 `TypeError` is reworded by `dict_unhashable_type` (Objects/dictobject.c:2441-2459); other
-exceptions pass. The result also carries the hash cache `hc` after the hash. -/
-def dictSetItem (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat)
+exceptions pass. The result also carries `RSt.hashed` afterwards. -/
+def dictSetItem (h : Heap) (hd : List Nat) (hv : Val → Nat) (hs es : Nat)
     (kvs : List (Val × Val)) (k v : Val) : Py (List (Val × Val) × List Nat) := do
-  match hashCk h hc hs [] k with
+  match hashCk h (cacheOf h ++ hd) hs [] k with
   | .error (.typeError m) => .error (.typeError s!"cannot use '{typeName h k}' as a dict key ({m})")
   | .error e => .error e
   | .ok hc' =>
@@ -454,17 +477,19 @@ def dictSetItem (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat)
       | (k', v') :: rest => do
         if ← keyEq hv h es k' k then .ok ((k', v) :: rest)
         else return (k', v') :: (← go rest)
-    return (← go kvs, hc')
+    let kvs' ← go kvs
+    -- A key found equal is dropped, and its hash stays cached outside the dict.
+    return (kvs', if kvs'.length = kvs.length then hc' else hd)
 
 /-- `PySet_Add(s, key)`: hash, then add unless an equal element with the same hash is present.
 The hash `TypeError` is reworded by `set_unhashable_type` (Objects/setobject.c:346-358). -/
-def setAdd (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat) (xs : List Val) (k : Val) :
+def setAdd (h : Heap) (hd : List Nat) (hv : Val → Nat) (hs es : Nat) (xs : List Val) (k : Val) :
     Py (List Val × List Nat) := do
-  match hashCk h hc hs [] k with
+  match hashCk h (cacheOf h ++ hd) hs [] k with
   | .error (.typeError m) => .error (.typeError s!"cannot use '{typeName h k}' as a set element ({m})")
   | .error e => .error e
   | .ok hc' =>
-    if ← xs.anyM fun x => keyEq hv h es x k then .ok (xs, hc') else .ok (xs ++ [k], hc')
+    if ← xs.anyM fun x => keyEq hv h es x k then .ok (xs, hc') else .ok (xs ++ [k], hd)
 
 /-- The read-only part of a load: `rf.allow_code`, the abstract code constructor and the audit hook. -/
 structure Cfg where

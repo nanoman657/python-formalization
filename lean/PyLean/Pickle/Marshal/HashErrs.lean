@@ -117,6 +117,15 @@ theorem keyEq_false (hv : Val → Nat) (h : Heap) (es : Nat) (k' k : Val) (hne :
   · simp [hne, h2, hp]
   · simp [hne, h2]
 
+/-- `pyEq` answers `true` for the same object, so a `false` answer is already a different object. -/
+theorem keyEq_of_pyEq (hv : Val → Nat) (h : Heap) (es : Nat) (k' k : Val)
+    (hp : pyEq h (es + 1) k' k = .ok false) : keyEq hv h (es + 1) k' k = .ok false := by
+  by_cases e : k' = k
+  · subst e
+    unfold pyEq at hp
+    simp at hp
+  · exact keyEq_false hv h _ k' k e hp
+
 /-! ## Any predicate `P` of exceptions that the stack errors satisfy -/
 
 section generic
@@ -174,11 +183,11 @@ theorem dictGo_P (hv : Val → Nat) (h : Heap) (es : Nat) (k v : Val) :
           cases h'
 
 include hpy in
-theorem dictSetItem_P (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat)
+theorem dictSetItem_P (h : Heap) (hd : List Nat) (hv : Val → Nat) (hs es : Nat)
     (kvs : List (Val × Val)) (k v : Val) (e : PyExc)
-    (he : dictSetItem h hc hv hs es kvs k v = .error e) : P e := by
+    (he : dictSetItem h hd hv hs es kvs k v = .error e) : P e := by
   unfold dictSetItem at he
-  cases hr : hashCk h hc hs [] k with
+  cases hr : hashCk h (cacheOf h ++ hd) hs [] k with
   | error e1 =>
     simp only [hr] at he
     split at he
@@ -187,7 +196,7 @@ theorem dictSetItem_P (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat
       injection heq with h3
       subst h3
       cases he
-      exact hashCk_P hpure h hc hs [] k _ hr
+      exact hashCk_P hpure h (cacheOf h ++ hd) hs [] k _ hr
     · rename_i heq
       cases heq
   | ok hc' =>
@@ -197,10 +206,10 @@ theorem dictSetItem_P (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat
     · cases h2
 
 include hpy in
-theorem setAdd_P (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat) (xs : List Val) (k : Val)
-    (e : PyExc) (he : setAdd h hc hv hs es xs k = .error e) : P e := by
+theorem setAdd_P (h : Heap) (hd : List Nat) (hv : Val → Nat) (hs es : Nat) (xs : List Val) (k : Val)
+    (e : PyExc) (he : setAdd h hd hv hs es xs k = .error e) : P e := by
   unfold setAdd at he
-  cases hr : hashCk h hc hs [] k with
+  cases hr : hashCk h (cacheOf h ++ hd) hs [] k with
   | error e1 =>
     simp only [hr] at he
     split at he
@@ -209,7 +218,7 @@ theorem setAdd_P (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat) (xs
       injection heq with h3
       subst h3
       cases he
-      exact hashCk_P hpure h hc hs [] k _ hr
+      exact hashCk_P hpure h (cacheOf h ++ hd) hs [] k _ hr
     · rename_i heq
       cases heq
   | ok hc' =>

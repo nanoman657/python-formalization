@@ -930,7 +930,7 @@ theorem dictLoopMR_specs (cfg : Cfg) (version : Int) (depth a : Nat) (hd : depth
       refine KM_mono s.heap h2 ?_ (by simp [h2]) kvs0 ds0 hks
       intro q u _ hql hq
       rw [heap_get_append_left _ _ _ (by simp; omega), heap_get_append_left _ _ _ hql]; exact hq
-    have hdn := dictSetItem_M h2 hs' he' kd _ hRep (r.root (p + (ks.lay p).length)) kvs0 ds0 hKS2
+    have hdn := dictSetItem_M h2 s.hashed (cfg.hashVal h2) hs' he' kd _ hRep (r.root (p + (ks.lay p).length)) kvs0 ds0 hKS2
       (hdis kd (by simp)) (by omega) (fun d hm => by have := hds0 d hm; omega)
     have hbr : ∀ {α β : Type} (m : RM α) (k : α → RM β) (st : RSt),
         (StateT.bind m k).run st = (m.run st >>= fun p => (k p.1).run p.2) := fun _ _ _ => rfl

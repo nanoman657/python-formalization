@@ -22,11 +22,11 @@ theorem anyM_false (hv : Val → Nat) (h : Heap) (es : Nat) (k : Val) :
     simp only [bind, Except.bind]
     exact anyM_false hv h es k xs (fun y hy => hp y (by simp [hy]))
 
-theorem setAdd_new (h : Heap) (hc : List Nat) (hv : Val → Nat) (hs es : Nat) (xs : List Val) (k : Val)
+theorem setAdd_new (h : Heap) (hd : List Nat) (hv : Val → Nat) (hs es : Nat) (xs : List Val) (k : Val)
     (hk : IsAtom k) (hp : ∀ x ∈ xs, IsAtom x ∧ x ≠ k) :
-    setAdd h hc hv hs (es + 1) xs k = .ok (xs ++ [k], hc) := by
+    setAdd h hd hv hs (es + 1) xs k = .ok (xs ++ [k], hd) := by
   unfold setAdd
-  rw [hashCk_atom h hc hs [] k hk]
+  rw [hashCk_atom h (cacheOf h ++ hd) hs [] k hk]
   simp only []
   rw [anyM_false hv h es k xs (fun x hx =>
     keyEq_false hv h _ x k (hp x hx).2 (pyEq_atoms h es x k (hp x hx).1 hk (hp x hx).2))]
