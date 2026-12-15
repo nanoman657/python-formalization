@@ -375,4 +375,10 @@ theorem formatTextAccurate17_of (hD : Dtoa17Digits) : PyLean.Pickle.Marshal.Floa
     · rw [hp2, hsg]
     · rw [hp4]; exact hbd
 
+/-- The version-1 float round trip from the two facts that stay open: `_Py_dg_strtod` rounds
+correctly (`strtod-correctly-rounded`) and the digits of mode-2 dtoa (`Dtoa17Digits`). -/
+theorem marshalFloatStrRoundtrip_of_digits (hS : Binary64.StrtodCorrectlyRounded)
+    (hD : Dtoa17Digits) : MarshalFloatStrRoundtrip :=
+  FloatText.marshalFloatStrRoundtrip_of hS (formatTextAccurate17_of hD)
+
 end PyLean.Pickle.Marshal.FloatLayout
