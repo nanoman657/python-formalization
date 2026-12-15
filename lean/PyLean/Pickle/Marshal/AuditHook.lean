@@ -6,9 +6,9 @@ import PyLean.Pickle.Marshal.SetOrder
 # The audit event of `_PyMarshal_WriteObjectToString`
 
 `PySys_Audit("marshal.dumps", "Oi", x, version)` (marshal.c:1933) runs at the start of the outermost call and
-of the nested call a set's sort keys start for each element (:691). A hook is Python code: it can raise, or
+of the nested call a set's sort keys start for each element (:672-673). A hook is Python code: it can raise, or
 change the set that is being walked. `WCfg.audit` is that hook (`AuditRes`, Write.lean), and `setEntries` the
-entries the set branch's loop then meets (:682-703).
+entries the set branch's loop then meets (:666-702).
 -/
 
 namespace PyLean.Pickle.Marshal
@@ -70,7 +70,7 @@ theorem dumps_set_hook_add_later (cfg : WCfg) (h : Heap) (a : Nat) (x y : Val) (
   simp [setEntries, hn, hws, liftExcept, wByte, wSize, wLong, wErr, size32Max]
   rfl
 
-/-- **What an audit hook can do to `marshal.dumps`** (marshal.c:1933, :681-715). For every heap, version and hook:
+/-- **What an audit hook can do to `marshal.dumps`** (marshal.c:1933, :654-713). For every heap, version and hook:
 * a hook that raises on the outermost call ends `marshal.dumps` with that exception;
 * a hook that does nothing there gives the walk (`dumpsCore`);
 * a hook that raises on an element of a set while the set is being walked is replaced by
@@ -80,7 +80,7 @@ theorem dumps_set_hook_add_later (cfg : WCfg) (h : Heap) (a : Nat) (x y : Val) (
 * a change the loop does not notice is not an error: when the loop meets as many atoms as the set had when it
   was counted (the hook removed an element already met, or added one before the cursor, or both), the bytes are
   `<`, that count and the bytes of the entries met, sorted, which need not be the set's elements before or after.
-Source: invariant (an error is raised only for a change the loop sees, :683-687, :704-708). -/
+Source: invariant (an error is raised only for a change the loop sees, :667-671, :698-702). -/
 def AuditHookOutcomes : Prop :=
   (∀ (cfg : WCfg) (h : Heap) (v : Val) (version : Int) (ac : Bool) (e : PyExc),
     cfg.audit v version = .raise e → dumps cfg h v version ac = .error e) ∧

@@ -15,10 +15,10 @@ the first error.
 
 Reference counts are an input: `unique v` is `_PyObject_IsUniquelyReferenced(v)` when the
 walk first meets `v`. A `set` element is never unique when written: `_PySet_NextEntryRef`
-and the `items` tuple hold it (:681-735).
+and the `items` tuple hold it (:654-713).
 
 The C stack is modelled by `cstack`, the number of nested `w_object` frames, counted
-across the nested writers that a set's sort keys start (:691); past `WCfg.stack` frames
+across the nested writers that a set's sort keys start (:672-673); past `WCfg.stack` frames
 CPython overflows its stack, the exception `segfault`. `MemoryError` and buffer objects other than
 `bytearray` are out of scope. The audit hook is `WCfg.audit` (`AuditRes`); a set that changes during the
 walk is the hook's `mutate`, and `setEntries` the entries the walk then meets.
@@ -42,12 +42,12 @@ inductive WErr where
 
 /-- What an audit hook does on the event `marshal.dumps` (`PySys_Audit("marshal.dumps", "Oi", x, version)`,
 marshal.c:1933), which runs once at the start of every `_PyMarshal_WriteObjectToString`, the outermost call and
-the one a set's sort keys start for each element (:691):
+the one a set's sort keys start for each element (:672-673):
 * `pass`: it returns;
 * `raise e`: it raises `e`. The outermost call returns `NULL` with `e` set, which `marshal.dumps` raises; a
-  nested call returns `NULL`, which the set branch turns into `WFERR_UNMARSHALLABLE` (:697-700), so `e` is lost;
+  nested call returns `NULL`, which the set branch turns into `WFERR_UNMARSHALLABLE` (:674-678), so `e` is lost;
 * `mutate rest`: it returns after adding elements to, or removing them from, the `set` whose element it was
-  called for, so that the entries `_PySet_NextEntryRef` meets after that element (:682) are `rest`, in order.
+  called for, so that the entries `_PySet_NextEntryRef` meets after that element (:666) are `rest`, in order.
   Which entries those are depends on the hash table (an element added in a slot before the cursor is never met,
   one removed after it is skipped, a resize rehashes), so the hook names them. A frozenset cannot change, and
   the outermost call walks no set yet, so there it has no effect: the heap of `dumps` is the one the walk
@@ -273,10 +273,10 @@ where
     | [] => [x]
     | y :: ys => if keyLt x y then x :: y :: ys else y :: insertKey x ys
 
-/-- The entries `_PySet_NextEntryRef(v, &pos, &value, &hash)` returns to the set branch's loop (marshal.c:682), from
-the `n` entries `xs` of the set: after an element whose audit event (:691) the hook answers with `mutate rest`, the
+/-- The entries `_PySet_NextEntryRef(v, &pos, &value, &hash)` returns to the set branch's loop (marshal.c:666), from
+the `n` entries `xs` of the set: after an element whose audit event (:672-673, :1933) the hook answers with `mutate rest`, the
 entries left are `rest` when `isSet` (a frozenset cannot change). The loop breaks at the entry after its `n`th
-(:683-687), so no entry past that one is asked for: `k` counts the entries still allowed before it. -/
+(:667-671), so no entry past that one is asked for: `k` counts the entries still allowed before it. -/
 def setEntries (audit : Val → AuditRes) (isSet : Bool) : Nat → List Val → List Val
   | _, [] => []
   | 0, x :: _ => [x]
@@ -384,7 +384,7 @@ def wComplexObject (cfg : WCfg) (h : Heap) (version : Int) (allowCode : Bool) :
     | .set xs | .frozenset xs =>
       wByte ((if obj matches .set _ then 60 else 62) + flag)
       wSize xs.length
-      -- the sort keys: `_PyMarshal_WriteObjectToString(value, ...)` in a new writer (:681-703)
+      -- the sort keys: `_PyMarshal_WriteObjectToString(value, ...)` in a new writer (:654-702)
       let mut items : List (List Nat × Nat × Val) := []
       let mut i := 0
       let mut changed := false

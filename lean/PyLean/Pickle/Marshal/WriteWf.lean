@@ -312,7 +312,7 @@ def wComplexObject (cfg : WCfg) (h : Heap) (version : Int) (allowCode : Bool) :
     | .set xs | .frozenset xs =>
       wByte ((if obj matches .set _ then 60 else 62) + flag)
       wSize xs.length
-      -- the sort keys: `_PyMarshal_WriteObjectToString(value, ...)` in a new writer (:681-703)
+      -- the sort keys: `_PyMarshal_WriteObjectToString(value, ...)` in a new writer (:654-702)
       let mut items : List (List Nat × Nat × Val) := []
       let mut i := 0
       let mut changed := false

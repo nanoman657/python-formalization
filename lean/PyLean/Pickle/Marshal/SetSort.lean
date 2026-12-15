@@ -3,7 +3,7 @@ import PyLean.Pickle.Marshal.WriterContainers
 /-!
 # The sort of a set's keys
 
-`w_complex_object` writes a set's elements in the order of `sorted(v, key=marshal.dumps)` (marshal.c:681-735).
+`w_complex_object` writes a set's elements in the order of `sorted(v, key=marshal.dumps)` (marshal.c:654-713).
 For keys whose dumps are single bytes (the atoms) the order is the order of those bytes: `sortKeys` returns a
 permutation of its input whose bytes are in ascending order.
 -/

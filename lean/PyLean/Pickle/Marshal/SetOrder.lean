@@ -3,7 +3,7 @@ import PyLean.Pickle.Marshal.SetSort
 /-!
 # Sets and frozensets of atoms
 
-`marshal.dumps` writes a set's elements in the order of `sorted(v, key=marshal.dumps)` (marshal.c:681-735).
+`marshal.dumps` writes a set's elements in the order of `sorted(v, key=marshal.dumps)` (marshal.c:654-713).
 For atoms (whose dumps are one byte) that is ascending byte order: the item bytes are a permutation of the atoms'
 bytes, sorted.
 -/
@@ -22,7 +22,7 @@ theorem forIn_ok_of_step {α γ : Type} (xs : List α) (F : α → γ → WM (Fo
     exact ih (fun y hy => hF y (by simp [hy])) _
 
 /-- `forIn_ok_of_step` for a loop whose step is known only while its index `idx` is below `n`, as in the set
-branch, whose loop breaks at the entry after its `n`th (marshal.c:683-687). -/
+branch, whose loop breaks at the entry after its `n`th (marshal.c:667-671). -/
 theorem forIn_ok_of_step_lt {α γ : Type} (xs : List α) (F : α → γ → WM (ForInStep γ)) (g : α → γ → γ)
     (idx : γ → Nat) (n : Nat)
     (hF : ∀ x ∈ xs, ∀ r s, idx r < n → (F x r).run s = .ok (.yield (g x r), s))
@@ -36,7 +36,7 @@ theorem forIn_ok_of_step_lt {α γ : Type} (xs : List α) (F : α → γ → WM 
     simp only [List.foldl_cons]
     exact ih (fun y hy => hF y (by simp [hy])) _ (by rw [hg]; omega)
 
-/-- The check after the set branch's loop (marshal.c:704) when no entry was left over and `n` were met. -/
+/-- The check after the set branch's loop (marshal.c:698) when no entry was left over and `n` were met. -/
 theorem setLoop_end (n : Nat) : (false || n != n) = false := by simp
 
 /-- With no hook changing the set, the set branch's loop meets the set's own entries (`setEntries`, Write.lean). -/
