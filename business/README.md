@@ -17,3 +17,6 @@ All uncertain inputs are assumptions unless the model's own notes say they are s
   `sharp.py` base (Y1 +$2,991), NOT the current `full.py` base (Y1 -$248). Its numbers are not comparable to v0.
   Its comparables research found no published take, CAC or repeat rates; the 15-30% take is from an uncited blog.
   Its mechanic-pay floor check uses $40/h; the rest of the model uses $45/h.
+- v2: `model/v2_unit_economics.py` (unit-economics challenge, subagent output). Revised tickets (oil $65 labor, repair $165 labor
+  plus about $180 parts at 8.25% sales tax), 65% split fails the $45/hr floor on oil in 99% of draws, travel time is the top driver.
+  Fee and reserve terms are from a NerdWallet summary, not Stripe; verify before use. Its Y1 base of $2,991 matches v1, the sharp.py base.
