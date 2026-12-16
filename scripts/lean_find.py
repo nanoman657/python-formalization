@@ -72,9 +72,13 @@ def search_root(root, label, queries, kind_filter):
                 text = open(path, encoding="utf-8", errors="replace").read()
             except OSError:
                 continue
-            # Fast prefilter: all query terms must appear somewhere in the file
+            # Fast prefilter: every query term must appear somewhere in the file. A dotted
+            # term such as `List.mem_filter` almost never appears literally: the declaration
+            # is `theorem mem_filter` under `namespace List`, and the full name is only
+            # assembled below. So test each dot-separated piece; the exact match against the
+            # full name or the signature is still made per declaration.
             t_low = text.lower()
-            if not all(q in t_low for q in q_low):
+            if not all(piece in t_low for q in q_low for piece in q.split(".") if piece):
                 continue
             lines = text.splitlines()
             ns_stack = []
