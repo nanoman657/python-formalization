@@ -33,3 +33,16 @@ All uncertain inputs are assumptions unless the model's own notes say they are s
   all-levers profit is -4,848 / 16,999 / 44,769 (3yr 56,920), versus 93,797 in full.py. Main exploits: idle mechanics,
   free partner channel, free member acquisition, and population-mean member usage. Price optimum ($450) rests on the unsourced
   elasticity curve; the sensitivity range does not sample travel, the mechanic floor, cap, split or partner count.
+
+## Collaboration rounds (capital $2,000, founder <= 10 h/week, maximise Year-1 profit after founder time)
+Scored by `business/collab/evaluate.py`. Brief: `business/collab/BRIEF.md`. Round 1 results in `business/collab/round1/`:
+
+| Collaborator | Valid | Y1 after founder | Main assumption |
+|---|---|---|---|
+| fleet | yes | +5,647 | 0.08 signed accounts per founder hour (0.06 gives about -2,300) |
+| repair | yes | +794 | about 40 organic repair requests a month at saturation |
+| lean | yes | +572 | organic and flyer demand; halving it takes Y1 to about 0 |
+| automation | yes | -345 | 2 consumers a month from month 2, growing 6% a month to 25 |
+| membership | yes | -2,643 | fixed costs of about $1,489 exceed net revenue |
+
+Scores depend on unsourced demand and conversion rates. Treat the ranking as provisional.
