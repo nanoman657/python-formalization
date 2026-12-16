@@ -33,6 +33,11 @@ All uncertain inputs are assumptions unless the model's own notes say they are s
   all-levers profit is -4,848 / 16,999 / 44,769 (3yr 56,920), versus 93,797 in full.py. Main exploits: idle mechanics,
   free partner channel, free member acquisition, and population-mean member usage. Price optimum ($450) rests on the unsourced
   elasticity curve; the sensitivity range does not sample travel, the mechanic floor, cap, split or partner count.
+- v6 (evolutionary): `evolve/`. Not a new business. The round 1 and round 2 models as machine-readable strategies, each load-bearing
+  assumption as a hypothesis with a prior, evidence and a test. `evolve.py evaluate` simulates every strategy, marks hypotheses
+  supported, open or refuted by break-even, and pivots to the best viable alternative whose hypotheses still stand. Seeded state:
+  fleet_contracts is kept (expected year-1 profit after founder about $9.7k, viable), and its sales-rate hypothesis is the one to measure.
+  Round 3's challenge (4 vans, 20% churn) is not yet in the state. See `evolve/README.md` for the schema, decision rules and gaps.
 
 ## Collaboration rounds (capital $2,000, founder <= 10 h/week, maximise Year-1 profit after founder time)
 Scored by `business/collab/evaluate.py`. Brief: `business/collab/BRIEF.md`. Round 1 results in `business/collab/round1/`:
