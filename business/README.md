@@ -28,3 +28,8 @@ All uncertain inputs are assumptions unless the model's own notes say they are s
   1.5-8 range in full.py. Renewal 54% blended. Web traffic is the dominant assumption. The plan beats the no-plan baseline only
   modestly (median +$963 over 3 years, membership-only). Price elasticity implied at about -2.1 between $250 and $300.
   Uses `sharp.py` for unit costs.
+- v5: `model/v5_redteam.py` (red-team of full.py, subagent output). Fixes are flags in `FIXES`, all ON by default. With
+  `make_P({"FIX": NOFIX})` it reproduces full.py exactly (checked: 1,730 / 29,509 / 62,557 for all levers). With fixes ON
+  all-levers profit is -4,848 / 16,999 / 44,769 (3yr 56,920), versus 93,797 in full.py. Main exploits: idle mechanics,
+  free partner channel, free member acquisition, and population-mean member usage. Price optimum ($450) rests on the unsourced
+  elasticity curve; the sensitivity range does not sample travel, the mechanic floor, cap, split or partner count.
