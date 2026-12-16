@@ -20,3 +20,6 @@ All uncertain inputs are assumptions unless the model's own notes say they are s
 - v2: `model/v2_unit_economics.py` (unit-economics challenge, subagent output). Revised tickets (oil $65 labor, repair $165 labor
   plus about $180 parts at 8.25% sales tax), 65% split fails the $45/hr floor on oil in 99% of draws, travel time is the top driver.
   Fee and reserve terms are from a NerdWallet summary, not Stripe; verify before use. Its Y1 base of $2,991 matches v1, the sharp.py base.
+- v3: `model/v3_owner_labor.py` (founder-time and part-time dispatcher, subagent output). Reproduces the reinvest2 r=0 take-home check
+  (`--check`, PASS). Founder alone works at listed hours (peak 34h) but not at skeptic hours past month 24. Hire a dispatcher when
+  founder need passes about 32h. The dispatcher only pays off by unlocking jobs. Dispatcher cost is $23.14 x 1.25 (BLS figure possibly stale).
