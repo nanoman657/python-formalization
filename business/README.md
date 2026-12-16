@@ -13,3 +13,7 @@ All uncertain inputs are assumptions unless the model's own notes say they are s
 
 ## Versions
 - v0: baseline as of this commit (see git log).
+- v1: `model/v1_comparables.py` (comparables calibration, subagent output). Compares against the older
+  `sharp.py` base (Y1 +$2,991), NOT the current `full.py` base (Y1 -$248). Its numbers are not comparable to v0.
+  Its comparables research found no published take, CAC or repeat rates; the 15-30% take is from an uncited blog.
+  Its mechanic-pay floor check uses $40/h; the rest of the model uses $45/h.
