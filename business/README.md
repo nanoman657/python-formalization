@@ -58,3 +58,15 @@ Round 2 (each collaborator read all round-1 results; stress = new-customer inflo
 | lean_auto | yes | +658 | -687 | Lean plus reminders; automation payback 11 months, sensitive to retention |
 
 Round-2 scores still depend on unsourced sales conversion (0.08 accounts per founder hour) and parts markups.
+
+Round 3 (challenge round 2 "free"; like-for-like stress holds founder hours and sales schedule, inflows x0.6):
+
+| Challenger | Valid | Y1 after founder | Stress Y1 | No-markup Y1 | Main finding |
+|---|---|---|---|---|---|
+| costs | yes | +12,542 | +1,667 | +8,394 | Insurance $71 (sourced average); $49 email tool removed (unsourced) |
+| parts | yes | +10,854 | +284 | +5,712 | Markup 30% on cost; leakage, rework and card fees cut parts value from 8,023 to about 5,140 |
+| founder | yes | +9,658 | -252 | +5,799 | Realistic founder time; commission agents stop at month 12 (a 36-month rule gives Y1 8,674 but Y2 and Y3 much higher) |
+| fleet | yes | +6,262 | -2,282 | +3,390 | Fleets average 4 vans, not 6 (unsourced); churn 20% |
+| sales | yes | +2,324 | -3,747 | +57 | Funnel from benchmarks: 0.058 accounts per hour; break-even about 83% of central close rate; conservative funnel invalid |
+
+Round 3 shows the Y1 result depends mainly on sales conversion and fleet size, both unsourced.
