@@ -88,9 +88,9 @@ def main():
 
     indent = re.match(r"\s*", src[line - 1]).group(0)
     tactics = [t.strip() for t in args.tactics.split(",") if t.strip()]
-    # Wrap each tactic with `done` so only a tactic that CLOSES the current goal matches,
-    # then print a marker via `trace`. `try` + `sorry` prevents later lines from spamming errors.
-    arms = " | ".join(f'(({t}); done; trace "TRY_HIT: {t}")' for t in tactics)
+    # Wrap each tactic in `focus (...; done)` so it checks only the current goal even when
+    # multiple goals are pending (e.g. right after `constructor`), then prints a marker.
+    arms = " | ".join(f'focus (({t}); done; trace "TRY_HIT: {t}")' for t in tactics)
     probe = f"{indent}first | {arms} | (trace \"TRY_MISS\"; sorry)"
     # Replace from `line - 1` to end of proof? Inserting before `line` is enough; if it closes
     # the goal, subsequent tactics in the same branch may warn/error, which we ignore.

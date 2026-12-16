@@ -215,6 +215,16 @@ def main():
         for sym in d["eff_idents"] & expanded:
             df[sym] += 1
 
+    # Drop ubiquitous symbols (e.g. F64, float, isNaN) unless explicitly requested with --sym
+    max_df = max(150, int(0.05 * n_thms))
+    if not args.sym:
+        specific_direct = {s for s in direct if 0 < df[s] <= max_df}
+        specific_extra = {s for s in (expanded - direct) if 0 < df[s] <= max_df}
+        # Fall back to unfiltered if everything was ubiquitous
+        if specific_direct or specific_extra:
+            direct = specific_direct
+            expanded = specific_direct | specific_extra
+
     def idf(sym):
         return math.log((n_thms + 1) / (df[sym] + 1))
 
