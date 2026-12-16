@@ -46,3 +46,15 @@ Scored by `business/collab/evaluate.py`. Brief: `business/collab/BRIEF.md`. Roun
 | membership | yes | -2,643 | fixed costs of about $1,489 exceed net revenue |
 
 Scores depend on unsourced demand and conversion rates. Treat the ranking as provisional.
+
+Round 2 (each collaborator read all round-1 results; stress = new-customer inflow x0.6):
+
+| Collaborator | Valid | Y1 after founder | Stress Y1 | Note |
+|---|---|---|---|---|
+| free | yes | +12,189 | +2,694 | Fleet with sales hours only while they pay back in Y1, commission agent, parts markup (largest lever, about $4,200) |
+| robust | yes | +9,697 | +1,300 | Fleet, 8-van accounts. Stress lets founder sell less, so not like-for-like; at constant hours stress is -645 |
+| fleet_repair | yes | +9,125 | -1,157 | Fleet plus repair menu (repair adds about $1,957) |
+| repair_fleet | yes | -428 | -3,865 | Repair core with fleet capped at 6.5 h/month |
+| lean_auto | yes | +658 | -687 | Lean plus reminders; automation payback 11 months, sensitive to retention |
+
+Round-2 scores still depend on unsourced sales conversion (0.08 accounts per founder hour) and parts markups.
