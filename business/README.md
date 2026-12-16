@@ -23,3 +23,8 @@ All uncertain inputs are assumptions unless the model's own notes say they are s
 - v3: `model/v3_owner_labor.py` (founder-time and part-time dispatcher, subagent output). Reproduces the reinvest2 r=0 take-home check
   (`--check`, PASS). Founder alone works at listed hours (peak 34h) but not at skeptic hours past month 24. Hire a dispatcher when
   founder need passes about 32h. The dispatcher only pays off by unlocking jobs. Dispatcher cost is $23.14 x 1.25 (BLS figure possibly stale).
+- v4: `model/v4_demand.py` (demand and joins, subagent output). Bottom-up joins (web visits, offers, referrals, partners, B2B) with
+  logistic take-up on savings ratio. Middle-case joins are about 0.34 / 0.66 / 1.19 per month (membership-only), well below the
+  1.5-8 range in full.py. Renewal 54% blended. Web traffic is the dominant assumption. The plan beats the no-plan baseline only
+  modestly (median +$963 over 3 years, membership-only). Price elasticity implied at about -2.1 between $250 and $300.
+  Uses `sharp.py` for unit costs.
