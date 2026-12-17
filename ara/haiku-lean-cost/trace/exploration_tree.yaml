@@ -1,0 +1,386 @@
+# Exploration tree of the Haiku 5.5 / Lean cost investigation, 2026-12-15 to 2026-12-17.
+# Nesting under `children` is the order in which a question led to the next step.
+# `also_depends_on` links to earlier nodes a step also relied on. `evidence` lists claim ids only.
+# support_level: explicit = recorded in notes or reports in this repository; inferred = my reading of them.
+tree:
+  - id: N01
+    type: question
+    support_level: explicit
+    source_refs: ["scripts/bench/README.md", "evidence/logs/bench_notes.md:1"]
+    title: "Do goal-state query tools help a small model prove Lean theorems?"
+    description: "The benchmark began with whether lean_goal.py and lean_server.py cut the cost or time of Haiku 5.5 on proofs in this repository."
+    children:
+      - id: N02
+        type: experiment
+        support_level: explicit
+        source_refs: ["evidence/results/N02-round1.md"]
+        title: "Round 1: model getopt from scratch, one agent per arm"
+        description: "Two agents modelled Lib/getopt.py end to end, with and without the tools, 90-minute budget."
+        result: "Both finished, audit 0 failing, difftest 50,000/50,000 on fresh seeds, about 31 and 37 minutes. The comparison was unsound (N03)."
+        evidence: [C01]
+        children:
+          - id: N03
+            type: dead_end
+            support_level: explicit
+            source_refs: ["scripts/bench/README.md"]
+            title: "Round 1 comparison was not usable"
+            description: "The two arms chose different statements, wrote logs into a shared scratch directory, and the with-tools agent was never told to run the tools."
+            hypothesis: "One run per arm on a whole module compares the tools."
+            failure_mode: "Arms differed in statements and in whether the tools were used, so no difference could be attributed to them."
+            lesson: "Fix the statements, give each tree its own scratch directory, and say how the tools are to be used."
+      - id: N04
+        type: experiment
+        support_level: explicit
+        source_refs: ["evidence/results/N04-round2.md"]
+        title: "Round 2: five fixed getopt statements, proofs only"
+        description: "Both arms start from one built checkpoint with the statements fixed."
+        result: "Both proved 5/5 in 9.7 and 9.1 minutes at 1.66M and 1.62M cost units; too easy to separate the arms."
+        evidence: [C01, C11]
+        also_depends_on: [N03]
+        children:
+          - id: N05
+            type: experiment
+            support_level: explicit
+            source_refs: ["evidence/results/N05-round3.md"]
+            title: "Round 3: powTwin proof, three runs per arm"
+            description: "A 341-line proof removed from FltPow.lean; six runs from one checkpoint."
+            result: "All six proved it; cost-weighted totals 3.13M versus 3.17M units, a wash; the three without-tools runs each auto-compacted once, the with-tools runs never."
+            evidence: [C01, C02, C08]
+            children:
+              - id: N06
+                type: pivot
+                support_level: explicit
+                source_refs: ["evidence/logs/bench_notes.md:34", "evidence/logs/bench_notes.md:36"]
+                title: "Stop reading subagent_tokens as consumption"
+                from: "Compare arms by the harness's per-subagent token figure"
+                to: "Compare arms by summed per-message usage priced at cost ratios"
+                trigger: "The figure matched each run's last context plus last output to the token, and ranked the arms backwards because the without-tools runs had compacted."
+                evidence: [C02]
+              - id: N07
+                type: question
+                support_level: explicit
+                source_refs: ["evidence/logs/bench_notes.md:26", "evidence/logs/bench_notes.md:32", "scripts/bench/README.md"]
+                title: "Does lean_server diag report clean on files that lake rejects?"
+                description: "Two with-tools agents reported diag clean on a file that lake env lean rejected (14 errors in one). Two attempts to reproduce found agreement. Unconfirmed; a cross-check mode was proposed."
+          - id: N08
+            type: decision
+            support_level: explicit
+            source_refs: ["scripts/bench/README.md", "evidence/results/N09-round4.md"]
+            title: "Build lookup and reuse tools instead of more state queries"
+            choice: "Add lean_reuse, lean_find and lean_try, aimed at the 9 to 16 calls spent finding reusable lemmas and at unknown-identifier errors."
+            alternatives: ["Keep improving goal-state queries", "Lower effort and shorten the brief only", "Stop the tooling line"]
+            also_depends_on: [N05]
+            children:
+              - id: N09
+                type: experiment
+                support_level: explicit
+                source_refs: ["evidence/results/N09-round4.md"]
+                title: "Round 4: Toml multiline literal, new tools, one agent"
+                description: "First run with lean_reuse, lean_find and lean_try."
+                result: "Proven in 10.8 minutes, 1.85M cost units; lean_server diag --max is a character cap that cut output with no marker; two classifier refusals."
+                evidence: [C07, C11]
+              - id: N10
+                type: experiment
+                support_level: explicit
+                source_refs: ["evidence/results/N10-round5.md"]
+                title: "Round 5: the five getopt statements with the latest tools"
+                description: "Round-2 problem with mandatory tools."
+                result: "Proven 5/5 in 15.5 minutes, 2.75M cost units, 66% more than round 2 (1.62M); five lean_reuse runs before writing were noise; lean_try and lean_server never ran."
+                evidence: [C03, C07, C11]
+                also_depends_on: [N04]
+                children:
+                  - id: N11
+                    type: decision
+                    support_level: explicit
+                    source_refs: ["evidence/logs/bench_notes.md:55", "evidence/logs/bench_notes.md:56"]
+                    title: "Run the helpers automatically through a lake wrapper"
+                    choice: "A wrapper around lake env lean and lake build appends lean_find and lean_try hints when errors appear."
+                    alternatives: ["Keep the tools mandatory in the prompt", "Automate lean_reuse as well"]
+                    children:
+                      - id: N12
+                        type: experiment
+                        support_level: explicit
+                        source_refs: ["evidence/results/N12-round6.md"]
+                        title: "Round 6: wrapper hints, one agent"
+                        description: "Same task as round 5 with the wrapper installed."
+                        result: "Proven 5/5, 14.9 minutes, 2.31M units (-16% against round 5), from fewer turns not less thinking; all three hints missed and lean_try never fired."
+                        evidence: [C03, C07]
+                        children:
+                          - id: N13
+                            type: decision
+                            support_level: explicit
+                            source_refs: ["evidence/logs/bench_notes.md:64", "evidence/logs/bench_notes.md:66"]
+                            title: "Enforce the tool route in a cloud session with deny rules"
+                            choice: "Write 140 managed deny rules (no lean, grep -r, git history, network tools) so the scripts are the only route, and run in a cloud session."
+                            alternatives: ["Keep asking in the prompt", "A local sandbox with the same rules"]
+                            evidence: [C05]
+                            children:
+                              - id: N14
+                                type: dead_end
+                                support_level: explicit
+                                source_refs: ["evidence/results/N14-round7a.md"]
+                                title: "Round 7a produced nothing"
+                                hypothesis: "A cloud session with the rules and the stock setup script will run the benchmark."
+                                failure_mode: "The setup script was cut off before the lake launcher was installed, and the auto-mode classifier refused three lake env lean calls; no Lean compiled."
+                                lesson: "Check the environment with a probe before spending a run; do not trust a setup script to finish."
+                                evidence: [C05, C06]
+                              - id: N15
+                                type: experiment
+                                support_level: explicit
+                                source_refs: ["evidence/results/N15-round7b-probes.md"]
+                                title: "Probe environments v1 to v4"
+                                description: "Diagnostic sessions on four setup-script variants."
+                                result: "Setup is cut off at about 15 to 17 minutes against a 32-minute build; a synchronous hook finishes the build and blocks the first turn for 18 to 30 minutes."
+                                evidence: [C06]
+                                children:
+                                  - id: N16
+                                    type: dead_end
+                                    support_level: explicit
+                                    source_refs: ["evidence/logs/bench_notes.md:96"]
+                                    title: "Recommended v4 on an unproven hypothesis"
+                                    hypothesis: "The synchronous hook is why the first prompt was not picked up, so make it asynchronous."
+                                    failure_mode: "The probe was polled two minutes early; the v3 probe did run, after an 18-minute hook wait, so v4 was not needed."
+                                    lesson: "Wait the stated time before inferring a cause from a missing first turn."
+                              - id: N17
+                                type: dead_end
+                                support_level: explicit
+                                source_refs: ["evidence/results/N17-round7b-run.md"]
+                                title: "Round 7b real run blocked by the classifier"
+                                hypothesis: "With a built tree and allow rules, the agent can compile in auto mode."
+                                failure_mode: "The classifier refused the lake env lean command twice; the agent wrote uncompiled drafts and stopped waiting on a permission."
+                                lesson: "Auto mode has a classifier in the loop that allow rules do not override."
+                                evidence: [C05]
+                                children:
+                                  - id: N18
+                                    type: pivot
+                                    support_level: explicit
+                                    source_refs: ["evidence/logs/bench_notes.md:106"]
+                                    title: "Accept-edits mode with blanket allow rules"
+                                    from: "Auto mode with a narrow allow list"
+                                    to: "Accept-edits mode with blanket allow rules for the tools and deny rules for the shortcuts (env v5)"
+                                    trigger: "Two classifier refusals of the intended compile command in two runs."
+                                    evidence: [C05]
+                                    children:
+                                      - id: N19
+                                        type: experiment
+                                        support_level: explicit
+                                        source_refs: ["evidence/results/N19-round7c.md"]
+                                        title: "Round 7c"
+                                        description: "Cloud session on env v5, Accept-edits mode."
+                                        result: "Proven 5/5 in 10.9 minutes at 2.00M cost units and $1.053; seven refusals, all by rule, none by the classifier; 81% of output was reasoning."
+                                        evidence: [C03, C05, C06, C07]
+
+  - id: N20
+    type: question
+    support_level: explicit
+    source_refs: ["evidence/logs/bench_notes.md:121"]
+    title: "Where does the cost go, and what can cut it structurally?"
+    description: "After round 7c the question moved from tools to the shape of the run: context, turns, compaction, prefix."
+    also_depends_on: [N19]
+    children:
+      - id: N21
+        type: experiment
+        support_level: explicit
+        source_refs: ["evidence/results/N21-harness-base-size.md"]
+        title: "Base-context sizes of the default and minimal harness"
+        description: "Local probes of the first request."
+        result: "Default 25,123 tokens; minimal 2,930 (one tool) or 4,257 (four tools); benchmark subagents 63k."
+        evidence: [C04]
+        children:
+          - id: N45
+            type: dead_end
+            support_level: explicit
+            source_refs: ["evidence/results/N21-harness-base-size.md"]
+            title: "--bare probes failed to parse"
+            hypothesis: "--bare with --tools gives a still smaller base context."
+            failure_mode: "Two attempts with the prompt after --tools failed with a prompt-parsing error (the prompt was taken as a tool value); not retried."
+            lesson: "Put the prompt first; --bare remains untested."
+      - id: N22
+        type: experiment
+        support_level: explicit
+        source_refs: ["evidence/results/N22-compaction-replay.md"]
+        title: "Compaction replay on eight transcripts"
+        description: "Replay of boundary and threshold policies under assumed unchanged behaviour."
+        result: "Free compaction every turn is worth +22% to +35%; a boundary-or-threshold rule saves about 11%; last boundary only 6.1%; the gain is from compacting earlier than 368k."
+        evidence: [C08]
+        children:
+          - id: N23
+            type: pivot
+            support_level: explicit
+            source_refs: ["evidence/logs/bench_notes.md:126"]
+            title: "From compacting at proof boundaries to compacting at a threshold"
+            from: "Compact when a proof is finished because the history is no longer needed"
+            to: "Compact at a fixed 150k to 200k threshold; location matters less than timing"
+            trigger: "A fixed 200k threshold matched the boundary rule in the replay (+13.7% versus +13.1%)."
+            evidence: [C08]
+          - id: N24
+            type: experiment
+            support_level: explicit
+            source_refs: ["evidence/results/N24-compact-local.md"]
+            title: "Can a compaction be forced, and what does it cost?"
+            description: "Local CLI tests."
+            result: "/compact works on a resumed print-mode session, is fully cache-shared, and no hook or tool inside a session starts one."
+            evidence: [C09]
+      - id: N25
+        type: experiment
+        support_level: explicit
+        source_refs: ["evidence/results/N25-planning.md"]
+        title: "Do big planning writes prevent later errors?"
+        description: "Largest write before the first compile versus later error messages."
+        result: "The four largest planning writes (28k to 42k tokens) were all followed by Lean errors (6 to 15 messages); the one clean first compile followed a 2.4k write and cannot be explained."
+        evidence: [C10]
+        children:
+          - id: N26
+            type: dead_end
+            support_level: explicit
+            source_refs: ["evidence/results/N25-planning.md"]
+            title: "Front-loaded planning removes error rounds"
+            hypothesis: "Planning the whole proof before the first compile removes the later error rounds."
+            failure_mode: "All four large planning writes met errors afterwards; an earlier statement that the clean short proof was consistent with it was too strong, and an error count of 0 for one run had missed scratch-output compiles."
+            lesson: "The thinking is encrypted, so planning is inferred, not read; do not rely on it."
+            evidence: [C10]
+
+  - id: N27
+    type: question
+    support_level: explicit
+    source_refs: ["evidence/results/N30-plans-and-time.md"]
+    title: "How long would the remaining work take on a flat-rate plan?"
+    description: "Turn the token cost into weeks using measured plan caps."
+    also_depends_on: [N19]
+    children:
+      - id: N28
+        type: dead_end
+        support_level: explicit
+        source_refs: ["evidence/results/N30-plans-and-time.md"]
+        title: "Wrong 'AI subscription index'"
+        hypothesis: "The first index found by search is the compute benchmark the question meant."
+        failure_mode: "It was a different page (asyoutosh.com), not a compute index; other hosts tried were outside the network allowlist and were not worked around."
+        lesson: "Ask for the exact source when a name is ambiguous."
+      - id: N29
+        type: decision
+        support_level: explicit
+        source_refs: ["evidence/results/N30-plans-and-time.md"]
+        title: "Use the Habibi Code index for plan caps"
+        choice: "Take caps in API dollars per month from https://www.habibicode.org/articles/ai-subscription-index."
+        alternatives: ["Official plan descriptions only (relative limits, no dollars)", "Estimate caps from the 7c cost"]
+        also_depends_on: [N28]
+        children:
+          - id: N30
+            type: experiment
+            support_level: inferred
+            source_refs: ["evidence/results/N30-plans-and-time.md"]
+            title: "Workload and plan-cap arithmetic"
+            description: "Scale the 7c run to all todo rows and divide by weekly caps."
+            result: "About $26.9k all-in; about 17 weeks (4 to 42) on Claude Ultra at list price, about 26 realistic; about 12 weeks on Google AI Ultra if its model cost like Haiku, 43 to 51 at Neon prices; 10 to 17 days on the API with 20 agents."
+            evidence: [C12, C13]
+            children:
+              - id: N33
+                type: dead_end
+                support_level: explicit
+                source_refs: ["evidence/logs/bench_notes.md:142"]
+                title: "Called the all-in figure proof work"
+                hypothesis: "The $26.9k workload is the cost of the proofs."
+                failure_mode: "It is the all-in estimate; proof is about 20% of it. Three answers carried the wrong label."
+                lesson: "Name the base of every figure and percentage."
+                evidence: [C12]
+              - id: N40
+                type: dead_end
+                support_level: explicit
+                source_refs: ["evidence/results/N31-reuse.md"]
+                title: "Compared percentages with different bases"
+                hypothesis: "Prompt trimming (17%) and handoff (10%) beat reuse (1% to 2%)."
+                failure_mode: "The first two are percentages of a proof run, about 3% and 2% of the total; the comparison mixed bases."
+                lesson: "Convert every lever to the same base before ranking."
+          - id: N34
+            type: experiment
+            support_level: inferred
+            source_refs: ["evidence/results/N34-open-weight.md"]
+            title: "Open-weight pricing at the same token mix"
+            description: "Price the 7c tokens at open-weight list prices."
+            result: "About $0.16 per run-equivalent and $4.0k in total for a DeepSeek-V4.1-Flash-like price; quality untested; a quoted $51k no-cache figure does not reproduce."
+            evidence: [C14]
+      - id: N31
+        type: experiment
+        support_level: explicit
+        source_refs: ["evidence/results/N31-reuse.md"]
+        title: "Could orchestration and reuse shorten the job?"
+        description: "Count identical bodies, shapes and statements; compare with earlier tool results."
+        result: "6% identical bodies, 0.6% identical statements, reuse tooling showed no gain; same-shape rows are 30% of rows but 7% of lines."
+        evidence: [C11]
+        children:
+          - id: N32
+            type: dead_end
+            support_level: explicit
+            source_refs: ["evidence/results/N31-reuse.md"]
+            title: "Orchestrated reuse as a main lever"
+            hypothesis: "A strong orchestrator reusing proofs would shorten the job a lot."
+            failure_mode: "Exact duplication is rare and reuse tooling did not lower cost; parallelism does not help under a weekly cap."
+            lesson: "Pattern-level templates are the only untested part."
+            evidence: [C11]
+
+  - id: N35
+    type: question
+    support_level: explicit
+    source_refs: ["evidence/results/N39-stack.md"]
+    title: "With the model fixed, can harness and workflow changes save more than 85%?"
+    description: "A /goal set after the schedule and open-weight questions: ideate workflow and harness innovations for more than 85% savings."
+    also_depends_on: [N30, N21, N22]
+    children:
+      - id: N36
+        type: experiment
+        support_level: explicit
+        source_refs: ["evidence/results/N36-transpiler.md"]
+        title: "Transpiler coverage of the Lib todo rows"
+        description: "AST classes of the pure-Python rows."
+        result: "Basic syntax 72% of rows but 47% of lines; self-contained 24% to 25% of rows but 10% of lines; callees are the obstacle."
+        evidence: [C15, C22]
+      - id: N37
+        type: experiment
+        support_level: explicit
+        source_refs: ["evidence/results/N37-scope.md"]
+        title: "Todo rows a scope policy could drop"
+        description: "Recount by area and package."
+        result: "4,462 of 23,279 rows (19.2%) are GUI, REPL, profiling or platform code."
+        evidence: [C16]
+      - id: N38
+        type: decision
+        support_level: inferred
+        source_refs: ["evidence/proofs/stack_model.md"]
+        title: "Model the savings as a product of per-component levers"
+        choice: "Lever fractions on four components (proof, model, difftest, rework) with a one-off build cost, in three scenarios and a Monte Carlo."
+        alternatives: ["Add the savings of each lever", "Argue each lever qualitatively without numbers"]
+        also_depends_on: [N36, N37]
+        children:
+          - id: N39
+            type: experiment
+            support_level: inferred
+            source_refs: ["evidence/results/N39-stack.md"]
+            title: "Stack scenarios and Monte Carlo"
+            description: "Evaluate the formula; move one lever at a time; draw 200,000 samples."
+            result: "Pessimistic 40.1%, central 79.6%, optimistic 92.3%; under 1% of draws pass 85%; the stateless loop alone reaches 84.6% and loop plus gates 86.2%; the Monte Carlo re-run gave 0.71% where 0.4% was first reported."
+            evidence: [C17, C18, C19, C20, C21, C22, C23]
+            children:
+              - id: N41
+                type: question
+                support_level: inferred
+                source_refs: ["experiments E21"]
+                title: "Does a stateless minimal-harness loop prove the five getopt statements for 1.3M units or less?"
+                description: "Proposed, not run (E21); about $1."
+              - id: N42
+                type: question
+                support_level: inferred
+                source_refs: ["experiments E22"]
+                title: "Does a mutation gate flag the rows reviewers called hollow?"
+                description: "Proposed, not run (E22); compute only, no tokens."
+              - id: N43
+                type: question
+                support_level: inferred
+                source_refs: ["experiments E23"]
+                title: "How many first goals does a tactic battery close on proven theorems?"
+                description: "Proposed, not run (E23); compute only."
+              - id: N44
+                type: question
+                support_level: inferred
+                source_refs: ["experiments E24"]
+                title: "What do model, difftest, proof and rework cost for one row end to end?"
+                description: "Proposed, not run (E24); replaces the 20/20/20/40 guess."

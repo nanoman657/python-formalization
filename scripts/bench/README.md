@@ -12,6 +12,10 @@ Everything is from three runs per arm or fewer, so read it as a pilot.
 
 The numbers can be reproduced with `scripts/bench/transcript_cost.py` (see the end).
 
+A later write-up in the agent-native research artifact format covers rounds 4 to 7c, the compaction,
+harness-size, reuse and plan-cap analyses, and a savings stack with the model fixed:
+`ara/haiku-lean-cost/` (start at `PAPER.md`).
+
 ## What was run
 
 | Round | Task | Arms | Outcome |
