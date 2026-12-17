@@ -170,5 +170,83 @@ class Pivot(unittest.TestCase):
         self.assertIsNone(dec["target"])
 
 
+class DataWeight(unittest.TestCase):
+    """Ten hours of evidence should move the plan less than fifty hours, and recalled data less than logged."""
+
+    def _driver(self, hours, accounts, quality=1.0):
+        h = ev.load()["hypotheses"]["fleet_contracts.driver"]
+        h = dict(h, evidence=[])
+        ev.record(dict(hypotheses={"x": h}), "x", count=accounts, exposure=hours, quality=quality)
+        return h
+
+    def test_fifty_hours_moves_the_estimate_more_than_ten(self):
+        prior = ev.post_mean(ev.load()["hypotheses"]["fleet_contracts.driver"])
+        ten = self._driver(10, 0)
+        fifty = self._driver(50, 0)
+        # the same result (0 accounts) pulls the estimate further down when it comes from 50 hours
+        self.assertGreater(abs(ev.post_mean(fifty) - prior), abs(ev.post_mean(ten) - prior))
+        self.assertLess(ev.post_mean(fifty), ev.post_mean(ten))
+        # fifty hours also narrows the range more
+        self.assertLess(ev.post_sd(fifty), ev.post_sd(ten))
+
+    def test_data_weight_grows_with_hours(self):
+        self.assertLess(ev.data_weight(self._driver(10, 1)), ev.data_weight(self._driver(50, 5)))
+        self.assertAlmostEqual(ev.data_weight(ev.load()["hypotheses"]["fleet_contracts.driver"]), 0.0)
+
+    def test_recalled_evidence_counts_for_less(self):
+        logged = self._driver(50, 5, quality=1.0)
+        recalled = self._driver(50, 5, quality=0.5)
+        prior = ev.post_mean(ev.load()["hypotheses"]["fleet_contracts.driver"])
+        # observed rate 5/50 = 0.10 is above the 0.08 prior: logged data pulls further toward it than recalled data
+        self.assertGreater(abs(ev.post_mean(logged) - prior), abs(ev.post_mean(recalled) - prior))
+        self.assertLess(ev.data_weight(recalled), ev.data_weight(logged))
+        self.assertGreater(ev.post_sd(recalled), ev.post_sd(logged))
+
+    def test_value_standard_error_follows_sample_size(self):
+        st = ev.load()
+        small = dict(st["hypotheses"]["fleet_contracts.fee"], evidence=[])
+        big = dict(st["hypotheses"]["fleet_contracts.fee"], evidence=[])
+        ev.record(dict(hypotheses={"x": small}), "x", value=20, n=10, sd_obs=12)
+        ev.record(dict(hypotheses={"x": big}), "x", value=20, n=50, sd_obs=12)
+        self.assertLess(ev.post_sd(big), ev.post_sd(small))
+        self.assertLess(ev.data_weight(small), ev.data_weight(big))
+        self.assertAlmostEqual(ev.data_effective(big) / ev.data_effective(small), 5.0)
+
+    def test_quality_must_be_a_fraction(self):
+        h = ev.load()
+        with self.assertRaises(ValueError):
+            ev.record(h, "fleet_contracts.driver", count=1, exposure=10, quality=0.0)
+        with self.assertRaises(ValueError):
+            ev.record(h, "fleet_contracts.driver", count=1, exposure=10, quality=1.5)
+
+    def test_thin_data_cannot_refute(self):
+        """A sample below the floor stays open, even if the posterior alone would call it refuted."""
+        path = tmp_state(self)
+        st = ev.load(path)
+        # 0 accounts in 200 h is refuted on its posterior with no floor (see test_refuted_driver_pivots...)
+        ev.record(st, "fleet_contracts.driver", count=0, exposure=200, source="floor test")
+        st["hypotheses"]["fleet_contracts.driver"]["min_eff"] = 500     # floor above the data we have
+        report = ev.evaluate(st, draws=800, seed=1)
+        hv = report["fleet_contracts"]["hyps"]["driver"]
+        self.assertTrue(hv["thin"])
+        self.assertEqual(hv["status"], "open")
+        self.assertNotIn("fleet_contracts.driver", ev.decide(st, report)["refuted"])
+
+    def test_enough_data_refutes_and_pivots(self):
+        path = tmp_state(self)
+        st = ev.load(path)
+        ev.record(st, "fleet_contracts.driver", count=0, exposure=120, source="floor test")
+        report = ev.evaluate(st, draws=800, seed=1)
+        hv = report["fleet_contracts"]["hyps"]["driver"]
+        self.assertFalse(hv["thin"])
+        self.assertEqual(hv["status"], "refuted")
+
+    def test_range_brackets_the_mean(self):
+        h = ev.load()["hypotheses"]["fleet_contracts.driver"]
+        lo, hi = ev.interval80(h)
+        self.assertLessEqual(lo, ev.post_mean(h))
+        self.assertGreaterEqual(hi, ev.post_mean(h))
+
+
 if __name__ == "__main__":
     unittest.main()

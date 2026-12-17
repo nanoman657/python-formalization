@@ -201,8 +201,20 @@ def build():
         churn_test="Record repeat rate for consumers after 6 months.",
         churn_source="round 1 automation FLEET_RET 0.85 (reused for consumers, ASSUMED)",
         note="Round 1 manual counterfactual -2,069 with the same demand.")
+    # Minimum effective data before a hypothesis may refute a plan or trigger a pivot. Units follow each
+    # hypothesis's exposure: sales hours, months, account-months, agent-months, or observations for values.
+    min_eff = {
+        "fleet_contracts.driver": 50, "fleet_contracts.referral": 300, "fleet_contracts.churn": 300,
+        "fleet_contracts.agent_rate": 6, "fleet_contracts.fee": 10,
+        "repair_diagnosis.driver": 3,
+        "lean_oil_home.driver": 3, "lean_oil_home.churn": 200,
+        "membership_plan.driver": 2, "membership_plan.churn": 200,
+        "automation_consumer.driver": 3, "automation_consumer.churn": 200,
+    }
+    for hid, h in hyps.items():
+        h["min_eff"] = min_eff.get(hid, 20 if h["type"] == "value" else 0)
     return dict(
-        schema="evolve/1",
+        schema="evolve/2",
         built=date.today().isoformat(),
         capital=ev.CAPITAL, founder_rate=ev.FOUNDER_RATE, founder_cap_h=ev.FOUNDER_CAP_H,
         active_strategy="fleet_contracts",

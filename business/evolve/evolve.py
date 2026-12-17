@@ -91,16 +91,29 @@ def _rate_post(h):
     a = k
     b = k / h["prior"]["mean"]
     for e in h["evidence"]:
-        a += e["count"]
-        b += e["exposure"]
+        q = e.get("quality", 1.0)
+        a += q * e["count"]
+        b += q * e["exposure"]
     return a, b
+
+
+def _obs_precision(e):
+    """Information carried by one value observation. Quality q scales it: q = 0.5 counts half as much.
+
+    New-style evidence gives n observations with a per-observation sd, so the standard error is sd/sqrt(n).
+    Legacy evidence gives the standard error directly.
+    """
+    q = e.get("quality", 1.0)
+    if "n" in e:
+        return q * e["n"] / e["sd_obs"] ** 2
+    return q / e["se"] ** 2
 
 
 def _value_post(h):
     prec = 1.0 / h["prior"]["sd"] ** 2
     s = h["prior"]["mean"] * prec
     for e in h["evidence"]:
-        w = 1.0 / e["se"] ** 2
+        w = _obs_precision(e)
         prec += w
         s += w * e["value"]
     return s / prec, math.sqrt(1.0 / prec)
@@ -113,6 +126,40 @@ def post_mean(h):
     return _value_post(h)[0]
 
 
+def post_sd(h):
+    if h["type"] == "count_rate":
+        a, b = _rate_post(h)
+        return math.sqrt(a) / b
+    return _value_post(h)[1]
+
+
+def interval80(h):
+    """Approximate 80% range of the posterior mean, normal approximation, floored at zero for rates."""
+    m, sd = post_mean(h), post_sd(h)
+    lo, hi = m - 1.2816 * sd, m + 1.2816 * sd
+    if h["type"] == "count_rate":
+        lo = max(0.0, lo)
+    return lo, hi
+
+
+def data_effective(h):
+    """Effective amount of data behind the posterior: exposure for rates, observations for values, quality-weighted."""
+    if h["type"] == "count_rate":
+        return sum(e.get("quality", 1.0) * e["exposure"] for e in h["evidence"])
+    return sum(e.get("quality", 1.0) * e.get("n", 1) for e in h["evidence"])
+
+
+def data_weight(h):
+    """Share of the posterior's information that comes from data rather than the prior."""
+    if h["type"] == "count_rate":
+        data = sum(e.get("quality", 1.0) * e["exposure"] for e in h["evidence"])
+        prior = h["prior"]["k"] / h["prior"]["mean"]
+        return data / (data + prior) if data else 0.0
+    prior = 1.0 / h["prior"]["sd"] ** 2
+    data = sum(_obs_precision(e) for e in h["evidence"])
+    return data / (data + prior) if data else 0.0
+
+
 def draw(h, rng):
     if h["type"] == "count_rate":
         a, b = _rate_post(h)
@@ -121,17 +168,30 @@ def draw(h, rng):
     return rng.gauss(mu, sd)
 
 
-def record(st, hid, count=None, exposure=None, value=None, se=None, source="", when=None):
+def record(st, hid, count=None, exposure=None, value=None, se=None, n=None, sd_obs=None,
+           quality=1.0, source="", when=None):
+    """Add one piece of evidence. quality is in (0, 1]: 1 for logged data, lower for recalled or estimated data.
+
+    count_rate: give count and exposure. value: give value and either (n, sd_obs) or se.
+    """
     h = st["hypotheses"][hid]
     when = when or date.today().isoformat()
+    if not (0.0 < quality <= 1.0):
+        raise ValueError("quality must be in (0, 1]")
     if h["type"] == "count_rate":
         if count is None or exposure is None or exposure <= 0:
             raise ValueError(f"{hid} is a count_rate: give --count and a positive --exposure ({h['unit']})")
-        h["evidence"].append(dict(count=float(count), exposure=float(exposure), source=source, date=when))
+        h["evidence"].append(dict(count=float(count), exposure=float(exposure), quality=quality,
+                                  source=source, date=when))
+    elif n is not None and sd_obs is not None:
+        if value is None or n <= 0 or sd_obs <= 0:
+            raise ValueError(f"{hid} is a value: give --value, a positive --n and a positive --sd")
+        h["evidence"].append(dict(value=float(value), n=float(n), sd_obs=float(sd_obs), quality=quality,
+                                  source=source, date=when))
     else:
         if value is None or se is None or se <= 0:
-            raise ValueError(f"{hid} is a value: give --value and a positive --se")
-        h["evidence"].append(dict(value=float(value), se=float(se), source=source, date=when))
+            raise ValueError(f"{hid} is a value: give --value and either --n with --sd, or --se")
+        h["evidence"].append(dict(value=float(value), se=float(se), quality=quality, source=source, date=when))
     return h
 
 
@@ -283,10 +343,19 @@ def evaluate(st, draws=2000, seed=1):
             else:
                 p_fav = sum(h["good"] * (x - x_star) > 0 for x in samples[r]) / draws
                 status = "supported" if p_fav >= SUPPORT_P else ("refuted" if p_fav <= REFUTE_P else "open")
+            # thin data: the posterior may look decisive, but too little effective data stands behind it.
+            # Such a hypothesis stays open, so it can neither refute the plan nor trigger a pivot.
+            eff = data_effective(h)
+            thin = eff < h.get("min_eff", 0)
+            if thin:
+                status = "open"
             p10, p90 = pct(samples[r], 0.1), pct(samples[r], 0.9)
             swing = abs(y1(s, dict(base, **{r: p90})) - y1(s, dict(base, **{r: p10})))
+            lo80, hi80 = interval80(h)
             hyps[r] = dict(id=hid, mean=m, breakeven=x_star, status=status, p_favourable=p_fav,
-                           rho=spearman(samples[r], Y1), swing=swing, p10=p10, p90=p90)
+                           rho=spearman(samples[r], Y1), swing=swing, p10=p10, p90=p90,
+                           thin=thin, data_eff=eff, min_eff=h.get("min_eff", 0),
+                           weight=data_weight(h), range80=(lo80, hi80))
         report[sid] = dict(
             label=s["label"], mean_y1=sum(Y1) / draws, p10=pct(Y1, 0.1), p90=pct(Y1, 0.9),
             p_profit=p_profit, p_cash=p_cash, p_hours=p_hours, viable=viable, hyps=hyps,
@@ -354,8 +423,12 @@ def describe(st, report, dec):
         for role, hv in sorted(r["hyps"].items(), key=lambda kv: -kv[1]["swing"]):
             be = "none in range" if hv["breakeven"] is None else f"{hv['breakeven']:.3f}"
             flag = ", LOAD-BEARING" if role in r["load_bearing"] else ""
-            L.append(f"    {hv['id']}: mean {hv['mean']:.3f}, break-even {be}, {hv['status']} "
-                     f"(P favourable {hv['p_favourable']:.0%}), swing {money(hv['swing'])}{flag}")
+            lo, hi = hv["range80"]
+            thin = (f", THIN DATA ({hv['data_eff']:.0f} of {hv['min_eff']:.0f} effective needed; stays open)"
+                    if hv["thin"] else "")
+            L.append(f"    {hv['id']}: mean {hv['mean']:.3f} (80% range {lo:.3f} to {hi:.3f}), "
+                     f"break-even {be}, {hv['status']} (P favourable {hv['p_favourable']:.0%}), "
+                     f"data weight {hv['weight']:.0%}, swing {money(hv['swing'])}{flag}{thin}")
         if r["note"]:
             L.append(f"    note: {r['note']}")
     L.append("")
@@ -414,7 +487,11 @@ def main(argv=None):
     rc.add_argument("--count", type=float)
     rc.add_argument("--exposure", type=float)
     rc.add_argument("--value", type=float)
-    rc.add_argument("--se", type=float)
+    rc.add_argument("--se", type=float, help="standard error of the observation (or give --n and --sd)")
+    rc.add_argument("--n", type=float, help="number of observations behind a value")
+    rc.add_argument("--sd", type=float, help="sd of one observation (with --n)")
+    rc.add_argument("--quality", type=float, default=1.0,
+                    help="reliability in (0,1]: 1 logged, 0.5 recalled from memory, 0.25 a rough estimate")
     rc.add_argument("--source", default="")
     rc.add_argument("--date")
     args = ap.parse_args(argv)
@@ -431,7 +508,7 @@ def main(argv=None):
             print(f"unknown hypothesis {args.hyp}", file=sys.stderr)
             return 2
         record(st, args.hyp, count=args.count, exposure=args.exposure, value=args.value, se=args.se,
-               source=args.source, when=args.date)
+               n=args.n, sd_obs=args.sd, quality=args.quality, source=args.source, when=args.date)
         save(st, args.state)
         print(f"recorded evidence for {args.hyp}; posterior mean now {post_mean(st['hypotheses'][args.hyp]):.4f}")
         return 0

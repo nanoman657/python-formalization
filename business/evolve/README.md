@@ -12,7 +12,7 @@ still standing, and says in plain text what to do next.
 | `state.json` | the single source of truth: strategies, hypotheses, evidence, pivot history |
 | `build_state.py` | seeds `state.json` from the round 1 and round 2 results (run once) |
 | `evolve.py` | the engine: posteriors, monthly simulation, break-even, decisions, text, CLI |
-| `test_evolve.py` | 16 tests: hand-checked posteriors, reproduction of the sources, the hours cap, the pivot |
+| `test_evolve.py` | 24 tests: hand-checked posteriors, data weighting, thin-data floor, reproduction, hours cap, pivot |
 
 ## Use
 
@@ -25,9 +25,22 @@ python3 evolve.py evaluate --apply                         # also write a pivot 
 python3 -m unittest -v test_evolve.py                      # tests
 ```
 
-`record` takes `--count` and `--exposure` for `count_rate` hypotheses, and `--value` and `--se` for `value`
-hypotheses (`--se` is the standard error of that observation, in the same dollars). Evidence is append-only.
-Posteriors are recomputed from the prior and all evidence every time.
+`record` takes `--count` and `--exposure` for `count_rate` hypotheses, and `--value` with either `--n` and `--sd`
+(sample size and the sd of one observation) or `--se` (the standard error) for `value` hypotheses. Every record
+takes `--quality` in (0, 1]: 1 for logged data, 0.5 for figures recalled from memory, 0.25 for a rough estimate.
+Evidence is append-only. Posteriors are recomputed from the prior and all evidence every time.
+
+**How much data counts.** Each observation is weighted by its quality:
+- a rate's events and exposure are both multiplied by quality, so 10 hours at quality 0.5 counts as 5 hours;
+- a value's precision is quality x n / sd^2, so the standard error shrinks with the square root of the sample.
+
+So 50 logged hours move an estimate further and tighten its range more than 10 logged hours do. `status` and
+`evaluate` show each hypothesis's 80% range, its effective data, and its data weight (the share of the posterior
+that comes from data rather than the prior).
+
+**Thin data.** Each hypothesis has `min_eff`: the effective data needed before it can be supported or refuted
+(50 sales hours for the fleet driver, 10 owners for the fee, 20 observations for most values). Below the floor
+the hypothesis stays `open` and is marked THIN DATA. A thin hypothesis cannot refute a strategy or trigger a pivot.
 
 ## Schema
 

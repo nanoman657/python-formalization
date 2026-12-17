@@ -1,6 +1,6 @@
 {
-  "schema": "evolve/1",
-  "built": "2026-12-16",
+  "schema": "evolve/2",
+  "built": "2026-12-17",
   "capital": 2000.0,
   "founder_rate": 24.0,
   "founder_cap_h": 43.33,
@@ -1058,7 +1058,8 @@
       "prior": {
         "mean": 0.08,
         "k": 2
-      }
+      },
+      "min_eff": 50
     },
     "fleet_contracts.referral": {
       "id": "fleet_contracts.referral",
@@ -1074,7 +1075,8 @@
       "prior": {
         "mean": 0.020833333333333332,
         "k": 5
-      }
+      },
+      "min_eff": 300
     },
     "fleet_contracts.churn": {
       "id": "fleet_contracts.churn",
@@ -1090,7 +1092,8 @@
       "prior": {
         "mean": 0.013451947011868914,
         "k": 6
-      }
+      },
+      "min_eff": 300
     },
     "fleet_contracts.agent_rate": {
       "id": "fleet_contracts.agent_rate",
@@ -1106,7 +1109,8 @@
       "prior": {
         "mean": 0.4,
         "k": 2
-      }
+      },
+      "min_eff": 6
     },
     "fleet_contracts.margin": {
       "id": "fleet_contracts.margin",
@@ -1122,7 +1126,8 @@
       "prior": {
         "mean": 95.35420000000002,
         "sd": 20
-      }
+      },
+      "min_eff": 20
     },
     "fleet_contracts.fee": {
       "id": "fleet_contracts.fee",
@@ -1138,7 +1143,8 @@
       "prior": {
         "mean": 35.0,
         "sd": 12
-      }
+      },
+      "min_eff": 10
     },
     "fleet_contracts.visit_cost": {
       "id": "fleet_contracts.visit_cost",
@@ -1154,7 +1160,8 @@
       "prior": {
         "mean": 80.7,
         "sd": 8
-      }
+      },
+      "min_eff": 20
     },
     "fleet_contracts.commission": {
       "id": "fleet_contracts.commission",
@@ -1170,7 +1177,8 @@
       "prior": {
         "mean": 75.0,
         "sd": 20
-      }
+      },
+      "min_eff": 20
     },
     "fleet_contracts.pool": {
       "id": "fleet_contracts.pool",
@@ -1186,7 +1194,8 @@
       "prior": {
         "mean": 150.0,
         "sd": 50
-      }
+      },
+      "min_eff": 20
     },
     "repair_diagnosis.driver": {
       "id": "repair_diagnosis.driver",
@@ -1202,7 +1211,8 @@
       "prior": {
         "mean": 40.0,
         "k": 120
-      }
+      },
+      "min_eff": 3
     },
     "repair_diagnosis.margin": {
       "id": "repair_diagnosis.margin",
@@ -1218,7 +1228,8 @@
       "prior": {
         "mean": 11.665020833333333,
         "sd": 7.916255208333333
-      }
+      },
+      "min_eff": 20
     },
     "lean_oil_home.driver": {
       "id": "lean_oil_home.driver",
@@ -1234,7 +1245,8 @@
       "prior": {
         "mean": 2.0,
         "k": 6
-      }
+      },
+      "min_eff": 3
     },
     "lean_oil_home.churn": {
       "id": "lean_oil_home.churn",
@@ -1250,7 +1262,8 @@
       "prior": {
         "mean": 0.1,
         "k": 6
-      }
+      },
+      "min_eff": 200
     },
     "lean_oil_home.margin": {
       "id": "lean_oil_home.margin",
@@ -1266,7 +1279,8 @@
       "prior": {
         "mean": 35.64818600725032,
         "sd": 13.91204650181258
-      }
+      },
+      "min_eff": 20
     },
     "membership_plan.driver": {
       "id": "membership_plan.driver",
@@ -1282,7 +1296,8 @@
       "prior": {
         "mean": 4.5,
         "k": 9
-      }
+      },
+      "min_eff": 2
     },
     "membership_plan.churn": {
       "id": "membership_plan.churn",
@@ -1298,7 +1313,8 @@
       "prior": {
         "mean": 0.04859910100174769,
         "k": 6
-      }
+      },
+      "min_eff": 200
     },
     "membership_plan.margin": {
       "id": "membership_plan.margin",
@@ -1314,7 +1330,8 @@
       "prior": {
         "mean": 1.0307811009923227,
         "sd": 5.25769527524808
-      }
+      },
+      "min_eff": 20
     },
     "automation_consumer.driver": {
       "id": "automation_consumer.driver",
@@ -1330,7 +1347,8 @@
       "prior": {
         "mean": 2.0,
         "k": 6
-      }
+      },
+      "min_eff": 3
     },
     "automation_consumer.churn": {
       "id": "automation_consumer.churn",
@@ -1346,7 +1364,8 @@
       "prior": {
         "mean": 0.013451947011868914,
         "k": 6
-      }
+      },
+      "min_eff": 200
     },
     "automation_consumer.margin": {
       "id": "automation_consumer.margin",
@@ -1362,7 +1381,8 @@
       "prior": {
         "mean": 20.707282052279655,
         "sd": 10.176820513069913
-      }
+      },
+      "min_eff": 20
     }
   },
   "history": []
