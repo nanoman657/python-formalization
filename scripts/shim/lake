@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Shim: route `lake env lean FILE...` and `lake build ...` through scripts/lean_check.py,
+# which runs the real lake and appends automatic hints when Lean reports errors.
+# Everything else, and any call made by the helper scripts themselves, goes straight to lake.
+REAL="${LEAN_REAL_LAKE:-$HOME/.elan/bin/lake}"
+if [ -z "${LEAN_CHECK_ACTIVE:-}" ] && { { [ "${1:-}" = env ] && [ "${2:-}" = lean ] && [ $# -ge 3 ]; } || [ "${1:-}" = build ]; }; then
+  exec python3 "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../lean_check.py" "$@"
+fi
+exec "$REAL" "$@"
