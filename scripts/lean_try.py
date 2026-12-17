@@ -16,6 +16,19 @@ import argparse, os, re, subprocess, sys, tempfile
 LEAN_DIR = os.path.abspath(os.environ.get("LEAN_DIR") or
                            os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lean"))
 
+
+def scratch_dir():
+    """Directory for temporary .lean files: $LEAN_TOOLS_TMP if set, else <project>/.scratch
+    (inside the checkout; git-ignored), else the system temp dir if that cannot be created."""
+    d = os.environ.get("LEAN_TOOLS_TMP") or os.path.join(os.path.dirname(os.path.abspath(LEAN_DIR)), ".scratch")
+    try:
+        os.makedirs(d, exist_ok=True)
+        if os.access(d, os.W_OK):
+            return d
+    except OSError:
+        pass
+    return tempfile.gettempdir()
+
 DEFAULT_TACTICS = ["rfl", "decide", "omega", "simp", "simp_all", "grind", "exact?"]
 
 DECL = re.compile(r"^(theorem|lemma)\b")
@@ -96,7 +109,7 @@ def main():
     # the goal, subsequent tactics in the same branch may warn/error, which we ignore.
     src.insert(line - 1, probe)
 
-    with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False, dir="/tmp") as f:
+    with tempfile.NamedTemporaryFile("w", prefix="lean_try_", suffix=".lean", delete=False, dir=scratch_dir()) as f:
         f.write("\n".join(src))
         tmp = f.name
 

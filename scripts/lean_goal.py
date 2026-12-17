@@ -13,6 +13,19 @@ import os, re, subprocess, sys, tempfile
 LEAN_DIR = os.environ.get("LEAN_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lean")
 
 
+def scratch_dir():
+    """Directory for temporary .lean files: $LEAN_TOOLS_TMP if set, else <project>/.scratch
+    (inside the checkout; git-ignored), else the system temp dir if that cannot be created."""
+    d = os.environ.get("LEAN_TOOLS_TMP") or os.path.join(os.path.dirname(os.path.abspath(LEAN_DIR)), ".scratch")
+    try:
+        os.makedirs(d, exist_ok=True)
+        if os.access(d, os.W_OK):
+            return d
+    except OSError:
+        pass
+    return tempfile.gettempdir()
+
+
 DECL = re.compile(r"^(theorem|lemma)\b")
 TOP = re.compile(r"^(@\[|theorem|lemma|def|abbrev|instance|structure|inductive|class|namespace|section|end|mutual|open|variable|set_option|private|protected|noncomputable|macro|syntax|notation|attribute|example|#)")
 
@@ -69,8 +82,9 @@ def main():
         line = fast.newline
     indent = re.match(r"\s*", src[line - 1]).group(0)
     src.insert(line - 1, indent + "trace_state")
-    # temp file next to the original so relative module layout is irrelevant
-    with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False, dir="/tmp") as f:
+    # temp copy inside the checkout (see scratch_dir); `lake env lean` resolves imports from LEAN_DIR,
+    # so where the copy lives does not matter
+    with tempfile.NamedTemporaryFile("w", prefix="lean_goal_", suffix=".lean", delete=False, dir=scratch_dir()) as f:
         f.write("\n".join(src))
         tmp = f.name
     env = dict(os.environ, PATH=os.path.expanduser("~/.elan/bin") + ":" + os.environ["PATH"])

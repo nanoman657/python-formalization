@@ -17,11 +17,28 @@ The daemon starts automatically on first use.  FILE is read from disk on every
 call (save your edits first); unsaved buffers are not seen.
 Env: LEAN_DIR = lake project dir (default: <script>/../lean).
 """
-import hashlib, json, os, socket, subprocess, sys, threading, time
+import hashlib, json, os, socket, subprocess, sys, tempfile, threading, time
 
 LEAN_DIR = os.path.abspath(os.environ.get("LEAN_DIR") or
                            os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lean"))
-SOCK = "/tmp/lean_server_%s.sock" % hashlib.md5(LEAN_DIR.encode()).hexdigest()[:10]
+
+
+def _sock_path():
+    """Unix socket of the daemon: <project>/.scratch/ (inside the checkout; git-ignored), or the
+    directory in $LEAN_TOOLS_TMP. A socket path may not exceed about 107 bytes, so a long checkout
+    path, or a directory that cannot be created, falls back to the system temp dir."""
+    name = "lean_server_%s.sock" % hashlib.md5(LEAN_DIR.encode()).hexdigest()[:10]
+    d = os.environ.get("LEAN_TOOLS_TMP") or os.path.join(os.path.dirname(LEAN_DIR), ".scratch")
+    try:
+        os.makedirs(d, exist_ok=True)
+        usable = os.access(d, os.W_OK)
+    except OSError:
+        usable = False
+    path = os.path.join(d, name)
+    return path if usable and len(path.encode()) < 100 else os.path.join(tempfile.gettempdir(), name)
+
+
+SOCK = _sock_path()
 IDLE_SECONDS = 3600
 SEV = {1: "error", 2: "warning", 3: "info", 4: "hint"}
 
