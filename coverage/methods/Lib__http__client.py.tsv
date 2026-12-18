@@ -28,15 +28,15 @@ Lib/http/client.py	724	731	HTTPResponse.peek	peek(self, n=-1)	todo
 Lib/http/client.py	733	748	HTTPResponse.readline	readline(self, limit=-1)	todo		
 Lib/http/client.py	750	762	HTTPResponse._read1_chunked	_read1_chunked(self, n)	todo		
 Lib/http/client.py	764	775	HTTPResponse._peek_chunked	_peek_chunked(self, n)	todo		
-Lib/http/client.py	777	778	HTTPResponse.fileno	fileno(self)	modelled	bytecode-wp-http-client-httpresponse-fileno	
+Lib/http/client.py	777	778	HTTPResponse.fileno	fileno(self)	todo		
 Lib/http/client.py	780	798	HTTPResponse.getheader	getheader(self, name, default=None)	todo		
 Lib/http/client.py	800	804	HTTPResponse.getheaders	getheaders(self)	todo		
-Lib/http/client.py	808	809	HTTPResponse.__iter__	__iter__(self)	modelled	bytecode-wp-http-client-httpresponse---iter--	
-Lib/http/client.py	813	834	HTTPResponse.info	info(self)	modelled	bytecode-wp-http-client-httpresponse-info	
-Lib/http/client.py	836	846	HTTPResponse.geturl	geturl(self)	modelled	bytecode-wp-http-client-httpresponse-geturl	
-Lib/http/client.py	848	853	HTTPResponse.getcode	getcode(self)	modelled	bytecode-wp-http-client-httpresponse-getcode	
+Lib/http/client.py	808	809	HTTPResponse.__iter__	__iter__(self)	todo		
+Lib/http/client.py	813	834	HTTPResponse.info	info(self)	excluded		trivial: returns self.headers (:834), one field with no branch.
+Lib/http/client.py	836	846	HTTPResponse.geturl	geturl(self)	excluded		trivial: returns self.url (:846), one field with no branch.
+Lib/http/client.py	848	853	HTTPResponse.getcode	getcode(self)	excluded		trivial: returns self.status (:853), one field with no branch.
 Lib/http/client.py	856	866	_create_https_context	_create_https_context(http_version)	todo		
-Lib/http/client.py	880	883	HTTPConnection._is_textIO	_is_textIO(stream)	modelled	bytecode-wp-http-client-httpconnection--is-textio	
+Lib/http/client.py	880	883	HTTPConnection._is_textIO	_is_textIO(stream)	todo		
 Lib/http/client.py	886	915	HTTPConnection._get_content_length	_get_content_length(body, method)	todo		
 Lib/http/client.py	917	939	HTTPConnection.__init__	__init__(self, host, port=None, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, source_address=None, blocksize=8192, *, max_response_headers=None)	todo		changed-in-3.15:
 Lib/http/client.py	941	975	HTTPConnection.set_tunnel	set_tunnel(self, host, port=None, headers=None)	todo		
@@ -52,7 +52,7 @@ Lib/http/client.py	1126	1131	HTTPConnection._output	_output(self, s)	todo
 Lib/http/client.py	1133	1142	HTTPConnection._read_readable	_read_readable(self, readable)	todo		
 Lib/http/client.py	1144	1196	HTTPConnection._send_output	_send_output(self, message_body=None, encode_chunked=False)	todo		
 Lib/http/client.py	1198	1323	HTTPConnection.putrequest	putrequest(self, method, url, skip_host=False, skip_accept_encoding=False)	todo		
-Lib/http/client.py	1325	1327	HTTPConnection._encode_request	_encode_request(self, request)	modelled	bytecode-wp-http-client-httpconnection--encode-request	
+Lib/http/client.py	1325	1327	HTTPConnection._encode_request	_encode_request(self, request)	todo		
 Lib/http/client.py	1329	1336	HTTPConnection._validate_method	_validate_method(self, method)	todo		
 Lib/http/client.py	1338	1344	HTTPConnection._validate_path	_validate_path(self, url)	todo		
 Lib/http/client.py	1346	1352	HTTPConnection._validate_host	_validate_host(self, host)	todo		

@@ -16,7 +16,7 @@ Lib/_pyrepl/commands.py	188	191	backward_kill_word.do	do(self)	todo
 Lib/_pyrepl/commands.py	195	200	yank.do	do(self)	todo		
 Lib/_pyrepl/commands.py	204	219	yank_pop.do	do(self)	todo		changed-in-3.15:
 Lib/_pyrepl/commands.py	223	228	interrupt.do	do(self)	todo		
-Lib/_pyrepl/commands.py	232	235	ctrl_c.do	do(self)	modelled	bytecode-wp-_pyrepl-commands-ctrl-c-do	
+Lib/_pyrepl/commands.py	232	235	ctrl_c.do	do(self)	todo		
 Lib/_pyrepl/commands.py	239	253	suspend.do	do(self)	todo		changed-in-3.15:
 Lib/_pyrepl/commands.py	257	283	up.do	do(self)	todo		
 Lib/_pyrepl/commands.py	287	315	down.do	do(self)	todo		

@@ -31,7 +31,7 @@ Lib/_pyrepl/_module_completer.py	504	508	ImportParser.parse_as_names	parse_as_na
 Lib/_pyrepl/_module_completer.py	510	514	ImportParser.parse_as_name	parse_as_name(self)	todo		
 Lib/_pyrepl/_module_completer.py	530	533	TokenQueue.__init__	__init__(self, tokens: list[TokenInfo])	todo		
 Lib/_pyrepl/_module_completer.py	536	543	TokenQueue.save_state	save_state(self)	todo		
-Lib/_pyrepl/_module_completer.py	545	546	TokenQueue.__bool__	__bool__(self)	modelled	bytecode-wp-_pyrepl-_module_completer-tokenqueue---bool--	
+Lib/_pyrepl/_module_completer.py	545	546	TokenQueue.__bool__	__bool__(self)	todo		
 Lib/_pyrepl/_module_completer.py	548	551	TokenQueue.peek	peek(self)	todo		
 Lib/_pyrepl/_module_completer.py	553	556	TokenQueue.peek_name	peek_name(self)	todo		
 Lib/_pyrepl/_module_completer.py	558	562	TokenQueue.pop_name	pop_name(self)	todo		

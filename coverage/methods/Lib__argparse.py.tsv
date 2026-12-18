@@ -1,9 +1,9 @@
 file	line	endline	name	signature	status	entry	note
 Lib/argparse.py	119	132	_AttributeHolder.__repr__	__repr__(self)	todo		
-Lib/argparse.py	134	135	_AttributeHolder._get_kwargs	_get_kwargs(self)	modelled	bytecode-wp-argparse--attributeholder--get-kwargs	
-Lib/argparse.py	137	138	_AttributeHolder._get_args	_get_args(self)	modelled	bytecode-wp-argparse--attributeholder--get-args	
+Lib/argparse.py	134	135	_AttributeHolder._get_kwargs	_get_kwargs(self)	todo		
+Lib/argparse.py	137	138	_AttributeHolder._get_args	_get_args(self)	todo		
 Lib/argparse.py	141	150	_copy_items	_copy_items(items)	todo		
-Lib/argparse.py	153	154	_identity	_identity(value)	modelled	bytecode-wp-argparse--identity	
+Lib/argparse.py	153	154	_identity	_identity(value)	todo		
 Lib/argparse.py	163	168	_ColorlessTheme.__getattr__	__getattr__(self, name)	todo		changed-in-3.15: new function
 Lib/argparse.py	180	209	HelpFormatter.__init__	__init__(self, prog, indent_increment=2, max_help_position=24, width=None)	todo		changed-in-3.15:
 Lib/argparse.py	211	216	HelpFormatter._set_color	_set_color(self, color, *, file=None)	todo		changed-in-3.15:
@@ -24,7 +24,7 @@ Lib/argparse.py	331	333	HelpFormatter.add_arguments	add_arguments(self, actions)
 Lib/argparse.py	339	344	HelpFormatter.format_help	format_help(self)	todo		
 Lib/argparse.py	346	349	HelpFormatter._join_parts	_join_parts(self, part_strings)	todo		
 Lib/argparse.py	351	439	HelpFormatter._format_usage	_format_usage(self, usage, actions, groups, prefix)	todo		
-Lib/argparse.py	441	442	HelpFormatter._is_long_option	_is_long_option(self, string)	modelled	bytecode-wp-argparse-helpformatter--is-long-option	
+Lib/argparse.py	441	442	HelpFormatter._is_long_option	_is_long_option(self, string)	todo		
 Lib/argparse.py	444	548	HelpFormatter._get_actions_usage_parts	_get_actions_usage_parts(self, actions, groups)	todo		
 Lib/argparse.py	550	557	HelpFormatter._format_text	_format_text(self, text)	todo		changed-in-3.15:
 Lib/argparse.py	559	575	HelpFormatter._apply_text_markup	_apply_text_markup(self, text)	todo		changed-in-3.15: new function
@@ -36,24 +36,24 @@ Lib/argparse.py	713	762	HelpFormatter._expand_help	_expand_help(self, action)	to
 Lib/argparse.py	764	772	HelpFormatter._iter_indented_subactions	_iter_indented_subactions(self, action)	todo		
 Lib/argparse.py	774	807	HelpFormatter._split_lines	_split_lines(self, text, width)	todo		changed-in-3.15:
 Lib/argparse.py	809	814	HelpFormatter._fill_text	_fill_text(self, text, width, indent)	todo		
-Lib/argparse.py	816	817	HelpFormatter._get_help_string	_get_help_string(self, action)	modelled	bytecode-wp-argparse-helpformatter--get-help-string	
-Lib/argparse.py	819	820	HelpFormatter._get_default_metavar_for_optional	_get_default_metavar_for_optional(self, action)	modelled	bytecode-wp-argparse-helpformatter--get-default-metavar-for-optional	
-Lib/argparse.py	822	823	HelpFormatter._get_default_metavar_for_positional	_get_default_metavar_for_positional(self, action)	modelled	bytecode-wp-argparse-helpformatter--get-default-metavar-for-positional	
+Lib/argparse.py	816	817	HelpFormatter._get_help_string	_get_help_string(self, action)	todo		
+Lib/argparse.py	819	820	HelpFormatter._get_default_metavar_for_optional	_get_default_metavar_for_optional(self, action)	todo		
+Lib/argparse.py	822	823	HelpFormatter._get_default_metavar_for_positional	_get_default_metavar_for_positional(self, action)	todo		
 Lib/argparse.py	833	834	RawDescriptionHelpFormatter._fill_text	_fill_text(self, text, width, indent)	todo		
-Lib/argparse.py	844	845	RawTextHelpFormatter._split_lines	_split_lines(self, text, width)	modelled	bytecode-wp-argparse-rawtexthelpformatter--split-lines	
+Lib/argparse.py	844	845	RawTextHelpFormatter._split_lines	_split_lines(self, text, width)	todo		
 Lib/argparse.py	855	875	ArgumentDefaultsHelpFormatter._get_help_string	_get_help_string(self, action)	todo		changed-in-3.15:
-Lib/argparse.py	887	888	MetavarTypeHelpFormatter._get_default_metavar_for_optional	_get_default_metavar_for_optional(self, action)	modelled	bytecode-wp-argparse-metavartypehelpformatter--get-default-metavar-for-optional	
-Lib/argparse.py	890	891	MetavarTypeHelpFormatter._get_default_metavar_for_positional	_get_default_metavar_for_positional(self, action)	modelled	bytecode-wp-argparse-metavartypehelpformatter--get-default-metavar-for-positiona	
+Lib/argparse.py	887	888	MetavarTypeHelpFormatter._get_default_metavar_for_optional	_get_default_metavar_for_optional(self, action)	todo		
+Lib/argparse.py	890	891	MetavarTypeHelpFormatter._get_default_metavar_for_positional	_get_default_metavar_for_positional(self, action)	todo		
 Lib/argparse.py	898	918	_get_action_name	_get_action_name(argument)	todo		
 Lib/argparse.py	928	930	ArgumentError.__init__	__init__(self, argument, message)	todo		
 Lib/argparse.py	932	938	ArgumentError.__str__	__str__(self)	todo		
 Lib/argparse.py	1001	1023	Action.__init__	__init__(self, option_strings, dest, nargs=None, const=None, default=None, type=None, choices=None, required=False, help=None, metavar=None, deprecated=False)	todo		
 Lib/argparse.py	1025	1039	Action._get_kwargs	_get_kwargs(self)	todo		
-Lib/argparse.py	1041	1042	Action.format_usage	format_usage(self)	modelled	bytecode-wp-argparse-action-format-usage	
-Lib/argparse.py	1044	1045	Action.__call__	__call__(self, parser, namespace, values, option_string=None)	modelled	bytecode-wp-argparse-action---call--	
+Lib/argparse.py	1041	1042	Action.format_usage	format_usage(self)	todo		
+Lib/argparse.py	1044	1045	Action.__call__	__call__(self, parser, namespace, values, option_string=None)	todo		
 Lib/argparse.py	1049	1087	BooleanOptionalAction.__init__	__init__(self, option_strings, dest, default=None, required=False, help=None, deprecated=False)	todo		changed-in-3.15:
 Lib/argparse.py	1090	1092	BooleanOptionalAction.__call__	__call__(self, parser, namespace, values, option_string=None)	todo		changed-in-3.15:
-Lib/argparse.py	1094	1095	BooleanOptionalAction.format_usage	format_usage(self)	modelled	bytecode-wp-argparse-booleanoptionalaction-format-usage	
+Lib/argparse.py	1094	1095	BooleanOptionalAction.format_usage	format_usage(self)	todo		
 Lib/argparse.py	1100	1129	_StoreAction.__init__	__init__(self, option_strings, dest, nargs=None, const=None, default=None, type=None, choices=None, required=False, help=None, metavar=None, deprecated=False)	todo		
 Lib/argparse.py	1131	1132	_StoreAction.__call__	__call__(self, parser, namespace, values, option_string=None)	todo		
 Lib/argparse.py	1137	1154	_StoreConstAction.__init__	__init__(self, option_strings, dest, const=None, default=None, required=False, help=None, metavar=None, deprecated=False)	todo		
@@ -73,7 +73,7 @@ Lib/argparse.py	1332	1339	_VersionAction.__call__	__call__(self, parser, namespa
 Lib/argparse.py	1346	1352	_SubParsersAction._ChoicesPseudoAction.__init__	__init__(self, name, aliases, help)	todo		
 Lib/argparse.py	1354	1377	_SubParsersAction.__init__	__init__(self, option_strings, prog, parser_class, dest=SUPPRESS, required=False, help=None, metavar=None)	todo		
 Lib/argparse.py	1379	1418	_SubParsersAction.add_parser	add_parser(self, name, *, deprecated=False, **kwargs)	todo		
-Lib/argparse.py	1420	1421	_SubParsersAction._get_subactions	_get_subactions(self)	modelled	bytecode-wp-argparse--subparsersaction--get-subactions	
+Lib/argparse.py	1420	1421	_SubParsersAction._get_subactions	_get_subactions(self)	excluded		trivial: returns self._choices_actions (:1421), one field with no branch.
 Lib/argparse.py	1423	1458	_SubParsersAction.__call__	__call__(self, parser, namespace, values, option_string=None)	todo		
 Lib/argparse.py	1461	1465	_ExtendAction.__call__	__call__(self, parser, namespace, values, option_string=None)	todo		
 Lib/argparse.py	1488	1498	FileType.__init__	__init__(self, mode='r', bufsize=-1, encoding=None, errors=None)	todo		
@@ -81,10 +81,10 @@ Lib/argparse.py	1500	1518	FileType.__call__	__call__(self, string)	todo
 Lib/argparse.py	1520	1526	FileType.__repr__	__repr__(self)	todo		
 Lib/argparse.py	1539	1541	Namespace.__init__	__init__(self, **kwargs)	todo		
 Lib/argparse.py	1543	1546	Namespace.__eq__	__eq__(self, other)	todo		
-Lib/argparse.py	1548	1549	Namespace.__contains__	__contains__(self, key)	modelled	bytecode-wp-argparse-namespace---contains--	
+Lib/argparse.py	1548	1549	Namespace.__contains__	__contains__(self, key)	todo		
 Lib/argparse.py	1554	1602	_ActionsContainer.__init__	__init__(self, description, prefix_chars, argument_default, conflict_handler)	todo		
 Lib/argparse.py	1608	1610	_ActionsContainer.register	register(self, registry_name, value, object)	todo		candidates:calstat-statistics-kernels-centred
-Lib/argparse.py	1612	1613	_ActionsContainer._registry_get	_registry_get(self, registry_name, value, default=None)	modelled	bytecode-wp-argparse--actionscontainer--registry-get	
+Lib/argparse.py	1612	1613	_ActionsContainer._registry_get	_registry_get(self, registry_name, value, default=None)	todo		
 Lib/argparse.py	1619	1626	_ActionsContainer.set_defaults	set_defaults(self, **kwargs)	todo		
 Lib/argparse.py	1628	1632	_ActionsContainer.get_default	get_default(self, dest)	todo		
 Lib/argparse.py	1639	1696	_ActionsContainer.add_argument	add_argument(self, *args, **kwargs)	todo		
@@ -104,11 +104,11 @@ Lib/argparse.py	1883	1889	_ActionsContainer._check_help	_check_help(self, action
 Lib/argparse.py	1894	1922	_ArgumentGroup.__init__	__init__(self, container, title=None, description=None, **kwargs)	todo		
 Lib/argparse.py	1924	1927	_ArgumentGroup._add_action	_add_action(self, action)	todo		
 Lib/argparse.py	1929	1931	_ArgumentGroup._remove_action	_remove_action(self, action)	todo		
-Lib/argparse.py	1933	1934	_ArgumentGroup.add_argument_group	add_argument_group(self, *args, **kwargs)	modelled	bytecode-wp-argparse--argumentgroup-add-argument-group	
+Lib/argparse.py	1933	1934	_ArgumentGroup.add_argument_group	add_argument_group(self, *args, **kwargs)	todo		
 Lib/argparse.py	1938	1941	_MutuallyExclusiveGroup.__init__	__init__(self, container, required=False)	todo		
 Lib/argparse.py	1943	1949	_MutuallyExclusiveGroup._add_action	_add_action(self, action)	todo		
 Lib/argparse.py	1951	1953	_MutuallyExclusiveGroup._remove_action	_remove_action(self, action)	todo		
-Lib/argparse.py	1955	1956	_MutuallyExclusiveGroup.add_mutually_exclusive_group	add_mutually_exclusive_group(self, **kwargs)	modelled	bytecode-wp-argparse--mutuallyexclusivegroup-add-mutually-exclusive-group	
+Lib/argparse.py	1955	1956	_MutuallyExclusiveGroup.add_mutually_exclusive_group	add_mutually_exclusive_group(self, **kwargs)	todo		
 Lib/argparse.py	1958	1980	_prog_name	_prog_name(prog=None)	todo		
 Lib/argparse.py	2008	2069	ArgumentParser.__init__	__init__(self, prog=None, usage=None, description=None, epilog=None, parents=[], formatter_class=HelpFormatter, prefix_chars='-', fromfile_prefix_chars=None, argument_default=None, conflict_handler='error', add_help=True, allow_abbrev=True, exit_on_error=True, *, suggest_on_error=True, color=True)	todo		changed-in-3.15:
 Lib/argparse.py	2075	2084	ArgumentParser._get_kwargs	_get_kwargs(self)	todo		
@@ -121,7 +121,7 @@ Lib/argparse.py	2158	2159	ArgumentParser.parse_known_args	parse_known_args(self,
 Lib/argparse.py	2161	2197	ArgumentParser._parse_known_args2	_parse_known_args2(self, args, namespace, intermixed)	todo		
 Lib/argparse.py	2199	2504	ArgumentParser._parse_known_args	_parse_known_args(self, arg_strings, namespace, intermixed)	todo		
 Lib/argparse.py	2506	2531	ArgumentParser._read_args_from_files	_read_args_from_files(self, arg_strings)	todo		
-Lib/argparse.py	2533	2534	ArgumentParser.convert_arg_line_to_args	convert_arg_line_to_args(self, arg_line)	modelled	bytecode-wp-argparse-argumentparser-convert-arg-line-to-args	
+Lib/argparse.py	2533	2534	ArgumentParser.convert_arg_line_to_args	convert_arg_line_to_args(self, arg_line)	todo		
 Lib/argparse.py	2536	2556	ArgumentParser._match_argument	_match_argument(self, action, arg_strings_pattern)	todo		
 Lib/argparse.py	2558	2573	ArgumentParser._match_arguments_partial	_match_arguments_partial(self, actions, arg_strings_pattern)	todo		
 Lib/argparse.py	2575	2619	ArgumentParser._parse_optional	_parse_optional(self, arg_string)	todo		changed-in-3.15:

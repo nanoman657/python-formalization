@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
-Lib/importlib/resources/_common.py	18	22	files	files(anchor: Optional[Anchor]=None)	modelled	bytecode-wp-importlib-resources-_common-files	
+Lib/importlib/resources/_common.py	18	22	files	files(anchor: Optional[Anchor]=None)	todo		
 Lib/importlib/resources/_common.py	25	38	get_resource_reader	get_resource_reader(package: types.ModuleType)	todo		
-Lib/importlib/resources/_common.py	42	43	resolve	resolve(cand: Optional[Anchor])	modelled	bytecode-wp-importlib-resources-_common-resolve	
+Lib/importlib/resources/_common.py	42	43	resolve	resolve(cand: Optional[Anchor])	todo		
 Lib/importlib/resources/_common.py	47	48	_	_(cand: str)	todo		
 Lib/importlib/resources/_common.py	52	53	_	_(cand: None)	todo		
 Lib/importlib/resources/_common.py	56	71	_infer_caller	_infer_caller()	todo		

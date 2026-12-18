@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/idlelib/codecontext.py	26	28	get_spaces_firstword	get_spaces_firstword(codeline, c=re.compile('^(\\\\s*)(\\\\w*)'))	modelled	bytecode-wp-idlelib-codecontext-get-spaces-firstword	unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
+Lib/idlelib/codecontext.py	26	28	get_spaces_firstword	get_spaces_firstword(codeline, c=re.compile('^(\\\\s*)(\\\\w*)'))	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
 Lib/idlelib/codecontext.py	31	42	get_line_info	get_line_info(codeline)	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
 Lib/idlelib/codecontext.py	49	68	CodeContext.__init__	__init__(self, editwin)	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
 Lib/idlelib/codecontext.py	70	75	CodeContext._reset	_reset(self)	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification

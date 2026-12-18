@@ -15,10 +15,10 @@ Lib/zoneinfo/_zoneinfo.py	162	187	ZoneInfo._find_trans	_find_trans(self, dt)	mod
 Lib/zoneinfo/_zoneinfo.py	189	195	ZoneInfo._get_local_timestamp	_get_local_timestamp(self, dt)	modelled	datetime-zoneinfo-fromutc-twins-instances,datetime-zoneinfo-fromutc-twins-sorted,datetime-zoneinfo-lookup-twins,datetime-zoneinfo-lookup-twins-instances	
 Lib/zoneinfo/_zoneinfo.py	197	201	ZoneInfo.__str__	__str__(self)	todo		candidates:datetime-str-isoformat-override-twins,datetime-str-via-isoformat
 Lib/zoneinfo/_zoneinfo.py	203	207	ZoneInfo.__repr__	__repr__(self)	todo		
-Lib/zoneinfo/_zoneinfo.py	209	210	ZoneInfo.__reduce__	__reduce__(self)	modelled	bytecode-wp-zoneinfo-_zoneinfo-zoneinfo---reduce--	
+Lib/zoneinfo/_zoneinfo.py	209	210	ZoneInfo.__reduce__	__reduce__(self)	todo		
 Lib/zoneinfo/_zoneinfo.py	212	217	ZoneInfo._file_reduce	_file_reduce(self)	todo		
 Lib/zoneinfo/_zoneinfo.py	220	224	ZoneInfo._unpickle	_unpickle(cls, key, from_cache, /)	todo		
-Lib/zoneinfo/_zoneinfo.py	226	227	ZoneInfo._find_tzfile	_find_tzfile(self, key)	modelled	bytecode-wp-zoneinfo-_zoneinfo-zoneinfo--find-tzfile	
+Lib/zoneinfo/_zoneinfo.py	226	227	ZoneInfo._find_tzfile	_find_tzfile(self, key)	todo		
 Lib/zoneinfo/_zoneinfo.py	229	300	ZoneInfo._load_file	_load_file(self, fobj)	modelled	datetime-zoneinfo-load-twins	
 Lib/zoneinfo/_zoneinfo.py	303	363	ZoneInfo._utcoff_to_dstoff	_utcoff_to_dstoff(trans_idx, utcoffsets, isdsts)	modelled	datetime-zoneinfo-dstoff-twins,datetime-zoneinfo-dstoff-twins-flags,datetime-zoneinfo-dstoff-twins-narrow	
 Lib/zoneinfo/_zoneinfo.py	366	397	ZoneInfo._ts_to_local	_ts_to_local(trans_idx, trans_list_utc, utcoffsets)	modelled	datetime-zoneinfo-ts-to-local-narrow,datetime-zoneinfo-ts-to-local-twins	

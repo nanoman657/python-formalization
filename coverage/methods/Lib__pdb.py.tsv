@@ -2,29 +2,29 @@ file	line	endline	name	signature	status	entry	note
 Lib/pdb.py	119	134	find_first_executable_line	find_first_executable_line(code)	todo		
 Lib/pdb.py	136	165	find_function	find_function(funcname, filename)	todo		changed-in-3.15:
 Lib/pdb.py	167	173	lasti2lineno	lasti2lineno(code, lasti)	todo		
-Lib/pdb.py	178	179	_rstr.__repr__	__repr__(self)	modelled	bytecode-wp-pdb--rstr---repr--	
+Lib/pdb.py	178	179	_rstr.__repr__	__repr__(self)	todo		
 Lib/pdb.py	189	196	_ScriptTarget.__init__	__init__(self, target)	todo		
 Lib/pdb.py	199	208	_ScriptTarget._check	_check(target)	todo		
 Lib/pdb.py	211	220	_ScriptTarget._safe_realpath	_safe_realpath(path)	todo		
-Lib/pdb.py	222	223	_ScriptTarget.__repr__	__repr__(self)	modelled	bytecode-wp-pdb--scripttarget---repr--	
-Lib/pdb.py	226	227	_ScriptTarget.filename	filename(self)	modelled	bytecode-wp-pdb--scripttarget-filename	
+Lib/pdb.py	222	223	_ScriptTarget.__repr__	__repr__(self)	excluded		trivial: returns self._target (:223), one field with no branch.
+Lib/pdb.py	226	227	_ScriptTarget.filename	filename(self)	excluded		trivial: returns self._target (:227), one field with no branch.
 Lib/pdb.py	230	233	_ScriptTarget.code	code(self)	todo		
 Lib/pdb.py	236	242	_ScriptTarget.namespace	namespace(self)	todo		
 Lib/pdb.py	246	257	_ModuleTarget.__init__	__init__(self, target)	todo		
-Lib/pdb.py	259	260	_ModuleTarget.__repr__	__repr__(self)	modelled	bytecode-wp-pdb--moduletarget---repr--	
-Lib/pdb.py	263	264	_ModuleTarget.filename	filename(self)	modelled	bytecode-wp-pdb--moduletarget-filename	
-Lib/pdb.py	267	268	_ModuleTarget.code	code(self)	modelled	bytecode-wp-pdb--moduletarget-code	
+Lib/pdb.py	259	260	_ModuleTarget.__repr__	__repr__(self)	excluded		trivial: returns self._target (:260), one field with no branch.
+Lib/pdb.py	263	264	_ModuleTarget.filename	filename(self)	todo		
+Lib/pdb.py	267	268	_ModuleTarget.code	code(self)	excluded		trivial: returns self._code (:268), one field with no branch.
 Lib/pdb.py	271	279	_ModuleTarget.namespace	namespace(self)	todo		
 Lib/pdb.py	283	295	_ZipTarget.__init__	__init__(self, target)	todo		
-Lib/pdb.py	297	298	_ZipTarget.__repr__	__repr__(self)	modelled	bytecode-wp-pdb--ziptarget---repr--	
-Lib/pdb.py	301	302	_ZipTarget.filename	filename(self)	modelled	bytecode-wp-pdb--ziptarget-filename	
-Lib/pdb.py	305	306	_ZipTarget.code	code(self)	modelled	bytecode-wp-pdb--ziptarget-code	
+Lib/pdb.py	297	298	_ZipTarget.__repr__	__repr__(self)	excluded		trivial: returns self._target (:298), one field with no branch.
+Lib/pdb.py	301	302	_ZipTarget.filename	filename(self)	todo		
+Lib/pdb.py	305	306	_ZipTarget.code	code(self)	excluded		trivial: returns self._code (:306), one field with no branch.
 Lib/pdb.py	309	317	_ZipTarget.namespace	namespace(self)	todo		
 Lib/pdb.py	321	323	_PdbInteractiveConsole.__init__	__init__(self, ns=None, message=None)	todo		changed-in-3.15:
 Lib/pdb.py	325	329	_PdbInteractiveConsole.write	write(self, data)	todo		changed-in-3.15: candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
 Lib/pdb.py	331	348	_PdbInteractiveConsole.more_lines	more_lines(self, text)	todo		changed-in-3.15: new function
 Lib/pdb.py	364	369	set_default_backend	set_default_backend(backend)	todo		
-Lib/pdb.py	372	374	get_default_backend	get_default_backend()	modelled	bytecode-wp-pdb-get-default-backend	
+Lib/pdb.py	372	374	get_default_backend	get_default_backend()	todo		
 Lib/pdb.py	377	386	_pyrepl_available	_pyrepl_available()	todo		changed-in-3.15: new function
 Lib/pdb.py	390	405	PdbPyReplInput.__init__	__init__(self, pdb_instance, stdin, stdout, prompt)	todo		changed-in-3.15: new function
 Lib/pdb.py	407	436	PdbPyReplInput.readline	readline(self)	todo		changed-in-3.15: new function
@@ -104,7 +104,7 @@ Lib/pdb.py	2073	2096	Pdb.do_run	do_run(self, arg)	todo
 Lib/pdb.py	2100	2109	Pdb.do_return	do_return(self, arg)	todo		
 Lib/pdb.py	2112	2131	Pdb.do_continue	do_continue(self, arg)	todo		
 Lib/pdb.py	2134	2164	Pdb.do_jump	do_jump(self, arg)	todo		
-Lib/pdb.py	2167	2168	Pdb._create_recursive_debugger	_create_recursive_debugger(self)	modelled	bytecode-wp-pdb-pdb--create-recursive-debugger	
+Lib/pdb.py	2167	2168	Pdb._create_recursive_debugger	_create_recursive_debugger(self)	todo		
 Lib/pdb.py	2170	2192	Pdb.do_debug	do_debug(self, arg)	todo		
 Lib/pdb.py	2196	2219	Pdb.do_quit	do_quit(self, arg)	todo		
 Lib/pdb.py	2224	2230	Pdb.do_EOF	do_EOF(self, arg)	todo		
@@ -142,7 +142,7 @@ Lib/pdb.py	2783	2791	Pdb._getsourcelines	_getsourcelines(self, obj)	todo
 Lib/pdb.py	2793	2813	Pdb._help_message_from_doc	_help_message_from_doc(self, doc, usage_only=False)	todo		
 Lib/pdb.py	2815	2828	Pdb._print_invalid_arg	_print_invalid_arg(self, arg)	todo		
 Lib/pdb.py	2851	2864	run	run(statement, globals=None, locals=None)	todo		
-Lib/pdb.py	2866	2873	runeval	runeval(expression, globals=None, locals=None)	modelled	bytecode-wp-pdb-runeval	
+Lib/pdb.py	2866	2873	runeval	runeval(expression, globals=None, locals=None)	todo		
 Lib/pdb.py	2875	2877	runctx	runctx(statement, globals, locals)	todo		
 Lib/pdb.py	2879	2887	runcall	runcall(*args, **kwds)	todo		
 Lib/pdb.py	2889	2904	set_trace	set_trace(*, header=None, commands=None)	todo		
@@ -189,7 +189,7 @@ Lib/pdb.py	3541	3555	_PdbClient.prompt_for_reply	prompt_for_reply(self, prompt)	
 Lib/pdb.py	3557	3602	_PdbClient.complete	complete(self, text, state)	todo		
 Lib/pdb.py	3605	3644	_connect	_connect(*, host, port, frame, commands, version, signal_raising_thread, colorize)	todo		changed-in-3.15:
 Lib/pdb.py	3647	3694	attach	attach(pid, commands=())	todo		
-Lib/pdb.py	3699	3710	post_mortem	post_mortem(t=None)	modelled	bytecode-wp-pdb-post-mortem	
+Lib/pdb.py	3699	3710	post_mortem	post_mortem(t=None)	todo		
 Lib/pdb.py	3713	3729	_post_mortem	_post_mortem(t, pdb_instance)	todo		
 Lib/pdb.py	3732	3734	pm	pm()	todo		
 Lib/pdb.py	3741	3742	test	test()	todo		

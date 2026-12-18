@@ -79,7 +79,36 @@ def decode_code(co: types.CodeType, op_by_num: dict) -> List[Tuple[int, str, int
     return out
 
 
-def is_phase1_eligible(co: types.CodeType, op_by_num: dict) -> Tuple[bool, str]:
+def classify_hollow_shape(instrs: dict) -> Optional[str]:
+    """Return a rejection reason if `instrs` matches a shape that cannot yield a
+    review-passing `PROPERTY` spec on its own (without a concrete domain bridge)."""
+    ops = [op for _, (op, _, _) in sorted(instrs.items()) if op not in ("RESUME", "NOT_TAKEN", "NOP", "CACHE")]
+    if not ops:
+        return "hollow: empty body"
+    op_set = set(ops)
+    has_branch = any(op.startswith("POP_JUMP_IF") or op == "JUMP_FORWARD" for op in op_set)
+    # 1. Pure constant return
+    if op_set.issubset({"LOAD_CONST", "LOAD_SMALL_INT", "LOAD_COMMON_CONSTANT", "RETURN_VALUE"}):
+        return "hollow: constant return"
+    # 2. Single-field getter (e.g. `return self._x`)
+    if not has_branch and ops.count("LOAD_ATTR") == 1 and op_set.issubset({"LOAD_FAST", "LOAD_FAST_BORROW", "LOAD_ATTR", "RETURN_VALUE"}):
+        return "hollow: single-field getter (triage as trivial:)"
+    # 3. Unconstrained raise-only stub (no branch, ends in RAISE_VARARGS)
+    if not has_branch and "RAISE_VARARGS" in op_set and "RETURN_VALUE" not in op_set:
+        return "hollow: unconstrained raise-only stub"
+    # 4. Pure forwarder to a single call (no branch/arithmetic/comparison/container ops)
+    call_count = ops.count("CALL") + ops.count("CALL_KW")
+    non_fwd_ops = op_set - {
+        "LOAD_FAST", "LOAD_FAST_BORROW", "LOAD_FAST_LOAD_FAST", "LOAD_FAST_BORROW_LOAD_FAST_BORROW",
+        "LOAD_GLOBAL", "LOAD_ATTR", "LOAD_CONST", "LOAD_SMALL_INT", "LOAD_COMMON_CONSTANT",
+        "PUSH_NULL", "CALL", "CALL_KW", "RETURN_VALUE",
+    }
+    if not has_branch and call_count == 1 and not non_fwd_ops:
+        return "hollow: unconstrained single-call forwarder"
+    return None
+
+
+def is_phase1_eligible(co: types.CodeType, op_by_num: dict, allow_hollow: bool = False) -> Tuple[bool, str]:
     """Check whether `co` is eligible for Phase 1 zero-token WP generation."""
     if co.co_cellvars or co.co_freevars:
         return False, "has cellvars/freevars"
@@ -94,6 +123,10 @@ def is_phase1_eligible(co: types.CodeType, op_by_num: dict) -> Tuple[bool, str]:
             return False, f"RAISE_VARARGS arg={arg}"
         if op_name == "BUILD_SLICE" and arg not in (2, 3):
             return False, f"BUILD_SLICE arg={arg}"
+    if not allow_hollow:
+        hollow = classify_hollow_shape(instrs)
+        if hollow is not None:
+            return False, hollow
     return True, "ok"
 
 
@@ -671,6 +704,20 @@ def render_path_prop(
     return "∀ " + " ".join(binders) + ",\n    " + " →\n    ".join(hyps) + " →\n    " + concl
 
 
+def validate_paths_for_review(paths: List[PathSpec]) -> Optional[str]:
+    """Reject specs that assume every effectful callee succeeds without any failure path."""
+    if not paths:
+        return "empty path list"
+    has_effect = any(
+        any(h[0].startswith(("hg", "hattr", "hsattr", "hsg", "hbin", "hcmp", "hcont", "hssub", "htb", "hneg", "hinv", "hcall")) for h in p.hyps)
+        for p in paths
+    )
+    has_err_path = any(p.kind == "err" for p in paths)
+    if has_effect and not has_err_path:
+        return "hollow: effectful callee(s) assumed to succeed with no failure path"
+    return None
+
+
 def render_wp_spec_and_proof(
     spec_name: str,
     thm_name: str,
@@ -678,7 +725,12 @@ def render_wp_spec_and_proof(
     heap_params: List[str],
     paths: List[PathSpec],
     trampoline: str = "WPDemo.trampolineCode",
+    allow_hollow: bool = False,
 ) -> str:
+    if not allow_hollow:
+        reason = validate_paths_for_review(paths)
+        if reason is not None:
+            raise ValueError(f"{spec_name}: {reason} (supply concrete domain bridge or failure paths)")
     props = [render_path_prop(code_def, heap_params, p, trampoline=trampoline) for p in paths]
     if len(props) == 1:
         spec = f"def {spec_name} : Prop :=\n  {props[0]}\n"

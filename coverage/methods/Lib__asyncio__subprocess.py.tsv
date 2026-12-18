@@ -9,7 +9,7 @@ Lib/asyncio/subprocess.py	108	111	SubprocessStreamProtocol._maybe_close_transpor
 Lib/asyncio/subprocess.py	113	115	SubprocessStreamProtocol._get_close_waiter	_get_close_waiter(self, stream)	todo		
 Lib/asyncio/subprocess.py	119	126	Process.__init__	__init__(self, transport, protocol, loop)	todo		
 Lib/asyncio/subprocess.py	128	129	Process.__repr__	__repr__(self)	todo		
-Lib/asyncio/subprocess.py	132	133	Process.returncode	returncode(self)	modelled	bytecode-wp-asyncio-subprocess-process-returncode	
+Lib/asyncio/subprocess.py	132	133	Process.returncode	returncode(self)	todo		
 Lib/asyncio/subprocess.py	135	137	Process.wait	wait(self)	todo		
 Lib/asyncio/subprocess.py	139	140	Process.send_signal	send_signal(self, signal)	todo		
 Lib/asyncio/subprocess.py	142	143	Process.terminate	terminate(self)	todo		

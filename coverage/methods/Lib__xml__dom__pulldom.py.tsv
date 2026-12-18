@@ -17,15 +17,15 @@ Lib/xml/dom/pulldom.py	170	192	PullDOM.buildDocument	buildDocument(self, uri, ta
 Lib/xml/dom/pulldom.py	194	196	PullDOM.endDocument	endDocument(self)	todo		
 Lib/xml/dom/pulldom.py	198	200	PullDOM.clear	clear(self)	todo		
 Lib/xml/dom/pulldom.py	203	204	ErrorHandler.warning	warning(self, exception)	todo		
-Lib/xml/dom/pulldom.py	205	206	ErrorHandler.error	error(self, exception)	modelled	bytecode-wp-xml-dom-pulldom-errorhandler-error	
-Lib/xml/dom/pulldom.py	207	208	ErrorHandler.fatalError	fatalError(self, exception)	modelled	bytecode-wp-xml-dom-pulldom-errorhandler-fatalerror	
+Lib/xml/dom/pulldom.py	205	206	ErrorHandler.error	error(self, exception)	todo		
+Lib/xml/dom/pulldom.py	207	208	ErrorHandler.fatalError	fatalError(self, exception)	todo		
 Lib/xml/dom/pulldom.py	213	219	DOMEventStream.__init__	__init__(self, stream, parser, bufsize)	todo		
 Lib/xml/dom/pulldom.py	221	226	DOMEventStream.reset	reset(self)	todo		
 Lib/xml/dom/pulldom.py	228	232	DOMEventStream.__next__	__next__(self)	todo		
-Lib/xml/dom/pulldom.py	234	235	DOMEventStream.__iter__	__iter__(self)	modelled	bytecode-wp-xml-dom-pulldom-domeventstream---iter--	
+Lib/xml/dom/pulldom.py	234	235	DOMEventStream.__iter__	__iter__(self)	todo		
 Lib/xml/dom/pulldom.py	237	251	DOMEventStream.expandNode	expandNode(self, node)	todo		
 Lib/xml/dom/pulldom.py	253	267	DOMEventStream.getEvent	getEvent(self)	todo		
-Lib/xml/dom/pulldom.py	269	277	DOMEventStream._slurp	_slurp(self)	modelled	bytecode-wp-xml-dom-pulldom-domeventstream--slurp	
+Lib/xml/dom/pulldom.py	269	277	DOMEventStream._slurp	_slurp(self)	todo		
 Lib/xml/dom/pulldom.py	279	285	DOMEventStream._emit	_emit(self)	todo		
 Lib/xml/dom/pulldom.py	287	292	DOMEventStream.clear	clear(self)	todo		
 Lib/xml/dom/pulldom.py	297	301	SAX2DOM.startElementNS	startElementNS(self, name, tagName, attrs)	todo		

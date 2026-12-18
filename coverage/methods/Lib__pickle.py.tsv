@@ -50,7 +50,7 @@ Lib/pickle.py	1255	1262	_Pickler.save_type	save_type(self, obj)	todo
 Lib/pickle.py	1272	1318	_Unpickler.__init__	__init__(self, file, *, fix_imports=True, encoding='ASCII', errors='strict', buffers=None)	todo		
 Lib/pickle.py	1320	1348	_Unpickler.load	load(self)	todo		
 Lib/pickle.py	1351	1355	_Unpickler.pop_mark	pop_mark(self)	modelled	pickle-load-stack-twins	
-Lib/pickle.py	1357	1358	_Unpickler.persistent_load	persistent_load(self, pid)	modelled	bytecode-wp-pickle--unpickler-persistent-load	
+Lib/pickle.py	1357	1358	_Unpickler.persistent_load	persistent_load(self, pid)	todo		
 Lib/pickle.py	1362	1366	_Unpickler.load_proto	load_proto(self)	modelled	pickle-load-const-twins	
 Lib/pickle.py	1369	1373	_Unpickler.load_frame	load_frame(self)	todo		review: pyLoadFrame mirrors the unpack and the sys.maxsize test, but FrameRead assumes n <= sys.maxsize, so the 'frame size > sys.maxsize' ValueError (:1371-1372) is assumed away and a load_frame without it satisfies the theorem.
 Lib/pickle.py	1376	1382	_Unpickler.load_persid	load_persid(self)	todo		

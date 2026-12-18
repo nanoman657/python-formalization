@@ -50,7 +50,7 @@ Lib/functools.py	1055	1075	_singledispatchmethod_get.__init__	__init__(self, unb
 Lib/functools.py	1077	1088	_singledispatchmethod_get.__repr__	__repr__(self)	modelled	corelibs-functools-sdm-name,corelibs-functools-sdm-repr-shape	
 Lib/functools.py	1090	1112	_singledispatchmethod_get.__call__	__call__(self, /, *args, **kwargs)	modelled	corelibs-functools-sdm-call,corelibs-functools-sdm-callable	
 Lib/functools.py	1114	1120	_singledispatchmethod_get.__getattr__	__getattr__(self, name)	modelled	corelibs-functools-sdm-getattr	
-Lib/functools.py	1123	1124	_singledispatchmethod_get.__wrapped__	__wrapped__(self)	modelled	bytecode-wp-functools--singledispatchmethod-get---wrapped--	
+Lib/functools.py	1123	1124	_singledispatchmethod_get.__wrapped__	__wrapped__(self)	todo		
 Lib/functools.py	1127	1128	_singledispatchmethod_get.register	register(self)	todo		review: `sdmGetRegister` is an alias of `sdmRegister`, restated as a conjunct and proved by `rfl` on a one-liner, which AGENTS.md says is not coverage.
 Lib/functools.py	1138	1142	cached_property.__init__	__init__(self, func)	modelled	corelibs-functools-cached-property-init	
 Lib/functools.py	1144	1151	cached_property.__set_name__	__set_name__(self, owner, name)	modelled	corelibs-functools-cached-property	

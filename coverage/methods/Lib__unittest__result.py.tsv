@@ -20,6 +20,6 @@ Lib/unittest/result.py	172	179	TestResult.wasSuccessful	wasSuccessful(self)	todo
 Lib/unittest/result.py	181	183	TestResult.stop	stop(self)	todo		
 Lib/unittest/result.py	185	208	TestResult._exc_info_to_string	_exc_info_to_string(self, err, test)	todo		
 Lib/unittest/result.py	210	236	TestResult._clean_tracebacks	_clean_tracebacks(self, exctype, value, tb, test)	todo		
-Lib/unittest/result.py	238	239	TestResult._is_relevant_tb_level	_is_relevant_tb_level(self, tb)	modelled	bytecode-wp-unittest-result-testresult--is-relevant-tb-level	
+Lib/unittest/result.py	238	239	TestResult._is_relevant_tb_level	_is_relevant_tb_level(self, tb)	todo		
 Lib/unittest/result.py	241	254	TestResult._remove_unittest_tb_frames	_remove_unittest_tb_frames(self, tb)	todo		
-Lib/unittest/result.py	256	259	TestResult.__repr__	__repr__(self)	modelled	bytecode-wp-unittest-result-testresult---repr--	
+Lib/unittest/result.py	256	259	TestResult.__repr__	__repr__(self)	todo		

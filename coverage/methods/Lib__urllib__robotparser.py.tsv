@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Lib/urllib/robotparser.py	30	38	RobotFileParser.__init__	__init__(self, url='')	todo		
-Lib/urllib/robotparser.py	40	47	RobotFileParser.mtime	mtime(self)	modelled	bytecode-wp-urllib-robotparser-robotfileparser-mtime	
+Lib/urllib/robotparser.py	40	47	RobotFileParser.mtime	mtime(self)	excluded		trivial: returns self.last_checked (:47), one field with no branch.
 Lib/urllib/robotparser.py	49	55	RobotFileParser.modified	modified(self)	todo		
 Lib/urllib/robotparser.py	57	60	RobotFileParser.set_url	set_url(self, url)	todo		
 Lib/urllib/robotparser.py	62	82	RobotFileParser.read	read(self)	todo		candidates:pyio-bytesio-read-after-seek

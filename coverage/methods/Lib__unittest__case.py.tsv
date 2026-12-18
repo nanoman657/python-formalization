@@ -3,10 +3,10 @@ Lib/unittest/case.py	46	51	_Outcome.__init__	__init__(self, result=None)	todo
 Lib/unittest/case.py	54	83	_Outcome.testPartExecutor	testPartExecutor(self, test_case, subTest=False)	todo		
 Lib/unittest/case.py	86	93	_addSkip	_addSkip(result, test_case, reason)	todo		
 Lib/unittest/case.py	95	100	_addError	_addError(result, test, exc_info)	todo		
-Lib/unittest/case.py	102	103	_id	_id(obj)	modelled	bytecode-wp-unittest-case--id	
+Lib/unittest/case.py	102	103	_id	_id(obj)	todo		
 Lib/unittest/case.py	106	127	_enter_context	_enter_context(cm, addcleanup)	todo		
 Lib/unittest/case.py	131	134	addModuleCleanup	addModuleCleanup(function, /, *args, **kwargs)	todo		
-Lib/unittest/case.py	136	138	enterModuleContext	enterModuleContext(cm)	modelled	bytecode-wp-unittest-case-entermodulecontext	
+Lib/unittest/case.py	136	138	enterModuleContext	enterModuleContext(cm)	todo		
 Lib/unittest/case.py	141	152	doModuleCleanups	doModuleCleanups()	todo		changed-in-3.15:
 Lib/unittest/case.py	155	173	skip	skip(reason)	todo		
 Lib/unittest/case.py	175	181	skipIf	skipIf(condition, reason)	todo		
@@ -17,7 +17,7 @@ Lib/unittest/case.py	202	203	_BaseTestCaseContext.__init__	__init__(self, test_c
 Lib/unittest/case.py	205	207	_BaseTestCaseContext._raiseFailure	_raiseFailure(self, standardMsg)	todo		
 Lib/unittest/case.py	211	219	_AssertRaisesBaseContext.__init__	__init__(self, expected, test_case, expected_regex=None)	todo		
 Lib/unittest/case.py	221	248	_AssertRaisesBaseContext.handle	handle(self, name, args, kwargs)	todo		
-Lib/unittest/case.py	257	258	_AssertRaisesContext.__enter__	__enter__(self)	modelled	bytecode-wp-unittest-case--assertraisescontext---enter--	
+Lib/unittest/case.py	257	258	_AssertRaisesContext.__enter__	__enter__(self)	todo		
 Lib/unittest/case.py	260	285	_AssertRaisesContext.__exit__	__exit__(self, exc_type, exc_value, tb)	todo		
 Lib/unittest/case.py	296	305	_AssertWarnsContext.__enter__	__enter__(self)	todo		changed-in-3.15:
 Lib/unittest/case.py	307	364	_AssertWarnsContext.__exit__	__exit__(self, exc_type, exc_value, tb)	todo		changed-in-3.15:
@@ -27,19 +27,19 @@ Lib/unittest/case.py	436	440	TestCase.__init_subclass__	__init_subclass__(cls, *
 Lib/unittest/case.py	442	472	TestCase.__init__	__init__(self, methodName='runTest')	todo		
 Lib/unittest/case.py	474	487	TestCase.addTypeEqualityFunc	addTypeEqualityFunc(self, typeobj, function)	todo		
 Lib/unittest/case.py	489	495	TestCase.addCleanup	addCleanup(self, function, /, *args, **kwargs)	todo		
-Lib/unittest/case.py	497	503	TestCase.enterContext	enterContext(self, cm)	modelled	bytecode-wp-unittest-case-testcase-entercontext	
+Lib/unittest/case.py	497	503	TestCase.enterContext	enterContext(self, cm)	todo		
 Lib/unittest/case.py	506	509	TestCase.addClassCleanup	addClassCleanup(cls, function, /, *args, **kwargs)	todo		
-Lib/unittest/case.py	512	514	TestCase.enterClassContext	enterClassContext(cls, cm)	modelled	bytecode-wp-unittest-case-testcase-enterclasscontext	
+Lib/unittest/case.py	512	514	TestCase.enterClassContext	enterClassContext(cls, cm)	todo		
 Lib/unittest/case.py	516	518	TestCase.setUp	setUp(self)	todo		
 Lib/unittest/case.py	520	522	TestCase.tearDown	tearDown(self)	todo		
 Lib/unittest/case.py	525	526	TestCase.setUpClass	setUpClass(cls)	todo		
 Lib/unittest/case.py	529	530	TestCase.tearDownClass	tearDownClass(cls)	todo		
-Lib/unittest/case.py	532	533	TestCase.countTestCases	countTestCases(self)	modelled	bytecode-wp-unittest-case-testcase-counttestcases	
-Lib/unittest/case.py	535	536	TestCase.defaultTestResult	defaultTestResult(self)	modelled	bytecode-wp-unittest-case-testcase-defaulttestresult	
+Lib/unittest/case.py	532	533	TestCase.countTestCases	countTestCases(self)	todo		
+Lib/unittest/case.py	535	536	TestCase.defaultTestResult	defaultTestResult(self)	todo		
 Lib/unittest/case.py	538	546	TestCase.shortDescription	shortDescription(self)	todo		
 Lib/unittest/case.py	549	550	TestCase.id	id(self)	todo		
 Lib/unittest/case.py	552	556	TestCase.__eq__	__eq__(self, other)	todo		
-Lib/unittest/case.py	558	559	TestCase.__hash__	__hash__(self)	modelled	bytecode-wp-unittest-case-testcase---hash--	
+Lib/unittest/case.py	558	559	TestCase.__hash__	__hash__(self)	todo		
 Lib/unittest/case.py	561	562	TestCase.__str__	__str__(self)	todo		
 Lib/unittest/case.py	564	566	TestCase.__repr__	__repr__(self)	todo		
 Lib/unittest/case.py	569	597	TestCase.subTest	subTest(self, msg=_subtest_msg_sentinel, **params)	todo		
@@ -55,8 +55,8 @@ Lib/unittest/case.py	721	732	TestCase.doCleanups	doCleanups(self)	todo
 Lib/unittest/case.py	735	744	TestCase.doClassCleanups	doClassCleanups(cls)	todo		
 Lib/unittest/case.py	746	747	TestCase.__call__	__call__(self, *args, **kwds)	todo		
 Lib/unittest/case.py	749	764	TestCase.debug	debug(self)	todo		
-Lib/unittest/case.py	766	768	TestCase.skipTest	skipTest(self, reason)	modelled	bytecode-wp-unittest-case-testcase-skiptest	
-Lib/unittest/case.py	770	772	TestCase.fail	fail(self, msg=None)	modelled	bytecode-wp-unittest-case-testcase-fail	
+Lib/unittest/case.py	766	768	TestCase.skipTest	skipTest(self, reason)	todo		
+Lib/unittest/case.py	770	772	TestCase.fail	fail(self, msg=None)	todo		
 Lib/unittest/case.py	774	778	TestCase.assertFalse	assertFalse(self, expr, msg=None)	todo		
 Lib/unittest/case.py	780	784	TestCase.assertTrue	assertTrue(self, expr, msg=None)	todo		
 Lib/unittest/case.py	786	805	TestCase._formatMessage	_formatMessage(self, msg, standardMsg)	todo		
@@ -108,15 +108,15 @@ Lib/unittest/case.py	1570	1575	FunctionTestCase.__init__	__init__(self, testFunc
 Lib/unittest/case.py	1577	1579	FunctionTestCase.setUp	setUp(self)	todo		
 Lib/unittest/case.py	1581	1583	FunctionTestCase.tearDown	tearDown(self)	todo		
 Lib/unittest/case.py	1585	1586	FunctionTestCase.runTest	runTest(self)	todo		
-Lib/unittest/case.py	1588	1589	FunctionTestCase.id	id(self)	modelled	bytecode-wp-unittest-case-functiontestcase-id	
+Lib/unittest/case.py	1588	1589	FunctionTestCase.id	id(self)	todo		
 Lib/unittest/case.py	1591	1598	FunctionTestCase.__eq__	__eq__(self, other)	todo		
-Lib/unittest/case.py	1600	1602	FunctionTestCase.__hash__	__hash__(self)	modelled	bytecode-wp-unittest-case-functiontestcase---hash--	
+Lib/unittest/case.py	1600	1602	FunctionTestCase.__hash__	__hash__(self)	todo		
 Lib/unittest/case.py	1604	1606	FunctionTestCase.__str__	__str__(self)	todo		
 Lib/unittest/case.py	1608	1610	FunctionTestCase.__repr__	__repr__(self)	todo		
 Lib/unittest/case.py	1612	1616	FunctionTestCase.shortDescription	shortDescription(self)	todo		
 Lib/unittest/case.py	1621	1626	_SubTest.__init__	__init__(self, test_case, message, params)	todo		
-Lib/unittest/case.py	1628	1629	_SubTest.runTest	runTest(self)	modelled	bytecode-wp-unittest-case--subtest-runtest	
+Lib/unittest/case.py	1628	1629	_SubTest.runTest	runTest(self)	todo		
 Lib/unittest/case.py	1631	1640	_SubTest._subDescription	_subDescription(self)	todo		
-Lib/unittest/case.py	1642	1643	_SubTest.id	id(self)	modelled	bytecode-wp-unittest-case--subtest-id	
-Lib/unittest/case.py	1645	1649	_SubTest.shortDescription	shortDescription(self)	modelled	bytecode-wp-unittest-case--subtest-shortdescription	
-Lib/unittest/case.py	1651	1652	_SubTest.__str__	__str__(self)	modelled	bytecode-wp-unittest-case--subtest---str--	
+Lib/unittest/case.py	1642	1643	_SubTest.id	id(self)	todo		
+Lib/unittest/case.py	1645	1649	_SubTest.shortDescription	shortDescription(self)	todo		
+Lib/unittest/case.py	1651	1652	_SubTest.__str__	__str__(self)	todo		

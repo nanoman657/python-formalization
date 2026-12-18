@@ -39,6 +39,6 @@ Lib/asyncio/locks.py	558	567	Barrier._wait	_wait(self)	todo
 Lib/asyncio/locks.py	569	575	Barrier._exit	_exit(self)	todo		
 Lib/asyncio/locks.py	577	590	Barrier.reset	reset(self)	todo		
 Lib/asyncio/locks.py	592	600	Barrier.abort	abort(self)	todo		
-Lib/asyncio/locks.py	603	605	Barrier.parties	parties(self)	modelled	bytecode-wp-asyncio-locks-barrier-parties	
+Lib/asyncio/locks.py	603	605	Barrier.parties	parties(self)	excluded		trivial: returns self._parties (:605), one field with no branch.
 Lib/asyncio/locks.py	608	612	Barrier.n_waiting	n_waiting(self)	todo		
-Lib/asyncio/locks.py	615	617	Barrier.broken	broken(self)	modelled	bytecode-wp-asyncio-locks-barrier-broken	
+Lib/asyncio/locks.py	615	617	Barrier.broken	broken(self)	todo		

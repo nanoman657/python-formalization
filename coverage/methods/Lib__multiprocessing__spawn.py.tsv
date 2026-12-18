@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Lib/multiprocessing/spawn.py	36	43	set_executable	set_executable(exe)	todo		
-Lib/multiprocessing/spawn.py	45	46	get_executable	get_executable()	modelled	bytecode-wp-multiprocessing-spawn-get-executable	
+Lib/multiprocessing/spawn.py	45	46	get_executable	get_executable()	todo		
 Lib/multiprocessing/spawn.py	57	64	is_forking	is_forking(argv)	todo		
 Lib/multiprocessing/spawn.py	67	80	freeze_support	freeze_support()	todo		
 Lib/multiprocessing/spawn.py	83	95	get_command_line	get_command_line(**kwds)	todo		

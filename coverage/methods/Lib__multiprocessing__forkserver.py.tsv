@@ -3,7 +3,7 @@ Lib/multiprocessing/forkserver.py	37	45	ForkServer.__init__	__init__(self)	todo	
 Lib/multiprocessing/forkserver.py	47	50	ForkServer._stop	_stop(self)	todo		
 Lib/multiprocessing/forkserver.py	52	66	ForkServer._stop_unlocked	_stop_unlocked(self)	todo		
 Lib/multiprocessing/forkserver.py	68	83	ForkServer.set_forkserver_preload	set_forkserver_preload(self, modules_names, *, on_error='ignore')	todo		changed-in-3.15:
-Lib/multiprocessing/forkserver.py	85	91	ForkServer.get_inherited_fds	get_inherited_fds(self)	modelled	bytecode-wp-multiprocessing-forkserver-forkserver-get-inherited-fds	
+Lib/multiprocessing/forkserver.py	85	91	ForkServer.get_inherited_fds	get_inherited_fds(self)	excluded		trivial: returns self._inherited_fds (:91), one field with no branch.
 Lib/multiprocessing/forkserver.py	93	141	ForkServer.connect_to_new_process	connect_to_new_process(self, fds)	todo		changed-in-3.15:
 Lib/multiprocessing/forkserver.py	143	226	ForkServer.ensure_running	ensure_running(self)	todo		changed-in-3.15:
 Lib/multiprocessing/forkserver.py	232	244	_handle_import_error	_handle_import_error(on_error, modinfo, exc, *, warn_stacklevel)	todo		changed-in-3.15: new function

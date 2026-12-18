@@ -1,11 +1,11 @@
 file	line	endline	name	signature	status	entry	note
 Lib/subprocess.py	139	143	CalledProcessError.__init__	__init__(self, returncode, cmd, output=None, stderr=None)	todo		
 Lib/subprocess.py	145	155	CalledProcessError.__str__	__str__(self)	todo		changed-in-3.15:
-Lib/subprocess.py	158	160	CalledProcessError.stdout	stdout(self)	todo		
+Lib/subprocess.py	158	160	CalledProcessError.stdout	stdout(self)	excluded		trivial: returns self.output (:160), one field with no branch.
 Lib/subprocess.py	163	166	CalledProcessError.stdout	stdout(self, value)	todo		
 Lib/subprocess.py	176	180	TimeoutExpired.__init__	__init__(self, cmd, timeout, output=None, stderr=None)	todo		
 Lib/subprocess.py	182	184	TimeoutExpired.__str__	__str__(self)	todo		
-Lib/subprocess.py	187	188	TimeoutExpired.stdout	stdout(self)	todo		
+Lib/subprocess.py	187	188	TimeoutExpired.stdout	stdout(self)	excluded		trivial: returns self.output (:188), one field with no branch.
 Lib/subprocess.py	191	194	TimeoutExpired.stdout	stdout(self, value)	todo		
 Lib/subprocess.py	199	206	STARTUPINFO.__init__	__init__(self, *, dwFlags=0, hStdInput=None, hStdOutput=None, hStdError=None, wShowWindow=0, lpAttributeList=None)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/subprocess.py; never defined on the Linux build this project models
 Lib/subprocess.py	208	218	STARTUPINFO.copy	copy(self)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/subprocess.py; never defined on the Linux build this project models
@@ -37,16 +37,16 @@ Lib/subprocess.py	867	882	_can_use_pidfd_open	_can_use_pidfd_open()	todo		change
 Lib/subprocess.py	885	914	_can_use_kqueue	_can_use_kqueue()	todo		changed-in-3.15: new function
 Lib/subprocess.py	991	1249	Popen.__init__	__init__(self, args, bufsize=-1, executable=None, stdin=None, stdout=None, stderr=None, preexec_fn=None, close_fds=True, shell=False, cwd=None, env=None, universal_newlines=None, startupinfo=None, creationflags=0, restore_signals=True, start_new_session=False, pass_fds=(), *, user=None, group=None, extra_groups=None, encoding=None, errors=None, text=None, umask=-1, pipesize=-1, process_group=None)	todo		
 Lib/subprocess.py	1251	1258	Popen.__repr__	__repr__(self)	todo		
-Lib/subprocess.py	1263	1266	Popen.universal_newlines	universal_newlines(self)	todo		
+Lib/subprocess.py	1263	1266	Popen.universal_newlines	universal_newlines(self)	excluded		trivial: returns self.text_mode (:1266), one field with no branch.
 Lib/subprocess.py	1269	1270	Popen.universal_newlines	universal_newlines(self, universal_newlines)	todo		
 Lib/subprocess.py	1272	1274	Popen._translate_newlines	_translate_newlines(self, data, encoding, errors)	todo		changed-in-3.15:
-Lib/subprocess.py	1276	1277	Popen.__enter__	__enter__(self)	modelled	bytecode-wp-subprocess-popen---enter--	
+Lib/subprocess.py	1276	1277	Popen.__enter__	__enter__(self)	todo		
 Lib/subprocess.py	1279	1304	Popen.__exit__	__exit__(self, exc_type, value, traceback)	todo		
 Lib/subprocess.py	1306	1319	Popen.__del__	__del__(self, _maxsize=sys.maxsize, _warn=warnings.warn)	todo		
 Lib/subprocess.py	1321	1324	Popen._get_devnull	_get_devnull(self)	todo		
 Lib/subprocess.py	1326	1349	Popen._stdin_write	_stdin_write(self, input)	todo		
 Lib/subprocess.py	1351	1419	Popen.communicate	communicate(self, input=None, timeout=None)	todo		changed-in-3.15:
-Lib/subprocess.py	1422	1425	Popen.poll	poll(self)	modelled	bytecode-wp-subprocess-popen-poll	
+Lib/subprocess.py	1422	1425	Popen.poll	poll(self)	todo		
 Lib/subprocess.py	1428	1437	Popen._check_timeout	_check_timeout(self, endtime, orig_timeout, stdout_seq, stderr_seq, skip_check_and_raise=False)	todo		
 Lib/subprocess.py	1440	1461	Popen.wait	wait(self, timeout=None)	todo		changed-in-3.15:
 Lib/subprocess.py	1463	1490	Popen._close_pipe_fds	_close_pipe_fds(self, p2cread, p2cwrite, c2pread, c2pwrite, errread, errwrite)	todo		

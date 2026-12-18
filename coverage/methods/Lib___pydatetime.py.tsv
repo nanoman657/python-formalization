@@ -28,7 +28,7 @@ Lib/_pydatetime.py	615	632	_divide_and_round	_divide_and_round(a, b)	modelled	da
 Lib/_pydatetime.py	657	768	timedelta.__new__	__new__(cls, days=0, seconds=0, microseconds=0, milliseconds=0, minutes=0, hours=0, weeks=0)	todo		review: deltaNumPy mirrors :657-768 with correct citations, and TimedeltaTypeLoop, TimedeltaNumPyInt and TimedeltaIntegralFloatTwins now pin the type loop, every int input and integral-valued floats below 2**31, but every fractional step of the float branches (dayfrac * 86400. and its modf at :694, secondsfrac += daysecondsfrac at :712, usdouble at :728, round(microseconds + usdouble) at :733) sees only zeros there, and the one fractional statement is the single-input refutation/example at hours=10000000.1 (days an int), so a deltaNumPy that drops daysecondsfrac or truncates every fraction passes (timedelta(days=0.5) would be 0).
 Lib/_pydatetime.py	770	782	timedelta.__repr__	__repr__(self)	modelled	datetime-timedelta-repr-cls,datetime-timedelta-repr-twins,datetime-timedelta-str-repr	
 Lib/_pydatetime.py	784	794	timedelta.__str__	__str__(self)	modelled	datetime-timedelta-str-repr	
-Lib/_pydatetime.py	796	799	timedelta.total_seconds	total_seconds(self)	modelled	bytecode-wp-_pydatetime-timedelta-total-seconds	
+Lib/_pydatetime.py	796	799	timedelta.total_seconds	total_seconds(self)	todo		
 Lib/_pydatetime.py	803	805	timedelta.days	days(self)	excluded		trivial: the property body is `return self._days`, one field and no branch (_pydatetime.py:803-805)
 Lib/_pydatetime.py	808	810	timedelta.seconds	seconds(self)	excluded		trivial: the property body is `return self._seconds`, one field and no branch (_pydatetime.py:808-810)
 Lib/_pydatetime.py	813	815	timedelta.microseconds	microseconds(self)	excluded		trivial: the property body is `return self._microseconds`, one field and no branch (_pydatetime.py:813-815)
@@ -63,7 +63,7 @@ Lib/_pydatetime.py	1078	1082	date.fromisocalendar	fromisocalendar(cls, year, wee
 Lib/_pydatetime.py	1085	1092	date.strptime	strptime(cls, date_string, format)	modelled	datetime-date-strptime,datetime-date-strptime-cls,datetime-strptime-wrappers	after review da1929da: DateStrptime states date(*time.strptime(s, f)[0:3]) through dateCallPy and the second-60 case with a witness
 Lib/_pydatetime.py	1096	1107	date.__repr__	__repr__(self)	modelled	datetime-date-repr,datetime-date-repr-twins	
 Lib/_pydatetime.py	1114	1120	date.ctime	ctime(self)	modelled	datetime-ctime	
-Lib/_pydatetime.py	1122	1130	date.strftime	strftime(self, format)	modelled	bytecode-wp-_pydatetime-date-strftime	
+Lib/_pydatetime.py	1122	1130	date.strftime	strftime(self, format)	todo		
 Lib/_pydatetime.py	1132	1137	date.__format__	__format__(self, fmt)	modelled	datetime-date-format,datetime-format-via-strftime	
 Lib/_pydatetime.py	1139	1148	date.isoformat	isoformat(self)	modelled	datetime-date-isoformat-roundtrip,datetime-date-isoformat-text	
 Lib/_pydatetime.py	1154	1156	date.year	year(self)	excluded		trivial: the property body is `return self._year`, one field and no branch (_pydatetime.py:1154-1156)
@@ -96,7 +96,7 @@ Lib/_pydatetime.py	1381	1382	IsoCalendarDate.__new__	__new__(cls, year, week, we
 Lib/_pydatetime.py	1385	1386	IsoCalendarDate.year	year(self)	excluded		trivial: the property body is `return self[0]`, one item of the tuple itself and no branch (_pydatetime.py:1385-1386)
 Lib/_pydatetime.py	1389	1390	IsoCalendarDate.week	week(self)	excluded		trivial: the property body is `return self[1]`, one item of the tuple itself and no branch (_pydatetime.py:1389-1390)
 Lib/_pydatetime.py	1393	1394	IsoCalendarDate.weekday	weekday(self)	excluded		trivial: the property body is `return self[2]`, one item of the tuple itself and no branch (_pydatetime.py:1393-1394)
-Lib/_pydatetime.py	1396	1399	IsoCalendarDate.__reduce__	__reduce__(self)	modelled	bytecode-wp-_pydatetime-isocalendardate---reduce--	
+Lib/_pydatetime.py	1396	1399	IsoCalendarDate.__reduce__	__reduce__(self)	todo		
 Lib/_pydatetime.py	1401	1403	IsoCalendarDate.__repr__	__repr__(self)	modelled	datetime-isocalendardate	
 Lib/_pydatetime.py	1436	1473	time.__new__	__new__(cls, hour=0, minute=0, second=0, microsecond=0, tzinfo=None, *, fold=0)	modelled	datetime-check-time-fields-index,datetime-time-ctor,datetime-time-ctor-fold-twins,datetime-time-fold-arg,datetime-time-fold-twins,datetime-time-new-pickle,datetime-time-new-str-state,datetime-time-pickle-ctor-twins,datetime-time-reduce-roundtrip	after review 0506b7c0: the field-path entries restored; the str pickle state on its success path (encode latin1, :1449-1451) is TimeNewStrState
 Lib/_pydatetime.py	1477	1484	time.strptime	strptime(cls, date_string, format)	modelled	datetime-time-strptime-cls,datetime-strptime-time-datetime,datetime-strptime-offset-range,datetime-strptime-class-impl,datetime-strptime-wrappers	
@@ -174,7 +174,7 @@ Lib/_pydatetime.py	2432	2433	datetime.__reduce_ex__	__reduce_ex__(self, protocol
 Lib/_pydatetime.py	2435	2436	datetime.__reduce__	__reduce__(self)	modelled	datetime-datetime-pickle,datetime-datetime-reduce-roundtrip,datetime-reduce-dispatch-twins,datetime-reduce-dispatch-inherited	after review 50b4b958: dtReducePy is __reduce_ex__(2); DatetimeReduceRoundtrip shows the fold is dropped in both twins
 Lib/_pydatetime.py	2444	2452	_isoweek1monday	_isoweek1monday(year)	modelled	datetime-fromisocalendar-exact,datetime-isocalendar-roundtrip	
 Lib/_pydatetime.py	2462	2475	timezone.__new__	__new__(cls, offset, name=_Omitted)	modelled	datetime-timezone-new,datetime-timezone-new-arg,datetime-timezone-new-arg-exact,datetime-timezone-range	after review 50b4b958: the isinstance(offset, timedelta) TypeError is checked first in both twins (TimezoneNewArgExact)
-Lib/_pydatetime.py	2477	2478	timezone.__init_subclass__	__init_subclass__(cls)	modelled	bytecode-wp-_pydatetime-timezone---init-subclass--	
+Lib/_pydatetime.py	2477	2478	timezone.__init_subclass__	__init_subclass__(cls)	todo		
 Lib/_pydatetime.py	2481	2485	timezone._create	_create(cls, offset, name=None)	modelled	datetime-timezone-new	
 Lib/_pydatetime.py	2487	2491	timezone.__getinitargs__	__getinitargs__(self)	modelled	datetime-timezone-getinitargs	after review 50b4b958: the one-tuple for a missing name is modelled; TimezoneGetinitargs proves the twins equal and timezone(*args) rebuilds offset and name
 Lib/_pydatetime.py	2493	2496	timezone.__eq__	__eq__(self, other)	modelled	datetime-timezone-methods	

@@ -37,13 +37,13 @@ Lib/xml/sax/saxutils.py	286	287	XMLFilterBase.processingInstruction	processingIn
 Lib/xml/sax/saxutils.py	289	290	XMLFilterBase.skippedEntity	skippedEntity(self, name)	todo		
 Lib/xml/sax/saxutils.py	294	295	XMLFilterBase.notationDecl	notationDecl(self, name, publicId, systemId)	todo		
 Lib/xml/sax/saxutils.py	297	298	XMLFilterBase.unparsedEntityDecl	unparsedEntityDecl(self, name, publicId, systemId, ndata)	todo		
-Lib/xml/sax/saxutils.py	302	303	XMLFilterBase.resolveEntity	resolveEntity(self, publicId, systemId)	modelled	bytecode-wp-xml-sax-saxutils-xmlfilterbase-resolveentity	
+Lib/xml/sax/saxutils.py	302	303	XMLFilterBase.resolveEntity	resolveEntity(self, publicId, systemId)	todo		
 Lib/xml/sax/saxutils.py	307	312	XMLFilterBase.parse	parse(self, source)	todo		
 Lib/xml/sax/saxutils.py	314	315	XMLFilterBase.setLocale	setLocale(self, locale)	todo		
-Lib/xml/sax/saxutils.py	317	318	XMLFilterBase.getFeature	getFeature(self, name)	modelled	bytecode-wp-xml-sax-saxutils-xmlfilterbase-getfeature	
+Lib/xml/sax/saxutils.py	317	318	XMLFilterBase.getFeature	getFeature(self, name)	todo		
 Lib/xml/sax/saxutils.py	320	321	XMLFilterBase.setFeature	setFeature(self, name, state)	todo		
-Lib/xml/sax/saxutils.py	323	324	XMLFilterBase.getProperty	getProperty(self, name)	modelled	bytecode-wp-xml-sax-saxutils-xmlfilterbase-getproperty	
+Lib/xml/sax/saxutils.py	323	324	XMLFilterBase.getProperty	getProperty(self, name)	todo		
 Lib/xml/sax/saxutils.py	326	327	XMLFilterBase.setProperty	setProperty(self, name, value)	todo		
-Lib/xml/sax/saxutils.py	331	332	XMLFilterBase.getParent	getParent(self)	modelled	bytecode-wp-xml-sax-saxutils-xmlfilterbase-getparent	
+Lib/xml/sax/saxutils.py	331	332	XMLFilterBase.getParent	getParent(self)	excluded		trivial: returns self._parent (:332), one field with no branch.
 Lib/xml/sax/saxutils.py	334	335	XMLFilterBase.setParent	setParent(self, parent)	todo		
 Lib/xml/sax/saxutils.py	339	370	prepare_input_source	prepare_input_source(source, base='')	todo		

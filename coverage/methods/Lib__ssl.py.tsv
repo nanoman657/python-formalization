@@ -40,29 +40,29 @@ Lib/ssl.py	844	846	SSLObject.context	context(self)	todo
 Lib/ssl.py	849	850	SSLObject.context	context(self, ctx)	todo		
 Lib/ssl.py	853	855	SSLObject.session	session(self)	todo		
 Lib/ssl.py	858	859	SSLObject.session	session(self, session)	todo		
-Lib/ssl.py	862	864	SSLObject.session_reused	session_reused(self)	modelled	bytecode-wp-ssl-sslobject-session-reused	
-Lib/ssl.py	867	869	SSLObject.server_side	server_side(self)	modelled	bytecode-wp-ssl-sslobject-server-side	
-Lib/ssl.py	872	875	SSLObject.server_hostname	server_hostname(self)	modelled	bytecode-wp-ssl-sslobject-server-hostname	
+Lib/ssl.py	862	864	SSLObject.session_reused	session_reused(self)	todo		
+Lib/ssl.py	867	869	SSLObject.server_side	server_side(self)	todo		
+Lib/ssl.py	872	875	SSLObject.server_hostname	server_hostname(self)	todo		
 Lib/ssl.py	877	887	SSLObject.read	read(self, len=1024, buffer=None)	todo		candidates:pyio-bytesio-read-after-seek
-Lib/ssl.py	889	895	SSLObject.write	write(self, data)	modelled	bytecode-wp-ssl-sslobject-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
-Lib/ssl.py	897	904	SSLObject.getpeercert	getpeercert(self, binary_form=False)	modelled	bytecode-wp-ssl-sslobject-getpeercert	
+Lib/ssl.py	889	895	SSLObject.write	write(self, data)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
+Lib/ssl.py	897	904	SSLObject.getpeercert	getpeercert(self, binary_form=False)	todo		
 Lib/ssl.py	906	918	SSLObject.get_verified_chain	get_verified_chain(self)	todo		
 Lib/ssl.py	920	929	SSLObject.get_unverified_chain	get_unverified_chain(self)	todo		
 Lib/ssl.py	931	939	SSLObject.selected_npn_protocol	selected_npn_protocol(self)	todo		
-Lib/ssl.py	941	945	SSLObject.selected_alpn_protocol	selected_alpn_protocol(self)	modelled	bytecode-wp-ssl-sslobject-selected-alpn-protocol	
-Lib/ssl.py	947	950	SSLObject.cipher	cipher(self)	modelled	bytecode-wp-ssl-sslobject-cipher	
+Lib/ssl.py	941	945	SSLObject.selected_alpn_protocol	selected_alpn_protocol(self)	todo		
+Lib/ssl.py	947	950	SSLObject.cipher	cipher(self)	todo		
 Lib/ssl.py	952	954	SSLObject.group	group(self)	todo		changed-in-3.15: new function
 Lib/ssl.py	956	958	SSLObject.client_sigalg	client_sigalg(self)	todo		changed-in-3.15: new function
 Lib/ssl.py	960	962	SSLObject.server_sigalg	server_sigalg(self)	todo		changed-in-3.15: new function
-Lib/ssl.py	964	968	SSLObject.shared_ciphers	shared_ciphers(self)	modelled	bytecode-wp-ssl-sslobject-shared-ciphers	
-Lib/ssl.py	970	973	SSLObject.compression	compression(self)	modelled	bytecode-wp-ssl-sslobject-compression	
-Lib/ssl.py	975	977	SSLObject.pending	pending(self)	modelled	bytecode-wp-ssl-sslobject-pending	
+Lib/ssl.py	964	968	SSLObject.shared_ciphers	shared_ciphers(self)	todo		
+Lib/ssl.py	970	973	SSLObject.compression	compression(self)	todo		
+Lib/ssl.py	975	977	SSLObject.pending	pending(self)	todo		
 Lib/ssl.py	979	981	SSLObject.do_handshake	do_handshake(self)	todo		
-Lib/ssl.py	983	985	SSLObject.unwrap	unwrap(self)	modelled	bytecode-wp-ssl-sslobject-unwrap	
-Lib/ssl.py	987	991	SSLObject.get_channel_binding	get_channel_binding(self, cb_type='tls-unique')	modelled	bytecode-wp-ssl-sslobject-get-channel-binding	
-Lib/ssl.py	993	996	SSLObject.version	version(self)	modelled	bytecode-wp-ssl-sslobject-version	
-Lib/ssl.py	998	999	SSLObject.verify_client_post_handshake	verify_client_post_handshake(self)	modelled	bytecode-wp-ssl-sslobject-verify-client-post-handshake	
-Lib/ssl.py	1002	1005	_sslcopydoc	_sslcopydoc(func)	modelled	bytecode-wp-ssl--sslcopydoc	
+Lib/ssl.py	983	985	SSLObject.unwrap	unwrap(self)	todo		
+Lib/ssl.py	987	991	SSLObject.get_channel_binding	get_channel_binding(self, cb_type='tls-unique')	todo		
+Lib/ssl.py	993	996	SSLObject.version	version(self)	todo		
+Lib/ssl.py	998	999	SSLObject.verify_client_post_handshake	verify_client_post_handshake(self)	todo		
+Lib/ssl.py	1002	1005	_sslcopydoc	_sslcopydoc(func)	todo		
 Lib/ssl.py	1017	1022	SSLSocket.__init__	__init__(self, *args, **kwargs)	todo		
 Lib/ssl.py	1025	1110	SSLSocket._create	_create(cls, sock, server_side=False, do_handshake_on_connect=True, suppress_ragged_eofs=True, server_hostname=None, context=None, session=None)	todo		changed-in-3.15:
 Lib/ssl.py	1114	1115	SSLSocket.context	context(self)	todo		
@@ -70,12 +70,12 @@ Lib/ssl.py	1118	1120	SSLSocket.context	context(self, ctx)	todo
 Lib/ssl.py	1124	1126	SSLSocket.session	session(self)	todo		
 Lib/ssl.py	1129	1132	SSLSocket.session	session(self, session)	todo		
 Lib/ssl.py	1136	1138	SSLSocket.session_reused	session_reused(self)	todo		
-Lib/ssl.py	1140	1142	SSLSocket.dup	dup(self)	modelled	bytecode-wp-ssl-sslsocket-dup	
+Lib/ssl.py	1140	1142	SSLSocket.dup	dup(self)	todo		
 Lib/ssl.py	1144	1146	SSLSocket._checkClosed	_checkClosed(self, msg=None)	todo		
 Lib/ssl.py	1148	1154	SSLSocket._check_connected	_check_connected(self)	todo		
 Lib/ssl.py	1156	1175	SSLSocket.read	read(self, len=1024, buffer=None)	todo		candidates:pyio-bytesio-read-after-seek
 Lib/ssl.py	1177	1184	SSLSocket.write	write(self, data)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
-Lib/ssl.py	1187	1190	SSLSocket.getpeercert	getpeercert(self, binary_form=False)	modelled	bytecode-wp-ssl-sslsocket-getpeercert	
+Lib/ssl.py	1187	1190	SSLSocket.getpeercert	getpeercert(self, binary_form=False)	todo		
 Lib/ssl.py	1193	1199	SSLSocket.get_verified_chain	get_verified_chain(self)	todo		
 Lib/ssl.py	1202	1208	SSLSocket.get_unverified_chain	get_unverified_chain(self)	todo		
 Lib/ssl.py	1211	1218	SSLSocket.selected_npn_protocol	selected_npn_protocol(self)	todo		
@@ -88,15 +88,15 @@ Lib/ssl.py	1261	1266	SSLSocket.shared_ciphers	shared_ciphers(self)	todo
 Lib/ssl.py	1269	1274	SSLSocket.compression	compression(self)	todo		
 Lib/ssl.py	1276	1285	SSLSocket.send	send(self, data, flags=0)	todo		
 Lib/ssl.py	1287	1295	SSLSocket.sendto	sendto(self, data, flags_or_addr, addr=None)	todo		
-Lib/ssl.py	1297	1301	SSLSocket.sendmsg	sendmsg(self, *args, **kwargs)	modelled	bytecode-wp-ssl-sslsocket-sendmsg	
+Lib/ssl.py	1297	1301	SSLSocket.sendmsg	sendmsg(self, *args, **kwargs)	todo		
 Lib/ssl.py	1303	1317	SSLSocket.sendall	sendall(self, data, flags=0)	todo		
 Lib/ssl.py	1319	1338	SSLSocket.sendfile	sendfile(self, file, offset=0, count=None)	todo		changed-in-3.15:
 Lib/ssl.py	1340	1349	SSLSocket.recv	recv(self, buflen=1024, flags=0)	todo		
 Lib/ssl.py	1351	1368	SSLSocket.recv_into	recv_into(self, buffer, nbytes=None, flags=0)	todo		
 Lib/ssl.py	1370	1376	SSLSocket.recvfrom	recvfrom(self, buflen=1024, flags=0)	todo		
 Lib/ssl.py	1378	1384	SSLSocket.recvfrom_into	recvfrom_into(self, buffer, nbytes=None, flags=0)	todo		
-Lib/ssl.py	1386	1388	SSLSocket.recvmsg	recvmsg(self, *args, **kwargs)	modelled	bytecode-wp-ssl-sslsocket-recvmsg	
-Lib/ssl.py	1390	1392	SSLSocket.recvmsg_into	recvmsg_into(self, *args, **kwargs)	modelled	bytecode-wp-ssl-sslsocket-recvmsg-into	
+Lib/ssl.py	1386	1388	SSLSocket.recvmsg	recvmsg(self, *args, **kwargs)	todo		
+Lib/ssl.py	1390	1392	SSLSocket.recvmsg_into	recvmsg_into(self, *args, **kwargs)	todo		
 Lib/ssl.py	1395	1400	SSLSocket.pending	pending(self)	todo		
 Lib/ssl.py	1402	1405	SSLSocket.shutdown	shutdown(self, how)	todo		
 Lib/ssl.py	1408	1414	SSLSocket.unwrap	unwrap(self)	todo		
@@ -113,4 +113,4 @@ Lib/ssl.py	1512	1540	cert_time_to_seconds	cert_time_to_seconds(cert_time)	todo
 Lib/ssl.py	1545	1550	DER_cert_to_PEM_cert	DER_cert_to_PEM_cert(der_cert_bytes)	todo		changed-in-3.15:
 Lib/ssl.py	1552	1563	PEM_cert_to_DER_cert	PEM_cert_to_DER_cert(pem_cert_string)	todo		
 Lib/ssl.py	1565	1585	get_server_certificate	get_server_certificate(addr, ssl_version=PROTOCOL_TLS_CLIENT, ca_certs=None, timeout=_GLOBAL_DEFAULT_TIMEOUT)	todo		
-Lib/ssl.py	1587	1588	get_protocol_name	get_protocol_name(protocol_code)	modelled	bytecode-wp-ssl-get-protocol-name	
+Lib/ssl.py	1587	1588	get_protocol_name	get_protocol_name(protocol_code)	todo		

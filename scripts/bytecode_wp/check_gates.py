@@ -221,6 +221,41 @@ def run_replay_diff(repo: str, traces: str) -> tuple[bool, str]:
     return proc.returncode == 0, (proc.stdout + proc.stderr).strip()
 
 
+def check_property_quality(repo: str) -> tuple[int, list[str]]:
+    """Reject hollow auto-generated `bytecode-wp-*` statements that only claim bytecode execution."""
+    lean_dir = os.path.join(repo, "lean")
+    env = os.environ.copy()
+    elan_bin = os.path.expanduser("~/.elan/bin")
+    env["PATH"] = f"{elan_bin}:{env.get('PATH', '')}"
+    script = """import PyLean.BytecodeWP
+#eval show IO Unit from do
+  for e in PyLean.BytecodeWP.entries do
+    if e.id.startsWith "bytecode-wp-" then
+      IO.println s!"{e.id}\\t{e.statement}"
+"""
+    proc = subprocess.run(
+        ["lake", "env", "lean", "--stdin"],
+        cwd=lean_dir,
+        env=env,
+        input=script,
+        text=True,
+        capture_output=True,
+    )
+    if proc.returncode != 0:
+        return 0, [f"failed to inspect statements: {proc.stderr.strip()}"]
+    checked = 0
+    hits = []
+    hollow_pat = re.compile(r"executes its CPython 3\.15\.2 bytecode \(1 certified WP path\(s\)\)")
+    for line in proc.stdout.splitlines():
+        if "\t" not in line:
+            continue
+        eid, stmt = line.split("\t", 1)
+        checked += 1
+        if hollow_pat.search(stmt):
+            hits.append(f"{eid}: hollow single-path execution-certificate statement")
+    return checked, hits
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Run Phase 3 mechanical pre-review gates for PyLean.Bytecode.")
     ap.add_argument("--repo", default=None, help="Repository root.")
@@ -232,7 +267,7 @@ def main() -> None:
     repo = os.path.abspath(args.repo or find_repo_root())
     failed = False
 
-    print("[1/4] Forbidden-token scan across lean/PyLean/Bytecode/...")
+    print("[1/5] Forbidden-token scan across lean/PyLean/Bytecode/...")
     hits = check_forbidden_tokens(repo)
     if hits:
         failed = True
@@ -244,7 +279,7 @@ def main() -> None:
         print("  PASS: 0 forbidden tokens found.")
 
     if not args.skip_lean:
-        print("[2/4] Lean axiom audit over PyLean.BytecodeWP.entries...")
+        print("[2/5] Lean axiom audit over PyLean.BytecodeWP.entries...")
         proven, bad, msg = run_axiom_audit(repo)
         if bad > 0:
             failed = True
@@ -252,7 +287,7 @@ def main() -> None:
         else:
             print(f"  PASS: {proven} proven, 0 bad axioms.")
 
-        print("[3/4] Registry consistency check (coverage/registry.tsv vs PyLean.BytecodeWP)...")
+        print("[3/5] Registry consistency check (coverage/registry.tsv vs PyLean.BytecodeWP)...")
         n_tsv, reg_errs = check_registry_consistency(repo)
         if reg_errs:
             failed = True
@@ -260,12 +295,22 @@ def main() -> None:
                 print(f"  FAIL: {e}")
         else:
             print(f"  PASS: all {n_tsv} `bytecode-wp-*` rows match PyLean.BytecodeWP.entries.")
+
+        print("[4/5] PROPERTY-quality lint gate (reject hollow 1-path boilerplate)...")
+        n_checked, prop_errs = check_property_quality(repo)
+        if prop_errs:
+            failed = True
+            for e in prop_errs[:20]:
+                print(f"  FAIL: {e}")
+        else:
+            print(f"  PASS: {n_checked} `bytecode-wp-*` entries checked, 0 hollow boilerplate statements.")
     else:
-        print("[2/4] SKIPPED (--skip-lean)")
-        print("[3/4] SKIPPED (--skip-lean)")
+        print("[2/5] SKIPPED (--skip-lean)")
+        print("[3/5] SKIPPED (--skip-lean)")
+        print("[4/5] SKIPPED (--skip-lean)")
 
     if args.check_mutation:
-        print("[4/4] Mutation sanity check (mutated stat mask must be rejected)...")
+        print("[5/5] Mutation sanity check (mutated stat mask must be rejected)...")
         ok, msg = run_mutation_check(repo)
         if not ok:
             failed = True
@@ -273,7 +318,7 @@ def main() -> None:
         else:
             print(f"  PASS: {msg}")
     else:
-        print("[4/4] Mutation check skipped (pass --check-mutation to enable).")
+        print("[5/5] Mutation check skipped (pass --check-mutation to enable).")
 
     if args.traces:
         print("[extra] Differential replay gate (replay_diff.py)...")

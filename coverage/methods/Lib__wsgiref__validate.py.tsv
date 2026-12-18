@@ -18,7 +18,7 @@ Lib/wsgiref/validate.py	247	249	WriteWrapper.__call__	__call__(self, s)	todo
 Lib/wsgiref/validate.py	253	254	PartialIteratorWrapper.__init__	__init__(self, wsgi_iterator)	todo		
 Lib/wsgiref/validate.py	256	258	PartialIteratorWrapper.__iter__	__iter__(self)	todo		
 Lib/wsgiref/validate.py	262	266	IteratorWrapper.__init__	__init__(self, wsgi_iterator, check_start_response)	todo		
-Lib/wsgiref/validate.py	268	269	IteratorWrapper.__iter__	__iter__(self)	modelled	bytecode-wp-wsgiref-validate-iteratorwrapper---iter--	
+Lib/wsgiref/validate.py	268	269	IteratorWrapper.__iter__	__iter__(self)	todo		
 Lib/wsgiref/validate.py	271	281	IteratorWrapper.__next__	__next__(self)	todo		
 Lib/wsgiref/validate.py	283	286	IteratorWrapper.close	close(self)	todo		
 Lib/wsgiref/validate.py	288	293	IteratorWrapper.__del__	__del__(self)	todo		

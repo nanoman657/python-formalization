@@ -7,14 +7,14 @@ Lib/email/_header_value_parser.py	142	143	TokenList.__str__	__str__(self)	modell
 Lib/email/_header_value_parser.py	145	147	TokenList.__repr__	__repr__(self)	todo		
 Lib/email/_header_value_parser.py	150	151	TokenList.value	value(self)	modelled	textlibs-email-unstructured	
 Lib/email/_header_value_parser.py	154	155	TokenList.all_defects	all_defects(self)	todo		
-Lib/email/_header_value_parser.py	157	158	TokenList.startswith_fws	startswith_fws(self)	modelled	bytecode-wp-email-_header_value_parser-tokenlist-startswith-fws	
+Lib/email/_header_value_parser.py	157	158	TokenList.startswith_fws	startswith_fws(self)	todo		
 Lib/email/_header_value_parser.py	163	167	TokenList.comments	comments(self)	todo		
 Lib/email/_header_value_parser.py	169	175	TokenList.contains_token_type	contains_token_type(self, *token_types)	todo		changed-in-3.15: new function
 Lib/email/_header_value_parser.py	177	178	TokenList.fold	fold(self, *, policy)	todo		
 Lib/email/_header_value_parser.py	180	181	TokenList.pprint	pprint(self, indent='')	todo		
 Lib/email/_header_value_parser.py	183	184	TokenList.ppstr	ppstr(self, indent='')	todo		
 Lib/email/_header_value_parser.py	186	201	TokenList._pp	_pp(self, indent='')	todo		
-Lib/email/_header_value_parser.py	207	208	WhiteSpaceTokenList.value	value(self)	modelled	bytecode-wp-email-_header_value_parser-whitespacetokenlist-value	
+Lib/email/_header_value_parser.py	207	208	WhiteSpaceTokenList.value	value(self)	todo		
 Lib/email/_header_value_parser.py	211	212	WhiteSpaceTokenList.comments	comments(self)	todo		
 Lib/email/_header_value_parser.py	251	254	QuotedString.content	content(self)	todo		
 Lib/email/_header_value_parser.py	257	264	QuotedString.quoted_value	quoted_value(self)	todo		
@@ -24,7 +24,7 @@ Lib/email/_header_value_parser.py	281	282	BareQuotedString.value	value(self)	mod
 Lib/email/_header_value_parser.py	289	294	Comment.__str__	__str__(self)	modelled	textlibs-email-comment-spec,textlibs-email-nested-comment-recursion,textlibs-email-quoting-round-trip	
 Lib/email/_header_value_parser.py	296	301	Comment.quote	quote(self, value)	modelled	textlibs-email-comment-spec,textlibs-email-nested-comment-recursion,textlibs-email-quoting-round-trip	
 Lib/email/_header_value_parser.py	304	305	Comment.content	content(self)	modelled	textlibs-email-comment-spec,textlibs-email-quoting-round-trip	
-Lib/email/_header_value_parser.py	308	309	Comment.comments	comments(self)	modelled	bytecode-wp-email-_header_value_parser-comment-comments	
+Lib/email/_header_value_parser.py	308	309	Comment.comments	comments(self)	todo		
 Lib/email/_header_value_parser.py	316	317	AddressList.addresses	addresses(self)	todo		
 Lib/email/_header_value_parser.py	320	322	AddressList.mailboxes	mailboxes(self)	todo		
 Lib/email/_header_value_parser.py	325	327	AddressList.all_mailboxes	all_mailboxes(self)	todo		
@@ -37,7 +37,7 @@ Lib/email/_header_value_parser.py	374	377	GroupList.mailboxes	mailboxes(self)	to
 Lib/email/_header_value_parser.py	380	383	GroupList.all_mailboxes	all_mailboxes(self)	todo		
 Lib/email/_header_value_parser.py	391	394	Group.mailboxes	mailboxes(self)	todo		
 Lib/email/_header_value_parser.py	397	400	Group.all_mailboxes	all_mailboxes(self)	todo		
-Lib/email/_header_value_parser.py	403	404	Group.display_name	display_name(self)	modelled	bytecode-wp-email-_header_value_parser-group-display-name	
+Lib/email/_header_value_parser.py	403	404	Group.display_name	display_name(self)	todo		
 Lib/email/_header_value_parser.py	412	415	NameAddr.display_name	display_name(self)	todo		
 Lib/email/_header_value_parser.py	418	419	NameAddr.local_part	local_part(self)	todo		
 Lib/email/_header_value_parser.py	422	423	NameAddr.domain	domain(self)	todo		
@@ -49,13 +49,13 @@ Lib/email/_header_value_parser.py	452	455	AngleAddr.route	route(self)	todo
 Lib/email/_header_value_parser.py	458	466	AngleAddr.addr_spec	addr_spec(self)	todo		
 Lib/email/_header_value_parser.py	474	475	ObsRoute.domains	domains(self)	todo		
 Lib/email/_header_value_parser.py	483	485	Mailbox.display_name	display_name(self)	todo		
-Lib/email/_header_value_parser.py	488	489	Mailbox.local_part	local_part(self)	modelled	bytecode-wp-email-_header_value_parser-mailbox-local-part	
-Lib/email/_header_value_parser.py	492	493	Mailbox.domain	domain(self)	modelled	bytecode-wp-email-_header_value_parser-mailbox-domain	
+Lib/email/_header_value_parser.py	488	489	Mailbox.local_part	local_part(self)	todo		
+Lib/email/_header_value_parser.py	492	493	Mailbox.domain	domain(self)	todo		
 Lib/email/_header_value_parser.py	496	498	Mailbox.route	route(self)	todo		
-Lib/email/_header_value_parser.py	501	502	Mailbox.addr_spec	addr_spec(self)	modelled	bytecode-wp-email-_header_value_parser-mailbox-addr-spec	
+Lib/email/_header_value_parser.py	501	502	Mailbox.addr_spec	addr_spec(self)	todo		
 Lib/email/_header_value_parser.py	510	511	InvalidMailbox.display_name	display_name(self)	todo		
 Lib/email/_header_value_parser.py	522	523	Domain.domain	domain(self)	todo		
-Lib/email/_header_value_parser.py	546	547	AddrSpec.local_part	local_part(self)	modelled	bytecode-wp-email-_header_value_parser-addrspec-local-part	
+Lib/email/_header_value_parser.py	546	547	AddrSpec.local_part	local_part(self)	todo		
 Lib/email/_header_value_parser.py	550	553	AddrSpec.domain	domain(self)	todo		
 Lib/email/_header_value_parser.py	556	559	AddrSpec.value	value(self)	todo		
 Lib/email/_header_value_parser.py	562	570	AddrSpec.addr_spec	addr_spec(self)	todo		
@@ -72,17 +72,17 @@ Lib/email/_header_value_parser.py	740	747	Value.stripped_value	stripped_value(se
 Lib/email/_header_value_parser.py	756	827	MimeParameters.params	params(self)	todo		changed-in-3.15:
 Lib/email/_header_value_parser.py	829	837	MimeParameters.__str__	__str__(self)	todo		
 Lib/email/_header_value_parser.py	847	851	ParameterizedHeaderValue.params	params(self)	todo		
-Lib/email/_header_value_parser.py	878	880	MsgID.fold	fold(self, policy)	modelled	bytecode-wp-email-_header_value_parser-msgid-fold	
+Lib/email/_header_value_parser.py	878	880	MsgID.fold	fold(self, policy)	todo		
 Lib/email/_header_value_parser.py	894	895	MessageIDList.message_ids	message_ids(self)	todo		
 Lib/email/_header_value_parser.py	911	915	Terminal.__new__	__new__(cls, value, token_type)	todo		
 Lib/email/_header_value_parser.py	917	918	Terminal.__repr__	__repr__(self)	todo		
 Lib/email/_header_value_parser.py	920	921	Terminal.pprint	pprint(self)	todo		
-Lib/email/_header_value_parser.py	924	925	Terminal.all_defects	all_defects(self)	modelled	bytecode-wp-email-_header_value_parser-terminal-all-defects	
+Lib/email/_header_value_parser.py	924	925	Terminal.all_defects	all_defects(self)	todo		
 Lib/email/_header_value_parser.py	927	934	Terminal._pp	_pp(self, indent='')	todo		
 Lib/email/_header_value_parser.py	936	938	Terminal.pop_trailing_ws	pop_trailing_ws(self)	todo		
-Lib/email/_header_value_parser.py	941	942	Terminal.comments	comments(self)	modelled	bytecode-wp-email-_header_value_parser-terminal-comments	
+Lib/email/_header_value_parser.py	941	942	Terminal.comments	comments(self)	todo		
 Lib/email/_header_value_parser.py	944	945	Terminal.contains_token_type	contains_token_type(self, *token_types)	todo		changed-in-3.15: new function
-Lib/email/_header_value_parser.py	947	948	Terminal.__getnewargs__	__getnewargs__(self)	modelled	bytecode-wp-email-_header_value_parser-terminal---getnewargs--	
+Lib/email/_header_value_parser.py	947	948	Terminal.__getnewargs__	__getnewargs__(self)	todo		
 Lib/email/_header_value_parser.py	954	955	WhiteSpaceTerminal.value	value(self)	modelled	textlibs-email-unstructured	
 Lib/email/_header_value_parser.py	957	958	WhiteSpaceTerminal.startswith_fws	startswith_fws(self)	todo		
 Lib/email/_header_value_parser.py	964	965	ValueTerminal.value	value(self)	modelled	textlibs-email-unstructured	

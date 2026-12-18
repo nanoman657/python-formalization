@@ -21,8 +21,8 @@ Lib/xml/sax/expatreader.py	266	280	ExpatParser._reset_lex_handler_prop	_reset_le
 Lib/xml/sax/expatreader.py	282	317	ExpatParser.reset	reset(self)	todo		
 Lib/xml/sax/expatreader.py	321	324	ExpatParser.getColumnNumber	getColumnNumber(self)	todo		
 Lib/xml/sax/expatreader.py	326	329	ExpatParser.getLineNumber	getLineNumber(self)	todo		
-Lib/xml/sax/expatreader.py	331	332	ExpatParser.getPublicId	getPublicId(self)	modelled	bytecode-wp-xml-sax-expatreader-expatparser-getpublicid	
-Lib/xml/sax/expatreader.py	334	335	ExpatParser.getSystemId	getSystemId(self)	modelled	bytecode-wp-xml-sax-expatreader-expatparser-getsystemid	
+Lib/xml/sax/expatreader.py	331	332	ExpatParser.getPublicId	getPublicId(self)	todo		
+Lib/xml/sax/expatreader.py	334	335	ExpatParser.getSystemId	getSystemId(self)	todo		
 Lib/xml/sax/expatreader.py	338	339	ExpatParser.start_element	start_element(self, name, attrs)	todo		
 Lib/xml/sax/expatreader.py	341	342	ExpatParser.end_element	end_element(self, name)	todo		
 Lib/xml/sax/expatreader.py	344	376	ExpatParser.start_element_ns	start_element_ns(self, name, attrs)	todo		

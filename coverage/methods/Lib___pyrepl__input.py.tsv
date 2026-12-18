@@ -5,4 +5,4 @@ Lib/_pyrepl/input.py	59	60	InputTranslator.empty	empty(self)	todo
 Lib/_pyrepl/input.py	64	79	KeymapTranslator.__init__	__init__(self, keymap, verbose=False, invalid_cls=None, character_cls=None)	todo		
 Lib/_pyrepl/input.py	81	106	KeymapTranslator.push	push(self, evt)	todo		
 Lib/_pyrepl/input.py	108	112	KeymapTranslator.get	get(self)	todo		
-Lib/_pyrepl/input.py	114	115	KeymapTranslator.empty	empty(self)	modelled	bytecode-wp-_pyrepl-input-keymaptranslator-empty	
+Lib/_pyrepl/input.py	114	115	KeymapTranslator.empty	empty(self)	todo		

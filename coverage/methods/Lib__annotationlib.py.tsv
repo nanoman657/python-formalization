@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Lib/annotationlib.py	69	98	ForwardRef.__init__	__init__(self, arg, *, module=None, owner=None, is_argument=True, is_class=False)	todo		
-Lib/annotationlib.py	100	101	ForwardRef.__init_subclass__	__init_subclass__(cls, /, *args, **kwds)	modelled	bytecode-wp-annotationlib-forwardref---init-subclass--	
+Lib/annotationlib.py	100	101	ForwardRef.__init_subclass__	__init_subclass__(cls, /, *args, **kwds)	todo		
 Lib/annotationlib.py	103	242	ForwardRef.evaluate	evaluate(self, *, globals=None, locals=None, type_params=None, owner=None, format=Format.VALUE)	todo		changed-in-3.15:
 Lib/annotationlib.py	244	265	ForwardRef._evaluate	_evaluate(self, globalns, localns, type_params=_sentinel, *, recursive_guard)	todo		
 Lib/annotationlib.py	268	276	ForwardRef.__forward_arg__	__forward_arg__(self)	todo		
@@ -8,21 +8,21 @@ Lib/annotationlib.py	279	294	ForwardRef.__resolved_str__	__resolved_str__(self)	
 Lib/annotationlib.py	297	305	ForwardRef.__forward_code__	__forward_code__(self)	todo		
 Lib/annotationlib.py	307	329	ForwardRef.__eq__	__eq__(self, other)	todo		
 Lib/annotationlib.py	331	343	ForwardRef.__hash__	__hash__(self)	todo		
-Lib/annotationlib.py	345	346	ForwardRef.__or__	__or__(self, other)	modelled	bytecode-wp-annotationlib-forwardref---or--	
-Lib/annotationlib.py	348	349	ForwardRef.__ror__	__ror__(self, other)	modelled	bytecode-wp-annotationlib-forwardref---ror--	
+Lib/annotationlib.py	345	346	ForwardRef.__or__	__or__(self, other)	todo		
+Lib/annotationlib.py	348	349	ForwardRef.__ror__	__ror__(self, other)	todo		
 Lib/annotationlib.py	351	359	ForwardRef.__repr__	__repr__(self)	todo		
 Lib/annotationlib.py	370	395	_Stringifier.__init__	__init__(self, node, globals=None, owner=None, is_class=False, cell=None, *, stringifier_dict, extra_names=None)	todo		
 Lib/annotationlib.py	397	438	_Stringifier.__convert_to_ast	__convert_to_ast(self, other)	todo		
 Lib/annotationlib.py	440	458	_Stringifier.__convert_to_ast_getitem	__convert_to_ast_getitem(self, other)	todo		
 Lib/annotationlib.py	460	464	_Stringifier.__get_ast	__get_ast(self)	todo		
 Lib/annotationlib.py	466	481	_Stringifier.__make_new	__make_new(self, node, extra_names=None)	todo		
-Lib/annotationlib.py	485	486	_Stringifier.__hash__	__hash__(self)	modelled	bytecode-wp-annotationlib--stringifier---hash--	
+Lib/annotationlib.py	485	486	_Stringifier.__hash__	__hash__(self)	todo		
 Lib/annotationlib.py	488	505	_Stringifier.__getitem__	__getitem__(self, other)	todo		
-Lib/annotationlib.py	507	508	_Stringifier.__getattr__	__getattr__(self, attr)	modelled	bytecode-wp-annotationlib--stringifier---getattr--	candidates:calstat-calendar-module-getattr
+Lib/annotationlib.py	507	508	_Stringifier.__getattr__	__getattr__(self, attr)	todo		candidates:calstat-calendar-module-getattr
 Lib/annotationlib.py	510	524	_Stringifier.__call__	__call__(self, *args, **kwargs)	todo		
 Lib/annotationlib.py	526	527	_Stringifier.__iter__	__iter__(self)	todo		
 Lib/annotationlib.py	529	532	_Stringifier.__repr__	__repr__(self)	todo		
-Lib/annotationlib.py	534	535	_Stringifier.__format__	__format__(self, format_spec)	modelled	bytecode-wp-annotationlib--stringifier---format--	candidates:coll-userstring-format-spec
+Lib/annotationlib.py	534	535	_Stringifier.__format__	__format__(self, format_spec)	todo		candidates:coll-userstring-format-spec
 Lib/annotationlib.py	537	544	_Stringifier._make_binop	_make_binop(op: ast.AST)	todo		
 Lib/annotationlib.py	562	569	_Stringifier._make_rbinop	_make_rbinop(op: ast.AST)	todo		
 Lib/annotationlib.py	587	599	_Stringifier._make_compare	_make_compare(op)	todo		

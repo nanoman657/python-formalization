@@ -7,7 +7,7 @@ Lib/pprint.py	76	78	isreadable	isreadable(object)	todo
 Lib/pprint.py	81	83	isrecursive	isrecursive(object)	todo		
 Lib/pprint.py	98	99	_safe_key.__init__	__init__(self, obj)	todo		
 Lib/pprint.py	101	106	_safe_key.__lt__	__lt__(self, other)	todo		
-Lib/pprint.py	109	111	_safe_tuple	_safe_tuple(t)	modelled	bytecode-wp-pprint--safe-tuple	
+Lib/pprint.py	109	111	_safe_tuple	_safe_tuple(t)	todo		
 Lib/pprint.py	115	170	PrettyPrinter.__init__	__init__(self, indent=1, width=80, depth=None, stream=None, *, compact=False, expand=False, sort_dicts=True, underscore_numbers=False)	todo		changed-in-3.15:
 Lib/pprint.py	172	175	PrettyPrinter.pprint	pprint(self, object)	todo		
 Lib/pprint.py	177	180	PrettyPrinter.pformat	pformat(self, object)	todo		
@@ -37,7 +37,7 @@ Lib/pprint.py	555	578	PrettyPrinter._format_dict_items	_format_dict_items(self, 
 Lib/pprint.py	580	605	PrettyPrinter._format_namespace_items	_format_namespace_items(self, items, stream, indent, allowance, context, level)	todo		changed-in-3.15:
 Lib/pprint.py	607	647	PrettyPrinter._format_items	_format_items(self, items, stream, indent, allowance, context, level)	todo		changed-in-3.15:
 Lib/pprint.py	649	656	PrettyPrinter._repr	_repr(self, object, context, level)	todo		
-Lib/pprint.py	658	663	PrettyPrinter.format	format(self, object, context, maxlevels, level)	modelled	bytecode-wp-pprint-prettyprinter-format	candidates:calstat-calendar-formatstring-width
+Lib/pprint.py	658	663	PrettyPrinter.format	format(self, object, context, maxlevels, level)	todo		candidates:calstat-calendar-formatstring-width
 Lib/pprint.py	665	678	PrettyPrinter._pprint_default_dict	_pprint_default_dict(self, object, stream, indent, allowance, context, level)	todo		changed-in-3.15:
 Lib/pprint.py	682	698	PrettyPrinter._pprint_counter	_pprint_counter(self, object, stream, indent, allowance, context, level)	todo		changed-in-3.15:
 Lib/pprint.py	702	721	PrettyPrinter._pprint_chain_map	_pprint_chain_map(self, object, stream, indent, allowance, context, level)	todo		changed-in-3.15:

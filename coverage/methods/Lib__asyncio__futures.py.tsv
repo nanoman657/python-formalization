@@ -1,16 +1,16 @@
 file	line	endline	name	signature	status	entry	note
 Lib/asyncio/futures.py	75	93	Future.__init__	__init__(self, *, loop=None)	modelled	asynciofut-py-no-lost-callback,asynciofut-py-outcome-final,asynciofut-py-result-after-set,asynciofut-twins-future	
-Lib/asyncio/futures.py	95	96	Future.__repr__	__repr__(self)	modelled	bytecode-wp-asyncio-futures-future---repr--	
+Lib/asyncio/futures.py	95	96	Future.__repr__	__repr__(self)	todo		
 Lib/asyncio/futures.py	98	112	Future.__del__	__del__(self)	todo		
-Lib/asyncio/futures.py	117	118	Future._log_traceback	_log_traceback(self)	todo		
+Lib/asyncio/futures.py	117	118	Future._log_traceback	_log_traceback(self)	excluded		trivial: returns self.__log_traceback (:118), one field with no branch.
 Lib/asyncio/futures.py	121	124	Future._log_traceback	_log_traceback(self, val)	todo		
 Lib/asyncio/futures.py	127	130	Future._asyncio_awaited_by	_asyncio_awaited_by(self)	todo		
 Lib/asyncio/futures.py	132	137	Future.get_loop	get_loop(self)	todo		
 Lib/asyncio/futures.py	139	154	Future._make_cancelled_error	_make_cancelled_error(self)	todo		
 Lib/asyncio/futures.py	156	169	Future.cancel	cancel(self, msg=None)	todo		
 Lib/asyncio/futures.py	171	183	Future.__schedule_callbacks	__schedule_callbacks(self)	modelled	asynciofut-py-no-lost-callback,asynciofut-py-outcome-final	
-Lib/asyncio/futures.py	185	187	Future.cancelled	cancelled(self)	modelled	bytecode-wp-asyncio-futures-future-cancelled	
-Lib/asyncio/futures.py	191	197	Future.done	done(self)	modelled	bytecode-wp-asyncio-futures-future-done	
+Lib/asyncio/futures.py	185	187	Future.cancelled	cancelled(self)	todo		
+Lib/asyncio/futures.py	191	197	Future.done	done(self)	todo		
 Lib/asyncio/futures.py	199	213	Future.result	result(self)	modelled	asynciofut-py-result-after-set,asynciofut-twins-future	
 Lib/asyncio/futures.py	215	228	Future.exception	exception(self)	todo		
 Lib/asyncio/futures.py	230	242	Future.add_done_callback	add_done_callback(self, fn, *, context=None)	modelled	asynciofut-py-no-lost-callback	
