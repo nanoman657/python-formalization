@@ -21,6 +21,7 @@ def handlers : List (String × Handler) := [
   ("rangeslice", PyLean.RangeSlice.handler),
   ("mathint", PyLean.MathInt.handler),
   ("strsearch", PyLean.StrSearch.handler),
+  ("encodings", PyLean.Encodings.handler),
   ("accel", PyLean.Accel.handler),
   ("decimal", PyLean.Decimal.handler),
   ("pyio", PyLean.PyIO.handler),

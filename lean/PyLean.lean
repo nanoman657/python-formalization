@@ -38,6 +38,7 @@ import PyLean.Sequences.Diff
 import PyLean.ListSort
 import PyLean.ListSort.Diff
 import PyLean.Binary64
+import PyLean.Encodings
 import PyLean.Binary64.Diff
 import PyLean.DictSet
 import PyLean.DictSet.Diff

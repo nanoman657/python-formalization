@@ -13,6 +13,7 @@ def PyLean.allEntries : List PyLean.Registry.Entry :=
   PyLean.RangeSlice.entries ++
   PyLean.MathInt.entries ++
   PyLean.StrSearch.entries ++
+  PyLean.Encodings.entries ++
   PyLean.Accel.entries ++
   PyLean.Decimal.entries ++
   PyLean.PyIO.entries ++
