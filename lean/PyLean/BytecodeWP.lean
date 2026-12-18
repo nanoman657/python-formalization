@@ -14,12 +14,14 @@ import PyLean.Bytecode.AutoBatch9Reg
 import PyLean.Bytecode.AutoBatch10Reg
 import PyLean.Bytecode.AutoBatch11Reg
 import PyLean.Bytecode.LoopGenDemo
+import PyLean.Bytecode.DomainBridges
 
 /-!
 Registry umbrella for CPython 3.15.2 bytecode weakest-precondition (WP) verification
 covering 70 charmap codec modules (`350` functions), `17` stdlib demo functions,
 `2002` mechanically generated Phase-1 straight-line `Lib/` functions across `11` shards,
-and Phase-2 loop/generator proofs (`LoopGenDemo`).
+Phase-2 loop/generator proofs (`LoopGenDemo`), and Phase-3 concrete domain bridges
+(`DomainBridges`).
 -/
 
 namespace PyLean.BytecodeWP
@@ -30,6 +32,7 @@ def entries : List Entry :=
   PyLean.Bytecode.EncodingsReg.entries ++
   PyLean.Bytecode.WPDemoReg.entries ++
   PyLean.Bytecode.LoopGenDemo.entries ++
+  PyLean.Bytecode.DomainBridges.entries ++
   PyLean.Bytecode.AutoBatch1Reg.entries ++
   PyLean.Bytecode.AutoBatch2Reg.entries ++
   PyLean.Bytecode.AutoBatch3Reg.entries ++

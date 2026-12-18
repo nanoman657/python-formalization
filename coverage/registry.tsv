@@ -6776,3 +6776,4 @@ bytecode-wp-zipimport--eq-mtime	proven	Lib/zipimport.py	_eq_mtime
 bytecode-wp-zoneinfo-_zoneinfo-zoneinfo---reduce--	proven	Lib/zoneinfo/_zoneinfo.py	ZoneInfo.__reduce__
 bytecode-wp-zoneinfo-_zoneinfo-zoneinfo--find-tzfile	proven	Lib/zoneinfo/_zoneinfo.py	ZoneInfo._find_tzfile
 bytecode-wp-phase2-ast-unparse-set-precedence	proven	Lib/_ast_unparse.py	Unparser.set_precedence
+bytecode-wp-phase3-stat-concrete-bridge	proven	Lib/stat.py	S_IMODE,S_IFMT
