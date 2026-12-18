@@ -1,8 +1,8 @@
 file	line	endline	name	signature	status	entry	note
-Lib/encodings/uu_codec.py	16	35	uu_encode	uu_encode(input, errors='strict', filename='<data>', mode=438)	todo		
+Lib/encodings/uu_codec.py	16	35	uu_encode	uu_encode(input, errors='strict', filename='<data>', mode=438)	todo		unmodelled: not yet mirrored or difftested in this pass; the file has no proof. Next step: mirror the body, difftest 50k cases over several seeds, then state properties.
 Lib/encodings/uu_codec.py	37	68	uu_decode	uu_decode(input, errors='strict')	todo		changed-in-3.15:
-Lib/encodings/uu_codec.py	71	72	Codec.encode	encode(self, input, errors='strict')	todo		
-Lib/encodings/uu_codec.py	74	75	Codec.decode	decode(self, input, errors='strict')	todo		
-Lib/encodings/uu_codec.py	78	79	IncrementalEncoder.encode	encode(self, input, final=False)	todo		
-Lib/encodings/uu_codec.py	82	83	IncrementalDecoder.decode	decode(self, input, final=False)	todo		
-Lib/encodings/uu_codec.py	93	103	getregentry	getregentry()	todo		
+Lib/encodings/uu_codec.py	71	72	Codec.encode	encode(self, input, errors='strict')	todo		unmodelled: not yet mirrored or difftested in this pass; the file has no proof. Next step: mirror the body, difftest 50k cases over several seeds, then state properties.
+Lib/encodings/uu_codec.py	74	75	Codec.decode	decode(self, input, errors='strict')	todo		unmodelled: not yet mirrored or difftested in this pass; the file has no proof. Next step: mirror the body, difftest 50k cases over several seeds, then state properties.
+Lib/encodings/uu_codec.py	78	79	IncrementalEncoder.encode	encode(self, input, final=False)	todo		unmodelled: not yet mirrored or difftested in this pass; the file has no proof. Next step: mirror the body, difftest 50k cases over several seeds, then state properties.
+Lib/encodings/uu_codec.py	82	83	IncrementalDecoder.decode	decode(self, input, final=False)	todo		unmodelled: not yet mirrored or difftested in this pass; the file has no proof. Next step: mirror the body, difftest 50k cases over several seeds, then state properties.
+Lib/encodings/uu_codec.py	93	103	getregentry	getregentry()	todo		unmodelled: not yet mirrored or difftested in this pass; the file has no proof. Next step: mirror the body, difftest 50k cases over several seeds, then state properties.

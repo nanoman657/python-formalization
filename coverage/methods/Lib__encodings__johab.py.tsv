@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Lib/encodings/johab.py	30	39	getregentry	getregentry()	todo		
+Lib/encodings/johab.py	30	39	getregentry	getregentry()	todo		unmodelled: not yet mirrored or difftested in this pass; the file has no proof. Next step: mirror the body, difftest 50k cases over several seeds, then state properties.

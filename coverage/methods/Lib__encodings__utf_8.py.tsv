@@ -1,4 +1,4 @@
 file	line	endline	name	signature	status	entry	note
-Lib/encodings/utf_8.py	15	16	decode	decode(input, errors='strict')	todo		
-Lib/encodings/utf_8.py	19	20	IncrementalEncoder.encode	encode(self, input, final=False)	todo		
-Lib/encodings/utf_8.py	33	42	getregentry	getregentry()	todo		
+Lib/encodings/utf_8.py	15	16	decode	decode(input, errors='strict')	todo		unmodelled: not yet mirrored or difftested in this pass; the file has no proof. Next step: mirror the body, difftest 50k cases over several seeds, then state properties.
+Lib/encodings/utf_8.py	19	20	IncrementalEncoder.encode	encode(self, input, final=False)	todo		unmodelled: not yet mirrored or difftested in this pass; the file has no proof. Next step: mirror the body, difftest 50k cases over several seeds, then state properties.
+Lib/encodings/utf_8.py	33	42	getregentry	getregentry()	todo		unmodelled: not yet mirrored or difftested in this pass; the file has no proof. Next step: mirror the body, difftest 50k cases over several seeds, then state properties.

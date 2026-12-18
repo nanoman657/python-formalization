@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Lib/encodings/iso2022_jp_2004.py	30	39	getregentry	getregentry()	todo		
+Lib/encodings/iso2022_jp_2004.py	30	39	getregentry	getregentry()	todo		unmodelled: not yet mirrored or difftested in this pass; the file has no proof. Next step: mirror the body, difftest 50k cases over several seeds, then state properties.

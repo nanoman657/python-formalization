@@ -1,4 +1,4 @@
 file	line	endline	name	signature	status	entry	note
-Lib/encodings/ascii.py	21	22	IncrementalEncoder.encode	encode(self, input, final=False)	todo		
-Lib/encodings/ascii.py	25	26	IncrementalDecoder.decode	decode(self, input, final=False)	todo		
-Lib/encodings/ascii.py	41	50	getregentry	getregentry()	todo		
+Lib/encodings/ascii.py	21	22	IncrementalEncoder.encode	encode(self, input, final=False)	todo		unmodelled: not yet mirrored or difftested in this pass; the file has no proof. Next step: mirror the body, difftest 50k cases over several seeds, then state properties.
+Lib/encodings/ascii.py	25	26	IncrementalDecoder.decode	decode(self, input, final=False)	todo		unmodelled: not yet mirrored or difftested in this pass; the file has no proof. Next step: mirror the body, difftest 50k cases over several seeds, then state properties.
+Lib/encodings/ascii.py	41	50	getregentry	getregentry()	todo		unmodelled: not yet mirrored or difftested in this pass; the file has no proof. Next step: mirror the body, difftest 50k cases over several seeds, then state properties.
