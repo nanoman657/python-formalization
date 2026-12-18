@@ -50,6 +50,7 @@ import PyLean.UnicodeObj.Diff
 import PyLean.TypeObj
 import PyLean.TypeObj.Diff
 import PyLean.Bytecode
+import PyLean.Encodings
 import PyLean.Bytecode.Diff
 import PyLean.PyGrammar
 import PyLean.PyGrammar.Diff

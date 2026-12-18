@@ -28,6 +28,7 @@ def PyLean.allEntries : List PyLean.Registry.Entry :=
   PyLean.UnicodeObj.entries ++
   PyLean.TypeObj.entries ++
   PyLean.Bytecode.entries ++
+  PyLean.Encodings.entries ++
   PyLean.PyGrammar.entries ++
   PyLean.TextLibs.entries ++
   PyLean.CoreLibs.entries
