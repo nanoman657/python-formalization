@@ -1,4 +1,5 @@
 import PyLean.Bytecode.WP
+import PyLean.Bytecode.WPTactic
 import PyLean.Bytecode.WPDemoData
 
 /-!
@@ -52,14 +53,7 @@ theorem stat_S_IMODE_wp (P : Program) (om : ObjModel) (f : Frame) (rt rt1 : Rt)
       evalFrame P om (fuel + 6) f none rt =
         .ok res { rt1 with pyRecursionRemaining := rt1.pyRecursionRemaining + 1 } := by
   intro fuel
-  rw [evalFrame_enter P om (fuel + 6) f rt hrec]
-  simp only [enterState, hptr, hstk]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := hf0)]
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := hbin _)]
-  rw [runLoop_RETURN_VALUE_top (htr := htr) (htri := rfl) (hc := hc) (hi := rfl)
-    (hst := rfl) (hprev := rfl) (hown := hown)]
+  bytecode_wp
 
 /-- `Lib/stat.py:S_IMODE(mode)` exception path when `mode & 4095` raises. -/
 theorem stat_S_IMODE_err_wp (P : Program) (om : ObjModel) (f : Frame) (rt rt1 : Rt)
@@ -76,13 +70,7 @@ theorem stat_S_IMODE_err_wp (P : Program) (om : ObjModel) (f : Frame) (rt rt1 : 
         .error (.exc ev) (excFinalRt P { f with instrPtr := 4 } ev rt1) := by
   intro fuel
   have _ := htr
-  rw [evalFrame_enter P om (fuel + 4) f rt hrec]
-  simp only [enterState, hptr, hstk]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := hf0)]
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]
-  exact runLoop_BINARY_OP_err P om fuel _ stat_S_IMODE_code 1 mode (.int 4095) ev [] rt1
-    hc rfl rfl rfl hown rfl (hbin _)
+  bytecode_wp
 
 /-- `Lib/stat.py:S_IFMT(mode)` normal execution: returns `mode & 0o170000` (`61440`). -/
 theorem stat_S_IFMT_wp (P : Program) (om : ObjModel) (f : Frame) (rt rt1 : Rt)
@@ -98,14 +86,7 @@ theorem stat_S_IFMT_wp (P : Program) (om : ObjModel) (f : Frame) (rt rt1 : Rt)
       evalFrame P om (fuel + 6) f none rt =
         .ok res { rt1 with pyRecursionRemaining := rt1.pyRecursionRemaining + 1 } := by
   intro fuel
-  rw [evalFrame_enter P om (fuel + 6) f rt hrec]
-  simp only [enterState, hptr, hstk]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := hf0)]
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := hbin _)]
-  rw [runLoop_RETURN_VALUE_top (htr := htr) (htri := rfl) (hc := hc) (hi := rfl)
-    (hst := rfl) (hprev := rfl) (hown := hown)]
+  bytecode_wp
 
 /-- `Lib/stat.py:S_ISDIR(mode)` inter-procedural WP proof: invokes Python helper `S_IFMT(mode)`
 in-frame via `runLoop_CALL_py_pos`, returns via `runLoop_RETURN_VALUE_caller`, and compares
@@ -176,12 +157,7 @@ theorem stat_S_ISDOOR_wp (P : Program) (om : ObjModel) (f : Frame) (rt : Rt)
     ∀ fuel : Nat,
       evalFrame P om (fuel + 4) f none rt = .ok (.bool false) rt := by
   intro fuel
-  rw [evalFrame_enter P om (fuel + 4) f rt hrec]
-  simp only [enterState, hptr, hstk]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]
-  rw [runLoop_LOAD_COMMON_CONSTANT (hc := hc) (hi := rfl) (hv := rfl)]
-  rw [runLoop_RETURN_VALUE_top (htr := htr) (htri := rfl) (hc := hc) (hi := rfl)
-    (hst := rfl) (hprev := rfl) (hown := hown)]
+  bytecode_wp
   have hsub : rt.pyRecursionRemaining - 1 + 1 = rt.pyRecursionRemaining := by omega
   have hrecEq : ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 + 1 } : Rt) = rt := by
     cases rt; simp at hsub ⊢
@@ -222,48 +198,7 @@ theorem colorsys_rgb_to_yiq_wp (P : Program) (om : ObjModel) (f : Frame) (rt : R
             heap := r15.heap.push (.tuple #[y, i, q])
             pyRecursionRemaining := r15.pyRecursionRemaining + 1 } := by
   intro fuel
-  cases f; simp only at hptr hstk hown hfast; subst hfast
-  rw [evalFrame_enter P om (fuel + 38) _ rt hrec]
-  simp only [enterState, hptr, hstk]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h1 _)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h2 _)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h3 _)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h4 _)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h5 _)]; dsimp only
-  rw [runLoop_STORE_FAST (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW_LOAD_FAST_BORROW (hc := hc) (hins := rfl) (ha := rfl) (hb := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h6 _)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h7 _)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW_LOAD_FAST_BORROW (hc := hc) (hins := rfl) (ha := rfl) (hb := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h8 _)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h9 _)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h10 _)]; dsimp only
-  rw [runLoop_STORE_FAST (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW_LOAD_FAST_BORROW (hc := hc) (hins := rfl) (ha := rfl) (hb := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h11 _)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h12 _)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW_LOAD_FAST_BORROW (hc := hc) (hins := rfl) (ha := rfl) (hb := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h13 _)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h14 _)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h15 _)]; dsimp only
-  rw [runLoop_STORE_FAST (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW_LOAD_FAST_BORROW (hc := hc) (hins := rfl) (a := y) (b := i) (ha := rfl) (hb := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (v := q) (hv := rfl)]; dsimp only
-  rw [runLoop_BUILD_TUPLE_ne (hc := hc) (hi := rfl) (hst := rfl) (vs := [y, i, q])
-    (hlen := rfl) (hne := by simp)]; dsimp only
-  rw [runLoop_RETURN_VALUE_top (htr := htr) (htri := rfl) (hc := hc) (hi := rfl)
-    (hst := rfl) (hprev := rfl) (hown := hown)]
+  bytecode_wp
 
 /-- `Lib/colorsys.py:_v(m1, m2, hue)` branch 1: `hue % 1.0 < ONE_SIXTH`. -/
 theorem colorsys_v_branch1_wp (P : Program) (om : ObjModel) (f : Frame) (rt : Rt)
@@ -287,29 +222,7 @@ theorem colorsys_v_branch1_wp (P : Program) (om : ObjModel) (f : Frame) (rt : Rt
       evalFrame P om (fuel + 19) f none rt =
         .ok res { r6 with pyRecursionRemaining := r6.pyRecursionRemaining + 1 } := by
   intro fuel
-  cases f; simp only at hptr hstk hown hfast; subst hfast
-  rw [evalFrame_enter P om (fuel + 19) _ rt hrec]
-  simp only [enterState, hptr, hstk]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := hmod _)]; dsimp only
-  rw [runLoop_STORE_FAST (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_LOAD_GLOBAL_ok0 (hc := hc) (hi := rfl) (hpnull := rfl) (hname := rfl)
-    (hglob := hg1 _ _ rfl rfl rfl)]; dsimp only
-  rw [runLoop_COMPARE_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hcmp := hcmp1 _)]; dsimp only
-  rw [runLoop_POP_JUMP_IF_FALSE (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW_LOAD_FAST_BORROW (hc := hc) (hins := rfl) (ha := rfl) (hb := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h1 _)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h2 _)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h3 _)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h4 _)]; dsimp only
-  rw [runLoop_RETURN_VALUE_top (htr := htr) (htri := rfl) (hc := hc) (hi := rfl)
-    (hst := rfl) (hprev := rfl) (hown := hown)]
+  bytecode_wp
 
 /-- `Lib/colorsys.py:_v(m1, m2, hue)` branch 2: `¬(hue % 1.0 < ONE_SIXTH)` and `hue % 1.0 < 0.5`. -/
 theorem colorsys_v_branch2_wp (P : Program) (om : ObjModel) (f : Frame) (rt : Rt)
@@ -330,26 +243,7 @@ theorem colorsys_v_branch2_wp (P : Program) (om : ObjModel) (f : Frame) (rt : Rt
       evalFrame P om (fuel + 16) f none rt =
         .ok m2 { r3 with pyRecursionRemaining := r3.pyRecursionRemaining + 1 } := by
   intro fuel
-  cases f; simp only at hptr hstk hown hfast; subst hfast
-  rw [evalFrame_enter P om (fuel + 16) _ rt hrec]
-  simp only [enterState, hptr, hstk]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := hmod _)]; dsimp only
-  rw [runLoop_STORE_FAST (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_LOAD_GLOBAL_ok0 (hc := hc) (hi := rfl) (hpnull := rfl) (hname := rfl)
-    (hglob := hg1 _ _ rfl rfl rfl)]; dsimp only
-  rw [runLoop_COMPARE_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hcmp := hcmp1 _)]; dsimp only
-  rw [runLoop_POP_JUMP_IF_FALSE (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]; dsimp only
-  rw [runLoop_COMPARE_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hcmp := hcmp2 _)]; dsimp only
-  rw [runLoop_POP_JUMP_IF_FALSE (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (v := m2) (hv := rfl)]; dsimp only
-  rw [runLoop_RETURN_VALUE_top (htr := htr) (htri := rfl) (hc := hc) (hi := rfl)
-    (hst := rfl) (hprev := rfl) (hown := hown)]
+  bytecode_wp
 
 /-- `Lib/colorsys.py:_v(m1, m2, hue)` branch 3: `hue % 1.0 ∈ [0.5, TWO_THIRD)`. -/
 theorem colorsys_v_branch3_wp (P : Program) (om : ObjModel) (f : Frame) (rt : Rt)
@@ -381,41 +275,7 @@ theorem colorsys_v_branch3_wp (P : Program) (om : ObjModel) (f : Frame) (rt : Rt
       evalFrame P om (fuel + 29) f none rt =
         .ok res { r9 with pyRecursionRemaining := r9.pyRecursionRemaining + 1 } := by
   intro fuel
-  cases f; simp only at hptr hstk hown hfast; subst hfast
-  rw [evalFrame_enter P om (fuel + 29) _ rt hrec]
-  simp only [enterState, hptr, hstk]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := hmod _)]; dsimp only
-  rw [runLoop_STORE_FAST (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_LOAD_GLOBAL_ok0 (hc := hc) (hi := rfl) (hpnull := rfl) (hname := rfl)
-    (hglob := hg1 _ _ rfl rfl rfl)]; dsimp only
-  rw [runLoop_COMPARE_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hcmp := hcmp1 _)]; dsimp only
-  rw [runLoop_POP_JUMP_IF_FALSE (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]; dsimp only
-  rw [runLoop_COMPARE_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hcmp := hcmp2 _)]; dsimp only
-  rw [runLoop_POP_JUMP_IF_FALSE (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_LOAD_GLOBAL_ok0 (hc := hc) (hi := rfl) (hpnull := rfl) (hname := rfl)
-    (hglob := hg2a _ _ rfl rfl rfl)]; dsimp only
-  rw [runLoop_COMPARE_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hcmp := hcmp3 _)]; dsimp only
-  rw [runLoop_POP_JUMP_IF_FALSE (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW_LOAD_FAST_BORROW (hc := hc) (hins := rfl) (ha := rfl) (hb := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h1 _)]; dsimp only
-  rw [runLoop_LOAD_GLOBAL_ok0 (hc := hc) (hi := rfl) (hpnull := rfl) (hname := rfl)
-    (hglob := hg2b _ _ rfl rfl rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h2 _)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h3 _)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h4 _)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := h5 _)]; dsimp only
-  rw [runLoop_RETURN_VALUE_top (htr := htr) (htri := rfl) (hc := hc) (hi := rfl)
-    (hst := rfl) (hprev := rfl) (hown := hown)]
+  bytecode_wp
 
 /-- `Lib/colorsys.py:_v(m1, m2, hue)` branch 4: fallthrough (`return m1`). -/
 theorem colorsys_v_branch4_wp (P : Program) (om : ObjModel) (f : Frame) (rt : Rt)
@@ -439,31 +299,7 @@ theorem colorsys_v_branch4_wp (P : Program) (om : ObjModel) (f : Frame) (rt : Rt
       evalFrame P om (fuel + 20) f none rt =
         .ok m1 { r4 with pyRecursionRemaining := r4.pyRecursionRemaining + 1 } := by
   intro fuel
-  cases f; simp only at hptr hstk hown hfast; subst hfast
-  rw [evalFrame_enter P om (fuel + 20) _ rt hrec]
-  simp only [enterState, hptr, hstk]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := hmod _)]; dsimp only
-  rw [runLoop_STORE_FAST (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_LOAD_GLOBAL_ok0 (hc := hc) (hi := rfl) (hpnull := rfl) (hname := rfl)
-    (hglob := hg1 _ _ rfl rfl rfl)]; dsimp only
-  rw [runLoop_COMPARE_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hcmp := hcmp1 _)]; dsimp only
-  rw [runLoop_POP_JUMP_IF_FALSE (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]; dsimp only
-  rw [runLoop_COMPARE_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hcmp := hcmp2 _)]; dsimp only
-  rw [runLoop_POP_JUMP_IF_FALSE (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_LOAD_GLOBAL_ok0 (hc := hc) (hi := rfl) (hpnull := rfl) (hname := rfl)
-    (hglob := hg2 _ _ rfl rfl rfl)]; dsimp only
-  rw [runLoop_COMPARE_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hcmp := hcmp3 _)]; dsimp only
-  rw [runLoop_POP_JUMP_IF_FALSE (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (v := m1) (hv := rfl)]; dsimp only
-  rw [runLoop_RETURN_VALUE_top (htr := htr) (htri := rfl) (hc := hc) (hi := rfl)
-    (hst := rfl) (hprev := rfl) (hown := hown)]
+  bytecode_wp
 
 /-- Unified 4-branch case witness for `colorsys._v(m1, m2, hue)`. -/
 inductive ColorsysVCase (om : ObjModel) (f : Frame) (m1 m2 hueMod oneSixth twoThird : Val)
@@ -647,45 +483,12 @@ theorem colorsys_yiq_to_rgb_wp (P : Program) (om : ObjModel) (f : Frame) (rt : R
             heap := rc6.heap.push (.tuple #[rFinal, gFinal, bFinal])
             pyRecursionRemaining := rc6.pyRecursionRemaining + 1 } := by
   intro rFinal gFinal bFinal totalFuel fuel
-  cases f; simp only at hptr hstk hown hfast; subst hfast
-  rw [evalFrame_enter P om (totalFuel fuel) _ rt hrec]
-  simp only [enterState, hptr, hstk]
   have htf : totalFuel fuel =
       (fuel + 5 + (if hiB then 6 else 4) + (if hiG then 6 else 4) + (if hiR then 6 else 4) +
         (if lowB then 6 else 4) + (if lowG then 6 else 4) + (if lowR then 6 else 4)) + 31 := by
     dsimp [totalFuel]; omega
   rw [htf]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (v := y) (hv := rfl)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (k := .float (UInt64.ofNat 4606703976345377586)) (hk := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (v := i) (hv := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := ha1 _)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := ha2 _)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (k := .float (UInt64.ofNat 4603791717925830846)) (hk := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (v := q) (hv := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := ha3 _)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := ha4 _)]; dsimp only
-  rw [runLoop_STORE_FAST (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (v := y) (hv := rfl)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (k := .float (UInt64.ofNat 4598621754083818298)) (hk := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (v := i) (hv := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := ha5 _)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := ha6 _)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (k := .float (UInt64.ofNat 4603901015759978483)) (hk := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (v := q) (hv := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := ha7 _)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := ha8 _)]; dsimp only
-  rw [runLoop_STORE_FAST (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (v := y) (hv := rfl)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (k := .float (UInt64.ofNat 4607671262177584182)) (hk := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (v := i) (hv := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := ha9 _)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := ha10 _)]; dsimp only
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (k := .float (UInt64.ofNat 4610375502138591871)) (hk := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (v := q) (hv := rfl)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := ha11 _)]; dsimp only
-  rw [runLoop_BINARY_OP_ok (hc := hc) (hi := rfl) (hst := rfl) (hbin := ha12 _)]; dsimp only
-  rw [runLoop_STORE_FAST (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
+  bytecode_wp 32
   -- 6 clamp diamonds: 92 -> 101 -> 110 -> 119 -> 128 -> 137 -> 146
   let r1v := if lowR then .float (UInt64.ofNat 0) else r0
   let g1v := if lowG then .float (UInt64.ofNat 0) else g0
@@ -705,13 +508,7 @@ theorem colorsys_yiq_to_rgb_wp (P : Program) (om : ObjModel) (f : Frame) (rt : R
   rw [yiq_clamp_block_wp P om _ _ colorsys_yiq_to_rgb_code 137 5 7 148 b1v
     (.float (UInt64.ofNat 4607182418800017408)) hiB rc6
     #[y, i, q, rFinal, gFinal, bFinal] hc rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl (by cases hiB <;> rfl) hcB1]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW_LOAD_FAST_BORROW (hc := hc) (hins := rfl)
-    (a := rFinal) (b := gFinal) (ha := rfl) (hb := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (v := bFinal) (hv := rfl)]; dsimp only
-  rw [runLoop_BUILD_TUPLE_ne (hc := hc) (hi := rfl) (hst := rfl) (vs := [rFinal, gFinal, bFinal])
-    (hlen := rfl) (hne := by simp)]; dsimp only
-  rw [runLoop_RETURN_VALUE_top (htr := htr) (htri := rfl) (hc := hc) (hi := rfl)
-    (hst := rfl) (hprev := rfl) (hown := hown)]
+  bytecode_wp
 
 /-! ## `Lib/posixpath.py:_get_sep` -/
 
@@ -743,23 +540,7 @@ theorem posixpath_get_sep_bytes_wp (P : Program) (om : ObjModel) (f : Frame) (rt
       evalFrame P om (fuel + 10) f none rt =
         .ok (.bytes [47]) { rt2 with pyRecursionRemaining := rt2.pyRecursionRemaining + 1 } := by
   intro fuel
-  rw [evalFrame_enter P om (fuel + 10) f rt hrec]
-  simp only [enterState, hptr, hstk]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]
-  rw [runLoop_LOAD_GLOBAL_ok1 (hc := hc) (hi := rfl) (hpnull := rfl) (hname := rfl)
-    (hglob := hgIs _ _ rfl rfl rfl)]
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := hf0)]
-  rw [runLoop_LOAD_GLOBAL_ok0 (hc := hc) (hi := rfl) (hpnull := rfl) (hname := rfl)
-    (hglob := hgBytes _ _ rfl rfl rfl)]
-  rw [runLoop_CALL_ext_ok (hc := hc) (hi := rfl) (hst := rfl) (hlen := rfl)
-    (argsRev := [bytesCls, path]) (self := .null) (callable := isinstanceFn)
-    (hnoMeth := Or.inr hnoMeth) (hnotFn := hnotFn)
-    (hcall := hcall _) (hpend := hpend1)]
-  rw [runLoop_TO_BOOL_ok (hc := hc) (hi := rfl) (hst := rfl) (htb := htb _)]
-  rw [runLoop_POP_JUMP_IF_FALSE (hc := hc) (hi := rfl) (hst := rfl)]
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (k := .bytes [47]) (hk := rfl)]
-  rw [runLoop_RETURN_VALUE_top (htr := htr) (htri := rfl) (hc := hc) (hi := rfl)
-    (hst := rfl) (hprev := rfl) (hown := hown)]
+  bytecode_wp
 
 /-- `Lib/posixpath.py:_get_sep(path)` when `isinstance(path, bytes)` is falsy (`'/'`). -/
 theorem posixpath_get_sep_str_wp (P : Program) (om : ObjModel) (f : Frame) (rt rt1 rt2 : Rt)
@@ -789,23 +570,7 @@ theorem posixpath_get_sep_str_wp (P : Program) (om : ObjModel) (f : Frame) (rt r
       evalFrame P om (fuel + 10) f none rt =
         .ok (.str "/") { rt2 with pyRecursionRemaining := rt2.pyRecursionRemaining + 1 } := by
   intro fuel
-  rw [evalFrame_enter P om (fuel + 10) f rt hrec]
-  simp only [enterState, hptr, hstk]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]
-  rw [runLoop_LOAD_GLOBAL_ok1 (hc := hc) (hi := rfl) (hpnull := rfl) (hname := rfl)
-    (hglob := hgIs _ _ rfl rfl rfl)]
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := hf0)]
-  rw [runLoop_LOAD_GLOBAL_ok0 (hc := hc) (hi := rfl) (hpnull := rfl) (hname := rfl)
-    (hglob := hgBytes _ _ rfl rfl rfl)]
-  rw [runLoop_CALL_ext_ok (hc := hc) (hi := rfl) (hst := rfl) (hlen := rfl)
-    (argsRev := [bytesCls, path]) (self := .null) (callable := isinstanceFn)
-    (hnoMeth := Or.inr hnoMeth) (hnotFn := hnotFn)
-    (hcall := hcall _) (hpend := hpend1)]
-  rw [runLoop_TO_BOOL_ok (hc := hc) (hi := rfl) (hst := rfl) (htb := htb _)]
-  rw [runLoop_POP_JUMP_IF_FALSE (hc := hc) (hi := rfl) (hst := rfl)]
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (k := .str "/") (hk := rfl)]
-  rw [runLoop_RETURN_VALUE_top (htr := htr) (htri := rfl) (hc := hc) (hi := rfl)
-    (hst := rfl) (hprev := rfl) (hown := hown)]
+  bytecode_wp
 
 /-- Unified 2-branch WP theorem for `Lib/posixpath.py:_get_sep(path)`. -/
 theorem posixpath_get_sep_wp (P : Program) (om : ObjModel) (f : Frame) (rt rt1 rt2 : Rt)
@@ -875,31 +640,8 @@ theorem fnmatch_fnmatchcase_wp (P : Program) (om : ObjModel) (f : Frame) (rt rt1
         .ok (.bool (!pyIs rt2 matchRes .none))
           { rt2 with pyRecursionRemaining := rt2.pyRecursionRemaining + 1 } := by
   intro fuel
-  cases f; simp only at hptr hstk hown hfast; subst hfast
-  rw [evalFrame_enter P om (fuel + 13) _ rt hrec]
-  simp only [enterState, hptr, hstk]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]; dsimp only
-  rw [runLoop_LOAD_GLOBAL_ok1 (hc := hc) (hi := rfl) (hpnull := rfl) (hname := rfl)
-    (hglob := hgComp _ _ rfl rfl rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_CALL_ext_ok (hc := hc) (hi := rfl) (hst := rfl) (hlen := rfl)
-    (argsRev := [pat]) (self := .null) (callable := compilePatFn)
-    (hnoMeth := Or.inr hnoMethComp) (hnotFn := hnotFnComp)
-    (hcall := hcallComp _) (hpend := hpend1)]; dsimp only
-  rw [runLoop_STORE_FAST (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_PUSH_NULL (hc := hc) (hi := rfl)]; dsimp only
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_CALL_ext_ok (hc := hc) (hi := rfl) (hst := rfl) (hlen := rfl)
-    (argsRev := [name]) (self := .null) (callable := matchFn)
-    (hnoMeth := Or.inr hnoMethMatch) (hnotFn := hnotFnMatch)
-    (hcall := hcallMatch _) (hpend := hpend2)]; dsimp only
-  rw [runLoop_LOAD_COMMON_CONSTANT (hc := hc) (hi := rfl) (hv := rfl)]; dsimp only
-  rw [runLoop_IS_OP (hc := hc) (hi := rfl) (hst := rfl)]; dsimp only
-  rw [show ((if pyIs rt2 matchRes .none = true then 1 else 0) ^^^ 1 != 0) =
-      !pyIs rt2 matchRes .none by cases pyIs rt2 matchRes .none <;> rfl]
-  rw [runLoop_RETURN_VALUE_top (htr := htr) (htri := rfl) (hc := hc) (hi := rfl)
-    (hst := rfl) (hprev := rfl) (hown := hown)]
+  bytecode_wp
+  cases pyIs rt2 matchRes .none <;> rfl
 
 /-! ## `Lib/getopt.py:GetoptError.__str__` -/
 
@@ -917,14 +659,7 @@ theorem getopt_error_str_wp (P : Program) (om : ObjModel) (f : Frame) (rt rt1 : 
       evalFrame P om (fuel + 5) f none rt =
         .ok msg { rt1 with pyRecursionRemaining := rt1.pyRecursionRemaining + 1 } := by
   intro fuel
-  rw [evalFrame_enter P om (fuel + 5) f rt hrec]
-  simp only [enterState, hptr, hstk]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := hf0)]
-  rw [runLoop_LOAD_ATTR_plain_ok (hc := hc) (hi := rfl) (hst := rfl) (hbit := rfl) (hname := rfl)
-    (hattr := hattr _)]
-  rw [runLoop_RETURN_VALUE_top (htr := htr) (htri := rfl) (hc := hc) (hi := rfl)
-    (hst := rfl) (hprev := rfl) (hown := hown)]
+  bytecode_wp
 
 /-- `Lib/getopt.py:GetoptError.__str__(self)` error path: propagates `AttributeError` when `self.msg` raises. -/
 theorem getopt_error_str_err_wp (P : Program) (om : ObjModel) (f : Frame) (rt rt1 : Rt)
@@ -939,12 +674,7 @@ theorem getopt_error_str_err_wp (P : Program) (om : ObjModel) (f : Frame) (rt rt
       evalFrame P om (fuel + 3) f none rt =
         .error (.exc ev) (excFinalRt P { f with instrPtr := 3 } ev rt1) := by
   intro fuel
-  rw [evalFrame_enter P om (fuel + 3) f rt hrec]
-  simp only [enterState, hptr, hstk]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := hf0)]
-  exact runLoop_LOAD_ATTR_plain_err P om fuel _ getopt_error_str_code 0 "msg" self ev [] rt1
-    hc rfl rfl rfl rfl hown rfl rfl (hattr _)
+  bytecode_wp
 
 /-! ## `Lib/_pyio.py`: `FileIO._checkReadable` and `FileIO._checkWritable` (normal + raise paths) -/
 
@@ -963,17 +693,7 @@ theorem pyio_checkReadable_ok_wp (P : Program) (om : ObjModel) (f : Frame) (rt r
       evalFrame P om (fuel + 8) f none rt =
         .ok .none { rt2 with pyRecursionRemaining := rt2.pyRecursionRemaining + 1 } := by
   intro fuel
-  rw [evalFrame_enter P om (fuel + 8) f rt hrec]
-  simp only [enterState, hptr, hstk]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := hf0)]
-  rw [runLoop_LOAD_ATTR_plain_ok (hc := hc) (hi := rfl) (hst := rfl) (hbit := rfl) (hname := rfl)
-    (hattr := hattr _)]
-  rw [runLoop_TO_BOOL_ok (hc := hc) (hi := rfl) (hst := rfl) (htb := htb _)]
-  rw [runLoop_POP_JUMP_IF_TRUE (hc := hc) (hi := rfl) (hst := rfl)]
-  rw [runLoop_LOAD_COMMON_CONSTANT (hc := hc) (hi := rfl) (hv := rfl)]
-  rw [runLoop_RETURN_VALUE_top (htr := htr) (htri := rfl) (hc := hc) (hi := rfl)
-    (hst := rfl) (hprev := rfl) (hown := hown)]
+  bytecode_wp
 
 /-- `Lib/_pyio.py:FileIO._checkReadable(self)` error path when `self._readable` is falsy:
 constructs `UnsupportedOperation("File not open for reading")` and raises via `RAISE_VARARGS 1`. -/
@@ -997,23 +717,7 @@ theorem pyio_checkReadable_err_wp (P : Program) (om : ObjModel) (f : Frame) (rt 
       evalFrame P om (fuel + 9) f none rt =
         .error (.exc ev) (excFinalRt P { f with instrPtr := 30 } ev rt4) := by
   intro fuel
-  rw [evalFrame_enter P om (fuel + 9) f rt hrec]
-  simp only [enterState, hptr, hstk]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := hf0)]
-  rw [runLoop_LOAD_ATTR_plain_ok (hc := hc) (hi := rfl) (hst := rfl) (hbit := rfl) (hname := rfl)
-    (hattr := hattr _)]
-  rw [runLoop_TO_BOOL_ok (hc := hc) (hi := rfl) (hst := rfl) (htb := htb _)]
-  rw [runLoop_POP_JUMP_IF_TRUE (hc := hc) (hi := rfl) (hst := rfl)]
-  rw [runLoop_LOAD_GLOBAL_ok1 (hc := hc) (hi := rfl) (hpnull := rfl) (hname := rfl)
-    (hglob := hgUnsup _ _ rfl rfl rfl)]
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]
-  rw [runLoop_CALL_ext_ok (hc := hc) (hi := rfl) (hst := rfl) (hlen := rfl)
-    (argsRev := [.str "File not open for reading"]) (self := .null) (callable := unsupOp)
-    (hnoMeth := Or.inr hnoMeth) (hnotFn := hnotFn)
-    (hcall := hcall _) (hpend := hpend3)]
-  exact runLoop_RAISE_VARARGS_1 P om fuel _ pyio_checkReadable_code excObj ev [] rt4
-    hc rfl rfl rfl hown rfl (hraise _)
+  bytecode_wp
 
 /-- `Lib/_pyio.py:FileIO._checkWritable(self, msg=None)` normal path when `self._writable` is truthy. -/
 theorem pyio_checkWritable_ok_wp (P : Program) (om : ObjModel) (f : Frame) (rt rt1 rt2 : Rt)
@@ -1030,17 +734,7 @@ theorem pyio_checkWritable_ok_wp (P : Program) (om : ObjModel) (f : Frame) (rt r
       evalFrame P om (fuel + 8) f none rt =
         .ok .none { rt2 with pyRecursionRemaining := rt2.pyRecursionRemaining + 1 } := by
   intro fuel
-  rw [evalFrame_enter P om (fuel + 8) f rt hrec]
-  simp only [enterState, hptr, hstk]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := hf0)]
-  rw [runLoop_LOAD_ATTR_plain_ok (hc := hc) (hi := rfl) (hst := rfl) (hbit := rfl) (hname := rfl)
-    (hattr := hattr _)]
-  rw [runLoop_TO_BOOL_ok (hc := hc) (hi := rfl) (hst := rfl) (htb := htb _)]
-  rw [runLoop_POP_JUMP_IF_TRUE (hc := hc) (hi := rfl) (hst := rfl)]
-  rw [runLoop_LOAD_COMMON_CONSTANT (hc := hc) (hi := rfl) (hv := rfl)]
-  rw [runLoop_RETURN_VALUE_top (htr := htr) (htri := rfl) (hc := hc) (hi := rfl)
-    (hst := rfl) (hprev := rfl) (hown := hown)]
+  bytecode_wp
 
 /-- `Lib/_pyio.py:FileIO._checkWritable(self, msg=None)` error path when `self._writable` is falsy:
 constructs `UnsupportedOperation("File not open for writing")` and raises via `RAISE_VARARGS 1`. -/
@@ -1064,22 +758,6 @@ theorem pyio_checkWritable_err_wp (P : Program) (om : ObjModel) (f : Frame) (rt 
       evalFrame P om (fuel + 9) f none rt =
         .error (.exc ev) (excFinalRt P { f with instrPtr := 30 } ev rt4) := by
   intro fuel
-  rw [evalFrame_enter P om (fuel + 9) f rt hrec]
-  simp only [enterState, hptr, hstk]
-  rw [runLoop_RESUME (hc := hc) (hi := rfl) (hp := hpend)]
-  rw [runLoop_LOAD_FAST_BORROW (hc := hc) (hi := rfl) (hv := hf0)]
-  rw [runLoop_LOAD_ATTR_plain_ok (hc := hc) (hi := rfl) (hst := rfl) (hbit := rfl) (hname := rfl)
-    (hattr := hattr _)]
-  rw [runLoop_TO_BOOL_ok (hc := hc) (hi := rfl) (hst := rfl) (htb := htb _)]
-  rw [runLoop_POP_JUMP_IF_TRUE (hc := hc) (hi := rfl) (hst := rfl)]
-  rw [runLoop_LOAD_GLOBAL_ok1 (hc := hc) (hi := rfl) (hpnull := rfl) (hname := rfl)
-    (hglob := hgUnsup _ _ rfl rfl rfl)]
-  rw [runLoop_LOAD_CONST (hc := hc) (hi := rfl) (hk := rfl)]
-  rw [runLoop_CALL_ext_ok (hc := hc) (hi := rfl) (hst := rfl) (hlen := rfl)
-    (argsRev := [.str "File not open for writing"]) (self := .null) (callable := unsupOp)
-    (hnoMeth := Or.inr hnoMeth) (hnotFn := hnotFn)
-    (hcall := hcall _) (hpend := hpend3)]
-  exact runLoop_RAISE_VARARGS_1 P om fuel _ pyio_checkWritable_code excObj ev [] rt4
-    hc rfl rfl rfl hown rfl (hraise _)
+  bytecode_wp
 
 end PyLean.Bytecode.WPDemo

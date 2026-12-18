@@ -57,3 +57,4 @@ import PyLean.TextLibs
 import PyLean.TextLibs.Diff
 import PyLean.CoreLibs
 import PyLean.CoreLibs.Diff
+import PyLean.BytecodeWP

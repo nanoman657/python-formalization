@@ -1783,7 +1783,7 @@ theorem runLoop_CALL_KW_ext_err (P : Program) (om : ObjModel) (n : Nat) (s : St)
     refine (stk_err (e := .exc ev) (r := { s0.regs with rt := rt' })
       (by simp [s0, beginInstr, hlen]) ?_).trans (by simp only [s0, beginInstr]; rw [hdrop])
     have hcall' : om.call (evalCtx P om n) callable (withSelf self argsRev.reverse) kw s0.regs.rt = .error (.exc ev) rt' := hcall
-    simp [liftM, monadLift, MonadLift.monadLift, RM.lift, bind, EStateM.bind, hcall']
+    simp [liftM, monadLift, RM.lift, EStateM.bind, hcall']
   have hex : execOp e .CALL_KW s0 =
       .error (.exc ev) { regs := { s0.regs with rt := rt' }, stack := rest } := by
     simp only [execOp, CALL_KW, _SPECIALIZE_CALL_KW, bind, EStateM.bind, pure, EStateM.pure]
@@ -1793,6 +1793,1001 @@ theorem runLoop_CALL_KW_ext_err (P : Program) (om : ObjModel) (n : Nat) (s : St)
     _ c { op := .CALL_KW, arg := arg } ev hc hi (by simp)
     (by simpa [s0, beginInstr] using hprev) (by simpa [s0, beginInstr] using hown)
     (by simpa [s0, beginInstr] using hc) het hex
+  simpa [s0, beginInstr] using hstep
+
+/-! ## Exception handling (`try`/`except`): `PUSH_EXC_INFO`, `CHECK_EXC_MATCH`, `POP_EXCEPT`, `RERAISE`, caught unwinds -/
+
+/-- Update the top slot of `tstate->exc_info`. -/
+def setExcInfoVal (v : Val) (rt : Rt) : Rt :=
+  match rt.excInfo with
+  | _ :: rest => { rt with excInfo := v :: rest }
+  | [] => { rt with excInfo := [v] }
+
+/-- Previous exception pushed onto the operand stack by `PUSH_EXC_INFO`. -/
+def pushExcVal (rt : Rt) : Val :=
+  let cur := rt.excInfo.headD .null
+  if cur != .null then cur else .none
+
+/-- Value restored into `tstate->exc_info` by `POP_EXCEPT`. -/
+def popExcVal (v : Val) : Val :=
+  if v == .none then .null else v
+
+theorem setExcInfoTop_eq_val (v : Val) (rt : Rt) :
+    setExcInfoTop v rt = .ok () (setExcInfoVal v rt) := by
+  cases h : rt.excInfo <;> simp [setExcInfoTop, setExcInfoVal, h]
+
+theorem popExcVal_pushExcVal (rt : Rt) (x : Val) (xs : List Val)
+    (he : rt.excInfo = x :: xs) (hne : x ≠ .none) :
+    popExcVal (pushExcVal rt) = x := by
+  simp only [pushExcVal, popExcVal, he, List.headD_cons]
+  by_cases hnull : x = .null
+  · subst hnull; simp
+  · have hbn : (x != Val.null) = true := bne_iff_ne.mpr hnull
+    have hbe : (x == Val.none) = false := beq_false_of_ne hne
+    simp [hbn, hbe]
+
+theorem setExcInfoVal_restore (ev : Val) (rt rt' : Rt) (x : Val) (xs : List Val)
+    (he : rt.excInfo = x :: xs) (hne : x ≠ .none)
+    (he' : rt'.excInfo = (setExcInfoVal ev rt).excInfo) :
+    (setExcInfoVal (popExcVal (pushExcVal rt)) rt').excInfo = rt.excInfo := by
+  rw [popExcVal_pushExcVal rt x xs he hne]
+  unfold setExcInfoVal at he' ⊢
+  rw [he] at he'
+  cases h : rt'.excInfo with
+  | nil => simp [h] at he'
+  | cons y ys =>
+    simp only [h] at he'
+    simp only [he]
+    cases he'
+    rfl
+
+theorem setExcInfoVal_restore_rt (ev : Val) (rt rt' : Rt) (x : Val) (xs : List Val)
+    (he : rt.excInfo = x :: xs) (hne : x ≠ .none)
+    (hother : rt' = setExcInfoVal ev rt) :
+    setExcInfoVal (popExcVal (pushExcVal rt)) rt' = rt := by
+  subst hother
+  rw [popExcVal_pushExcVal rt x xs he hne]
+  cases rt with
+  | mk heap out excInfo pyRec recLim ntv =>
+    simp only [] at he
+    simp [setExcInfoVal, he]
+
+theorem enterState_with_fast (f : Frame) (rt : Rt) (arr : Array Val) (hfast : f.fast = arr) :
+    enterState f rt =
+      { regs := { rt := { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }
+                  frame := { f with fast := arr }
+                  prev := [entryFrame]
+                  next := f.instrPtr }
+        stack := f.stack } := by
+  cases f; simp only [] at hfast; subst hfast; rfl
+
+theorem enterState_eq_of (f : Frame) (rt : Rt) (p : Nat) (stk : List Val)
+    (hptr : f.instrPtr = p) (hstk : f.stack = stk) :
+    enterState f rt =
+      { regs := { rt := { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }
+                  frame := f
+                  prev := [entryFrame]
+                  next := p }
+        stack := stk } := by
+  simp [enterState, hptr, hstk]
+
+theorem enterState_with_fast_of (f : Frame) (rt : Rt) (arr : Array Val) (p : Nat) (stk : List Val)
+    (hfast : f.fast = arr) (hptr : f.instrPtr = p) (hstk : f.stack = stk) :
+    enterState f rt =
+      { regs := { rt := { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }
+                  frame := { f with fast := arr }
+                  prev := [entryFrame]
+                  next := p }
+        stack := stk } := by
+  rw [enterState_with_fast f rt arr hfast, hptr, hstk]
+
+theorem unwind_handled (P : Program) (c : Code) (n : Nat) (ev : Val) (s : St)
+    (handler level : Nat) (lasti : Bool)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hnext : s.regs.next ≠ 0)
+    (hhand : getExceptionHandler c.exceptiontable (s.regs.next - 1) = some (handler, level, lasti)) :
+    unwind P (n + 1) ev s =
+      .cont { regs := { s.regs with next := handler }
+              stack := ev :: (if lasti then Val.tagged s.regs.frame.instrPtr :: s.stack.drop (s.stack.length - level)
+                              else s.stack.drop (s.stack.length - level)) } := by
+  simp only [unwind, hc, Option.map_some, Option.getD_some, hnext, ↓reduceIte, hhand]
+
+theorem unwind_top_none (P : Program) (c : Code) (ev : Val) (s : St)
+    (hprev : s.regs.prev = [entryFrame]) (hown : s.regs.frame.owner = .thread)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hnone : s.regs.next = 0 ∨ getExceptionHandler c.exceptiontable (s.regs.next - 1) = none) :
+    unwind P 3 ev s = .raised ev { s.regs.rt with pyRecursionRemaining := s.regs.rt.pyRecursionRemaining + 1 } := by
+  have htab : (if s.regs.next = 0 then none else getExceptionHandler c.exceptiontable (s.regs.next - 1)) = none := by
+    rcases hnone with h0 | hn
+    · simp [h0]
+    · split <;> simp [hn]
+  simp [unwind, hc, htab, leaveRecursivePy, hprev, frameClearAndPop, hown, pure, EStateM.pure,
+    entryFrame]
+
+theorem runLoop_step_exc_caught (P : Program) (om : ObjModel) (n : Nat) (s s' : St) (c : Code)
+    (ins : Instr) (ev : Val) (handler level : Nat) (lasti : Bool)
+    (hc : P[s.regs.frame.code]? = some c) (hi : c.instrs[s.regs.next]? = some ins)
+    (hne : ins.op ≠ .EXTENDED_ARG)
+    (hc' : P[s'.regs.frame.code]? = some c)
+    (hnext' : s'.regs.next ≠ 0)
+    (hhand : getExceptionHandler c.exceptiontable (s'.regs.next - 1) = some (handler, level, lasti))
+    (hex : execOp (stepEnv P om n ins s.regs.next) ins.op (beginInstr ins.op s) = .error (.exc ev) s') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s'.regs with rt := tracebackHere P s'.regs.frame ev s'.regs.rt, next := handler }
+          stack := ev :: (if lasti then Val.tagged s'.regs.frame.instrPtr :: s'.stack.drop (s'.stack.length - level)
+                          else s'.stack.drop (s'.stack.length - level)) } := by
+  change (match afterInstr P (stepInstr P om (evalCtx P om n) s 6 0) with
+    | .cont s1 => runLoop P om n s1
+    | .ret v rt => .ok v rt
+    | .raised v rt => .error (.exc v) rt
+    | .stop e rt => .error e rt) = _
+  rw [stepInstr_dispatch P om (evalCtx P om n) s c ins hc hi hne, hex]
+  simp only [afterInstr]
+  let st1 : St := { s' with regs := { s'.regs with rt := tracebackHere P s'.regs.frame ev s'.regs.rt } }
+  change (match unwind P (s'.regs.prev.length + 2) ev st1 with
+    | .cont s1 => runLoop P om n s1
+    | .ret v rt => .ok v rt
+    | .raised v rt => .error (.exc v) rt
+    | .stop e rt => .error e rt) = _
+  have hc1 : P[st1.regs.frame.code]? = some c := hc'
+  have hnext1 : st1.regs.next ≠ 0 := hnext'
+  have hhand1 : getExceptionHandler c.exceptiontable (st1.regs.next - 1) = some (handler, level, lasti) := hhand
+  rw [unwind_handled P c (s'.regs.prev.length + 1) ev st1 handler level lasti hc1 hnext1 hhand1]
+
+theorem runLoop_step_exc_uncaught_top (P : Program) (om : ObjModel) (n : Nat) (s s' : St) (c : Code)
+    (ins : Instr) (ev : Val)
+    (hc : P[s.regs.frame.code]? = some c) (hi : c.instrs[s.regs.next]? = some ins)
+    (hne : ins.op ≠ .EXTENDED_ARG)
+    (hprev : s'.regs.prev = [entryFrame]) (hown : s'.regs.frame.owner = .thread)
+    (hc' : P[s'.regs.frame.code]? = some c)
+    (hnone : s'.regs.next = 0 ∨ getExceptionHandler c.exceptiontable (s'.regs.next - 1) = none)
+    (hex : execOp (stepEnv P om n ins s.regs.next) ins.op (beginInstr ins.op s) = .error (.exc ev) s') :
+    runLoop P om (n + 1) s = .error (.exc ev) (excFinalRt P s'.regs.frame ev s'.regs.rt) := by
+  change (match afterInstr P (stepInstr P om (evalCtx P om n) s 6 0) with
+    | .cont s1 => runLoop P om n s1
+    | .ret v rt => .ok v rt
+    | .raised v rt => .error (.exc v) rt
+    | .stop e rt => .error e rt) = _
+  rw [stepInstr_dispatch P om (evalCtx P om n) s c ins hc hi hne, hex]
+  simp only [afterInstr]
+  let st1 : St := { s' with regs := { s'.regs with rt := tracebackHere P s'.regs.frame ev s'.regs.rt } }
+  have hprev1 : st1.regs.prev = [entryFrame] := hprev
+  have hown1 : st1.regs.frame.owner = .thread := hown
+  have hc1 : P[st1.regs.frame.code]? = some c := hc'
+  have hnone1 : st1.regs.next = 0 ∨ getExceptionHandler c.exceptiontable (st1.regs.next - 1) = none := hnone
+  rw [show s'.regs.prev.length + 2 = 3 by simp [hprev]]
+  rw [unwind_top_none P c ev st1 hprev1 hown1 hc1 hnone1]
+  rfl
+
+theorem runLoop_step_unwind_caught (P : Program) (om : ObjModel) (n : Nat) (s s' : St) (c : Code)
+    (ins : Instr) (ev : Val) (handler level : Nat) (lasti : Bool)
+    (hc : P[s.regs.frame.code]? = some c) (hi : c.instrs[s.regs.next]? = some ins)
+    (hne : ins.op ≠ .EXTENDED_ARG)
+    (hc' : P[s'.regs.frame.code]? = some c)
+    (hnext' : s'.regs.next ≠ 0)
+    (hhand : getExceptionHandler c.exceptiontable (s'.regs.next - 1) = some (handler, level, lasti))
+    (hex : execOp (stepEnv P om n ins s.regs.next) ins.op (beginInstr ins.op s) = .error (.unwind ev) s') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s'.regs with next := handler }
+          stack := ev :: (if lasti then Val.tagged s'.regs.frame.instrPtr :: s'.stack.drop (s'.stack.length - level)
+                          else s'.stack.drop (s'.stack.length - level)) } := by
+  change (match afterInstr P (stepInstr P om (evalCtx P om n) s 6 0) with
+    | .cont s1 => runLoop P om n s1
+    | .ret v rt => .ok v rt
+    | .raised v rt => .error (.exc v) rt
+    | .stop e rt => .error e rt) = _
+  rw [stepInstr_dispatch P om (evalCtx P om n) s c ins hc hi hne, hex]
+  simp only [afterInstr]
+  rw [unwind_handled P c (s'.regs.prev.length + 1) ev s' handler level lasti hc' hnext' hhand]
+
+theorem runLoop_step_unwind_top (P : Program) (om : ObjModel) (n : Nat) (s s' : St) (c : Code)
+    (ins : Instr) (ev : Val)
+    (hc : P[s.regs.frame.code]? = some c) (hi : c.instrs[s.regs.next]? = some ins)
+    (hne : ins.op ≠ .EXTENDED_ARG)
+    (hprev : s'.regs.prev = [entryFrame]) (hown : s'.regs.frame.owner = .thread)
+    (hc' : P[s'.regs.frame.code]? = some c)
+    (hnone : s'.regs.next = 0 ∨ getExceptionHandler c.exceptiontable (s'.regs.next - 1) = none)
+    (hex : execOp (stepEnv P om n ins s.regs.next) ins.op (beginInstr ins.op s) = .error (.unwind ev) s') :
+    runLoop P om (n + 1) s =
+      .error (.exc ev) { s'.regs.rt with pyRecursionRemaining := s'.regs.rt.pyRecursionRemaining + 1 } := by
+  change (match afterInstr P (stepInstr P om (evalCtx P om n) s 6 0) with
+    | .cont s1 => runLoop P om n s1
+    | .ret v rt => .ok v rt
+    | .raised v rt => .error (.exc v) rt
+    | .stop e rt => .error e rt) = _
+  rw [stepInstr_dispatch P om (evalCtx P om n) s c ins hc hi hne, hex]
+  simp only [afterInstr]
+  rw [show s'.regs.prev.length + 2 = 3 by simp [hprev]]
+  rw [unwind_top_none P c ev s' hprev hown hc' hnone]
+
+theorem runLoop_PUSH_EXC_INFO (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (ev : Val) (rest : List Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .PUSH_EXC_INFO, arg := arg })
+    (hst : s.stack = ev :: rest) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with rt := setExcInfoVal ev s.regs.rt
+                                frame := { s.regs.frame with instrPtr := s.regs.next }
+                                next := s.regs.next + 1 }
+          stack := ev :: pushExcVal s.regs.rt :: rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst
+  subst hst
+  show stk 1 2 _ _ = _
+  refine (stk_ok (outs := [pushExcVal regs.rt, ev])
+    (r := { (beginInstr .PUSH_EXC_INFO { regs := regs, stack := ev :: rest }).regs with
+            rt := setExcInfoVal ev regs.rt })
+    (by simp [beginInstr]) ?_ rfl).trans ?_
+  · simp [beginInstr, getExcInfoTop, setExcInfoTop_eq_val, pushExcVal,
+      liftM, monadLift, MonadLift.monadLift, RM.lift, bind, EStateM.bind, pure, EStateM.pure]
+  · simp [beginInstr, show instrSize .PUSH_EXC_INFO = 1 from by decide]
+
+theorem runLoop_CHECK_EXC_MATCH_ok (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (matchTy ev : Val) (matched : Bool) (rest : List Val) (rt1 rt2 : Rt)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .CHECK_EXC_MATCH, arg := arg })
+    (hst : s.stack = matchTy :: ev :: rest)
+    (hvalid : checkExceptTypeValid matchTy s.regs.rt = .ok () rt1)
+    (hmatch : givenMatches ev 8 matchTy rt1 = .ok matched rt2) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with rt := rt2
+                                frame := { s.regs.frame with instrPtr := s.regs.next }
+                                next := s.regs.next + 1 }
+          stack := .bool matched :: ev :: rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hvalid hmatch
+  subst hst
+  show stkK 2 2 _ _ = _
+  refine (stkK_ok (outs := [ev, .bool matched])
+    (r := { (beginInstr .CHECK_EXC_MATCH { regs := regs, stack := matchTy :: ev :: rest }).regs with rt := rt2 })
+    (by simp [beginInstr]) ?_ rfl).trans ?_
+  · simp [beginInstr, hvalid, hmatch, liftM, monadLift, MonadLift.monadLift, RM.lift,
+      bind, EStateM.bind, pure, EStateM.pure]
+  · simp [beginInstr, show instrSize .CHECK_EXC_MATCH = 1 from by decide]
+
+theorem runLoop_CHECK_EXC_MATCH_err_caught (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (matchTy ev errV : Val) (rest : List Val) (rt1 : Rt)
+    (handler level : Nat) (lasti : Bool)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .CHECK_EXC_MATCH, arg := arg })
+    (hst : s.stack = matchTy :: ev :: rest)
+    (hhand : getExceptionHandler c.exceptiontable s.regs.next = some (handler, level, lasti))
+    (hvalid : checkExceptTypeValid matchTy s.regs.rt = .error (.exc errV) rt1) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with
+            rt := tracebackHere P { s.regs.frame with instrPtr := s.regs.next } errV rt1
+            frame := { s.regs.frame with instrPtr := s.regs.next }
+            next := handler }
+          stack := errV ::
+            (if lasti then Val.tagged s.regs.next :: (matchTy :: ev :: rest).drop ((matchTy :: ev :: rest).length - level)
+             else (matchTy :: ev :: rest).drop ((matchTy :: ev :: rest).length - level)) } := by
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hvalid
+  subst hst
+  let e := stepEnv P om n { op := .CHECK_EXC_MATCH, arg := arg } regs.next
+  let s0 := beginInstr .CHECK_EXC_MATCH { regs := regs, stack := matchTy :: ev :: rest }
+  have hex : execOp e .CHECK_EXC_MATCH s0 =
+      .error (.exc errV) { regs := { s0.regs with rt := rt1 }, stack := matchTy :: ev :: rest } := by
+    show stkK 2 2 _ s0 = _
+    refine stkK_err (by simp [s0, beginInstr]) ?_
+    simp [s0, beginInstr, hvalid, liftM, monadLift, MonadLift.monadLift, RM.lift, bind, EStateM.bind]
+  have hnext0 : s0.regs.next ≠ 0 := by
+    simp [s0, beginInstr, show instrSize .CHECK_EXC_MATCH = 1 from by decide]
+  have hhand0 : getExceptionHandler c.exceptiontable (s0.regs.next - 1) = some (handler, level, lasti) := by
+    simpa [s0, beginInstr, show instrSize .CHECK_EXC_MATCH = 1 from by decide] using hhand
+  have hstep := runLoop_step_exc_caught P om n { regs := regs, stack := matchTy :: ev :: rest }
+    { regs := { s0.regs with rt := rt1 }, stack := matchTy :: ev :: rest }
+    c { op := .CHECK_EXC_MATCH, arg := arg } errV handler level lasti
+    hc hi (by simp) (by simpa [s0, beginInstr] using hc) hnext0 hhand0 hex
+  simpa [s0, beginInstr] using hstep
+
+theorem runLoop_CHECK_EXC_MATCH_err_uncaught_top (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (matchTy ev errV : Val) (rest : List Val) (rt1 : Rt)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .CHECK_EXC_MATCH, arg := arg })
+    (hst : s.stack = matchTy :: ev :: rest)
+    (hprev : s.regs.prev = [entryFrame]) (hown : s.regs.frame.owner = .thread)
+    (hnone : getExceptionHandler c.exceptiontable s.regs.next = none)
+    (hvalid : checkExceptTypeValid matchTy s.regs.rt = .error (.exc errV) rt1) :
+    runLoop P om (n + 1) s =
+      .error (.exc errV) (excFinalRt P { s.regs.frame with instrPtr := s.regs.next } errV rt1) := by
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hprev hown hvalid
+  subst hst
+  let e := stepEnv P om n { op := .CHECK_EXC_MATCH, arg := arg } regs.next
+  let s0 := beginInstr .CHECK_EXC_MATCH { regs := regs, stack := matchTy :: ev :: rest }
+  have hex : execOp e .CHECK_EXC_MATCH s0 =
+      .error (.exc errV) { regs := { s0.regs with rt := rt1 }, stack := matchTy :: ev :: rest } := by
+    show stkK 2 2 _ s0 = _
+    refine stkK_err (by simp [s0, beginInstr]) ?_
+    simp [s0, beginInstr, hvalid, liftM, monadLift, MonadLift.monadLift, RM.lift, bind, EStateM.bind]
+  have hnone0 : ({ regs := { s0.regs with rt := rt1 }, stack := matchTy :: ev :: rest } : St).regs.next = 0 ∨
+      getExceptionHandler c.exceptiontable (({ regs := { s0.regs with rt := rt1 }, stack := matchTy :: ev :: rest } : St).regs.next - 1) = none := by
+    right
+    simpa [s0, beginInstr, show instrSize .CHECK_EXC_MATCH = 1 from by decide] using hnone
+  have hstep := runLoop_step_exc_uncaught_top P om n { regs := regs, stack := matchTy :: ev :: rest }
+    { regs := { s0.regs with rt := rt1 }, stack := matchTy :: ev :: rest }
+    c { op := .CHECK_EXC_MATCH, arg := arg } errV hc hi (by simp)
+    (by simpa [s0, beginInstr] using hprev) (by simpa [s0, beginInstr] using hown)
+    (by simpa [s0, beginInstr] using hc) hnone0 hex
+  simpa [s0, beginInstr] using hstep
+
+theorem runLoop_POP_EXCEPT (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (prevExc : Val) (rest : List Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .POP_EXCEPT, arg := arg })
+    (hst : s.stack = prevExc :: rest) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with rt := setExcInfoVal (popExcVal prevExc) s.regs.rt
+                                frame := { s.regs.frame with instrPtr := s.regs.next }
+                                next := s.regs.next + 1 }
+          stack := rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst
+  subst hst
+  show stk 1 0 _ _ = _
+  refine (stk_ok (outs := [])
+    (r := { (beginInstr .POP_EXCEPT { regs := regs, stack := prevExc :: rest }).regs with
+            rt := setExcInfoVal (popExcVal prevExc) regs.rt })
+    (by simp [beginInstr]) ?_ rfl).trans ?_
+  · simp [beginInstr, popExcVal, setExcInfoTop_eq_val,
+      liftM, monadLift, MonadLift.monadLift, RM.lift, bind, EStateM.bind, pure, EStateM.pure]
+  · simp [beginInstr, show instrSize .POP_EXCEPT = 1 from by decide]
+
+theorem runLoop_RERAISE_0_caught (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (ev : Val) (rest : List Val) (handler level : Nat) (lasti : Bool)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .RERAISE, arg := 0 })
+    (hst : s.stack = ev :: rest)
+    (hhand : getExceptionHandler c.exceptiontable s.regs.next = some (handler, level, lasti)) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with
+            frame := { s.regs.frame with instrPtr := s.regs.next }
+            next := handler }
+          stack := ev ::
+            (if lasti then Val.tagged s.regs.next :: rest.drop (rest.length - level)
+             else rest.drop (rest.length - level)) } := by
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst
+  subst hst
+  let e := stepEnv P om n { op := .RERAISE, arg := 0 } regs.next
+  let s0 := beginInstr .RERAISE { regs := regs, stack := ev :: rest }
+  have hex : execOp e .RERAISE s0 = .error (.unwind ev) { regs := s0.regs, stack := rest } := by
+    simp [execOp, RERAISE, popN, s0, beginInstr, e, bind, EStateM.bind,
+      throw, throwThe, MonadExcept.throw, EStateM.throw, MonadExceptOf.throw]
+  have hnext0 : s0.regs.next ≠ 0 := by
+    simp [s0, beginInstr, show instrSize .RERAISE = 1 from by decide]
+  have hhand0 : getExceptionHandler c.exceptiontable (s0.regs.next - 1) = some (handler, level, lasti) := by
+    simpa [s0, beginInstr, show instrSize .RERAISE = 1 from by decide] using hhand
+  have hstep := runLoop_step_unwind_caught P om n { regs := regs, stack := ev :: rest }
+    { regs := s0.regs, stack := rest } c { op := .RERAISE, arg := 0 } ev handler level lasti
+    hc hi (by simp) (by simpa [s0, beginInstr] using hc) hnext0 hhand0 hex
+  simpa [s0, beginInstr] using hstep
+
+theorem runLoop_RERAISE_0_top (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (ev : Val) (rest : List Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .RERAISE, arg := 0 })
+    (hst : s.stack = ev :: rest)
+    (hprev : s.regs.prev = [entryFrame]) (hown : s.regs.frame.owner = .thread)
+    (hnone : getExceptionHandler c.exceptiontable s.regs.next = none) :
+    runLoop P om (n + 1) s =
+      .error (.exc ev) { s.regs.rt with pyRecursionRemaining := s.regs.rt.pyRecursionRemaining + 1 } := by
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hprev hown
+  subst hst
+  let e := stepEnv P om n { op := .RERAISE, arg := 0 } regs.next
+  let s0 := beginInstr .RERAISE { regs := regs, stack := ev :: rest }
+  have hex : execOp e .RERAISE s0 = .error (.unwind ev) { regs := s0.regs, stack := rest } := by
+    simp [execOp, RERAISE, popN, s0, beginInstr, e, bind, EStateM.bind,
+      throw, throwThe, MonadExcept.throw, EStateM.throw, MonadExceptOf.throw]
+  have hnone0 : s0.regs.next = 0 ∨ getExceptionHandler c.exceptiontable (s0.regs.next - 1) = none := by
+    right; simpa [s0, beginInstr, show instrSize .RERAISE = 1 from by decide] using hnone
+  have hstep := runLoop_step_unwind_top P om n { regs := regs, stack := ev :: rest }
+    { regs := s0.regs, stack := rest } c { op := .RERAISE, arg := 0 } ev hc hi (by simp)
+    (by simpa [s0, beginInstr] using hprev) (by simpa [s0, beginInstr] using hown)
+    (by simpa [s0, beginInstr] using hc) hnone0 hex
+  simpa [s0, beginInstr] using hstep
+
+theorem runLoop_RERAISE_1_caught (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (ev : Val) (lastiPtr : Nat) (rest : List Val) (handler level : Nat) (lasti : Bool)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .RERAISE, arg := 1 })
+    (hst : s.stack = ev :: .tagged lastiPtr :: rest)
+    (hhand : getExceptionHandler c.exceptiontable s.regs.next = some (handler, level, lasti)) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with
+            frame := { s.regs.frame with instrPtr := lastiPtr }
+            next := handler }
+          stack := ev ::
+            (if lasti then Val.tagged lastiPtr :: (.tagged lastiPtr :: rest).drop ((.tagged lastiPtr :: rest).length - level)
+             else (.tagged lastiPtr :: rest).drop ((.tagged lastiPtr :: rest).length - level)) } := by
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst
+  subst hst
+  let e := stepEnv P om n { op := .RERAISE, arg := 1 } regs.next
+  let s0 := beginInstr .RERAISE { regs := regs, stack := ev :: .tagged lastiPtr :: rest }
+  let s1 : St := { regs := { s0.regs with frame := { s0.regs.frame with instrPtr := lastiPtr } }, stack := .tagged lastiPtr :: rest }
+  have hex : execOp e .RERAISE s0 = .error (.unwind ev) s1 := by
+    simp [execOp, RERAISE, popN, peekN, s0, s1, beginInstr, e, modifyFrame, bind, EStateM.bind,
+      BM.lift, throw, throwThe, MonadExcept.throw, EStateM.throw, MonadExceptOf.throw]
+  have hnext1 : s1.regs.next ≠ 0 := by
+    simp [s1, s0, beginInstr, show instrSize .RERAISE = 1 from by decide]
+  have hhand1 : getExceptionHandler c.exceptiontable (s1.regs.next - 1) = some (handler, level, lasti) := by
+    simpa [s1, s0, beginInstr, show instrSize .RERAISE = 1 from by decide] using hhand
+  have hstep := runLoop_step_unwind_caught P om n { regs := regs, stack := ev :: .tagged lastiPtr :: rest }
+    s1 c { op := .RERAISE, arg := 1 } ev handler level lasti
+    hc hi (by simp) (by simpa [s1, s0, beginInstr] using hc) hnext1 hhand1 hex
+  simpa [s1, s0, beginInstr] using hstep
+
+theorem runLoop_RERAISE_1_top (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (ev : Val) (lastiPtr : Nat) (rest : List Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .RERAISE, arg := 1 })
+    (hst : s.stack = ev :: .tagged lastiPtr :: rest)
+    (hprev : s.regs.prev = [entryFrame]) (hown : s.regs.frame.owner = .thread)
+    (hnone : getExceptionHandler c.exceptiontable s.regs.next = none) :
+    runLoop P om (n + 1) s =
+      .error (.exc ev) { s.regs.rt with pyRecursionRemaining := s.regs.rt.pyRecursionRemaining + 1 } := by
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hprev hown
+  subst hst
+  let e := stepEnv P om n { op := .RERAISE, arg := 1 } regs.next
+  let s0 := beginInstr .RERAISE { regs := regs, stack := ev :: .tagged lastiPtr :: rest }
+  let s1 : St := { regs := { s0.regs with frame := { s0.regs.frame with instrPtr := lastiPtr } }, stack := .tagged lastiPtr :: rest }
+  have hex : execOp e .RERAISE s0 = .error (.unwind ev) s1 := by
+    simp [execOp, RERAISE, popN, peekN, s0, s1, beginInstr, e, modifyFrame, bind, EStateM.bind,
+      BM.lift, throw, throwThe, MonadExcept.throw, EStateM.throw, MonadExceptOf.throw]
+  have hnone1 : s1.regs.next = 0 ∨ getExceptionHandler c.exceptiontable (s1.regs.next - 1) = none := by
+    right; simpa [s1, s0, beginInstr, show instrSize .RERAISE = 1 from by decide] using hnone
+  have hstep := runLoop_step_unwind_top P om n { regs := regs, stack := ev :: .tagged lastiPtr :: rest }
+    s1 c { op := .RERAISE, arg := 1 } ev hc hi (by simp)
+    (by simpa [s1, s0, beginInstr] using hprev) (by simpa [s1, s0, beginInstr] using hown)
+    (by simpa [s1, s0, beginInstr] using hc) hnone1 hex
+  simpa [s1, s0, beginInstr] using hstep
+
+/-! ### Caught-handler and general-uncaught bridges for raising instructions -/
+
+theorem runLoop_CALL_ext_err_caught (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (argsRev : List Val) (self callable ev : Val) (rest : List Val) (rt' : Rt)
+    (handler level : Nat) (lasti : Bool)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .CALL, arg := arg })
+    (hst : s.stack = argsRev ++ self :: callable :: rest) (hlen : argsRev.length = arg)
+    (hhand : getExceptionHandler c.exceptiontable (s.regs.next + 3) = some (handler, level, lasti))
+    (hnoMeth : self ≠ .null ∨ methodParts callable s.regs.rt = .ok none s.regs.rt)
+    (hnotFn : isFunction callable s.regs.rt = .ok false s.regs.rt)
+    (hcall : om.call (evalCtx P om n) callable (withSelf self argsRev.reverse) [] s.regs.rt = .error (.exc ev) rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with
+            rt := tracebackHere P { s.regs.frame with instrPtr := s.regs.next } ev rt'
+            frame := { s.regs.frame with instrPtr := s.regs.next }
+            next := handler }
+          stack := ev ::
+            (if lasti then Val.tagged s.regs.next :: rest.drop (rest.length - level)
+             else rest.drop (rest.length - level)) } := by
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hnoMeth hnotFn hcall
+  subst hst
+  let e := stepEnv P om n { op := .CALL, arg := arg } regs.next
+  let s0 := beginInstr .CALL { regs := regs, stack := argsRev ++ self :: callable :: rest }
+  have htake := list_take_rev_call arg argsRev self callable rest hlen
+  have hdrop := list_drop_call arg argsRev self callable rest hlen
+  have hmexp : _MAYBE_EXPAND_METHOD e s0 = .ok () s0 :=
+    maybe_expand_method_noop e s0 arg argsRev self callable rest rfl rfl hlen hnotFn hnoMeth
+  have hdo : _DO_CALL e s0 =
+      .error (.exc ev) { regs := { s0.regs with rt := rt' }, stack := rest } := by
+    have hpeek : peekN (arg + 2) s0 = .ok (callable :: self :: argsRev.reverse) s0 := by
+      simp [peekN, s0, beginInstr, hlen, htake]
+    have hnotFn' : isFunction callable s0.regs.rt = .ok false s0.regs.rt := hnotFn
+    simp only [_DO_CALL, e, hpeek, bind, EStateM.bind, pure,
+      BM.lift, liftM, monadLift, MonadLift.monadLift, RM.lift, hnotFn']
+    change stk (arg + 2) 1 _ s0 = _
+    refine (stk_err (e := .exc ev) (r := { s0.regs with rt := rt' })
+      (by simp [s0, beginInstr, hlen]) ?_).trans (by simp only [s0, beginInstr]; rw [hdrop])
+    have hcall' : om.call (evalCtx P om n) callable (withSelf self argsRev.reverse) [] s0.regs.rt = .error (.exc ev) rt' := hcall
+    simp [RM.lift, EStateM.bind, hcall']
+  have hex : execOp e .CALL s0 =
+      .error (.exc ev) { regs := { s0.regs with rt := rt' }, stack := rest } := by
+    simp only [execOp, CALL, _SPECIALIZE_CALL, bind, EStateM.bind, pure, EStateM.pure]
+    change ((_MAYBE_EXPAND_METHOD e >>= fun _ => _DO_CALL e >>= fun _ => _CHECK_PERIODIC_AT_END e) s0) = _
+    simp only [bind, EStateM.bind, hmexp, hdo]
+  have hnext0 : s0.regs.next ≠ 0 := by
+    simp [s0, beginInstr, show instrSize .CALL = 4 from by decide]
+  have hhand0 : getExceptionHandler c.exceptiontable (s0.regs.next - 1) = some (handler, level, lasti) := by
+    simpa [s0, beginInstr, show instrSize .CALL = 4 from by decide] using hhand
+  have hstep := runLoop_step_exc_caught P om n { regs := regs, stack := argsRev ++ self :: callable :: rest }
+    { regs := { s0.regs with rt := rt' }, stack := rest }
+    c { op := .CALL, arg := arg } ev handler level lasti hc hi (by simp)
+    (by simpa [s0, beginInstr] using hc) hnext0 hhand0 hex
+  simpa [s0, beginInstr] using hstep
+
+theorem runLoop_CALL_ext_err_uncaught_top (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (argsRev : List Val) (self callable ev : Val) (rest : List Val) (rt' : Rt)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .CALL, arg := arg })
+    (hst : s.stack = argsRev ++ self :: callable :: rest) (hlen : argsRev.length = arg)
+    (hprev : s.regs.prev = [entryFrame]) (hown : s.regs.frame.owner = .thread)
+    (hnone : getExceptionHandler c.exceptiontable (s.regs.next + 3) = none)
+    (hnoMeth : self ≠ .null ∨ methodParts callable s.regs.rt = .ok none s.regs.rt)
+    (hnotFn : isFunction callable s.regs.rt = .ok false s.regs.rt)
+    (hcall : om.call (evalCtx P om n) callable (withSelf self argsRev.reverse) [] s.regs.rt = .error (.exc ev) rt') :
+    runLoop P om (n + 1) s =
+      .error (.exc ev) (excFinalRt P { s.regs.frame with instrPtr := s.regs.next } ev rt') := by
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hprev hown hnoMeth hnotFn hcall
+  subst hst
+  let e := stepEnv P om n { op := .CALL, arg := arg } regs.next
+  let s0 := beginInstr .CALL { regs := regs, stack := argsRev ++ self :: callable :: rest }
+  have htake := list_take_rev_call arg argsRev self callable rest hlen
+  have hdrop := list_drop_call arg argsRev self callable rest hlen
+  have hmexp : _MAYBE_EXPAND_METHOD e s0 = .ok () s0 :=
+    maybe_expand_method_noop e s0 arg argsRev self callable rest rfl rfl hlen hnotFn hnoMeth
+  have hdo : _DO_CALL e s0 =
+      .error (.exc ev) { regs := { s0.regs with rt := rt' }, stack := rest } := by
+    have hpeek : peekN (arg + 2) s0 = .ok (callable :: self :: argsRev.reverse) s0 := by
+      simp [peekN, s0, beginInstr, hlen, htake]
+    have hnotFn' : isFunction callable s0.regs.rt = .ok false s0.regs.rt := hnotFn
+    simp only [_DO_CALL, e, hpeek, bind, EStateM.bind, pure,
+      BM.lift, liftM, monadLift, MonadLift.monadLift, RM.lift, hnotFn']
+    change stk (arg + 2) 1 _ s0 = _
+    refine (stk_err (e := .exc ev) (r := { s0.regs with rt := rt' })
+      (by simp [s0, beginInstr, hlen]) ?_).trans (by simp only [s0, beginInstr]; rw [hdrop])
+    have hcall' : om.call (evalCtx P om n) callable (withSelf self argsRev.reverse) [] s0.regs.rt = .error (.exc ev) rt' := hcall
+    simp [RM.lift, EStateM.bind, hcall']
+  have hex : execOp e .CALL s0 =
+      .error (.exc ev) { regs := { s0.regs with rt := rt' }, stack := rest } := by
+    simp only [execOp, CALL, _SPECIALIZE_CALL, bind, EStateM.bind, pure, EStateM.pure]
+    change ((_MAYBE_EXPAND_METHOD e >>= fun _ => _DO_CALL e >>= fun _ => _CHECK_PERIODIC_AT_END e) s0) = _
+    simp only [bind, EStateM.bind, hmexp, hdo]
+  have hnone0 : s0.regs.next = 0 ∨ getExceptionHandler c.exceptiontable (s0.regs.next - 1) = none := by
+    right; simpa [s0, beginInstr, show instrSize .CALL = 4 from by decide] using hnone
+  have hstep := runLoop_step_exc_uncaught_top P om n { regs := regs, stack := argsRev ++ self :: callable :: rest }
+    { regs := { s0.regs with rt := rt' }, stack := rest }
+    c { op := .CALL, arg := arg } ev hc hi (by simp)
+    (by simpa [s0, beginInstr] using hprev) (by simpa [s0, beginInstr] using hown)
+    (by simpa [s0, beginInstr] using hc) hnone0 hex
+  simpa [s0, beginInstr] using hstep
+
+theorem runLoop_CALL_KW_ext_err_caught (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (kwv : Val) (argsRev : List Val) (self callable ev : Val)
+    (kw : List String) (rest : List Val) (rt' : Rt) (handler level : Nat) (lasti : Bool)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .CALL_KW, arg := arg })
+    (hst : s.stack = kwv :: argsRev ++ self :: callable :: rest) (hlen : argsRev.length = arg)
+    (hhand : getExceptionHandler c.exceptiontable (s.regs.next + 3) = some (handler, level, lasti))
+    (hkw : kwNames kwv s.regs.rt = .ok kw s.regs.rt)
+    (hnoMeth : self ≠ .null ∨ methodParts callable s.regs.rt = .ok none s.regs.rt)
+    (hnotFn : isFunction callable s.regs.rt = .ok false s.regs.rt)
+    (hcall : om.call (evalCtx P om n) callable (withSelf self argsRev.reverse) kw s.regs.rt = .error (.exc ev) rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with
+            rt := tracebackHere P { s.regs.frame with instrPtr := s.regs.next } ev rt'
+            frame := { s.regs.frame with instrPtr := s.regs.next }
+            next := handler }
+          stack := ev ::
+            (if lasti then Val.tagged s.regs.next :: rest.drop (rest.length - level)
+             else rest.drop (rest.length - level)) } := by
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hkw hnoMeth hnotFn hcall
+  subst hst
+  let e := stepEnv P om n { op := .CALL_KW, arg := arg } regs.next
+  let s0 := beginInstr .CALL_KW { regs := regs, stack := kwv :: argsRev ++ self :: callable :: rest }
+  have htake := list_take_rev_call_kw arg kwv argsRev self callable rest hlen
+  have hdrop := list_drop_call_kw arg kwv argsRev self callable rest hlen
+  have hmexp : _MAYBE_EXPAND_METHOD_KW e s0 = .ok () s0 :=
+    maybe_expand_method_kw_noop e s0 arg kwv argsRev self callable rest rfl rfl hlen hnotFn hnoMeth
+  have hdo : _DO_CALL_KW e s0 =
+      .error (.exc ev) { regs := { s0.regs with rt := rt' }, stack := rest } := by
+    have hp : arg + 3 ≤ (kwv :: argsRev ++ self :: callable :: rest).length := by simp [hlen]
+    have hpeek : peekN (arg + 3) s0 = .ok (callable :: self :: (argsRev.reverse ++ [kwv])) s0 := by
+      simp only [peekN, s0, beginInstr, hp, ↓reduceIte, htake]
+    have hkw' : kwNames kwv s0.regs.rt = .ok kw s0.regs.rt := hkw
+    have hnotFn' : isFunction callable s0.regs.rt = .ok false s0.regs.rt := hnotFn
+    simp only [_DO_CALL_KW, e, hpeek, dropLast_append_one,
+      List.getLastD_eq_getLast?, getLast?_append_one, Option.getD_some,
+      bind, EStateM.bind, pure, BM.lift, liftM, monadLift, MonadLift.monadLift,
+      RM.lift, hkw', hnotFn']
+    change stk (arg + 3) 1 _ s0 = _
+    refine (stk_err (e := .exc ev) (r := { s0.regs with rt := rt' })
+      (by simp [s0, beginInstr, hlen]) ?_).trans (by simp only [s0, beginInstr]; rw [hdrop])
+    have hcall' : om.call (evalCtx P om n) callable (withSelf self argsRev.reverse) kw s0.regs.rt = .error (.exc ev) rt' := hcall
+    simp [RM.lift, EStateM.bind, hcall']
+  have hex : execOp e .CALL_KW s0 =
+      .error (.exc ev) { regs := { s0.regs with rt := rt' }, stack := rest } := by
+    simp only [execOp, CALL_KW, _SPECIALIZE_CALL_KW, bind, EStateM.bind, pure, EStateM.pure]
+    change ((_MAYBE_EXPAND_METHOD_KW e >>= fun _ => _DO_CALL_KW e) s0) = _
+    simp only [bind, EStateM.bind, hmexp, hdo]
+  have hnext0 : s0.regs.next ≠ 0 := by
+    simp [s0, beginInstr, show instrSize .CALL_KW = 4 from by decide]
+  have hhand0 : getExceptionHandler c.exceptiontable (s0.regs.next - 1) = some (handler, level, lasti) := by
+    simpa [s0, beginInstr, show instrSize .CALL_KW = 4 from by decide] using hhand
+  have hstep := runLoop_step_exc_caught P om n { regs := regs, stack := kwv :: argsRev ++ self :: callable :: rest }
+    { regs := { s0.regs with rt := rt' }, stack := rest }
+    c { op := .CALL_KW, arg := arg } ev handler level lasti hc hi (by simp)
+    (by simpa [s0, beginInstr] using hc) hnext0 hhand0 hex
+  simpa [s0, beginInstr] using hstep
+
+theorem runLoop_LOAD_GLOBAL_err_caught (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (name : String) (ev : Val) (rt' : Rt) (handler level : Nat) (lasti : Bool)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .LOAD_GLOBAL, arg := arg })
+    (hhand : getExceptionHandler c.exceptiontable (s.regs.next + 4) = some (handler, level, lasti))
+    (hname : c.names[arg >>> 1]? = some name)
+    (hglob : (loadGlobal (stepEnv P om n { op := .LOAD_GLOBAL, arg := arg } s.regs.next) name)
+      (beginInstr .LOAD_GLOBAL s).regs = .error (.exc ev) { (beginInstr .LOAD_GLOBAL s).regs with rt := rt' }) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with
+            rt := tracebackHere P { s.regs.frame with instrPtr := s.regs.next } ev rt'
+            frame := { s.regs.frame with instrPtr := s.regs.next }
+            next := handler }
+          stack := ev ::
+            (if lasti then Val.tagged s.regs.next :: s.stack.drop (s.stack.length - level)
+             else s.stack.drop (s.stack.length - level)) } := by
+  let e := stepEnv P om n { op := .LOAD_GLOBAL, arg := arg } s.regs.next
+  let s0 := beginInstr .LOAD_GLOBAL s
+  have hc' : e.P[s0.regs.frame.code]? = some c := by simpa [s0, beginInstr, e] using hc
+  have hname' : getName e (e.oparg >>> 1) s0.regs = .ok name s0.regs := by
+    simp [getName, getCode_ok hc', hname, bind, EStateM.bind, pure, EStateM.pure, e]
+  have hglob' : loadGlobal e name s0.regs = .error (.exc ev) { s0.regs with rt := rt' } := hglob
+  have hg1 : _LOAD_GLOBAL e s0 = .error (.exc ev) { regs := { s0.regs with rt := rt' }, stack := s0.stack } := by
+    show stk 0 1 _ s0 = _
+    exact stk_err (by simp [s0, beginInstr]) (by simp [bind, EStateM.bind, hname', hglob'])
+  have hex : execOp e .LOAD_GLOBAL s0 =
+      .error (.exc ev) { regs := { s0.regs with rt := rt' }, stack := s0.stack } := by
+    simp only [execOp, LOAD_GLOBAL, _SPECIALIZE_LOAD_GLOBAL, bind, EStateM.bind, pure, EStateM.pure]
+    change ((_LOAD_GLOBAL e >>= fun _ => _PUSH_NULL_CONDITIONAL e) s0) = _
+    simp [bind, EStateM.bind, hg1]
+  have hnext0 : s0.regs.next ≠ 0 := by
+    simp [s0, beginInstr, show instrSize .LOAD_GLOBAL = 5 from by decide]
+  have hhand0 : getExceptionHandler c.exceptiontable (s0.regs.next - 1) = some (handler, level, lasti) := by
+    simpa [s0, beginInstr, show instrSize .LOAD_GLOBAL = 5 from by decide] using hhand
+  have hstep := runLoop_step_exc_caught P om n s { regs := { s0.regs with rt := rt' }, stack := s0.stack }
+    c { op := .LOAD_GLOBAL, arg := arg } ev handler level lasti hc hi (by simp)
+    (by simpa [s0, beginInstr] using hc) hnext0 hhand0 hex
+  simpa [s0, beginInstr] using hstep
+
+theorem runLoop_LOAD_ATTR_plain_err_caught (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (name : String) (owner ev : Val) (rest : List Val) (rt' : Rt)
+    (handler level : Nat) (lasti : Bool)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .LOAD_ATTR, arg := arg })
+    (hst : s.stack = owner :: rest) (hbit : arg &&& 1 = 0)
+    (hhand : getExceptionHandler c.exceptiontable (s.regs.next + 9) = some (handler, level, lasti))
+    (hname : c.names[arg >>> 1]? = some name)
+    (hattr : om.getAttr (evalCtx P om n) owner name s.regs.rt = .error (.exc ev) rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with
+            rt := tracebackHere P { s.regs.frame with instrPtr := s.regs.next } ev rt'
+            frame := { s.regs.frame with instrPtr := s.regs.next }
+            next := handler }
+          stack := ev ::
+            (if lasti then Val.tagged s.regs.next :: rest.drop (rest.length - level)
+             else rest.drop (rest.length - level)) } := by
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hattr
+  subst hst
+  let e := stepEnv P om n { op := .LOAD_ATTR, arg := arg } regs.next
+  let s0 := beginInstr .LOAD_ATTR { regs := regs, stack := owner :: rest }
+  have hc' : e.P[s0.regs.frame.code]? = some c := by simpa [s0, beginInstr, e] using hc
+  have hname' : getName e (e.oparg >>> 1) s0.regs = .ok name s0.regs := by
+    simp [getName, getCode_ok hc', hname, bind, EStateM.bind, pure, EStateM.pure, e]
+  have hne0 : (e.oparg &&& 1 != 0) = false := by simp [e, hbit]
+  have hattr' : e.om.getAttr e.ctx owner name s0.regs.rt = .error (.exc ev) rt' := hattr
+  have hex : execOp e .LOAD_ATTR s0 =
+      .error (.exc ev) { regs := { s0.regs with rt := rt' }, stack := rest } := by
+    simp only [execOp, LOAD_ATTR, _SPECIALIZE_LOAD_ATTR, bind, EStateM.bind, pure, EStateM.pure]
+    show stk 1 (1 + (e.oparg &&& 1)) _ s0 = _
+    refine (stk_err (e := .exc ev) (r := { s0.regs with rt := rt' }) (by simp [s0, beginInstr]) ?_).trans
+      (by simp [s0, beginInstr])
+    rw [show (s0.stack.take 1).reverse = [owner] from rfl]
+    simp only [bind, EStateM.bind, hname', hne0, Bool.false_eq_true, ↓reduceIte, hattr',
+      liftM, monadLift, MonadLift.monadLift, RM.lift]
+  have hnext0 : s0.regs.next ≠ 0 := by
+    simp [s0, beginInstr, show instrSize .LOAD_ATTR = 10 from by decide]
+  have hhand0 : getExceptionHandler c.exceptiontable (s0.regs.next - 1) = some (handler, level, lasti) := by
+    simpa [s0, beginInstr, show instrSize .LOAD_ATTR = 10 from by decide] using hhand
+  have hstep := runLoop_step_exc_caught P om n { regs := regs, stack := owner :: rest }
+    { regs := { s0.regs with rt := rt' }, stack := rest }
+    c { op := .LOAD_ATTR, arg := arg } ev handler level lasti hc hi (by simp)
+    (by simpa [s0, beginInstr] using hc) hnext0 hhand0 hex
+  simpa [s0, beginInstr] using hstep
+
+theorem runLoop_LOAD_ATTR_plain_err_uncaught_top (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (name : String) (owner ev : Val) (rest : List Val) (rt' : Rt)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .LOAD_ATTR, arg := arg })
+    (hst : s.stack = owner :: rest) (hbit : arg &&& 1 = 0)
+    (hprev : s.regs.prev = [entryFrame]) (hown : s.regs.frame.owner = .thread)
+    (hnone : getExceptionHandler c.exceptiontable (s.regs.next + 9) = none)
+    (hname : c.names[arg >>> 1]? = some name)
+    (hattr : om.getAttr (evalCtx P om n) owner name s.regs.rt = .error (.exc ev) rt') :
+    runLoop P om (n + 1) s =
+      .error (.exc ev) (excFinalRt P { s.regs.frame with instrPtr := s.regs.next } ev rt') := by
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hprev hown hattr
+  subst hst
+  let e := stepEnv P om n { op := .LOAD_ATTR, arg := arg } regs.next
+  let s0 := beginInstr .LOAD_ATTR { regs := regs, stack := owner :: rest }
+  have hc' : e.P[s0.regs.frame.code]? = some c := by simpa [s0, beginInstr, e] using hc
+  have hname' : getName e (e.oparg >>> 1) s0.regs = .ok name s0.regs := by
+    simp [getName, getCode_ok hc', hname, bind, EStateM.bind, pure, EStateM.pure, e]
+  have hne0 : (e.oparg &&& 1 != 0) = false := by simp [e, hbit]
+  have hattr' : e.om.getAttr e.ctx owner name s0.regs.rt = .error (.exc ev) rt' := hattr
+  have hex : execOp e .LOAD_ATTR s0 =
+      .error (.exc ev) { regs := { s0.regs with rt := rt' }, stack := rest } := by
+    simp only [execOp, LOAD_ATTR, _SPECIALIZE_LOAD_ATTR, bind, EStateM.bind, pure, EStateM.pure]
+    show stk 1 (1 + (e.oparg &&& 1)) _ s0 = _
+    refine (stk_err (e := .exc ev) (r := { s0.regs with rt := rt' }) (by simp [s0, beginInstr]) ?_).trans
+      (by simp [s0, beginInstr])
+    rw [show (s0.stack.take 1).reverse = [owner] from rfl]
+    simp only [bind, EStateM.bind, hname', hne0, Bool.false_eq_true, ↓reduceIte, hattr',
+      liftM, monadLift, MonadLift.monadLift, RM.lift]
+  have hnone0 : s0.regs.next = 0 ∨ getExceptionHandler c.exceptiontable (s0.regs.next - 1) = none := by
+    right; simpa [s0, beginInstr, show instrSize .LOAD_ATTR = 10 from by decide] using hnone
+  have hstep := runLoop_step_exc_uncaught_top P om n { regs := regs, stack := owner :: rest }
+    { regs := { s0.regs with rt := rt' }, stack := rest }
+    c { op := .LOAD_ATTR, arg := arg } ev hc hi (by simp)
+    (by simpa [s0, beginInstr] using hprev) (by simpa [s0, beginInstr] using hown)
+    (by simpa [s0, beginInstr] using hc) hnone0 hex
+  simpa [s0, beginInstr] using hstep
+
+theorem runLoop_LOAD_ATTR_method_err_caught (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (name : String) (owner ev : Val) (rest : List Val) (rt' : Rt)
+    (handler level : Nat) (lasti : Bool)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .LOAD_ATTR, arg := arg })
+    (hst : s.stack = owner :: rest) (hbit : arg &&& 1 = 1)
+    (hhand : getExceptionHandler c.exceptiontable (s.regs.next + 9) = some (handler, level, lasti))
+    (hname : c.names[arg >>> 1]? = some name)
+    (hmeth : om.getMethod (evalCtx P om n) owner name s.regs.rt = .error (.exc ev) rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with
+            rt := tracebackHere P { s.regs.frame with instrPtr := s.regs.next } ev rt'
+            frame := { s.regs.frame with instrPtr := s.regs.next }
+            next := handler }
+          stack := ev ::
+            (if lasti then Val.tagged s.regs.next :: rest.drop (rest.length - level)
+             else rest.drop (rest.length - level)) } := by
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hmeth
+  subst hst
+  let e := stepEnv P om n { op := .LOAD_ATTR, arg := arg } regs.next
+  let s0 := beginInstr .LOAD_ATTR { regs := regs, stack := owner :: rest }
+  have hc' : e.P[s0.regs.frame.code]? = some c := by simpa [s0, beginInstr, e] using hc
+  have hname' : getName e (e.oparg >>> 1) s0.regs = .ok name s0.regs := by
+    simp [getName, getCode_ok hc', hname, bind, EStateM.bind, pure, EStateM.pure, e]
+  have hne1 : (e.oparg &&& 1 != 0) = true := by simp [e, hbit]
+  have hmeth' : e.om.getMethod e.ctx owner name s0.regs.rt = .error (.exc ev) rt' := hmeth
+  have hex : execOp e .LOAD_ATTR s0 =
+      .error (.exc ev) { regs := { s0.regs with rt := rt' }, stack := rest } := by
+    simp only [execOp, LOAD_ATTR, _SPECIALIZE_LOAD_ATTR, bind, EStateM.bind, pure, EStateM.pure]
+    show stk 1 (1 + (e.oparg &&& 1)) _ s0 = _
+    refine (stk_err (e := .exc ev) (r := { s0.regs with rt := rt' }) (by simp [s0, beginInstr]) ?_).trans
+      (by simp [s0, beginInstr])
+    rw [show (s0.stack.take 1).reverse = [owner] from rfl]
+    simp only [bind, EStateM.bind, hname', hne1, ↓reduceIte, hmeth',
+      liftM, monadLift, MonadLift.monadLift, RM.lift]
+  have hnext0 : s0.regs.next ≠ 0 := by
+    simp [s0, beginInstr, show instrSize .LOAD_ATTR = 10 from by decide]
+  have hhand0 : getExceptionHandler c.exceptiontable (s0.regs.next - 1) = some (handler, level, lasti) := by
+    simpa [s0, beginInstr, show instrSize .LOAD_ATTR = 10 from by decide] using hhand
+  have hstep := runLoop_step_exc_caught P om n { regs := regs, stack := owner :: rest }
+    { regs := { s0.regs with rt := rt' }, stack := rest }
+    c { op := .LOAD_ATTR, arg := arg } ev handler level lasti hc hi (by simp)
+    (by simpa [s0, beginInstr] using hc) hnext0 hhand0 hex
+  simpa [s0, beginInstr] using hstep
+
+theorem runLoop_BINARY_OP_err_caught (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (l r ev : Val) (rest : List Val) (rt' : Rt) (handler level : Nat) (lasti : Bool)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .BINARY_OP, arg := arg })
+    (hst : s.stack = r :: l :: rest)
+    (hhand : getExceptionHandler c.exceptiontable (s.regs.next + 5) = some (handler, level, lasti))
+    (hbin : om.binaryOp (evalCtx P om n) arg l r s.regs.rt = .error (.exc ev) rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with
+            rt := tracebackHere P { s.regs.frame with instrPtr := s.regs.next } ev rt'
+            frame := { s.regs.frame with instrPtr := s.regs.next }
+            next := handler }
+          stack := ev ::
+            (if lasti then Val.tagged s.regs.next :: (r :: l :: rest).drop ((r :: l :: rest).length - level)
+             else (r :: l :: rest).drop ((r :: l :: rest).length - level)) } := by
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hbin
+  subst hst
+  let e := stepEnv P om n { op := .BINARY_OP, arg := arg } regs.next
+  let s0 := beginInstr .BINARY_OP { regs := regs, stack := r :: l :: rest }
+  have hex : execOp e .BINARY_OP s0 = .error (.exc ev) { regs := { s0.regs with rt := rt' }, stack := r :: l :: rest } := by
+    simp only [execOp, BINARY_OP, _SPECIALIZE_BINARY_OP, _BINARY_OP, bind, EStateM.bind, pure, EStateM.pure]
+    show stkK 2 1 _ s0 = _
+    refine stkK_err (by simp [s0, beginInstr]) ?_
+    simp [s0, beginInstr, EStateM.bind, liftM, monadLift, MonadLift.monadLift, RM.lift, e, hbin]
+  have hnext0 : s0.regs.next ≠ 0 := by
+    simp [s0, beginInstr, show instrSize .BINARY_OP = 6 from by decide]
+  have hhand0 : getExceptionHandler c.exceptiontable (s0.regs.next - 1) = some (handler, level, lasti) := by
+    simpa [s0, beginInstr, show instrSize .BINARY_OP = 6 from by decide] using hhand
+  have hstep := runLoop_step_exc_caught P om n { regs := regs, stack := r :: l :: rest }
+    { regs := { s0.regs with rt := rt' }, stack := r :: l :: rest }
+    c { op := .BINARY_OP, arg := arg } ev handler level lasti hc hi (by simp)
+    (by simpa [s0, beginInstr] using hc) hnext0 hhand0 hex
+  simpa [s0, beginInstr] using hstep
+
+theorem runLoop_COMPARE_OP_err_caught (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (l r ev : Val) (rest : List Val) (rt' : Rt) (handler level : Nat) (lasti : Bool)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .COMPARE_OP, arg := arg })
+    (hst : s.stack = r :: l :: rest)
+    (hhand : getExceptionHandler c.exceptiontable (s.regs.next + 1) = some (handler, level, lasti))
+    (hcmp : evalCompareOp om (evalCtx P om n) arg l r s.regs.rt = .error (.exc ev) rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with
+            rt := tracebackHere P { s.regs.frame with instrPtr := s.regs.next } ev rt'
+            frame := { s.regs.frame with instrPtr := s.regs.next }
+            next := handler }
+          stack := ev ::
+            (if lasti then Val.tagged s.regs.next :: rest.drop (rest.length - level)
+             else rest.drop (rest.length - level)) } := by
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hcmp
+  subst hst
+  let e := stepEnv P om n { op := .COMPARE_OP, arg := arg } regs.next
+  let s0 := beginInstr .COMPARE_OP { regs := regs, stack := r :: l :: rest }
+  have hex : execOp e .COMPARE_OP s0 =
+      .error (.exc ev) { regs := { s0.regs with rt := rt' }, stack := rest } := by
+    simp only [execOp, COMPARE_OP, _SPECIALIZE_COMPARE_OP, _COMPARE_OP]
+    rw [st_pure_bind_app]
+    show stk 2 1 _ s0 = _
+    refine (stk_err (e := .exc ev) (r := { s0.regs with rt := rt' }) (by simp [s0, beginInstr]) ?_).trans
+      (by simp [s0, beginInstr])
+    rw [show (s0.stack.take 2).reverse = [l, r] from rfl]
+    dsimp only [e]
+    have hcmp' : evalCompareOp om (evalCtx P om n) arg l r s0.regs.rt = .error (.exc ev) rt' := hcmp
+    rw [rm_lift_compareOp, hcmp']
+  have hnext0 : s0.regs.next ≠ 0 := by
+    simp [s0, beginInstr, show instrSize .COMPARE_OP = 2 from by decide]
+  have hhand0 : getExceptionHandler c.exceptiontable (s0.regs.next - 1) = some (handler, level, lasti) := by
+    simpa [s0, beginInstr, show instrSize .COMPARE_OP = 2 from by decide] using hhand
+  have hstep := runLoop_step_exc_caught P om n { regs := regs, stack := r :: l :: rest }
+    { regs := { s0.regs with rt := rt' }, stack := rest }
+    c { op := .COMPARE_OP, arg := arg } ev handler level lasti hc hi (by simp)
+    (by simpa [s0, beginInstr] using hc) hnext0 hhand0 hex
+  simpa [s0, beginInstr] using hstep
+
+theorem runLoop_TO_BOOL_err_caught (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (v ev : Val) (rest : List Val) (rt' : Rt) (handler level : Nat) (lasti : Bool)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .TO_BOOL, arg := arg })
+    (hst : s.stack = v :: rest)
+    (hhand : getExceptionHandler c.exceptiontable (s.regs.next + 3) = some (handler, level, lasti))
+    (htb : om.isTrue (evalCtx P om n) v s.regs.rt = .error (.exc ev) rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with
+            rt := tracebackHere P { s.regs.frame with instrPtr := s.regs.next } ev rt'
+            frame := { s.regs.frame with instrPtr := s.regs.next }
+            next := handler }
+          stack := ev ::
+            (if lasti then Val.tagged s.regs.next :: rest.drop (rest.length - level)
+             else rest.drop (rest.length - level)) } := by
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst htb
+  subst hst
+  let e := stepEnv P om n { op := .TO_BOOL, arg := arg } regs.next
+  let s0 := beginInstr .TO_BOOL { regs := regs, stack := v :: rest }
+  have htb' : e.om.isTrue e.ctx v s0.regs.rt = .error (.exc ev) rt' := htb
+  have hex : execOp e .TO_BOOL s0 =
+      .error (.exc ev) { regs := { s0.regs with rt := rt' }, stack := rest } := by
+    simp only [execOp, TO_BOOL, _SPECIALIZE_TO_BOOL, _TO_BOOL, bind, EStateM.bind, pure, EStateM.pure]
+    show stk 1 1 _ s0 = _
+    refine (stk_err (e := .exc ev) (r := { s0.regs with rt := rt' }) (by simp [s0, beginInstr]) ?_).trans
+      (by simp [s0, beginInstr])
+    rw [show (s0.stack.take 1).reverse = [v] from rfl]
+    simp [EStateM.bind, liftM, monadLift, MonadLift.monadLift, RM.lift, htb']
+  have hnext0 : s0.regs.next ≠ 0 := by
+    simp [s0, beginInstr, show instrSize .TO_BOOL = 4 from by decide]
+  have hhand0 : getExceptionHandler c.exceptiontable (s0.regs.next - 1) = some (handler, level, lasti) := by
+    simpa [s0, beginInstr, show instrSize .TO_BOOL = 4 from by decide] using hhand
+  have hstep := runLoop_step_exc_caught P om n { regs := regs, stack := v :: rest }
+    { regs := { s0.regs with rt := rt' }, stack := rest }
+    c { op := .TO_BOOL, arg := arg } ev handler level lasti hc hi (by simp)
+    (by simpa [s0, beginInstr] using hc) hnext0 hhand0 hex
+  simpa [s0, beginInstr] using hstep
+
+theorem runLoop_UNARY_NEGATIVE_err_caught (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (v ev : Val) (rest : List Val) (rt' : Rt) (handler level : Nat) (lasti : Bool)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .UNARY_NEGATIVE, arg := arg })
+    (hst : s.stack = v :: rest)
+    (hhand : getExceptionHandler c.exceptiontable s.regs.next = some (handler, level, lasti))
+    (hneg : om.negative (evalCtx P om n) v s.regs.rt = .error (.exc ev) rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with
+            rt := tracebackHere P { s.regs.frame with instrPtr := s.regs.next } ev rt'
+            frame := { s.regs.frame with instrPtr := s.regs.next }
+            next := handler }
+          stack := ev ::
+            (if lasti then Val.tagged s.regs.next :: (v :: rest).drop ((v :: rest).length - level)
+             else (v :: rest).drop ((v :: rest).length - level)) } := by
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hneg
+  subst hst
+  let e := stepEnv P om n { op := .UNARY_NEGATIVE, arg := arg } regs.next
+  let s0 := beginInstr .UNARY_NEGATIVE { regs := regs, stack := v :: rest }
+  have hex : execOp e .UNARY_NEGATIVE s0 =
+      .error (.exc ev) { regs := { s0.regs with rt := rt' }, stack := v :: rest } := by
+    simp only [execOp, UNARY_NEGATIVE]
+    show stkK 1 1 _ s0 = _
+    refine stkK_err (by simp [s0, beginInstr]) ?_
+    simp [s0, beginInstr, bind, EStateM.bind, liftM, monadLift, MonadLift.monadLift, RM.lift, e, hneg]
+  have hnext0 : s0.regs.next ≠ 0 := by
+    simp [s0, beginInstr, show instrSize .UNARY_NEGATIVE = 1 from by decide]
+  have hhand0 : getExceptionHandler c.exceptiontable (s0.regs.next - 1) = some (handler, level, lasti) := by
+    simpa [s0, beginInstr, show instrSize .UNARY_NEGATIVE = 1 from by decide] using hhand
+  have hstep := runLoop_step_exc_caught P om n { regs := regs, stack := v :: rest }
+    { regs := { s0.regs with rt := rt' }, stack := v :: rest }
+    c { op := .UNARY_NEGATIVE, arg := arg } ev handler level lasti hc hi (by simp)
+    (by simpa [s0, beginInstr] using hc) hnext0 hhand0 hex
+  simpa [s0, beginInstr] using hstep
+
+theorem runLoop_RAISE_VARARGS_1_caught (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (exc ev : Val) (rest : List Val) (rt' : Rt) (handler level : Nat) (lasti : Bool)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .RAISE_VARARGS, arg := 1 })
+    (hst : s.stack = exc :: rest)
+    (hhand : getExceptionHandler c.exceptiontable s.regs.next = some (handler, level, lasti))
+    (hraise : doRaise om (evalCtx P om n) exc .null s.regs.rt = .error (.exc ev) rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with
+            rt := tracebackHere P { s.regs.frame with instrPtr := s.regs.next } ev rt'
+            frame := { s.regs.frame with instrPtr := s.regs.next }
+            next := handler }
+          stack := ev ::
+            (if lasti then Val.tagged s.regs.next :: rest.drop (rest.length - level)
+             else rest.drop (rest.length - level)) } := by
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hraise
+  subst hst
+  let e := stepEnv P om n { op := .RAISE_VARARGS, arg := 1 } regs.next
+  let s0 := beginInstr .RAISE_VARARGS { regs := regs, stack := exc :: rest }
+  have hpos : (0 < e.oparg) = true := by simp [e]
+  have hraise' : doRaise e.om e.ctx exc .null s0.regs.rt = .error (.exc ev) rt' := hraise
+  have hex : execOp e .RAISE_VARARGS s0 =
+      .error (.exc ev) { regs := { s0.regs with rt := rt' }, stack := rest } := by
+    simp only [execOp, RAISE_VARARGS]
+    show stk 1 0 _ s0 = _
+    refine (stk_err (e := .exc ev) (r := { s0.regs with rt := rt' }) (by simp [s0, beginInstr]) ?_).trans
+      (by simp [s0, beginInstr])
+    rw [show (s0.stack.take 1).reverse = [exc] from rfl]
+    simp [bind, EStateM.bind, liftM, monadLift, MonadLift.monadLift, RM.lift, hpos, hraise']
+  have hnext0 : s0.regs.next ≠ 0 := by
+    simp [s0, beginInstr, show instrSize .RAISE_VARARGS = 1 from by decide]
+  have hhand0 : getExceptionHandler c.exceptiontable (s0.regs.next - 1) = some (handler, level, lasti) := by
+    simpa [s0, beginInstr, show instrSize .RAISE_VARARGS = 1 from by decide] using hhand
+  have hstep := runLoop_step_exc_caught P om n { regs := regs, stack := exc :: rest }
+    { regs := { s0.regs with rt := rt' }, stack := rest }
+    c { op := .RAISE_VARARGS, arg := 1 } ev handler level lasti hc hi (by simp)
+    (by simpa [s0, beginInstr] using hc) hnext0 hhand0 hex
   simpa [s0, beginInstr] using hstep
 
 /-! ## WP Single-Step and Execution Tactics -/

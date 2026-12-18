@@ -118,8 +118,8 @@ Lib/_pyio.py	1643	1647	FileIO._dealloc_warn	_dealloc_warn(self, source)	todo
 Lib/_pyio.py	1649	1650	FileIO.__getstate__	__getstate__(self)	todo		
 Lib/_pyio.py	1652	1664	FileIO.__repr__	__repr__(self)	todo		
 Lib/_pyio.py	1667	1675	FileIO._blksize	_blksize(self)	todo		
-Lib/_pyio.py	1677	1679	FileIO._checkReadable	_checkReadable(self)	todo		
-Lib/_pyio.py	1681	1683	FileIO._checkWritable	_checkWritable(self, msg=None)	todo		
+Lib/_pyio.py	1677	1679	FileIO._checkReadable	_checkReadable(self)	modelled	bcwp-pyio-fileio-check-readable	
+Lib/_pyio.py	1681	1683	FileIO._checkWritable	_checkWritable(self, msg=None)	modelled	bcwp-pyio-fileio-check-writable	
 Lib/_pyio.py	1685	1705	FileIO.read	read(self, size=None)	todo		candidates:pyio-bytesio-read-after-seek
 Lib/_pyio.py	1707	1751	FileIO.readall	readall(self)	todo		changed-in-3.15:
 Lib/_pyio.py	1753	1760	FileIO.readinto	readinto(self, buffer)	todo		
