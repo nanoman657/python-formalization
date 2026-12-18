@@ -8,28 +8,28 @@ Lib/uuid.py	299	302	UUID.__lt__	__lt__(self, other)	todo
 Lib/uuid.py	304	307	UUID.__gt__	__gt__(self, other)	todo		
 Lib/uuid.py	309	312	UUID.__le__	__le__(self, other)	todo		
 Lib/uuid.py	314	317	UUID.__ge__	__ge__(self, other)	todo		
-Lib/uuid.py	319	320	UUID.__hash__	__hash__(self)	todo		
-Lib/uuid.py	322	323	UUID.__int__	__int__(self)	todo		
+Lib/uuid.py	319	320	UUID.__hash__	__hash__(self)	modelled	bytecode-wp-uuid-uuid---hash--	
+Lib/uuid.py	322	323	UUID.__int__	__int__(self)	modelled	bytecode-wp-uuid-uuid---int--	
 Lib/uuid.py	325	326	UUID.__repr__	__repr__(self)	todo		
-Lib/uuid.py	328	329	UUID.__setattr__	__setattr__(self, name, value)	todo		
+Lib/uuid.py	328	329	UUID.__setattr__	__setattr__(self, name, value)	modelled	bytecode-wp-uuid-uuid---setattr--	
 Lib/uuid.py	331	333	UUID.__str__	__str__(self)	todo		
-Lib/uuid.py	336	337	UUID.bytes	bytes(self)	todo		
+Lib/uuid.py	336	337	UUID.bytes	bytes(self)	modelled	bytecode-wp-uuid-uuid-bytes	
 Lib/uuid.py	340	343	UUID.bytes_le	bytes_le(self)	todo		
-Lib/uuid.py	346	348	UUID.fields	fields(self)	todo		
-Lib/uuid.py	351	352	UUID.time_low	time_low(self)	todo		
-Lib/uuid.py	355	356	UUID.time_mid	time_mid(self)	todo		
-Lib/uuid.py	359	360	UUID.time_hi_version	time_hi_version(self)	todo		
-Lib/uuid.py	363	364	UUID.clock_seq_hi_variant	clock_seq_hi_variant(self)	todo		
-Lib/uuid.py	367	368	UUID.clock_seq_low	clock_seq_low(self)	todo		
+Lib/uuid.py	346	348	UUID.fields	fields(self)	modelled	bytecode-wp-uuid-uuid-fields	
+Lib/uuid.py	351	352	UUID.time_low	time_low(self)	modelled	bytecode-wp-uuid-uuid-time-low	
+Lib/uuid.py	355	356	UUID.time_mid	time_mid(self)	modelled	bytecode-wp-uuid-uuid-time-mid	
+Lib/uuid.py	359	360	UUID.time_hi_version	time_hi_version(self)	modelled	bytecode-wp-uuid-uuid-time-hi-version	
+Lib/uuid.py	363	364	UUID.clock_seq_hi_variant	clock_seq_hi_variant(self)	modelled	bytecode-wp-uuid-uuid-clock-seq-hi-variant	
+Lib/uuid.py	367	368	UUID.clock_seq_low	clock_seq_low(self)	modelled	bytecode-wp-uuid-uuid-clock-seq-low	
 Lib/uuid.py	371	387	UUID.time	time(self)	todo		
-Lib/uuid.py	390	392	UUID.clock_seq	clock_seq(self)	todo		
-Lib/uuid.py	395	396	UUID.node	node(self)	todo		
-Lib/uuid.py	399	400	UUID.hex	hex(self)	todo		
-Lib/uuid.py	403	404	UUID.urn	urn(self)	todo		
+Lib/uuid.py	390	392	UUID.clock_seq	clock_seq(self)	modelled	bytecode-wp-uuid-uuid-clock-seq	
+Lib/uuid.py	395	396	UUID.node	node(self)	modelled	bytecode-wp-uuid-uuid-node	
+Lib/uuid.py	399	400	UUID.hex	hex(self)	modelled	bytecode-wp-uuid-uuid-hex	
+Lib/uuid.py	403	404	UUID.urn	urn(self)	modelled	bytecode-wp-uuid-uuid-urn	
 Lib/uuid.py	407	415	UUID.variant	variant(self)	todo		
 Lib/uuid.py	418	421	UUID.version	version(self)	todo		
 Lib/uuid.py	424	452	_get_command_stdout	_get_command_stdout(command, *args)	todo		
-Lib/uuid.py	470	471	_is_universal	_is_universal(mac)	todo		
+Lib/uuid.py	470	471	_is_universal	_is_universal(mac)	modelled	bytecode-wp-uuid--is-universal	
 Lib/uuid.py	474	506	_find_mac_near_keyword	_find_mac_near_keyword(command, args, keywords, get_word_index)	todo		
 Lib/uuid.py	509	534	_parse_mac	_parse_mac(word)	todo		
 Lib/uuid.py	537	570	_find_mac_under_heading	_find_mac_under_heading(command, args, heading)	todo		
@@ -37,10 +37,10 @@ Lib/uuid.py	575	583	_ifconfig_getnode	_ifconfig_getnode()	todo
 Lib/uuid.py	585	591	_ip_getnode	_ip_getnode()	todo		
 Lib/uuid.py	593	619	_arp_getnode	_arp_getnode()	todo		
 Lib/uuid.py	621	624	_lanscan_getnode	_lanscan_getnode()	todo		
-Lib/uuid.py	626	629	_netstat_getnode	_netstat_getnode()	todo		
+Lib/uuid.py	626	629	_netstat_getnode	_netstat_getnode()	modelled	bytecode-wp-uuid--netstat-getnode	
 Lib/uuid.py	645	649	_unix_getnode	_unix_getnode()	todo		
 Lib/uuid.py	651	655	_windll_getnode	_windll_getnode()	todo		
-Lib/uuid.py	657	672	_random_getnode	_random_getnode()	todo		
+Lib/uuid.py	657	672	_random_getnode	_random_getnode()	modelled	bytecode-wp-uuid--random-getnode	
 Lib/uuid.py	702	721	getnode	getnode()	todo		
 Lib/uuid.py	726	762	uuid1	uuid1(node=None, clock_seq=None)	todo		
 Lib/uuid.py	764	773	uuid3	uuid3(namespace, name)	todo		

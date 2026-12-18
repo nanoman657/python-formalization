@@ -1,9 +1,9 @@
 file	line	endline	name	signature	status	entry	note
-Lib/multiprocessing/process.py	37	41	current_process	current_process()	todo		
-Lib/multiprocessing/process.py	43	48	active_children	active_children()	todo		
-Lib/multiprocessing/process.py	51	55	parent_process	parent_process()	todo		
+Lib/multiprocessing/process.py	37	41	current_process	current_process()	modelled	bytecode-wp-multiprocessing-process-current-process	
+Lib/multiprocessing/process.py	43	48	active_children	active_children()	modelled	bytecode-wp-multiprocessing-process-active-children	
+Lib/multiprocessing/process.py	51	55	parent_process	parent_process()	modelled	bytecode-wp-multiprocessing-process-parent-process	
 Lib/multiprocessing/process.py	61	65	_cleanup	_cleanup()	todo		
-Lib/multiprocessing/process.py	77	78	BaseProcess._Popen	_Popen(self)	todo		
+Lib/multiprocessing/process.py	77	78	BaseProcess._Popen	_Popen(self)	modelled	bytecode-wp-multiprocessing-process-baseprocess--popen	
 Lib/multiprocessing/process.py	80	97	BaseProcess.__init__	__init__(self, group=None, target=None, name=None, args=(), kwargs=None, *, daemon=None)	todo		
 Lib/multiprocessing/process.py	99	101	BaseProcess._check_closed	_check_closed(self)	todo		
 Lib/multiprocessing/process.py	103	108	BaseProcess.run	run(self)	todo		
@@ -29,7 +29,7 @@ Lib/multiprocessing/process.py	343	346	BaseProcess._after_fork	_after_fork()	tod
 Lib/multiprocessing/process.py	354	361	AuthenticationString.__reduce__	__reduce__(self)	todo		
 Lib/multiprocessing/process.py	370	378	_ParentProcess.__init__	__init__(self, name, pid, sentinel)	todo		
 Lib/multiprocessing/process.py	380	382	_ParentProcess.is_alive	is_alive(self)	todo		
-Lib/multiprocessing/process.py	385	386	_ParentProcess.ident	ident(self)	todo		
+Lib/multiprocessing/process.py	385	386	_ParentProcess.ident	ident(self)	modelled	bytecode-wp-multiprocessing-process--parentprocess-ident	
 Lib/multiprocessing/process.py	388	393	_ParentProcess.join	join(self, timeout=None)	todo		
 Lib/multiprocessing/process.py	403	410	_MainProcess.__init__	__init__(self)	todo		
 Lib/multiprocessing/process.py	421	422	_MainProcess.close	close(self)	todo		

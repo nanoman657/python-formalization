@@ -21,13 +21,13 @@ Lib/_pyrepl/readline.py	379	391	_ReadlineWrapper.input	input(self, prompt: objec
 Lib/_pyrepl/readline.py	393	410	_ReadlineWrapper.multiline_input	multiline_input(self, more_lines: MoreLinesCallable, ps1: str, ps2: str)	todo		
 Lib/_pyrepl/readline.py	412	413	_ReadlineWrapper.parse_and_bind	parse_and_bind(self, string: str)	todo		
 Lib/_pyrepl/readline.py	415	416	_ReadlineWrapper.set_completer	set_completer(self, function: Completer | None=None)	todo		
-Lib/_pyrepl/readline.py	418	419	_ReadlineWrapper.get_completer	get_completer(self)	todo		
+Lib/_pyrepl/readline.py	418	419	_ReadlineWrapper.get_completer	get_completer(self)	modelled	bytecode-wp-_pyrepl-readline--readlinewrapper-get-completer	
 Lib/_pyrepl/readline.py	421	422	_ReadlineWrapper.set_completer_delims	set_completer_delims(self, delimiters: Collection[str])	todo		
 Lib/_pyrepl/readline.py	424	425	_ReadlineWrapper.get_completer_delims	get_completer_delims(self)	todo		
 Lib/_pyrepl/readline.py	427	433	_ReadlineWrapper._histline	_histline(self, line: str, *, sanitize_nuls: bool=False)	todo		changed-in-3.15:
-Lib/_pyrepl/readline.py	435	436	_ReadlineWrapper.get_history_length	get_history_length(self)	todo		
+Lib/_pyrepl/readline.py	435	436	_ReadlineWrapper.get_history_length	get_history_length(self)	modelled	bytecode-wp-_pyrepl-readline--readlinewrapper-get-history-length	
 Lib/_pyrepl/readline.py	438	439	_ReadlineWrapper.set_history_length	set_history_length(self, length: int)	todo		
-Lib/_pyrepl/readline.py	441	442	_ReadlineWrapper.get_current_history_length	get_current_history_length(self)	todo		
+Lib/_pyrepl/readline.py	441	442	_ReadlineWrapper.get_current_history_length	get_current_history_length(self)	modelled	bytecode-wp-_pyrepl-readline--readlinewrapper-get-current-history-length	
 Lib/_pyrepl/readline.py	444	474	_ReadlineWrapper.read_history_file	read_history_file(self, filename: str=gethistoryfile())	todo		changed-in-3.15:
 Lib/_pyrepl/readline.py	476	484	_ReadlineWrapper.write_history_file	write_history_file(self, filename: str=gethistoryfile())	todo		
 Lib/_pyrepl/readline.py	486	497	_ReadlineWrapper.append_history_file	append_history_file(self, filename: str=gethistoryfile())	todo		
@@ -37,10 +37,10 @@ Lib/_pyrepl/readline.py	509	514	_ReadlineWrapper.remove_history_item	remove_hist
 Lib/_pyrepl/readline.py	517	522	_ReadlineWrapper.replace_history_item	replace_history_item(self, index: int, line: str)	todo		
 Lib/_pyrepl/readline.py	525	526	_ReadlineWrapper.add_history	add_history(self, line: str)	todo		
 Lib/_pyrepl/readline.py	528	529	_ReadlineWrapper.set_startup_hook	set_startup_hook(self, function: Callback | None=None)	todo		
-Lib/_pyrepl/readline.py	531	532	_ReadlineWrapper.get_line_buffer	get_line_buffer(self)	todo		
+Lib/_pyrepl/readline.py	531	532	_ReadlineWrapper.get_line_buffer	get_line_buffer(self)	modelled	bytecode-wp-_pyrepl-readline--readlinewrapper-get-line-buffer	
 Lib/_pyrepl/readline.py	534	541	_ReadlineWrapper._get_idxs	_get_idxs(self)	todo		
-Lib/_pyrepl/readline.py	543	544	_ReadlineWrapper.get_begidx	get_begidx(self)	todo		
-Lib/_pyrepl/readline.py	546	547	_ReadlineWrapper.get_endidx	get_endidx(self)	todo		
+Lib/_pyrepl/readline.py	543	544	_ReadlineWrapper.get_begidx	get_begidx(self)	modelled	bytecode-wp-_pyrepl-readline--readlinewrapper-get-begidx	
+Lib/_pyrepl/readline.py	546	547	_ReadlineWrapper.get_endidx	get_endidx(self)	modelled	bytecode-wp-_pyrepl-readline--readlinewrapper-get-endidx	
 Lib/_pyrepl/readline.py	549	550	_ReadlineWrapper.insert_text	insert_text(self, text: str)	todo		
 Lib/_pyrepl/readline.py	590	597	_make_stub	_make_stub(_name: str, _ret: object)	todo		
 Lib/_pyrepl/readline.py	611	647	_setup	_setup(namespace: Mapping[str, Any])	todo		changed-in-3.15:

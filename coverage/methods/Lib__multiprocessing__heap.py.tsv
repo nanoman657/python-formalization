@@ -5,7 +5,7 @@ Lib/multiprocessing/heap.py	57	60	Arena.__setstate__	__setstate__(self, state)	e
 Lib/multiprocessing/heap.py	77	89	Arena.__init__	__init__(self, size, fd=-1)	todo		
 Lib/multiprocessing/heap.py	91	98	Arena._choose_dir	_choose_dir(self, size)	todo		
 Lib/multiprocessing/heap.py	100	104	reduce_arena	reduce_arena(a)	todo		
-Lib/multiprocessing/heap.py	106	107	rebuild_arena	rebuild_arena(size, dupfd)	todo		
+Lib/multiprocessing/heap.py	106	107	rebuild_arena	rebuild_arena(size, dupfd)	modelled	bytecode-wp-multiprocessing-heap-rebuild-arena	
 Lib/multiprocessing/heap.py	123	150	Heap.__init__	__init__(self, size=mmap.PAGESIZE)	todo		
 Lib/multiprocessing/heap.py	153	156	Heap._roundup	_roundup(n, alignment)	todo		
 Lib/multiprocessing/heap.py	158	168	Heap._new_arena	_new_arena(self, size)	todo		

@@ -13,13 +13,13 @@ Lib/urllib/request.py	329	336	Request.data	data(self, data)	todo
 Lib/urllib/request.py	339	340	Request.data	data(self)	todo		
 Lib/urllib/request.py	342	348	Request._parse	_parse(self)	todo		
 Lib/urllib/request.py	350	353	Request.get_method	get_method(self)	todo		
-Lib/urllib/request.py	355	356	Request.get_full_url	get_full_url(self)	todo		
+Lib/urllib/request.py	355	356	Request.get_full_url	get_full_url(self)	modelled	bytecode-wp-urllib-request-request-get-full-url	
 Lib/urllib/request.py	358	364	Request.set_proxy	set_proxy(self, host, type)	todo		
-Lib/urllib/request.py	366	367	Request.has_proxy	has_proxy(self)	todo		
+Lib/urllib/request.py	366	367	Request.has_proxy	has_proxy(self)	modelled	bytecode-wp-urllib-request-request-has-proxy	
 Lib/urllib/request.py	369	371	Request.add_header	add_header(self, key, val)	todo		
 Lib/urllib/request.py	373	375	Request.add_unredirected_header	add_unredirected_header(self, key, val)	todo		
 Lib/urllib/request.py	377	379	Request.has_header	has_header(self, header_name)	todo		
-Lib/urllib/request.py	381	384	Request.get_header	get_header(self, header_name, default=None)	todo		
+Lib/urllib/request.py	381	384	Request.get_header	get_header(self, header_name, default=None)	modelled	bytecode-wp-urllib-request-request-get-header	
 Lib/urllib/request.py	386	388	Request.remove_header	remove_header(self, header_name)	todo		
 Lib/urllib/request.py	390	392	Request.header_items	header_items(self)	todo		
 Lib/urllib/request.py	395	404	OpenerDirector.__init__	__init__(self)	todo		
@@ -34,7 +34,7 @@ Lib/urllib/request.py	578	579	BaseHandler.add_parent	add_parent(self, parent)	to
 Lib/urllib/request.py	581	583	BaseHandler.close	close(self)	todo		
 Lib/urllib/request.py	585	591	BaseHandler.__lt__	__lt__(self, other)	todo		
 Lib/urllib/request.py	598	607	HTTPErrorProcessor.http_response	http_response(self, request, response)	todo		
-Lib/urllib/request.py	612	613	HTTPDefaultErrorHandler.http_error_default	http_error_default(self, req, fp, code, msg, hdrs)	todo		
+Lib/urllib/request.py	612	613	HTTPDefaultErrorHandler.http_error_default	http_error_default(self, req, fp, code, msg, hdrs)	modelled	bytecode-wp-urllib-request-httpdefaulterrorhandler-http-error-default	
 Lib/urllib/request.py	623	656	HTTPRedirectHandler.redirect_request	redirect_request(self, req, fp, code, msg, headers, newurl)	todo		
 Lib/urllib/request.py	662	720	HTTPRedirectHandler.http_error_302	http_error_302(self, req, fp, code, msg, headers)	todo		
 Lib/urllib/request.py	729	760	_parse_proxy	_parse_proxy(proxy)	todo		
@@ -72,15 +72,15 @@ Lib/urllib/request.py	1224	1229	HTTPDigestAuthHandler.http_error_401	http_error_
 Lib/urllib/request.py	1237	1242	ProxyDigestAuthHandler.http_error_407	http_error_407(self, req, fp, code, msg, headers)	todo		
 Lib/urllib/request.py	1246	1247	AbstractHTTPHandler.__init__	__init__(self, debuglevel=None)	todo		
 Lib/urllib/request.py	1249	1250	AbstractHTTPHandler.set_http_debuglevel	set_http_debuglevel(self, level)	todo		
-Lib/urllib/request.py	1252	1255	AbstractHTTPHandler._get_content_length	_get_content_length(self, request)	todo		
+Lib/urllib/request.py	1252	1255	AbstractHTTPHandler._get_content_length	_get_content_length(self, request)	modelled	bytecode-wp-urllib-request-abstracthttphandler--get-content-length	
 Lib/urllib/request.py	1257	1293	AbstractHTTPHandler.do_request_	do_request_(self, request)	todo		
 Lib/urllib/request.py	1295	1358	AbstractHTTPHandler.do_open	do_open(self, http_class, req, **http_conn_args)	todo		
-Lib/urllib/request.py	1363	1364	HTTPHandler.http_open	http_open(self, req)	todo		
+Lib/urllib/request.py	1363	1364	HTTPHandler.http_open	http_open(self, req)	modelled	bytecode-wp-urllib-request-httphandler-http-open	
 Lib/urllib/request.py	1372	1380	HTTPSHandler.__init__	__init__(self, debuglevel=None, context=None, check_hostname=None)	todo		
 Lib/urllib/request.py	1382	1384	HTTPSHandler.https_open	https_open(self, req)	todo		
 Lib/urllib/request.py	1391	1395	HTTPCookieProcessor.__init__	__init__(self, cookiejar=None)	todo		
-Lib/urllib/request.py	1397	1399	HTTPCookieProcessor.http_request	http_request(self, request)	todo		
-Lib/urllib/request.py	1401	1403	HTTPCookieProcessor.http_response	http_response(self, request, response)	todo		
+Lib/urllib/request.py	1397	1399	HTTPCookieProcessor.http_request	http_request(self, request)	modelled	bytecode-wp-urllib-request-httpcookieprocessor-http-request	
+Lib/urllib/request.py	1401	1403	HTTPCookieProcessor.http_response	http_response(self, request, response)	modelled	bytecode-wp-urllib-request-httpcookieprocessor-http-response	
 Lib/urllib/request.py	1409	1411	UnknownHandler.unknown_open	unknown_open(self, req)	todo		
 Lib/urllib/request.py	1413	1421	parse_keqv_list	parse_keqv_list(l)	todo		
 Lib/urllib/request.py	1423	1464	parse_http_list	parse_http_list(s)	todo		
@@ -114,7 +114,7 @@ Lib/urllib/request.py	1923	1955	proxy_bypass_environment	proxy_bypass_environmen
 Lib/urllib/request.py	1960	2020	_proxy_bypass_macosx_sysconf	_proxy_bypass_macosx_sysconf(host, proxy_settings)	todo		
 Lib/urllib/request.py	2024	2045	_proxy_bypass_winreg_override	_proxy_bypass_winreg_override(host, override)	todo		
 Lib/urllib/request.py	2051	2053	proxy_bypass_macosx_sysconf	proxy_bypass_macosx_sysconf(host)	todo		
-Lib/urllib/request.py	2055	2061	getproxies_macosx_sysconf	getproxies_macosx_sysconf()	todo		
+Lib/urllib/request.py	2055	2061	getproxies_macosx_sysconf	getproxies_macosx_sysconf()	modelled	bytecode-wp-urllib-request-getproxies-macosx-sysconf	
 Lib/urllib/request.py	2065	2076	proxy_bypass	proxy_bypass(host)	todo		
 Lib/urllib/request.py	2078	2079	getproxies	getproxies()	todo		
 Lib/urllib/request.py	2083	2130	getproxies_registry	getproxies_registry()	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/urllib/request.py; never defined on the Linux build this project models

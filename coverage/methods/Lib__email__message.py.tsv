@@ -5,20 +5,20 @@ Lib/email/message.py	73	96	_parseparam	_parseparam(s)	todo
 Lib/email/message.py	99	107	_unquotevalue	_unquotevalue(value)	todo		
 Lib/email/message.py	110	138	_decode_uu	_decode_uu(encoded)	todo		
 Lib/email/message.py	156	166	Message.__init__	__init__(self, policy=compat32)	todo		
-Lib/email/message.py	168	171	Message.__str__	__str__(self)	todo		
+Lib/email/message.py	168	171	Message.__str__	__str__(self)	modelled	bytecode-wp-email-message-message---str--	
 Lib/email/message.py	173	195	Message.as_string	as_string(self, unixfrom=False, maxheaderlen=0, policy=None)	todo		
-Lib/email/message.py	197	200	Message.__bytes__	__bytes__(self)	todo		
+Lib/email/message.py	197	200	Message.__bytes__	__bytes__(self)	modelled	bytecode-wp-email-message-message---bytes--	
 Lib/email/message.py	202	215	Message.as_bytes	as_bytes(self, unixfrom=False, policy=None)	todo		
-Lib/email/message.py	217	219	Message.is_multipart	is_multipart(self)	todo		
+Lib/email/message.py	217	219	Message.is_multipart	is_multipart(self)	modelled	bytecode-wp-email-message-message-is-multipart	
 Lib/email/message.py	224	225	Message.set_unixfrom	set_unixfrom(self, unixfrom)	todo		
-Lib/email/message.py	227	228	Message.get_unixfrom	get_unixfrom(self)	todo		
+Lib/email/message.py	227	228	Message.get_unixfrom	get_unixfrom(self)	modelled	bytecode-wp-email-message-message-get-unixfrom	
 Lib/email/message.py	233	247	Message.attach	attach(self, payload)	todo		
 Lib/email/message.py	249	341	Message.get_payload	get_payload(self, i=None, decode=False)	todo		
 Lib/email/message.py	343	361	Message.set_payload	set_payload(self, payload, charset=None)	todo		
 Lib/email/message.py	363	408	Message.set_charset	set_charset(self, charset)	todo		
-Lib/email/message.py	410	413	Message.get_charset	get_charset(self)	todo		
-Lib/email/message.py	418	420	Message.__len__	__len__(self)	todo		
-Lib/email/message.py	422	431	Message.__getitem__	__getitem__(self, name)	todo		
+Lib/email/message.py	410	413	Message.get_charset	get_charset(self)	modelled	bytecode-wp-email-message-message-get-charset	
+Lib/email/message.py	418	420	Message.__len__	__len__(self)	modelled	bytecode-wp-email-message-message---len--	
+Lib/email/message.py	422	431	Message.__getitem__	__getitem__(self, name)	modelled	bytecode-wp-email-message-message---getitem--	
 Lib/email/message.py	433	449	Message.__setitem__	__setitem__(self, name, val)	todo		
 Lib/email/message.py	451	461	Message.__delitem__	__delitem__(self, name)	todo		
 Lib/email/message.py	463	468	Message.__contains__	__contains__(self, name)	todo		
@@ -28,14 +28,14 @@ Lib/email/message.py	484	493	Message.values	values(self)	todo
 Lib/email/message.py	495	504	Message.items	items(self)	todo		
 Lib/email/message.py	506	516	Message.get	get(self, name, failobj=None)	todo		
 Lib/email/message.py	523	528	Message.set_raw	set_raw(self, name, value)	todo		
-Lib/email/message.py	530	535	Message.raw_items	raw_items(self)	todo		
+Lib/email/message.py	530	535	Message.raw_items	raw_items(self)	modelled	bytecode-wp-email-message-message-raw-items	
 Lib/email/message.py	541	557	Message.get_all	get_all(self, name, failobj=None)	todo		
 Lib/email/message.py	559	587	Message.add_header	add_header(self, _name, _value, **_params)	todo		
 Lib/email/message.py	589	602	Message.replace_header	replace_header(self, _name, _value)	todo		
 Lib/email/message.py	608	630	Message.get_content_type	get_content_type(self)	todo		
 Lib/email/message.py	632	639	Message.get_content_maintype	get_content_maintype(self)	todo		
 Lib/email/message.py	641	648	Message.get_content_subtype	get_content_subtype(self)	todo		
-Lib/email/message.py	650	657	Message.get_default_type	get_default_type(self)	todo		
+Lib/email/message.py	650	657	Message.get_default_type	get_default_type(self)	modelled	bytecode-wp-email-message-message-get-default-type	
 Lib/email/message.py	659	666	Message.set_default_type	set_default_type(self, ctype)	todo		
 Lib/email/message.py	668	687	Message._get_params_preserve	_get_params_preserve(self, failobj, header)	todo		
 Lib/email/message.py	689	709	Message.get_params	get_params(self, failobj=None, header='content-type', unquote=True)	todo		

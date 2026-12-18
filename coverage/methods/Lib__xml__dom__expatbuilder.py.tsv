@@ -1,17 +1,17 @@
 file	line	endline	name	signature	status	entry	note
 Lib/xml/dom/expatbuilder.py	64	67	ElementInfo.__init__	__init__(self, tagName, model=None)	todo		
-Lib/xml/dom/expatbuilder.py	69	70	ElementInfo.__getstate__	__getstate__(self)	todo		
+Lib/xml/dom/expatbuilder.py	69	70	ElementInfo.__getstate__	__getstate__(self)	modelled	bytecode-wp-xml-dom-expatbuilder-elementinfo---getstate--	
 Lib/xml/dom/expatbuilder.py	72	73	ElementInfo.__setstate__	__setstate__(self, state)	todo		
 Lib/xml/dom/expatbuilder.py	75	83	ElementInfo.getAttributeType	getAttributeType(self, aname)	todo		
-Lib/xml/dom/expatbuilder.py	85	86	ElementInfo.getAttributeTypeNS	getAttributeTypeNS(self, namespaceURI, localName)	todo		
+Lib/xml/dom/expatbuilder.py	85	86	ElementInfo.getAttributeTypeNS	getAttributeTypeNS(self, namespaceURI, localName)	modelled	bytecode-wp-xml-dom-expatbuilder-elementinfo-getattributetypens	
 Lib/xml/dom/expatbuilder.py	88	94	ElementInfo.isElementContent	isElementContent(self)	todo		
 Lib/xml/dom/expatbuilder.py	96	100	ElementInfo.isEmpty	isEmpty(self)	todo		
 Lib/xml/dom/expatbuilder.py	102	106	ElementInfo.isId	isId(self, aname)	todo		
-Lib/xml/dom/expatbuilder.py	108	110	ElementInfo.isIdNS	isIdNS(self, euri, ename, auri, aname)	todo		
-Lib/xml/dom/expatbuilder.py	112	113	_intern	_intern(builder, s)	todo		
+Lib/xml/dom/expatbuilder.py	108	110	ElementInfo.isIdNS	isIdNS(self, euri, ename, auri, aname)	modelled	bytecode-wp-xml-dom-expatbuilder-elementinfo-isidns	
+Lib/xml/dom/expatbuilder.py	112	113	_intern	_intern(builder, s)	modelled	bytecode-wp-xml-dom-expatbuilder--intern	
 Lib/xml/dom/expatbuilder.py	115	131	_parse_ns_name	_parse_ns_name(builder, name)	todo		
 Lib/xml/dom/expatbuilder.py	138	150	ExpatBuilder.__init__	__init__(self, options=None)	todo		
-Lib/xml/dom/expatbuilder.py	152	154	ExpatBuilder.createParser	createParser(self)	todo		
+Lib/xml/dom/expatbuilder.py	152	154	ExpatBuilder.createParser	createParser(self)	modelled	bytecode-wp-xml-dom-expatbuilder-expatbuilder-createparser	
 Lib/xml/dom/expatbuilder.py	156	165	ExpatBuilder.getParser	getParser(self)	todo		
 Lib/xml/dom/expatbuilder.py	167	173	ExpatBuilder.reset	reset(self)	todo		
 Lib/xml/dom/expatbuilder.py	175	196	ExpatBuilder.install	install(self, parser)	todo		
@@ -28,7 +28,7 @@ Lib/xml/dom/expatbuilder.py	321	325	ExpatBuilder.notation_decl_handler	notation_
 Lib/xml/dom/expatbuilder.py	327	331	ExpatBuilder.comment_handler	comment_handler(self, data)	todo		
 Lib/xml/dom/expatbuilder.py	333	335	ExpatBuilder.start_cdata_section_handler	start_cdata_section_handler(self)	todo		
 Lib/xml/dom/expatbuilder.py	337	339	ExpatBuilder.end_cdata_section_handler	end_cdata_section_handler(self)	todo		
-Lib/xml/dom/expatbuilder.py	341	342	ExpatBuilder.external_entity_ref_handler	external_entity_ref_handler(self, context, base, systemId, publicId)	todo		
+Lib/xml/dom/expatbuilder.py	341	342	ExpatBuilder.external_entity_ref_handler	external_entity_ref_handler(self, context, base, systemId, publicId)	modelled	bytecode-wp-xml-dom-expatbuilder-expatbuilder-external-entity-ref-handler	
 Lib/xml/dom/expatbuilder.py	344	348	ExpatBuilder.first_element_handler	first_element_handler(self, name, attributes)	todo		
 Lib/xml/dom/expatbuilder.py	350	365	ExpatBuilder.start_element_handler	start_element_handler(self, name, attributes)	todo		
 Lib/xml/dom/expatbuilder.py	367	385	ExpatBuilder._finish_start_element	_finish_start_element(self, node)	todo		
@@ -49,7 +49,7 @@ Lib/xml/dom/expatbuilder.py	556	560	Skipper.start_element_handler	start_element_
 Lib/xml/dom/expatbuilder.py	562	571	Skipper.end_element_handler	end_element_handler(self, *args)	todo		
 Lib/xml/dom/expatbuilder.py	602	609	FragmentBuilder.__init__	__init__(self, context, options=None)	todo		
 Lib/xml/dom/expatbuilder.py	611	613	FragmentBuilder.reset	reset(self)	todo		
-Lib/xml/dom/expatbuilder.py	615	618	FragmentBuilder.parseFile	parseFile(self, file)	todo		
+Lib/xml/dom/expatbuilder.py	615	618	FragmentBuilder.parseFile	parseFile(self, file)	modelled	bytecode-wp-xml-dom-expatbuilder-fragmentbuilder-parsefile	
 Lib/xml/dom/expatbuilder.py	620	646	FragmentBuilder.parseString	parseString(self, string)	todo		
 Lib/xml/dom/expatbuilder.py	648	682	FragmentBuilder._getDeclarations	_getDeclarations(self)	todo		
 Lib/xml/dom/expatbuilder.py	684	685	FragmentBuilder._getNSattrs	_getNSattrs(self)	todo		
@@ -63,13 +63,13 @@ Lib/xml/dom/expatbuilder.py	788	802	Namespaces.end_element_handler	end_element_h
 Lib/xml/dom/expatbuilder.py	808	810	ExpatBuilderNS.reset	reset(self)	todo		
 Lib/xml/dom/expatbuilder.py	816	818	FragmentBuilderNS.reset	reset(self)	todo		
 Lib/xml/dom/expatbuilder.py	820	847	FragmentBuilderNS._getNSattrs	_getNSattrs(self)	todo		
-Lib/xml/dom/expatbuilder.py	859	861	InternalSubsetExtractor.getSubset	getSubset(self)	todo		
+Lib/xml/dom/expatbuilder.py	859	861	InternalSubsetExtractor.getSubset	getSubset(self)	modelled	bytecode-wp-xml-dom-expatbuilder-internalsubsetextractor-getsubset	
 Lib/xml/dom/expatbuilder.py	863	867	InternalSubsetExtractor.parseFile	parseFile(self, file)	todo		
 Lib/xml/dom/expatbuilder.py	869	873	InternalSubsetExtractor.parseString	parseString(self, string)	todo		
 Lib/xml/dom/expatbuilder.py	875	877	InternalSubsetExtractor.install	install(self, parser)	todo		
 Lib/xml/dom/expatbuilder.py	879	887	InternalSubsetExtractor.start_doctype_decl_handler	start_doctype_decl_handler(self, name, publicId, systemId, has_internal_subset)	todo		
 Lib/xml/dom/expatbuilder.py	889	892	InternalSubsetExtractor.end_doctype_decl_handler	end_doctype_decl_handler(self)	todo		
-Lib/xml/dom/expatbuilder.py	894	895	InternalSubsetExtractor.start_element_handler	start_element_handler(self, name, attrs)	todo		
+Lib/xml/dom/expatbuilder.py	894	895	InternalSubsetExtractor.start_element_handler	start_element_handler(self, name, attrs)	modelled	bytecode-wp-xml-dom-expatbuilder-internalsubsetextractor-start-element-handler	
 Lib/xml/dom/expatbuilder.py	898	913	parse	parse(file, namespaces=True)	todo		
 Lib/xml/dom/expatbuilder.py	916	924	parseString	parseString(string, namespaces=True)	todo		
 Lib/xml/dom/expatbuilder.py	927	944	parseFragment	parseFragment(file, context, namespaces=True)	todo		

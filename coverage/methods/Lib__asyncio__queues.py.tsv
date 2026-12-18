@@ -7,9 +7,9 @@ Lib/asyncio/queues.py	71	77	Queue._wakeup_next	_wakeup_next(self, waiters)	todo
 Lib/asyncio/queues.py	79	80	Queue.__repr__	__repr__(self)	todo		
 Lib/asyncio/queues.py	82	83	Queue.__str__	__str__(self)	todo		
 Lib/asyncio/queues.py	87	99	Queue._format	_format(self)	todo		
-Lib/asyncio/queues.py	101	103	Queue.qsize	qsize(self)	todo		
-Lib/asyncio/queues.py	106	108	Queue.maxsize	maxsize(self)	todo		
-Lib/asyncio/queues.py	110	112	Queue.empty	empty(self)	todo		
+Lib/asyncio/queues.py	101	103	Queue.qsize	qsize(self)	modelled	bytecode-wp-asyncio-queues-queue-qsize	
+Lib/asyncio/queues.py	106	108	Queue.maxsize	maxsize(self)	modelled	bytecode-wp-asyncio-queues-queue-maxsize	
+Lib/asyncio/queues.py	110	112	Queue.empty	empty(self)	modelled	bytecode-wp-asyncio-queues-queue-empty	
 Lib/asyncio/queues.py	114	123	Queue.full	full(self)	modelled	asynciolocks-queue-count,asynciolocks-queue-full-shutdown	review: QSt.full mirrors :119-123, but every clause is conditioned on the model's own full() and the size invariant only forces True at maxsize; `full = fun _ => true` passes, so the documented 'maxsize <= 0: never True' / below-maxsize False side is unpinned.
 Lib/asyncio/queues.py	125	154	Queue.put	put(self, item)	modelled	asynciolocks-queue-count	
 Lib/asyncio/queues.py	156	170	Queue.put_nowait	put_nowait(self, item)	modelled	asynciolocks-queue-count	
@@ -20,7 +20,7 @@ Lib/asyncio/queues.py	240	250	Queue.join	join(self)	modelled	asynciolocks-queue-
 Lib/asyncio/queues.py	252	280	Queue.shutdown	shutdown(self, immediate=False)	todo		review: qShutdown mirrors :264-280, but QueueCount pins only that shutdown(immediate=True) returns and empties the queue; nothing pins _is_shutdown being set or blocked getters/putters being released, so a no-op shutdown(immediate=False) (the default) passes.
 Lib/asyncio/queues.py	289	290	PriorityQueue._init	_init(self, maxsize)	todo		
 Lib/asyncio/queues.py	292	293	PriorityQueue._put	_put(self, item, heappush=heapq.heappush)	todo		
-Lib/asyncio/queues.py	295	296	PriorityQueue._get	_get(self, heappop=heapq.heappop)	todo		
+Lib/asyncio/queues.py	295	296	PriorityQueue._get	_get(self, heappop=heapq.heappop)	modelled	bytecode-wp-asyncio-queues-priorityqueue--get	
 Lib/asyncio/queues.py	302	303	LifoQueue._init	_init(self, maxsize)	todo		
 Lib/asyncio/queues.py	305	306	LifoQueue._put	_put(self, item)	todo		
-Lib/asyncio/queues.py	308	309	LifoQueue._get	_get(self)	todo		
+Lib/asyncio/queues.py	308	309	LifoQueue._get	_get(self)	modelled	bytecode-wp-asyncio-queues-lifoqueue--get	

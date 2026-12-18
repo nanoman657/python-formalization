@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Lib/logging/config.py	54	92	fileConfig	fileConfig(fname, defaults=None, disable_existing_loggers=True, encoding=None)	todo		
 Lib/logging/config.py	95	107	_resolve	_resolve(name)	todo		
-Lib/logging/config.py	109	110	_strip_spaces	_strip_spaces(alist)	todo		
+Lib/logging/config.py	109	110	_strip_spaces	_strip_spaces(alist)	modelled	bytecode-wp-logging-config--strip-spaces	
 Lib/logging/config.py	112	138	_create_formatters	_create_formatters(cp)	todo		
 Lib/logging/config.py	141	177	_install_handlers	_install_handlers(cp, formatters)	todo		
 Lib/logging/config.py	179	199	_handle_existing_loggers	_handle_existing_loggers(existing, child_loggers, disable_existing)	todo		
@@ -18,7 +18,7 @@ Lib/logging/config.py	359	361	ConvertingList.pop	pop(self, idx=-1)	todo
 Lib/logging/config.py	365	368	ConvertingTuple.__getitem__	__getitem__(self, key)	todo		
 Lib/logging/config.py	390	392	BaseConfigurator.__init__	__init__(self, config)	todo		
 Lib/logging/config.py	394	413	BaseConfigurator.resolve	resolve(self, s)	todo		
-Lib/logging/config.py	415	417	BaseConfigurator.ext_convert	ext_convert(self, value)	todo		
+Lib/logging/config.py	415	417	BaseConfigurator.ext_convert	ext_convert(self, value)	modelled	bytecode-wp-logging-config-baseconfigurator-ext-convert	
 Lib/logging/config.py	419	451	BaseConfigurator.cfg_convert	cfg_convert(self, value)	todo		
 Lib/logging/config.py	453	479	BaseConfigurator.convert	convert(self, value)	todo		
 Lib/logging/config.py	481	493	BaseConfigurator.configure_custom	configure_custom(self, config)	todo		

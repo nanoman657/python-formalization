@@ -3,7 +3,7 @@ Lib/linecache.py	17	19	clearcache	clearcache()	todo
 Lib/linecache.py	22	29	getline	getline(filename, lineno, module_globals=None)	todo		
 Lib/linecache.py	32	44	getlines	getlines(filename, module_globals=None)	todo		
 Lib/linecache.py	47	51	_getline_from_code	_getline_from_code(filename, lineno)	todo		
-Lib/linecache.py	53	54	_make_key	_make_key(code)	todo		
+Lib/linecache.py	53	54	_make_key	_make_key(code)	modelled	bytecode-wp-linecache--make-key	
 Lib/linecache.py	56	61	_getlines_from_code	_getlines_from_code(code)	todo		
 Lib/linecache.py	64	71	_source_unavailable	_source_unavailable(filename)	todo		
 Lib/linecache.py	74	103	checkcache	checkcache(filename=None)	todo		

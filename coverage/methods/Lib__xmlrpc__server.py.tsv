@@ -8,7 +8,7 @@ Lib/xmlrpc/server.py	225	234	SimpleXMLRPCDispatcher.register_introspection_funct
 Lib/xmlrpc/server.py	236	242	SimpleXMLRPCDispatcher.register_multicall_functions	register_multicall_functions(self)	todo		
 Lib/xmlrpc/server.py	244	277	SimpleXMLRPCDispatcher._marshaled_dispatch	_marshaled_dispatch(self, data, dispatch_method=None, path=None)	todo		
 Lib/xmlrpc/server.py	279	295	SimpleXMLRPCDispatcher.system_listMethods	system_listMethods(self)	todo		
-Lib/xmlrpc/server.py	297	308	SimpleXMLRPCDispatcher.system_methodSignature	system_methodSignature(self, method_name)	todo		
+Lib/xmlrpc/server.py	297	308	SimpleXMLRPCDispatcher.system_methodSignature	system_methodSignature(self, method_name)	modelled	bytecode-wp-xmlrpc-server-simplexmlrpcdispatcher-system-methodsignature	
 Lib/xmlrpc/server.py	310	339	SimpleXMLRPCDispatcher.system_methodHelp	system_methodHelp(self, method_name)	todo		
 Lib/xmlrpc/server.py	341	370	SimpleXMLRPCDispatcher.system_multicall	system_multicall(self, call_list)	todo		
 Lib/xmlrpc/server.py	372	421	SimpleXMLRPCDispatcher._dispatch	_dispatch(self, method, params)	todo		
@@ -20,8 +20,8 @@ Lib/xmlrpc/server.py	554	561	SimpleXMLRPCRequestHandler.report_404	report_404(se
 Lib/xmlrpc/server.py	563	567	SimpleXMLRPCRequestHandler.log_request	log_request(self, code='-', size='-')	todo		
 Lib/xmlrpc/server.py	589	595	SimpleXMLRPCServer.__init__	__init__(self, addr, requestHandler=SimpleXMLRPCRequestHandler, logRequests=True, allow_none=False, encoding=None, bind_and_activate=True, use_builtin_types=False)	todo		
 Lib/xmlrpc/server.py	606	614	MultiPathXMLRPCServer.__init__	__init__(self, addr, requestHandler=SimpleXMLRPCRequestHandler, logRequests=True, allow_none=False, encoding=None, bind_and_activate=True, use_builtin_types=False)	todo		
-Lib/xmlrpc/server.py	616	618	MultiPathXMLRPCServer.add_dispatcher	add_dispatcher(self, path, dispatcher)	todo		
-Lib/xmlrpc/server.py	620	621	MultiPathXMLRPCServer.get_dispatcher	get_dispatcher(self, path)	todo		
+Lib/xmlrpc/server.py	616	618	MultiPathXMLRPCServer.add_dispatcher	add_dispatcher(self, path, dispatcher)	modelled	bytecode-wp-xmlrpc-server-multipathxmlrpcserver-add-dispatcher	
+Lib/xmlrpc/server.py	620	621	MultiPathXMLRPCServer.get_dispatcher	get_dispatcher(self, path)	modelled	bytecode-wp-xmlrpc-server-multipathxmlrpcserver-get-dispatcher	
 Lib/xmlrpc/server.py	623	635	MultiPathXMLRPCServer._marshaled_dispatch	_marshaled_dispatch(self, data, dispatch_method=None, path=None)	todo		
 Lib/xmlrpc/server.py	640	641	CGIXMLRPCRequestHandler.__init__	__init__(self, allow_none=False, encoding=None, use_builtin_types=False)	todo		
 Lib/xmlrpc/server.py	643	653	CGIXMLRPCRequestHandler.handle_xmlrpc	handle_xmlrpc(self, request_text)	todo		
@@ -41,5 +41,5 @@ Lib/xmlrpc/server.py	914	936	DocXMLRPCRequestHandler.do_GET	do_GET(self)	todo
 Lib/xmlrpc/server.py	946	952	DocXMLRPCServer.__init__	__init__(self, addr, requestHandler=DocXMLRPCRequestHandler, logRequests=True, allow_none=False, encoding=None, bind_and_activate=True, use_builtin_types=False)	todo		
 Lib/xmlrpc/server.py	959	973	DocCGIXMLRPCRequestHandler.handle_get	handle_get(self)	todo		
 Lib/xmlrpc/server.py	975	977	DocCGIXMLRPCRequestHandler.__init__	__init__(self)	todo		
-Lib/xmlrpc/server.py	984	985	ExampleService.getData	getData(self)	todo		
-Lib/xmlrpc/server.py	989	990	ExampleService.currentTime.getCurrentTime	getCurrentTime()	todo		
+Lib/xmlrpc/server.py	984	985	ExampleService.getData	getData(self)	modelled	bytecode-wp-xmlrpc-server-exampleservice-getdata	
+Lib/xmlrpc/server.py	989	990	ExampleService.currentTime.getCurrentTime	getCurrentTime()	modelled	bytecode-wp-xmlrpc-server-exampleservice-currenttime-getcurrenttime	

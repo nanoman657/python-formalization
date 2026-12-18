@@ -14,14 +14,14 @@ Lib/socketserver.py	357	359	BaseServer.finish_request	finish_request(self, reque
 Lib/socketserver.py	361	363	BaseServer.shutdown_request	shutdown_request(self, request)	todo		
 Lib/socketserver.py	365	367	BaseServer.close_request	close_request(self, request)	todo		
 Lib/socketserver.py	369	380	BaseServer.handle_error	handle_error(self, request, client_address)	todo		
-Lib/socketserver.py	382	383	BaseServer.__enter__	__enter__(self)	todo		
+Lib/socketserver.py	382	383	BaseServer.__enter__	__enter__(self)	modelled	bytecode-wp-socketserver-baseserver---enter--	
 Lib/socketserver.py	385	386	BaseServer.__exit__	__exit__(self, *args)	todo		
 Lib/socketserver.py	447	458	TCPServer.__init__	__init__(self, server_address, RequestHandlerClass, bind_and_activate=True)	todo		
 Lib/socketserver.py	460	476	TCPServer.server_bind	server_bind(self)	todo		
 Lib/socketserver.py	478	484	TCPServer.server_activate	server_activate(self)	todo		
 Lib/socketserver.py	486	492	TCPServer.server_close	server_close(self)	todo		
-Lib/socketserver.py	494	500	TCPServer.fileno	fileno(self)	todo		
-Lib/socketserver.py	502	508	TCPServer.get_request	get_request(self)	todo		
+Lib/socketserver.py	494	500	TCPServer.fileno	fileno(self)	modelled	bytecode-wp-socketserver-tcpserver-fileno	
+Lib/socketserver.py	502	508	TCPServer.get_request	get_request(self)	modelled	bytecode-wp-socketserver-tcpserver-get-request	
 Lib/socketserver.py	510	518	TCPServer.shutdown_request	shutdown_request(self, request)	todo		
 Lib/socketserver.py	520	522	TCPServer.close_request	close_request(self, request)	todo		
 Lib/socketserver.py	537	539	UDPServer.get_request	get_request(self)	todo		
@@ -51,7 +51,7 @@ Lib/socketserver.py	819	828	StreamRequestHandler.finish	finish(self)	todo
 Lib/socketserver.py	835	836	_SocketWriter.__init__	__init__(self, sock)	todo		
 Lib/socketserver.py	838	839	_SocketWriter.writable	writable(self)	todo		
 Lib/socketserver.py	841	844	_SocketWriter.write	write(self, b)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
-Lib/socketserver.py	846	847	_SocketWriter.fileno	fileno(self)	todo		
+Lib/socketserver.py	846	847	_SocketWriter.fileno	fileno(self)	modelled	bytecode-wp-socketserver--socketwriter-fileno	
 Lib/socketserver.py	853	857	DatagramRequestHandler.setup	setup(self)	todo		
 Lib/socketserver.py	859	860	DatagramRequestHandler.finish	finish(self)	todo		
 Lib/socketserver.py	863	869	__getattr__	__getattr__(name)	todo		changed-in-3.15: new function

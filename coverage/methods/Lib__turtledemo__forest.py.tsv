@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/turtledemo/forest.py	14	15	symRandom	symRandom(n)	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
+Lib/turtledemo/forest.py	14	15	symRandom	symRandom(n)	modelled	bytecode-wp-turtledemo-forest-symrandom	unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
 Lib/turtledemo/forest.py	17	20	randomize	randomize(branchlist, angledist, sizedist)	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
 Lib/turtledemo/forest.py	22	25	randomfd	randomfd(t, distance, parts, angledist)	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
 Lib/turtledemo/forest.py	27	48	tree	tree(tlist, size, level, widthfactor, branchlists, angledist=10, sizedist=5)	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification

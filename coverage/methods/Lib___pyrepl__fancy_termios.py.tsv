@@ -1,8 +1,8 @@
 file	line	endline	name	signature	status	entry	note
 Lib/_pyrepl/fancy_termios.py	32	39	TermState.__init__	__init__(self, attrs: list[int | list[bytes]])	todo		
-Lib/_pyrepl/fancy_termios.py	41	52	TermState.as_list	as_list(self)	todo		
-Lib/_pyrepl/fancy_termios.py	54	55	TermState.copy	copy(self)	todo		
-Lib/_pyrepl/fancy_termios.py	58	59	tcgetattr	tcgetattr(fd: int)	todo		
+Lib/_pyrepl/fancy_termios.py	41	52	TermState.as_list	as_list(self)	modelled	bytecode-wp-_pyrepl-fancy_termios-termstate-as-list	
+Lib/_pyrepl/fancy_termios.py	54	55	TermState.copy	copy(self)	modelled	bytecode-wp-_pyrepl-fancy_termios-termstate-copy	
+Lib/_pyrepl/fancy_termios.py	58	59	tcgetattr	tcgetattr(fd: int)	modelled	bytecode-wp-_pyrepl-fancy_termios-tcgetattr	
 Lib/_pyrepl/fancy_termios.py	62	63	tcsetattr	tcsetattr(fd: int, when: int, attrs: TermState)	todo		
 Lib/_pyrepl/fancy_termios.py	69	72	Term.__init__	__init__(self, fd: int=0)	todo		
 Lib/_pyrepl/fancy_termios.py	74	75	Term.save	save(self)	todo		

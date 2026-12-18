@@ -1,10 +1,10 @@
 file	line	endline	name	signature	status	entry	note
-Lib/dataclasses.py	176	177	_HAS_DEFAULT_FACTORY_CLASS.__repr__	__repr__(self)	todo		
+Lib/dataclasses.py	176	177	_HAS_DEFAULT_FACTORY_CLASS.__repr__	__repr__(self)	modelled	bytecode-wp-dataclasses--has-default-factory-class---repr--	
 Lib/dataclasses.py	193	194	_FIELD_BASE.__init__	__init__(self, name)	todo		
-Lib/dataclasses.py	195	196	_FIELD_BASE.__repr__	__repr__(self)	todo		
+Lib/dataclasses.py	195	196	_FIELD_BASE.__repr__	__repr__(self)	modelled	bytecode-wp-dataclasses--field-base---repr--	
 Lib/dataclasses.py	248	249	InitVar.__init__	__init__(self, type)	todo		
 Lib/dataclasses.py	251	257	InitVar.__repr__	__repr__(self)	todo		
-Lib/dataclasses.py	259	260	InitVar.__class_getitem__	__class_getitem__(cls, type)	todo		
+Lib/dataclasses.py	259	260	InitVar.__class_getitem__	__class_getitem__(cls, type)	modelled	bytecode-wp-dataclasses-initvar---class-getitem--	
 Lib/dataclasses.py	287	302	Field.__init__	__init__(self, default, default_factory, init, repr, hash, compare, metadata, kw_only, doc)	todo		
 Lib/dataclasses.py	305	319	Field.__repr__	__repr__(self)	todo		
 Lib/dataclasses.py	329	334	Field.__set_name__	__set_name__(self, owner, name)	todo		
@@ -24,7 +24,7 @@ Lib/dataclasses.py	663	718	_init_fn	_init_fn(fields, std_fields, kw_only_fields,
 Lib/dataclasses.py	721	741	_frozen_set_del_attr	_frozen_set_del_attr(cls, fields, func_builder)	modelled	corelibs-dc-frozen	
 Lib/dataclasses.py	744	746	_is_classvar	_is_classvar(a_type, typing)	todo		
 Lib/dataclasses.py	749	753	_is_initvar	_is_initvar(a_type, dataclasses)	todo		
-Lib/dataclasses.py	755	756	_is_kw_only	_is_kw_only(a_type, dataclasses)	todo		
+Lib/dataclasses.py	755	756	_is_kw_only	_is_kw_only(a_type, dataclasses)	modelled	bytecode-wp-dataclasses--is-kw-only	
 Lib/dataclasses.py	759	817	_get_type_from_annotation	_get_type_from_annotation(annotation, cls)	modelled	corelibs-dc-annotation	
 Lib/dataclasses.py	820	913	_get_field	_get_field(cls, a_name, a_type, default_kw_only)	modelled	corelibs-dc-get-field	
 Lib/dataclasses.py	915	921	_set_new_attribute	_set_new_attribute(cls, name, value)	modelled	corelibs-dc-add-fns	
@@ -41,7 +41,7 @@ Lib/dataclasses.py	1320	1342	_create_slots	_create_slots(defined_fields, inherit
 Lib/dataclasses.py	1345	1431	_add_slots	_add_slots(cls, is_frozen, weakref_slot, defined_fields)	todo		changed-in-3.15:
 Lib/dataclasses.py	1434	1462	dataclass	dataclass(cls=None, /, *, init=True, repr=True, eq=True, order=False, unsafe_hash=False, frozen=False, match_args=True, kw_only=False, slots=False, weakref_slot=False)	todo		
 Lib/dataclasses.py	1465	1480	fields	fields(class_or_instance)	todo		withdrawn: thin; the table is not the three action functions
-Lib/dataclasses.py	1483	1485	_is_dataclass_instance	_is_dataclass_instance(obj)	todo		
+Lib/dataclasses.py	1483	1485	_is_dataclass_instance	_is_dataclass_instance(obj)	modelled	bytecode-wp-dataclasses--is-dataclass-instance	
 Lib/dataclasses.py	1488	1492	is_dataclass	is_dataclass(obj)	todo		
 Lib/dataclasses.py	1495	1517	asdict	asdict(obj, *, dict_factory=dict)	modelled	corelibs-dc-asdict-astuple	
 Lib/dataclasses.py	1520	1585	_asdict_inner	_asdict_inner(obj, dict_factory)	modelled	corelibs-dc-asdict-astuple,corelibs-dc-asdict-frozendict,corelibs-dc-asdict-where-astuple,corelibs-dc-counter,corelibs-dc-fast-slow,corelibs-dc-twins	

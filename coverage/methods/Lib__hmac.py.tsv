@@ -13,6 +13,6 @@ Lib/hmac.py	173	189	HMAC.copy	copy(self)	todo
 Lib/hmac.py	191	201	HMAC._current	_current(self)	todo		
 Lib/hmac.py	203	211	HMAC.digest	digest(self)	todo		
 Lib/hmac.py	213	217	HMAC.hexdigest	hexdigest(self)	todo		
-Lib/hmac.py	220	237	new	new(key, msg=None, digestmod='')	todo		
+Lib/hmac.py	220	237	new	new(key, msg=None, digestmod='')	modelled	bytecode-wp-hmac-new	
 Lib/hmac.py	240	273	digest	digest(key, msg, digest)	todo		
 Lib/hmac.py	276	293	_compute_digest_fallback	_compute_digest_fallback(key, msg, digest)	todo		changed-in-3.15:

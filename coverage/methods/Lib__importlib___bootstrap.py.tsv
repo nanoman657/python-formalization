@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Lib/importlib/_bootstrap.py	23	27	_object_name	_object_name(obj)	todo		
 Lib/importlib/_bootstrap.py	40	45	_wrap	_wrap(new, old)	todo		
-Lib/importlib/_bootstrap.py	48	49	_new_module	_new_module(name)	todo		
+Lib/importlib/_bootstrap.py	48	49	_new_module	_new_module(name)	modelled	bytecode-wp-importlib-_bootstrap--new-module	
 Lib/importlib/_bootstrap.py	64	94	_WeakValueDictionary.__init__	__init__(self)	todo		
 Lib/importlib/_bootstrap.py	96	99	_WeakValueDictionary.clear	clear(self)	todo		
 Lib/importlib/_bootstrap.py	101	109	_WeakValueDictionary._commit_removals	_commit_removals(self)	todo		
@@ -15,7 +15,7 @@ Lib/importlib/_bootstrap.py	232	286	_ModuleLock.__init__	__init__(self, name)	to
 Lib/importlib/_bootstrap.py	288	302	_ModuleLock.has_deadlock	has_deadlock(self)	todo		
 Lib/importlib/_bootstrap.py	304	370	_ModuleLock.acquire	acquire(self)	todo		
 Lib/importlib/_bootstrap.py	372	383	_ModuleLock.release	release(self)	todo		
-Lib/importlib/_bootstrap.py	385	386	_ModuleLock.locked	locked(self)	todo		
+Lib/importlib/_bootstrap.py	385	386	_ModuleLock.locked	locked(self)	modelled	bytecode-wp-importlib-_bootstrap--modulelock-locked	
 Lib/importlib/_bootstrap.py	388	389	_ModuleLock.__repr__	__repr__(self)	todo		
 Lib/importlib/_bootstrap.py	396	398	_DummyModuleLock.__init__	__init__(self, name)	todo		
 Lib/importlib/_bootstrap.py	400	402	_DummyModuleLock.acquire	acquire(self)	todo		
@@ -58,9 +58,9 @@ Lib/importlib/_bootstrap.py	1023	1045	FrozenImporter._resolve_filename	_resolve_
 Lib/importlib/_bootstrap.py	1048	1075	FrozenImporter.find_spec	find_spec(cls, fullname, path=None, target=None)	todo		
 Lib/importlib/_bootstrap.py	1078	1088	FrozenImporter.create_module	create_module(spec)	todo		
 Lib/importlib/_bootstrap.py	1091	1095	FrozenImporter.exec_module	exec_module(module)	todo		
-Lib/importlib/_bootstrap.py	1099	1101	FrozenImporter.get_code	get_code(cls, fullname)	todo		
+Lib/importlib/_bootstrap.py	1099	1101	FrozenImporter.get_code	get_code(cls, fullname)	modelled	bytecode-wp-importlib-_bootstrap-frozenimporter-get-code	
 Lib/importlib/_bootstrap.py	1105	1107	FrozenImporter.get_source	get_source(cls, fullname)	modelled	importsys-requires-frozen	
-Lib/importlib/_bootstrap.py	1111	1113	FrozenImporter.is_package	is_package(cls, fullname)	todo		
+Lib/importlib/_bootstrap.py	1111	1113	FrozenImporter.is_package	is_package(cls, fullname)	modelled	bytecode-wp-importlib-_bootstrap-frozenimporter-is-package	
 Lib/importlib/_bootstrap.py	1122	1124	_ImportLockContext.__enter__	__enter__(self)	todo		
 Lib/importlib/_bootstrap.py	1126	1128	_ImportLockContext.__exit__	__exit__(self, exc_type, exc_value, exc_traceback)	todo		
 Lib/importlib/_bootstrap.py	1131	1137	_resolve_name	_resolve_name(name, package, level)	modelled	importsys-import-twins-except-tail,importsys-import-twins-valid-args,importsys-resolve-name-twins	

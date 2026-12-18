@@ -5,10 +5,10 @@ Lib/concurrent/futures/process.py	86	89	_ThreadWakeup.wakeup	wakeup(self)	todo
 Lib/concurrent/futures/process.py	91	95	_ThreadWakeup.clear	clear(self)	todo		
 Lib/concurrent/futures/process.py	98	106	_python_exit	_python_exit()	todo		
 Lib/concurrent/futures/process.py	131	132	_RemoteTraceback.__init__	__init__(self, tb)	todo		
-Lib/concurrent/futures/process.py	133	134	_RemoteTraceback.__str__	__str__(self)	todo		
+Lib/concurrent/futures/process.py	133	134	_RemoteTraceback.__str__	__str__(self)	modelled	bytecode-wp-concurrent-futures-process--remotetraceback---str--	
 Lib/concurrent/futures/process.py	137	143	_ExceptionWithTraceback.__init__	__init__(self, exc, tb)	todo		
-Lib/concurrent/futures/process.py	144	145	_ExceptionWithTraceback.__reduce__	__reduce__(self)	todo		
-Lib/concurrent/futures/process.py	147	149	_rebuild_exc	_rebuild_exc(exc, tb)	todo		
+Lib/concurrent/futures/process.py	144	145	_ExceptionWithTraceback.__reduce__	__reduce__(self)	modelled	bytecode-wp-concurrent-futures-process--exceptionwithtraceback---reduce--	
+Lib/concurrent/futures/process.py	147	149	_rebuild_exc	_rebuild_exc(exc, tb)	modelled	bytecode-wp-concurrent-futures-process--rebuild-exc	
 Lib/concurrent/futures/process.py	152	156	_WorkItem.__init__	__init__(self, future, fn, args, kwargs)	todo		
 Lib/concurrent/futures/process.py	159	163	_ResultItem.__init__	__init__(self, work_id, exception=None, result=None, exit_pid=None)	todo		
 Lib/concurrent/futures/process.py	166	170	_CallItem.__init__	__init__(self, work_id, fn, args, kwargs)	todo		

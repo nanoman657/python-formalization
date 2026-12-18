@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/idlelib/colorizer.py	17	19	any	any(name, alternates)	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
+Lib/idlelib/colorizer.py	17	19	any	any(name, alternates)	modelled	bytecode-wp-idlelib-colorizer-any	unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
 Lib/idlelib/colorizer.py	22	78	make_pat	make_pat()	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
 Lib/idlelib/colorizer.py	93	95	matched_named_groups	matched_named_groups(re_match)	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
 Lib/idlelib/colorizer.py	98	116	color_config	color_config(text)	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification

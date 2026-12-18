@@ -1,14 +1,14 @@
 file	line	endline	name	signature	status	entry	note
 Lib/asyncio/base_subprocess.py	15	56	BaseSubprocessTransport.__init__	__init__(self, loop, protocol, args, shell, stdin, stdout, stderr, bufsize, waiter=None, extra=None, **kwargs)	todo		
 Lib/asyncio/base_subprocess.py	58	85	BaseSubprocessTransport.__repr__	__repr__(self)	todo		
-Lib/asyncio/base_subprocess.py	87	88	BaseSubprocessTransport._start	_start(self, args, shell, stdin, stdout, stderr, bufsize, **kwargs)	todo		
+Lib/asyncio/base_subprocess.py	87	88	BaseSubprocessTransport._start	_start(self, args, shell, stdin, stdout, stderr, bufsize, **kwargs)	modelled	bytecode-wp-asyncio-base_subprocess-basesubprocesstransport--start	
 Lib/asyncio/base_subprocess.py	90	91	BaseSubprocessTransport.set_protocol	set_protocol(self, protocol)	todo		
-Lib/asyncio/base_subprocess.py	93	94	BaseSubprocessTransport.get_protocol	get_protocol(self)	todo		
-Lib/asyncio/base_subprocess.py	96	97	BaseSubprocessTransport.is_closing	is_closing(self)	todo		
+Lib/asyncio/base_subprocess.py	93	94	BaseSubprocessTransport.get_protocol	get_protocol(self)	modelled	bytecode-wp-asyncio-base_subprocess-basesubprocesstransport-get-protocol	
+Lib/asyncio/base_subprocess.py	96	97	BaseSubprocessTransport.is_closing	is_closing(self)	modelled	bytecode-wp-asyncio-base_subprocess-basesubprocesstransport-is-closing	
 Lib/asyncio/base_subprocess.py	99	128	BaseSubprocessTransport.close	close(self)	todo		
 Lib/asyncio/base_subprocess.py	132	135	BaseSubprocessTransport.__del__	__del__(self, _warn=warnings.warn)	todo		
-Lib/asyncio/base_subprocess.py	137	138	BaseSubprocessTransport.get_pid	get_pid(self)	todo		
-Lib/asyncio/base_subprocess.py	140	141	BaseSubprocessTransport.get_returncode	get_returncode(self)	todo		
+Lib/asyncio/base_subprocess.py	137	138	BaseSubprocessTransport.get_pid	get_pid(self)	modelled	bytecode-wp-asyncio-base_subprocess-basesubprocesstransport-get-pid	
+Lib/asyncio/base_subprocess.py	140	141	BaseSubprocessTransport.get_returncode	get_returncode(self)	modelled	bytecode-wp-asyncio-base_subprocess-basesubprocesstransport-get-returncode	
 Lib/asyncio/base_subprocess.py	143	147	BaseSubprocessTransport.get_pipe_transport	get_pipe_transport(self, fd)	todo		
 Lib/asyncio/base_subprocess.py	149	151	BaseSubprocessTransport._check_proc	_check_proc(self)	todo		
 Lib/asyncio/base_subprocess.py	154	156	BaseSubprocessTransport.send_signal	send_signal(self, signal)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/asyncio/base_subprocess.py; never defined on the Linux build this project models

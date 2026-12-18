@@ -2,13 +2,13 @@ file	line	endline	name	signature	status	entry	note
 Lib/webbrowser.py	25	38	register	register(name, klass, instance=None, *, preferred=False)	todo		candidates:calstat-statistics-kernels-centred
 Lib/webbrowser.py	41	69	get	get(using=None)	todo		
 Lib/webbrowser.py	76	96	open	open(url, new=0, autoraise=True)	todo		
-Lib/webbrowser.py	99	104	open_new	open_new(url)	todo		
-Lib/webbrowser.py	107	112	open_new_tab	open_new_tab(url)	todo		
+Lib/webbrowser.py	99	104	open_new	open_new(url)	todo		candidates:bytecode-wp-webbrowser-open-new
+Lib/webbrowser.py	107	112	open_new_tab	open_new_tab(url)	todo		candidates:bytecode-wp-webbrowser-open-new-tab
 Lib/webbrowser.py	115	144	_synthesize	_synthesize(browser, *, preferred=False)	todo		
 Lib/webbrowser.py	154	156	BaseBrowser.__init__	__init__(self, name='')	todo		
-Lib/webbrowser.py	158	159	BaseBrowser.open	open(self, url, new=0, autoraise=True)	todo		
-Lib/webbrowser.py	161	162	BaseBrowser.open_new	open_new(self, url)	todo		
-Lib/webbrowser.py	164	165	BaseBrowser.open_new_tab	open_new_tab(self, url)	todo		
+Lib/webbrowser.py	158	159	BaseBrowser.open	open(self, url, new=0, autoraise=True)	modelled	bytecode-wp-webbrowser-basebrowser-open	
+Lib/webbrowser.py	161	162	BaseBrowser.open_new	open_new(self, url)	modelled	bytecode-wp-webbrowser-basebrowser-open-new	
+Lib/webbrowser.py	164	165	BaseBrowser.open_new_tab	open_new_tab(self, url)	modelled	bytecode-wp-webbrowser-basebrowser-open-new-tab	
 Lib/webbrowser.py	168	171	BaseBrowser._check_url	_check_url(url)	todo		
 Lib/webbrowser.py	178	186	GenericBrowser.__init__	__init__(self, name)	todo		
 Lib/webbrowser.py	188	200	GenericBrowser.open	open(self, url, new=0, autoraise=True)	todo		

@@ -10,13 +10,13 @@ Lib/multiprocessing/sharedctypes.py	133	138	reduce_ctype	reduce_ctype(obj)	todo
 Lib/multiprocessing/sharedctypes.py	140	147	rebuild_ctype	rebuild_ctype(type_, wrapper, length)	todo		
 Lib/multiprocessing/sharedctypes.py	153	160	make_property	make_property(name)	todo		
 Lib/multiprocessing/sharedctypes.py	187	195	SynchronizedBase.__init__	__init__(self, obj, lock=None, ctx=None)	todo		
-Lib/multiprocessing/sharedctypes.py	197	198	SynchronizedBase.__enter__	__enter__(self)	todo		
+Lib/multiprocessing/sharedctypes.py	197	198	SynchronizedBase.__enter__	__enter__(self)	modelled	bytecode-wp-multiprocessing-sharedctypes-synchronizedbase---enter--	
 Lib/multiprocessing/sharedctypes.py	200	201	SynchronizedBase.__exit__	__exit__(self, *args)	todo		
-Lib/multiprocessing/sharedctypes.py	203	205	SynchronizedBase.__reduce__	__reduce__(self)	todo		
-Lib/multiprocessing/sharedctypes.py	207	208	SynchronizedBase.get_obj	get_obj(self)	todo		
-Lib/multiprocessing/sharedctypes.py	210	211	SynchronizedBase.get_lock	get_lock(self)	todo		
+Lib/multiprocessing/sharedctypes.py	203	205	SynchronizedBase.__reduce__	__reduce__(self)	modelled	bytecode-wp-multiprocessing-sharedctypes-synchronizedbase---reduce--	
+Lib/multiprocessing/sharedctypes.py	207	208	SynchronizedBase.get_obj	get_obj(self)	modelled	bytecode-wp-multiprocessing-sharedctypes-synchronizedbase-get-obj	
+Lib/multiprocessing/sharedctypes.py	210	211	SynchronizedBase.get_lock	get_lock(self)	modelled	bytecode-wp-multiprocessing-sharedctypes-synchronizedbase-get-lock	
 Lib/multiprocessing/sharedctypes.py	213	214	SynchronizedBase.__repr__	__repr__(self)	todo		
-Lib/multiprocessing/sharedctypes.py	223	224	SynchronizedArray.__len__	__len__(self)	todo		
+Lib/multiprocessing/sharedctypes.py	223	224	SynchronizedArray.__len__	__len__(self)	modelled	bytecode-wp-multiprocessing-sharedctypes-synchronizedarray---len--	
 Lib/multiprocessing/sharedctypes.py	226	228	SynchronizedArray.__getitem__	__getitem__(self, i)	todo		
 Lib/multiprocessing/sharedctypes.py	230	232	SynchronizedArray.__setitem__	__setitem__(self, i, value)	todo		
 Lib/multiprocessing/sharedctypes.py	234	236	SynchronizedArray.__getslice__	__getslice__(self, start, stop)	todo		

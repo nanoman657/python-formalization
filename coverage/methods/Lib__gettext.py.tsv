@@ -9,19 +9,19 @@ Lib/gettext.py	235	274	_expand_lang	_expand_lang(loc)	todo
 Lib/gettext.py	278	283	NullTranslations.__init__	__init__(self, fp=None)	todo		
 Lib/gettext.py	285	286	NullTranslations._parse	_parse(self, fp)	todo		
 Lib/gettext.py	288	292	NullTranslations.add_fallback	add_fallback(self, fallback)	todo		
-Lib/gettext.py	294	297	NullTranslations.gettext	gettext(self, message)	todo		
-Lib/gettext.py	299	306	NullTranslations.ngettext	ngettext(self, msgid1, msgid2, n)	todo		
-Lib/gettext.py	308	311	NullTranslations.pgettext	pgettext(self, context, message)	todo		
-Lib/gettext.py	313	320	NullTranslations.npgettext	npgettext(self, context, msgid1, msgid2, n)	todo		
-Lib/gettext.py	322	323	NullTranslations.info	info(self)	todo		
-Lib/gettext.py	325	326	NullTranslations.charset	charset(self)	todo		
+Lib/gettext.py	294	297	NullTranslations.gettext	gettext(self, message)	todo		candidates:bytecode-wp-gettext-gettext
+Lib/gettext.py	299	306	NullTranslations.ngettext	ngettext(self, msgid1, msgid2, n)	todo		candidates:bytecode-wp-gettext-ngettext
+Lib/gettext.py	308	311	NullTranslations.pgettext	pgettext(self, context, message)	todo		candidates:bytecode-wp-gettext-pgettext
+Lib/gettext.py	313	320	NullTranslations.npgettext	npgettext(self, context, msgid1, msgid2, n)	todo		candidates:bytecode-wp-gettext-npgettext
+Lib/gettext.py	322	323	NullTranslations.info	info(self)	modelled	bytecode-wp-gettext-nulltranslations-info	
+Lib/gettext.py	325	326	NullTranslations.charset	charset(self)	modelled	bytecode-wp-gettext-nulltranslations-charset	
 Lib/gettext.py	328	334	NullTranslations.install	install(self, names=None)	todo		
-Lib/gettext.py	349	351	GNUTranslations._get_versions	_get_versions(self, version)	todo		
+Lib/gettext.py	349	351	GNUTranslations._get_versions	_get_versions(self, version)	modelled	bytecode-wp-gettext-gnutranslations--get-versions	
 Lib/gettext.py	353	440	GNUTranslations._parse	_parse(self, fp)	todo		
-Lib/gettext.py	442	451	GNUTranslations.gettext	gettext(self, message)	todo		
-Lib/gettext.py	453	463	GNUTranslations.ngettext	ngettext(self, msgid1, msgid2, n)	todo		
-Lib/gettext.py	465	475	GNUTranslations.pgettext	pgettext(self, context, message)	todo		
-Lib/gettext.py	477	488	GNUTranslations.npgettext	npgettext(self, context, msgid1, msgid2, n)	todo		
+Lib/gettext.py	442	451	GNUTranslations.gettext	gettext(self, message)	todo		candidates:bytecode-wp-gettext-gettext
+Lib/gettext.py	453	463	GNUTranslations.ngettext	ngettext(self, msgid1, msgid2, n)	todo		candidates:bytecode-wp-gettext-ngettext
+Lib/gettext.py	465	475	GNUTranslations.pgettext	pgettext(self, context, message)	todo		candidates:bytecode-wp-gettext-pgettext
+Lib/gettext.py	477	488	GNUTranslations.npgettext	npgettext(self, context, msgid1, msgid2, n)	todo		candidates:bytecode-wp-gettext-npgettext
 Lib/gettext.py	492	525	find	find(domain, localedir=None, languages=None, all=False)	todo		candidates:strsearch-count-repeated-find,strsearch-find-extreme,strsearch-find-slice-literal,strsearch-find-str-bytes,strsearch-rfind-reverse
 Lib/gettext.py	532	563	translation	translation(domain, localedir=None, languages=None, class_=None, fallback=False)	todo		
 Lib/gettext.py	566	568	install	install(domain, localedir=None, *, names=None)	todo		
@@ -31,7 +31,7 @@ Lib/gettext.py	591	596	dgettext	dgettext(domain, message)	todo
 Lib/gettext.py	599	608	dngettext	dngettext(domain, msgid1, msgid2, n)	todo		
 Lib/gettext.py	611	616	dpgettext	dpgettext(domain, context, message)	todo		
 Lib/gettext.py	619	628	dnpgettext	dnpgettext(domain, context, msgid1, msgid2, n)	todo		
-Lib/gettext.py	631	632	gettext	gettext(message)	todo		
-Lib/gettext.py	635	636	ngettext	ngettext(msgid1, msgid2, n)	todo		
-Lib/gettext.py	639	640	pgettext	pgettext(context, message)	todo		
-Lib/gettext.py	643	644	npgettext	npgettext(context, msgid1, msgid2, n)	todo		
+Lib/gettext.py	631	632	gettext	gettext(message)	todo		candidates:bytecode-wp-gettext-gettext
+Lib/gettext.py	635	636	ngettext	ngettext(msgid1, msgid2, n)	todo		candidates:bytecode-wp-gettext-ngettext
+Lib/gettext.py	639	640	pgettext	pgettext(context, message)	todo		candidates:bytecode-wp-gettext-pgettext
+Lib/gettext.py	643	644	npgettext	npgettext(context, msgid1, msgid2, n)	todo		candidates:bytecode-wp-gettext-npgettext

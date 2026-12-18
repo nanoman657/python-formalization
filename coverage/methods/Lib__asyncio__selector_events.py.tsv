@@ -3,7 +3,7 @@ Lib/asyncio/selector_events.py	42	50	_test_selector_event	_test_selector_event(s
 Lib/asyncio/selector_events.py	59	67	BaseSelectorEventLoop.__init__	__init__(self, selector=None)	todo		
 Lib/asyncio/selector_events.py	69	73	BaseSelectorEventLoop._make_socket_transport	_make_socket_transport(self, sock, protocol, waiter=None, *, extra=None, server=None, context=None)	todo		changed-in-3.15:
 Lib/asyncio/selector_events.py	75	92	BaseSelectorEventLoop._make_ssl_transport	_make_ssl_transport(self, rawsock, protocol, sslcontext, waiter=None, *, server_side=False, server_hostname=None, extra=None, server=None, ssl_handshake_timeout=constants.SSL_HANDSHAKE_TIMEOUT, ssl_shutdown_timeout=constants.SSL_SHUTDOWN_TIMEOUT, context=None)	todo		changed-in-3.15:
-Lib/asyncio/selector_events.py	94	98	BaseSelectorEventLoop._make_datagram_transport	_make_datagram_transport(self, sock, protocol, address=None, waiter=None, extra=None)	todo		
+Lib/asyncio/selector_events.py	94	98	BaseSelectorEventLoop._make_datagram_transport	_make_datagram_transport(self, sock, protocol, address=None, waiter=None, extra=None)	modelled	bytecode-wp-asyncio-selector_events-baseselectoreventloop--make-datagram-transpo	
 Lib/asyncio/selector_events.py	100	109	BaseSelectorEventLoop.close	close(self)	todo		
 Lib/asyncio/selector_events.py	111	117	BaseSelectorEventLoop._close_self_pipe	_close_self_pipe(self)	todo		
 Lib/asyncio/selector_events.py	119	125	BaseSelectorEventLoop._make_self_pipe	_make_self_pipe(self)	todo		
@@ -19,9 +19,9 @@ Lib/asyncio/selector_events.py	296	313	BaseSelectorEventLoop._remove_reader	_rem
 Lib/asyncio/selector_events.py	315	328	BaseSelectorEventLoop._add_writer	_add_writer(self, fd, callback, *args, context=None)	todo		changed-in-3.15:
 Lib/asyncio/selector_events.py	330	349	BaseSelectorEventLoop._remove_writer	_remove_writer(self, fd)	todo		
 Lib/asyncio/selector_events.py	351	354	BaseSelectorEventLoop.add_reader	add_reader(self, fd, callback, *args)	todo		
-Lib/asyncio/selector_events.py	356	359	BaseSelectorEventLoop.remove_reader	remove_reader(self, fd)	todo		
+Lib/asyncio/selector_events.py	356	359	BaseSelectorEventLoop.remove_reader	remove_reader(self, fd)	modelled	bytecode-wp-asyncio-selector_events-baseselectoreventloop-remove-reader	
 Lib/asyncio/selector_events.py	361	364	BaseSelectorEventLoop.add_writer	add_writer(self, fd, callback, *args)	todo		
-Lib/asyncio/selector_events.py	366	369	BaseSelectorEventLoop.remove_writer	remove_writer(self, fd)	todo		
+Lib/asyncio/selector_events.py	366	369	BaseSelectorEventLoop.remove_writer	remove_writer(self, fd)	modelled	bytecode-wp-asyncio-selector_events-baseselectoreventloop-remove-writer	
 Lib/asyncio/selector_events.py	371	391	BaseSelectorEventLoop.sock_recv	sock_recv(self, sock, n)	todo		
 Lib/asyncio/selector_events.py	393	395	BaseSelectorEventLoop._sock_read_done	_sock_read_done(self, fd, fut, handle=None)	todo		
 Lib/asyncio/selector_events.py	397	411	BaseSelectorEventLoop._sock_recv	_sock_recv(self, fut, sock, n)	todo		
@@ -48,8 +48,8 @@ Lib/asyncio/selector_events.py	778	805	_SelectorTransport.__init__	__init__(self
 Lib/asyncio/selector_events.py	807	833	_SelectorTransport.__repr__	__repr__(self)	todo		
 Lib/asyncio/selector_events.py	835	836	_SelectorTransport.abort	abort(self)	todo		
 Lib/asyncio/selector_events.py	838	840	_SelectorTransport.set_protocol	set_protocol(self, protocol)	todo		
-Lib/asyncio/selector_events.py	842	843	_SelectorTransport.get_protocol	get_protocol(self)	todo		
-Lib/asyncio/selector_events.py	845	846	_SelectorTransport.is_closing	is_closing(self)	todo		
+Lib/asyncio/selector_events.py	842	843	_SelectorTransport.get_protocol	get_protocol(self)	modelled	bytecode-wp-asyncio-selector_events--selectortransport-get-protocol	
+Lib/asyncio/selector_events.py	845	846	_SelectorTransport.is_closing	is_closing(self)	modelled	bytecode-wp-asyncio-selector_events--selectortransport-is-closing	
 Lib/asyncio/selector_events.py	848	849	_SelectorTransport.is_reading	is_reading(self)	todo		
 Lib/asyncio/selector_events.py	851	857	_SelectorTransport.pause_reading	pause_reading(self)	todo		
 Lib/asyncio/selector_events.py	859	865	_SelectorTransport.resume_reading	resume_reading(self)	todo		
@@ -69,7 +69,7 @@ Lib/asyncio/selector_events.py	977	1012	_SelectorSocketTransport._read_ready__ge
 Lib/asyncio/selector_events.py	1014	1037	_SelectorSocketTransport._read_ready__data_received	_read_ready__data_received(self)	todo		
 Lib/asyncio/selector_events.py	1039	1058	_SelectorSocketTransport._read_ready__on_eof	_read_ready__on_eof(self)	todo		
 Lib/asyncio/selector_events.py	1060	1098	_SelectorSocketTransport.write	write(self, data)	todo		changed-in-3.15: candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
-Lib/asyncio/selector_events.py	1100	1101	_SelectorSocketTransport._get_sendmsg_buffer	_get_sendmsg_buffer(self)	todo		
+Lib/asyncio/selector_events.py	1100	1101	_SelectorSocketTransport._get_sendmsg_buffer	_get_sendmsg_buffer(self)	modelled	bytecode-wp-asyncio-selector_events--selectorsockettransport--get-sendmsg-buffer	
 Lib/asyncio/selector_events.py	1103	1132	_SelectorSocketTransport._write_sendmsg	_write_sendmsg(self)	todo		changed-in-3.15:
 Lib/asyncio/selector_events.py	1134	1144	_SelectorSocketTransport._adjust_leftover_buffer	_adjust_leftover_buffer(self, nbytes: int)	todo		changed-in-3.15:
 Lib/asyncio/selector_events.py	1146	1180	_SelectorSocketTransport._write_send	_write_send(self)	todo		changed-in-3.15:
@@ -81,7 +81,7 @@ Lib/asyncio/selector_events.py	1230	1236	_SelectorSocketTransport._make_empty_wa
 Lib/asyncio/selector_events.py	1238	1239	_SelectorSocketTransport._reset_empty_waiter	_reset_empty_waiter(self)	todo		
 Lib/asyncio/selector_events.py	1241	1243	_SelectorSocketTransport.close	close(self)	todo		
 Lib/asyncio/selector_events.py	1251	1261	_SelectorDatagramTransport.__init__	__init__(self, loop, sock, protocol, address=None, waiter=None, extra=None)	todo		changed-in-3.15:
-Lib/asyncio/selector_events.py	1263	1264	_SelectorDatagramTransport.get_write_buffer_size	get_write_buffer_size(self)	todo		
+Lib/asyncio/selector_events.py	1263	1264	_SelectorDatagramTransport.get_write_buffer_size	get_write_buffer_size(self)	modelled	bytecode-wp-asyncio-selector_events--selectordatagramtransport-get-write-buffer-	
 Lib/asyncio/selector_events.py	1266	1280	_SelectorDatagramTransport._read_ready	_read_ready(self)	todo		
 Lib/asyncio/selector_events.py	1282	1322	_SelectorDatagramTransport.sendto	sendto(self, data, addr=None)	todo		changed-in-3.15:
 Lib/asyncio/selector_events.py	1324	1351	_SelectorDatagramTransport._sendto_ready	_sendto_ready(self)	todo		

@@ -45,11 +45,11 @@ Lib/statistics.py	1344	1346	NormalDist.mean	mean(self)	excluded		trivial: the pr
 Lib/statistics.py	1349	1351	NormalDist.median	median(self)	excluded		trivial: the property returns self._mu, one field, no branch
 Lib/statistics.py	1354	1360	NormalDist.mode	mode(self)	excluded		trivial: the property returns self._mu, one field, no branch; the docstring's claim that the pdf is maximal there is a property of pdf, not of this getter
 Lib/statistics.py	1363	1365	NormalDist.stdev	stdev(self)	excluded		trivial: the property returns self._sigma, one field, no branch
-Lib/statistics.py	1368	1370	NormalDist.variance	variance(self)	todo		needs a property beyond sigma * sigma (rfl on the one-line body), e.g. agreement with stdev ** 2, which needs float pow; no candidate that a wrong body fails
+Lib/statistics.py	1368	1370	NormalDist.variance	variance(self)	modelled	bytecode-wp-statistics-normaldist-variance	needs a property beyond sigma * sigma (rfl on the one-line body), e.g. agreement with stdev ** 2, which needs float pow; no candidate that a wrong body fails
 Lib/statistics.py	1372	1384	NormalDist.__add__	__add__(x1, x2)	todo		withdrawn: ok-implies statements: always raising passes
 Lib/statistics.py	1386	1398	NormalDist.__sub__	__sub__(x1, x2)	todo		withdrawn: ok-implies statements: always raising passes
-Lib/statistics.py	1400	1406	NormalDist.__mul__	__mul__(x1, x2)	todo		withdrawn: ok-implies statements: always raising passes
-Lib/statistics.py	1408	1414	NormalDist.__truediv__	__truediv__(x1, x2)	todo		withdrawn: ok-implies statements: always raising passes
+Lib/statistics.py	1400	1406	NormalDist.__mul__	__mul__(x1, x2)	modelled	bytecode-wp-statistics-normaldist---mul--	withdrawn: ok-implies statements: always raising passes
+Lib/statistics.py	1408	1414	NormalDist.__truediv__	__truediv__(x1, x2)	modelled	bytecode-wp-statistics-normaldist---truediv--	withdrawn: ok-implies statements: always raising passes
 Lib/statistics.py	1416	1418	NormalDist.__pos__	__pos__(x1)	modelled	calstat-statistics-pos-revalidates	
 Lib/statistics.py	1420	1422	NormalDist.__neg__	__neg__(x1)	modelled	calstat-statistics-normaldist-arith	
 Lib/statistics.py	1426	1428	NormalDist.__rsub__	__rsub__(x1, x2)	modelled	calstat-statistics-normaldist-arith	

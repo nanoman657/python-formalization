@@ -5,16 +5,16 @@ Lib/http/cookies.py	199	203	_unquote_replace	_unquote_replace(m)	todo
 Lib/http/cookies.py	205	223	_unquote	_unquote(str)	todo		
 Lib/http/cookies.py	238	243	_getdate	_getdate(future=0, weekdayname=_weekdayname, monthname=_monthname)	todo		
 Lib/http/cookies.py	284	289	Morsel.__init__	__init__(self)	todo		
-Lib/http/cookies.py	292	293	Morsel.key	key(self)	todo		
-Lib/http/cookies.py	296	297	Morsel.value	value(self)	todo		
-Lib/http/cookies.py	300	301	Morsel.coded_value	coded_value(self)	todo		
+Lib/http/cookies.py	292	293	Morsel.key	key(self)	modelled	bytecode-wp-http-cookies-morsel-key	
+Lib/http/cookies.py	296	297	Morsel.value	value(self)	modelled	bytecode-wp-http-cookies-morsel-value	
+Lib/http/cookies.py	300	301	Morsel.coded_value	coded_value(self)	modelled	bytecode-wp-http-cookies-morsel-coded-value	
 Lib/http/cookies.py	303	309	Morsel.__setitem__	__setitem__(self, K, V)	todo		
 Lib/http/cookies.py	311	317	Morsel.setdefault	setdefault(self, key, val=None)	todo		
 Lib/http/cookies.py	319	325	Morsel.__eq__	__eq__(self, morsel)	todo		
 Lib/http/cookies.py	329	333	Morsel.copy	copy(self)	todo		
 Lib/http/cookies.py	335	345	Morsel.update	update(self, values)	todo		
-Lib/http/cookies.py	347	349	Morsel.__ior__	__ior__(self, values)	todo		
-Lib/http/cookies.py	351	352	Morsel.isReservedKey	isReservedKey(self, K)	todo		
+Lib/http/cookies.py	347	349	Morsel.__ior__	__ior__(self, values)	modelled	bytecode-wp-http-cookies-morsel---ior--	
+Lib/http/cookies.py	351	352	Morsel.isReservedKey	isReservedKey(self, K)	modelled	bytecode-wp-http-cookies-morsel-isreservedkey	
 Lib/http/cookies.py	354	366	Morsel.set	set(self, key, val, coded_val)	todo		
 Lib/http/cookies.py	368	373	Morsel.__getstate__	__getstate__(self)	todo		
 Lib/http/cookies.py	375	384	Morsel.__setstate__	__setstate__(self, state)	todo		
@@ -23,7 +23,7 @@ Lib/http/cookies.py	391	392	Morsel.__repr__	__repr__(self)	todo
 Lib/http/cookies.py	394	410	Morsel._js_output	_js_output(self, attrs=None)	todo		changed-in-3.15: new function
 Lib/http/cookies.py	412	418	Morsel.js_output	js_output(self, attrs=None)	todo		changed-in-3.15:
 Lib/http/cookies.py	420	451	Morsel.OutputString	OutputString(self, attrs=None)	todo		
-Lib/http/cookies.py	495	502	BaseCookie.value_decode	value_decode(self, val)	todo		
+Lib/http/cookies.py	495	502	BaseCookie.value_decode	value_decode(self, val)	modelled	bytecode-wp-http-cookies-basecookie-value-decode	
 Lib/http/cookies.py	504	511	BaseCookie.value_encode	value_encode(self, val)	todo		
 Lib/http/cookies.py	513	515	BaseCookie.__init__	__init__(self, input=None)	todo		
 Lib/http/cookies.py	517	521	BaseCookie.__set	__set(self, key, real_value, coded_value)	todo		
@@ -33,5 +33,5 @@ Lib/http/cookies.py	545	550	BaseCookie.__repr__	__repr__(self)	todo
 Lib/http/cookies.py	552	563	BaseCookie.js_output	js_output(self, attrs=None)	todo		changed-in-3.15:
 Lib/http/cookies.py	565	577	BaseCookie.load	load(self, rawdata)	todo		
 Lib/http/cookies.py	579	637	BaseCookie.__parse_string	__parse_string(self, str, patt=_CookiePattern)	todo		
-Lib/http/cookies.py	647	648	SimpleCookie.value_decode	value_decode(self, val)	todo		
+Lib/http/cookies.py	647	648	SimpleCookie.value_decode	value_decode(self, val)	modelled	bytecode-wp-http-cookies-simplecookie-value-decode	
 Lib/http/cookies.py	650	652	SimpleCookie.value_encode	value_encode(self, val)	todo		

@@ -9,12 +9,12 @@ Lib/enum.py	78	89	_is_private	_is_private(cls_name, name)	todo
 Lib/enum.py	91	98	_is_single_bit	_is_single_bit(num)	modelled	corelibs-enum-single-bit	
 Lib/enum.py	100	113	_make_class_unpicklable	_make_class_unpicklable(obj)	todo		
 Lib/enum.py	115	125	_iter_bits_lsb	_iter_bits_lsb(num)	modelled	corelibs-enum-iter-bits	
-Lib/enum.py	127	128	show_flag_values	show_flag_values(value)	todo		withdrawn: holds of any function, or a refutation that does not run it
+Lib/enum.py	127	128	show_flag_values	show_flag_values(value)	modelled	bytecode-wp-enum-show-flag-values	withdrawn: holds of any function, or a refutation that does not run it
 Lib/enum.py	130	153	bin	bin(num, max_bits=None)	todo		
-Lib/enum.py	156	157	_not_given.__repr__	__repr__(self)	todo		
-Lib/enum.py	161	162	_auto_null.__repr__	__repr__(self)	todo		
+Lib/enum.py	156	157	_not_given.__repr__	__repr__(self)	modelled	bytecode-wp-enum--not-given---repr--	
+Lib/enum.py	161	162	_auto_null.__repr__	__repr__(self)	modelled	bytecode-wp-enum--auto-null---repr--	
 Lib/enum.py	169	170	auto.__init__	__init__(self, value=_auto_null)	todo		
-Lib/enum.py	172	173	auto.__repr__	__repr__(self)	todo		
+Lib/enum.py	172	173	auto.__repr__	__repr__(self)	modelled	bytecode-wp-enum-auto---repr--	
 Lib/enum.py	188	211	property.__get__	__get__(self, instance, ownerclass=None)	todo		
 Lib/enum.py	213	218	property.__set__	__set__(self, instance, value)	todo		
 Lib/enum.py	220	225	property.__delete__	__delete__(self, instance)	todo		
@@ -23,7 +23,7 @@ Lib/enum.py	237	238	_proto_member.__init__	__init__(self, value)	todo
 Lib/enum.py	240	325	_proto_member.__set_name__	__set_name__(self, enum_class, member_name)	modelled	corelibs-enum-set-name	
 Lib/enum.py	335	341	EnumDict.__init__	__init__(self, cls_name=None)	modelled	corelibs-enum-functional-class,corelibs-enum-dict-auto	
 Lib/enum.py	343	443	EnumDict.__setitem__	__setitem__(self, key, value)	modelled	corelibs-enum-dict-branches,corelibs-enum-dict-names-new,corelibs-enum-dict-sunders,corelibs-enum-functional-class,corelibs-enum-dict-auto,corelibs-enum-ignore-tuple	
-Lib/enum.py	446	447	EnumDict.member_names	member_names(self)	todo		
+Lib/enum.py	446	447	EnumDict.member_names	member_names(self)	modelled	bytecode-wp-enum-enumdict-member-names	
 Lib/enum.py	449	457	EnumDict.update	update(self, members, **more_members)	modelled	corelibs-enum-dict-update,corelibs-enum-dict-update-keys	
 Lib/enum.py	468	479	EnumType.__prepare__	__prepare__(metacls, cls, bases, **kwds)	todo		
 Lib/enum.py	481	693	EnumType.__new__	__new__(metacls, cls, bases, classdict, *, boundary=None, _simple=False, **kwds)	todo		changed-in-3.15:
@@ -35,7 +35,7 @@ Lib/enum.py	778	798	EnumType.__dir__	__dir__(cls)	todo		changed-in-3.15:
 Lib/enum.py	800	804	EnumType.__getitem__	__getitem__(cls, name)	modelled	corelibs-enum-round-trip	
 Lib/enum.py	806	810	EnumType.__iter__	__iter__(cls)	modelled	corelibs-enum-round-trip	
 Lib/enum.py	812	816	EnumType.__len__	__len__(cls)	modelled	corelibs-enum-add-alias	
-Lib/enum.py	819	826	EnumType.__members__	__members__(cls)	todo		
+Lib/enum.py	819	826	EnumType.__members__	__members__(cls)	modelled	bytecode-wp-enum-enumtype---members--	
 Lib/enum.py	828	832	EnumType.__repr__	__repr__(cls)	todo		
 Lib/enum.py	834	838	EnumType.__reversed__	__reversed__(cls)	modelled	corelibs-enum-round-trip	
 Lib/enum.py	840	851	EnumType.__setattr__	__setattr__(cls, name, value)	modelled	corelibs-enum-attr-guards	
@@ -56,17 +56,17 @@ Lib/enum.py	1286	1287	Enum._missing_	_missing_(cls, value)	todo
 Lib/enum.py	1289	1291	Enum.__repr__	__repr__(self)	todo		
 Lib/enum.py	1293	1294	Enum.__str__	__str__(self)	todo		
 Lib/enum.py	1296	1323	Enum.__dir__	__dir__(self)	todo		
-Lib/enum.py	1325	1326	Enum.__format__	__format__(self, format_spec)	todo		candidates:coll-userstring-format-spec
-Lib/enum.py	1328	1329	Enum.__hash__	__hash__(self)	todo		
-Lib/enum.py	1331	1332	Enum.__reduce_ex__	__reduce_ex__(self, proto)	todo		
-Lib/enum.py	1334	1335	Enum.__deepcopy__	__deepcopy__(self, memo)	todo		
-Lib/enum.py	1337	1338	Enum.__copy__	__copy__(self)	todo		
-Lib/enum.py	1349	1351	Enum.name	name(self)	todo		
-Lib/enum.py	1354	1356	Enum.value	value(self)	todo		
+Lib/enum.py	1325	1326	Enum.__format__	__format__(self, format_spec)	modelled	bytecode-wp-enum-enum---format--	candidates:coll-userstring-format-spec
+Lib/enum.py	1328	1329	Enum.__hash__	__hash__(self)	modelled	bytecode-wp-enum-enum---hash--	
+Lib/enum.py	1331	1332	Enum.__reduce_ex__	__reduce_ex__(self, proto)	modelled	bytecode-wp-enum-enum---reduce-ex--	
+Lib/enum.py	1334	1335	Enum.__deepcopy__	__deepcopy__(self, memo)	modelled	bytecode-wp-enum-enum---deepcopy--	
+Lib/enum.py	1337	1338	Enum.__copy__	__copy__(self)	modelled	bytecode-wp-enum-enum---copy--	
+Lib/enum.py	1349	1351	Enum.name	name(self)	modelled	bytecode-wp-enum-enum-name	
+Lib/enum.py	1354	1356	Enum.value	value(self)	modelled	bytecode-wp-enum-enum-value	
 Lib/enum.py	1376	1395	StrEnum.__new__	__new__(cls, *values)	modelled	corelibs-enum-strenum-rules	review: The fallible repr at :1379, :1383 and :1387 is right (probes on 3.15.2: R(), (b'x', R()), (b'x', 'ascii', R()) and four arguments raise the repr's exception; class S2(StrEnum): A = R() too), but :1391 is `% (values[2])`, not a 1-tuple, so a tuple errors argument is formatted item by item: S._new_member_(S, b'x', 'ascii', (1, R())) and class S3(StrEnum): A = b'x', 'ascii', (1, R()) raise TypeError('not all arguments converted during string formatting (required 1, got 2)'), where withRepr (c.repr reprA) gives the repr's KeyError ((R(),) and () agree by luck). StrEnumNewRules still holds, as its error clause allows a TypeError, but the mirror is wrong at :1391.
-Lib/enum.py	1398	1402	StrEnum._generate_next_value_	_generate_next_value_(name, start, count, last_values)	todo		
-Lib/enum.py	1405	1407	pickle_by_global_name	pickle_by_global_name(self, proto)	todo		
-Lib/enum.py	1410	1412	pickle_by_enum_name	pickle_by_enum_name(self, proto)	todo		
+Lib/enum.py	1398	1402	StrEnum._generate_next_value_	_generate_next_value_(name, start, count, last_values)	modelled	bytecode-wp-enum-strenum--generate-next-value-	
+Lib/enum.py	1405	1407	pickle_by_global_name	pickle_by_global_name(self, proto)	modelled	bytecode-wp-enum-pickle-by-global-name	
+Lib/enum.py	1410	1412	pickle_by_enum_name	pickle_by_enum_name(self, proto)	modelled	bytecode-wp-enum-pickle-by-enum-name	
 Lib/enum.py	1437	1453	Flag._generate_next_value_	_generate_next_value_(name, start, count, last_values)	modelled	corelibs-enum-flag-generate-g	review: :1452 is `'invalid flag value %r' % last_value`, with no tuple around last_value, so a tuple last value is formatted item by item rather than by repr, and FlagGenerateG's new clause (repr m raises e' -> e' goes out) is false: Flag._generate_next_value_('n', 1, 1, [(1, R())]) and class F(Flag): A = (1, R()); B = auto() raise TypeError('not all arguments converted during string formatting (required 1, got 2)') on 3.15.2, while repr((1, R())) raises KeyError. The rest holds (probes: [R(ValueError)] raises ValueError('repr'); [(R(),)] KeyError; [()] and [(1, 2)] TypeError; a bit_length raising SystemExit goes out with no repr).
 Lib/enum.py	1456	1461	Flag._iter_member_by_value_	_iter_member_by_value_(cls, value)	modelled	corelibs-enum-flag-iter,corelibs-enum-flag-iter-members,corelibs-enum-len-iter	
 Lib/enum.py	1466	1473	Flag._iter_member_by_def_	_iter_member_by_def_(cls, value)	modelled	corelibs-enum-flag-iter	
@@ -76,13 +76,13 @@ Lib/enum.py	1581	1585	Flag.__iter__	__iter__(self)	modelled	corelibs-enum-flag-i
 Lib/enum.py	1587	1588	Flag.__len__	__len__(self)	modelled	corelibs-enum-flag-len,corelibs-enum-len-iter	
 Lib/enum.py	1590	1596	Flag.__repr__	__repr__(self)	todo		withdrawn: holds of any function, or a refutation that does not run it
 Lib/enum.py	1598	1603	Flag.__str__	__str__(self)	todo		withdrawn: holds of any function, or a refutation that does not run it
-Lib/enum.py	1605	1606	Flag.__bool__	__bool__(self)	todo		
+Lib/enum.py	1605	1606	Flag.__bool__	__bool__(self)	modelled	bytecode-wp-enum-flag---bool--	
 Lib/enum.py	1608	1613	Flag._get_value	_get_value(self, flag)	modelled	corelibs-enum-flag-operands	
 Lib/enum.py	1615	1624	Flag.__or__	__or__(self, other)	modelled	corelibs-enum-flag-bin	
 Lib/enum.py	1626	1635	Flag.__and__	__and__(self, other)	modelled	corelibs-enum-flag-bin	
 Lib/enum.py	1637	1646	Flag.__xor__	__xor__(self, other)	modelled	corelibs-enum-flag-bin	
 Lib/enum.py	1648	1657	Flag.__invert__	__invert__(self)	modelled	corelibs-enum-flag-operands,corelibs-enum-invert-bits	
-Lib/enum.py	1670	1674	_high_bit	_high_bit(value)	todo		withdrawn: holds of any function, or a refutation that does not run it
+Lib/enum.py	1670	1674	_high_bit	_high_bit(value)	modelled	bytecode-wp-enum--high-bit	withdrawn: holds of any function, or a refutation that does not run it
 Lib/enum.py	1676	1689	unique	unique(enumeration)	modelled	corelibs-enum-unique-distinct,corelibs-enum-unique-named,corelibs-enum-unique-aliases	
 Lib/enum.py	1691	1697	_dataclass_repr	_dataclass_repr(self)	todo		
 Lib/enum.py	1699	1706	global_enum_repr	global_enum_repr(self)	todo		

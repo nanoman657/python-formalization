@@ -17,9 +17,9 @@ Lib/ast.py	436	515	compare	compare(a, b, /, *, compare_attributes=False)	todo
 Lib/ast.py	538	542	NodeVisitor.visit	visit(self, node)	todo		
 Lib/ast.py	544	552	NodeVisitor.generic_visit	generic_visit(self, node)	todo		
 Lib/ast.py	591	611	NodeTransformer.generic_visit	generic_visit(self, node)	todo		
-Lib/ast.py	618	619	Index.__new__	__new__(cls, value, **kwargs)	todo		
+Lib/ast.py	618	619	Index.__new__	__new__(cls, value, **kwargs)	modelled	bytecode-wp-ast-index---new--	
 Lib/ast.py	623	624	ExtSlice.__new__	__new__(cls, dims=(), **kwargs)	todo		
-Lib/ast.py	631	633	_dims_getter	_dims_getter(self)	todo		
+Lib/ast.py	631	633	_dims_getter	_dims_getter(self)	modelled	bytecode-wp-ast--dims-getter	
 Lib/ast.py	635	636	_dims_setter	_dims_setter(self, value)	todo		
 Lib/ast.py	653	660	unparse	unparse(ast_obj)	modelled	pygrammar-unparse-roundtrip	
 Lib/ast.py	663	715	main	main(args=None)	todo		changed-in-3.15: candidates:calstat-calendar-main-checks,calstat-calendar-main-month-output

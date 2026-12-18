@@ -17,14 +17,14 @@ Lib/typing.py	510	512	_Final.__init_subclass__	__init_subclass__(cls, /, *args, 
 Lib/typing.py	538	541	_SpecialForm.__init__	__init__(self, getitem)	todo		
 Lib/typing.py	543	547	_SpecialForm.__getattr__	__getattr__(self, item)	todo		candidates:calstat-calendar-module-getattr
 Lib/typing.py	549	550	_SpecialForm.__mro_entries__	__mro_entries__(self, bases)	todo		
-Lib/typing.py	552	553	_SpecialForm.__repr__	__repr__(self)	todo		
-Lib/typing.py	555	556	_SpecialForm.__reduce__	__reduce__(self)	todo		
+Lib/typing.py	552	553	_SpecialForm.__repr__	__repr__(self)	modelled	bytecode-wp-typing--specialform---repr--	
+Lib/typing.py	555	556	_SpecialForm.__reduce__	__reduce__(self)	modelled	bytecode-wp-typing--specialform---reduce--	
 Lib/typing.py	558	559	_SpecialForm.__call__	__call__(self, *args, **kwds)	todo		
-Lib/typing.py	561	562	_SpecialForm.__or__	__or__(self, other)	todo		
-Lib/typing.py	564	565	_SpecialForm.__ror__	__ror__(self, other)	todo		
+Lib/typing.py	561	562	_SpecialForm.__or__	__or__(self, other)	modelled	bytecode-wp-typing--specialform---or--	
+Lib/typing.py	564	565	_SpecialForm.__ror__	__ror__(self, other)	modelled	bytecode-wp-typing--specialform---ror--	
 Lib/typing.py	567	568	_SpecialForm.__instancecheck__	__instancecheck__(self, obj)	todo		
 Lib/typing.py	570	571	_SpecialForm.__subclasscheck__	__subclasscheck__(self, cls)	todo		
-Lib/typing.py	574	575	_SpecialForm.__getitem__	__getitem__(self, parameters)	todo		
+Lib/typing.py	574	575	_SpecialForm.__getitem__	__getitem__(self, parameters)	modelled	bytecode-wp-typing--specialform---getitem--	
 Lib/typing.py	579	582	_TypedCacheSpecialForm.__getitem__	__getitem__(self, parameters)	todo		
 Lib/typing.py	588	589	_TypeFormForm.__call__	__call__(self, obj, /)	todo		changed-in-3.15: new function
 Lib/typing.py	593	596	_AnyMeta.__instancecheck__	__instancecheck__(self, obj)	todo		
@@ -59,14 +59,14 @@ Lib/typing.py	1277	1288	_BaseGenericAlias.__call__	__call__(self, *args, **kwarg
 Lib/typing.py	1290	1320	_BaseGenericAlias.__mro_entries__	__mro_entries__(self, bases)	todo		
 Lib/typing.py	1322	1330	_BaseGenericAlias.__getattr__	__getattr__(self, attr)	todo		candidates:calstat-calendar-module-getattr
 Lib/typing.py	1332	1336	_BaseGenericAlias.__setattr__	__setattr__(self, attr, val)	todo		
-Lib/typing.py	1338	1339	_BaseGenericAlias.__instancecheck__	__instancecheck__(self, obj)	todo		
-Lib/typing.py	1341	1343	_BaseGenericAlias.__subclasscheck__	__subclasscheck__(self, cls)	todo		
+Lib/typing.py	1338	1339	_BaseGenericAlias.__instancecheck__	__instancecheck__(self, obj)	modelled	bytecode-wp-typing--basegenericalias---instancecheck--	
+Lib/typing.py	1341	1343	_BaseGenericAlias.__subclasscheck__	__subclasscheck__(self, cls)	modelled	bytecode-wp-typing--basegenericalias---subclasscheck--	
 Lib/typing.py	1345	1347	_BaseGenericAlias.__dir__	__dir__(self)	todo		
 Lib/typing.py	1391	1403	_GenericAlias.__init__	__init__(self, origin, args, *, inst=True, name=None)	todo		
 Lib/typing.py	1405	1409	_GenericAlias.__eq__	__eq__(self, other)	todo		
-Lib/typing.py	1411	1412	_GenericAlias.__hash__	__hash__(self)	todo		
-Lib/typing.py	1414	1415	_GenericAlias.__or__	__or__(self, right)	todo		
-Lib/typing.py	1417	1418	_GenericAlias.__ror__	__ror__(self, left)	todo		
+Lib/typing.py	1411	1412	_GenericAlias.__hash__	__hash__(self)	modelled	bytecode-wp-typing--genericalias---hash--	
+Lib/typing.py	1414	1415	_GenericAlias.__or__	__or__(self, right)	modelled	bytecode-wp-typing--genericalias---or--	
+Lib/typing.py	1417	1418	_GenericAlias.__ror__	__ror__(self, left)	modelled	bytecode-wp-typing--genericalias---ror--	
 Lib/typing.py	1421	1450	_GenericAlias.__getitem__	__getitem__(self, args)	todo		
 Lib/typing.py	1452	1479	_GenericAlias._determine_new_args	_determine_new_args(self, args)	todo		
 Lib/typing.py	1481	1541	_GenericAlias._make_substitution	_make_substitution(self, args, new_arg_by_param)	todo		
@@ -78,11 +78,11 @@ Lib/typing.py	1583	1584	_GenericAlias.__iter__	__iter__(self)	todo
 Lib/typing.py	1592	1601	_SpecialGenericAlias.__init__	__init__(self, origin, nparams, *, inst=True, name=None, defaults=())	todo		
 Lib/typing.py	1604	1625	_SpecialGenericAlias.__getitem__	__getitem__(self, params)	todo		
 Lib/typing.py	1627	1629	_SpecialGenericAlias.copy_with	copy_with(self, params)	todo		
-Lib/typing.py	1631	1632	_SpecialGenericAlias.__repr__	__repr__(self)	todo		
+Lib/typing.py	1631	1632	_SpecialGenericAlias.__repr__	__repr__(self)	modelled	bytecode-wp-typing--specialgenericalias---repr--	
 Lib/typing.py	1634	1639	_SpecialGenericAlias.__subclasscheck__	__subclasscheck__(self, cls)	todo		
-Lib/typing.py	1641	1642	_SpecialGenericAlias.__reduce__	__reduce__(self)	todo		
-Lib/typing.py	1644	1645	_SpecialGenericAlias.__or__	__or__(self, right)	todo		
-Lib/typing.py	1647	1648	_SpecialGenericAlias.__ror__	__ror__(self, left)	todo		
+Lib/typing.py	1641	1642	_SpecialGenericAlias.__reduce__	__reduce__(self)	modelled	bytecode-wp-typing--specialgenericalias---reduce--	
+Lib/typing.py	1644	1645	_SpecialGenericAlias.__or__	__or__(self, right)	modelled	bytecode-wp-typing--specialgenericalias---or--	
+Lib/typing.py	1647	1648	_SpecialGenericAlias.__ror__	__ror__(self, left)	modelled	bytecode-wp-typing--specialgenericalias---ror--	
 Lib/typing.py	1652	1659	_CallableGenericAlias.__repr__	__repr__(self)	todo		
 Lib/typing.py	1661	1665	_CallableGenericAlias.__reduce__	__reduce__(self)	todo		
 Lib/typing.py	1669	1671	_CallableType.copy_with	copy_with(self, params)	todo		
@@ -92,11 +92,11 @@ Lib/typing.py	1703	1712	_TupleType.__getitem__	__getitem__(self, params)	todo
 Lib/typing.py	1716	1719	_UnionGenericAliasMeta.__instancecheck__	__instancecheck__(self, inst: object)	todo		
 Lib/typing.py	1721	1724	_UnionGenericAliasMeta.__subclasscheck__	__subclasscheck__(self, inst: type)	todo		
 Lib/typing.py	1726	1731	_UnionGenericAliasMeta.__eq__	__eq__(self, other)	todo		
-Lib/typing.py	1733	1734	_UnionGenericAliasMeta.__hash__	__hash__(self)	todo		
+Lib/typing.py	1733	1734	_UnionGenericAliasMeta.__hash__	__hash__(self)	modelled	bytecode-wp-typing--uniongenericaliasmeta---hash--	
 Lib/typing.py	1746	1749	_UnionGenericAlias.__new__	__new__(cls, self_cls, parameters, /, *, name=None)	todo		
 Lib/typing.py	1752	1753	_value_and_type_iter	_value_and_type_iter(parameters)	todo		
 Lib/typing.py	1757	1761	_LiteralGenericAlias.__eq__	__eq__(self, other)	todo		
-Lib/typing.py	1763	1764	_LiteralGenericAlias.__hash__	__hash__(self)	todo		
+Lib/typing.py	1763	1764	_LiteralGenericAlias.__hash__	__hash__(self)	modelled	bytecode-wp-typing--literalgenericalias---hash--	
 Lib/typing.py	1768	1773	_ConcatenateGenericAlias.copy_with	copy_with(self, params)	todo		
 Lib/typing.py	1777	1824	Unpack	Unpack(self, parameters)	todo		
 Lib/typing.py	1828	1831	_UnpackGenericAlias.__repr__	__repr__(self)	todo		
@@ -108,8 +108,8 @@ Lib/typing.py	1902	1928	_no_init_or_replace_init	_no_init_or_replace_init(self, 
 Lib/typing.py	1931	1940	_caller	_caller(depth=1, default='__main__')	todo		
 Lib/typing.py	1942	1950	_allow_reckless_class_checks	_allow_reckless_class_checks(depth=2)	todo		changed-in-3.15:
 Lib/typing.py	1966	1970	_lazy_load_getattr_static	_lazy_load_getattr_static()	todo		
-Lib/typing.py	1975	1976	_pickle_psargs	_pickle_psargs(psargs)	todo		
-Lib/typing.py	1980	1981	_pickle_pskwargs	_pickle_pskwargs(pskwargs)	todo		
+Lib/typing.py	1975	1976	_pickle_psargs	_pickle_psargs(psargs)	modelled	bytecode-wp-typing--pickle-psargs	
+Lib/typing.py	1980	1981	_pickle_pskwargs	_pickle_pskwargs(pskwargs)	modelled	bytecode-wp-typing--pickle-pskwargs	
 Lib/typing.py	1996	2010	_type_check_issubclass_arg_1	_type_check_issubclass_arg_1(arg)	todo		
 Lib/typing.py	2016	2033	_ProtocolMeta.__new__	__new__(mcls, name, bases, namespace, /, **kwargs)	todo		
 Lib/typing.py	2035	2038	_ProtocolMeta.__init__	__init__(cls, *args, **kwargs)	todo		
@@ -120,24 +120,24 @@ Lib/typing.py	2189	2207	Protocol.__init_subclass__	__init_subclass__(cls, *args,
 Lib/typing.py	2221	2226	_AnnotatedAlias.__init__	__init__(self, origin, metadata)	todo		
 Lib/typing.py	2228	2231	_AnnotatedAlias.copy_with	copy_with(self, params)	todo		
 Lib/typing.py	2233	2237	_AnnotatedAlias.__repr__	__repr__(self)	todo		
-Lib/typing.py	2239	2242	_AnnotatedAlias.__reduce__	__reduce__(self)	todo		
+Lib/typing.py	2239	2242	_AnnotatedAlias.__reduce__	__reduce__(self)	modelled	bytecode-wp-typing--annotatedalias---reduce--	
 Lib/typing.py	2244	2248	_AnnotatedAlias.__eq__	__eq__(self, other)	todo		
-Lib/typing.py	2250	2251	_AnnotatedAlias.__hash__	__hash__(self)	todo		
+Lib/typing.py	2250	2251	_AnnotatedAlias.__hash__	__hash__(self)	modelled	bytecode-wp-typing--annotatedalias---hash--	
 Lib/typing.py	2253	2256	_AnnotatedAlias.__getattr__	__getattr__(self, attr)	todo		candidates:calstat-calendar-module-getattr
-Lib/typing.py	2258	2259	_AnnotatedAlias.__mro_entries__	__mro_entries__(self, bases)	todo		
+Lib/typing.py	2258	2259	_AnnotatedAlias.__mro_entries__	__mro_entries__(self, bases)	modelled	bytecode-wp-typing--annotatedalias---mro-entries--	
 Lib/typing.py	2264	2321	Annotated	Annotated(self, *params)	todo		
 Lib/typing.py	2324	2366	runtime_checkable	runtime_checkable(cls)	todo		changed-in-3.15:
-Lib/typing.py	2369	2377	cast	cast(typ, val)	todo		
-Lib/typing.py	2380	2393	assert_type	assert_type(val, typ, /)	todo		
+Lib/typing.py	2369	2377	cast	cast(typ, val)	modelled	bytecode-wp-typing-cast	
+Lib/typing.py	2380	2393	assert_type	assert_type(val, typ, /)	modelled	bytecode-wp-typing-assert-type	
 Lib/typing.py	2396	2514	get_type_hints	get_type_hints(obj, globalns=None, localns=None, include_extras=False, *, format=None)	todo		changed-in-3.15:
 Lib/typing.py	2519	2528	_add_type_params_to_scope	_add_type_params_to_scope(type_params, globalns, localns, is_class)	todo		
 Lib/typing.py	2531	2553	_strip_annotations	_strip_annotations(t)	todo		changed-in-3.15:
 Lib/typing.py	2556	2583	get_origin	get_origin(tp)	todo		
 Lib/typing.py	2586	2609	get_args	get_args(tp)	todo		
-Lib/typing.py	2612	2627	is_typeddict	is_typeddict(tp)	todo		
+Lib/typing.py	2612	2627	is_typeddict	is_typeddict(tp)	modelled	bytecode-wp-typing-is-typeddict	
 Lib/typing.py	2633	2655	assert_never	assert_never(arg: Never, /)	todo		
 Lib/typing.py	2658	2691	no_type_check	no_type_check(arg)	todo		
-Lib/typing.py	2694	2700	_overload_dummy	_overload_dummy(*args, **kwds)	todo		
+Lib/typing.py	2694	2700	_overload_dummy	_overload_dummy(*args, **kwds)	modelled	bytecode-wp-typing--overload-dummy	
 Lib/typing.py	2707	2744	overload	overload(func)	todo		
 Lib/typing.py	2747	2756	get_overloads	get_overloads(func)	todo		
 Lib/typing.py	2759	2761	clear_overloads	clear_overloads()	todo		
@@ -157,7 +157,7 @@ Lib/typing.py	3116	3140	NamedTuple	NamedTuple(typename, fields, /)	todo		changed
 Lib/typing.py	3144	3146	_namedtuple_mro_entries	_namedtuple_mro_entries(bases)	todo		
 Lib/typing.py	3154	3173	_get_typeddict_qualifiers	_get_typeddict_qualifiers(annotation_type)	todo		
 Lib/typing.py	3177	3305	_TypedDictMeta.__new__	__new__(cls, name, bases, ns, total=True, closed=None, extra_items=NoExtraItems)	todo		changed-in-3.15:
-Lib/typing.py	3309	3311	_TypedDictMeta.__subclasscheck__	__subclasscheck__(cls, other)	todo		
+Lib/typing.py	3309	3311	_TypedDictMeta.__subclasscheck__	__subclasscheck__(cls, other)	modelled	bytecode-wp-typing--typeddictmeta---subclasscheck--	
 Lib/typing.py	3316	3407	TypedDict	TypedDict(typename, fields, /, *, total=True, closed=None, extra_items=NoExtraItems)	todo		changed-in-3.15:
 Lib/typing.py	3414	3434	Required	Required(self, parameters)	todo		
 Lib/typing.py	3438	3453	NotRequired	NotRequired(self, parameters)	todo		
@@ -165,9 +165,9 @@ Lib/typing.py	3457	3473	ReadOnly	ReadOnly(self, parameters)	todo
 Lib/typing.py	3500	3508	NewType.__init__	__init__(self, name, tp)	todo		
 Lib/typing.py	3510	3523	NewType.__mro_entries__	__mro_entries__(self, bases)	todo		
 Lib/typing.py	3525	3526	NewType.__repr__	__repr__(self)	todo		
-Lib/typing.py	3528	3529	NewType.__reduce__	__reduce__(self)	todo		
-Lib/typing.py	3531	3532	NewType.__or__	__or__(self, other)	todo		
-Lib/typing.py	3534	3535	NewType.__ror__	__ror__(self, other)	todo		
+Lib/typing.py	3528	3529	NewType.__reduce__	__reduce__(self)	modelled	bytecode-wp-typing-newtype---reduce--	
+Lib/typing.py	3531	3532	NewType.__or__	__or__(self, other)	modelled	bytecode-wp-typing-newtype---or--	
+Lib/typing.py	3534	3535	NewType.__ror__	__ror__(self, other)	modelled	bytecode-wp-typing-newtype---ror--	
 Lib/typing.py	3563	3564	IO.mode	mode(self)	todo		candidates:calstat-statistics-mode-spec
 Lib/typing.py	3568	3569	IO.name	name(self)	todo		
 Lib/typing.py	3572	3573	IO.close	close(self)	todo		

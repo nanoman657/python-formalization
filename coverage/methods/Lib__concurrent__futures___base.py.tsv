@@ -38,8 +38,8 @@ Lib/concurrent/futures/_base.py	495	534	Future.set_running_or_notify_cancel	set_
 Lib/concurrent/futures/_base.py	536	549	Future.set_result	set_result(self, result)	todo		
 Lib/concurrent/futures/_base.py	551	564	Future.set_exception	set_exception(self, exception)	todo		
 Lib/concurrent/futures/_base.py	566	591	Future._get_snapshot	_get_snapshot(self)	todo		changed-in-3.15: new function
-Lib/concurrent/futures/_base.py	598	608	Executor.submit	submit(self, fn, /, *args, **kwargs)	todo		
+Lib/concurrent/futures/_base.py	598	608	Executor.submit	submit(self, fn, /, *args, **kwargs)	modelled	bytecode-wp-concurrent-futures-_base-executor-submit	
 Lib/concurrent/futures/_base.py	610	678	Executor.map	map(self, fn, *iterables, timeout=None, chunksize=1, buffersize=None)	todo		
 Lib/concurrent/futures/_base.py	680	694	Executor.shutdown	shutdown(self, wait=True, *, cancel_futures=False)	todo		
-Lib/concurrent/futures/_base.py	696	697	Executor.__enter__	__enter__(self)	todo		
+Lib/concurrent/futures/_base.py	696	697	Executor.__enter__	__enter__(self)	modelled	bytecode-wp-concurrent-futures-_base-executor---enter--	
 Lib/concurrent/futures/_base.py	699	701	Executor.__exit__	__exit__(self, exc_type, exc_val, exc_tb)	todo		

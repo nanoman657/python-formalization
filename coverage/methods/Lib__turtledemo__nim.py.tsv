@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/turtledemo/nim.py	28	29	randomrow	randomrow()	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
+Lib/turtledemo/nim.py	28	29	randomrow	randomrow()	modelled	bytecode-wp-turtledemo-nim-randomrow	unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
 Lib/turtledemo/nim.py	31	39	computerzug	computerzug(state)	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
 Lib/turtledemo/nim.py	41	48	randommove	randommove(state)	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
 Lib/turtledemo/nim.py	52	53	NimModel.__init__	__init__(self, game)	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification

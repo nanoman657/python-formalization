@@ -13,15 +13,15 @@ Lib/xmlrpc/client.py	306	310	DateTime.__le__	__le__(self, other)	todo
 Lib/xmlrpc/client.py	312	316	DateTime.__gt__	__gt__(self, other)	todo		
 Lib/xmlrpc/client.py	318	322	DateTime.__ge__	__ge__(self, other)	todo		
 Lib/xmlrpc/client.py	324	328	DateTime.__eq__	__eq__(self, other)	todo		
-Lib/xmlrpc/client.py	330	331	DateTime.timetuple	timetuple(self)	todo		
-Lib/xmlrpc/client.py	338	339	DateTime.__str__	__str__(self)	todo		
-Lib/xmlrpc/client.py	341	342	DateTime.__repr__	__repr__(self)	todo		
+Lib/xmlrpc/client.py	330	331	DateTime.timetuple	timetuple(self)	modelled	bytecode-wp-xmlrpc-client-datetime-timetuple	
+Lib/xmlrpc/client.py	338	339	DateTime.__str__	__str__(self)	modelled	bytecode-wp-xmlrpc-client-datetime---str--	
+Lib/xmlrpc/client.py	341	342	DateTime.__repr__	__repr__(self)	modelled	bytecode-wp-xmlrpc-client-datetime---repr--	
 Lib/xmlrpc/client.py	344	345	DateTime.decode	decode(self, data)	todo		
 Lib/xmlrpc/client.py	347	350	DateTime.encode	encode(self, out)	todo		
 Lib/xmlrpc/client.py	352	356	_datetime	_datetime(data)	todo		
-Lib/xmlrpc/client.py	358	359	_datetime_type	_datetime_type(data)	todo		
+Lib/xmlrpc/client.py	358	359	_datetime_type	_datetime_type(data)	modelled	bytecode-wp-xmlrpc-client--datetime-type	
 Lib/xmlrpc/client.py	370	378	Binary.__init__	__init__(self, data=None)	todo		
-Lib/xmlrpc/client.py	385	386	Binary.__str__	__str__(self)	todo		
+Lib/xmlrpc/client.py	385	386	Binary.__str__	__str__(self)	modelled	bytecode-wp-xmlrpc-client-binary---str--	
 Lib/xmlrpc/client.py	388	391	Binary.__eq__	__eq__(self, other)	todo		
 Lib/xmlrpc/client.py	393	394	Binary.decode	decode(self, data)	todo		
 Lib/xmlrpc/client.py	396	400	Binary.encode	encode(self, out)	todo		
@@ -44,7 +44,7 @@ Lib/xmlrpc/client.py	587	590	Marshaller.dump_datetime	dump_datetime(self, value,
 Lib/xmlrpc/client.py	593	601	Marshaller.dump_instance	dump_instance(self, value, write)	todo		
 Lib/xmlrpc/client.py	625	635	Unmarshaller.__init__	__init__(self, use_datetime=False, use_builtin_types=False)	todo		
 Lib/xmlrpc/client.py	637	643	Unmarshaller.close	close(self)	todo		
-Lib/xmlrpc/client.py	645	646	Unmarshaller.getmethodname	getmethodname(self)	todo		
+Lib/xmlrpc/client.py	645	646	Unmarshaller.getmethodname	getmethodname(self)	modelled	bytecode-wp-xmlrpc-client-unmarshaller-getmethodname	
 Lib/xmlrpc/client.py	651	652	Unmarshaller.xml	xml(self, encoding, standalone)	todo		
 Lib/xmlrpc/client.py	655	664	Unmarshaller.start	start(self, tag, attrs)	todo		
 Lib/xmlrpc/client.py	666	667	Unmarshaller.data	data(self, text)	todo		
@@ -70,8 +70,8 @@ Lib/xmlrpc/client.py	815	816	_MultiCallMethod.__call__	__call__(self, *args)	tod
 Lib/xmlrpc/client.py	822	823	MultiCallIterator.__init__	__init__(self, results)	todo		
 Lib/xmlrpc/client.py	825	832	MultiCallIterator.__getitem__	__getitem__(self, i)	todo		
 Lib/xmlrpc/client.py	851	853	MultiCall.__init__	__init__(self, server)	todo		
-Lib/xmlrpc/client.py	855	856	MultiCall.__repr__	__repr__(self)	todo		
-Lib/xmlrpc/client.py	858	859	MultiCall.__getattr__	__getattr__(self, name)	todo		candidates:calstat-calendar-module-getattr
+Lib/xmlrpc/client.py	855	856	MultiCall.__repr__	__repr__(self)	modelled	bytecode-wp-xmlrpc-client-multicall---repr--	
+Lib/xmlrpc/client.py	858	859	MultiCall.__getattr__	__getattr__(self, name)	modelled	bytecode-wp-xmlrpc-client-multicall---getattr--	candidates:calstat-calendar-module-getattr
 Lib/xmlrpc/client.py	861	866	MultiCall.__call__	__call__(self)	todo		
 Lib/xmlrpc/client.py	879	903	getparser	getparser(use_datetime=False, use_builtin_types=False)	todo		
 Lib/xmlrpc/client.py	918	982	dumps	dumps(params, methodname=None, methodresponse=None, encoding=None, allow_none=False)	todo		candidates:pickle-dumps-twins,pickle-dumps-twins-batch-ok,pickle-dumps-twins-batch-ok-long,pickle-dumps-twins-narrow
@@ -82,7 +82,7 @@ Lib/xmlrpc/client.py	1069	1075	GzipDecodedResponse.__init__	__init__(self, respo
 Lib/xmlrpc/client.py	1077	1081	GzipDecodedResponse.close	close(self)	todo		
 Lib/xmlrpc/client.py	1090	1092	_Method.__init__	__init__(self, send, name)	todo		
 Lib/xmlrpc/client.py	1093	1094	_Method.__getattr__	__getattr__(self, name)	todo		candidates:calstat-calendar-module-getattr
-Lib/xmlrpc/client.py	1095	1096	_Method.__call__	__call__(self, *args)	todo		
+Lib/xmlrpc/client.py	1095	1096	_Method.__call__	__call__(self, *args)	modelled	bytecode-wp-xmlrpc-client--method---call--	
 Lib/xmlrpc/client.py	1118	1124	Transport.__init__	__init__(self, use_datetime=False, use_builtin_types=False, *, headers=())	todo		
 Lib/xmlrpc/client.py	1136	1147	Transport.request	request(self, host, handler, request_body, verbose=False)	todo		
 Lib/xmlrpc/client.py	1149	1174	Transport.single_request	single_request(self, host, handler, request_body, verbose=False)	todo		
@@ -100,7 +100,7 @@ Lib/xmlrpc/client.py	1395	1424	ServerProxy.__init__	__init__(self, uri, transpor
 Lib/xmlrpc/client.py	1426	1427	ServerProxy.__close	__close(self)	todo		
 Lib/xmlrpc/client.py	1429	1445	ServerProxy.__request	__request(self, methodname, params)	todo		
 Lib/xmlrpc/client.py	1447	1451	ServerProxy.__repr__	__repr__(self)	todo		
-Lib/xmlrpc/client.py	1453	1455	ServerProxy.__getattr__	__getattr__(self, name)	todo		candidates:calstat-calendar-module-getattr
+Lib/xmlrpc/client.py	1453	1455	ServerProxy.__getattr__	__getattr__(self, name)	modelled	bytecode-wp-xmlrpc-client-serverproxy---getattr--	candidates:calstat-calendar-module-getattr
 Lib/xmlrpc/client.py	1460	1468	ServerProxy.__call__	__call__(self, attr)	todo		
-Lib/xmlrpc/client.py	1470	1471	ServerProxy.__enter__	__enter__(self)	todo		
+Lib/xmlrpc/client.py	1470	1471	ServerProxy.__enter__	__enter__(self)	modelled	bytecode-wp-xmlrpc-client-serverproxy---enter--	
 Lib/xmlrpc/client.py	1473	1474	ServerProxy.__exit__	__exit__(self, *args)	todo		

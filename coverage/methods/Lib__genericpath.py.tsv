@@ -19,5 +19,5 @@ Lib/genericpath.py	167	188	_splitext	_splitext(p, sep, altsep, extsep)	todo
 Lib/genericpath.py	190	201	_check_arg_types	_check_arg_types(funcname, *args)	todo		
 Lib/genericpath.py	209	210	ALL_BUT_LAST.__repr__	__repr__(self)	todo		changed-in-3.15: new function
 Lib/genericpath.py	211	212	ALL_BUT_LAST.__reduce__	__reduce__(self)	todo		changed-in-3.15: new function
-Lib/genericpath.py	217	218	ALLOW_MISSING.__repr__	__repr__(self)	todo		
-Lib/genericpath.py	219	220	ALLOW_MISSING.__reduce__	__reduce__(self)	todo		
+Lib/genericpath.py	217	218	ALLOW_MISSING.__repr__	__repr__(self)	modelled	bytecode-wp-genericpath-allow-missing---repr--	
+Lib/genericpath.py	219	220	ALLOW_MISSING.__reduce__	__reduce__(self)	modelled	bytecode-wp-genericpath-allow-missing---reduce--	

@@ -7,12 +7,12 @@ Lib/importlib/_bootstrap_external.py	94	97	_unpack_uint16	_unpack_uint16(data)	m
 Lib/importlib/_bootstrap_external.py	101	128	_path_join	_path_join(*path_parts)	todo		candidates:importsys-cache-roundtrip
 Lib/importlib/_bootstrap_external.py	131	134	_path_join	_path_join(*path_parts)	modelled	importsys-cache-roundtrip	
 Lib/importlib/_bootstrap_external.py	137	142	_path_split	_path_split(path)	modelled	importsys-cache-roundtrip	
-Lib/importlib/_bootstrap_external.py	145	152	_path_stat	_path_stat(path)	todo		
+Lib/importlib/_bootstrap_external.py	145	152	_path_stat	_path_stat(path)	modelled	bytecode-wp-importlib-_bootstrap_external--path-stat	
 Lib/importlib/_bootstrap_external.py	155	161	_path_is_mode_type	_path_is_mode_type(path, mode)	todo		
-Lib/importlib/_bootstrap_external.py	164	166	_path_isfile	_path_isfile(path)	todo		
+Lib/importlib/_bootstrap_external.py	164	166	_path_isfile	_path_isfile(path)	modelled	bytecode-wp-importlib-_bootstrap_external--path-isfile	
 Lib/importlib/_bootstrap_external.py	169	173	_path_isdir	_path_isdir(path)	todo		
-Lib/importlib/_bootstrap_external.py	177	182	_path_isabs	_path_isabs(path)	todo		
-Lib/importlib/_bootstrap_external.py	185	187	_path_isabs	_path_isabs(path)	todo		
+Lib/importlib/_bootstrap_external.py	177	182	_path_isabs	_path_isabs(path)	todo		candidates:bytecode-wp-importlib-_bootstrap_external--path-isabs
+Lib/importlib/_bootstrap_external.py	185	187	_path_isabs	_path_isabs(path)	todo		candidates:bytecode-wp-importlib-_bootstrap_external--path-isabs
 Lib/importlib/_bootstrap_external.py	190	197	_path_abspath	_path_abspath(path)	todo		
 Lib/importlib/_bootstrap_external.py	200	219	_write_atomic	_write_atomic(path, data, mode=438)	todo		
 Lib/importlib/_bootstrap_external.py	239	296	cache_from_source	cache_from_source(path, *, optimization=None)	modelled	importsys-cache-from-source,importsys-cache-fspath-pathlike,importsys-cache-roundtrip,importsys-cache-roundtrip-dotted	review: PathArg has only str, bytes and non-path, so os.fspath on an os.PathLike whose __fspath__ raises, or returns a non-str/bytes (TypeError 'expected X.__fspath__() to return str or bytes'), cannot be expressed; the callback must be fallible.
@@ -36,17 +36,17 @@ Lib/importlib/_bootstrap_external.py	707	726	WindowsRegistryFinder.find_spec	fin
 Lib/importlib/_bootstrap_external.py	734	740	_LoaderBasics.is_package	is_package(self, fullname)	todo		
 Lib/importlib/_bootstrap_external.py	742	743	_LoaderBasics.create_module	create_module(self, spec)	todo		
 Lib/importlib/_bootstrap_external.py	745	751	_LoaderBasics.exec_module	exec_module(self, module)	todo		
-Lib/importlib/_bootstrap_external.py	756	762	SourceLoader.path_mtime	path_mtime(self, path)	todo		
+Lib/importlib/_bootstrap_external.py	756	762	SourceLoader.path_mtime	path_mtime(self, path)	modelled	bytecode-wp-importlib-_bootstrap_external-sourceloader-path-mtime	
 Lib/importlib/_bootstrap_external.py	764	776	SourceLoader.path_stats	path_stats(self, path)	todo		
-Lib/importlib/_bootstrap_external.py	778	786	SourceLoader._cache_bytecode	_cache_bytecode(self, source_path, cache_path, data)	todo		
+Lib/importlib/_bootstrap_external.py	778	786	SourceLoader._cache_bytecode	_cache_bytecode(self, source_path, cache_path, data)	modelled	bytecode-wp-importlib-_bootstrap_external-sourceloader--cache-bytecode	
 Lib/importlib/_bootstrap_external.py	788	792	SourceLoader.set_data	set_data(self, path, data)	todo		
 Lib/importlib/_bootstrap_external.py	795	803	SourceLoader.get_source	get_source(self, fullname)	todo		
 Lib/importlib/_bootstrap_external.py	805	812	SourceLoader.source_to_code	source_to_code(self, data, path, fullname=None, *, _optimize=-1)	todo		changed-in-3.15:
 Lib/importlib/_bootstrap_external.py	814	897	SourceLoader.get_code	get_code(self, fullname)	todo		changed-in-3.15:
 Lib/importlib/_bootstrap_external.py	905	909	FileLoader.__init__	__init__(self, fullname, path)	todo		
 Lib/importlib/_bootstrap_external.py	911	913	FileLoader.__eq__	__eq__(self, other)	todo		
-Lib/importlib/_bootstrap_external.py	915	916	FileLoader.__hash__	__hash__(self)	todo		
-Lib/importlib/_bootstrap_external.py	919	921	FileLoader.get_filename	get_filename(self, fullname)	todo		
+Lib/importlib/_bootstrap_external.py	915	916	FileLoader.__hash__	__hash__(self)	modelled	bytecode-wp-importlib-_bootstrap_external-fileloader---hash--	
+Lib/importlib/_bootstrap_external.py	919	921	FileLoader.get_filename	get_filename(self, fullname)	modelled	bytecode-wp-importlib-_bootstrap_external-fileloader-get-filename	
 Lib/importlib/_bootstrap_external.py	923	930	FileLoader.get_data	get_data(self, path)	todo		
 Lib/importlib/_bootstrap_external.py	933	935	FileLoader.get_resource_reader	get_resource_reader(self, module)	todo		
 Lib/importlib/_bootstrap_external.py	942	945	SourceFileLoader.path_stats	path_stats(self, path)	todo		
@@ -56,13 +56,13 @@ Lib/importlib/_bootstrap_external.py	987	1001	SourcelessFileLoader.get_code	get_
 Lib/importlib/_bootstrap_external.py	1003	1005	SourcelessFileLoader.get_source	get_source(self, fullname)	todo		
 Lib/importlib/_bootstrap_external.py	1016	1018	ExtensionFileLoader.__init__	__init__(self, name, path)	todo		
 Lib/importlib/_bootstrap_external.py	1020	1022	ExtensionFileLoader.__eq__	__eq__(self, other)	todo		
-Lib/importlib/_bootstrap_external.py	1024	1025	ExtensionFileLoader.__hash__	__hash__(self)	todo		
+Lib/importlib/_bootstrap_external.py	1024	1025	ExtensionFileLoader.__hash__	__hash__(self)	modelled	bytecode-wp-importlib-_bootstrap_external-extensionfileloader---hash--	
 Lib/importlib/_bootstrap_external.py	1027	1033	ExtensionFileLoader.create_module	create_module(self, spec)	todo		
 Lib/importlib/_bootstrap_external.py	1035	1039	ExtensionFileLoader.exec_module	exec_module(self, module)	todo		
 Lib/importlib/_bootstrap_external.py	1041	1045	ExtensionFileLoader.is_package	is_package(self, fullname)	todo		
 Lib/importlib/_bootstrap_external.py	1047	1049	ExtensionFileLoader.get_code	get_code(self, fullname)	todo		
 Lib/importlib/_bootstrap_external.py	1051	1053	ExtensionFileLoader.get_source	get_source(self, fullname)	todo		
-Lib/importlib/_bootstrap_external.py	1056	1058	ExtensionFileLoader.get_filename	get_filename(self, fullname)	todo		
+Lib/importlib/_bootstrap_external.py	1056	1058	ExtensionFileLoader.get_filename	get_filename(self, fullname)	modelled	bytecode-wp-importlib-_bootstrap_external-extensionfileloader-get-filename	
 Lib/importlib/_bootstrap_external.py	1078	1083	NamespacePath.__init__	__init__(self, name, path, path_finder)	todo		changed-in-3.15: new function
 Lib/importlib/_bootstrap_external.py	1085	1093	NamespacePath._find_parent_path_names	_find_parent_path_names(self)	todo		changed-in-3.15: new function
 Lib/importlib/_bootstrap_external.py	1095	1105	NamespacePath._get_parent_path	_get_parent_path(self)	todo		changed-in-3.15: new function

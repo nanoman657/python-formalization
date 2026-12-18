@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
-Lib/xml/sax/handler.py	30	32	ErrorHandler.error	error(self, exception)	todo		
-Lib/xml/sax/handler.py	34	36	ErrorHandler.fatalError	fatalError(self, exception)	todo		
+Lib/xml/sax/handler.py	30	32	ErrorHandler.error	error(self, exception)	modelled	bytecode-wp-xml-sax-handler-errorhandler-error	
+Lib/xml/sax/handler.py	34	36	ErrorHandler.fatalError	fatalError(self, exception)	modelled	bytecode-wp-xml-sax-handler-errorhandler-fatalerror	
 Lib/xml/sax/handler.py	38	40	ErrorHandler.warning	warning(self, exception)	todo		
 Lib/xml/sax/handler.py	52	53	ContentHandler.__init__	__init__(self)	todo		
 Lib/xml/sax/handler.py	55	76	ContentHandler.setDocumentLocator	setDocumentLocator(self, locator)	todo		
@@ -18,7 +18,7 @@ Lib/xml/sax/handler.py	180	189	ContentHandler.processingInstruction	processingIn
 Lib/xml/sax/handler.py	191	201	ContentHandler.skippedEntity	skippedEntity(self, name)	todo		
 Lib/xml/sax/handler.py	212	213	DTDHandler.notationDecl	notationDecl(self, name, publicId, systemId)	todo		
 Lib/xml/sax/handler.py	215	216	DTDHandler.unparsedEntityDecl	unparsedEntityDecl(self, name, publicId, systemId, ndata)	todo		
-Lib/xml/sax/handler.py	228	232	EntityResolver.resolveEntity	resolveEntity(self, publicId, systemId)	todo		
+Lib/xml/sax/handler.py	228	232	EntityResolver.resolveEntity	resolveEntity(self, publicId, systemId)	modelled	bytecode-wp-xml-sax-handler-entityresolver-resolveentity	
 Lib/xml/sax/handler.py	356	360	LexicalHandler.comment	comment(self, content)	todo		
 Lib/xml/sax/handler.py	362	373	LexicalHandler.startDTD	startDTD(self, name, public_id, system_id)	todo		
 Lib/xml/sax/handler.py	375	376	LexicalHandler.endDTD	endDTD(self)	todo		

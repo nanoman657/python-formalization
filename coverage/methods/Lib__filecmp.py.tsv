@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Lib/filecmp.py	26	28	clear_cache	clear_cache()	todo		
 Lib/filecmp.py	30	68	cmp	cmp(f1, f2, shallow=True)	todo		
-Lib/filecmp.py	70	73	_sig	_sig(st)	todo		
+Lib/filecmp.py	70	73	_sig	_sig(st)	modelled	bytecode-wp-filecmp--sig	
 Lib/filecmp.py	75	84	_do_cmp	_do_cmp(f1, f2)	todo		
 Lib/filecmp.py	127	138	dircmp.__init__	__init__(self, a, b, ignore=None, hide=None, *, shallow=True)	todo		
 Lib/filecmp.py	140	146	dircmp.phase0	phase0(self)	todo		
@@ -16,5 +16,5 @@ Lib/filecmp.py	244	248	dircmp.report_full_closure	report_full_closure(self)	todo
 Lib/filecmp.py	256	260	dircmp.__getattr__	__getattr__(self, attr)	todo		candidates:calstat-calendar-module-getattr
 Lib/filecmp.py	265	283	cmpfiles	cmpfiles(a, b, common, shallow=True)	todo		
 Lib/filecmp.py	292	296	_cmp	_cmp(a, b, sh, abs=abs, cmp=cmp)	todo		
-Lib/filecmp.py	301	302	_filter	_filter(flist, skip)	todo		
+Lib/filecmp.py	301	302	_filter	_filter(flist, skip)	modelled	bytecode-wp-filecmp--filter	
 Lib/filecmp.py	307	317	demo	demo()	todo		

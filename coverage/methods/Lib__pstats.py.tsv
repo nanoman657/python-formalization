@@ -28,12 +28,12 @@ Lib/pstats.py	551	553	SampledStats.print_title	print_title(self)	todo		changed-i
 Lib/pstats.py	564	565	TupleComp.__init__	__init__(self, comp_select_list)	todo		
 Lib/pstats.py	567	575	TupleComp.compare	compare(self, left, right)	todo		
 Lib/pstats.py	581	583	func_strip_path	func_strip_path(func_name)	todo		
-Lib/pstats.py	585	586	func_get_function_name	func_get_function_name(func)	todo		
+Lib/pstats.py	585	586	func_get_function_name	func_get_function_name(func)	modelled	bytecode-wp-pstats-func-get-function-name	
 Lib/pstats.py	588	597	func_std_string	func_std_string(func_name)	todo		
 Lib/pstats.py	605	610	add_func_stats	add_func_stats(target, source)	todo		
 Lib/pstats.py	612	627	add_callers	add_callers(target, source)	todo		
 Lib/pstats.py	629	634	count_calls	count_calls(callers)	todo		
-Lib/pstats.py	640	641	f8	f8(x)	todo		
+Lib/pstats.py	640	641	f8	f8(x)	modelled	bytecode-wp-pstats-f8	
 Lib/pstats.py	650	651	StatsLoaderShim.__init__	__init__(self, raw_stats)	todo		changed-in-3.15: new function
 Lib/pstats.py	653	654	StatsLoaderShim.create_stats	create_stats(self)	todo		changed-in-3.15: new function
 Lib/pstats.py	656	663	stats_factory	stats_factory(raw_stats)	todo		changed-in-3.15: new function
@@ -42,13 +42,13 @@ Lib/pstats.py	681	704	ProfileBrowser.generic	generic(self, fn, line)	todo
 Lib/pstats.py	705	711	ProfileBrowser.generic_help	generic_help(self)	todo		
 Lib/pstats.py	713	721	ProfileBrowser.do_add	do_add(self, line)	todo		
 Lib/pstats.py	722	723	ProfileBrowser.help_add	help_add(self)	todo		
-Lib/pstats.py	725	726	ProfileBrowser.do_callees	do_callees(self, line)	todo		
+Lib/pstats.py	725	726	ProfileBrowser.do_callees	do_callees(self, line)	modelled	bytecode-wp-pstats-profilebrowser-do-callees	
 Lib/pstats.py	727	729	ProfileBrowser.help_callees	help_callees(self)	todo		
-Lib/pstats.py	731	732	ProfileBrowser.do_callers	do_callers(self, line)	todo		
+Lib/pstats.py	731	732	ProfileBrowser.do_callers	do_callers(self, line)	modelled	bytecode-wp-pstats-profilebrowser-do-callers	
 Lib/pstats.py	733	735	ProfileBrowser.help_callers	help_callers(self)	todo		
 Lib/pstats.py	737	739	ProfileBrowser.do_EOF	do_EOF(self, line)	todo		
 Lib/pstats.py	740	741	ProfileBrowser.help_EOF	help_EOF(self)	todo		
-Lib/pstats.py	743	744	ProfileBrowser.do_quit	do_quit(self, line)	todo		
+Lib/pstats.py	743	744	ProfileBrowser.do_quit	do_quit(self, line)	modelled	bytecode-wp-pstats-profilebrowser-do-quit	
 Lib/pstats.py	745	746	ProfileBrowser.help_quit	help_quit(self)	todo		
 Lib/pstats.py	748	772	ProfileBrowser.do_read	do_read(self, line)	todo		changed-in-3.15:
 Lib/pstats.py	773	775	ProfileBrowser.help_read	help_read(self)	todo		
@@ -57,7 +57,7 @@ Lib/pstats.py	783	784	ProfileBrowser.help_reverse	help_reverse(self)	todo
 Lib/pstats.py	786	797	ProfileBrowser.do_sort	do_sort(self, line)	todo		
 Lib/pstats.py	798	800	ProfileBrowser.help_sort	help_sort(self)	todo		
 Lib/pstats.py	801	802	ProfileBrowser.complete_sort	complete_sort(self, text, *args)	todo		
-Lib/pstats.py	804	805	ProfileBrowser.do_stats	do_stats(self, line)	todo		
+Lib/pstats.py	804	805	ProfileBrowser.do_stats	do_stats(self, line)	modelled	bytecode-wp-pstats-profilebrowser-do-stats	
 Lib/pstats.py	806	808	ProfileBrowser.help_stats	help_stats(self)	todo		
 Lib/pstats.py	810	814	ProfileBrowser.do_strip	do_strip(self, line)	todo		candidates:bytesobj-bytes-strip-twins
 Lib/pstats.py	815	816	ProfileBrowser.help_strip	help_strip(self)	todo		

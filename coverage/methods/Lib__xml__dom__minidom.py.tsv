@@ -2,8 +2,8 @@ file	line	endline	name	signature	status	entry	note
 Lib/xml/dom/minidom.py	46	47	Node.__bool__	__bool__(self)	todo		
 Lib/xml/dom/minidom.py	49	50	Node.toxml	toxml(self, encoding=None, standalone=None)	todo		
 Lib/xml/dom/minidom.py	52	69	Node.toprettyxml	toprettyxml(self, indent='\\t', newl='\\n', encoding=None, standalone=None)	todo		
-Lib/xml/dom/minidom.py	71	72	Node.hasChildNodes	hasChildNodes(self)	todo		
-Lib/xml/dom/minidom.py	74	75	Node._get_childNodes	_get_childNodes(self)	todo		
+Lib/xml/dom/minidom.py	71	72	Node.hasChildNodes	hasChildNodes(self)	modelled	bytecode-wp-xml-dom-minidom-node-haschildnodes	
+Lib/xml/dom/minidom.py	74	75	Node._get_childNodes	_get_childNodes(self)	modelled	bytecode-wp-xml-dom-minidom-node--get-childnodes	
 Lib/xml/dom/minidom.py	77	79	Node._get_firstChild	_get_firstChild(self)	todo		
 Lib/xml/dom/minidom.py	81	83	Node._get_lastChild	_get_lastChild(self)	todo		
 Lib/xml/dom/minidom.py	85	115	Node.insertBefore	insertBefore(self, newChild, refChild)	todo		
@@ -12,15 +12,15 @@ Lib/xml/dom/minidom.py	134	164	Node.replaceChild	replaceChild(self, newChild, ol
 Lib/xml/dom/minidom.py	166	180	Node.removeChild	removeChild(self, oldChild)	todo		
 Lib/xml/dom/minidom.py	182	207	Node.normalize	normalize(self)	todo		
 Lib/xml/dom/minidom.py	209	210	Node.cloneNode	cloneNode(self, deep)	todo		
-Lib/xml/dom/minidom.py	212	213	Node.isSupported	isSupported(self, feature, version)	todo		
+Lib/xml/dom/minidom.py	212	213	Node.isSupported	isSupported(self, feature, version)	modelled	bytecode-wp-xml-dom-minidom-node-issupported	
 Lib/xml/dom/minidom.py	215	217	Node._get_localName	_get_localName(self)	todo		
-Lib/xml/dom/minidom.py	221	222	Node.isSameNode	isSameNode(self, other)	todo		
+Lib/xml/dom/minidom.py	221	222	Node.isSameNode	isSameNode(self, other)	modelled	bytecode-wp-xml-dom-minidom-node-issamenode	
 Lib/xml/dom/minidom.py	224	228	Node.getInterface	getInterface(self, feature)	todo		
 Lib/xml/dom/minidom.py	234	238	Node.getUserData	getUserData(self, key)	todo		
 Lib/xml/dom/minidom.py	240	256	Node.setUserData	setUserData(self, key, data, handler)	todo		
 Lib/xml/dom/minidom.py	258	262	Node._call_user_data_handler	_call_user_data_handler(self, operation, src, dst)	todo		
 Lib/xml/dom/minidom.py	266	273	Node.unlink	unlink(self)	todo		
-Lib/xml/dom/minidom.py	277	278	Node.__enter__	__enter__(self)	todo		
+Lib/xml/dom/minidom.py	277	278	Node.__enter__	__enter__(self)	modelled	bytecode-wp-xml-dom-minidom-node---enter--	
 Lib/xml/dom/minidom.py	280	281	Node.__exit__	__exit__(self, et, ev, tb)	todo		
 Lib/xml/dom/minidom.py	288	296	_append_child	_append_child(self, node)	todo		
 Lib/xml/dom/minidom.py	299	320	_write_data	_write_data(writer, text, attr)	todo		
@@ -29,32 +29,32 @@ Lib/xml/dom/minidom.py	330	337	_get_elements_by_tagName_ns_helper	_get_elements_
 Lib/xml/dom/minidom.py	353	354	DocumentFragment.__init__	__init__(self)	todo		
 Lib/xml/dom/minidom.py	367	379	Attr.__init__	__init__(self, qName, namespaceURI=EMPTY_NAMESPACE, localName=None, prefix=None)	todo		
 Lib/xml/dom/minidom.py	383	387	Attr._get_localName	_get_localName(self)	todo		
-Lib/xml/dom/minidom.py	389	390	Attr._get_specified	_get_specified(self)	todo		
-Lib/xml/dom/minidom.py	392	393	Attr._get_name	_get_name(self)	todo		
+Lib/xml/dom/minidom.py	389	390	Attr._get_specified	_get_specified(self)	modelled	bytecode-wp-xml-dom-minidom-attr--get-specified	
+Lib/xml/dom/minidom.py	392	393	Attr._get_name	_get_name(self)	modelled	bytecode-wp-xml-dom-minidom-attr--get-name	
 Lib/xml/dom/minidom.py	395	398	Attr._set_name	_set_name(self, value)	todo		
-Lib/xml/dom/minidom.py	402	403	Attr._get_value	_get_value(self)	todo		
+Lib/xml/dom/minidom.py	402	403	Attr._get_value	_get_value(self)	modelled	bytecode-wp-xml-dom-minidom-attr--get-value	
 Lib/xml/dom/minidom.py	405	410	Attr._set_value	_set_value(self, value)	todo		
-Lib/xml/dom/minidom.py	414	415	Attr._get_prefix	_get_prefix(self)	todo		
+Lib/xml/dom/minidom.py	414	415	Attr._get_prefix	_get_prefix(self)	modelled	bytecode-wp-xml-dom-minidom-attr--get-prefix	
 Lib/xml/dom/minidom.py	417	430	Attr._set_prefix	_set_prefix(self, prefix)	todo		
 Lib/xml/dom/minidom.py	434	449	Attr.unlink	unlink(self)	todo		
 Lib/xml/dom/minidom.py	451	465	Attr._get_isId	_get_isId(self)	todo		
 Lib/xml/dom/minidom.py	467	479	Attr._get_schemaType	_get_schemaType(self)	todo		
 Lib/xml/dom/minidom.py	497	500	NamedNodeMap.__init__	__init__(self, attrs, attrsNS, ownerElement)	todo		
-Lib/xml/dom/minidom.py	502	503	NamedNodeMap._get_length	_get_length(self)	todo		
+Lib/xml/dom/minidom.py	502	503	NamedNodeMap._get_length	_get_length(self)	modelled	bytecode-wp-xml-dom-minidom-namednodemap--get-length	
 Lib/xml/dom/minidom.py	505	509	NamedNodeMap.item	item(self, index)	todo		
 Lib/xml/dom/minidom.py	511	515	NamedNodeMap.items	items(self)	todo		
 Lib/xml/dom/minidom.py	517	521	NamedNodeMap.itemsNS	itemsNS(self)	todo		
 Lib/xml/dom/minidom.py	523	527	NamedNodeMap.__contains__	__contains__(self, key)	todo		
-Lib/xml/dom/minidom.py	529	530	NamedNodeMap.keys	keys(self)	todo		
-Lib/xml/dom/minidom.py	532	533	NamedNodeMap.keysNS	keysNS(self)	todo		
-Lib/xml/dom/minidom.py	535	536	NamedNodeMap.values	values(self)	todo		
-Lib/xml/dom/minidom.py	538	539	NamedNodeMap.get	get(self, name, value=None)	todo		
+Lib/xml/dom/minidom.py	529	530	NamedNodeMap.keys	keys(self)	modelled	bytecode-wp-xml-dom-minidom-namednodemap-keys	
+Lib/xml/dom/minidom.py	532	533	NamedNodeMap.keysNS	keysNS(self)	modelled	bytecode-wp-xml-dom-minidom-namednodemap-keysns	
+Lib/xml/dom/minidom.py	535	536	NamedNodeMap.values	values(self)	modelled	bytecode-wp-xml-dom-minidom-namednodemap-values	
+Lib/xml/dom/minidom.py	538	539	NamedNodeMap.get	get(self, name, value=None)	modelled	bytecode-wp-xml-dom-minidom-namednodemap-get	
 Lib/xml/dom/minidom.py	543	547	NamedNodeMap._cmp	_cmp(self, other)	todo		
-Lib/xml/dom/minidom.py	549	550	NamedNodeMap.__eq__	__eq__(self, other)	todo		
-Lib/xml/dom/minidom.py	552	553	NamedNodeMap.__ge__	__ge__(self, other)	todo		
-Lib/xml/dom/minidom.py	555	556	NamedNodeMap.__gt__	__gt__(self, other)	todo		
-Lib/xml/dom/minidom.py	558	559	NamedNodeMap.__le__	__le__(self, other)	todo		
-Lib/xml/dom/minidom.py	561	562	NamedNodeMap.__lt__	__lt__(self, other)	todo		
+Lib/xml/dom/minidom.py	549	550	NamedNodeMap.__eq__	__eq__(self, other)	modelled	bytecode-wp-xml-dom-minidom-namednodemap---eq--	
+Lib/xml/dom/minidom.py	552	553	NamedNodeMap.__ge__	__ge__(self, other)	modelled	bytecode-wp-xml-dom-minidom-namednodemap---ge--	
+Lib/xml/dom/minidom.py	555	556	NamedNodeMap.__gt__	__gt__(self, other)	modelled	bytecode-wp-xml-dom-minidom-namednodemap---gt--	
+Lib/xml/dom/minidom.py	558	559	NamedNodeMap.__le__	__le__(self, other)	modelled	bytecode-wp-xml-dom-minidom-namednodemap---le--	
+Lib/xml/dom/minidom.py	561	562	NamedNodeMap.__lt__	__lt__(self, other)	modelled	bytecode-wp-xml-dom-minidom-namednodemap---lt--	
 Lib/xml/dom/minidom.py	564	568	NamedNodeMap.__getitem__	__getitem__(self, attname_or_tuple)	todo		
 Lib/xml/dom/minidom.py	571	584	NamedNodeMap.__setitem__	__setitem__(self, attname, value)	todo		
 Lib/xml/dom/minidom.py	586	590	NamedNodeMap.getNamedItem	getNamedItem(self, name)	todo		
@@ -62,18 +62,18 @@ Lib/xml/dom/minidom.py	592	596	NamedNodeMap.getNamedItemNS	getNamedItemNS(self, 
 Lib/xml/dom/minidom.py	598	608	NamedNodeMap.removeNamedItem	removeNamedItem(self, name)	todo		
 Lib/xml/dom/minidom.py	610	620	NamedNodeMap.removeNamedItemNS	removeNamedItemNS(self, namespaceURI, localName)	todo		
 Lib/xml/dom/minidom.py	622	633	NamedNodeMap.setNamedItem	setNamedItem(self, node)	todo		
-Lib/xml/dom/minidom.py	635	636	NamedNodeMap.setNamedItemNS	setNamedItemNS(self, node)	todo		
+Lib/xml/dom/minidom.py	635	636	NamedNodeMap.setNamedItemNS	setNamedItemNS(self, node)	modelled	bytecode-wp-xml-dom-minidom-namednodemap-setnameditemns	
 Lib/xml/dom/minidom.py	638	641	NamedNodeMap.__delitem__	__delitem__(self, attname_or_tuple)	todo		
-Lib/xml/dom/minidom.py	643	644	NamedNodeMap.__getstate__	__getstate__(self)	todo		
+Lib/xml/dom/minidom.py	643	644	NamedNodeMap.__getstate__	__getstate__(self)	modelled	bytecode-wp-xml-dom-minidom-namednodemap---getstate--	
 Lib/xml/dom/minidom.py	646	647	NamedNodeMap.__setstate__	__setstate__(self, state)	todo		
 Lib/xml/dom/minidom.py	658	660	TypeInfo.__init__	__init__(self, namespace, name)	todo		
 Lib/xml/dom/minidom.py	662	667	TypeInfo.__repr__	__repr__(self)	todo		
-Lib/xml/dom/minidom.py	669	670	TypeInfo._get_name	_get_name(self)	todo		
-Lib/xml/dom/minidom.py	672	673	TypeInfo._get_namespace	_get_namespace(self)	todo		
+Lib/xml/dom/minidom.py	669	670	TypeInfo._get_name	_get_name(self)	modelled	bytecode-wp-xml-dom-minidom-typeinfo--get-name	
+Lib/xml/dom/minidom.py	672	673	TypeInfo._get_namespace	_get_namespace(self)	modelled	bytecode-wp-xml-dom-minidom-typeinfo--get-namespace	
 Lib/xml/dom/minidom.py	694	713	Element.__init__	__init__(self, tagName, namespaceURI=EMPTY_NAMESPACE, prefix=None, localName=None)	todo		
 Lib/xml/dom/minidom.py	715	718	Element._ensure_attributes	_ensure_attributes(self)	todo		
 Lib/xml/dom/minidom.py	720	724	Element._get_localName	_get_localName(self)	todo		
-Lib/xml/dom/minidom.py	726	727	Element._get_tagName	_get_tagName(self)	todo		
+Lib/xml/dom/minidom.py	726	727	Element._get_tagName	_get_tagName(self)	modelled	bytecode-wp-xml-dom-minidom-element--get-tagname	
 Lib/xml/dom/minidom.py	729	735	Element.unlink	unlink(self)	todo		
 Lib/xml/dom/minidom.py	737	751	Element.getAttribute	getAttribute(self, attname)	todo		
 Lib/xml/dom/minidom.py	753	759	Element.getAttributeNS	getAttributeNS(self, namespaceURI, localName)	todo		
@@ -87,11 +87,11 @@ Lib/xml/dom/minidom.py	830	837	Element.removeAttributeNS	removeAttributeNS(self,
 Lib/xml/dom/minidom.py	839	851	Element.removeAttributeNode	removeAttributeNode(self, node)	todo		
 Lib/xml/dom/minidom.py	855	863	Element.hasAttribute	hasAttribute(self, name)	todo		
 Lib/xml/dom/minidom.py	865	868	Element.hasAttributeNS	hasAttributeNS(self, namespaceURI, localName)	todo		
-Lib/xml/dom/minidom.py	870	876	Element.getElementsByTagName	getElementsByTagName(self, name)	todo		
-Lib/xml/dom/minidom.py	878	880	Element.getElementsByTagNameNS	getElementsByTagNameNS(self, namespaceURI, localName)	todo		
-Lib/xml/dom/minidom.py	882	883	Element.__repr__	__repr__(self)	todo		
+Lib/xml/dom/minidom.py	870	876	Element.getElementsByTagName	getElementsByTagName(self, name)	modelled	bytecode-wp-xml-dom-minidom-element-getelementsbytagname	
+Lib/xml/dom/minidom.py	878	880	Element.getElementsByTagNameNS	getElementsByTagNameNS(self, namespaceURI, localName)	modelled	bytecode-wp-xml-dom-minidom-element-getelementsbytagnamens	
+Lib/xml/dom/minidom.py	882	883	Element.__repr__	__repr__(self)	modelled	bytecode-wp-xml-dom-minidom-element---repr--	
 Lib/xml/dom/minidom.py	885	915	Element.writexml	writexml(self, writer, indent='', addindent='', newl='')	todo		
-Lib/xml/dom/minidom.py	917	919	Element._get_attributes	_get_attributes(self)	todo		
+Lib/xml/dom/minidom.py	917	919	Element._get_attributes	_get_attributes(self)	modelled	bytecode-wp-xml-dom-minidom-element--get-attributes	
 Lib/xml/dom/minidom.py	921	925	Element.hasAttributes	hasAttributes(self)	todo		
 Lib/xml/dom/minidom.py	929	931	Element.setIdAttribute	setIdAttribute(self, name)	todo		
 Lib/xml/dom/minidom.py	933	935	Element.setIdAttributeNS	setIdAttributeNS(self, namespaceURI, localName)	todo		
@@ -99,21 +99,21 @@ Lib/xml/dom/minidom.py	937	946	Element.setIdAttributeNode	setIdAttributeNode(sel
 Lib/xml/dom/minidom.py	954	963	_set_attribute_node	_set_attribute_node(element, attr)	todo		
 Lib/xml/dom/minidom.py	976	977	Childless._get_firstChild	_get_firstChild(self)	todo		
 Lib/xml/dom/minidom.py	979	980	Childless._get_lastChild	_get_lastChild(self)	todo		
-Lib/xml/dom/minidom.py	982	984	Childless.appendChild	appendChild(self, node)	todo		
+Lib/xml/dom/minidom.py	982	984	Childless.appendChild	appendChild(self, node)	modelled	bytecode-wp-xml-dom-minidom-childless-appendchild	
 Lib/xml/dom/minidom.py	986	987	Childless.hasChildNodes	hasChildNodes(self)	todo		
-Lib/xml/dom/minidom.py	989	991	Childless.insertBefore	insertBefore(self, newChild, refChild)	todo		
-Lib/xml/dom/minidom.py	993	995	Childless.removeChild	removeChild(self, oldChild)	todo		
+Lib/xml/dom/minidom.py	989	991	Childless.insertBefore	insertBefore(self, newChild, refChild)	modelled	bytecode-wp-xml-dom-minidom-childless-insertbefore	
+Lib/xml/dom/minidom.py	993	995	Childless.removeChild	removeChild(self, oldChild)	modelled	bytecode-wp-xml-dom-minidom-childless-removechild	
 Lib/xml/dom/minidom.py	997	999	Childless.normalize	normalize(self)	todo		
-Lib/xml/dom/minidom.py	1001	1003	Childless.replaceChild	replaceChild(self, newChild, oldChild)	todo		
+Lib/xml/dom/minidom.py	1001	1003	Childless.replaceChild	replaceChild(self, newChild, oldChild)	modelled	bytecode-wp-xml-dom-minidom-childless-replacechild	
 Lib/xml/dom/minidom.py	1010	1012	ProcessingInstruction.__init__	__init__(self, target, data)	todo		
-Lib/xml/dom/minidom.py	1015	1016	ProcessingInstruction._get_nodeValue	_get_nodeValue(self)	todo		
+Lib/xml/dom/minidom.py	1015	1016	ProcessingInstruction._get_nodeValue	_get_nodeValue(self)	modelled	bytecode-wp-xml-dom-minidom-processinginstruction--get-nodevalue	
 Lib/xml/dom/minidom.py	1017	1018	ProcessingInstruction._set_nodeValue	_set_nodeValue(self, value)	todo		
-Lib/xml/dom/minidom.py	1022	1023	ProcessingInstruction._get_nodeName	_get_nodeName(self)	todo		
+Lib/xml/dom/minidom.py	1022	1023	ProcessingInstruction._get_nodeName	_get_nodeName(self)	modelled	bytecode-wp-xml-dom-minidom-processinginstruction--get-nodename	
 Lib/xml/dom/minidom.py	1024	1025	ProcessingInstruction._set_nodeName	_set_nodeName(self, value)	todo		
 Lib/xml/dom/minidom.py	1028	1029	ProcessingInstruction.writexml	writexml(self, writer, indent='', addindent='', newl='')	todo		
 Lib/xml/dom/minidom.py	1035	1039	CharacterData.__init__	__init__(self)	todo		
-Lib/xml/dom/minidom.py	1041	1042	CharacterData._get_length	_get_length(self)	todo		
-Lib/xml/dom/minidom.py	1045	1046	CharacterData._get_data	_get_data(self)	todo		
+Lib/xml/dom/minidom.py	1041	1042	CharacterData._get_length	_get_length(self)	modelled	bytecode-wp-xml-dom-minidom-characterdata--get-length	
+Lib/xml/dom/minidom.py	1045	1046	CharacterData._get_data	_get_data(self)	modelled	bytecode-wp-xml-dom-minidom-characterdata--get-data	
 Lib/xml/dom/minidom.py	1047	1048	CharacterData._set_data	_set_data(self, data)	todo		
 Lib/xml/dom/minidom.py	1052	1059	CharacterData.__repr__	__repr__(self)	todo		
 Lib/xml/dom/minidom.py	1061	1068	CharacterData.substringData	substringData(self, offset, count)	todo		
@@ -132,59 +132,59 @@ Lib/xml/dom/minidom.py	1219	1221	Comment.__init__	__init__(self, data)	todo
 Lib/xml/dom/minidom.py	1223	1226	Comment.writexml	writexml(self, writer, indent='', addindent='', newl='')	todo		
 Lib/xml/dom/minidom.py	1235	1238	CDATASection.writexml	writexml(self, writer, indent='', addindent='', newl='')	todo		
 Lib/xml/dom/minidom.py	1244	1246	ReadOnlySequentialNamedNodeMap.__init__	__init__(self, seq=())	todo		
-Lib/xml/dom/minidom.py	1248	1249	ReadOnlySequentialNamedNodeMap.__len__	__len__(self)	todo		
-Lib/xml/dom/minidom.py	1251	1252	ReadOnlySequentialNamedNodeMap._get_length	_get_length(self)	todo		
+Lib/xml/dom/minidom.py	1248	1249	ReadOnlySequentialNamedNodeMap.__len__	__len__(self)	modelled	bytecode-wp-xml-dom-minidom-readonlysequentialnamednodemap---len--	
+Lib/xml/dom/minidom.py	1251	1252	ReadOnlySequentialNamedNodeMap._get_length	_get_length(self)	modelled	bytecode-wp-xml-dom-minidom-readonlysequentialnamednodemap--get-length	
 Lib/xml/dom/minidom.py	1254	1257	ReadOnlySequentialNamedNodeMap.getNamedItem	getNamedItem(self, name)	todo		
 Lib/xml/dom/minidom.py	1259	1262	ReadOnlySequentialNamedNodeMap.getNamedItemNS	getNamedItemNS(self, namespaceURI, localName)	todo		
 Lib/xml/dom/minidom.py	1264	1271	ReadOnlySequentialNamedNodeMap.__getitem__	__getitem__(self, name_or_tuple)	todo		
 Lib/xml/dom/minidom.py	1273	1279	ReadOnlySequentialNamedNodeMap.item	item(self, index)	todo		
-Lib/xml/dom/minidom.py	1281	1283	ReadOnlySequentialNamedNodeMap.removeNamedItem	removeNamedItem(self, name)	todo		
-Lib/xml/dom/minidom.py	1285	1287	ReadOnlySequentialNamedNodeMap.removeNamedItemNS	removeNamedItemNS(self, namespaceURI, localName)	todo		
-Lib/xml/dom/minidom.py	1289	1291	ReadOnlySequentialNamedNodeMap.setNamedItem	setNamedItem(self, node)	todo		
-Lib/xml/dom/minidom.py	1293	1295	ReadOnlySequentialNamedNodeMap.setNamedItemNS	setNamedItemNS(self, node)	todo		
-Lib/xml/dom/minidom.py	1297	1298	ReadOnlySequentialNamedNodeMap.__getstate__	__getstate__(self)	todo		
+Lib/xml/dom/minidom.py	1281	1283	ReadOnlySequentialNamedNodeMap.removeNamedItem	removeNamedItem(self, name)	modelled	bytecode-wp-xml-dom-minidom-readonlysequentialnamednodemap-removenameditem	
+Lib/xml/dom/minidom.py	1285	1287	ReadOnlySequentialNamedNodeMap.removeNamedItemNS	removeNamedItemNS(self, namespaceURI, localName)	modelled	bytecode-wp-xml-dom-minidom-readonlysequentialnamednodemap-removenameditemns	
+Lib/xml/dom/minidom.py	1289	1291	ReadOnlySequentialNamedNodeMap.setNamedItem	setNamedItem(self, node)	modelled	bytecode-wp-xml-dom-minidom-readonlysequentialnamednodemap-setnameditem	
+Lib/xml/dom/minidom.py	1293	1295	ReadOnlySequentialNamedNodeMap.setNamedItemNS	setNamedItemNS(self, node)	modelled	bytecode-wp-xml-dom-minidom-readonlysequentialnamednodemap-setnameditemns	
+Lib/xml/dom/minidom.py	1297	1298	ReadOnlySequentialNamedNodeMap.__getstate__	__getstate__(self)	modelled	bytecode-wp-xml-dom-minidom-readonlysequentialnamednodemap---getstate--	
 Lib/xml/dom/minidom.py	1300	1301	ReadOnlySequentialNamedNodeMap.__setstate__	__setstate__(self, state)	todo		
 Lib/xml/dom/minidom.py	1312	1314	Identified._identified_mixin_init	_identified_mixin_init(self, publicId, systemId)	todo		
-Lib/xml/dom/minidom.py	1316	1317	Identified._get_publicId	_get_publicId(self)	todo		
-Lib/xml/dom/minidom.py	1319	1320	Identified._get_systemId	_get_systemId(self)	todo		
+Lib/xml/dom/minidom.py	1316	1317	Identified._get_publicId	_get_publicId(self)	modelled	bytecode-wp-xml-dom-minidom-identified--get-publicid	
+Lib/xml/dom/minidom.py	1319	1320	Identified._get_systemId	_get_systemId(self)	modelled	bytecode-wp-xml-dom-minidom-identified--get-systemid	
 Lib/xml/dom/minidom.py	1330	1336	DocumentType.__init__	__init__(self, qualifiedName)	todo		
-Lib/xml/dom/minidom.py	1338	1339	DocumentType._get_internalSubset	_get_internalSubset(self)	todo		
+Lib/xml/dom/minidom.py	1338	1339	DocumentType._get_internalSubset	_get_internalSubset(self)	modelled	bytecode-wp-xml-dom-minidom-documenttype--get-internalsubset	
 Lib/xml/dom/minidom.py	1341	1366	DocumentType.cloneNode	cloneNode(self, deep)	todo		
 Lib/xml/dom/minidom.py	1368	1380	DocumentType.writexml	writexml(self, writer, indent='', addindent='', newl='')	todo		
 Lib/xml/dom/minidom.py	1391	1395	Entity.__init__	__init__(self, name, publicId, systemId, notation)	todo		
-Lib/xml/dom/minidom.py	1397	1398	Entity._get_actualEncoding	_get_actualEncoding(self)	todo		
-Lib/xml/dom/minidom.py	1400	1401	Entity._get_encoding	_get_encoding(self)	todo		
-Lib/xml/dom/minidom.py	1403	1404	Entity._get_version	_get_version(self)	todo		
-Lib/xml/dom/minidom.py	1406	1408	Entity.appendChild	appendChild(self, newChild)	todo		
-Lib/xml/dom/minidom.py	1410	1412	Entity.insertBefore	insertBefore(self, newChild, refChild)	todo		
-Lib/xml/dom/minidom.py	1414	1416	Entity.removeChild	removeChild(self, oldChild)	todo		
-Lib/xml/dom/minidom.py	1418	1420	Entity.replaceChild	replaceChild(self, newChild, oldChild)	todo		
+Lib/xml/dom/minidom.py	1397	1398	Entity._get_actualEncoding	_get_actualEncoding(self)	modelled	bytecode-wp-xml-dom-minidom-entity--get-actualencoding	
+Lib/xml/dom/minidom.py	1400	1401	Entity._get_encoding	_get_encoding(self)	modelled	bytecode-wp-xml-dom-minidom-entity--get-encoding	
+Lib/xml/dom/minidom.py	1403	1404	Entity._get_version	_get_version(self)	modelled	bytecode-wp-xml-dom-minidom-entity--get-version	
+Lib/xml/dom/minidom.py	1406	1408	Entity.appendChild	appendChild(self, newChild)	modelled	bytecode-wp-xml-dom-minidom-entity-appendchild	
+Lib/xml/dom/minidom.py	1410	1412	Entity.insertBefore	insertBefore(self, newChild, refChild)	modelled	bytecode-wp-xml-dom-minidom-entity-insertbefore	
+Lib/xml/dom/minidom.py	1414	1416	Entity.removeChild	removeChild(self, oldChild)	modelled	bytecode-wp-xml-dom-minidom-entity-removechild	
+Lib/xml/dom/minidom.py	1418	1420	Entity.replaceChild	replaceChild(self, newChild, oldChild)	modelled	bytecode-wp-xml-dom-minidom-entity-replacechild	
 Lib/xml/dom/minidom.py	1426	1428	Notation.__init__	__init__(self, name, publicId, systemId)	todo		
 Lib/xml/dom/minidom.py	1442	1445	DOMImplementation.hasFeature	hasFeature(self, feature, version)	todo		
 Lib/xml/dom/minidom.py	1447	1490	DOMImplementation.createDocument	createDocument(self, namespaceURI, qualifiedName, doctype)	todo		
 Lib/xml/dom/minidom.py	1492	1496	DOMImplementation.createDocumentType	createDocumentType(self, qualifiedName, publicId, systemId)	todo		
 Lib/xml/dom/minidom.py	1500	1504	DOMImplementation.getInterface	getInterface(self, feature)	todo		
-Lib/xml/dom/minidom.py	1507	1508	DOMImplementation._create_document	_create_document(self)	todo		
+Lib/xml/dom/minidom.py	1507	1508	DOMImplementation._create_document	_create_document(self)	modelled	bytecode-wp-xml-dom-minidom-domimplementation--create-document	
 Lib/xml/dom/minidom.py	1521	1522	ElementInfo.__init__	__init__(self, name)	todo		
-Lib/xml/dom/minidom.py	1524	1525	ElementInfo.getAttributeType	getAttributeType(self, aname)	todo		
-Lib/xml/dom/minidom.py	1527	1528	ElementInfo.getAttributeTypeNS	getAttributeTypeNS(self, namespaceURI, localName)	todo		
+Lib/xml/dom/minidom.py	1524	1525	ElementInfo.getAttributeType	getAttributeType(self, aname)	modelled	bytecode-wp-xml-dom-minidom-elementinfo-getattributetype	
+Lib/xml/dom/minidom.py	1527	1528	ElementInfo.getAttributeTypeNS	getAttributeTypeNS(self, namespaceURI, localName)	modelled	bytecode-wp-xml-dom-minidom-elementinfo-getattributetypens	
 Lib/xml/dom/minidom.py	1530	1531	ElementInfo.isElementContent	isElementContent(self)	todo		
 Lib/xml/dom/minidom.py	1533	1536	ElementInfo.isEmpty	isEmpty(self)	todo		
 Lib/xml/dom/minidom.py	1538	1540	ElementInfo.isId	isId(self, aname)	todo		
 Lib/xml/dom/minidom.py	1542	1544	ElementInfo.isIdNS	isIdNS(self, namespaceURI, localName)	todo		
-Lib/xml/dom/minidom.py	1546	1547	ElementInfo.__getstate__	__getstate__(self)	todo		
+Lib/xml/dom/minidom.py	1546	1547	ElementInfo.__getstate__	__getstate__(self)	modelled	bytecode-wp-xml-dom-minidom-elementinfo---getstate--	
 Lib/xml/dom/minidom.py	1549	1550	ElementInfo.__setstate__	__setstate__(self, state)	todo		
 Lib/xml/dom/minidom.py	1552	1558	_clear_id_cache	_clear_id_cache(node)	todo		
 Lib/xml/dom/minidom.py	1587	1594	Document.__init__	__init__(self)	todo		
 Lib/xml/dom/minidom.py	1596	1601	Document._get_elem_info	_get_elem_info(self, element)	todo		
-Lib/xml/dom/minidom.py	1603	1604	Document._get_actualEncoding	_get_actualEncoding(self)	todo		
-Lib/xml/dom/minidom.py	1606	1607	Document._get_doctype	_get_doctype(self)	todo		
-Lib/xml/dom/minidom.py	1609	1610	Document._get_documentURI	_get_documentURI(self)	todo		
-Lib/xml/dom/minidom.py	1612	1613	Document._get_encoding	_get_encoding(self)	todo		
-Lib/xml/dom/minidom.py	1615	1616	Document._get_errorHandler	_get_errorHandler(self)	todo		
-Lib/xml/dom/minidom.py	1618	1619	Document._get_standalone	_get_standalone(self)	todo		
-Lib/xml/dom/minidom.py	1621	1622	Document._get_strictErrorChecking	_get_strictErrorChecking(self)	todo		
-Lib/xml/dom/minidom.py	1624	1625	Document._get_version	_get_version(self)	todo		
+Lib/xml/dom/minidom.py	1603	1604	Document._get_actualEncoding	_get_actualEncoding(self)	modelled	bytecode-wp-xml-dom-minidom-document--get-actualencoding	
+Lib/xml/dom/minidom.py	1606	1607	Document._get_doctype	_get_doctype(self)	modelled	bytecode-wp-xml-dom-minidom-document--get-doctype	
+Lib/xml/dom/minidom.py	1609	1610	Document._get_documentURI	_get_documentURI(self)	modelled	bytecode-wp-xml-dom-minidom-document--get-documenturi	
+Lib/xml/dom/minidom.py	1612	1613	Document._get_encoding	_get_encoding(self)	modelled	bytecode-wp-xml-dom-minidom-document--get-encoding	
+Lib/xml/dom/minidom.py	1615	1616	Document._get_errorHandler	_get_errorHandler(self)	modelled	bytecode-wp-xml-dom-minidom-document--get-errorhandler	
+Lib/xml/dom/minidom.py	1618	1619	Document._get_standalone	_get_standalone(self)	modelled	bytecode-wp-xml-dom-minidom-document--get-standalone	
+Lib/xml/dom/minidom.py	1621	1622	Document._get_strictErrorChecking	_get_strictErrorChecking(self)	modelled	bytecode-wp-xml-dom-minidom-document--get-stricterrorchecking	
+Lib/xml/dom/minidom.py	1624	1625	Document._get_version	_get_version(self)	modelled	bytecode-wp-xml-dom-minidom-document--get-version	
 Lib/xml/dom/minidom.py	1627	1641	Document.appendChild	appendChild(self, node)	todo		
 Lib/xml/dom/minidom.py	1643	1653	Document.removeChild	removeChild(self, oldChild)	todo		
 Lib/xml/dom/minidom.py	1655	1658	Document._get_documentElement	_get_documentElement(self)	todo		
@@ -202,9 +202,9 @@ Lib/xml/dom/minidom.py	1735	1740	Document.createAttributeNS	createAttributeNS(se
 Lib/xml/dom/minidom.py	1745	1748	Document._create_entity	_create_entity(self, name, publicId, systemId, notationName)	todo		
 Lib/xml/dom/minidom.py	1750	1753	Document._create_notation	_create_notation(self, name, publicId, systemId)	todo		
 Lib/xml/dom/minidom.py	1755	1811	Document.getElementById	getElementById(self, id)	todo		
-Lib/xml/dom/minidom.py	1813	1814	Document.getElementsByTagName	getElementsByTagName(self, name)	todo		
-Lib/xml/dom/minidom.py	1816	1818	Document.getElementsByTagNameNS	getElementsByTagNameNS(self, namespaceURI, localName)	todo		
-Lib/xml/dom/minidom.py	1820	1821	Document.isSupported	isSupported(self, feature, version)	todo		
+Lib/xml/dom/minidom.py	1813	1814	Document.getElementsByTagName	getElementsByTagName(self, name)	modelled	bytecode-wp-xml-dom-minidom-document-getelementsbytagname	
+Lib/xml/dom/minidom.py	1816	1818	Document.getElementsByTagNameNS	getElementsByTagNameNS(self, namespaceURI, localName)	modelled	bytecode-wp-xml-dom-minidom-document-getelementsbytagnamens	
+Lib/xml/dom/minidom.py	1820	1821	Document.isSupported	isSupported(self, feature, version)	modelled	bytecode-wp-xml-dom-minidom-document-issupported	
 Lib/xml/dom/minidom.py	1823	1828	Document.importNode	importNode(self, node, deep)	todo		
 Lib/xml/dom/minidom.py	1830	1842	Document.writexml	writexml(self, writer, indent='', addindent='', newl='', encoding=None, standalone=None)	todo		
 Lib/xml/dom/minidom.py	1846	1897	Document.renameNode	renameNode(self, n, namespaceURI, name)	todo		

@@ -1,11 +1,11 @@
 file	line	endline	name	signature	status	entry	note
 Lib/html/parser.py	93	103	_replace_attr_charref	_replace_attr_charref(match)	todo		
-Lib/html/parser.py	105	106	_unescape_attrvalue	_unescape_attrvalue(s)	todo		
+Lib/html/parser.py	105	106	_unescape_attrvalue	_unescape_attrvalue(s)	modelled	bytecode-wp-html-parser--unescape-attrvalue	
 Lib/html/parser.py	137	150	HTMLParser.__init__	__init__(self, *, convert_charrefs=True, scripting=False)	todo		
 Lib/html/parser.py	152	163	HTMLParser.reset	reset(self)	todo		
 Lib/html/parser.py	165	193	HTMLParser.feed	feed(self, data)	todo		
 Lib/html/parser.py	195	201	HTMLParser.close	close(self)	todo		
-Lib/html/parser.py	205	207	HTMLParser.get_starttag_text	get_starttag_text(self)	todo		
+Lib/html/parser.py	205	207	HTMLParser.get_starttag_text	get_starttag_text(self)	modelled	bytecode-wp-html-parser-htmlparser-get-starttag-text	
 Lib/html/parser.py	209	219	HTMLParser.set_cdata_mode	set_cdata_mode(self, elem, *, escapable=False)	todo		
 Lib/html/parser.py	221	224	HTMLParser.clear_cdata_mode	clear_cdata_mode(self)	todo		
 Lib/html/parser.py	226	237	HTMLParser._set_support_cdata	_set_support_cdata(self, flag=True)	todo		

@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
-Lib/inspect.py	180	182	ismodule	ismodule(object)	todo		
-Lib/inspect.py	184	186	isclass	isclass(object)	todo		
-Lib/inspect.py	188	190	ismethod	ismethod(object)	todo		
+Lib/inspect.py	180	182	ismodule	ismodule(object)	modelled	bytecode-wp-inspect-ismodule	
+Lib/inspect.py	184	186	isclass	isclass(object)	modelled	bytecode-wp-inspect-isclass	
+Lib/inspect.py	188	190	ismethod	ismethod(object)	modelled	bytecode-wp-inspect-ismethod	
 Lib/inspect.py	192	194	ispackage	ispackage(object)	todo		
 Lib/inspect.py	196	217	ismethoddescriptor	ismethoddescriptor(object)	todo		
 Lib/inspect.py	219	236	isdatadescriptor	isdatadescriptor(object)	todo		
@@ -9,29 +9,29 @@ Lib/inspect.py	240	245	ismemberdescriptor	ismemberdescriptor(object)	todo
 Lib/inspect.py	248	253	ismemberdescriptor	ismemberdescriptor(object)	todo		
 Lib/inspect.py	257	262	isgetsetdescriptor	isgetsetdescriptor(object)	todo		
 Lib/inspect.py	265	270	isgetsetdescriptor	isgetsetdescriptor(object)	todo		
-Lib/inspect.py	272	288	isfunction	isfunction(object)	todo		
+Lib/inspect.py	272	288	isfunction	isfunction(object)	modelled	bytecode-wp-inspect-isfunction	
 Lib/inspect.py	290	303	_has_code_flag	_has_code_flag(f, flag)	todo		
-Lib/inspect.py	305	310	isgeneratorfunction	isgeneratorfunction(obj)	todo		
+Lib/inspect.py	305	310	isgeneratorfunction	isgeneratorfunction(obj)	modelled	bytecode-wp-inspect-isgeneratorfunction	
 Lib/inspect.py	315	319	_has_coroutine_mark	_has_coroutine_mark(f)	todo		
 Lib/inspect.py	321	328	markcoroutinefunction	markcoroutinefunction(func)	todo		
 Lib/inspect.py	330	336	iscoroutinefunction	iscoroutinefunction(obj)	todo		
-Lib/inspect.py	338	344	isasyncgenfunction	isasyncgenfunction(obj)	todo		
-Lib/inspect.py	346	348	isasyncgen	isasyncgen(object)	todo		
-Lib/inspect.py	350	367	isgenerator	isgenerator(object)	todo		
-Lib/inspect.py	369	371	iscoroutine	iscoroutine(object)	todo		
+Lib/inspect.py	338	344	isasyncgenfunction	isasyncgenfunction(obj)	modelled	bytecode-wp-inspect-isasyncgenfunction	
+Lib/inspect.py	346	348	isasyncgen	isasyncgen(object)	modelled	bytecode-wp-inspect-isasyncgen	
+Lib/inspect.py	350	367	isgenerator	isgenerator(object)	modelled	bytecode-wp-inspect-isgenerator	
+Lib/inspect.py	369	371	iscoroutine	iscoroutine(object)	modelled	bytecode-wp-inspect-iscoroutine	
 Lib/inspect.py	373	378	isawaitable	isawaitable(object)	todo		
-Lib/inspect.py	380	388	istraceback	istraceback(object)	todo		
-Lib/inspect.py	390	406	isframe	isframe(object)	todo		
-Lib/inspect.py	408	436	iscode	iscode(object)	todo		
-Lib/inspect.py	438	446	isbuiltin	isbuiltin(object)	todo		
-Lib/inspect.py	448	450	ismethodwrapper	ismethodwrapper(object)	todo		
+Lib/inspect.py	380	388	istraceback	istraceback(object)	modelled	bytecode-wp-inspect-istraceback	
+Lib/inspect.py	390	406	isframe	isframe(object)	modelled	bytecode-wp-inspect-isframe	
+Lib/inspect.py	408	436	iscode	iscode(object)	modelled	bytecode-wp-inspect-iscode	
+Lib/inspect.py	438	446	isbuiltin	isbuiltin(object)	modelled	bytecode-wp-inspect-isbuiltin	
+Lib/inspect.py	448	450	ismethodwrapper	ismethodwrapper(object)	modelled	bytecode-wp-inspect-ismethodwrapper	
 Lib/inspect.py	452	459	isroutine	isroutine(object)	todo		
 Lib/inspect.py	461	483	isabstract	isabstract(object)	todo		
 Lib/inspect.py	485	525	_getmembers	_getmembers(object, predicate, getter)	todo		
-Lib/inspect.py	527	530	getmembers	getmembers(object, predicate=None)	todo		
-Lib/inspect.py	532	544	getmembers_static	getmembers_static(object, predicate=None)	todo		
+Lib/inspect.py	527	530	getmembers	getmembers(object, predicate=None)	modelled	bytecode-wp-inspect-getmembers	
+Lib/inspect.py	532	544	getmembers_static	getmembers_static(object, predicate=None)	modelled	bytecode-wp-inspect-getmembers-static	
 Lib/inspect.py	548	660	classify_class_attrs	classify_class_attrs(cls)	todo		
-Lib/inspect.py	664	666	getmro	getmro(cls)	todo		
+Lib/inspect.py	664	666	getmro	getmro(cls)	modelled	bytecode-wp-inspect-getmro	
 Lib/inspect.py	670	699	unwrap	unwrap(func, *, stop=None)	todo		
 Lib/inspect.py	702	705	indentsize	indentsize(line)	todo		
 Lib/inspect.py	707	715	_findclass	_findclass(func)	todo		
@@ -64,17 +64,17 @@ Lib/inspect.py	1437	1456	_too_many	_too_many(f_name, args, kwonly, varargs, defc
 Lib/inspect.py	1458	1516	getcallargs	getcallargs(func, /, *positional, **named)	todo		
 Lib/inspect.py	1520	1573	getclosurevars	getclosurevars(func)	todo		
 Lib/inspect.py	1580	1583	Traceback.__new__	__new__(cls, filename, lineno, function, code_context, index, *, positions=None)	todo		
-Lib/inspect.py	1585	1589	Traceback.__repr__	__repr__(self)	todo		
+Lib/inspect.py	1585	1589	Traceback.__repr__	__repr__(self)	modelled	bytecode-wp-inspect-traceback---repr--	
 Lib/inspect.py	1591	1593	_get_code_position_from_tb	_get_code_position_from_tb(tb)	todo		
 Lib/inspect.py	1595	1600	_get_code_position	_get_code_position(code, instruction_index)	todo		
 Lib/inspect.py	1602	1643	getframeinfo	getframeinfo(frame, context=1)	todo		
-Lib/inspect.py	1645	1647	getlineno	getlineno(frame)	todo		
+Lib/inspect.py	1645	1647	getlineno	getlineno(frame)	modelled	bytecode-wp-inspect-getlineno	
 Lib/inspect.py	1651	1654	FrameInfo.__new__	__new__(cls, frame, filename, lineno, function, code_context, index, *, positions=None)	todo		
-Lib/inspect.py	1656	1660	FrameInfo.__repr__	__repr__(self)	todo		
+Lib/inspect.py	1656	1660	FrameInfo.__repr__	__repr__(self)	modelled	bytecode-wp-inspect-frameinfo---repr--	
 Lib/inspect.py	1662	1673	getouterframes	getouterframes(frame, context=1)	todo		
 Lib/inspect.py	1675	1686	getinnerframes	getinnerframes(tb, context=1)	todo		
 Lib/inspect.py	1688	1690	currentframe	currentframe()	todo		
-Lib/inspect.py	1692	1694	stack	stack(context=1)	todo		
+Lib/inspect.py	1692	1694	stack	stack(context=1)	modelled	bytecode-wp-inspect-stack	
 Lib/inspect.py	1696	1700	trace	trace(context=1)	todo		
 Lib/inspect.py	1710	1716	_check_instance	_check_instance(obj, attr)	todo		
 Lib/inspect.py	1719	1723	_check_class	_check_class(klass, attr)	todo		
@@ -99,22 +99,22 @@ Lib/inspect.py	2323	2417	_signature_from_function	_signature_from_function(cls, 
 Lib/inspect.py	2420	2426	_descriptor_get	_descriptor_get(descriptor, obj)	todo		
 Lib/inspect.py	2429	2629	_signature_from_callable	_signature_from_callable(obj, *, follow_wrapper_chains=True, skip_bound_arg=True, globals=None, locals=None, eval_str=False, sigcls, annotation_format=Format.VALUE)	todo		
 Lib/inspect.py	2647	2652	_ParameterKind.__new__	__new__(cls, description)	todo		
-Lib/inspect.py	2654	2655	_ParameterKind.__str__	__str__(self)	todo		
+Lib/inspect.py	2654	2655	_ParameterKind.__str__	__str__(self)	modelled	bytecode-wp-inspect--parameterkind---str--	
 Lib/inspect.py	2697	2742	Parameter.__init__	__init__(self, name, kind, *, default=_empty, annotation=_empty)	todo		
 Lib/inspect.py	2744	2748	Parameter.__reduce__	__reduce__(self)	todo		
 Lib/inspect.py	2750	2752	Parameter.__setstate__	__setstate__(self, state)	todo		
-Lib/inspect.py	2755	2756	Parameter.name	name(self)	todo		
-Lib/inspect.py	2759	2760	Parameter.default	default(self)	todo		
-Lib/inspect.py	2763	2764	Parameter.annotation	annotation(self)	todo		
-Lib/inspect.py	2767	2768	Parameter.kind	kind(self)	todo		
+Lib/inspect.py	2755	2756	Parameter.name	name(self)	modelled	bytecode-wp-inspect-parameter-name	
+Lib/inspect.py	2759	2760	Parameter.default	default(self)	modelled	bytecode-wp-inspect-parameter-default	
+Lib/inspect.py	2763	2764	Parameter.annotation	annotation(self)	modelled	bytecode-wp-inspect-parameter-annotation	
+Lib/inspect.py	2767	2768	Parameter.kind	kind(self)	modelled	bytecode-wp-inspect-parameter-kind	
 Lib/inspect.py	2770	2786	Parameter.replace	replace(self, *, name=_void, kind=_void, annotation=_void, default=_void)	todo		candidates:strsearch-replace-str-bytes
-Lib/inspect.py	2788	2789	Parameter.__str__	__str__(self)	todo		
+Lib/inspect.py	2788	2789	Parameter.__str__	__str__(self)	modelled	bytecode-wp-inspect-parameter---str--	
 Lib/inspect.py	2791	2812	Parameter._format	_format(self, *, quote_annotation_strings=True)	todo		
-Lib/inspect.py	2816	2817	Parameter.__repr__	__repr__(self)	todo		
-Lib/inspect.py	2819	2820	Parameter.__hash__	__hash__(self)	todo		
+Lib/inspect.py	2816	2817	Parameter.__repr__	__repr__(self)	modelled	bytecode-wp-inspect-parameter---repr--	
+Lib/inspect.py	2819	2820	Parameter.__hash__	__hash__(self)	modelled	bytecode-wp-inspect-parameter---hash--	
 Lib/inspect.py	2822	2830	Parameter.__eq__	__eq__(self, other)	todo		
 Lib/inspect.py	2852	2854	BoundArguments.__init__	__init__(self, signature, arguments)	todo		
-Lib/inspect.py	2857	2858	BoundArguments.signature	signature(self)	todo		
+Lib/inspect.py	2857	2858	BoundArguments.signature	signature(self)	modelled	bytecode-wp-inspect-boundarguments-signature	
 Lib/inspect.py	2861	2881	BoundArguments.args	args(self)	todo		
 Lib/inspect.py	2884	2911	BoundArguments.kwargs	kwargs(self)	todo		
 Lib/inspect.py	2913	2939	BoundArguments.apply_defaults	apply_defaults(self)	todo		
@@ -124,19 +124,19 @@ Lib/inspect.py	2953	2954	BoundArguments.__getstate__	__getstate__(self)	todo
 Lib/inspect.py	2956	2960	BoundArguments.__repr__	__repr__(self)	todo		
 Lib/inspect.py	2993	3051	Signature.__init__	__init__(self, parameters=None, *, return_annotation=_empty, __validate_parameters__=True)	todo		
 Lib/inspect.py	3054	3061	Signature.from_callable	from_callable(cls, obj, *, follow_wrapped=True, globals=None, locals=None, eval_str=False, annotation_format=Format.VALUE)	todo		
-Lib/inspect.py	3064	3065	Signature.parameters	parameters(self)	todo		
-Lib/inspect.py	3068	3069	Signature.return_annotation	return_annotation(self)	todo		
+Lib/inspect.py	3064	3065	Signature.parameters	parameters(self)	modelled	bytecode-wp-inspect-signature-parameters	
+Lib/inspect.py	3068	3069	Signature.return_annotation	return_annotation(self)	modelled	bytecode-wp-inspect-signature-return-annotation	
 Lib/inspect.py	3071	3084	Signature.replace	replace(self, *, parameters=_void, return_annotation=_void)	todo		candidates:strsearch-replace-str-bytes
 Lib/inspect.py	3088	3095	Signature._hash_basis	_hash_basis(self)	todo		
 Lib/inspect.py	3097	3100	Signature.__hash__	__hash__(self)	todo		
 Lib/inspect.py	3102	3107	Signature.__eq__	__eq__(self, other)	todo		
 Lib/inspect.py	3109	3249	Signature._bind	_bind(self, args, kwargs, *, partial=False)	todo		
-Lib/inspect.py	3251	3256	Signature.bind	bind(self, /, *args, **kwargs)	todo		
+Lib/inspect.py	3251	3256	Signature.bind	bind(self, /, *args, **kwargs)	modelled	bytecode-wp-inspect-signature-bind	
 Lib/inspect.py	3258	3263	Signature.bind_partial	bind_partial(self, /, *args, **kwargs)	todo		
 Lib/inspect.py	3265	3268	Signature.__reduce__	__reduce__(self)	todo		
 Lib/inspect.py	3270	3271	Signature.__setstate__	__setstate__(self, state)	todo		
-Lib/inspect.py	3273	3274	Signature.__repr__	__repr__(self)	todo		
-Lib/inspect.py	3276	3277	Signature.__str__	__str__(self)	todo		
+Lib/inspect.py	3273	3274	Signature.__repr__	__repr__(self)	modelled	bytecode-wp-inspect-signature---repr--	
+Lib/inspect.py	3276	3277	Signature.__str__	__str__(self)	modelled	bytecode-wp-inspect-signature---str--	
 Lib/inspect.py	3279	3337	Signature.format	format(self, *, max_width=None, quote_annotation_strings=True)	todo		candidates:calstat-calendar-formatstring-width
 Lib/inspect.py	3340	3345	signature	signature(obj, *, follow_wrapped=True, globals=None, locals=None, eval_str=False, annotation_format=Format.VALUE)	todo		
 Lib/inspect.py	3370	3426	_get_details_for_cli	_get_details_for_cli(module, nominal_target, resolved_target)	todo		changed-in-3.15: new function

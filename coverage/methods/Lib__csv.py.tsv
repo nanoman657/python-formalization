@@ -2,7 +2,7 @@ file	line	endline	name	signature	status	entry	note
 Lib/csv.py	104	107	Dialect.__init__	__init__(self)	modelled	textlibs-csv-dialect-validate	
 Lib/csv.py	109	114	Dialect._validate	_validate(self)	modelled	textlibs-csv-dialect-validate	
 Lib/csv.py	143	152	DictReader.__init__	__init__(self, f, fieldnames=None, restkey=None, restval=None, dialect='excel', *args, **kwds)	modelled	textlibs-csv-dictreader-init	
-Lib/csv.py	154	155	DictReader.__iter__	__iter__(self)	todo		
+Lib/csv.py	154	155	DictReader.__iter__	__iter__(self)	modelled	bytecode-wp-csv-dictreader---iter--	
 Lib/csv.py	158	165	DictReader.fieldnames	fieldnames(self)	modelled	textlibs-csv-dictreader-header	
 Lib/csv.py	168	169	DictReader.fieldnames	fieldnames(self, value)	modelled	textlibs-csv-dictreader-header	
 Lib/csv.py	171	191	DictReader.__next__	__next__(self)	modelled	textlibs-csv-dictreader-blank,textlibs-csv-dictreader-header,textlibs-csv-dictrow	
