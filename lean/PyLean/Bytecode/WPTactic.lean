@@ -1474,6 +1474,91 @@ private def stepRunLoop (g : MVarId) (lhs rhs : Expr) : TacticM Bool := do
     commit (mkAppN (Lean.mkConst ``runLoop_LOAD_SPECIAL_ok)
       #[P, om, n', s, c, argLit, owner, m, self, rest, rt', hc, hi, hst, hsp])
 
+  | ``Op.END_FOR =>
+    let some n' ← splitFuel fuel 1 | return false
+    let v :: restItems := stkItems | return false
+    let rest := mkConsList valTy restItems (some stkTail)
+    let expectedStk := mkListCons valTy v rest
+    if !(← isDefEq flatStack expectedStk) then return false
+    let hst ← mkEqRefl expectedStk
+    let hi ← mkEqRefl (mkOptionSome (Lean.mkConst ``Instr) (mkInstr opName argLit))
+    commit (mkAppN (Lean.mkConst ``runLoop_END_FOR)
+      #[P, om, n', s, c, argLit, v, rest, hc, hi, hst])
+
+  | ``Op.POP_ITER =>
+    let some n' ← splitFuel fuel 1 | return false
+    let a :: b :: restItems := stkItems | return false
+    let rest := mkConsList valTy restItems (some stkTail)
+    let expectedStk := mkListCons valTy a (mkListCons valTy b rest)
+    if !(← isDefEq flatStack expectedStk) then return false
+    let hst ← mkEqRefl expectedStk
+    let hi ← mkEqRefl (mkOptionSome (Lean.mkConst ``Instr) (mkInstr opName argLit))
+    commit (mkAppN (Lean.mkConst ``runLoop_POP_ITER)
+      #[P, om, n', s, c, argLit, a, b, rest, hc, hi, hst])
+
+  | ``Op.GET_ITER =>
+    let some n' ← splitFuel fuel 1 | return false
+    let o :: restItems := stkItems | return false
+    let rest := mkConsList valTy restItems (some stkTail)
+    let expectedStk := mkListCons valTy o rest
+    if !(← isDefEq flatStack expectedStk) then return false
+    let hst ← mkEqRefl expectedStk
+    let hi ← mkEqRefl (mkOptionSome (Lean.mkConst ``Instr) (mkInstr opName argLit))
+    let insE := mkInstr opName argLit
+    let eGI := mkAppN (Lean.mkConst ``stepEnv) #[P, om, n', insE, pcLit]
+    let iterM ← mkFreshExprMVar valTy
+    let idxM ← mkFreshExprMVar valTy
+    let rtM ← mkFreshExprMVar rtTy
+    let pairList := mkConsList valTy [iterM, idxM]
+    let okTgt ← mkEq (mkApp4 (Lean.mkConst ``getIterStack) eGI c o rt) (mkEOk rtTy listValTy pairList rtM)
+    let some hget ← findHyp okTgt | return false
+    let iter ← instantiateMVars iterM
+    let idx ← instantiateMVars idxM
+    let rt' ← reduceStruct (← instantiateMVars rtM)
+    commit (mkAppN (Lean.mkConst ``runLoop_GET_ITER_ok)
+      #[P, om, n', s, c, argLit, o, iter, idx, rest, rt', hc, hi, hst, hget])
+
+  | ``Op.FOR_ITER =>
+    -- Stops cleanly at loop headers when no `virtualNext` step hypothesis is in context.
+    let some n' ← splitFuel fuel 1 | return false
+    let idx :: iter :: restItems := stkItems | return false
+    let rest := mkConsList valTy restItems (some stkTail)
+    let expectedStk := mkListCons valTy idx (mkListCons valTy iter rest)
+    if !(← isDefEq flatStack expectedStk) then return false
+    let hst ← mkEqRefl expectedStk
+    let hi ← mkEqRefl (mkOptionSome (Lean.mkConst ``Instr) (mkInstr opName argLit))
+    let insE := mkInstr opName argLit
+    let eFI := mkAppN (Lean.mkConst ``stepEnv) #[P, om, n', insE, pcLit]
+    let pairTy := mkApp2 (Lean.mkConst ``Prod [Level.zero, Level.zero]) valTy valTy
+    let optPairTy := mkApp (Lean.mkConst ``Option [Level.zero]) pairTy
+    let vM ← mkFreshExprMVar valTy
+    let idx'M ← mkFreshExprMVar valTy
+    let rtM ← mkFreshExprMVar rtTy
+    let pairE := mkApp4 (Lean.mkConst ``Prod.mk [Level.zero, Level.zero]) valTy valTy vM idx'M
+    let nextTgt ← mkEq (mkApp4 (Lean.mkConst ``virtualNext) eFI iter idx rt)
+      (mkEOk rtTy optPairTy (mkOptionSome pairTy pairE) rtM)
+    if let some hnext ← findHyp nextTgt then
+      let v ← instantiateMVars vM
+      let idx' ← instantiateMVars idx'M
+      let rt' ← reduceStruct (← instantiateMVars rtM)
+      commit (mkAppN (Lean.mkConst ``runLoop_FOR_ITER_next)
+        #[P, om, n', s, c, argLit, idx, iter, v, idx', rest, rt', hc, hi, hst, hnext])
+    else
+      let rtDoneM ← mkFreshExprMVar rtTy
+      let doneTgt ← mkEq (mkApp4 (Lean.mkConst ``virtualNext) eFI iter idx rt)
+        (mkEOk rtTy optPairTy (mkOptionNone pairTy) rtDoneM)
+      let some hdone ← findHyp doneTgt | return false
+      let rt' ← reduceStruct (← instantiateMVars rtDoneM)
+      commit (mkAppN (Lean.mkConst ``runLoop_FOR_ITER_done)
+        #[P, om, n', s, c, argLit, idx, iter, rest, rt', hc, hi, hst, hdone])
+
+  | ``Op.JUMP_BACKWARD =>
+    let some n' ← splitFuel fuel 1 | return false
+    let hi ← mkEqRefl (mkOptionSome (Lean.mkConst ``Instr) (mkInstr opName argLit))
+    let some hpend ← resolvePendingNull rt | return false
+    commit (mkAppN (Lean.mkConst ``runLoop_JUMP_BACKWARD)
+      #[P, om, n', s, c, argLit, hc, hi, hpend])
+
   | ``Op.RAISE_VARARGS =>
     if opArg != 1 then return false
     let some n' ← splitFuel fuel 1 | return false

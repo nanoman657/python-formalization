@@ -6775,3 +6775,4 @@ bytecode-wp-zipimport--get-module-path	proven	Lib/zipimport.py	_get_module_path
 bytecode-wp-zipimport--eq-mtime	proven	Lib/zipimport.py	_eq_mtime
 bytecode-wp-zoneinfo-_zoneinfo-zoneinfo---reduce--	proven	Lib/zoneinfo/_zoneinfo.py	ZoneInfo.__reduce__
 bytecode-wp-zoneinfo-_zoneinfo-zoneinfo--find-tzfile	proven	Lib/zoneinfo/_zoneinfo.py	ZoneInfo._find_tzfile
+bytecode-wp-phase2-ast-unparse-set-precedence	proven	Lib/_ast_unparse.py	Unparser.set_precedence

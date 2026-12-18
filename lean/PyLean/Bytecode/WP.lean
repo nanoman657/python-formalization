@@ -3238,7 +3238,201 @@ theorem runLoop_LOAD_SPECIAL_ok (P : Program) (om : ObjModel) (n : Nat) (s : St)
       bind, EStateM.bind, pure, EStateM.pure, hsp]
   · simp [beginInstr, show instrSize .LOAD_SPECIAL = 1 from by decide]
 
+/-! ## Phase 2: Loops, Iterators & Generators (`GET_ITER`, `FOR_ITER`, `END_FOR`, `POP_ITER`, `JUMP_BACKWARD`, `YIELD_VALUE`) -/
+
+theorem runLoop_GET_ITER_ok (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (o iter idx : Val) (rest : List Val) (rt' : Rt)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .GET_ITER, arg := arg })
+    (hst : s.stack = o :: rest)
+    (hget : (getIterStack (stepEnv P om n { op := .GET_ITER, arg := arg } s.regs.next) c o : RM (List Val)) s.regs.rt =
+      .ok [iter, idx] rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with rt := rt', frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 2 }
+          stack := idx :: iter :: rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hget
+  subst hst
+  show (do _SPECIALIZE_GET_ITER; _GET_ITER _) _ = _
+  simp only [_SPECIALIZE_GET_ITER, bind, EStateM.bind, pure, EStateM.pure]
+  show stk 1 2 _ _ = _
+  refine (stk_ok (outs := [iter, idx])
+    (r := { (beginInstr .GET_ITER { regs := regs, stack := o :: rest }).regs with rt := rt' })
+    (by simp [beginInstr]) ?_ rfl).trans ?_
+  · simp [beginInstr, getCode, hc, liftM, monadLift, MonadLift.monadLift, RM.lift,
+      bind, EStateM.bind, pure, EStateM.pure, hget]
+  · simp [beginInstr, show instrSize .GET_ITER = 2 from by decide]
+
+theorem runLoop_END_FOR (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (v : Val) (rest : List Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .END_FOR, arg := arg })
+    (hst : s.stack = v :: rest) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with next := s.regs.next + 1 }
+          stack := rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst
+  subst hst
+  show stk 1 0 _ _ = _
+  refine (stk_ok (outs := [])
+    (r := (beginInstr .END_FOR { regs := regs, stack := v :: rest }).regs)
+    (by simp [beginInstr]) ?_ rfl).trans ?_
+  · simp [beginInstr, pure, EStateM.pure]
+  · simp [beginInstr, show instrSize .END_FOR = 1 from by decide]
+
+theorem runLoop_POP_ITER (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (a b : Val) (rest : List Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .POP_ITER, arg := arg })
+    (hst : s.stack = a :: b :: rest) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 1 }
+          stack := rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst
+  subst hst
+  show stk 2 0 _ _ = _
+  refine (stk_ok (outs := [])
+    (r := (beginInstr .POP_ITER { regs := regs, stack := a :: b :: rest }).regs)
+    (by simp [beginInstr]) ?_ rfl).trans ?_
+  · simp [beginInstr, pure, EStateM.pure]
+  · simp [beginInstr, show instrSize .POP_ITER = 1 from by decide]
+
+theorem runLoop_FOR_ITER_next (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (idx iter v idx' : Val) (rest : List Val) (rt' : Rt)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .FOR_ITER, arg := arg })
+    (hst : s.stack = idx :: iter :: rest)
+    (hnext : (virtualNext (stepEnv P om n { op := .FOR_ITER, arg := arg } s.regs.next) iter idx : RM (Option (Val × Val))) s.regs.rt =
+      .ok (some (v, idx')) rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with rt := rt', frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 2 }
+          stack := v :: idx' :: iter :: rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hnext
+  subst hst
+  show (do _SPECIALIZE_FOR_ITER; _FOR_ITER _) _ = _
+  simp [_SPECIALIZE_FOR_ITER, _FOR_ITER, peekN, popN, pushAll, beginInstr,
+    show instrSize .FOR_ITER = 2 from by decide,
+    BM.lift, liftM, monadLift, MonadLift.monadLift, RM.lift,
+    bind, EStateM.bind, pure, EStateM.pure, get, MonadState.get, getThe, MonadStateOf.get,
+    set, MonadStateOf.set, EStateM.get, EStateM.set, hnext]
+
+theorem runLoop_FOR_ITER_done (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (idx iter : Val) (rest : List Val) (rt' : Rt)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .FOR_ITER, arg := arg })
+    (hst : s.stack = idx :: iter :: rest)
+    (hdone : (virtualNext (stepEnv P om n { op := .FOR_ITER, arg := arg } s.regs.next) iter idx : RM (Option (Val × Val))) s.regs.rt =
+      .ok none rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with rt := rt', frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 2 + (arg + 1) }
+          stack := idx :: iter :: rest } := by
+  refine runLoop_step_dispatch P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hdone
+  subst hst
+  show (do _SPECIALIZE_FOR_ITER; _FOR_ITER _) _ = _
+  simp [_SPECIALIZE_FOR_ITER, _FOR_ITER, peekN, jumpBy, beginInstr,
+    show instrSize .FOR_ITER = 2 from by decide,
+    BM.lift, liftM, monadLift, MonadLift.monadLift, RM.lift,
+    bind, EStateM.bind, pure, EStateM.pure, throw, throwThe, MonadExcept.throw, MonadExceptOf.throw, EStateM.throw,
+    hdone]
+  omega
+
+theorem runLoop_JUMP_BACKWARD (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .JUMP_BACKWARD, arg := arg })
+    (hpend : s.regs.rt.pendingExc = .null) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 2 - arg }
+          stack := s.stack } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hpend
+  show (do _SPECIALIZE_JUMP_BACKWARD; _CHECK_PERIODIC; JUMP_BACKWARD_NO_INTERRUPT _) _ = _
+  simp [_SPECIALIZE_JUMP_BACKWARD, _CHECK_PERIODIC, checkPeriodics, JUMP_BACKWARD_NO_INTERRUPT,
+    jumpBy, beginInstr, show instrSize .JUMP_BACKWARD = 2 from by decide,
+    BM.lift, liftM, monadLift, MonadLift.monadLift, RM.lift,
+    bind, EStateM.bind, pure, EStateM.pure, hpend]
+  congr 2; omega
+
+/-- Reusable loop-invariant induction principle for `runLoop`:
+if `Inv k s` implies either exit (`k = 0`) or a `stepFuel`-step body transition to `Inv k s'`,
+then `Inv k s` reaches the exit state in `k * stepFuel` steps. -/
+theorem runLoop_for_inv (P : Program) (om : ObjModel) (stepFuel : Nat)
+    (Inv : Nat → St → Prop) (Exit : St → EStateM.Result Err Rt Val)
+    (hBase : ∀ fuel s, Inv 0 s → runLoop P om fuel s = Exit s)
+    (hStep : ∀ k fuel s, Inv (k + 1) s →
+      ∃ s', Inv k s' ∧ runLoop P om (fuel + stepFuel) s = runLoop P om fuel s' ∧ Exit s' = Exit s) :
+    ∀ k fuel s, Inv k s → runLoop P om (fuel + k * stepFuel) s = Exit s := by
+  intro k
+  induction k with
+  | zero =>
+    intro fuel s h0
+    simpa using hBase fuel s h0
+  | succ k ih =>
+    intro fuel s hsucc
+    obtain ⟨s', hInv', hEq, hExit⟩ := hStep k (fuel + k * stepFuel) s hsucc
+    have hmul : fuel + (k + 1) * stepFuel = (fuel + k * stepFuel) + stepFuel := by
+      rw [Nat.add_mul, Nat.one_mul, Nat.add_assoc]
+    rw [hmul, hEq, ih fuel s' hInv', hExit]
+
+/-- Generator suspension WP rule (`YIELD_VALUE`): suspends the current generator frame into heap
+address `gaddr`, restores the caller frame at `ip = 2`, and pushes `retval`. -/
+theorem runLoop_YIELD_VALUE (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (retval : Val) (rest : List Val) (gaddr : Addr) (g : GenObj)
+    (caller : Frame) (prevRest : List Frame) (ev : Val) (excRest : List Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .YIELD_VALUE, arg := arg })
+    (hst : s.stack = retval :: rest)
+    (hown : s.regs.frame.owner = .generator gaddr)
+    (hgen : s.regs.rt.heap[gaddr]? = some (.gen g))
+    (hexc : s.regs.rt.excInfo = ev :: excRest)
+    (hprev : s.regs.prev = caller :: prevRest) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := {
+            rt := { s.regs.rt with
+              heap := s.regs.rt.heap.setIfInBounds gaddr
+                (.gen { g with frameState := 1 + (arg : Int), excValue := ev,
+                               frame := { s.regs.frame with instrPtr := s.regs.next + 1, stack := rest } })
+              excInfo := excRest
+              pyRecursionRemaining := s.regs.rt.pyRecursionRemaining + 1 }
+            frame := caller
+            prev := prevRest
+            next := caller.instrPtr + 2 }
+          stack := retval :: caller.stack } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨⟨rt0, ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8, f9⟩, prev0, next0⟩, stk0⟩
+  simp only [] at hst hown hgen hexc hprev
+  subst hst hprev hown
+  show YIELD_VALUE _ _ = _
+  simp [YIELD_VALUE, popN, beginInstr, frameGen, getFrame, getGen, getObj, popExcState,
+    setObj, leaveRecursivePy, popToPrevious, loadIp, pushAll, BM.lift, RM.lift, liftM, monadLift,
+    MonadLift.monadLift, bind, EStateM.bind, pure, EStateM.pure, get, MonadState.get, getThe,
+    MonadStateOf.get, EStateM.get, set, MonadStateOf.set, EStateM.set,
+    hgen, hexc, show instrSize .YIELD_VALUE = 1 from by decide]
+
 end PyLean.Bytecode.WP
+
 
 
 

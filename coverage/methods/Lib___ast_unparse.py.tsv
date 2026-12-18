@@ -13,7 +13,7 @@ Lib/_ast_unparse.py	133	139	Unparser.delimit	delimit(self, start, end)	todo		wit
 Lib/_ast_unparse.py	141	145	Unparser.delimit_if	delimit_if(self, start, end, condition)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
 Lib/_ast_unparse.py	147	149	Unparser.require_parens	require_parens(self, precedence, node)	modelled	bytecode-wp-_ast_unparse-unparser-require-parens	withdrawn: the model and difftest exist, but no theorem yet depends on this body
 Lib/_ast_unparse.py	151	152	Unparser.get_precedence	get_precedence(self, node)	modelled	bytecode-wp-_ast_unparse-unparser-get-precedence	withdrawn: the model and difftest exist, but no theorem yet depends on this body
-Lib/_ast_unparse.py	154	156	Unparser.set_precedence	set_precedence(self, precedence, *nodes)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
+Lib/_ast_unparse.py	154	156	Unparser.set_precedence	set_precedence(self, precedence, *nodes)	modelled	bytecode-wp-phase2-ast-unparse-set-precedence	withdrawn: the model and difftest exist, but no theorem yet depends on this body
 Lib/_ast_unparse.py	158	172	Unparser.get_raw_docstring	get_raw_docstring(self, node)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
 Lib/_ast_unparse.py	174	177	Unparser.get_type_comment	get_type_comment(self, node)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
 Lib/_ast_unparse.py	179	184	Unparser.traverse	traverse(self, node)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
