@@ -212,7 +212,9 @@ def run_spec_filter(fn: Callable[..., Any], spec_fn: Callable[[Callable[..., Any
             ok = bool(spec_fn(fn))
             truth_ok = ok
             truth_err = None if ok else "spec returned False on real fn"
-        except Exception as e:
+        except KeyboardInterrupt:
+            raise
+        except BaseException as e:
             truth_ok = False
             truth_err = f"{type(e).__name__}: {e}"
         finally:
@@ -234,7 +236,9 @@ def run_spec_filter(fn: Callable[..., Any], spec_fn: Callable[[Callable[..., Any
                     killed_kinds.append(mut.kind)
                 else:
                     survived_kinds.append(mut.kind)
-            except Exception:
+            except KeyboardInterrupt:
+                raise
+            except BaseException:
                 killed += 1
                 killed_kinds.append(mut.kind)
             finally:
