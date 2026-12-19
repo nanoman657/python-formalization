@@ -16,6 +16,7 @@ import importlib
 import importlib.util
 import inspect
 import json
+import os
 import signal
 import sys
 from pathlib import Path
@@ -72,6 +73,26 @@ MODULE_NAME_OVERRIDES = {
     "Modules/selectmodule.c": "select",
     "Modules/timemodule.c": "time",
     "Modules/unicodedata.c": "unicodedata",
+    "Modules/_elementtree.c": "_elementtree",
+    "Modules/_datetimemodule.c": "_datetime",
+    "Modules/_asynciomodule.c": "_asyncio",
+    "Modules/_pickle.c": "_pickle",
+    "Modules/_zoneinfo.c": "_zoneinfo",
+    "Modules/_ssl.c": "_ssl",
+    "Modules/socketmodule.c": "_socket",
+    "Modules/posixmodule.c": "posix",
+    "Modules/_hashopenssl.c": "_hashlib",
+    "Modules/_sre/sre.c": "_sre",
+    "Modules/pyexpat.c": "pyexpat",
+    "Modules/_abc.c": "_abc",
+}
+
+MODULE_DIR_OVERRIDES = {
+    "Modules/_decimal/": "_decimal",
+    "Modules/_ctypes/": "_ctypes",
+    "Modules/_io/": "_io",
+    "Modules/_sqlite/": "_sqlite3",
+    "Modules/_multiprocessing/": "_multiprocessing",
 }
 
 
@@ -128,15 +149,31 @@ def resolve_c_callable(c_file: str, c_fn: str) -> Tuple[Optional[Any], str]:
         mod_name, type_name = OBJECT_TYPE_MAP[c_file]
     elif c_file in MODULE_NAME_OVERRIDES:
         mod_name = MODULE_NAME_OVERRIDES[c_file]
-    elif c_file.startswith("Modules/") and c_file.endswith(".c") and "/" not in c_file[8:]:
-        stem = c_file[8:-2]
-        for cand in (stem, stem.removesuffix("module"), f"_{stem.removesuffix('module')}"):
-            try:
-                importlib.import_module(cand)
-                mod_name = cand
+    elif c_file.startswith("Modules/"):
+        for dpref, mname in MODULE_DIR_OVERRIDES.items():
+            if c_file.startswith(dpref):
+                mod_name = mname
                 break
-            except Exception:
-                continue
+        if mod_name is None and c_file.endswith(".c") and "/" not in c_file[8:]:
+            stem = c_file[8:-2]
+            for cand in (stem, stem.removesuffix("module"), f"_{stem.removesuffix('module')}"):
+                try:
+                    importlib.import_module(cand)
+                    mod_name = cand
+                    break
+                except Exception:
+                    continue
+        if mod_name is None:
+            parts = c_file.split("/")
+            if len(parts) >= 3:
+                dname = parts[1]
+                for cand in (dname, dname.lstrip("_"), f"_{dname.lstrip('_')}"):
+                    try:
+                        importlib.import_module(cand)
+                        mod_name = cand
+                        break
+                    except Exception:
+                        continue
     elif c_file == "Python/bltinmodule.c":
         mod_name = "builtins"
 
@@ -157,11 +194,25 @@ def resolve_c_callable(c_file: str, c_fn: str) -> Tuple[Optional[Any], str]:
     if type_name:
         hints.append(type_name)
         hints.append(f"{mod_name}_{type_name}")
-    for nm in candidate_py_name(c_fn, tuple(hints)):
+    cands = candidate_py_name(c_fn, tuple(hints))
+    for nm in cands:
         if hasattr(target, nm):
             obj = getattr(target, nm)
             if callable(obj):
                 return obj, f"{prefix}.{nm}"
+
+    if type_name is None:
+        for cand_nm in cands:
+            for cls_name, cls_obj in vars(mod).items():
+                if not isinstance(cls_obj, type):
+                    continue
+                for pref in (f"{cls_name}_", f"{cls_name.lower()}_"):
+                    if cand_nm.startswith(pref):
+                        meth = cand_nm[len(pref):]
+                        if meth and hasattr(cls_obj, meth):
+                            obj = getattr(cls_obj, meth)
+                            if callable(obj):
+                                return obj, f"{mod_name}.{cls_name}.{meth}"
     return None, ""
 
 
@@ -260,6 +311,55 @@ def cmd_make_shard(args) -> None:
     print(f"C shard written: {len(meta_items)} rows ({n_res} resolved to live CPython 3.15.2 callables)")
 
 
+def _run_in_fork(fn_thunk: Callable[[], Any], timeout_s: int) -> Tuple[str, str]:
+    r_fd, w_fd = os.pipe()
+    pid = os.fork()
+    if pid == 0:
+        os.close(r_fd)
+        signal.signal(signal.SIGALRM, _alarm)
+        signal.alarm(timeout_s)
+        try:
+            res = bool(fn_thunk())
+            payload = json.dumps({"ok": res, "err": ""}).encode("utf-8")
+        except BaseException as e:
+            payload = json.dumps({"ok": False, "err": f"{type(e).__name__}: {e}"}).encode("utf-8")
+        finally:
+            signal.alarm(0)
+        try:
+            view = memoryview(payload)
+            while view:
+                written = os.write(w_fd, view)
+                view = view[written:]
+        except OSError:
+            pass
+        os.close(w_fd)
+        os._exit(0)
+
+    os.close(w_fd)
+    chunks: List[bytes] = []
+    try:
+        while True:
+            chunk = os.read(r_fd, 4096)
+            if not chunk:
+                break
+            chunks.append(chunk)
+    finally:
+        os.close(r_fd)
+    _, status = os.waitpid(pid, 0)
+    if os.WIFSIGNALED(status):
+        return ("signal", f"signal:{os.WTERMSIG(status)}")
+    raw = b"".join(chunks).decode("utf-8", errors="replace").strip()
+    if not raw:
+        return ("false_or_exc", f"empty_child_exit:{os.waitstatus_to_exitcode(status)}")
+    try:
+        data = json.loads(raw)
+    except Exception as e:
+        return ("false_or_exc", f"bad_child_payload:{e}")
+    if data.get("ok"):
+        return ("ok", "")
+    return ("false_or_exc", str(data.get("err", "")))
+
+
 def cmd_eval_shard(args) -> None:
     repo_root = Path(args.repo_root).resolve()
     ckpt_path = Path(args.checkpoint)
@@ -275,90 +375,70 @@ def cmd_eval_shard(args) -> None:
     proposals = getattr(mod, "PROPOSALS", {})
     skipped = getattr(mod, "SKIPPED", {})
 
-    old_handler = signal.signal(signal.SIGALRM, _alarm)
     counts = collections.Counter()
     skip_reasons = collections.Counter()
     rows_out: List[Dict[str, Any]] = []
 
-    try:
-        for m in metas:
-            rid = m["id"]
-            key = m["key"]
-            if rid in skipped or rid not in proposals or proposals[rid] is None:
-                reason = str(skipped.get(rid, "no_proposal"))
-                counts["skip"] += 1
-                skip_reasons[reason[:60]] += 1
-                rows_out.append({
-                    "id": rid, "key": key, "c_file": m["c_file"], "name": m["name"],
-                    "kind": m["kind"], "py_callable_path": m.get("py_callable_path", ""),
-                    "status": "skip", "reason": reason, "truth_ok": False, "fake_killed": False,
-                })
-                continue
-
-            fn = resolve_from_path(m.get("py_callable_path", ""))
-            if fn is None:
-                counts["resolve_fail"] += 1
-                rows_out.append({
-                    "id": rid, "key": key, "c_file": m["c_file"], "name": m["name"],
-                    "kind": m["kind"], "py_callable_path": m.get("py_callable_path", ""),
-                    "status": "resolve_fail", "truth_ok": False, "fake_killed": False,
-                })
-                continue
-
-            spec_fn = proposals[rid]
-            truth_ok = False
-            truth_err = ""
-            signal.alarm(3)
-            try:
-                ok = bool(spec_fn(fn))
-                truth_ok = ok
-                if not ok:
-                    truth_err = "spec returned False on real C callable"
-            except Exception as e:
-                truth_ok = False
-                truth_err = f"{type(e).__name__}: {e}"
-            finally:
-                signal.alarm(0)
-
-            # Behavioral sanity check: spec must reject trivial dummy stubs (return None / return 0 / identity)
-            fake_killed = False
-            if truth_ok:
-                fakes = [
-                    lambda *a, **kw: None,
-                    lambda *a, **kw: 0,
-                    lambda *a, **kw: "",
-                    lambda *a, **kw: False,
-                    lambda *a, **kw: True,
-                    lambda *a, **kw: (a[0] if a else None),
-                ]
-                killed_cnt = 0
-                for fake in fakes:
-                    signal.alarm(2)
-                    try:
-                        res = bool(spec_fn(fake))
-                        if not res:
-                            killed_cnt += 1
-                    except Exception:
-                        killed_cnt += 1
-                    finally:
-                        signal.alarm(0)
-                fake_killed = killed_cnt == len(fakes)
-
-            if truth_ok:
-                counts["truth_ok"] += 1
-            else:
-                counts["truth_fail"] += 1
-            if truth_ok and fake_killed:
-                counts["strong_c_spec"] += 1
-
+    for m in metas:
+        rid = m["id"]
+        key = m["key"]
+        if rid in skipped or rid not in proposals or proposals[rid] is None:
+            reason = str(skipped.get(rid, "no_proposal"))
+            counts["skip"] += 1
+            skip_reasons[reason[:60]] += 1
             rows_out.append({
                 "id": rid, "key": key, "c_file": m["c_file"], "name": m["name"],
                 "kind": m["kind"], "py_callable_path": m.get("py_callable_path", ""),
-                "status": "strong" if (truth_ok and fake_killed) else ("weak" if truth_ok else "truth_fail"),
-                "truth_ok": truth_ok, "truth_err": truth_err, "fake_killed": fake_killed,
+                "status": "skip", "reason": reason, "truth_ok": False, "fake_killed": False,
             })
-    finally:
-        signal.signal(signal.SIGALRM, old_handler)
+            continue
+
+        fn = resolve_from_path(m.get("py_callable_path", ""))
+        if fn is None:
+            counts["resolve_fail"] += 1
+            rows_out.append({
+                "id": rid, "key": key, "c_file": m["c_file"], "name": m["name"],
+                "kind": m["kind"], "py_callable_path": m.get("py_callable_path", ""),
+                "status": "resolve_fail", "truth_ok": False, "fake_killed": False,
+            })
+            continue
+
+        spec_fn = proposals[rid]
+        kind, detail = _run_in_fork(lambda: spec_fn(fn), timeout_s=3)
+        truth_ok = (kind == "ok")
+        truth_err = "" if truth_ok else (detail or "spec returned False on real C callable")
+
+        # Behavioral sanity check: spec must reject trivial dummy stubs (return None / return 0 / identity)
+        fake_killed = False
+        if truth_ok:
+            fakes = [
+                lambda *a, **kw: None,
+                lambda *a, **kw: 0,
+                lambda *a, **kw: "",
+                lambda *a, **kw: False,
+                lambda *a, **kw: True,
+                lambda *a, **kw: (a[0] if a else None),
+            ]
+            killed_cnt = 0
+            for fake in fakes:
+                f_kind, _ = _run_in_fork(lambda f=fake: spec_fn(f), timeout_s=2)
+                if f_kind != "ok":
+                    killed_cnt += 1
+            fake_killed = killed_cnt == len(fakes)
+
+        if truth_ok:
+            counts["truth_ok"] += 1
+        else:
+            counts["truth_fail"] += 1
+        if truth_ok and fake_killed:
+            counts["strong_c_spec"] += 1
+
+        rows_out.append({
+            "id": rid, "key": key, "c_file": m["c_file"], "name": m["name"],
+            "kind": m["kind"], "py_callable_path": m.get("py_callable_path", ""),
+            "status": "strong" if (truth_ok and fake_killed) else ("weak" if truth_ok else "truth_fail"),
+            "truth_ok": truth_ok, "truth_err": truth_err, "fake_killed": fake_killed,
+        })
 
     summary = {
         "total": len(metas),
