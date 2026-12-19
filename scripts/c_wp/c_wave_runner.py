@@ -46,6 +46,14 @@ OBJECT_TYPE_MAP = {
     "Objects/sliceobject.c": ("builtins", "slice"),
     "Objects/memoryobject.c": ("builtins", "memoryview"),
     "Objects/enumobject.c": ("builtins", "enumerate"),
+    "Objects/typeobject.c": ("builtins", "type"),
+    "Objects/odictobject.c": ("_collections", "OrderedDict"),
+    "Objects/genericaliasobject.c": ("types", "GenericAlias"),
+    "Objects/frameobject.c": ("types", "FrameType"),
+    "Objects/codeobject.c": ("types", "CodeType"),
+    "Objects/funcobject.c": ("types", "FunctionType"),
+    "Objects/moduleobject.c": ("types", "ModuleType"),
+    "Objects/typevarobject.c": ("typing", "TypeVar"),
 }
 
 MODULE_NAME_OVERRIDES = {
@@ -80,11 +88,17 @@ MODULE_NAME_OVERRIDES = {
     "Modules/_zoneinfo.c": "_zoneinfo",
     "Modules/_ssl.c": "_ssl",
     "Modules/socketmodule.c": "_socket",
-    "Modules/posixmodule.c": "posix",
+    "Modules/posixmodule.c": "os",
     "Modules/_hashopenssl.c": "_hashlib",
     "Modules/_sre/sre.c": "_sre",
     "Modules/pyexpat.c": "pyexpat",
     "Modules/_abc.c": "_abc",
+    "Python/sysmodule.c": "sys",
+    "Python/import.c": "_imp",
+    "Python/context.c": "_contextvars",
+    "Modules/faulthandler.c": "faulthandler",
+    "Modules/hmacmodule.c": "_hmac",
+    "Modules/gcmodule.c": "gc",
 }
 
 MODULE_DIR_OVERRIDES = {
@@ -93,6 +107,16 @@ MODULE_DIR_OVERRIDES = {
     "Modules/_io/": "_io",
     "Modules/_sqlite/": "_sqlite3",
     "Modules/_multiprocessing/": "_multiprocessing",
+}
+
+EXTRA_PREFIX_HINTS = {
+    "Python/bltinmodule.c": ("builtin",),
+    "Objects/unicodeobject.c": ("unicode",),
+    "Modules/posixmodule.c": ("os", "posix"),
+    "Modules/socketmodule.c": ("sock", "socket"),
+    "Modules/_sqlite/connection.c": ("pysqlite",),
+    "Modules/_sqlite/cursor.c": ("pysqlite",),
+    "Modules/_sre/sre.c": ("_sre", "sre"),
 }
 
 
@@ -194,12 +218,21 @@ def resolve_c_callable(c_file: str, c_fn: str) -> Tuple[Optional[Any], str]:
     if type_name:
         hints.append(type_name)
         hints.append(f"{mod_name}_{type_name}")
+    hints.extend(EXTRA_PREFIX_HINTS.get(c_file, ()))
     cands = candidate_py_name(c_fn, tuple(hints))
     for nm in cands:
         if hasattr(target, nm):
             obj = getattr(target, nm)
             if callable(obj):
                 return obj, f"{prefix}.{nm}"
+
+    if c_file == "Modules/socketmodule.c" and c_fn.startswith("sock_"):
+        sock_cls = getattr(mod, "socket", None)
+        meth = c_fn[5:].removesuffix("_impl")
+        if isinstance(sock_cls, type) and meth and hasattr(sock_cls, meth):
+            obj = getattr(sock_cls, meth)
+            if callable(obj):
+                return obj, f"{mod_name}.socket.{meth}"
 
     if type_name is None:
         for cand_nm in cands:
@@ -256,7 +289,14 @@ def cmd_make_shard(args) -> None:
         if key in done:
             continue
         kind = c_pipeline.classify_c_fn(r["name"])
-        if kind == "c_api_method" or kind == "type_slot" or r["file"] in OBJECT_TYPE_MAP or r["file"] in MODULE_NAME_OVERRIDES or r["file"] == "Python/bltinmodule.c":
+        if (
+            kind == "c_api_method"
+            or kind == "type_slot"
+            or r["file"] in OBJECT_TYPE_MAP
+            or r["file"] in MODULE_NAME_OVERRIDES
+            or r["file"] == "Python/bltinmodule.c"
+            or r["file"].startswith("Modules/")
+        ):
             obj, py_path = resolve_c_callable(r["file"], r["name"])
             if obj is not None:
                 prioritized.append((0, r, obj, py_path))
@@ -467,6 +507,62 @@ def cmd_eval_shard(args) -> None:
     )
 
 
+def cmd_classify_internals(args) -> None:
+    repo_root = Path(args.repo_root).resolve()
+    ckpt_path = Path(args.checkpoint)
+    if not ckpt_path.is_absolute():
+        ckpt_path = repo_root / ckpt_path
+
+    done = load_checkpoint_keys(ckpt_path)
+    rows = c_pipeline.load_c_todo_rows(repo_root)
+
+    classified: List[Dict[str, Any]] = []
+    remaining_by_kind = collections.Counter()
+    remaining_live = 0
+
+    for r in rows:
+        key = f"{r['file']}::{r['name']}"
+        if key in done:
+            continue
+        kind = c_pipeline.classify_c_fn(r["name"])
+        obj, _ = resolve_c_callable(r["file"], r["name"])
+        if kind == "internal_helper" and obj is None:
+            classified.append({
+                "id": -1,
+                "key": key,
+                "c_file": r["file"],
+                "name": r["name"],
+                "kind": "internal_helper",
+                "py_callable_path": "",
+                "status": "skip",
+                "reason": "non_python_internal_helper",
+                "truth_ok": False,
+                "fake_killed": False,
+            })
+        else:
+            remaining_by_kind[kind] += 1
+            if obj is not None:
+                remaining_live += 1
+
+    added = 0
+    if args.commit_checkpoint:
+        ckpt_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(ckpt_path, "a", encoding="utf-8") as cf:
+            for rec in classified:
+                if rec["key"] in done:
+                    continue
+                done.add(rec["key"])
+                cf.write(json.dumps(rec) + "\n")
+                added += 1
+        print(f"C checkpoint updated: +{added} internal_helper skips -> {ckpt_path}")
+
+    print(
+        f"[classify-internals] classified={len(classified)} committed={added} | "
+        f"remaining={sum(remaining_by_kind.values())} (live_resolvable={remaining_live}) "
+        f"by_kind={dict(remaining_by_kind)}"
+    )
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Resumable C-API blind spec shard runner.")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -486,6 +582,12 @@ def main() -> None:
     p_ev.add_argument("--summary-out", required=True)
     p_ev.add_argument("--commit-checkpoint", action="store_true")
     p_ev.set_defaults(func=cmd_eval_shard)
+
+    p_ci = sub.add_parser("classify-internals")
+    p_ci.add_argument("--repo-root", default="/tmp/bytecode-wp-wt")
+    p_ci.add_argument("--checkpoint", default="coverage/c_pipeline_checkpoint.jsonl")
+    p_ci.add_argument("--commit-checkpoint", action="store_true")
+    p_ci.set_defaults(func=cmd_classify_internals)
 
     args = ap.parse_args()
     args.func(args)

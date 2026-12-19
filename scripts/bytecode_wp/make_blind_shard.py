@@ -21,6 +21,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 import bridge_gen
+import spec_filter
 
 GUI_OR_LOW_YIELD_PREFIXES = (
     "Lib/idlelib/",
@@ -193,6 +194,7 @@ def main() -> None:
     ap.add_argument("--shard-size", type=int, default=60)
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--exclude-files", nargs="*", default=[], help="Optional py_file prefixes to skip")
+    ap.add_argument("--skip-nt0", action="store_true", help="Pre-filter rows with zero non-trivial E37 AST mutants")
     args = ap.parse_args()
 
     repo_root = Path(args.repo_root).resolve()
@@ -209,6 +211,7 @@ def main() -> None:
     target_total = args.num_shards * args.shard_size
     selected_meta: List[Dict] = []
     skipped_unresolvable: List[Dict] = []
+    skipped_nt0: List[Dict] = []
 
     for pf in sorted_files:
         if any(pf.startswith(ex) for ex in args.exclude_files):
@@ -220,6 +223,18 @@ def main() -> None:
             if info["resolve_err"]:
                 skipped_unresolvable.append(info)
                 continue
+            if args.skip_nt0:
+                fn, _ = bridge_gen.resolve_py_fn(f_pf, nm)
+                muts = spec_filter.generate_mutants(fn, max_mutants=16) if fn is not None else []
+                nt_total = sum(1 for m in muts if m.kind != "return_none")
+                if nt_total == 0:
+                    skipped_nt0.append({
+                        "key": info["key"],
+                        "py_file": f_pf,
+                        "name": nm,
+                        "reason": "e37_no_nontrivial_mutants",
+                    })
+                    continue
             selected_meta.append(info)
         if len(selected_meta) >= target_total:
             break
@@ -264,6 +279,12 @@ def main() -> None:
             json.dumps(skipped_unresolvable, indent=2), encoding="utf-8"
         )
         print(f"unresolvable skipped: {len(skipped_unresolvable)} (saved to unresolvable.json)")
+
+    if args.skip_nt0:
+        (out_dir / "pre_filtered_nt0.json").write_text(
+            json.dumps(skipped_nt0, indent=2), encoding="utf-8"
+        )
+        print(f"pre_filtered_nt0 skipped: {len(skipped_nt0)} (saved to pre_filtered_nt0.json)")
 
     print(
         f"Total todo remaining: {sum(len(v) for v in by_file.values())} | "
