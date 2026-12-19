@@ -173,6 +173,7 @@ class SymState:
     val_vars: List[str] = field(default_factory=list)
     bool_vars: List[str] = field(default_factory=list)
     str_vars: List[str] = field(default_factory=list)
+    kw_vars: List[str] = field(default_factory=list)
     hyps: List[Tuple[str, str]] = field(default_factory=list)
     initial_fast_reads: Dict[int, str] = field(default_factory=dict)
     stored_fast_slots: set = field(default_factory=set)
@@ -191,6 +192,7 @@ class SymState:
             val_vars=list(self.val_vars),
             bool_vars=list(self.bool_vars),
             str_vars=list(self.str_vars),
+            kw_vars=list(self.kw_vars),
             hyps=list(self.hyps),
             initial_fast_reads=dict(self.initial_fast_reads),
             stored_fast_slots=set(self.stored_fast_slots),
@@ -223,6 +225,12 @@ class SymState:
         self.str_vars.append(name)
         return name
 
+    def fresh_kw(self, prefix: str = "kw") -> str:
+        self.counter += 1
+        name = f"{prefix}{self.counter}"
+        self.kw_vars.append(name)
+        return name
+
     def read_fast(self, idx: int) -> str:
         if idx in self.fast:
             return self.fast[idx]
@@ -247,6 +255,7 @@ class PathSpec:
     initial_fast_reads: Dict[int, str]
     hyps: List[Tuple[str, str]]
     str_vars: List[str] = field(default_factory=list)
+    kw_vars: List[str] = field(default_factory=list)
 
 
 def _parse_exc_table(co: types.CodeType):
@@ -334,6 +343,7 @@ def explore_paths(
                 initial_fast_reads=st_e.initial_fast_reads,
                 hyps=st_e.hyps,
                 str_vars=st_e.str_vars,
+                kw_vars=st_e.kw_vars,
             ))
 
     while worklist and len(completed) < max_paths:
@@ -1081,17 +1091,34 @@ def explore_paths(
                 self_or_null = st.stack.pop()
                 callable_v = st.stack.pop()
                 args_lean = "[" + ", ".join(args_list) + "]"
+                kw = st.fresh_kw("kw")
+                st.hyps.append((
+                    f"hkw{st.counter}",
+                    f"kwNames ({kwnames}) ({st.rt_expr}) = .ok {kw} ({st.rt_expr})",
+                ))
+                st.hyps.append((
+                    f"hnoMeth{st.counter}",
+                    f"methodParts ({callable_v}) ({st.rt_expr}) = .ok none ({st.rt_expr})",
+                ))
+                st.hyps.append((
+                    f"hnotFn{st.counter}",
+                    f"isFunction ({callable_v}) ({st.rt_expr}) = .ok false ({st.rt_expr})",
+                ))
                 _fork_err(
                     st, st.pc, "hcallkw",
-                    lambda ev, rt_err, _fn=callable_v, _s=self_or_null, _al=args_lean, _kw=kwnames, _rt=st.rt_expr: (
-                        f"∀ ctx, om.callKw ctx ({_fn}) (withSelf ({_s}) {_al}) ({_kw}) ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    lambda ev, rt_err, _fn=callable_v, _s=self_or_null, _al=args_lean, _kw=kw, _rt=st.rt_expr: (
+                        f"∀ ctx, om.call ctx ({_fn}) (withSelf ({_s}) {_al}) {_kw} ({_rt}) = .error (.exc {ev}) {rt_err}"
                     ),
                 )
                 res = st.fresh_val("callkw")
                 rt_new = st.fresh_rt()
                 st.hyps.append((
                     f"hcallkw{st.counter}",
-                    f"∀ ctx, om.callKw ctx ({callable_v}) (withSelf ({self_or_null}) {args_lean}) ({kwnames}) ({st.rt_expr}) = .ok {res} {rt_new}",
+                    f"∀ ctx, om.call ctx ({callable_v}) (withSelf ({self_or_null}) {args_lean}) {kw} ({st.rt_expr}) = .ok {res} {rt_new}",
+                ))
+                st.hyps.append((
+                    f"hpend{st.counter}",
+                    f"{rt_new}.pendingExc = .null",
                 ))
                 st.stack.append(res)
                 st.rt_expr = rt_new
@@ -1107,14 +1134,14 @@ def explore_paths(
                 _fork_err(
                     st, st.pc, "himp",
                     lambda ev, rt_err, _nm=nm, _fl=fromlist, _lv=level, _rt=st.rt_expr: (
-                        f"∀ ctx, om.importName ctx {lean_str(_nm)} ({_fl}) ({_lv}) ({_rt}) = .error (.exc {ev}) {rt_err}"
+                        f"∀ ctx (fr : Frame), om.importName ctx fr {lean_str(_nm)} ({_fl}) ({_lv}) ({_rt}) = .error (.exc {ev}) {rt_err}"
                     ),
                 )
                 mod = st.fresh_val("mod")
                 rt_new = st.fresh_rt()
                 st.hyps.append((
                     f"himp{st.counter}",
-                    f"∀ ctx, om.importName ctx {lean_str(nm)} ({fromlist}) ({level}) ({st.rt_expr}) = .ok {mod} {rt_new}",
+                    f"∀ ctx (fr : Frame), om.importName ctx fr {lean_str(nm)} ({fromlist}) ({level}) ({st.rt_expr}) = .ok {mod} {rt_new}",
                 ))
                 st.stack.append(mod)
                 st.rt_expr = rt_new
@@ -1125,6 +1152,10 @@ def explore_paths(
                     break
                 mod = st.stack[-1]
                 nm = co.co_names[arg] if arg < len(co.co_names) else f"attr_{arg}"
+                st.hyps.append((
+                    f"hnotlazy{st.counter}",
+                    f"(om.isLazyImport ({mod}) : RM Bool) ({st.rt_expr}) = .ok false ({st.rt_expr})",
+                ))
                 _fork_err(
                     st, st.pc, "himpfrom",
                     lambda ev, rt_err, _m=mod, _nm=nm, _rt=st.rt_expr: (
@@ -1367,6 +1398,7 @@ def explore_paths(
                         initial_fast_reads=dict(st.initial_fast_reads),
                         hyps=list(st.hyps),
                         str_vars=list(st.str_vars),
+                        kw_vars=list(st.kw_vars),
                     ))
                 res = st.fresh_val("sent")
                 st.stack.append(res)
@@ -1522,6 +1554,7 @@ def explore_paths(
                     initial_fast_reads=st.initial_fast_reads,
                     hyps=st.hyps,
                     str_vars=st.str_vars,
+                    kw_vars=st.kw_vars,
                 ))
                 break
             elif op_name == "RETURN_VALUE":
@@ -1540,6 +1573,7 @@ def explore_paths(
                     initial_fast_reads=st.initial_fast_reads,
                     hyps=st.hyps,
                     str_vars=st.str_vars,
+                    kw_vars=st.kw_vars,
                 ))
                 break
             elif op_name == "RAISE_VARARGS" and arg in (0, 1, 2):
@@ -1576,6 +1610,7 @@ def explore_paths(
                         initial_fast_reads=st.initial_fast_reads,
                         hyps=st.hyps,
                         str_vars=st.str_vars,
+                        kw_vars=st.kw_vars,
                     ))
                     break
             else:
@@ -1600,6 +1635,8 @@ def render_path_prop(
         binders.append(f"({' '.join(p.bool_vars)} : Bool)")
     if p.str_vars:
         binders.append(f"({' '.join(p.str_vars)} : String)")
+    if p.kw_vars:
+        binders.append(f"({' '.join(p.kw_vars)} : List String)")
 
     code_app = code_def + "".join(f" {hp}" for hp in heap_params)
     hyps = [
