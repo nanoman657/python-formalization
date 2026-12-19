@@ -29,7 +29,7 @@ PURE_OPS = {
     "POP_TOP", "COPY", "SWAP",
     "IS_OP", "UNARY_NOT",
     "BUILD_TUPLE", "BUILD_LIST", "BUILD_SLICE", "BUILD_STRING",
-    "JUMP_FORWARD", "JUMP_BACKWARD",
+    "JUMP_FORWARD", "JUMP_BACKWARD", "JUMP_BACKWARD_NO_INTERRUPT",
     "POP_JUMP_IF_FALSE", "POP_JUMP_IF_TRUE",
     "POP_JUMP_IF_NONE", "POP_JUMP_IF_NOT_NONE",
     "END_FOR", "POP_ITER",
@@ -42,8 +42,9 @@ EFFECT_OPS = {
     "BINARY_OP", "BINARY_SLICE", "COMPARE_OP", "CONTAINS_OP", "STORE_SUBSCR",
     "TO_BOOL", "UNARY_NEGATIVE", "UNARY_INVERT",
     "CONVERT_VALUE", "FORMAT_SIMPLE",
-    "CALL", "CALL_KW",
-    "UNPACK_SEQUENCE", "BUILD_MAP", "BUILD_SET",
+    "CALL", "CALL_KW", "CALL_FUNCTION_EX",
+    "UNPACK_SEQUENCE", "BUILD_MAP", "BUILD_SET", "DICT_MERGE",
+    "MAKE_FUNCTION", "SET_FUNCTION_ATTRIBUTE",
     "GET_ITER", "FOR_ITER", "CHECK_EXC_MATCH",
     "IMPORT_NAME", "IMPORT_FROM",
     "RAISE_VARARGS",
@@ -124,7 +125,12 @@ def classify_hollow_shape(instrs: dict) -> Optional[str]:
     return None
 
 
-def is_phase1_eligible(co: types.CodeType, op_by_num: dict) -> Tuple[bool, str]:
+def is_phase1_eligible(
+    co: types.CodeType,
+    op_by_num: dict,
+    *,
+    has_external_spec: bool = False,
+) -> Tuple[bool, str]:
     """Check whether `co` is eligible for Phase 1 zero-token WP generation."""
     if co.co_cellvars or co.co_freevars:
         return False, "has cellvars/freevars"
@@ -139,9 +145,10 @@ def is_phase1_eligible(co: types.CodeType, op_by_num: dict) -> Tuple[bool, str]:
             return False, f"RAISE_VARARGS arg={arg}"
         if op_name == "BUILD_SLICE" and arg not in (2, 3):
             return False, f"BUILD_SLICE arg={arg}"
-    hollow = classify_hollow_shape(instrs)
-    if hollow is not None:
-        return False, hollow
+    if not has_external_spec:
+        hollow = classify_hollow_shape(instrs)
+        if hollow is not None:
+            return False, hollow
     return True, "ok"
 
 
@@ -852,6 +859,69 @@ def explore_paths(
                 del st.stack[len(st.stack) - 2 * arg:]
                 res = st.fresh_val("mp")
                 rt_new = st.fresh_rt()
+                st.stack.append(res)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "DICT_MERGE":
+                if len(st.stack) < arg + 2:
+                    break
+                mapping = st.stack.pop()
+                target_d = st.stack[-arg - 1]
+                _fork_err(
+                    st, st.pc, "hdmerge",
+                    lambda ev, rt_err, _d=target_d, _m=mapping, _rt=st.rt_expr: (
+                        f"∀ ctx, om.dictUpdate ctx ({_d}) ({_m}) ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
+                rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hdmerge{st.counter}",
+                    f"∀ ctx, om.dictUpdate ctx ({target_d}) ({mapping}) ({st.rt_expr}) = .ok () {rt_new}",
+                ))
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "MAKE_FUNCTION":
+                if not st.stack:
+                    break
+                code_v = st.stack.pop()
+                fn_v = st.fresh_val("fn")
+                rt_new = st.fresh_rt()
+                st.stack.append(fn_v)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "SET_FUNCTION_ATTRIBUTE":
+                if len(st.stack) < 2:
+                    break
+                fn_v = st.stack.pop()
+                _attr_v = st.stack.pop()
+                rt_new = st.fresh_rt()
+                st.stack.append(fn_v)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "CALL_FUNCTION_EX":
+                need = 3 + (1 if (arg & 1) else 0)
+                if len(st.stack) < need:
+                    break
+                kw_v = st.stack.pop() if (arg & 1) else ".null"
+                args_v = st.stack.pop()
+                self_or_null = st.stack.pop()
+                callable_v = st.stack.pop()
+                _fork_err(
+                    st, st.pc, "hcallex",
+                    lambda ev, rt_err, _fn=callable_v, _s=self_or_null, _a=args_v, _k=kw_v, _rt=st.rt_expr: (
+                        f"∀ ctx, om.callEx ctx ({_fn}) ({_s}) ({_a}) ({_k}) ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
+                res = st.fresh_val("callex")
+                rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hcallex{st.counter}",
+                    f"∀ ctx, om.callEx ctx ({callable_v}) ({self_or_null}) ({args_v}) ({kw_v}) ({st.rt_expr}) = .ok {res} {rt_new}",
+                ))
                 st.stack.append(res)
                 st.rt_expr = rt_new
                 st.steps += 1
