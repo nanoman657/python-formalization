@@ -1,6 +1,6 @@
 # Experiments
 
-Runs E01 to E20 were done; E21 to E27 are proposed and have not been run. Setups: "Model" is Haiku 5.5 (`claude-haiku-5-5`) unless stated; effort was set to max for subagents but the transcripts do not record it, so that is the setting requested, not one read back.
+Runs E01 to E20 and E28 to E34 were done; E21 to E27 and E35 to E40 are proposed and have not been run. Setups: "Model" is Haiku 5.5 (`claude-haiku-5-5`) unless stated; effort was set to max for subagents but the transcripts do not record it, so that is the setting requested, not one read back.
 
 ## E01: Round 1, getopt from scratch
 **Verifies**: C01
@@ -224,7 +224,7 @@ Runs E01 to E20 were done; E21 to E27 are proposed and have not been run. Setups
 **Dependencies**: E16, E17, E20
 
 ## E20: Todo rows by area
-**Verifies**: C16
+**Verifies**: C16, C32
 **Evidence**: evidence/results/N37-scope.md
 **Run**: tsv recount at commit ba37d6cf
 **Setup**: Dataset: `coverage/methods`. System: Python 3.
@@ -315,3 +315,167 @@ Runs E01 to E20 were done; E21 to E27 are proposed and have not been run. Setups
 **Expected outcome**: 5/5 within twice the tokens.
 **Baselines**: E21
 **Dependencies**: E21
+
+## E28: Static review of the Phase 1 to 3 bytecode WP rows
+**Verifies**: C25
+**Evidence**: evidence/results/N48-bytecode-wp-static.md
+**Run**: read-only inspection of tooling/bytecode-wp at 617af9ff
+**Setup**: Dataset: 2,002 generated entries over 1,971 code objects. System: git, grep and a classification script; nothing built.
+**Procedure**:
+1. Count entries, code objects, certified paths and statement text.
+2. Count branch, loop and handler opcodes over the code objects.
+3. Classify each specification by shape.
+**Metrics**: entries, opcode counts, share by shape.
+**Expected outcome**: none stated beforehand.
+**Baselines**: none
+**Dependencies**: none
+
+## E29: Strict review of 40 sampled generated rows
+**Verifies**: C24, C25
+**Evidence**: evidence/results/N49-sample40-review.md
+**Run**: reading review, one reviewer, seed 20261218
+**Setup**: Dataset: 40 of the 2,002 entries, thirds by specification size. System: coverage/REVIEW_PROMPT.md plus the AGENTS.md rules; no Lean or Python run.
+**Procedure**:
+1. Read each Python source and generated specification.
+2. Answer MIRROR, PROPERTY and SETTLED strictly.
+3. Record a reason for each verdict.
+**Metrics**: faithful and hollow counts, composition by shape, upper bound on the faithful share.
+**Expected outcome**: none stated beforehand.
+**Baselines**: the project's earlier review of functools.py (21% held up).
+**Dependencies**: E28
+
+## E30: Review of the owner's update that removed the generated rows
+**Verifies**: C24, C26
+**Evidence**: evidence/results/N50-owner-update.md
+**Run**: read-only diff and AST check of 6426b097
+**Setup**: Dataset: the branch tip and the coverage tsv files. System: git, the 3.15 parser; nothing built.
+**Procedure**:
+1. Diff the registry and coverage files against 21f13fe6 and 617af9ff.
+2. Parse each new trivial exclusion and check the shape.
+3. Read the new gate functions.
+**Metrics**: status changes, exclusions that are a single attribute return, gates added.
+**Expected outcome**: none stated beforehand.
+**Baselines**: 617af9ff
+**Dependencies**: E29
+
+## E31: Generator gates over the encodings todo rows
+**Verifies**: C26
+**Evidence**: evidence/results/N51-gates-encodings.md
+**Run**: src/execution/encodings_gate_census.py against 6426b097
+**Setup**: Dataset: 203 todo rows in Lib/encodings. System: the 3.15 interpreter with -I; read-only.
+**Procedure**:
+1. Find each row's code object by name.
+2. Apply eligibility, path exploration (one path, 50 steps) and review validation in order.
+3. Tally the first reason each row fails.
+**Metrics**: rows by failure reason; rows passing every gate.
+**Expected outcome**: none stated beforehand.
+**Baselines**: none
+**Dependencies**: E30
+
+## E32: Encodings session 1
+**Verifies**: C27, C28
+**Evidence**: evidence/results/N47-encodings-session1.md
+**Run**: one cloud session, branch agent/encodings-haiku, finished 2026-12-18
+**Setup**: Model: Haiku 5.5, default effort. Dataset: Lib/encodings. System: cloud environment with CPython 3.15.2 built; hourly keep-alive trigger.
+**Procedure**:
+1. Brief the session to formalize Lib/encodings and keep itself active.
+2. Read the pushed branch and its coverage, proof terms and report.
+3. Read the session cost.
+**Metrics**: rows credited, proof terms, cost, idle cost.
+**Expected outcome**: none stated beforehand.
+**Baselines**: none
+**Dependencies**: none
+
+## E33: Encodings session 2, interrupted
+**Verifies**: C29, C30
+**Evidence**: evidence/results/N52-encodings-session2.md
+**Run**: one cloud session, branch agent/encodings-haiku-2, 2026-12-18
+**Setup**: Model: Haiku 5.5, default effort. Dataset: 203 todo rows in Lib/encodings. System: cloud environment as in E32, no keep-alive trigger; measurement pre-registered in evidence/logs/encodings_notes.md.
+**Procedure**:
+1. Brief the session with the tooling optional and hand-modelling as the fallback.
+2. Poll its context size and last steps.
+3. Stop it on the owner's instruction and read the usage.
+**Metrics**: units, list cost, rows credited, commits.
+**Expected outcome**: cost per row below the roadmap line once rows are credited.
+**Baselines**: reference lines in the notes ($1.16, $0.17, $0.0116 per row).
+**Dependencies**: E32
+
+## E34: Duration estimates for encodings and all of CPython
+**Verifies**: C33
+**Evidence**: evidence/results/N46-duration-estimates.md
+**Run**: derivation, 2026-12-18
+**Setup**: Dataset: todo counts by area and a per-row time guess. System: arithmetic only.
+**Procedure**:
+1. Cost each row class in minutes.
+2. Sum with 10% overhead for low, central and high cases.
+3. Scale for parallel sessions with a 1.2x factor.
+**Metrics**: hours and days per case.
+**Expected outcome**: not applicable
+**Baselines**: none
+**Dependencies**: E20
+
+## E35: Review of a sample of the charmap rows
+**Verifies**: C27
+**Evidence**: pending
+**Run**: pending
+**Setup**: Dataset: 40 of the 350 charmap rows. System: coverage/REVIEW_PROMPT.md, by reading.
+**Procedure**: read the template specification once, then each sampled row's source and statement; apply the three tests strictly.
+**Metrics**: faithful and hollow counts; whether the template specification passes the property test.
+**Expected outcome**: unknown; the template could pass or fail as a whole.
+**Baselines**: E29
+**Dependencies**: E29
+
+## E36: Gate census over all Lib todo rows
+**Verifies**: C26, C32
+**Evidence**: pending
+**Run**: pending
+**Setup**: Dataset: the 14,067 Lib todo rows. System: the generator's own functions at a stated commit; read-only, no model calls, no builds.
+**Procedure**: run src/execution/encodings_gate_census.py generalized over all packages; additionally cluster the rows by body shape and by name pattern to count reusable specification families.
+**Metrics**: rows passing each gate; rows failing by reason; largest families.
+**Expected outcome**: unknown.
+**Baselines**: E31
+**Dependencies**: E31
+
+## E37: Specification filter prototype
+**Verifies**: C31
+**Evidence**: pending
+**Run**: pending
+**Setup**: Dataset: 20 functions with hand-written executable specifications, ten known good and ten known hollow. System: the 3.15 interpreter, AST mutators; no Lean.
+**Procedure**: check each specification on edge-heavy random inputs against the real interpreter; then against AST mutants of the function; count survivors.
+**Metrics**: good specifications kept; hollow specifications rejected; mutants killed.
+**Expected outcome**: keeps at least 8 of 10 good and rejects at least 8 of 10 hollow.
+**Baselines**: E29 verdicts
+**Dependencies**: E29
+
+## E38: Specification proposal yield from a small context
+**Verifies**: C31
+**Evidence**: pending
+**Run**: pending
+**Setup**: Model: Haiku 5.5, one call per row with the docstring, signature and tests only. Dataset: 40 Lib todo rows. System: the filter from E37.
+**Procedure**: one proposal per row; run the filter; for survivors, try the engine's proof discharge with no model help.
+**Metrics**: cost units per row; share surviving the filter; share discharged mechanically.
+**Expected outcome**: at least 20% survive both stages.
+**Baselines**: $0.0116 per row
+**Dependencies**: E37
+
+## E39: Hours per row from a run that credits rows
+**Verifies**: C33
+**Evidence**: pending
+**Run**: pending
+**Setup**: Dataset: ten Lib rows that pass the gates and have a filtered specification. System: the full pipeline plus review.
+**Procedure**: time each row from start to a review verdict.
+**Metrics**: minutes per row; review pass rate.
+**Expected outcome**: between 6 and 24 minutes per row.
+**Baselines**: the 12 minute guess
+**Dependencies**: E38
+
+## E40: First steps of the encodings-2 transcript
+**Verifies**: C30
+**Evidence**: pending
+**Run**: pending
+**Setup**: Dataset: the session's event log. System: read-only.
+**Procedure**: read the first fifty events; note whether the extractor or generator was run and what the session said about the fallback.
+**Metrics**: whether the pipeline was tried before hand-modelling.
+**Expected outcome**: it did not run the pipeline, or ran it once and fell back.
+**Baselines**: none
+**Dependencies**: none

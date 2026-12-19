@@ -33,3 +33,16 @@ Cloud sessions (rounds 7a, 7b, 7c) are identified by session and environment ids
 ## Verbatim notes
 
 `evidence/logs/bench_notes.md` is a verbatim copy of the running notes `bench/NOTES.md` as of 2026-12-17, 150 lines, with cloud session and environment ids and one session uuid redacted. Claims cite it as `bench_notes.md:LINE`. Earlier rounds 1 to 3 are written up in `scripts/bench/README.md` on this branch.
+
+## Encodings sessions and the bytecode WP review (2026-12-18 to 2026-12-19)
+
+Cloud session and trigger ids are not recorded here because this repository is public; `encodings_notes.md` has them as <redacted>.
+
+| what | where it was | in git? |
+|---|---|---|
+| encodings session 1 | branch agent/encodings-haiku, tip c884d667, based on 24c5512c; obsolete, not merged | yes, on that branch |
+| encodings session 2 | branch agent/encodings-haiku-2; nothing was pushed | no |
+| owner's bytecode WP work | branch tooling/bytecode-wp: 24c5512c, 21f13fe6, 999ca7ee, 5a723227, bd23b1d2, 617af9ff, 591d5a78, 6426b097 | yes, on that branch |
+| review population, sample and source dump | scratchpad `rev/pop.json` (3.4 MB), `sample40.json`, `dump.txt`; only the verdicts are filed (`phase1_sample40_verdicts.tsv`) | no |
+| session usage records | read from the platform's session record at the time; not retained | no |
+| measurement notes | `evidence/logs/encodings_notes.md` | yes |

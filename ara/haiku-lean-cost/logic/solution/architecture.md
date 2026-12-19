@@ -32,3 +32,17 @@ A conversation grows its context every turn and re-reads it at 0.1 u per token; 
 ## Risks the model does not price
 
 Rows that need many attempts or long reasoning (a per-row token budget with a circuit breaker caps these but loses the row), quality drift from a smaller prefix, gate false positives, and the review that coverage rules still require.
+
+## Update, 2026-12-19: parts of this pipeline now exist on another branch
+
+The table above describes the pipeline as proposed. After it was written, the owner's branch tooling/bytecode-wp gained a bytecode extractor, a WP generator, gates and a loop driver (not on this branch), which overlap the "Mirror transpiler" and "Gates" rows. What they produce is the mirror layer (concept: Mirror layer), not a property. Two changes follow from the encodings work and the review of the generated rows (claims C24 to C31):
+
+| Component | Change | Claims |
+|---|---|---|
+| Specification source | New: an external specification per row or per family, reused where a family exists, otherwise proposed by a small-context model from docstrings, tests and invariants | C27, C31 |
+| Specification filter | New: executable predicate checked against the real interpreter and against mutants before any proof | C31 |
+| Credit gate | Split from generation: a row is credited only with a filtered specification and a proof | C31 |
+| Proof discharge | The engine and domain bridges discharge proofs; the model does not step the VM | C26, C31 |
+| Reach | Lib rows only, about three fifths of the todo rows; the C side is a plan | C32 |
+
+Nothing in this table has been run end to end.

@@ -48,3 +48,25 @@
 **Bounds**: every percentage must name the base it applies to.
 **Code ref**: Not specified in paper
 **Source**: evidence/results/N30-plans-and-time.md
+
+## H08: Do not offer a manual fallback in the brief of a pipeline run
+**Rationale**: a fallback that does the pipeline's work is the path taken whenever the pipeline credits nothing; the encodings-2 session wrote Lean by hand for half an hour (C29, C30).
+**Sensitivity**: high
+**Bounds**: one session; the early steps were not read.
+**Code ref**: Not specified in paper
+**Source**: evidence/results/N52-encodings-session2.md
+
+## H09: Separate generating the mirror from crediting a row
+**Rationale**: gates that reject hollow shapes at generation also remove the mirror layer a specification would be built on; the credit decision belongs after the external specification and its filter (C31).
+**Sensitivity**: medium
+**Bounds**: proposed, not built.
+**Code ref**: Not specified in paper
+**Source**: evidence/results/N51-gates-encodings.md
+
+## H10: Remove a keep-alive trigger when the work ends
+**Rationale**: an hourly wake-up cost about $0.25 of $0.67 after the work was done, and the session could not delete it under the classifier (C28).
+**Sensitivity**: low
+**Bounds**: one session; the owner can approve a deletion that the session cannot make.
+**Code ref**: Not specified in paper
+**Source**: evidence/results/N47-encodings-session1.md
+

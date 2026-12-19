@@ -55,3 +55,17 @@
 **What it does / contains**: task text, rules, helper-script description and report format.
 **How to use / run**: read; cloud edits for 7a and 7c are the difference from round 6.
 **Claims supported**: C05, C07
+
+## Gate census for Lib/encodings
+**File(s) in repo**: src/execution/encodings_gate_census.py
+**Nature**: transcribed read-only script; the scratch path to the checkout of tooling/bytecode-wp is a placeholder
+**What it does / contains**: for each todo row of Lib/encodings, finds its code object and applies the generator's eligibility, path and review-validation functions in order, printing the tally by failure reason.
+**How to use / run**: `/opt/py315/bin/python3 -I src/execution/encodings_gate_census.py` after setting WT to a checkout of tooling/bytecode-wp at 6426b097.
+**Claims supported**: C26
+
+## Phase 1 sample verdicts
+**File(s) in repo**: evidence/logs/phase1_sample40_verdicts.tsv
+**Nature**: data, tab-separated: file, line, name, verdict, mirror, property, settled, reason
+**What it does / contains**: the 40 strict verdicts of the sample review.
+**How to use / run**: read; the sample was drawn with seed 20261218 in thirds by specification size.
+**Claims supported**: C24

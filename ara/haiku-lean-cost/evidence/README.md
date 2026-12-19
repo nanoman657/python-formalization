@@ -47,3 +47,19 @@ This artifact was compiled from session notes and run transcripts, not from a pa
 | Raw subagent transcripts | Large, contain full tool output, not stored in git |
 | Fetched plan-index CSVs | Third-party data; cite the page instead |
 | Third-party price pages for open-weight models and Neon | URLs were not retained; values marked `[pending: source not retained]` |
+
+## Added 2026-12-19 (encodings sessions and the bytecode WP review)
+
+| File | Source | Claims | Description |
+|---|---|---|---|
+| results/N46-duration-estimates.md | derivation | C33 | Time for the encodings rows and for all of CPython |
+| results/N47-encodings-session1.md | branch agent/encodings-haiku, session record | C27, C28 | Encodings session 1: 350 template rows, cost, idle wake-ups |
+| results/N48-bytecode-wp-static.md | tooling/bytecode-wp at 617af9ff | C25 | Static counts and shapes of the Phase 1 to 3 rows |
+| results/N49-sample40-review.md | the 40-row sample | C24, C25 | Strict review: none faithful |
+| results/N50-owner-update.md | tooling/bytecode-wp at 6426b097 | C24, C26 | The update that removed the generated rows |
+| results/N51-gates-encodings.md | src/execution/encodings_gate_census.py | C26 | Gates over the encodings todo rows: none pass |
+| results/N52-encodings-session2.md | session usage record | C29, C30 | Encodings session 2: interrupted, no rows |
+| logs/encodings_notes.md | bench/encodings2_usage.md | C26, C29, C30, C31, C32 | Verbatim measurement notes and the design thesis, ids redacted |
+| logs/phase1_sample40_verdicts.tsv | the 40-row review | C24 | Per-row verdicts |
+
+Not filed: the full population and sample files (derivable from the branch), the source dump of the sampled rows, and the non-instructive findings note written for the owner (it was not saved to a file).

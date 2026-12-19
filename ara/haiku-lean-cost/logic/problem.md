@@ -37,6 +37,16 @@
 **Evidence**: evidence/results/N31-reuse.md
 **Implication**: orchestrated reuse is not a large lever; pattern-level templates might be, but were not measured.
 
+### O8: Rows generated from bytecode were all hollow in a strict sample
+**Statement**: In a strict reading review of 40 sampled Phase 1 rows, none passed the property test; about three quarters of the generated rows are shapes whose only possible statement is the body.
+**Evidence**: evidence/results/N49-sample40-review.md, evidence/results/N48-bytecode-wp-static.md
+**Implication**: coverage that counts rows passing review needs a specification from outside the body; the generator can supply the mirror and the proof, not the property.
+
+### O9: A manual fallback in a brief becomes the main path
+**Statement**: A session told to use the tooling where it yields a passing row and otherwise to model by hand hand-wrote Lean for half an hour, because the tooling credited nothing on those rows.
+**Evidence**: evidence/results/N52-encodings-session2.md, evidence/results/N51-gates-encodings.md
+**Implication**: for a pipeline run, the brief should not offer a fallback that does the pipeline's work.
+
 ## Gaps
 
 ### G1: No measured cost for a whole row
@@ -68,6 +78,18 @@
 **Caused by**: no pricing page for batch was read.
 **Existing attempts**: none.
 **Why they fail**: n/a.
+
+### G6: No specification source has been run through the pipeline
+**Statement**: Specifications proposed from docstrings and tests, the filter that tests them against the interpreter and against mutants, and the mechanical proof discharge have not been tried together on any row.
+**Caused by**: the generator produces mirrors only, and its callee models cover one module.
+**Existing attempts**: the charmap template, whose own review is open (C27).
+**Why they fail**: the template does not generalize beyond templated packages, and the engine lacks loop, exception and callee support (C26).
+
+### G7: The per-row time and the Lib-wide reach of the gates are untested
+**Statement**: The 12-minute row time has no measurement behind it, and the gates were run only on one package.
+**Caused by**: no run has credited rows through the full standard, and no census covered the other packages.
+**Existing attempts**: the duration estimates (N46).
+**Why they fail**: they rest on a reconstructed figure.
 
 ## Key Insight
 **Insight**: The cost of a Lean proof agent is mostly (turns x context) x reasoning, so cheap formalization needs fewer turns, a smaller context per turn, and fewer rows reaching the model at all, not a faster proof-state query.

@@ -11,3 +11,5 @@ These are the constraints under which the savings stack (claims C17 to C23) was 
 7. **Cost accounting is in cost units** (input 1x, cache write 1.25x, cache read 0.1x, output 5x) from per-message usage, never from the harness's `subagent_tokens`, which is a context size (C02).
 8. **One-off harness build cost counts against the target.** The stack subtracts $0.5k to $2.0k for it.
 9. **Cloud runs need an enforced route and a built tree**: deny rules plus Accept-edits mode for rule-only enforcement (C05), and a synchronous session-start hook to finish the build (C06).
+10. **Pipeline-first.** From 2026-12-18 a script converts bytecode to Lean before any model call; the model only reviews or checks progress, and from 2026-12-19 may also propose specifications from a small context. It does not write models or proofs, and rows the pipeline rejects stay todo unless the owner says otherwise. This applies to later work, not to the benchmark rounds above.
+

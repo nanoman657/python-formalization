@@ -89,3 +89,34 @@
 **Definition**: The product of lever fractions applied to the baseline components in `src/execution/stack_model.py`, plus a one-off harness build cost.
 **Boundary conditions**: lever values are estimates; no failure or escalation term.
 **Related concepts**: All-in baseline
+
+## Mirror layer
+**Notation**: none
+**Definition**: The Lean model of a function's body, generated from its bytecode, with the paths it can take. It says what the code does and nothing about what it should do, so by itself it satisfies the review prompt's MIRROR test and fails its PROPERTY test.
+**Boundary conditions**: only as good as the Lean evaluator's fidelity to CPython (not checked here); callees are abstract unless a domain bridge supplies them; failure paths must be present for it to count as the body.
+**Related concepts**: Credit gate, Spec family
+
+## Credit gate
+**Notation**: none
+**Definition**: The test a row must pass to count as modelled: an external specification that is true on the real interpreter, fails on mutants of the function, and has a proof. It is separate from the generation gate, which only asks whether a sound mirror layer can be produced.
+**Boundary conditions**: the proposed form (claim C31) has not been built; today's gates conflate the two, rejecting hollow shapes at generation.
+**Related concepts**: Mirror layer, Spec filter
+
+## Spec family
+**Notation**: none
+**Definition**: A set of functions that share one external specification, such as the charmap codecs, so the specification is written and reviewed once.
+**Boundary conditions**: corpus-wide only 6% of function bodies are identical, so families are the exception outside templated packages; whether the shared specification passes review is itself open (C27).
+**Related concepts**: Mirror layer
+
+## Pipeline-first run
+**Notation**: none
+**Definition**: A run in which a script converts bytecode to Lean before any model is involved, the model only reviews or checks progress periodically so the machine keeps running, and rows the pipeline rejects stay todo. Adopted on the owner's instruction on 2026-12-18 and amended on 2026-12-19 so that the model may also propose specifications from a small context.
+**Boundary conditions**: with the generator's gates as they stand it credits no encodings row (C26); it reaches only the Lib rows (C32).
+**Related concepts**: Credit gate
+
+## Spec filter
+**Notation**: none
+**Definition**: A CPU-only check run before any proof: the specification, written as an executable predicate, must hold on the real 3.15.2 interpreter over edge-heavy random inputs and must fail on AST or bytecode mutants of the function. It mechanises the playbook's "what wrong function would also satisfy it" test.
+**Boundary conditions**: proposed, not built (E37); mutants that are equivalent to the original can make a good specification look hollow.
+**Related concepts**: Credit gate
+

@@ -384,3 +384,136 @@ tree:
                 source_refs: ["experiments E24"]
                 title: "What do model, difftest, proof and rework cost for one row end to end?"
                 description: "Proposed, not run (E24); replaces the 20/20/20/40 guess."
+  - id: N62
+    type: question
+    support_level: explicit
+    source_refs: ["evidence/results/N46-duration-estimates.md"]
+    title: "How long would the remaining Lib/encodings rows take on one session, and all of CPython?"
+    description: "After the cost stack of N38, the owner asked for the time to finish the encodings directory on the session hardware, then for the same approach applied to every package."
+    children:
+      - id: N46
+        type: experiment
+        support_level: inferred
+        source_refs: ["evidence/results/N46-duration-estimates.md"]
+        title: "Duration estimates from per-row time guesses"
+        description: "Todo counts by area times a per-row time, low, central and high, with a parallel factor."
+        result: "Encodings about 30 hours (12 to 80); all of CPython 166 days serial (100 to 291), about 10 days with 20 sessions. The 12-minute row time was reconstructed and its derivation was not fully retained."
+        evidence: [C33]
+        also_depends_on: [N37, N39]
+      - id: N47
+        type: experiment
+        support_level: explicit
+        source_refs: ["evidence/results/N47-encodings-session1.md"]
+        title: "Encodings session 1: a Haiku session on Lib/encodings"
+        description: "One cloud session on branch agent/encodings-haiku with an hourly keep-alive trigger."
+        result: "Credited 350 charmap rows, all with one identical proof term and abstract callees, no difftests; total $0.67 of which about $0.25 was 8 idle wake-ups; the owner's own script had credited the same rows independently."
+        evidence: [C27, C28]
+        children:
+          - id: N48
+            type: experiment
+            support_level: explicit
+            source_refs: ["evidence/results/N48-bytecode-wp-static.md"]
+            title: "Static review of the owner's Phase 1 to 3 bytecode WP rows"
+            description: "Counted entries, opcodes and statement text on tooling/bytecode-wp at 617af9ff; classified the specifications by shape."
+            result: "2,002 boilerplate-statement entries credited 1,864 rows; no branch, loop or handler opcode in any code object; about 77% of specifications are forwarders, raise-only stubs, getters or constants."
+            evidence: [C25]
+            children:
+              - id: N49
+                type: experiment
+                support_level: explicit
+                source_refs: ["evidence/results/N49-sample40-review.md"]
+                title: "Strict review of 40 sampled generated rows"
+                description: "Thirds by specification size, seed 20261218, read against the review prompt without running anything."
+                result: "FAITHFUL 0, HOLLOW 40; property test failed on all; one-sided 95% upper bound 7.2%; at most 4 of 40 on the most lenient reading."
+                evidence: [C24, C25]
+                children:
+                  - id: N50
+                    type: experiment
+                    support_level: explicit
+                    source_refs: ["evidence/results/N50-owner-update.md"]
+                    title: "Review of the owner's update that removed the rows"
+                    description: "Diff of 6426b097 against the earlier tips, AST check of 240 new trivial exclusions, reading of the new gate functions."
+                    result: "All generated entries deleted; 240 rows excluded as single attribute returns (shape verified); gates added for hollow shapes and for missing failure paths; the 350 charmap rows unchanged and not re-reviewed."
+                    evidence: [C24, C26]
+                    children:
+                      - id: N51
+                        type: experiment
+                        support_level: explicit
+                        source_refs: ["evidence/results/N51-gates-encodings.md"]
+                        title: "The generator's own gates over the encodings todo rows"
+                        description: "Eligibility, path exploration and review validation applied to the 203 todo rows, read-only."
+                        result: "201 matched; 0 pass: 98 no path, 49 forwarders, 26 unsupported opcodes, 24 effectful callees without a failure path, 4 raise-only stubs."
+                        evidence: [C26]
+                        children:
+                          - id: N52
+                            type: experiment
+                            support_level: explicit
+                            source_refs: ["evidence/results/N52-encodings-session2.md"]
+                            title: "Encodings session 2: tooling optional, hand-modelling as the fallback"
+                            description: "A token-measured Haiku session on the remaining 203 rows, stopped by the owner after it was seen writing Lean by hand."
+                            result: "1,293,698 units, $0.6217 at list price, about 30 minutes, 0 rows credited, 0 commits."
+                            evidence: [C29, C30]
+                            children:
+                              - id: N53
+                                type: dead_end
+                                support_level: inferred
+                                source_refs: ["evidence/results/N52-encodings-session2.md", "evidence/logs/encodings_notes.md"]
+                                title: "A brief that allows hand-modelling when the tooling rejects a row"
+                                hypothesis: "Telling the session to use the tooling where it yields a passing row, and otherwise to model by hand, keeps it on the pipeline."
+                                failure_mode: "The tooling credited no encodings row, so the fallback was the only branch available and the session hand-wrote Lean for a hard module; no row was committed."
+                                lesson: "Do not offer a manual fallback to a pipeline run; rows the pipeline rejects stay todo unless the owner says otherwise."
+                              - id: N54
+                                type: pivot
+                                support_level: explicit
+                                source_refs: ["evidence/logs/encodings_notes.md"]
+                                title: "From a session that writes the Lean to a pipeline-first run"
+                                from: "A model session authors models and proofs, with the bytecode tooling optional."
+                                to: "A script converts bytecode to Lean first; the model only reviews or checks progress periodically so the machine keeps running."
+                                trigger: "The owner saw the session writing code itself and instructed that future runs convert bytecode with a script first."
+                                children:
+                                  - id: N55
+                                    type: decision
+                                    support_level: explicit
+                                    source_refs: ["evidence/logs/encodings_notes.md"]
+                                    title: "Layer an external specification and mechanical proofs on a mirror layer"
+                                    choice: "Specifications come from outside the body (reused across a family, or proposed by a small-context model from docstrings, tests and invariants); the bytecode WP engine and domain automation discharge the proofs; a specification must be true on the real interpreter and fail on mutants before any proof; generating the mirror is a separate gate from crediting a row."
+                                    alternatives: ["Generate the specification from the bytecode alone", "Let the model write the specifications and the proofs", "Credit the generated mirror rows as modelled"]
+                                    evidence: [C31, C32]
+                                    also_depends_on: [N49, N51]
+                                    children:
+                                      - id: N56
+                                        type: question
+                                        support_level: inferred
+                                        source_refs: ["experiments E35"]
+                                        title: "Does the charmap template specification pass the property test?"
+                                        description: "Proposed, not run (E35); review of 40 of the 350 rows by reading."
+                                      - id: N57
+                                        type: question
+                                        support_level: inferred
+                                        source_refs: ["experiments E36"]
+                                        title: "How many Lib todo rows pass the gates, and how many fall in a reusable family?"
+                                        description: "Proposed, not run (E36); read-only, no model calls."
+                                      - id: N58
+                                        type: question
+                                        support_level: inferred
+                                        source_refs: ["experiments E37"]
+                                        title: "Does the truth-and-mutation filter keep good specifications and reject hollow ones?"
+                                        description: "Proposed, not run (E37); compute only."
+                                      - id: N59
+                                        type: question
+                                        support_level: inferred
+                                        source_refs: ["experiments E38"]
+                                        title: "What share of small-context specification proposals survive the filter and discharge mechanically?"
+                                        description: "Proposed, not run (E38); about $0.005 a row if the proposal stays near 10k units, an assumption."
+                                      - id: N60
+                                        type: question
+                                        support_level: inferred
+                                        source_refs: ["experiments E39"]
+                                        title: "How many minutes per credited row does the full pipeline take?"
+                                        description: "Proposed, not run (E39); replaces the 12-minute guess."
+                                      - id: N61
+                                        type: question
+                                        support_level: inferred
+                                        source_refs: ["experiments E40"]
+                                        title: "Did the encodings-2 session try the pipeline before hand-modelling?"
+                                        description: "Proposed, not run (E40); read its first fifty events."

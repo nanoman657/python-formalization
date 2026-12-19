@@ -295,3 +295,148 @@ Every claim has a status of `hypothesis`, `supported` or `refuted`. `supported` 
 **Evidence basis**: model only; planned check E26.
 **Dependencies**: C17
 **Tags**: pricing, effort
+
+## C24: Rows generated from bytecode with a boilerplate statement did not pass the review standard
+**Statement**: The Phase 1 rows generated from bytecode, whose statement says only that the function's own bytecode executes along a certified path, failed the review standard's property test in a stratified sample, so they did not count as coverage.
+**Conditions**: 40 of 2,002 generated entries, drawn with seed 20261218 in thirds by specification size; one reviewer (the same model family that wrote this analysis), one pass, by reading, strict about the AGENTS.md rules on constants and wrong-function tests; nothing built; the fidelity of the Lean evalFrame to CPython was not checked, and the mechanism (a mutated function gets an equally proven specification) was inferred from reading the generator and not run. The owner removed the generated rows in a later commit.
+**Sources**:
+- zero faithful rows in the sample ← evidence/results/N49-sample40-review.md «FAITHFUL 0, HOLLOW 40» [result]
+- the property test failed on all of them ← evidence/results/N49-sample40-review.md «PROPERTY no for 40 of 40» [result]
+- the verdict rule used ← coverage/REVIEW_PROMPT.md:30 «The verdict is FAITHFUL only if every answer is yes; otherwise HOLLOW.» [input]
+- the credits were later removed ← evidence/results/N50-owner-update.md «all deleted» [result]
+**Status**: supported
+**Falsification criteria**: independent reviewers, following coverage/REVIEW_PROMPT.md on the same 40 rows, marking more than 4 of them faithful; or a mutant of one of these functions failing its generated theorem.
+**Proof**: E29, E30
+**Evidence basis**: reading of the 40 specifications and sources; verdicts in `evidence/logs/phase1_sample40_verdicts.tsv`.
+**Dependencies**: C25
+**Tags**: hollow, bytecode-wp, review
+
+## C25: Most functions the Phase 1 sweep could handle have nothing to state beyond their body
+**Statement**: Most functions the Phase 1 sweep handled are shapes whose only available statement is the body itself (forwarders, raise-only stubs, getters, constants), and none of them contains a branch, loop or exception handler.
+**Conditions**: classification of 2,002 specifications by a script, approximate; direct opcode count over 1,971 code objects; the eligible set is loop-free and branch-free, so it is a biased subset of the todo rows and says nothing about the harder functions.
+**Sources**:
+- forwarding calls are the largest shape ← evidence/results/N48-bytecode-wp-static.md «forwarding calls | 44%» [result]
+- no branch, loop or handler opcode in any code object ← evidence/results/N48-bytecode-wp-static.md «none contains POP_JUMP_IF, FOR_ITER, JUMP_BACKWARD, PUSH_EXC_INFO, RERAISE, CHECK_EXC_MATCH or YIELD_VALUE» [result]
+- the combined share ← evidence/results/N48-bytecode-wp-static.md «about 77% are shapes where the only statement available is the body itself» [result]
+**Status**: supported
+**Falsification criteria**: an exact classifier showing that fewer than half of the 2,002 specifications fall in these shapes, or a branch, loop or handler opcode in any of the 1,971 code objects.
+**Proof**: E28, E29
+**Evidence basis**: static counts on the pushed branch; no build.
+**Dependencies**: none
+**Tags**: bytecode-wp, shapes
+
+## C26: With the generator's gates as they stand, a pipeline-only run credits none of the remaining encodings rows
+**Statement**: Applying the generator's own eligibility, path and review-validation functions to the remaining Lib/encodings todo rows leaves no row that passes every gate.
+**Conditions**: commit 6426b097 of tooling/bytecode-wp; 201 of 203 todo rows matched a code object; one path and 50 steps per row; read-only; nothing built; the 98 rows with no path may reflect those limits and not the explorer.
+**Sources**:
+- no row passes ← evidence/results/N51-gates-encodings.md «| pass | passes every generator gate | 0 |» [result]
+- the largest group has no path ← evidence/results/N51-gates-encodings.md «| no-path | eligible opcodes, no path found | 98 |» [result]
+- recorded when it was run ← evidence/logs/encodings_notes.md:66 «0 of 201 pass every gate» [result]
+**Status**: supported
+**Falsification criteria**: rerunning with larger path and step limits, or at a later commit, and finding any row that passes every gate and survives the review standard.
+**Proof**: E30, E31, E36
+**Evidence basis**: `src/execution/encodings_gate_census.py` against the pushed branch.
+**Dependencies**: C24
+**Tags**: bytecode-wp, gates, encodings
+
+## C27: The charmap rows are credited through one shared template, so their value rests on that template's own review
+**Statement**: The charmap rows in Lib/encodings were credited with one shared proof term and abstract callees, so they show reuse of one external specification across a parametric family, and their credit depends on whether that specification passes review, not on per-file properties.
+**Conditions**: not reviewed against the review standard by anyone in this investigation; two independent generators (a Haiku session and the owner's script) produced the same rows and the same term; no difftest was run by the session; hypothesis because the template specification itself was not read against the property test.
+**Sources**:
+- one shared term ← evidence/results/N47-encodings-session1.md «all 70 proofs are the identical term MatchesTemplate.toSpec» [result]
+- the session stated scope limits ← evidence/results/N47-encodings-session1.md «the child's entries stated scope limits (abstract callees,» [result]
+- the standard it must meet ← AGENTS.md:51 «A row needs a theorem that unfolds that function's body.» [input]
+- the gap ← evidence/results/N47-encodings-session1.md «I did not re-review the 350 rows» [result]
+**Status**: hypothesis
+**Falsification criteria**: a strict review of a random sample of the 350 rows finding at least 90% faithful (the template is a real specification), or finding that most are hollow (reuse of a hollow template).
+**Proof**: E32, E35
+**Evidence basis**: pending
+**Dependencies**: C24
+**Tags**: charmap, reuse, spec-family
+
+## C28: A keep-alive trigger cost real money while nothing was produced
+**Statement**: Keeping a finished session alive with a self-scheduled hourly wake-up spent a share of its total cost on turns that produced nothing, and the session could not remove the trigger itself under the auto-mode classifier.
+**Conditions**: one session; usage read from the session record, which is not retained; the trigger was my design and I did not delete it when the work ended.
+**Sources**:
+- the share of the cost ← evidence/results/N47-encodings-session1.md «about $0.25 from 8 idle wake-ups» [result]
+- the child could not stop it ← evidence/results/N47-encodings-session1.md «could not delete it because the auto-mode classifier refused the deletion» [result]
+**Status**: supported
+**Falsification criteria**: a second keep-alive run whose idle wake-ups cost under a tenth of its total.
+**Proof**: E32
+**Evidence basis**: one session record.
+**Dependencies**: none
+**Tags**: cost, keep-alive
+
+## C29: A session allowed to hand-model rejected rows spent its first half hour on one hard module and credited nothing
+**Statement**: A Haiku session whose brief let it hand-model any row the pipeline would not credit spent its first half hour writing Lean by hand for one module with real properties, and committed no row before the owner stopped it.
+**Conditions**: one session; its early steps were not read, so what it did in the first minutes is unknown; cost read from the session record.
+**Sources**:
+- the token and unit count ← evidence/logs/encodings_notes.md:47 «1,293,698» [result]
+- the list cost ← evidence/logs/encodings_notes.md:48 «0.6217» [result]
+- the outcome ← evidence/logs/encodings_notes.md:53 «Result: sunk cost, no rows.» [result]
+- nothing credited or committed ← evidence/results/N52-encodings-session2.md «| credited | rows and commits | 0 rows, 0 commits |» [result]
+**Status**: supported
+**Falsification criteria**: not applicable to a single recorded run; replication would show whether the same brief gives the same behaviour.
+**Proof**: E33
+**Evidence basis**: session usage record and branch state.
+**Dependencies**: C26
+**Tags**: cost, encodings, hand-modelling
+
+## C30: The brief, not the model, steered the session to hand-modelling
+**Statement**: Because the pipeline credited nothing on these rows and the brief offered hand-modelling for rows the pipeline rejects, the second branch of the brief was the only one the session could take, and a brief without that fallback would have kept it on the pipeline.
+**Conditions**: inferred from the end of the run and the brief; the early steps were not read, so whether it tried the extractor first is not known.
+**Sources**:
+- the brief ← evidence/logs/encodings_notes.md:56 «the brief said to use the bytecode_wp tooling only where it yields a passing row, otherwise model by hand» [result]
+- no generator run visible ← evidence/results/N52-encodings-session2.md «No extraction or WP-generator run was visible in those steps.» [result]
+- nothing for the pipeline to credit ← evidence/results/N51-gates-encodings.md «| pass | passes every generator gate | 0 |» [result]
+**Status**: hypothesis
+**Falsification criteria**: reading the first steps of the transcript and finding that the session ran the extractor and chose to hand-model for reasons unrelated to the brief; or a rerun with a brief that forbids the fallback and still hand-models.
+**Proof**: E33, E40
+**Evidence basis**: pending
+**Dependencies**: C26, C29
+**Tags**: brief, harness
+
+## C31: Non-hollow coverage needs an external specification and mechanical proofs, with a filter in front of the proofs
+**Statement**: Rows from bytecode become non-hollow only if the specification comes from outside the body, reused across a family or proposed by a small-context model from docstrings, tests and invariants, and if the proofs are discharged by the bytecode WP engine and domain automation without a model stepping the VM by hand; a specification should first be tested for truth on the real interpreter and for failure on mutants, and generating the mirror should be a separate gate from crediting a row.
+**Conditions**: the owner's design thesis, adopted here as the working plan; no specification has been proposed, filtered or proved by this pipeline yet; the amendment to the earlier policy is that the model may propose specifications but does not author proofs.
+**Sources**:
+- the premise ← evidence/logs/encodings_notes.md:71 «Auto-generating specs from bytecode will not reach <1% non-hollow coverage.» [input]
+- the spec source ← evidence/logs/encodings_notes.md:72 «External behavioural specs, reused across parametric families where possible» [input]
+- the filter ← evidence/logs/encodings_notes.md:79 «Only survivors go to the proof stage.» [input]
+- why a spec must come from outside ← evidence/results/N49-sample40-review.md «FAITHFUL 0, HOLLOW 40» [result]
+- the generation gate rejects shapes a mirror layer would still emit ← evidence/results/N51-gates-encodings.md «| forwarder | rejected as single-call forwarders | 49 |» [result]
+- the standard the filter mechanises ← AGENTS.md:57 «Test a theorem by asking what wrong function would also satisfy it.» [input]
+**Status**: hypothesis
+**Falsification criteria**: on a sample of 40 Lib todo rows, fewer than 20% of proposed specifications surviving both filters, or fewer than 20% of survivors being discharged by the engine without model-written proof steps (thresholds chosen here, not derived).
+**Proof**: E37, E38
+**Evidence basis**: pending
+**Dependencies**: C24, C25, C26
+**Tags**: design, spec-layer, pipeline
+
+## C32: The bytecode route reaches only the pure-Python rows
+**Statement**: The bytecode WP route applies to the Lib rows, about three fifths of the todo rows, and not to the C-side rows, whose route (Phase 4) is a plan only.
+**Conditions**: counts of todo rows at the tree of commit ba37d6cf; some Lib rows are scope-excluded, so the reachable share is lower; the C route was not examined.
+**Sources**:
+- rows by area ← evidence/results/N37-scope.md «23,279 total: Lib 14,067, Modules 3,598, Python 3,483, Objects 1,999, Parser 132» [result]
+- the C side ← evidence/logs/encodings_notes.md:77 «The 9,212 C-side rows» [result]
+- status of the C route ← evidence/logs/encodings_notes.md:77 «Phase 4, a plan only.» [result]
+**Status**: supported
+**Falsification criteria**: a working route that credits C-side rows from bytecode, or a recount in which Lib is not the majority.
+**Proof**: E20, E36
+**Evidence basis**: coverage tsv recount.
+**Dependencies**: none
+**Tags**: scope, reach
+
+## C33: Finishing the encodings rows takes about a day or two of one session and all of CPython about half a year, serially
+**Statement**: Under the per-row time guesses in use, finishing the remaining encodings rows would take about a day or two of one session, and all of CPython would take about half a year of one serial session, falling to about ten days with twenty parallel sessions.
+**Conditions**: estimates, not measurements; the per-row figure was reconstructed and its derivation was not fully retained; the encodings case is a best case; the first encodings session credited only pre-proven rows and so did not test the figure; under the pipeline-first policy the real constraint is how many rows the pipeline can credit (C26), not time.
+**Sources**:
+- encodings case ← evidence/results/N46-duration-estimates.md «| encodings | 203 todo rows in 49 files | about 30 h central, range 12 h to 80 h, one serial session |» [result]
+- whole-corpus central case ← evidence/results/N46-duration-estimates.md «| all-central | whole todo set | 3,973 h (166 days), one serial session |» [result]
+- the weakness of the input ← evidence/results/N46-duration-estimates.md «that derivation was not fully retained» [result]
+**Status**: hypothesis
+**Falsification criteria**: a measured hours-per-row from a run that credits rows through the full standard and falls outside 6 to 24 minutes per row (range chosen here).
+**Proof**: E34, E39
+**Evidence basis**: derivation from per-row guesses.
+**Dependencies**: C26
+**Tags**: time, estimate
