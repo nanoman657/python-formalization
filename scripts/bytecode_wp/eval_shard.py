@@ -12,8 +12,9 @@ import json
 import os
 import subprocess
 import sys
+import threading
 from pathlib import Path
-from typing import Any, Dict, List, Set
+from typing import Any, Dict, List, Optional, Set
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -21,6 +22,37 @@ if str(HERE) not in sys.path:
 
 import bridge_gen
 import spec_filter
+
+_LEAN_ENV_LOCK = threading.Lock()
+_LEAN_ENV_CACHE: Dict[str, Optional[Dict[str, str]]] = {}
+
+
+def _get_lean_env(lean_dir: Path) -> Optional[Dict[str, str]]:
+    key = str(lean_dir.resolve())
+    with _LEAN_ENV_LOCK:
+        if key in _LEAN_ENV_CACHE:
+            return _LEAN_ENV_CACHE[key]
+        base_env = os.environ.copy()
+        base_env["PATH"] = f"{os.path.expanduser('~/.elan/bin')}:{base_env.get('PATH', '')}"
+        try:
+            proc = subprocess.run(
+                ["lake", "env", "printenv", "LEAN_PATH"],
+                cwd=key,
+                env=base_env,
+                text=True,
+                capture_output=True,
+                timeout=30,
+            )
+            lean_path = (proc.stdout or "").strip()
+            if proc.returncode == 0 and lean_path:
+                cached = dict(base_env)
+                cached["LEAN_PATH"] = lean_path
+                _LEAN_ENV_CACHE[key] = cached
+                return cached
+        except Exception:
+            pass
+        _LEAN_ENV_CACHE[key] = None
+        return None
 
 
 def load_proposals_module(path: Path):
@@ -58,11 +90,18 @@ def verify_in_lean(py_file: str, qualname: str, co: Any, lean_dir: Path, timeout
     except Exception as e:
         return False, f"emit_err:{type(e).__name__}:{str(e)[:160]}"
 
-    env = os.environ.copy()
-    env["PATH"] = f"{os.path.expanduser('~/.elan/bin')}:{env.get('PATH', '')}"
+    cached_env = _get_lean_env(lean_dir)
+    if cached_env is not None:
+        cmd = ["lean", "--stdin"]
+        env = cached_env
+    else:
+        cmd = ["lake", "env", "lean", "--stdin"]
+        env = os.environ.copy()
+        env["PATH"] = f"{os.path.expanduser('~/.elan/bin')}:{env.get('PATH', '')}"
+
     try:
         proc = subprocess.run(
-            ["lake", "env", "lean", "--stdin"],
+            cmd,
             cwd=str(lean_dir),
             env=env,
             input=lean_src,
