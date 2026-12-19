@@ -116,7 +116,10 @@ def verify_in_lean(py_file: str, qualname: str, co: Any, lean_dir: Path, timeout
 
     if proc.returncode == 0 and "declaration uses `sorry`" not in (proc.stdout + proc.stderr):
         return True, ""
-    err_txt = (proc.stderr or proc.stdout).strip().replace("\n", " ")
+    raw_err = (proc.stderr or proc.stdout).strip()
+    lines = raw_err.splitlines()
+    err_idx = next((i for i, l in enumerate(lines) if "error:" in l or "error(" in l), 0)
+    err_txt = " ".join(l.strip() for l in lines[err_idx:])
     return False, err_txt[:220]
 
 

@@ -17,6 +17,13 @@ import PyLean.Bytecode.Wave5b
 import PyLean.Bytecode.Wave5c
 import PyLean.Bytecode.Wave6a
 import PyLean.Bytecode.Wave6b
+import PyLean.Bytecode.Wave7a
+import PyLean.Bytecode.Wave7b
+import PyLean.Bytecode.Wave7c
+import PyLean.Bytecode.Wave7d
+import PyLean.Bytecode.Wave7e
+import PyLean.Bytecode.Wave7f
+import PyLean.Bytecode.Wave7g
 
 /-!
 Registry umbrella for CPython 3.15.2 bytecode weakest-precondition (WP) verification
@@ -37,6 +44,13 @@ def entries : List Entry :=
   PyLean.Bytecode.WPDemoReg.entries ++
   PyLean.Bytecode.LoopGenDemo.entries ++
   PyLean.Bytecode.DomainBridges.entries ++
+  PyLean.Bytecode.Wave7g.entries ++
+  PyLean.Bytecode.Wave7f.entries ++
+  PyLean.Bytecode.Wave7e.entries ++
+  PyLean.Bytecode.Wave7d.entries ++
+  PyLean.Bytecode.Wave7c.entries ++
+  PyLean.Bytecode.Wave7b.entries ++
+  PyLean.Bytecode.Wave7a.entries ++
   PyLean.Bytecode.Wave6b.entries ++
   PyLean.Bytecode.Wave6a.entries ++
   PyLean.Bytecode.Wave5c.entries ++
