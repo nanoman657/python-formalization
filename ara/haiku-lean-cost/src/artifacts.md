@@ -69,3 +69,10 @@
 **What it does / contains**: the 40 strict verdicts of the sample review.
 **How to use / run**: read; the sample was drawn with seed 20261218 in thirds by specification size.
 **Claims supported**: C24
+
+## Phase 1 review data
+**File(s) in repo**: evidence/logs/phase1_review/phase1_population.json, evidence/logs/phase1_review/phase1_sample40.json, evidence/logs/phase1_review/phase1_sample40_sources_and_specs.txt
+**Nature**: data; the population (2,002 entries), the sample (40) and a text dump of each sampled row
+**What it does / contains**: for each generated entry the batch, id, Python file, function, statement, source, specification, path and instruction counts; the text dump shows source and specification side by side.
+**How to use / run**: read; load the JSON files with any JSON parser.
+**Claims supported**: C24, C25

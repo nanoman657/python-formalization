@@ -20,4 +20,6 @@ Verdict: FAITHFUL 0, HOLLOW 40. The per-row verdicts, with a reason each, are in
 
 Mechanism, inferred from reading the generator and not tested: the theorem is derived from the function's own bytecode, so a mutated function would receive an equally proven specification. No mutant was run.
 
+The population, the sample and the source and specification dump that was read are filed under `evidence/logs/phase1_review/`; the AutoBatch files they came from are deleted at the later branch tip, so these files are the compact copy.
+
 A note describing this result, without recommendations, was written for the owner to pass to the model that produced the generator. It was not saved to a file.

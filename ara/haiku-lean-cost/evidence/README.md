@@ -62,4 +62,8 @@ This artifact was compiled from session notes and run transcripts, not from a pa
 | logs/encodings_notes.md | bench/encodings2_usage.md | C26, C29, C30, C31, C32 | Verbatim measurement notes and the design thesis, ids redacted |
 | logs/phase1_sample40_verdicts.tsv | the 40-row review | C24 | Per-row verdicts |
 
-Not filed: the full population and sample files (derivable from the branch), the source dump of the sampled rows, and the non-instructive findings note written for the owner (it was not saved to a file).
+| logs/phase1_review/phase1_population.json | tooling/bytecode-wp at 617af9ff | C24, C25 | All 2,002 generated entries with source, statement and counts; the AutoBatch files themselves are deleted at the later tip |
+| logs/phase1_review/phase1_sample40.json | the same, 40 entries | C24 | The sample, seed 20261218, thirds by specification size |
+| logs/phase1_review/phase1_sample40_sources_and_specs.txt | the same | C24 | The Python source and generated specification of each sampled row, as read for the review |
+
+Not filed: the non-instructive findings note written for the owner (it was not saved to a file).
