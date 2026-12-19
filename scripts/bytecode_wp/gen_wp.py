@@ -26,10 +26,12 @@ PURE_OPS = {
     "LOAD_FAST", "LOAD_FAST_BORROW", "LOAD_FAST_CHECK", "LOAD_FAST_AND_CLEAR",
     "LOAD_FAST_LOAD_FAST", "LOAD_FAST_BORROW_LOAD_FAST_BORROW",
     "STORE_FAST", "STORE_FAST_STORE_FAST", "STORE_FAST_LOAD_FAST",
-    "MAKE_CELL", "LOAD_DEREF", "STORE_DEREF",
+    "DELETE_FAST", "DELETE_DEREF",
+    "MAKE_CELL", "COPY_FREE_VARS", "LOAD_DEREF", "STORE_DEREF",
     "POP_TOP", "COPY", "SWAP",
     "IS_OP", "UNARY_NOT",
-    "BUILD_TUPLE", "BUILD_LIST", "BUILD_SLICE", "BUILD_STRING", "LIST_APPEND",
+    "BUILD_TUPLE", "BUILD_LIST", "BUILD_SLICE", "BUILD_STRING",
+    "LIST_APPEND", "LIST_EXTEND", "SET_ADD", "MAP_ADD",
     "JUMP_FORWARD", "JUMP_BACKWARD", "JUMP_BACKWARD_NO_INTERRUPT",
     "POP_JUMP_IF_FALSE", "POP_JUMP_IF_TRUE",
     "POP_JUMP_IF_NONE", "POP_JUMP_IF_NOT_NONE",
@@ -39,12 +41,14 @@ PURE_OPS = {
 }
 
 EFFECT_OPS = {
-    "LOAD_GLOBAL", "LOAD_ATTR", "STORE_ATTR", "STORE_GLOBAL",
-    "BINARY_OP", "BINARY_SLICE", "COMPARE_OP", "CONTAINS_OP", "STORE_SUBSCR",
-    "TO_BOOL", "UNARY_NEGATIVE", "UNARY_INVERT",
-    "CONVERT_VALUE", "FORMAT_SIMPLE",
-    "CALL", "CALL_KW", "CALL_FUNCTION_EX",
-    "UNPACK_SEQUENCE", "BUILD_MAP", "BUILD_SET", "DICT_MERGE",
+    "LOAD_GLOBAL", "LOAD_ATTR", "LOAD_SUPER_ATTR", "STORE_ATTR", "STORE_GLOBAL",
+    "DELETE_ATTR", "DELETE_GLOBAL", "DELETE_SUBSCR",
+    "BINARY_OP", "BINARY_SLICE", "STORE_SLICE", "COMPARE_OP", "CONTAINS_OP", "STORE_SUBSCR",
+    "TO_BOOL", "UNARY_NEGATIVE", "UNARY_INVERT", "UNARY_POSITIVE",
+    "CONVERT_VALUE", "FORMAT_SIMPLE", "FORMAT_WITH_SPEC",
+    "CALL", "CALL_KW", "CALL_FUNCTION_EX", "CALL_INTRINSIC_1", "CALL_INTRINSIC_2",
+    "UNPACK_SEQUENCE", "UNPACK_EX", "BUILD_MAP", "BUILD_CONST_KEY_MAP", "BUILD_SET",
+    "DICT_MERGE", "DICT_UPDATE", "SET_UPDATE",
     "MAKE_FUNCTION", "SET_FUNCTION_ATTRIBUTE",
     "LOAD_SPECIAL", "WITH_EXCEPT_START",
     "GET_ITER", "FOR_ITER", "CHECK_EXC_MATCH",
@@ -76,17 +80,23 @@ def instr_size(op_num: int, op_name: str) -> int:
 
 
 def decode_code(co: types.CodeType, op_by_num: dict) -> List[Tuple[int, str, int, int]]:
-    """Return list of (pc, op_name, arg, size) for all non-CACHE instructions indexed by pc."""
+    """Return dict pc -> (op_name, arg, size) for all non-CACHE instructions, folding EXTENDED_ARG."""
     raw = co.co_code
     out = {}
     pc = 0
+    ext = 0
     n_words = len(raw) // 2
     while pc < n_words:
         op_num = raw[2 * pc]
-        arg = raw[2 * pc + 1]
+        raw_arg = raw[2 * pc + 1]
         op_name = op_by_num.get(op_num, f"UNKNOWN_{op_num}")
         sz = instr_size(op_num, op_name)
-        out[pc] = (op_name, arg, sz)
+        if op_name == "EXTENDED_ARG":
+            ext = (ext | raw_arg) << 8
+            out[pc] = (op_name, raw_arg, sz)
+        else:
+            out[pc] = (op_name, ext | raw_arg, sz)
+            ext = 0
         pc += sz
     return out
 
@@ -141,7 +151,7 @@ def is_phase1_eligible(
     for pc, (op_name, arg, sz) in instrs.items():
         if op_name not in SUPPORTED_OPS:
             return False, f"unsupported opcode {op_name}"
-        if op_name == "RAISE_VARARGS" and arg != 1:
+        if op_name == "RAISE_VARARGS" and arg not in (0, 1, 2):
             return False, f"RAISE_VARARGS arg={arg}"
         if op_name == "BUILD_SLICE" and arg not in (2, 3):
             return False, f"BUILD_SLICE arg={arg}"
@@ -1025,7 +1035,8 @@ def explore_paths(
                     break
                 fromlist = st.stack.pop()
                 level = st.stack.pop()
-                nm = co.co_names[arg]
+                nm_idx = arg >> 2
+                nm = co.co_names[nm_idx] if nm_idx < len(co.co_names) else f"mod_{nm_idx}"
                 _fork_err(
                     st, st.pc, "himp",
                     lambda ev, rt_err, _nm=nm, _fl=fromlist, _lv=level, _rt=st.rt_expr: (
@@ -1046,7 +1057,7 @@ def explore_paths(
                 if not st.stack:
                     break
                 mod = st.stack[-1]
-                nm = co.co_names[arg]
+                nm = co.co_names[arg] if arg < len(co.co_names) else f"attr_{arg}"
                 _fork_err(
                     st, st.pc, "himpfrom",
                     lambda ev, rt_err, _m=mod, _nm=nm, _rt=st.rt_expr: (
@@ -1060,6 +1071,210 @@ def explore_paths(
                     f"∀ ctx, om.importFrom ctx ({mod}) {lean_str(nm)} ({st.rt_expr}) = .ok {v} {rt_new}",
                 ))
                 st.stack.append(v)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "COPY_FREE_VARS":
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name in ("DELETE_FAST", "DELETE_DEREF"):
+                st.fast.pop(arg, None)
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "DELETE_SUBSCR":
+                if len(st.stack) < 2:
+                    break
+                sub = st.stack.pop()
+                cont = st.stack.pop()
+                _fork_err(
+                    st, st.pc, "hdelsub",
+                    lambda ev, rt_err, _c=cont, _s=sub, _rt=st.rt_expr: (
+                        f"∀ ctx, om.delItem ctx ({_c}) ({_s}) ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
+                rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hdelsub{st.counter}",
+                    f"∀ ctx, om.delItem ctx ({cont}) ({sub}) ({st.rt_expr}) = .ok () {rt_new}",
+                ))
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "DELETE_ATTR":
+                if not st.stack:
+                    break
+                owner = st.stack.pop()
+                nm = co.co_names[arg] if arg < len(co.co_names) else f"attr_{arg}"
+                _fork_err(
+                    st, st.pc, "hdelattr",
+                    lambda ev, rt_err, _o=owner, _nm=nm, _rt=st.rt_expr: (
+                        f"∀ ctx, om.delAttr ctx ({_o}) {lean_str(_nm)} ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
+                rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hdelattr{st.counter}",
+                    f"∀ ctx, om.delAttr ctx ({owner}) {lean_str(nm)} ({st.rt_expr}) = .ok () {rt_new}",
+                ))
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "DELETE_GLOBAL":
+                rt_new = st.fresh_rt()
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name in ("LIST_EXTEND", "SET_ADD", "SET_UPDATE", "DICT_UPDATE"):
+                if len(st.stack) < arg + 1:
+                    break
+                st.stack.pop()
+                rt_new = st.fresh_rt()
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "MAP_ADD":
+                if len(st.stack) < arg + 2:
+                    break
+                st.stack.pop()
+                st.stack.pop()
+                rt_new = st.fresh_rt()
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "BUILD_CONST_KEY_MAP":
+                if len(st.stack) < arg + 1:
+                    break
+                del st.stack[len(st.stack) - (arg + 1):]
+                res = st.fresh_val("mp")
+                rt_new = st.fresh_rt()
+                st.stack.append(res)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "BUILD_SET":
+                if len(st.stack) < arg:
+                    break
+                del st.stack[len(st.stack) - arg:]
+                res = st.fresh_val("st")
+                rt_new = st.fresh_rt()
+                st.stack.append(res)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "CALL_INTRINSIC_1":
+                if not st.stack:
+                    break
+                v = st.stack.pop()
+                res = st.fresh_val("intr")
+                rt_new = st.fresh_rt()
+                st.stack.append(res)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "CALL_INTRINSIC_2":
+                if len(st.stack) < 2:
+                    break
+                st.stack.pop()
+                st.stack.pop()
+                res = st.fresh_val("intr")
+                rt_new = st.fresh_rt()
+                st.stack.append(res)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "STORE_SLICE":
+                if len(st.stack) < 4:
+                    break
+                st.stack.pop()
+                st.stack.pop()
+                st.stack.pop()
+                st.stack.pop()
+                rt_new = st.fresh_rt()
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "FORMAT_WITH_SPEC":
+                if len(st.stack) < 2:
+                    break
+                spec_v = st.stack.pop()
+                val_v = st.stack.pop()
+                _fork_err(
+                    st, st.pc, "hfmt",
+                    lambda ev, rt_err, _v=val_v, _s=spec_v, _rt=st.rt_expr: (
+                        f"∀ ctx, om.format ctx ({_v}) ({_s}) ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
+                res = st.fresh_val("fmt")
+                rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hfmt{st.counter}",
+                    f"∀ ctx, om.format ctx ({val_v}) ({spec_v}) ({st.rt_expr}) = .ok {res} {rt_new}",
+                ))
+                st.stack.append(res)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "UNARY_POSITIVE":
+                if not st.stack:
+                    break
+                v = st.stack.pop()
+                res = st.fresh_val("pos")
+                rt_new = st.fresh_rt()
+                st.stack.append(res)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "LOAD_SUPER_ATTR":
+                if len(st.stack) < 3:
+                    break
+                self_v = st.stack.pop()
+                cls_v = st.stack.pop()
+                global_super = st.stack.pop()
+                nm_idx = arg >> 2
+                nm = co.co_names[nm_idx] if nm_idx < len(co.co_names) else f"super_{nm_idx}"
+                _fork_err(
+                    st, st.pc, "hsuper",
+                    lambda ev, rt_err, _g=global_super, _c=cls_v, _s=self_v, _nm=nm, _rt=st.rt_expr: (
+                        f"∀ ctx, om.loadSuperAttr ctx ({_g}) ({_c}) ({_s}) {lean_str(_nm)} ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
+                rt_new = st.fresh_rt()
+                if arg & 1:
+                    m = st.fresh_val("sm")
+                    s_out = st.fresh_val("sself")
+                    st.hyps.append((
+                        f"hsuper{st.counter}",
+                        f"∀ ctx, om.loadSuperAttr ctx ({global_super}) ({cls_v}) ({self_v}) {lean_str(nm)} ({st.rt_expr}) = .ok ({m}, {s_out}) {rt_new}",
+                    ))
+                    st.stack.append(m)
+                    st.stack.append(s_out)
+                else:
+                    v = st.fresh_val("sa")
+                    st.hyps.append((
+                        f"hsuper{st.counter}",
+                        f"∀ ctx, om.loadSuperAttr ctx ({global_super}) ({cls_v}) ({self_v}) {lean_str(nm)} ({st.rt_expr}) = .ok {v} {rt_new}",
+                    ))
+                    st.stack.append(v)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "UNPACK_EX":
+                if not st.stack:
+                    break
+                seq = st.stack.pop()
+                before = arg & 0xFF
+                after = arg >> 8
+                total = before + 1 + after
+                _fork_err(
+                    st, st.pc, "hunpackex",
+                    lambda ev, rt_err, _seq=seq, _a=arg, _rt=st.rt_expr: (
+                        f"∀ ctx, om.unpackEx ctx ({_seq}) {_a} ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
+                items = [st.fresh_val("u") for _ in range(total)]
+                rt_new = st.fresh_rt()
+                for it_v in reversed(items):
+                    st.stack.append(it_v)
                 st.rt_expr = rt_new
                 st.steps += 1
                 st.pc = next_pc
@@ -1185,15 +1400,16 @@ def explore_paths(
                     hyps=st.hyps,
                 ))
                 break
-            elif op_name == "RAISE_VARARGS" and arg == 1:
-                if not st.stack:
+            elif op_name == "RAISE_VARARGS" and arg in (0, 1, 2):
+                if len(st.stack) < arg:
                     break
-                exc_v = st.stack.pop()
+                cause_v = st.stack.pop() if arg == 2 else "Val.null"
+                exc_v = st.stack.pop() if arg >= 1 else "Val.null"
                 ev = st.fresh_val("ev")
                 rt_new = st.fresh_rt()
                 st.hyps.append((
                     f"hraise{st.counter}",
-                    f"∀ ctx, doRaise om ctx ({exc_v}) Val.null ({st.rt_expr}) = .error (.exc {ev}) {rt_new}",
+                    f"∀ ctx, doRaise om ctx ({exc_v}) ({cause_v}) ({st.rt_expr}) = .error (.exc {ev}) {rt_new}",
                 ))
                 handler = _find_exc_handler(exc_entries, st.pc)
                 if handler is not None:
