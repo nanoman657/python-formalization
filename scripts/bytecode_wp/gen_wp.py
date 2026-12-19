@@ -23,12 +23,13 @@ from extract_code import lean_ident, lean_str, lean_val, localsplus_list
 PURE_OPS = {
     "RESUME", "NOT_TAKEN", "NOP", "PUSH_NULL", "EXTENDED_ARG",
     "LOAD_SMALL_INT", "LOAD_CONST", "LOAD_COMMON_CONSTANT",
-    "LOAD_FAST", "LOAD_FAST_BORROW",
+    "LOAD_FAST", "LOAD_FAST_BORROW", "LOAD_FAST_CHECK", "LOAD_FAST_AND_CLEAR",
     "LOAD_FAST_LOAD_FAST", "LOAD_FAST_BORROW_LOAD_FAST_BORROW",
-    "STORE_FAST", "STORE_FAST_STORE_FAST",
+    "STORE_FAST", "STORE_FAST_STORE_FAST", "STORE_FAST_LOAD_FAST",
+    "MAKE_CELL", "LOAD_DEREF", "STORE_DEREF",
     "POP_TOP", "COPY", "SWAP",
     "IS_OP", "UNARY_NOT",
-    "BUILD_TUPLE", "BUILD_LIST", "BUILD_SLICE", "BUILD_STRING",
+    "BUILD_TUPLE", "BUILD_LIST", "BUILD_SLICE", "BUILD_STRING", "LIST_APPEND",
     "JUMP_FORWARD", "JUMP_BACKWARD", "JUMP_BACKWARD_NO_INTERRUPT",
     "POP_JUMP_IF_FALSE", "POP_JUMP_IF_TRUE",
     "POP_JUMP_IF_NONE", "POP_JUMP_IF_NOT_NONE",
@@ -45,6 +46,7 @@ EFFECT_OPS = {
     "CALL", "CALL_KW", "CALL_FUNCTION_EX",
     "UNPACK_SEQUENCE", "BUILD_MAP", "BUILD_SET", "DICT_MERGE",
     "MAKE_FUNCTION", "SET_FUNCTION_ATTRIBUTE",
+    "LOAD_SPECIAL", "WITH_EXCEPT_START",
     "GET_ITER", "FOR_ITER", "CHECK_EXC_MATCH",
     "IMPORT_NAME", "IMPORT_FROM",
     "RAISE_VARARGS",
@@ -132,8 +134,6 @@ def is_phase1_eligible(
     has_external_spec: bool = False,
 ) -> Tuple[bool, str]:
     """Check whether `co` is eligible for Phase 1 zero-token WP generation."""
-    if co.co_cellvars or co.co_freevars:
-        return False, "has cellvars/freevars"
     # Generator / coroutine / asyncgen flags
     if co.co_flags & (0x20 | 0x80 | 0x100 | 0x200):
         return False, "generator/coroutine"
@@ -337,8 +337,13 @@ def explore_paths(
                 st.stack.append(COMMON_CONSTANTS[arg])
                 st.steps += 1
                 st.pc = next_pc
-            elif op_name in ("LOAD_FAST", "LOAD_FAST_BORROW"):
+            elif op_name in ("LOAD_FAST", "LOAD_FAST_BORROW", "LOAD_FAST_CHECK"):
                 st.stack.append(st.read_fast(arg))
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "LOAD_FAST_AND_CLEAR":
+                st.stack.append(st.fast.get(arg, ".null"))
+                st.fast[arg] = ".null"
                 st.steps += 1
                 st.pc = next_pc
             elif op_name in ("LOAD_FAST_LOAD_FAST", "LOAD_FAST_BORROW_LOAD_FAST_BORROW"):
@@ -355,6 +360,70 @@ def explore_paths(
                 st.fast[arg] = v
                 st.stored_fast_slots.add(arg)
                 st.hyps.append((f"hfsz{arg}_{st.counter}", f"{arg} < f.fast.size"))
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "STORE_FAST_LOAD_FAST":
+                if not st.stack:
+                    break
+                v = st.stack.pop()
+                st.fast[arg >> 4] = v
+                st.stored_fast_slots.add(arg >> 4)
+                st.hyps.append((f"hfsz{arg >> 4}_{st.counter}", f"{arg >> 4} < f.fast.size"))
+                st.stack.append(st.read_fast(arg & 15))
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "MAKE_CELL":
+                # Wrap local slot in a cell (modeled transparently in symbolic fast map)
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "LOAD_DEREF":
+                st.stack.append(st.read_fast(arg))
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "STORE_DEREF":
+                if not st.stack:
+                    break
+                v = st.stack.pop()
+                st.fast[arg] = v
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "LIST_APPEND":
+                if len(st.stack) < arg + 1:
+                    break
+                _item = st.stack.pop()
+                rt_new = st.fresh_rt()
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "LOAD_SPECIAL":
+                if not st.stack:
+                    break
+                owner = st.stack.pop()
+                _fork_err(
+                    st, st.pc, "hspec",
+                    lambda ev, rt_err, _o=owner, _a=arg, _rt=st.rt_expr: (
+                        f"∀ ctx, om.loadSpecial ctx ({_o}) {_a} ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
+                m = st.fresh_val("sm")
+                s_val = st.fresh_val("sself")
+                rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hspec{st.counter}",
+                    f"∀ ctx, om.loadSpecial ctx ({owner}) {arg} ({st.rt_expr}) = .ok ({m}, {s_val}) {rt_new}",
+                ))
+                st.stack.append(m)
+                st.stack.append(s_val)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "WITH_EXCEPT_START":
+                if len(st.stack) < 4:
+                    break
+                res = st.fresh_val("wex")
+                rt_new = st.fresh_rt()
+                st.stack.append(res)
+                st.rt_expr = rt_new
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "STORE_FAST_STORE_FAST":
@@ -923,6 +992,74 @@ def explore_paths(
                     f"∀ ctx, om.callEx ctx ({callable_v}) ({self_or_null}) ({args_v}) ({kw_v}) ({st.rt_expr}) = .ok {res} {rt_new}",
                 ))
                 st.stack.append(res)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "CALL_KW":
+                if len(st.stack) < arg + 3:
+                    break
+                kwnames = st.stack.pop()
+                args_list = st.stack[len(st.stack) - arg:]
+                del st.stack[len(st.stack) - arg:]
+                self_or_null = st.stack.pop()
+                callable_v = st.stack.pop()
+                args_lean = "[" + ", ".join(args_list) + "]"
+                _fork_err(
+                    st, st.pc, "hcallkw",
+                    lambda ev, rt_err, _fn=callable_v, _s=self_or_null, _al=args_lean, _kw=kwnames, _rt=st.rt_expr: (
+                        f"∀ ctx, om.callKw ctx ({_fn}) (withSelf ({_s}) {_al}) ({_kw}) ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
+                res = st.fresh_val("callkw")
+                rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hcallkw{st.counter}",
+                    f"∀ ctx, om.callKw ctx ({callable_v}) (withSelf ({self_or_null}) {args_lean}) ({kwnames}) ({st.rt_expr}) = .ok {res} {rt_new}",
+                ))
+                st.stack.append(res)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "IMPORT_NAME":
+                if len(st.stack) < 2:
+                    break
+                fromlist = st.stack.pop()
+                level = st.stack.pop()
+                nm = co.co_names[arg]
+                _fork_err(
+                    st, st.pc, "himp",
+                    lambda ev, rt_err, _nm=nm, _fl=fromlist, _lv=level, _rt=st.rt_expr: (
+                        f"∀ ctx, om.importName ctx {lean_str(_nm)} ({_fl}) ({_lv}) ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
+                mod = st.fresh_val("mod")
+                rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"himp{st.counter}",
+                    f"∀ ctx, om.importName ctx {lean_str(nm)} ({fromlist}) ({level}) ({st.rt_expr}) = .ok {mod} {rt_new}",
+                ))
+                st.stack.append(mod)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "IMPORT_FROM":
+                if not st.stack:
+                    break
+                mod = st.stack[-1]
+                nm = co.co_names[arg]
+                _fork_err(
+                    st, st.pc, "himpfrom",
+                    lambda ev, rt_err, _m=mod, _nm=nm, _rt=st.rt_expr: (
+                        f"∀ ctx, om.importFrom ctx ({_m}) {lean_str(_nm)} ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
+                v = st.fresh_val("impv")
+                rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"himpfrom{st.counter}",
+                    f"∀ ctx, om.importFrom ctx ({mod}) {lean_str(nm)} ({st.rt_expr}) = .ok {v} {rt_new}",
+                ))
+                st.stack.append(v)
                 st.rt_expr = rt_new
                 st.steps += 1
                 st.pc = next_pc
