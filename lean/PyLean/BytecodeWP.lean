@@ -4,6 +4,8 @@ import PyLean.Bytecode.EncodingsReg
 import PyLean.Bytecode.WPDemoReg
 import PyLean.Bytecode.LoopGenDemo
 import PyLean.Bytecode.DomainBridges
+import PyLean.Bytecode.Wave1a
+import PyLean.Bytecode.Wave1b
 
 /-!
 Registry umbrella for CPython 3.15.2 bytecode weakest-precondition (WP) verification
@@ -23,6 +25,8 @@ def entries : List Entry :=
   PyLean.Bytecode.EncodingsReg.entries ++
   PyLean.Bytecode.WPDemoReg.entries ++
   PyLean.Bytecode.LoopGenDemo.entries ++
-  PyLean.Bytecode.DomainBridges.entries
+  PyLean.Bytecode.DomainBridges.entries ++
+  PyLean.Bytecode.Wave1b.entries ++
+  PyLean.Bytecode.Wave1a.entries
 
 end PyLean.BytecodeWP
