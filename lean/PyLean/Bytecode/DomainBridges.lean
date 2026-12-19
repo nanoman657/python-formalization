@@ -1,5 +1,6 @@
 import PyLean.Registry
 import PyLean.Bytecode.WPDemo
+import PyLean.Bytecode.WPTactic
 
 /-!
 Phase 3 concrete domain bridges for `PyLean.Bytecode`:
@@ -197,6 +198,206 @@ def StatConcreteBridgeSpec : Prop :=
 theorem statConcreteBridgeSpec_proven : StatConcreteBridgeSpec :=
   ⟨stat_S_IMODE_concrete, stat_S_IFMT_concrete, stat_imode_ifmt_disjoint, stat_imode_ifmt_union⟩
 
+/-! ## Concrete f-string domain bridges (E38 survivors: `HTTPError.__str__`, `zipimporter.__repr__`) -/
+
+/-- Exact CPython 3.15.2 bytecode for `Lib/urllib/error.py:HTTPError.__str__`:
+`return f'HTTP Error {self.code}: {self.msg}'`. -/
+def httpError_str_code : Code :=
+{
+  name := "__str__"
+  qualname := "HTTPError.__str__"
+  flags := 3
+  argcount := 1
+  posonlyargcount := 0
+  kwonlyargcount := 0
+  nlocalsplus := 1
+  ncellvars := 0
+  nfreevars := 0
+  stacksize := 4
+  consts := #[.str "HTTP Error ", .str ": "]
+  names := #["code", "msg"]
+  localsplusnames := #["self"]
+  instrs := #[
+    { op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 },
+    { op := .LOAD_CONST, arg := 0 },
+    { op := .LOAD_FAST_BORROW, arg := 0 },
+    { op := .LOAD_ATTR, arg := 0 },
+    { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 },
+    { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 },
+    { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 },
+    { op := .CONVERT_VALUE, arg := 1 },
+    { op := .FORMAT_SIMPLE, arg := 0 },
+    { op := .LOAD_CONST, arg := 1 },
+    { op := .LOAD_FAST_BORROW, arg := 0 },
+    { op := .LOAD_ATTR, arg := 2 },
+    { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 },
+    { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 },
+    { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 },
+    { op := .CONVERT_VALUE, arg := 1 },
+    { op := .FORMAT_SIMPLE, arg := 0 },
+    { op := .BUILD_STRING, arg := 4 },
+    { op := .RETURN_VALUE, arg := 0 }
+  ]
+}
+
+/-- Concrete domain bridge for `Lib/urllib/error.py:HTTPError.__str__`:
+executing the extracted CPython 3.15.2 bytecode produces the exact formatted string
+`"HTTP Error " ++ codeStr ++ ": " ++ msgStr` and preserves runtime state. -/
+theorem httpError_str_concrete (P : Program) (om : ObjModel) (f : Frame) (rt : Rt)
+    (selfV codeV msgV : Val) (codeStr msgStr : String)
+    (htr : P[0]? = some trampolineCode)
+    (hc : P[f.code]? = some httpError_str_code)
+    (hptr : f.instrPtr = 0) (hstk : f.stack = []) (hown : f.owner = .thread)
+    (hrec : 0 < rt.pyRecursionRemaining) (hpend : rt.pendingExc = .null)
+    (hf0 : f.fast[0]? = some selfV)
+    (hcode : ∀ ctx, om.getAttr ctx selfV "code" { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } =
+      .ok codeV { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 })
+    (hcodeStr : ∀ ctx, om.str ctx codeV { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } =
+      .ok (.str codeStr) { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 })
+    (hmsg : ∀ ctx, om.getAttr ctx selfV "msg" { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } =
+      .ok msgV { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 })
+    (hmsgStr : ∀ ctx, om.str ctx msgV { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } =
+      .ok (.str msgStr) { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) :
+    ∀ fuel : Nat,
+      evalFrame P om (fuel + 14) f none rt =
+        .ok (.str ("HTTP Error " ++ codeStr ++ ": " ++ msgStr)) rt := by
+  intro fuel
+  have h :
+      evalFrame P om (fuel + 14) f none rt =
+        .ok (.str (String.join ([Val.str "HTTP Error ", Val.str codeStr, Val.str ": ", Val.str msgStr].map
+          fun | .str sv => sv | _ => "")))
+          { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 + 1 } := by
+    bytecode_wp
+  have hsub : rt.pyRecursionRemaining - 1 + 1 = rt.pyRecursionRemaining := by omega
+  have hrt : ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 + 1 } : Rt) = rt := by
+    cases rt; simp only [hsub]
+  have hstr :
+      String.join ([Val.str "HTTP Error ", Val.str codeStr, Val.str ": ", Val.str msgStr].map
+        fun | .str sv => sv | _ => "") = "HTTP Error " ++ codeStr ++ ": " ++ msgStr := by
+    simp [String.join, String.append_assoc]
+  rw [hrt, hstr] at h
+  exact h
+
+/-- Exact CPython 3.15.2 bytecode for `Lib/zipimport.py:zipimporter.__repr__`:
+`return f'<zipimporter object "{self.archive}{path_sep}{self.prefix}">'`. -/
+def zipimporter_repr_code : Code :=
+{
+  name := "__repr__"
+  qualname := "zipimporter.__repr__"
+  flags := 3
+  argcount := 1
+  posonlyargcount := 0
+  kwonlyargcount := 0
+  nlocalsplus := 1
+  ncellvars := 0
+  nfreevars := 0
+  stacksize := 5
+  consts := #[.str "<zipimporter object \"", .str "\">"]
+  names := #["archive", "path_sep", "prefix"]
+  localsplusnames := #["self"]
+  instrs := #[
+    { op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 },
+    { op := .LOAD_CONST, arg := 0 },
+    { op := .LOAD_FAST_BORROW, arg := 0 },
+    { op := .LOAD_ATTR, arg := 0 },
+    { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 },
+    { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 },
+    { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 },
+    { op := .FORMAT_SIMPLE, arg := 0 },
+    { op := .LOAD_GLOBAL, arg := 2 },
+    { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 },
+    { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 },
+    { op := .FORMAT_SIMPLE, arg := 0 },
+    { op := .LOAD_FAST_BORROW, arg := 0 },
+    { op := .LOAD_ATTR, arg := 4 },
+    { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 },
+    { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 },
+    { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 },
+    { op := .FORMAT_SIMPLE, arg := 0 },
+    { op := .LOAD_CONST, arg := 1 },
+    { op := .BUILD_STRING, arg := 5 },
+    { op := .RETURN_VALUE, arg := 0 }
+  ]
+}
+
+/-- Concrete domain bridge for `Lib/zipimport.py:zipimporter.__repr__`:
+executing the extracted CPython 3.15.2 bytecode produces the exact formatted string
+`"<zipimporter object \"" ++ archive ++ sep ++ prefix ++ "\">"` and preserves runtime state. -/
+theorem zipimporter_repr_concrete (P : Program) (om : ObjModel) (f : Frame) (rt : Rt)
+    (selfV : Val) (archive sep prefixStr : String)
+    (htr : P[0]? = some trampolineCode)
+    (hc : P[f.code]? = some zipimporter_repr_code)
+    (hptr : f.instrPtr = 0) (hstk : f.stack = []) (hown : f.owner = .thread)
+    (hrec : 0 < rt.pyRecursionRemaining) (hpend : rt.pendingExc = .null)
+    (hf0 : f.fast[0]? = some selfV)
+    (harch : ∀ ctx, om.getAttr ctx selfV "archive" { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } =
+      .ok (.str archive) { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 })
+    (hsep : ∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins →
+      r.rt = { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } →
+      loadGlobal e "path_sep" r = .ok (.str sep) r)
+    (hpref : ∀ ctx, om.getAttr ctx selfV "prefix" { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } =
+      .ok (.str prefixStr) { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) :
+    ∀ fuel : Nat,
+      evalFrame P om (fuel + 14) f none rt =
+        .ok (.str ("<zipimporter object \"" ++ archive ++ sep ++ prefixStr ++ "\">")) rt := by
+  intro fuel
+  have h :
+      evalFrame P om (fuel + 14) f none rt =
+        .ok (.str (String.join ([Val.str "<zipimporter object \"", Val.str archive, Val.str sep,
+          Val.str prefixStr, Val.str "\">"].map fun | .str sv => sv | _ => "")))
+          { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 + 1 } := by
+    bytecode_wp
+  have hsub : rt.pyRecursionRemaining - 1 + 1 = rt.pyRecursionRemaining := by omega
+  have hrt : ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 + 1 } : Rt) = rt := by
+    cases rt; simp only [hsub]
+  have hstr :
+      String.join ([Val.str "<zipimporter object \"", Val.str archive, Val.str sep,
+        Val.str prefixStr, Val.str "\">"].map fun | .str sv => sv | _ => "") =
+        "<zipimporter object \"" ++ archive ++ sep ++ prefixStr ++ "\">" := by
+    simp [String.join, String.append_assoc]
+  rw [hrt, hstr] at h
+  exact h
+
+/-- Registered `Prop` specification bundling the concrete f-string domain bridges for
+E38 survivors `HTTPError.__str__` and `zipimporter.__repr__`. -/
+def FStringDomainBridgeSpec : Prop :=
+  (∀ P om f rt selfV codeV msgV codeStr msgStr,
+    P[0]? = some trampolineCode →
+    P[f.code]? = some httpError_str_code →
+    f.instrPtr = 0 → f.stack = [] → f.owner = .thread →
+    0 < rt.pyRecursionRemaining → rt.pendingExc = .null →
+    f.fast[0]? = some selfV →
+    (∀ ctx, om.getAttr ctx selfV "code" { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } =
+      .ok codeV { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) →
+    (∀ ctx, om.str ctx codeV { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } =
+      .ok (.str codeStr) { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) →
+    (∀ ctx, om.getAttr ctx selfV "msg" { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } =
+      .ok msgV { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) →
+    (∀ ctx, om.str ctx msgV { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } =
+      .ok (.str msgStr) { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) →
+    ∀ fuel : Nat,
+      evalFrame P om (fuel + 14) f none rt =
+        .ok (.str ("HTTP Error " ++ codeStr ++ ": " ++ msgStr)) rt) ∧
+  (∀ P om f rt selfV archive sep prefixStr,
+    P[0]? = some trampolineCode →
+    P[f.code]? = some zipimporter_repr_code →
+    f.instrPtr = 0 → f.stack = [] → f.owner = .thread →
+    0 < rt.pyRecursionRemaining → rt.pendingExc = .null →
+    f.fast[0]? = some selfV →
+    (∀ ctx, om.getAttr ctx selfV "archive" { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } =
+      .ok (.str archive) { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) →
+    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins →
+      r.rt = { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } →
+      loadGlobal e "path_sep" r = .ok (.str sep) r) →
+    (∀ ctx, om.getAttr ctx selfV "prefix" { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } =
+      .ok (.str prefixStr) { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) →
+    ∀ fuel : Nat,
+      evalFrame P om (fuel + 14) f none rt =
+        .ok (.str ("<zipimporter object \"" ++ archive ++ sep ++ prefixStr ++ "\">")) rt)
+
+theorem fStringDomainBridgeSpec_proven : FStringDomainBridgeSpec :=
+  ⟨httpError_str_concrete, zipimporter_repr_concrete⟩
+
 def entries : List Entry := [
   { id := "bytecode-wp-phase3-stat-concrete-bridge"
     pyFile := "Lib/stat.py"
@@ -205,7 +406,15 @@ def entries : List Entry := [
     source := "Lib/stat.py:S_IMODE, S_IFMT (Phase 3 concrete bridge)"
     status := .proven
     prop := ``StatConcreteBridgeSpec
-    thm := some ``statConcreteBridgeSpec_proven }
+    thm := some ``statConcreteBridgeSpec_proven },
+  { id := "bytecode-wp-e38-fstring-concrete-bridge"
+    pyFile := "Lib/urllib/error.py"
+    pyFns := ["HTTPError.__str__"]
+    statement := "Concrete f-string domain bridge: extracted CPython 3.15.2 bytecode for HTTPError.__str__ and zipimporter.__repr__ (CONVERT_VALUE, FORMAT_SIMPLE, BUILD_STRING) compute exact formatted strings, discharged mechanically by bytecode_wp."
+    source := "Lib/urllib/error.py:HTTPError.__str__, Lib/zipimport.py:zipimporter.__repr__"
+    status := .proven
+    prop := ``FStringDomainBridgeSpec
+    thm := some ``fStringDomainBridgeSpec_proven }
 ]
 
 end PyLean.Bytecode.DomainBridges

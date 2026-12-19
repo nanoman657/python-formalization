@@ -21,26 +21,30 @@ from extract_code import lean_ident, lean_str, lean_val, localsplus_list
 
 # Opcodes supported by `bytecode_wp` (Phase 1 set).
 PURE_OPS = {
-    "RESUME", "NOT_TAKEN", "NOP", "PUSH_NULL",
+    "RESUME", "NOT_TAKEN", "NOP", "PUSH_NULL", "EXTENDED_ARG",
     "LOAD_SMALL_INT", "LOAD_CONST", "LOAD_COMMON_CONSTANT",
     "LOAD_FAST", "LOAD_FAST_BORROW",
     "LOAD_FAST_LOAD_FAST", "LOAD_FAST_BORROW_LOAD_FAST_BORROW",
     "STORE_FAST", "STORE_FAST_STORE_FAST",
     "POP_TOP", "COPY", "SWAP",
     "IS_OP", "UNARY_NOT",
-    "BUILD_TUPLE", "BUILD_LIST", "BUILD_SLICE",
-    "JUMP_FORWARD",
+    "BUILD_TUPLE", "BUILD_LIST", "BUILD_SLICE", "BUILD_STRING",
+    "JUMP_FORWARD", "JUMP_BACKWARD",
     "POP_JUMP_IF_FALSE", "POP_JUMP_IF_TRUE",
     "POP_JUMP_IF_NONE", "POP_JUMP_IF_NOT_NONE",
+    "END_FOR", "POP_ITER",
+    "PUSH_EXC_INFO", "POP_EXCEPT", "RERAISE",
     "RETURN_VALUE",
 }
 
 EFFECT_OPS = {
     "LOAD_GLOBAL", "LOAD_ATTR", "STORE_ATTR", "STORE_GLOBAL",
-    "BINARY_OP", "COMPARE_OP", "CONTAINS_OP", "STORE_SUBSCR",
+    "BINARY_OP", "BINARY_SLICE", "COMPARE_OP", "CONTAINS_OP", "STORE_SUBSCR",
     "TO_BOOL", "UNARY_NEGATIVE", "UNARY_INVERT",
+    "CONVERT_VALUE", "FORMAT_SIMPLE",
     "CALL", "CALL_KW",
     "UNPACK_SEQUENCE", "BUILD_MAP", "BUILD_SET",
+    "GET_ITER", "FOR_ITER", "CHECK_EXC_MATCH",
     "IMPORT_NAME", "IMPORT_FROM",
     "RAISE_VARARGS",
 }
@@ -51,10 +55,15 @@ COMMON_CONSTANTS = {
     0: '.cls "AssertionError"',
     1: '.cls "NotImplementedError"',
     2: '.cls "tuple"',
-    3: '.cls "all"',
-    4: '.cls "any"',
+    3: '.builtin "all"',
+    4: '.builtin "any"',
     5: '.cls "list"',
     6: '.cls "set"',
+    7: ".none",
+    8: '.str ""',
+    9: ".bool true",
+    10: ".bool false",
+    11: ".int (-1)",
 }
 
 
@@ -150,6 +159,8 @@ class SymState:
     initial_fast_reads: Dict[int, str] = field(default_factory=dict)
     stored_fast_slots: set = field(default_factory=set)
     counter: int = 0
+    forked_err: bool = False
+    loop_visits: Dict[int, int] = field(default_factory=dict)
 
     def clone(self) -> "SymState":
         return SymState(
@@ -165,6 +176,8 @@ class SymState:
             initial_fast_reads=dict(self.initial_fast_reads),
             stored_fast_slots=set(self.stored_fast_slots),
             counter=self.counter,
+            forked_err=self.forked_err,
+            loop_visits=dict(self.loop_visits),
         )
 
     def fresh_val(self, prefix: str = "v") -> str:
@@ -210,15 +223,33 @@ class PathSpec:
     hyps: List[Tuple[str, str]]
 
 
+def _parse_exc_table(co: types.CodeType):
+    """Return list of (start_idx, end_idx, target_idx, depth, lasti) in instruction-word indices."""
+    import dis as _dis
+    entries = []
+    if hasattr(_dis, "_parse_exception_table"):
+        for e in _dis._parse_exception_table(co):
+            entries.append((e.start // 2, e.end // 2, e.target // 2, e.depth, e.lasti))
+    return entries
+
+
+def _find_exc_handler(entries, pc: int):
+    for start, end, target, depth, lasti in entries:
+        if start <= pc < end:
+            return (target, depth, lasti)
+    return None
+
+
 def explore_paths(
     co: types.CodeType,
     op_by_num: dict,
     heap_consts: Dict[int, str],
-    max_paths: int = 6,
-    max_steps: int = 120,
+    max_paths: int = 8,
+    max_steps: int = 200,
 ) -> List[PathSpec]:
-    """Symbolically execute `co` along straight-line / bounded-branch paths."""
+    """Symbolically execute `co` along straight-line, bounded-branch, try/except, and bounded-loop paths."""
     instrs = decode_code(co, op_by_num)
+    exc_entries = _parse_exc_table(co)
     consts_lean = []
     for idx, c in enumerate(co.co_consts):
         if idx in heap_consts:
@@ -235,6 +266,40 @@ def explore_paths(
     )
     worklist = [init]
     completed: List[PathSpec] = []
+
+    def _fork_err(st: SymState, err_pc: int, hname: str, err_rhs_fn) -> None:
+        """Fork one failure path per trace on an effectful op (into exc handler or top-level err)."""
+        if st.forked_err or len(worklist) + len(completed) >= max_paths:
+            return
+        st.forked_err = True
+        st_e = st.clone()
+        ev = st_e.fresh_val("ev")
+        rt_err = st_e.fresh_rt()
+        st_e.hyps.append((f"{hname}_err{st_e.counter}", err_rhs_fn(ev, rt_err)))
+        st_e.rt_expr = rt_err
+        handler = _find_exc_handler(exc_entries, err_pc)
+        if handler is not None:
+            target, depth, lasti = handler
+            st_e.stack = st_e.stack[:depth]
+            if lasti:
+                st_e.stack.append(f"Val.int {err_pc * 2}")
+            st_e.stack.append(ev)
+            st_e.pc = target
+            st_e.steps += 1
+            worklist.append(st_e)
+        else:
+            completed.append(PathSpec(
+                kind="err",
+                steps=st_e.steps + 1,
+                ret_expr=ev,
+                final_rt=rt_err,
+                err_pc=err_pc,
+                val_vars=st_e.val_vars,
+                bool_vars=st_e.bool_vars,
+                rt_vars=st_e.rt_vars,
+                initial_fast_reads=st_e.initial_fast_reads,
+                hyps=st_e.hyps,
+            ))
 
     while worklist and len(completed) < max_paths:
         st = worklist.pop(0)
@@ -418,6 +483,13 @@ def explore_paths(
                     break
             elif op_name == "LOAD_GLOBAL":
                 nm = co.co_names[arg >> 1]
+                _fork_err(
+                    st, st.pc, "hg",
+                    lambda ev, rt_err, _nm=nm, _rt=st.rt_expr: (
+                        f"∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → "
+                        f"r.rt = {_rt} → loadGlobal e {lean_str(_nm)} r = .error (.exc {ev}) {{ r with rt := {rt_err} }}"
+                    ),
+                )
                 v = st.fresh_val("g")
                 rt_new = st.fresh_rt()
                 h = (
@@ -439,8 +511,14 @@ def explore_paths(
                     break
                 owner = st.stack.pop()
                 nm = co.co_names[arg >> 1]
-                rt_new = st.fresh_rt()
                 if arg & 1:
+                    _fork_err(
+                        st, st.pc, "hattr",
+                        lambda ev, rt_err, _o=owner, _nm=nm, _rt=st.rt_expr: (
+                            f"∀ ctx, om.getMethod ctx ({_o}) {lean_str(_nm)} ({_rt}) = .error (.exc {ev}) {rt_err}"
+                        ),
+                    )
+                    rt_new = st.fresh_rt()
                     m = st.fresh_val("m")
                     s_val = st.fresh_val("self")
                     st.hyps.append((
@@ -450,6 +528,13 @@ def explore_paths(
                     st.stack.append(m)
                     st.stack.append(s_val)
                 else:
+                    _fork_err(
+                        st, st.pc, "hattr",
+                        lambda ev, rt_err, _o=owner, _nm=nm, _rt=st.rt_expr: (
+                            f"∀ ctx, om.getAttr ctx ({_o}) {lean_str(_nm)} ({_rt}) = .error (.exc {ev}) {rt_err}"
+                        ),
+                    )
+                    rt_new = st.fresh_rt()
                     v = st.fresh_val("a")
                     st.hyps.append((
                         f"hattr{st.counter}",
@@ -465,6 +550,12 @@ def explore_paths(
                 owner = st.stack.pop()
                 val = st.stack.pop()
                 nm = co.co_names[arg]
+                _fork_err(
+                    st, st.pc, "hsattr",
+                    lambda ev, rt_err, _o=owner, _nm=nm, _v=val, _rt=st.rt_expr: (
+                        f"∀ ctx, om.setAttr ctx ({_o}) {lean_str(_nm)} ({_v}) ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
                 rt_new = st.fresh_rt()
                 st.hyps.append((
                     f"hsattr{st.counter}",
@@ -491,6 +582,12 @@ def explore_paths(
                     break
                 r = st.stack.pop()
                 l = st.stack.pop()
+                _fork_err(
+                    st, st.pc, "hbin",
+                    lambda ev, rt_err, _a=arg, _l=l, _r=r, _rt=st.rt_expr: (
+                        f"∀ ctx, om.binaryOp ctx {_a} ({_l}) ({_r}) ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
                 res = st.fresh_val("res")
                 rt_new = st.fresh_rt()
                 st.hyps.append((
@@ -506,6 +603,12 @@ def explore_paths(
                     break
                 r = st.stack.pop()
                 l = st.stack.pop()
+                _fork_err(
+                    st, st.pc, "hcmp",
+                    lambda ev, rt_err, _a=arg, _l=l, _r=r, _rt=st.rt_expr: (
+                        f"∀ ctx, evalCompareOp om ctx {_a} ({_l}) ({_r}) ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
                 res = st.fresh_val("cmp")
                 rt_new = st.fresh_rt()
                 st.hyps.append((
@@ -521,6 +624,12 @@ def explore_paths(
                     break
                 r = st.stack.pop()
                 l = st.stack.pop()
+                _fork_err(
+                    st, st.pc, "hcont",
+                    lambda ev, rt_err, _r=r, _l=l, _rt=st.rt_expr: (
+                        f"∀ ctx, om.contains ctx ({_r}) ({_l}) ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
                 b = st.fresh_bool("in")
                 rt_new = st.fresh_rt()
                 st.hyps.append((
@@ -537,6 +646,12 @@ def explore_paths(
                 sub = st.stack.pop()
                 cont = st.stack.pop()
                 val = st.stack.pop()
+                _fork_err(
+                    st, st.pc, "hssub",
+                    lambda ev, rt_err, _c=cont, _s=sub, _v=val, _rt=st.rt_expr: (
+                        f"∀ ctx, om.setItem ctx ({_c}) ({_s}) ({_v}) ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
                 rt_new = st.fresh_rt()
                 st.hyps.append((
                     f"hssub{st.counter}",
@@ -549,6 +664,12 @@ def explore_paths(
                 if not st.stack:
                     break
                 v = st.stack.pop()
+                _fork_err(
+                    st, st.pc, "htb",
+                    lambda ev, rt_err, _v=v, _rt=st.rt_expr: (
+                        f"∀ ctx, om.isTrue ctx ({_v}) ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
                 b = st.fresh_bool("tb")
                 rt_new = st.fresh_rt()
                 st.hyps.append((
@@ -594,9 +715,15 @@ def explore_paths(
                 del st.stack[len(st.stack) - arg:]
                 self_or_null = st.stack.pop()
                 callable_v = st.stack.pop()
+                args_lean = "[" + ", ".join(args_list) + "]"
+                _fork_err(
+                    st, st.pc, "hcall",
+                    lambda ev, rt_err, _fn=callable_v, _s=self_or_null, _al=args_lean, _rt=st.rt_expr: (
+                        f"∀ ctx, om.call ctx ({_fn}) (withSelf ({_s}) {_al}) [] ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
                 res = st.fresh_val("call")
                 rt_new = st.fresh_rt()
-                args_lean = "[" + ", ".join(args_list) + "]"
                 st.hyps.append((
                     f"hnoMeth{st.counter}",
                     f"methodParts ({callable_v}) ({st.rt_expr}) = .ok none ({st.rt_expr})",
@@ -617,6 +744,223 @@ def explore_paths(
                 st.rt_expr = rt_new
                 st.steps += 1
                 st.pc = next_pc
+            elif op_name == "EXTENDED_ARG":
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "UNPACK_SEQUENCE":
+                if not st.stack:
+                    break
+                seq = st.stack.pop()
+                _fork_err(
+                    st, st.pc, "hunpack",
+                    lambda ev, rt_err, _seq=seq, _a=arg, _rt=st.rt_expr: (
+                        f"∀ ctx, om.unpackSequence ctx ({_seq}) {_a} ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
+                items = [st.fresh_val("u") for _ in range(arg)]
+                rt_new = st.fresh_rt()
+                items_lean = "[" + ", ".join(items) + "]"
+                st.hyps.append((
+                    f"hunpack{st.counter}",
+                    f"∀ ctx, om.unpackSequence ctx ({seq}) {arg} ({st.rt_expr}) = .ok {items_lean} {rt_new}",
+                ))
+                for it_v in reversed(items):
+                    st.stack.append(it_v)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "CONVERT_VALUE":
+                if not st.stack:
+                    break
+                v = st.stack.pop()
+                conv_fn = {1: "om.str", 2: "om.repr", 3: "om.ascii"}.get(arg, "om.str")
+                _fork_err(
+                    st, st.pc, "hconv",
+                    lambda ev, rt_err, _fn=conv_fn, _v=v, _rt=st.rt_expr: (
+                        f"∀ ctx, {_fn} ctx ({_v}) ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
+                res = st.fresh_val("cv")
+                rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hconv{st.counter}",
+                    f"∀ ctx, {conv_fn} ctx ({v}) ({st.rt_expr}) = .ok {res} {rt_new}",
+                ))
+                st.stack.append(res)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "FORMAT_SIMPLE":
+                if not st.stack:
+                    break
+                v = st.stack.pop()
+                if v.startswith(".str "):
+                    st.stack.append(v)
+                else:
+                    _fork_err(
+                        st, st.pc, "hfmt",
+                        lambda ev, rt_err, _v=v, _rt=st.rt_expr: (
+                            f"∀ ctx, om.format ctx ({_v}) .null ({_rt}) = .error (.exc {ev}) {rt_err}"
+                        ),
+                    )
+                    res = st.fresh_val("fmt")
+                    rt_new = st.fresh_rt()
+                    st.hyps.append((
+                        f"hfmt{st.counter}",
+                        f"∀ ctx, om.format ctx ({v}) .null ({st.rt_expr}) = .ok {res} {rt_new}",
+                    ))
+                    st.stack.append(res)
+                    st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "BUILD_STRING":
+                if len(st.stack) < arg:
+                    break
+                vs = st.stack[len(st.stack) - arg:]
+                del st.stack[len(st.stack) - arg:]
+                vs_lean = "[" + ", ".join(vs) + "]"
+                st.stack.append(f".str (String.join ({vs_lean}.map fun | .str sv => sv | _ => \"\"))")
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "BINARY_SLICE":
+                if len(st.stack) < 3:
+                    break
+                stop_v = st.stack.pop()
+                start_v = st.stack.pop()
+                cont = st.stack.pop()
+                rt_alloc = f"{{ {st.rt_expr} with heap := ({st.rt_expr}).heap.push (.slice ({start_v}) ({stop_v}) .none) }}"
+                slice_ref = f".ref ({st.rt_expr}).heap.size"
+                _fork_err(
+                    st, st.pc, "hslice",
+                    lambda ev, rt_err, _c=cont, _sr=slice_ref, _ra=rt_alloc: (
+                        f"∀ ctx, om.getItem ctx ({_c}) ({_sr}) ({_ra}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
+                res = st.fresh_val("sl")
+                rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hslice{st.counter}",
+                    f"∀ ctx, om.getItem ctx ({cont}) ({slice_ref}) ({rt_alloc}) = .ok {res} {rt_new}",
+                ))
+                st.stack.append(res)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "BUILD_MAP":
+                if len(st.stack) < 2 * arg:
+                    break
+                del st.stack[len(st.stack) - 2 * arg:]
+                res = st.fresh_val("mp")
+                rt_new = st.fresh_rt()
+                st.stack.append(res)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "GET_ITER":
+                if not st.stack:
+                    break
+                obj = st.stack.pop()
+                _fork_err(
+                    st, st.pc, "hiter",
+                    lambda ev, rt_err, _o=obj, _rt=st.rt_expr: (
+                        f"∀ ctx, om.getIter ctx ({_o}) ({_rt}) = .error (.exc {ev}) {rt_err}"
+                    ),
+                )
+                it = st.fresh_val("it")
+                rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hiter{st.counter}",
+                    f"∀ ctx, om.getIter ctx ({obj}) ({st.rt_expr}) = .ok {it} {rt_new}",
+                ))
+                st.stack.append(it)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "FOR_ITER":
+                if not st.stack:
+                    break
+                it = st.stack[-1]
+                visits = st.loop_visits.get(st.pc, 0)
+                st.steps += 1
+                if visits < 1 and len(worklist) + len(completed) + 1 < max_paths:
+                    # Fork 1-step iteration path
+                    st_step = st.clone()
+                    st_step.loop_visits[st.pc] = visits + 1
+                    item = st_step.fresh_val("item")
+                    rt_step = st_step.fresh_rt()
+                    st_step.hyps.append((
+                        f"hnext{st_step.counter}",
+                        f"∀ ctx, om.iterNext ctx ({it}) ({st_step.rt_expr}) = .ok (some {item}) {rt_step}",
+                    ))
+                    st_step.stack.append(item)
+                    st_step.rt_expr = rt_step
+                    st_step.pc = next_pc
+                    worklist.append(st_step)
+                # Continue exhausted path
+                rt_ex = st.fresh_rt()
+                st.hyps.append((
+                    f"hnext_end{st.counter}",
+                    f"∀ ctx, om.iterNext ctx ({it}) ({st.rt_expr}) = .ok none {rt_ex}",
+                ))
+                st.rt_expr = rt_ex
+                st.pc = next_pc + arg
+            elif op_name in ("END_FOR", "POP_ITER"):
+                if st.stack:
+                    st.stack.pop()
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name in ("JUMP_BACKWARD", "JUMP_BACKWARD_NO_INTERRUPT"):
+                visits = st.loop_visits.get(st.pc, 0)
+                if visits >= 1:
+                    break
+                st.loop_visits[st.pc] = visits + 1
+                st.steps += 1
+                st.pc = next_pc - arg
+            elif op_name == "PUSH_EXC_INFO":
+                if not st.stack:
+                    break
+                exc = st.stack.pop()
+                st.stack.append(".none")
+                st.stack.append(exc)
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "CHECK_EXC_MATCH":
+                if len(st.stack) < 2:
+                    break
+                typ = st.stack.pop()
+                exc = st.stack[-1]
+                b = st.fresh_bool("excm")
+                rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hexcm{st.counter}",
+                    f"∀ ctx, om.excMatch ctx ({exc}) ({typ}) ({st.rt_expr}) = .ok {b} {rt_new}",
+                ))
+                st.stack.append(f".bool {b}")
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "POP_EXCEPT":
+                if st.stack:
+                    st.stack.pop()
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "RERAISE":
+                if not st.stack:
+                    break
+                ev = st.stack.pop()
+                completed.append(PathSpec(
+                    kind="err",
+                    steps=st.steps + 1,
+                    ret_expr=ev,
+                    final_rt=st.rt_expr,
+                    err_pc=st.pc,
+                    val_vars=st.val_vars,
+                    bool_vars=st.bool_vars,
+                    rt_vars=st.rt_vars,
+                    initial_fast_reads=st.initial_fast_reads,
+                    hyps=st.hyps,
+                ))
+                break
             elif op_name == "RETURN_VALUE":
                 if not st.stack:
                     break
@@ -638,14 +982,23 @@ def explore_paths(
                 if not st.stack:
                     break
                 exc_v = st.stack.pop()
-                # Check if exceptiontable is empty (uncaught top-level)
-                if len(co.co_exceptiontable) == 0:
-                    ev = st.fresh_val("ev")
-                    rt_new = st.fresh_rt()
-                    st.hyps.append((
-                        f"hraise{st.counter}",
-                        f"∀ ctx, doRaise om ctx ({exc_v}) Val.null ({st.rt_expr}) = .error (.exc {ev}) {rt_new}",
-                    ))
+                ev = st.fresh_val("ev")
+                rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hraise{st.counter}",
+                    f"∀ ctx, doRaise om ctx ({exc_v}) Val.null ({st.rt_expr}) = .error (.exc {ev}) {rt_new}",
+                ))
+                handler = _find_exc_handler(exc_entries, st.pc)
+                if handler is not None:
+                    target, depth, lasti = handler
+                    st.stack = st.stack[:depth]
+                    if lasti:
+                        st.stack.append(f"Val.int {st.pc * 2}")
+                    st.stack.append(ev)
+                    st.rt_expr = rt_new
+                    st.pc = target
+                    st.steps += 1
+                else:
                     completed.append(PathSpec(
                         kind="err",
                         steps=st.steps + 1,
@@ -658,7 +1011,7 @@ def explore_paths(
                         initial_fast_reads=st.initial_fast_reads,
                         hyps=st.hyps,
                     ))
-                break
+                    break
             else:
                 break
 

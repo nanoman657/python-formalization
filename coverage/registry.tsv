@@ -4775,3 +4775,4 @@ bcwp-genericpath-isdir	proven	Lib/genericpath.py	isdir
 bcwp-genericpath-islink	proven	Lib/genericpath.py	islink
 bytecode-wp-phase2-ast-unparse-set-precedence	proven	Lib/_ast_unparse.py	Unparser.set_precedence
 bytecode-wp-phase3-stat-concrete-bridge	proven	Lib/stat.py	S_IMODE,S_IFMT
+bytecode-wp-e38-fstring-concrete-bridge	proven	Lib/urllib/error.py	HTTPError.__str__

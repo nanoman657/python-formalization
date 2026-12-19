@@ -3431,6 +3431,178 @@ theorem runLoop_YIELD_VALUE (P : Program) (om : ObjModel) (n : Nat) (s : St) (c 
     MonadStateOf.get, EStateM.get, set, MonadStateOf.set, EStateM.set,
     hgen, hexc, show instrSize .YIELD_VALUE = 1 from by decide]
 
+/-! ## f-string & slice WP rules (`CONVERT_VALUE`, `FORMAT_SIMPLE`, `BUILD_STRING`, `BINARY_SLICE`) -/
+
+theorem runLoop_CONVERT_VALUE_str_ok (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (v res : Val) (rest : List Val) (rt' : Rt)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .CONVERT_VALUE, arg := 1 })
+    (hst : s.stack = v :: rest)
+    (hconv : om.str (evalCtx P om n) v s.regs.rt = .ok res rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with rt := rt', frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 1 }
+          stack := res :: rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hconv
+  subst hst
+  show stk 1 1 _ _ = _
+  refine (stk_ok (outs := [res])
+    (r := { (beginInstr .CONVERT_VALUE { regs := regs, stack := v :: rest }).regs with rt := rt' })
+    (by simp [beginInstr]) ?_ rfl).trans ?_
+  · simp [beginInstr, RM.lift, liftM, monadLift, MonadLift.monadLift,
+      bind, EStateM.bind, pure, EStateM.pure, hconv]
+  · simp [beginInstr, show instrSize .CONVERT_VALUE = 1 from by decide]
+
+theorem runLoop_CONVERT_VALUE_repr_ok (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (v res : Val) (rest : List Val) (rt' : Rt)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .CONVERT_VALUE, arg := 2 })
+    (hst : s.stack = v :: rest)
+    (hconv : om.repr (evalCtx P om n) v s.regs.rt = .ok res rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with rt := rt', frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 1 }
+          stack := res :: rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hconv
+  subst hst
+  show stk 1 1 _ _ = _
+  refine (stk_ok (outs := [res])
+    (r := { (beginInstr .CONVERT_VALUE { regs := regs, stack := v :: rest }).regs with rt := rt' })
+    (by simp [beginInstr]) ?_ rfl).trans ?_
+  · simp [beginInstr, RM.lift, liftM, monadLift, MonadLift.monadLift,
+      bind, EStateM.bind, pure, EStateM.pure, hconv]
+  · simp [beginInstr, show instrSize .CONVERT_VALUE = 1 from by decide]
+
+theorem runLoop_CONVERT_VALUE_ascii_ok (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (v res : Val) (rest : List Val) (rt' : Rt)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .CONVERT_VALUE, arg := 3 })
+    (hst : s.stack = v :: rest)
+    (hconv : om.ascii (evalCtx P om n) v s.regs.rt = .ok res rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with rt := rt', frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 1 }
+          stack := res :: rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hconv
+  subst hst
+  show stk 1 1 _ _ = _
+  refine (stk_ok (outs := [res])
+    (r := { (beginInstr .CONVERT_VALUE { regs := regs, stack := v :: rest }).regs with rt := rt' })
+    (by simp [beginInstr]) ?_ rfl).trans ?_
+  · simp [beginInstr, RM.lift, liftM, monadLift, MonadLift.monadLift,
+      bind, EStateM.bind, pure, EStateM.pure, hconv]
+  · simp [beginInstr, show instrSize .CONVERT_VALUE = 1 from by decide]
+
+theorem runLoop_FORMAT_SIMPLE_str (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (sv : String) (rest : List Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .FORMAT_SIMPLE, arg := arg })
+    (hst : s.stack = .str sv :: rest) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 1 }
+          stack := .str sv :: rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst
+  subst hst
+  show stk 1 1 _ _ = _
+  refine (stk_ok (outs := [.str sv])
+    (r := (beginInstr .FORMAT_SIMPLE { regs := regs, stack := .str sv :: rest }).regs)
+    (by simp [beginInstr]) ?_ rfl).trans ?_
+  · simp [beginInstr, pure, EStateM.pure]
+  · simp [beginInstr, show instrSize .FORMAT_SIMPLE = 1 from by decide]
+
+theorem runLoop_FORMAT_SIMPLE_other_ok (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (v res : Val) (rest : List Val) (rt' : Rt)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .FORMAT_SIMPLE, arg := arg })
+    (hst : s.stack = v :: rest)
+    (hns : ∀ sv, v ≠ .str sv)
+    (hfmt : om.format (evalCtx P om n) v .null s.regs.rt = .ok res rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with rt := rt', frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 1 }
+          stack := res :: rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hfmt
+  subst hst
+  show stk 1 1 _ _ = _
+  refine (stk_ok (outs := [res])
+    (r := { (beginInstr .FORMAT_SIMPLE { regs := regs, stack := v :: rest }).regs with rt := rt' })
+    (by simp [beginInstr]) ?_ rfl).trans ?_
+  · cases v with
+    | str sv => exact absurd rfl (hns sv)
+    | _ =>
+      simp [beginInstr, RM.lift, liftM, monadLift, MonadLift.monadLift,
+        bind, EStateM.bind, pure, EStateM.pure, hfmt]
+  · simp [beginInstr, show instrSize .FORMAT_SIMPLE = 1 from by decide]
+
+theorem runLoop_BUILD_STRING (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (vs rest : List Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .BUILD_STRING, arg := arg })
+    (hst : s.stack = vs.reverse ++ rest) (hlen : vs.length = arg) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 1 }
+          stack := .str (String.join (vs.map fun | .str sv => sv | _ => "")) :: rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst
+  subst hst
+  show stk arg 1 _ _ = _
+  have htake : (vs.reverse ++ rest).take arg = vs.reverse := by
+    rw [List.take_append_of_le_length (by simp [hlen])]
+    exact List.take_of_length_le (by simp [hlen])
+  have hdrop : (vs.reverse ++ rest).drop arg = rest := by
+    rw [List.drop_append_of_le_length (by simp [hlen])]
+    simp [hlen]
+  refine (stk_ok (outs := [.str (String.join (vs.map fun | .str sv => sv | _ => ""))])
+    (r := (beginInstr .BUILD_STRING { regs := regs, stack := vs.reverse ++ rest }).regs)
+    (by simp [beginInstr, hlen]) ?_ rfl).trans ?_
+  · simp [beginInstr, htake, pure, EStateM.pure]; rfl
+  · simp [beginInstr, hdrop, show instrSize .BUILD_STRING = 1 from by decide]
+
+theorem runLoop_BINARY_SLICE_ok (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (cont startV stopV res : Val) (rest : List Val) (rt' : Rt)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .BINARY_SLICE, arg := arg })
+    (hst : s.stack = stopV :: startV :: cont :: rest)
+    (hget : om.getItem (evalCtx P om n) cont (.ref s.regs.rt.heap.size)
+      { s.regs.rt with heap := s.regs.rt.heap.push (.slice startV stopV .none) } = .ok res rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with rt := rt', frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 1 }
+          stack := res :: rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hget
+  subst hst
+  show (do _SPECIALIZE_BINARY_SLICE; _BINARY_SLICE _) _ = _
+  simp only [_SPECIALIZE_BINARY_SLICE, bind, EStateM.bind, pure, EStateM.pure]
+  show stk 3 1 _ _ = _
+  refine (stk_ok (outs := [res])
+    (r := { (beginInstr .BINARY_SLICE { regs := regs, stack := stopV :: startV :: cont :: rest }).regs with rt := rt' })
+    (by simp [beginInstr]) ?_ rfl).trans ?_
+  · simp [beginInstr, buildSlice2, alloc, RM.lift, liftM, monadLift, MonadLift.monadLift,
+      bind, EStateM.bind, pure, EStateM.pure, hget]
+  · simp [beginInstr, show instrSize .BINARY_SLICE = 1 from by decide]
+
 end PyLean.Bytecode.WP
 
 

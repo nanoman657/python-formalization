@@ -1496,6 +1496,100 @@ private def stepRunLoop (g : MVarId) (lhs rhs : Expr) : TacticM Bool := do
     commit (mkAppN (Lean.mkConst ``runLoop_POP_ITER)
       #[P, om, n', s, c, argLit, a, b, rest, hc, hi, hst])
 
+  | ``Op.CONVERT_VALUE =>
+    let some n' ← splitFuel fuel 1 | return false
+    let v :: restItems := stkItems | return false
+    let rest := mkConsList valTy restItems (some stkTail)
+    let expectedStk := mkListCons valTy v rest
+    if !(← isDefEq flatStack expectedStk) then return false
+    let hst ← mkEqRefl expectedStk
+    let hi ← mkEqRefl (mkOptionSome (Lean.mkConst ``Instr) (mkInstr opName argLit))
+    let ctxE := mkApp3 (Lean.mkConst ``evalCtx) P om n'
+    let resM ← mkFreshExprMVar valTy
+    let rtM ← mkFreshExprMVar rtTy
+    let (omFn, thmName) :=
+      if opArg == 1 then (``ObjModel.str, ``runLoop_CONVERT_VALUE_str_ok)
+      else if opArg == 2 then (``ObjModel.repr, ``runLoop_CONVERT_VALUE_repr_ok)
+      else (``ObjModel.ascii, ``runLoop_CONVERT_VALUE_ascii_ok)
+    if opArg != 1 && opArg != 2 && opArg != 3 then return false
+    let okTgt ← mkEq (mkApp4 (Lean.mkConst omFn) om ctxE v rt) (mkEOk rtTy valTy resM rtM)
+    let some hconv ← findHyp okTgt | return false
+    commit (mkAppN (Lean.mkConst thmName)
+      #[P, om, n', s, c, v, ← instantiateMVars resM, rest, ← reduceStruct (← instantiateMVars rtM), hc, hi, hst, hconv])
+
+  | ``Op.FORMAT_SIMPLE =>
+    let some n' ← splitFuel fuel 1 | return false
+    let v :: restItems := stkItems | return false
+    let rest := mkConsList valTy restItems (some stkTail)
+    let hi ← mkEqRefl (mkOptionSome (Lean.mkConst ``Instr) (mkInstr opName argLit))
+    let vW ← reduceStruct v
+    if vW.isAppOfArity ``Val.str 1 then
+      let sv := vW.appArg!
+      let expectedStk := mkListCons valTy (Lean.mkApp (Lean.mkConst ``Val.str) sv) rest
+      if !(← isDefEq flatStack expectedStk) then return false
+      let hst ← mkEqRefl expectedStk
+      commit (mkAppN (Lean.mkConst ``runLoop_FORMAT_SIMPLE_str)
+        #[P, om, n', s, c, argLit, sv, rest, hc, hi, hst])
+    else
+      let expectedStk := mkListCons valTy v rest
+      if !(← isDefEq flatStack expectedStk) then return false
+      let hst ← mkEqRefl expectedStk
+      let hnsTgt ← withLocalDeclD `sv strTy fun sv => do
+        mkForallFVars #[sv] (Lean.mkApp (Lean.mkConst ``Not) (← mkEq v (Lean.mkApp (Lean.mkConst ``Val.str) sv)))
+      let some hns ← findHyp hnsTgt | return false
+      let ctxE := mkApp3 (Lean.mkConst ``evalCtx) P om n'
+      let resM ← mkFreshExprMVar valTy
+      let rtM ← mkFreshExprMVar rtTy
+      let okTgt ← mkEq (mkApp5 (Lean.mkConst ``ObjModel.format) om ctxE v (Lean.mkConst ``Val.null) rt)
+        (mkEOk rtTy valTy resM rtM)
+      let some hfmt ← findHyp okTgt | return false
+      commit (mkAppN (Lean.mkConst ``runLoop_FORMAT_SIMPLE_other_ok)
+        #[P, om, n', s, c, argLit, v, ← instantiateMVars resM, rest, ← reduceStruct (← instantiateMVars rtM), hc, hi, hst, hns, hfmt])
+
+  | ``Op.BUILD_STRING =>
+    let some n' ← splitFuel fuel 1 | return false
+    if stkItems.length < opArg then return false
+    let vs := (stkItems.take opArg).reverse
+    let vsE := mkConsList valTy vs
+    let rest := mkConsList valTy (stkItems.drop opArg) (some stkTail)
+    let revVs ← mkAppM ``List.reverse #[vsE]
+    let expectedStk ← mkAppM ``List.append #[revVs, rest]
+    if !(← isDefEq flatStack expectedStk) then return false
+    let hst ← mkEqRefl expectedStk
+    let hlen ← mkEqRefl argLit
+    let hi ← mkEqRefl (mkOptionSome (Lean.mkConst ``Instr) (mkInstr opName argLit))
+    commit (mkAppN (Lean.mkConst ``runLoop_BUILD_STRING)
+      #[P, om, n', s, c, argLit, vsE, rest, hc, hi, hst, hlen])
+
+  | ``Op.BINARY_SLICE =>
+    let some n' ← splitFuel fuel 1 | return false
+    let stopV :: startV :: cont :: restItems := stkItems | return false
+    let rest := mkConsList valTy restItems (some stkTail)
+    let expectedStk := mkListCons valTy stopV (mkListCons valTy startV (mkListCons valTy cont rest))
+    if !(← isDefEq flatStack expectedStk) then return false
+    let hst ← mkEqRefl expectedStk
+    let hi ← mkEqRefl (mkOptionSome (Lean.mkConst ``Instr) (mkInstr opName argLit))
+    let ctxE := mkApp3 (Lean.mkConst ``evalCtx) P om n'
+    let heapE := mkApp (Lean.mkConst ``Rt.heap) rt
+    let slRef := Lean.mkApp (Lean.mkConst ``Val.ref) (mkApp (Lean.mkConst ``Array.size [Level.zero]) heapE)
+    let slObj := mkApp3 (Lean.mkConst ``Obj.slice) startV stopV (Lean.mkConst ``Val.none)
+    let rtSlice ← mkAppM ``Rt.mk #[
+      ← mkAppM ``Array.push #[heapE, slObj],
+      mkApp (Lean.mkConst ``Rt.out) rt, mkApp (Lean.mkConst ``Rt.excInfo) rt,
+      mkApp (Lean.mkConst ``Rt.pyRecursionRemaining) rt, mkApp (Lean.mkConst ``Rt.recursionLimit) rt,
+      mkApp (Lean.mkConst ``Rt.nextVersion) rt, mkApp (Lean.mkConst ``Rt.builtinsDict) rt,
+      mkApp (Lean.mkConst ``Rt.stackSpace) rt, mkApp (Lean.mkConst ``Rt.pendingExc) rt,
+      mkApp (Lean.mkConst ``Rt.sameImmediate) rt, mkApp (Lean.mkConst ``Rt.emptyTuple) rt,
+      mkApp (Lean.mkConst ``Rt.asyncGenFirstiter) rt, mkApp (Lean.mkConst ``Rt.coroOriginDepth) rt,
+      mkApp (Lean.mkConst ``Rt.cRecursionReached) rt, mkApp (Lean.mkConst ``Rt.profile) rt]
+    let resM ← mkFreshExprMVar valTy
+    let rtM ← mkFreshExprMVar rtTy
+    let okTgt ← mkEq (mkApp5 (Lean.mkConst ``ObjModel.getItem) om ctxE cont slRef rtSlice)
+      (mkEOk rtTy valTy resM rtM)
+    let some hget ← findHyp okTgt | return false
+    commit (mkAppN (Lean.mkConst ``runLoop_BINARY_SLICE_ok)
+      #[P, om, n', s, c, argLit, cont, startV, stopV, ← instantiateMVars resM, rest, ← reduceStruct (← instantiateMVars rtM), hc, hi, hst, hget])
+
   | ``Op.GET_ITER =>
     let some n' ← splitFuel fuel 1 | return false
     let o :: restItems := stkItems | return false
