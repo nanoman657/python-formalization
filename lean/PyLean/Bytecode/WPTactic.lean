@@ -379,6 +379,16 @@ private partial def splitFuel (fuel : Expr) (k : Nat) : MetaM (Option Expr) := d
 /-- Search the local context for a hypothesis matching `target` (possibly quantified over `∀` or equality premises). -/
 private def findHyp (target : Expr) : MetaM (Option Expr) := do
   let lctx ← getLCtx
+  -- Exact match first so universally quantified hypotheses (e.g. `∀ sv, v ≠ .str sv`) match cleanly.
+  for ldecl in lctx do
+    if ldecl.isImplementationDetail then continue
+    let st ← saveState
+    try
+      if ← isDefEq ldecl.type target then
+        return some ldecl.toExpr
+      restoreState st
+    catch _ =>
+      restoreState st
   for ldecl in lctx do
     if ldecl.isImplementationDetail then continue
     let st ← saveState
@@ -416,16 +426,56 @@ private def findLocalCode (P codeIdx : Expr) : MetaM (Option (Expr × Expr)) := 
     return some (cVal, hc)
   return none
 
-private def findFastElem (fast : Expr) (idx : Nat) : MetaM (Option (Expr × Expr)) := do
+private partial def proveLtArraySize (idx : Nat) (arr : Expr) : MetaM (Option Expr) := do
+  let arr ← reduceStruct arr
+  let szE ← mkAppM ``Array.size #[arr]
+  let tgt ← mkAppM ``LT.lt #[mkNatLit idx, szE]
+  if let some h ← findHyp tgt then
+    return some h
+  if arr.isAppOfArity ``Array.setIfInBounds 4 then
+    let args := arr.getAppArgs
+    let inner := args[1]!
+    if let some hIn ← proveLtArraySize idx inner then
+      let eqSz ← mkAppOptM ``Array.size_setIfInBounds #[some valTy, some inner, some args[2]!, some args[3]!]
+      let h ← mkEqMPR (← mkAppM ``congrArg #[← withLocalDeclD `n natTy fun n => do mkLambdaFVars #[n] (← mkAppM ``LT.lt #[mkNatLit idx, n]), eqSz]) hIn
+      return some h
+  return none
+
+private partial def findFastElem (fast : Expr) (idx : Nat) : MetaM (Option (Expr × Expr)) := do
   let fast ← reduceStruct fast
   if let some xs ← parseValArray? fast then
     if h : idx < xs.length then
       let v := xs[idx]
       let lhs ← mkGetElem? (mkApp (Lean.mkConst ``Array [Level.zero]) valTy) valTy natTy fast (mkNatLit idx)
-      let tgt ← mkEq lhs (mkOptionSome valTy v)
       if ← isDefEq lhs (mkOptionSome valTy v) then
         return some (v, ← mkEqRefl (mkOptionSome valTy v))
-      let _ := tgt
+  if fast.isAppOfArity ``Array.setIfInBounds 4 then
+    let args := fast.getAppArgs
+    let inner := args[1]!
+    let iExpr := args[2]!
+    let aVal := args[3]!
+    if let some iNat ← evalNat? iExpr then
+      if iNat == idx then
+        if let some hsz ← proveLtArraySize idx inner then
+          let hself ← mkAppOptM ``Array.getElem?_setIfInBounds_self #[some valTy, some inner, some iExpr, some aVal]
+          let hselfTy ← inferType hself
+          let some (_, _, hselfRhs) := hselfTy.eq? | return none
+          let iteArgs := hselfRhs.getAppArgs
+          if hIte : hselfRhs.isAppOfArity ``ite 5 then
+            let cProp := iteArgs[1]!
+            let decInst := iteArgs[2]!
+            let hlt ← mkExpectedTypeHint hsz cProp
+            let hpos ← mkAppOptM ``ite_eq_left #[some cProp, some decInst, some hlt, some iteArgs[0]!, some iteArgs[3]!, some iteArgs[4]!]
+            let h1 ← mkEqTrans hself hpos
+            let tgt ← mkEq (← mkGetElem? (mkApp (Lean.mkConst ``Array [Level.zero]) valTy) valTy natTy fast (mkNatLit idx)) (mkOptionSome valTy aVal)
+            let h2 ← mkExpectedTypeHint h1 tgt
+            return some (aVal, h2)
+      else
+        if let some (v, hIn) ← findFastElem inner idx then
+          let hne ← mkFreshExprMVar (mkApp (Lean.mkConst ``Not) (← mkEq iExpr (mkNatLit idx)))
+          let _ ← (hne.mvarId!.assign (← mkDecideProof (mkApp (Lean.mkConst ``Not) (← mkEq iExpr (mkNatLit idx)))))
+          let hstep ← mkAppOptM ``Array.getElem?_setIfInBounds_ne #[some valTy, some inner, some iExpr, some (mkNatLit idx), some hne, some aVal]
+          return some (v, ← mkEqTrans hstep hIn)
   let v ← mkFreshExprMVar valTy
   let lhs ← mkGetElem? (mkApp (Lean.mkConst ``Array [Level.zero]) valTy) valTy natTy fast (mkNatLit idx)
   let tgt ← mkEq lhs (mkOptionSome valTy v)

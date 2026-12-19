@@ -172,6 +172,7 @@ class SymState:
     rt_vars: List[str] = field(default_factory=list)
     val_vars: List[str] = field(default_factory=list)
     bool_vars: List[str] = field(default_factory=list)
+    str_vars: List[str] = field(default_factory=list)
     hyps: List[Tuple[str, str]] = field(default_factory=list)
     initial_fast_reads: Dict[int, str] = field(default_factory=dict)
     stored_fast_slots: set = field(default_factory=set)
@@ -189,6 +190,7 @@ class SymState:
             rt_vars=list(self.rt_vars),
             val_vars=list(self.val_vars),
             bool_vars=list(self.bool_vars),
+            str_vars=list(self.str_vars),
             hyps=list(self.hyps),
             initial_fast_reads=dict(self.initial_fast_reads),
             stored_fast_slots=set(self.stored_fast_slots),
@@ -215,6 +217,12 @@ class SymState:
         self.bool_vars.append(name)
         return name
 
+    def fresh_str(self, prefix: str = "s") -> str:
+        self.counter += 1
+        name = f"{prefix}{self.counter}"
+        self.str_vars.append(name)
+        return name
+
     def read_fast(self, idx: int) -> str:
         if idx in self.fast:
             return self.fast[idx]
@@ -238,6 +246,7 @@ class PathSpec:
     rt_vars: List[str]
     initial_fast_reads: Dict[int, str]
     hyps: List[Tuple[str, str]]
+    str_vars: List[str] = field(default_factory=list)
 
 
 def _parse_exc_table(co: types.CodeType):
@@ -255,6 +264,14 @@ def _find_exc_handler(entries, pc: int):
         if start <= pc < end:
             return (target, depth, lasti)
     return None
+
+
+def _subst_bool_var(st: SymState, var: str, val_str: str) -> None:
+    pat = re.compile(rf"\b{re.escape(var)}\b")
+    st.hyps = [(hn, pat.sub(val_str, ht)) for hn, ht in st.hyps]
+    st.stack = [pat.sub(val_str, item) for item in st.stack]
+    st.fast = {k: pat.sub(val_str, v) for k, v in st.fast.items()}
+    st.bool_vars = [b for b in st.bool_vars if b != var]
 
 
 def explore_paths(
@@ -316,6 +333,7 @@ def explore_paths(
                 rt_vars=st_e.rt_vars,
                 initial_fast_reads=st_e.initial_fast_reads,
                 hyps=st_e.hyps,
+                str_vars=st_e.str_vars,
             ))
 
     while worklist and len(completed) < max_paths:
@@ -536,16 +554,60 @@ def explore_paths(
                     # Fork: cannot easily split arbitrary non-literal `.bool (...)` unless we add a hyp
                     # If top is `.bool <expr>`, we can add `hbr : (<expr>) = true` / `false`
                     if top.startswith(".bool "):
-                        bexpr = top[len(".bool "):]
+                        bexpr = top[len(".bool "):].strip()
                         if len(worklist) + len(completed) + 2 <= max_paths:
+                            bvar = None
+                            if bexpr in st.bool_vars:
+                                bvar = bexpr
+                            else:
+                                refs = [bv for bv in st.bool_vars if re.search(rf"\b{re.escape(bv)}\b", bexpr)]
+                                if len(refs) == 1:
+                                    bvar = refs[0]
                             st_t = st.clone()
-                            st_t.hyps.append((f"hbr{st_t.counter}", f"({bexpr}) = true"))
-                            st_t.pc = (next_pc + arg) if op_name == "POP_JUMP_IF_TRUE" else next_pc
-                            worklist.append(st_t)
-
                             st_f = st.clone()
-                            st_f.hyps.append((f"hbr{st_f.counter}", f"({bexpr}) = false"))
-                            st_f.pc = (next_pc + arg) if op_name == "POP_JUMP_IF_FALSE" else next_pc
+                            if bvar is not None:
+                                # Substitute the bool variable directly so evalBool? sees a concrete Bool.
+                                _subst_bool_var(st_t, bvar, "true")
+                                _subst_bool_var(st_f, bvar, "false")
+                                # Determine which branch corresponds to condition true/false.
+                                if bexpr == bvar:
+                                    st_t.pc = (next_pc + arg) if op_name == "POP_JUMP_IF_TRUE" else next_pc
+                                    st_f.pc = (next_pc + arg) if op_name == "POP_JUMP_IF_FALSE" else next_pc
+                                else:
+                                    pat_bv = re.compile(rf"\b{re.escape(bvar)}\b")
+                                    def _eval_simple_bool(expr: str) -> Optional[bool]:
+                                        e = expr.replace("^^^", "^").replace("if ", "").replace(" then ", " if ").replace(" else ", " else ")
+                                        try:
+                                            # Handle CONTAINS_OP shape: (((if true then 1 else 0) ^^^ k) != 0)
+                                            m = re.fullmatch(r"\(+\s*\(?\s*if\s+(true|false)\s+then\s+1\s+else\s+0\s*\)?\s*\^\^\^\s*(\d+)\s*\)?\s*!=\s*0\s*\)+", expr)
+                                            if m:
+                                                v = 1 if m.group(1) == "true" else 0
+                                                return (v ^ int(m.group(2))) != 0
+                                            m2 = re.fullmatch(r"!\(\s*(true|false)\s*\)", expr)
+                                            if m2:
+                                                return m2.group(1) == "false"
+                                        except Exception:
+                                            pass
+                                        return None
+                                    tv = _eval_simple_bool(pat_bv.sub("true", bexpr))
+                                    fv = _eval_simple_bool(pat_bv.sub("false", bexpr))
+                                    if tv is True and fv is False:
+                                        st_t.pc = (next_pc + arg) if op_name == "POP_JUMP_IF_TRUE" else next_pc
+                                        st_f.pc = (next_pc + arg) if op_name == "POP_JUMP_IF_FALSE" else next_pc
+                                    elif tv is False and fv is True:
+                                        st_t.pc = (next_pc + arg) if op_name == "POP_JUMP_IF_FALSE" else next_pc
+                                        st_f.pc = (next_pc + arg) if op_name == "POP_JUMP_IF_TRUE" else next_pc
+                                    else:
+                                        st_t.hyps.append((f"hbr{st_t.counter}", f"({pat_bv.sub('true', bexpr)}) = true"))
+                                        st_t.pc = (next_pc + arg) if op_name == "POP_JUMP_IF_TRUE" else next_pc
+                                        st_f.hyps.append((f"hbr{st_f.counter}", f"({pat_bv.sub('false', bexpr)}) = false"))
+                                        st_f.pc = (next_pc + arg) if op_name == "POP_JUMP_IF_FALSE" else next_pc
+                            else:
+                                st_t.hyps.append((f"hbr{st_t.counter}", f"({bexpr}) = true"))
+                                st_t.pc = (next_pc + arg) if op_name == "POP_JUMP_IF_TRUE" else next_pc
+                                st_f.hyps.append((f"hbr{st_f.counter}", f"({bexpr}) = false"))
+                                st_f.pc = (next_pc + arg) if op_name == "POP_JUMP_IF_FALSE" else next_pc
+                            worklist.append(st_t)
                             worklist.append(st_f)
                     break
             elif op_name in ("POP_JUMP_IF_NONE", "POP_JUMP_IF_NOT_NONE"):
@@ -840,7 +902,7 @@ def explore_paths(
                 _fork_err(
                     st, st.pc, "hunpack",
                     lambda ev, rt_err, _seq=seq, _a=arg, _rt=st.rt_expr: (
-                        f"∀ ctx, om.unpackSequence ctx ({_seq}) {_a} ({_rt}) = .error (.exc {ev}) {rt_err}"
+                        f"∀ ctx, (unpackIterable om ctx ({_seq}) {_a} none : RM (List Val)) ({_rt}) = .error (.exc {ev}) {rt_err}"
                     ),
                 )
                 items = [st.fresh_val("u") for _ in range(arg)]
@@ -848,7 +910,7 @@ def explore_paths(
                 items_lean = "[" + ", ".join(items) + "]"
                 st.hyps.append((
                     f"hunpack{st.counter}",
-                    f"∀ ctx, om.unpackSequence ctx ({seq}) {arg} ({st.rt_expr}) = .ok {items_lean} {rt_new}",
+                    f"∀ ctx, (unpackIterable om ctx ({seq}) {arg} none : RM (List Val)) ({st.rt_expr}) = .ok {items_lean} {rt_new}",
                 ))
                 for it_v in reversed(items):
                     st.stack.append(it_v)
@@ -866,13 +928,13 @@ def explore_paths(
                         f"∀ ctx, {_fn} ctx ({_v}) ({_rt}) = .error (.exc {ev}) {rt_err}"
                     ),
                 )
-                res = st.fresh_val("cv")
+                sv = st.fresh_str("cv")
                 rt_new = st.fresh_rt()
                 st.hyps.append((
                     f"hconv{st.counter}",
-                    f"∀ ctx, {conv_fn} ctx ({v}) ({st.rt_expr}) = .ok {res} {rt_new}",
+                    f"∀ ctx, {conv_fn} ctx ({v}) ({st.rt_expr}) = .ok (.str {sv}) {rt_new}",
                 ))
-                st.stack.append(res)
+                st.stack.append(f".str {sv}")
                 st.rt_expr = rt_new
                 st.steps += 1
                 st.pc = next_pc
@@ -892,6 +954,10 @@ def explore_paths(
                     res = st.fresh_val("fmt")
                     rt_new = st.fresh_rt()
                     st.hyps.append((
+                        f"hns{st.counter}",
+                        f"∀ sv, ({v}) ≠ .str sv",
+                    ))
+                    st.hyps.append((
                         f"hfmt{st.counter}",
                         f"∀ ctx, om.format ctx ({v}) .null ({st.rt_expr}) = .ok {res} {rt_new}",
                     ))
@@ -904,8 +970,9 @@ def explore_paths(
                     break
                 vs = st.stack[len(st.stack) - arg:]
                 del st.stack[len(st.stack) - arg:]
-                vs_lean = "[" + ", ".join(vs) + "]"
-                st.stack.append(f".str (String.join ({vs_lean}.map fun | .str sv => sv | _ => \"\"))")
+                vs_typed = [f"Val.str {v[5:]}" if v.startswith(".str ") else v for v in vs]
+                vs_lean = "([" + ", ".join(vs_typed) + "] : List Val)"
+                st.stack.append(f".str (String.join ({vs_lean}.map fun | Val.str sv => sv | _ => \"\"))")
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "BINARY_SLICE":
@@ -1299,6 +1366,7 @@ def explore_paths(
                         rt_vars=list(st.rt_vars),
                         initial_fast_reads=dict(st.initial_fast_reads),
                         hyps=list(st.hyps),
+                        str_vars=list(st.str_vars),
                     ))
                 res = st.fresh_val("sent")
                 st.stack.append(res)
@@ -1448,6 +1516,7 @@ def explore_paths(
                     rt_vars=st.rt_vars,
                     initial_fast_reads=st.initial_fast_reads,
                     hyps=st.hyps,
+                    str_vars=st.str_vars,
                 ))
                 break
             elif op_name == "RETURN_VALUE":
@@ -1465,6 +1534,7 @@ def explore_paths(
                     rt_vars=st.rt_vars,
                     initial_fast_reads=st.initial_fast_reads,
                     hyps=st.hyps,
+                    str_vars=st.str_vars,
                 ))
                 break
             elif op_name == "RAISE_VARARGS" and arg in (0, 1, 2):
@@ -1500,6 +1570,7 @@ def explore_paths(
                         rt_vars=st.rt_vars,
                         initial_fast_reads=st.initial_fast_reads,
                         hyps=st.hyps,
+                        str_vars=st.str_vars,
                     ))
                     break
             else:
@@ -1522,6 +1593,8 @@ def render_path_prop(
         binders.append(f"({' '.join(all_vals)} : Val)")
     if p.bool_vars:
         binders.append(f"({' '.join(p.bool_vars)} : Bool)")
+    if p.str_vars:
+        binders.append(f"({' '.join(p.str_vars)} : String)")
 
     code_app = code_def + "".join(f" {hp}" for hp in heap_params)
     hyps = [
