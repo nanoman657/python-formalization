@@ -1066,6 +1066,34 @@ theorem runLoop_POP_JUMP_IF_TRUE (P : Program) (om : ObjModel) (n : Nat) (s : St
     rw [jumpIf_eval e c s0.regs b hc' hn']
   · simp [s0, beginInstr]
 
+theorem runLoop_POP_JUMP_IF_FALSE_eq (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (b bLit : Bool) (rest : List Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .POP_JUMP_IF_FALSE, arg := arg })
+    (hst : s.stack = .bool b :: rest)
+    (hb : b = bLit) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := condJumpNext c s.regs.next arg (!bLit) }
+          stack := rest } := by
+  subst hb
+  exact runLoop_POP_JUMP_IF_FALSE P om n s c arg b rest hc hi hst
+
+theorem runLoop_POP_JUMP_IF_TRUE_eq (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (b bLit : Bool) (rest : List Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .POP_JUMP_IF_TRUE, arg := arg })
+    (hst : s.stack = .bool b :: rest)
+    (hb : b = bLit) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := condJumpNext c s.regs.next arg bLit }
+          stack := rest } := by
+  subst hb
+  exact runLoop_POP_JUMP_IF_TRUE P om n s c arg b rest hc hi hst
+
 theorem runLoop_POP_JUMP_IF_NONE (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
     (arg : Nat) (v : Val) (rest : List Val)
     (hc : P[s.regs.frame.code]? = some c)
@@ -1103,6 +1131,35 @@ theorem runLoop_POP_JUMP_IF_NONE (P : Program) (om : ObjModel) (n : Nat) (s : St
   simp only [bind, EStateM.bind, h1]
   simpa [s0, beginInstr] using h2
 
+theorem runLoop_POP_JUMP_IF_NONE_eq (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (v : Val) (rest : List Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .POP_JUMP_IF_NONE, arg := arg })
+    (hst : s.stack = v :: rest)
+    (hv : v = .none) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := condJumpNext c s.regs.next arg true }
+          stack := rest } := by
+  have h := runLoop_POP_JUMP_IF_NONE P om n s c arg v rest hc hi hst
+  simpa [hv] using h
+
+theorem runLoop_POP_JUMP_IF_NONE_ne (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (v : Val) (rest : List Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .POP_JUMP_IF_NONE, arg := arg })
+    (hst : s.stack = v :: rest)
+    (hv : v ≠ .none) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := condJumpNext c s.regs.next arg false }
+          stack := rest } := by
+  have h := runLoop_POP_JUMP_IF_NONE P om n s c arg v rest hc hi hst
+  have hbeq : (v == .none) = false := by cases v <;> simp at hv ⊢
+  simpa [hbeq] using h
+
 theorem runLoop_POP_JUMP_IF_NOT_NONE (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
     (arg : Nat) (v : Val) (rest : List Val)
     (hc : P[s.regs.frame.code]? = some c)
@@ -1139,6 +1196,35 @@ theorem runLoop_POP_JUMP_IF_NOT_NONE (P : Program) (om : ObjModel) (n : Nat) (s 
   change ((_IS_NONE >>= fun _ => _POP_JUMP_IF_FALSE e) s0) = _
   simp only [bind, EStateM.bind, h1]
   simpa [s0, beginInstr] using h2
+
+theorem runLoop_POP_JUMP_IF_NOT_NONE_eq (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (v : Val) (rest : List Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .POP_JUMP_IF_NOT_NONE, arg := arg })
+    (hst : s.stack = v :: rest)
+    (hv : v = .none) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := condJumpNext c s.regs.next arg false }
+          stack := rest } := by
+  have h := runLoop_POP_JUMP_IF_NOT_NONE P om n s c arg v rest hc hi hst
+  simpa [hv] using h
+
+theorem runLoop_POP_JUMP_IF_NOT_NONE_ne (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (v : Val) (rest : List Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .POP_JUMP_IF_NOT_NONE, arg := arg })
+    (hst : s.stack = v :: rest)
+    (hv : v ≠ .none) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := condJumpNext c s.regs.next arg true }
+          stack := rest } := by
+  have h := runLoop_POP_JUMP_IF_NOT_NONE P om n s c arg v rest hc hi hst
+  have hbeq : (v == .none) = false := by cases v <;> simp at hv ⊢
+  simpa [hbeq] using h
 
 /-! ## Builders: `BUILD_TUPLE`, `BUILD_LIST` -/
 
@@ -3237,6 +3323,133 @@ theorem runLoop_LOAD_SPECIAL_ok (P : Program) (om : ObjModel) (n : Nat) (s : St)
   · simp [beginInstr, liftM, monadLift, MonadLift.monadLift, RM.lift,
       bind, EStateM.bind, pure, EStateM.pure, hsp]
   · simp [beginInstr, show instrSize .LOAD_SPECIAL = 1 from by decide]
+
+theorem runLoop_CALL_FUNCTION_EX_ok (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (func selfOrNull callargs kwargs res : Val) (rest : List Val) (rt' : Rt)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .CALL_FUNCTION_EX, arg := arg })
+    (hst : s.stack = kwargs :: callargs :: selfOrNull :: func :: rest)
+    (htup : (isExactTuple callargs : RM Bool) s.regs.rt = .ok true s.regs.rt)
+    (hnotFn : (isFunction func : RM Bool) s.regs.rt = .ok false s.regs.rt)
+    (hcall : om.callDict (evalCtx P om n) func callargs kwargs s.regs.rt = .ok res rt')
+    (hpend : rt'.pendingExc = .null) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with rt := rt', frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 2 }
+          stack := res :: rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst htup hnotFn hcall
+  subst hst
+  let e := stepEnv P om n { op := .CALL_FUNCTION_EX, arg := arg } regs.next
+  let s0 := beginInstr .CALL_FUNCTION_EX { regs := regs, stack := kwargs :: callargs :: selfOrNull :: func :: rest }
+  have h1 : _MAKE_CALLARGS_A_TUPLE e s0 = .ok () s0 := by
+    show stkK 4 4 _ s0 = _
+    refine (stkK_ok (outs := [func, selfOrNull, callargs, kwargs]) (r := s0.regs)
+      (by simp [s0, beginInstr]) ?_ rfl).trans (by simp [s0, beginInstr])
+    have htup' : isExactTuple callargs regs.rt = .ok true regs.rt := htup
+    simp [s0, beginInstr, BM.lift, liftM, monadLift, MonadLift.monadLift, RM.lift, bind, EStateM.bind, pure, EStateM.pure, htup']
+  have h2 : _DO_CALL_FUNCTION_EX e s0 =
+      .ok () { regs := { s0.regs with rt := rt' }, stack := res :: rest } := by
+    have hpeek : peekN 4 s0 = .ok [func, selfOrNull, callargs, kwargs] s0 := by
+      simp [peekN, s0, beginInstr]
+    have hnotFn' : (isFunction func : RM Bool) s0.regs.rt = .ok false s0.regs.rt := hnotFn
+    simp only [_DO_CALL_FUNCTION_EX, hpeek, bind, EStateM.bind, pure, EStateM.pure,
+      BM.lift, liftM, monadLift, MonadLift.monadLift, RM.lift, hnotFn']
+    change stk 4 1 _ s0 = _
+    refine (stk_ok (outs := [res]) (r := { s0.regs with rt := rt' })
+      (by simp [s0, beginInstr]) ?_ rfl).trans (by simp [s0, beginInstr])
+    have hcall' : om.callDict (evalCtx P om n) func callargs kwargs s0.regs.rt = .ok res rt' := hcall
+    simp [e, liftM, monadLift, MonadLift.monadLift, RM.lift, bind, EStateM.bind,
+      pure, EStateM.pure, hcall']
+  have h3 : _CHECK_PERIODIC_AT_END e { regs := { s0.regs with rt := rt' }, stack := res :: rest } =
+      .ok () { regs := { s0.regs with rt := rt' }, stack := res :: rest } := by
+    simp [_CHECK_PERIODIC_AT_END, BM.lift, checkPeriodicsAtEnd, hpend]
+  simp only [execOp, CALL_FUNCTION_EX, bind, EStateM.bind]
+  change ((_MAKE_CALLARGS_A_TUPLE e >>= fun _ => _DO_CALL_FUNCTION_EX e >>= fun _ => _CHECK_PERIODIC_AT_END e) s0) = _
+  simp only [bind, EStateM.bind, h1, h2, h3]
+  simp [s0, beginInstr, show instrSize .CALL_FUNCTION_EX = 2 from by decide]
+
+theorem runLoop_LOAD_SUPER_ATTR_attr_ok (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (nm : String) (gs cls slf sup attr : Val) (rest : List Val) (rt1 rt2 : Rt)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .LOAD_SUPER_ATTR, arg := arg })
+    (hst : s.stack = slf :: cls :: gs :: rest)
+    (hname : c.names[arg >>> 2]? = some nm)
+    (hbit : (arg &&& 1) = 0)
+    (hsup : om.call (evalCtx P om n) gs (if (arg &&& 2 != 0) || (gs == .cls "super") then [cls, slf] else []) [] s.regs.rt = .ok sup rt1)
+    (hattr : om.getAttr (evalCtx P om n) sup nm rt1 = .ok attr rt2) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with rt := rt2, frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 2 }
+          stack := attr :: rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hsup hattr
+  subst hst
+  let e := stepEnv P om n { op := .LOAD_SUPER_ATTR, arg := arg } regs.next
+  let s0 := beginInstr .LOAD_SUPER_ATTR { regs := regs, stack := slf :: cls :: gs :: rest }
+  have h1 : _LOAD_SUPER_ATTR e s0 =
+      .ok () { regs := { s0.regs with rt := rt2 }, stack := attr :: rest } := by
+    show stk 3 1 _ s0 = _
+    refine (stk_ok (outs := [attr]) (r := { s0.regs with rt := rt2 })
+      (by simp [s0, beginInstr]) ?_ rfl).trans (by simp [s0, beginInstr])
+    have hsup' : om.call (evalCtx P om n) gs (if (arg &&& 2 != 0) || (gs == .cls "super") then [cls, slf] else []) [] regs.rt = .ok sup rt1 := hsup
+    simp only [Bool.or_eq_true, bne_iff_ne, ne_eq, beq_iff_eq] at hsup'
+    simp [e, s0, beginInstr, getName, getCode, hc, hname, hsup', hattr,
+      liftM, monadLift, MonadLift.monadLift, RM.lift, bind, EStateM.bind, pure, EStateM.pure]
+  have h2 : _PUSH_NULL_CONDITIONAL e { regs := { s0.regs with rt := rt2 }, stack := attr :: rest } =
+      .ok () { regs := { s0.regs with rt := rt2 }, stack := attr :: rest } := by
+    show stk 0 (arg &&& 1) _ _ = _
+    rw [hbit]
+    refine (stk_ok (outs := []) (r := { s0.regs with rt := rt2 })
+      (by simp) (by simp [pure, EStateM.pure]) rfl).trans (by simp)
+  simp only [execOp, LOAD_SUPER_ATTR, _SPECIALIZE_LOAD_SUPER_ATTR, bind, EStateM.bind, pure, EStateM.pure]
+  change ((_LOAD_SUPER_ATTR e >>= fun _ => _PUSH_NULL_CONDITIONAL e) s0) = _
+  simp only [bind, EStateM.bind, h1, h2]
+  simp [s0, beginInstr, show instrSize .LOAD_SUPER_ATTR = 2 from by decide]
+
+theorem runLoop_LOAD_SUPER_ATTR_method_ok (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (nm : String) (gs cls slf sup attr : Val) (rest : List Val) (rt1 rt2 : Rt)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .LOAD_SUPER_ATTR, arg := arg })
+    (hst : s.stack = slf :: cls :: gs :: rest)
+    (hname : c.names[arg >>> 2]? = some nm)
+    (hbit : (arg &&& 1) = 1)
+    (hsup : om.call (evalCtx P om n) gs (if (arg &&& 2 != 0) || (gs == .cls "super") then [cls, slf] else []) [] s.regs.rt = .ok sup rt1)
+    (hattr : om.getAttr (evalCtx P om n) sup nm rt1 = .ok attr rt2) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with rt := rt2, frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 2 }
+          stack := .null :: attr :: rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hsup hattr
+  subst hst
+  let e := stepEnv P om n { op := .LOAD_SUPER_ATTR, arg := arg } regs.next
+  let s0 := beginInstr .LOAD_SUPER_ATTR { regs := regs, stack := slf :: cls :: gs :: rest }
+  have h1 : _LOAD_SUPER_ATTR e s0 =
+      .ok () { regs := { s0.regs with rt := rt2 }, stack := attr :: rest } := by
+    show stk 3 1 _ s0 = _
+    refine (stk_ok (outs := [attr]) (r := { s0.regs with rt := rt2 })
+      (by simp [s0, beginInstr]) ?_ rfl).trans (by simp [s0, beginInstr])
+    have hsup' : om.call (evalCtx P om n) gs (if (arg &&& 2 != 0) || (gs == .cls "super") then [cls, slf] else []) [] regs.rt = .ok sup rt1 := hsup
+    simp only [Bool.or_eq_true, bne_iff_ne, ne_eq, beq_iff_eq] at hsup'
+    simp [e, s0, beginInstr, getName, getCode, hc, hname, hsup', hattr,
+      liftM, monadLift, MonadLift.monadLift, RM.lift, bind, EStateM.bind, pure, EStateM.pure]
+  have h2 : _PUSH_NULL_CONDITIONAL e { regs := { s0.regs with rt := rt2 }, stack := attr :: rest } =
+      .ok () { regs := { s0.regs with rt := rt2 }, stack := .null :: attr :: rest } := by
+    show stk 0 (arg &&& 1) _ _ = _
+    rw [hbit]
+    refine (stk_ok (outs := [.null]) (r := { s0.regs with rt := rt2 })
+      (by simp) (by simp [pure, EStateM.pure]) rfl).trans (by simp)
+  simp only [execOp, LOAD_SUPER_ATTR, _SPECIALIZE_LOAD_SUPER_ATTR, bind, EStateM.bind, pure, EStateM.pure]
+  change ((_LOAD_SUPER_ATTR e >>= fun _ => _PUSH_NULL_CONDITIONAL e) s0) = _
+  simp only [bind, EStateM.bind, h1, h2]
+  simp [s0, beginInstr, show instrSize .LOAD_SUPER_ATTR = 2 from by decide]
 
 /-! ## Phase 2: Loops, Iterators & Generators (`GET_ITER`, `FOR_ITER`, `END_FOR`, `POP_ITER`, `JUMP_BACKWARD`, `YIELD_VALUE`) -/
 

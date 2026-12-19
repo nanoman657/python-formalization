@@ -437,18 +437,12 @@ def explore_paths(
                 if not st.stack:
                     break
                 owner = st.stack.pop()
-                _fork_err(
-                    st, st.pc, "hspec",
-                    lambda ev, rt_err, _o=owner, _a=arg, _rt=st.rt_expr: (
-                        f"∀ ctx, om.loadSpecial ctx ({_o}) {_a} ({_rt}) = .error (.exc {ev}) {rt_err}"
-                    ),
-                )
                 m = st.fresh_val("sm")
                 s_val = st.fresh_val("sself")
                 rt_new = st.fresh_rt()
                 st.hyps.append((
                     f"hspec{st.counter}",
-                    f"∀ ctx, om.loadSpecial ctx ({owner}) {arg} ({st.rt_expr}) = .ok ({m}, {s_val}) {rt_new}",
+                    f"∀ ctx, om.lookupSpecial ctx ({owner}) (specialName {arg}) ({st.rt_expr}) = .ok (some ({m}, {s_val})) {rt_new}",
                 ))
                 st.stack.append(m)
                 st.stack.append(s_val)
@@ -545,7 +539,7 @@ def explore_paths(
                 s0, s1 = vs[0], vs[1]
                 s2 = vs[2] if arg == 3 else ".none"
                 st.stack.append(f".ref ({st.rt_expr}).heap.size")
-                st.rt_expr = f"{{ {st.rt_expr} with heap := ({st.rt_expr}).heap.push (.slice {s0} {s1} {s2}) }}"
+                st.rt_expr = f"{{ {st.rt_expr} with heap := ({st.rt_expr}).heap.push (.slice ({s0}) ({s1}) ({s2})) }}"
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "JUMP_FORWARD":
@@ -1059,24 +1053,29 @@ def explore_paths(
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "CALL_FUNCTION_EX":
-                need = 3 + (1 if (arg & 1) else 0)
-                if len(st.stack) < need:
+                if len(st.stack) < 4:
                     break
-                kw_v = st.stack.pop() if (arg & 1) else ".null"
+                kw_v = st.stack.pop()
                 args_v = st.stack.pop()
                 self_or_null = st.stack.pop()
                 callable_v = st.stack.pop()
-                _fork_err(
-                    st, st.pc, "hcallex",
-                    lambda ev, rt_err, _fn=callable_v, _s=self_or_null, _a=args_v, _k=kw_v, _rt=st.rt_expr: (
-                        f"∀ ctx, om.callEx ctx ({_fn}) ({_s}) ({_a}) ({_k}) ({_rt}) = .error (.exc {ev}) {rt_err}"
-                    ),
-                )
+                st.hyps.append((
+                    f"htup{st.counter}",
+                    f"(isExactTuple ({args_v}) : RM Bool) ({st.rt_expr}) = .ok true ({st.rt_expr})",
+                ))
+                st.hyps.append((
+                    f"hnotFn{st.counter}",
+                    f"(isFunction ({callable_v}) : RM Bool) ({st.rt_expr}) = .ok false ({st.rt_expr})",
+                ))
                 res = st.fresh_val("callex")
                 rt_new = st.fresh_rt()
                 st.hyps.append((
                     f"hcallex{st.counter}",
-                    f"∀ ctx, om.callEx ctx ({callable_v}) ({self_or_null}) ({args_v}) ({kw_v}) ({st.rt_expr}) = .ok {res} {rt_new}",
+                    f"∀ ctx, om.callDict ctx ({callable_v}) ({args_v}) ({kw_v}) ({st.rt_expr}) = .ok {res} {rt_new}",
+                ))
+                st.hyps.append((
+                    f"hpend{st.counter}",
+                    f"{rt_new}.pendingExc = .null",
                 ))
                 st.stack.append(res)
                 st.rt_expr = rt_new
@@ -1131,12 +1130,6 @@ def explore_paths(
                 level = st.stack.pop()
                 nm_idx = arg >> 2
                 nm = co.co_names[nm_idx] if nm_idx < len(co.co_names) else f"mod_{nm_idx}"
-                _fork_err(
-                    st, st.pc, "himp",
-                    lambda ev, rt_err, _nm=nm, _fl=fromlist, _lv=level, _rt=st.rt_expr: (
-                        f"∀ ctx (fr : Frame), om.importName ctx fr {lean_str(_nm)} ({_fl}) ({_lv}) ({_rt}) = .error (.exc {ev}) {rt_err}"
-                    ),
-                )
                 mod = st.fresh_val("mod")
                 rt_new = st.fresh_rt()
                 st.hyps.append((
@@ -1156,12 +1149,6 @@ def explore_paths(
                     f"hnotlazy{st.counter}",
                     f"(om.isLazyImport ({mod}) : RM Bool) ({st.rt_expr}) = .ok false ({st.rt_expr})",
                 ))
-                _fork_err(
-                    st, st.pc, "himpfrom",
-                    lambda ev, rt_err, _m=mod, _nm=nm, _rt=st.rt_expr: (
-                        f"∀ ctx, om.importFrom ctx ({_m}) {lean_str(_nm)} ({_rt}) = .error (.exc {ev}) {rt_err}"
-                    ),
-                )
                 v = st.fresh_val("impv")
                 rt_new = st.fresh_rt()
                 st.hyps.append((
@@ -1184,12 +1171,6 @@ def explore_paths(
                     break
                 sub = st.stack.pop()
                 cont = st.stack.pop()
-                _fork_err(
-                    st, st.pc, "hdelsub",
-                    lambda ev, rt_err, _c=cont, _s=sub, _rt=st.rt_expr: (
-                        f"∀ ctx, om.delItem ctx ({_c}) ({_s}) ({_rt}) = .error (.exc {ev}) {rt_err}"
-                    ),
-                )
                 rt_new = st.fresh_rt()
                 st.hyps.append((
                     f"hdelsub{st.counter}",
@@ -1203,12 +1184,6 @@ def explore_paths(
                     break
                 owner = st.stack.pop()
                 nm = co.co_names[arg] if arg < len(co.co_names) else f"attr_{arg}"
-                _fork_err(
-                    st, st.pc, "hdelattr",
-                    lambda ev, rt_err, _o=owner, _nm=nm, _rt=st.rt_expr: (
-                        f"∀ ctx, om.delAttr ctx ({_o}) {lean_str(_nm)} ({_rt}) = .error (.exc {ev}) {rt_err}"
-                    ),
-                )
                 rt_new = st.fresh_rt()
                 st.hyps.append((
                     f"hdelattr{st.counter}",
@@ -1296,12 +1271,6 @@ def explore_paths(
                     break
                 spec_v = st.stack.pop()
                 val_v = st.stack.pop()
-                _fork_err(
-                    st, st.pc, "hfmt",
-                    lambda ev, rt_err, _v=val_v, _s=spec_v, _rt=st.rt_expr: (
-                        f"∀ ctx, om.format ctx ({_v}) ({_s}) ({_rt}) = .error (.exc {ev}) {rt_err}"
-                    ),
-                )
                 res = st.fresh_val("fmt")
                 rt_new = st.fresh_rt()
                 st.hyps.append((
@@ -1330,29 +1299,26 @@ def explore_paths(
                 global_super = st.stack.pop()
                 nm_idx = arg >> 2
                 nm = co.co_names[nm_idx] if nm_idx < len(co.co_names) else f"super_{nm_idx}"
-                _fork_err(
-                    st, st.pc, "hsuper",
-                    lambda ev, rt_err, _g=global_super, _c=cls_v, _s=self_v, _nm=nm, _rt=st.rt_expr: (
-                        f"∀ ctx, om.loadSuperAttr ctx ({_g}) ({_c}) ({_s}) {lean_str(_nm)} ({_rt}) = .error (.exc {ev}) {rt_err}"
-                    ),
+                args_expr = (
+                    f"[{cls_v}, {self_v}]"
+                    if (arg & 2)
+                    else f'(if ({arg} &&& 2 != 0) || ({global_super} == .cls "super") then [{cls_v}, {self_v}] else [])'
                 )
+                sup = st.fresh_val("sup")
+                rt_sup = st.fresh_rt()
+                st.hyps.append((
+                    f"hsup{st.counter}",
+                    f"∀ ctx, om.call ctx ({global_super}) {args_expr} [] ({st.rt_expr}) = .ok {sup} {rt_sup}",
+                ))
+                attr = st.fresh_val("sa")
                 rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hsuper{st.counter}",
+                    f"∀ ctx, om.getAttr ctx ({sup}) {lean_str(nm)} ({rt_sup}) = .ok {attr} {rt_new}",
+                ))
+                st.stack.append(attr)
                 if arg & 1:
-                    m = st.fresh_val("sm")
-                    s_out = st.fresh_val("sself")
-                    st.hyps.append((
-                        f"hsuper{st.counter}",
-                        f"∀ ctx, om.loadSuperAttr ctx ({global_super}) ({cls_v}) ({self_v}) {lean_str(nm)} ({st.rt_expr}) = .ok ({m}, {s_out}) {rt_new}",
-                    ))
-                    st.stack.append(m)
-                    st.stack.append(s_out)
-                else:
-                    v = st.fresh_val("sa")
-                    st.hyps.append((
-                        f"hsuper{st.counter}",
-                        f"∀ ctx, om.loadSuperAttr ctx ({global_super}) ({cls_v}) ({self_v}) {lean_str(nm)} ({st.rt_expr}) = .ok {v} {rt_new}",
-                    ))
-                    st.stack.append(v)
+                    st.stack.append(".null")
                 st.rt_expr = rt_new
                 st.steps += 1
                 st.pc = next_pc
