@@ -1486,11 +1486,16 @@ def explore_paths(
                     break
                 typ = st.stack.pop()
                 exc = st.stack[-1]
+                rt_v = st.fresh_rt()
                 b = st.fresh_bool("excm")
                 rt_new = st.fresh_rt()
                 st.hyps.append((
+                    f"hvalexc{st.counter}",
+                    f"checkExceptTypeValid ({typ}) ({st.rt_expr}) = .ok () {rt_v}",
+                ))
+                st.hyps.append((
                     f"hexcm{st.counter}",
-                    f"∀ ctx, om.excMatch ctx ({exc}) ({typ}) ({st.rt_expr}) = .ok {b} {rt_new}",
+                    f"givenMatches ({exc}) 8 ({typ}) ({rt_v}) = .ok {b} {rt_new}",
                 ))
                 st.stack.append(f".bool {b}")
                 st.rt_expr = rt_new

@@ -231,6 +231,7 @@ def main() -> None:
             "open PyLean.Bytecode\n"
             "open PyLean.Bytecode.Uop\n"
             "open PyLean.Bytecode.WP\n\n"
+            "set_option maxRecDepth 4096\n\n"
             + "\n\n".join(defs_blocks)
             + "\n\ndef entries : List Entry := [\n"
             + ",\n".join(entry_blocks)

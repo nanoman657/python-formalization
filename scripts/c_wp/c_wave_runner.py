@@ -101,24 +101,23 @@ def load_checkpoint_keys(ckpt_path: Path) -> Set[str]:
     return done
 
 
-def candidate_py_name(c_fn: str) -> List[str]:
+def candidate_py_name(c_fn: str, prefix_hints: Tuple[str, ...] = ()) -> List[str]:
     names = []
     base = c_fn
     if base.endswith("_impl"):
         base = base[:-5]
-    # Strip leading module prefix like math_ceil_impl -> ceil, list_append_impl -> append
-    if "_" in base:
-        parts = base.split("_")
-        # Try last segment, last 2 segments, etc.
-        for i in range(1, len(parts)):
-            names.append("_".join(parts[i:]))
     names.append(base)
-    # Deduplicate preserving order
-    out = []
-    for n in names:
-        if n and n not in out:
-            out.append(n)
-    return out
+    # Only strip leading prefixes that actually match the owning module/type stem.
+    for hint in prefix_hints:
+        h = hint.strip("_").lower()
+        if not h:
+            continue
+        for pref in (f"{hint}_", f"_{h}_", f"{h}_"):
+            if base.startswith(pref):
+                stripped = base[len(pref):]
+                if stripped and stripped not in names:
+                    names.append(stripped)
+    return names
 
 
 def resolve_c_callable(c_file: str, c_fn: str) -> Tuple[Optional[Any], str]:
@@ -152,7 +151,13 @@ def resolve_c_callable(c_file: str, c_fn: str) -> Tuple[Optional[Any], str]:
     if target is None:
         return None, ""
     prefix = f"{mod_name}.{type_name}" if type_name else mod_name
-    for nm in candidate_py_name(c_fn):
+    hints: List[str] = [mod_name]
+    if mod_name.startswith("_"):
+        hints.append(mod_name.lstrip("_"))
+    if type_name:
+        hints.append(type_name)
+        hints.append(f"{mod_name}_{type_name}")
+    for nm in candidate_py_name(c_fn, tuple(hints)):
         if hasattr(target, nm):
             obj = getattr(target, nm)
             if callable(obj):

@@ -158,6 +158,7 @@ def emit_lean_bridge_module(
         f"open PyLean.Bytecode\n"
         f"open PyLean.Bytecode.Uop\n"
         f"open PyLean.Bytecode.WP\n\n"
+        f"set_option maxRecDepth 4096\n\n"
         f"{code_block}\n"
         f"{wp_block}\n"
         f"{entry_block}\n"
