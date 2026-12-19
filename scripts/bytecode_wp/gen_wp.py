@@ -37,6 +37,7 @@ PURE_OPS = {
     "POP_JUMP_IF_NONE", "POP_JUMP_IF_NOT_NONE",
     "END_FOR", "POP_ITER",
     "PUSH_EXC_INFO", "POP_EXCEPT", "RERAISE",
+    "RETURN_GENERATOR", "END_SEND", "CLEANUP_THROW",
     "RETURN_VALUE",
 }
 
@@ -52,6 +53,8 @@ EFFECT_OPS = {
     "MAKE_FUNCTION", "SET_FUNCTION_ATTRIBUTE",
     "LOAD_SPECIAL", "WITH_EXCEPT_START",
     "GET_ITER", "FOR_ITER", "CHECK_EXC_MATCH",
+    "YIELD_VALUE", "SEND", "GET_YIELD_FROM_ITER",
+    "GET_AWAITABLE", "GET_AITER", "GET_ANEXT", "END_ASYNC_FOR",
     "IMPORT_NAME", "IMPORT_FROM",
     "RAISE_VARARGS",
 }
@@ -144,9 +147,6 @@ def is_phase1_eligible(
     has_external_spec: bool = False,
 ) -> Tuple[bool, str]:
     """Check whether `co` is eligible for Phase 1 zero-token WP generation."""
-    # Generator / coroutine / asyncgen flags
-    if co.co_flags & (0x20 | 0x80 | 0x100 | 0x200):
-        return False, "generator/coroutine"
     instrs = decode_code(co, op_by_num)
     for pc, (op_name, arg, sz) in instrs.items():
         if op_name not in SUPPORTED_OPS:
@@ -1276,6 +1276,73 @@ def explore_paths(
                 for it_v in reversed(items):
                     st.stack.append(it_v)
                 st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "RETURN_GENERATOR":
+                st.stack.append(".none")
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "YIELD_VALUE":
+                if not st.stack:
+                    break
+                yv = st.stack.pop()
+                # Fork a yield-return path and continue resume path
+                if len(completed) < max_paths:
+                    completed.append(PathSpec(
+                        kind="ok",
+                        steps=st.steps + 1,
+                        ret_expr=yv,
+                        final_rt=st.rt_expr,
+                        err_pc=None,
+                        val_vars=list(st.val_vars),
+                        bool_vars=list(st.bool_vars),
+                        rt_vars=list(st.rt_vars),
+                        initial_fast_reads=dict(st.initial_fast_reads),
+                        hyps=list(st.hyps),
+                    ))
+                res = st.fresh_val("sent")
+                st.stack.append(res)
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name in ("GET_YIELD_FROM_ITER", "GET_AWAITABLE", "GET_AITER", "GET_ANEXT"):
+                if not st.stack:
+                    break
+                v = st.stack.pop()
+                res = st.fresh_val("gen")
+                rt_new = st.fresh_rt()
+                st.stack.append(res)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "SEND":
+                if len(st.stack) < 2:
+                    break
+                st.stack.pop()
+                res = st.fresh_val("send")
+                rt_new = st.fresh_rt()
+                st.stack.append(res)
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc + arg
+            elif op_name == "END_SEND":
+                if len(st.stack) >= 2:
+                    top = st.stack.pop()
+                    st.stack.pop()
+                    st.stack.append(top)
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "CLEANUP_THROW":
+                if len(st.stack) >= 3:
+                    top = st.stack.pop()
+                    st.stack.pop()
+                    st.stack.pop()
+                    st.stack.append(top)
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "END_ASYNC_FOR":
+                if len(st.stack) >= 2:
+                    st.stack.pop()
+                    st.stack.pop()
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "GET_ITER":

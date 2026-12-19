@@ -3603,6 +3603,167 @@ theorem runLoop_BINARY_SLICE_ok (P : Program) (om : ObjModel) (n : Nat) (s : St)
       bind, EStateM.bind, pure, EStateM.pure, hget]
   · simp [beginInstr, show instrSize .BINARY_SLICE = 1 from by decide]
 
+/-! ## Additional Phase 2 WP rules (`JUMP_BACKWARD_NO_INTERRUPT`, `LOAD_FAST_CHECK`,
+`LOAD_FAST_AND_CLEAR`, `STORE_FAST_LOAD_FAST`, `DELETE_FAST`, `DELETE_SUBSCR`, `FORMAT_WITH_SPEC`) -/
+
+theorem runLoop_JUMP_BACKWARD_NO_INTERRUPT (P : Program) (om : ObjModel) (n : Nat) (s : St)
+    (c : Code) (arg : Nat)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .JUMP_BACKWARD_NO_INTERRUPT, arg := arg }) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 1 - arg }
+          stack := s.stack } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  show JUMP_BACKWARD_NO_INTERRUPT _ _ = _
+  simp [JUMP_BACKWARD_NO_INTERRUPT, jumpBy, beginInstr,
+    show instrSize .JUMP_BACKWARD_NO_INTERRUPT = 1 from by decide,
+    BM.lift, liftM, monadLift, MonadLift.monadLift, RM.lift,
+    bind, EStateM.bind, pure, EStateM.pure]
+  congr 2; omega
+
+theorem runLoop_LOAD_FAST_CHECK (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (v : Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .LOAD_FAST_CHECK, arg := arg })
+    (hloc : s.regs.frame.fast[arg]? = some v) (hnn : (v == .null) = false) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 1 }
+          stack := v :: s.stack } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hloc
+  show stk 0 1 _ _ = _
+  refine (stk_ok (outs := [v])
+    (r := (beginInstr .LOAD_FAST_CHECK { regs := regs, stack := stk0 }).regs)
+    (by simp [beginInstr]) ?_ rfl).trans ?_
+  · simp [beginInstr, getLocal, hloc, hnn, bind, EStateM.bind, pure, EStateM.pure]
+  · simp [beginInstr, show instrSize .LOAD_FAST_CHECK = 1 from by decide]
+
+theorem runLoop_LOAD_FAST_AND_CLEAR (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (v : Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .LOAD_FAST_AND_CLEAR, arg := arg })
+    (hloc : s.regs.frame.fast[arg]? = some v) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with frame := { s.regs.frame with
+                                             instrPtr := s.regs.next,
+                                             fast := s.regs.frame.fast.setIfInBounds arg .null },
+                                next := s.regs.next + 1 }
+          stack := v :: s.stack } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hloc
+  show stk 0 1 _ _ = _
+  refine (stk_ok (outs := [v])
+    (r := { (beginInstr .LOAD_FAST_AND_CLEAR { regs := regs, stack := stk0 }).regs with
+              frame := { (beginInstr .LOAD_FAST_AND_CLEAR { regs := regs, stack := stk0 }).regs.frame with
+                           fast := regs.frame.fast.setIfInBounds arg .null } })
+    (by simp [beginInstr]) ?_ rfl).trans ?_
+  · simp [beginInstr, getLocal, setLocal, hloc, bind, EStateM.bind, pure, EStateM.pure]
+  · simp [beginInstr, show instrSize .LOAD_FAST_AND_CLEAR = 1 from by decide]
+
+theorem runLoop_STORE_FAST_LOAD_FAST (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (v w : Val) (rest : List Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .STORE_FAST_LOAD_FAST, arg := arg })
+    (hst : s.stack = v :: rest)
+    (hloc : (s.regs.frame.fast.setIfInBounds (arg >>> 4) v)[arg &&& 15]? = some w) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with frame := { s.regs.frame with
+                                             instrPtr := s.regs.next,
+                                             fast := s.regs.frame.fast.setIfInBounds (arg >>> 4) v },
+                                next := s.regs.next + 1 }
+          stack := w :: rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hloc
+  subst hst
+  show stk 1 1 _ _ = _
+  refine (stk_ok (outs := [w])
+    (r := { (beginInstr .STORE_FAST_LOAD_FAST { regs := regs, stack := v :: rest }).regs with
+              frame := { (beginInstr .STORE_FAST_LOAD_FAST { regs := regs, stack := v :: rest }).regs.frame with
+                           fast := regs.frame.fast.setIfInBounds (arg >>> 4) v } })
+    (by simp [beginInstr]) ?_ rfl).trans ?_
+  · simp [beginInstr, setLocal, getLocal, hloc, bind, EStateM.bind, pure, EStateM.pure]
+  · simp [beginInstr, show instrSize .STORE_FAST_LOAD_FAST = 1 from by decide]
+
+theorem runLoop_DELETE_FAST (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (v : Val)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .DELETE_FAST, arg := arg })
+    (hloc : s.regs.frame.fast[arg]? = some v) (hnn : (v == .null) = false) :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with frame := { s.regs.frame with
+                                             instrPtr := s.regs.next,
+                                             fast := s.regs.frame.fast.setIfInBounds arg .null },
+                                next := s.regs.next + 1 }
+          stack := s.stack } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hloc
+  show stk 0 0 _ _ = _
+  refine (stk_ok (outs := [])
+    (r := { (beginInstr .DELETE_FAST { regs := regs, stack := stk0 }).regs with
+              frame := { (beginInstr .DELETE_FAST { regs := regs, stack := stk0 }).regs.frame with
+                           fast := regs.frame.fast.setIfInBounds arg .null } })
+    (by simp [beginInstr]) ?_ rfl).trans ?_
+  · simp [beginInstr, getLocal, setLocal, hloc, hnn, bind, EStateM.bind, pure, EStateM.pure]
+  · simp [beginInstr, show instrSize .DELETE_FAST = 1 from by decide]
+
+theorem runLoop_DELETE_SUBSCR_ok (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (cont sub : Val) (rest : List Val) (rt' : Rt)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .DELETE_SUBSCR, arg := arg })
+    (hst : s.stack = sub :: cont :: rest)
+    (hdel : om.delItem (evalCtx P om n) cont sub s.regs.rt = .ok () rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with rt := rt', frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 1 }
+          stack := rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hdel
+  subst hst
+  show stk 2 0 _ _ = _
+  refine (stk_ok (outs := [])
+    (r := { (beginInstr .DELETE_SUBSCR { regs := regs, stack := sub :: cont :: rest }).regs with rt := rt' })
+    (by simp [beginInstr]) ?_ rfl).trans ?_
+  · simp [beginInstr, RM.lift, liftM, monadLift, MonadLift.monadLift,
+      bind, EStateM.bind, pure, EStateM.pure, hdel]
+  · simp [beginInstr, show instrSize .DELETE_SUBSCR = 1 from by decide]
+
+theorem runLoop_FORMAT_WITH_SPEC_ok (P : Program) (om : ObjModel) (n : Nat) (s : St) (c : Code)
+    (arg : Nat) (v fmtSpec res : Val) (rest : List Val) (rt' : Rt)
+    (hc : P[s.regs.frame.code]? = some c)
+    (hi : c.instrs[s.regs.next]? = some { op := .FORMAT_WITH_SPEC, arg := arg })
+    (hst : s.stack = fmtSpec :: v :: rest)
+    (hfmt : om.format (evalCtx P om n) v fmtSpec s.regs.rt = .ok res rt') :
+    runLoop P om (n + 1) s =
+      runLoop P om n
+        { regs := { s.regs with rt := rt', frame := { s.regs.frame with instrPtr := s.regs.next },
+                                next := s.regs.next + 1 }
+          stack := res :: rest } := by
+  refine runLoop_step_ok P om n s _ c _ hc hi (by simp) ?_
+  rcases s with ⟨regs, stk0⟩
+  simp only [] at hst hfmt
+  subst hst
+  show stk 2 1 _ _ = _
+  refine (stk_ok (outs := [res])
+    (r := { (beginInstr .FORMAT_WITH_SPEC { regs := regs, stack := fmtSpec :: v :: rest }).regs with rt := rt' })
+    (by simp [beginInstr]) ?_ rfl).trans ?_
+  · simp [beginInstr, RM.lift, liftM, monadLift, MonadLift.monadLift,
+      bind, EStateM.bind, pure, EStateM.pure, hfmt]
+  · simp [beginInstr, show instrSize .FORMAT_WITH_SPEC = 1 from by decide]
+
 end PyLean.Bytecode.WP
 
 
