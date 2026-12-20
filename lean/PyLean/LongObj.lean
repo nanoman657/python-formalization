@@ -71,9 +71,9 @@ def entriesCompare : List Entry := [
     notes := "Smoke-tested on 3.15.2 through int.__pow__: float and str operands and a float modulus give NotImplemented, pow(2, -1) is 0.5, pow(2, 3, 0) raises. The float_pow result itself is outside the integer model." },
   { id := "longobj-as-byte-array-stores", pyFile := "Objects/longobject.c", pyFns := ["_PyLong_AsByteArray"]
     statement := "When v >= 0 or the conversion is signed, _PyLong_AsByteArray stores exactly n bytes holding v mod 256**n whether or not it succeeds, returns 0 exactly when v fits, and sets OverflowError only with with_exceptions; a negative v converted unsigned stores nothing."
-    source := "comment at longobject.c:1154-1157; int.to_bytes docs", status := .open
-    prop := ``AsByteArrayStores
-    notes := "Open: asByteArrayW mirrors the partial stores and with_exceptions = 0, and the difftest (fn byte_array_w, through PyLong_AsNativeBytes on a 0xAA-filled buffer) agrees, but the proof needs a simulation of the bounded store loop by the unbounded one; MathInt.asByteArray_spec covers only the raising form without the buffer." }
+    source := "comment at longobject.c:1154-1157; int.to_bytes docs", status := .proven
+    prop := ``AsByteArrayStores, thm := some ``asByteArrayStores_proven
+    notes := "asByteArrayW mirrors the partial stores and with_exceptions = 0; proved by simulating the bounded storeBytesW/asByteArrayLoopW loops against MathInt.asByteArrayLoop and reusing MathInt.asByteArray_nonneg and MathInt.asByteArray_neg." }
 ]
 
 def entries : List Entry := entriesArith ++ entriesConv ++ entriesMethods ++ entriesConv2 ++ entriesIntNew ++ entriesComplex ++ entriesFloat ++ entriesStr ++ entriesBinop ++ entriesSign ++ entriesCompare

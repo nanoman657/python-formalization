@@ -1021,7 +1021,7 @@ sequences-array-tofile	proven	Modules/arraymodule.c	array_array_tofile_impl
 sequences-array-tofile-safe	refuted	Modules/arraymodule.c	array_array_tofile_impl
 sequences-array-repr-names	refuted	Modules/arraymodule.c	array_repr
 sequences-array-repr-w-injective	refuted	Modules/arraymodule.c	array_repr
-sequences-array-del-slice-agree	open	Modules/arraymodule.c	array_ass_subscr
+sequences-array-del-slice-agree	proven	Modules/arraymodule.c	array_ass_subscr
 sequences-array-bytes-round-trip	proven	Modules/arraymodule.c	frombytes,array_array_frombytes_impl,array_array_tobytes_impl
 sequences-array-byteswap	proven	Modules/arraymodule.c	array_array_byteswap_impl
 sequences-array-concat	proven	Modules/arraymodule.c	array_concat,array_inplace_concat,array_do_extend,array_array_extend_impl
@@ -1493,7 +1493,7 @@ longobj-negate	proven	Objects/longobject.c	_PyLong_Negate
 longobj-divmod-near	proven	Objects/longobject.c	_PyLong_DivmodNear
 longobj-int-round	proven	Objects/longobject.c	int___round___impl
 longobj-pow-obj	proven	Objects/longobject.c	long_pow
-longobj-as-byte-array-stores	open	Objects/longobject.c	_PyLong_AsByteArray
+longobj-as-byte-array-stores	proven	Objects/longobject.c	_PyLong_AsByteArray
 bytesobj-tuple-hash-empty	proven	Objects/tupleobject.c	tuple_hash
 bytesobj-tuple-hash-not-minus-one	proven	Objects/tupleobject.c	tuple_hash
 bytesobj-tuple-hash-cached	proven	Objects/tupleobject.c	tuple_hash
@@ -2520,7 +2520,7 @@ typeobj-exc-oserror-str	proven	Objects/exceptions.c	OSError_str
 typeobj-exc-oserror-str-branches	proven	Objects/exceptions.c	OSError_str
 typeobj-exc-oserror-str-no-crash	refuted	Objects/exceptions.c	OSError_str
 typeobj-exc-oserror-str-fixed-on-cex	proven	Objects/exceptions.c	
-typeobj-exc-oserror-str-fixed-no-crash	open	Objects/exceptions.c	
+typeobj-exc-oserror-str-fixed-no-crash	proven	Objects/exceptions.c	
 typeobj-exc-oserror-written	proven	Objects/exceptions.c	OSError_written_get,OSError_written_set
 typeobj-exc-new-stores	proven	Objects/exceptions.c	BaseException_new
 typeobj-exc-init-kw	proven	Objects/exceptions.c	BaseException_init
@@ -4012,7 +4012,7 @@ corelibs-functools-lru-mode-twins	proven	Lib/functools.py	lru_cache,lru_cache_ne
 corelibs-functools-lru-decorates	proven	Lib/functools.py	lru_cache,lru_cache.decorating_function
 corelibs-functools-lru-maxsize-overflow	refuted	Lib/functools.py	lru_cache_new
 corelibs-functools-lru-noncallable	proven	Lib/functools.py	lru_cache_new,_lru_cache_wrapper
-corelibs-functools-lru-recency	open	Lib/functools.py	
+corelibs-functools-lru-recency	proven	Lib/functools.py	
 corelibs-functools-c3-merge	proven	Lib/functools.py	_c3_merge
 corelibs-functools-c3-mro-abcs	proven	Lib/functools.py	_c3_mro
 corelibs-functools-c3-mro-hook	proven	Lib/functools.py	_c3_mro

@@ -351,8 +351,8 @@ def entries : List Entry := [
   { id := "sequences-array-del-slice-agree", pyFile := "Modules/arraymodule.c"
     pyFns := ["array_ass_subscr"]
     statement := "del a[s] agrees with del l[s] for every slice."
-    source := "invariant: same statement as list", status := .open
-    prop := ``ArrayDelSliceAgree
+    source := "invariant: same statement as list", status := .proven
+    prop := ``ArrayDelSliceAgree, thm := some ``arrayDelSliceAgree_proven
     notes := "Needs the invariant of the compaction loop: the first cur_i - i cells hold the kept items, the cells from cur_i on the original ones. Plan: define the kept prefix recursively, show it equals the filter over positions of range(a, b, c)." },
   { id := "sequences-array-bytes-round-trip", pyFile := "Modules/arraymodule.c"
     pyFns := ["frombytes", "array_array_frombytes_impl", "array_array_tobytes_impl"]

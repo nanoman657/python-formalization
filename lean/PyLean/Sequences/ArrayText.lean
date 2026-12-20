@@ -1,4 +1,5 @@
 import PyLean.Sequences.ArrayOps
+import PyLean.Sequences.ArraySlice
 
 /-!
 `array.array` and text, pickling: `tounicode`, `fromunicode`, `__reduce_ex__`,
@@ -353,6 +354,305 @@ and every slice with int/None parts. -/
 def ArrayDelSliceAgree : Prop :=
   ∀ (a : Arr) (s : RangeSlice.Slice), a.exports = 0 → a.Fits a.items.length →
     (arrAssSlice a s .delete).map (·.items) = listAssSubscript a.items s none
+
+private theorem memmove_length {α : Type} (mem mem' : List α) (dst src cnt : Int)
+    (h : memmove mem dst src cnt = .ok mem') : mem'.length = mem.length := by
+  unfold memmove at h
+  split at h
+  · cases h
+    simp only [List.length_append, List.length_take, List.length_drop]
+    omega
+  · cases h
+
+private theorem delLoop_length {α : Type} (size step stop : Int) :
+    ∀ (fuel : Nat) (mem mem' : List α) (cur i : Int),
+      delLoop size step stop fuel mem cur i = .ok mem' → mem'.length = mem.length
+  | 0, _, _, _, _, h => by simp [delLoop] at h
+  | fuel + 1, mem, mem', cur, i, h => by
+    unfold delLoop at h
+    dsimp only at h
+    by_cases hc : cur < stop
+    · rw [iteT hc] at h
+      cases hm : memmove mem (cur - i) (cur + 1) (if cur + step ≥ size then size - cur - 1 else step - 1) with
+      | error e => rw [hm] at h; cases h
+      | ok m =>
+        rw [hm] at h
+        rw [delLoop_length size step stop fuel m mem' (cur + step) (i + 1) h,
+          memmove_length mem m _ _ _ hm]
+    · rw [iteF hc] at h
+      cases h; rfl
+
+private theorem arrDelLoop_eq_delLoop (size step stop len : Int) :
+    ∀ (fuel : Nat) (mem : List Int) (cur i : Int),
+      i ≤ len → len - i < fuel →
+      (∀ k : Int, i ≤ k → k ≤ len → (k < len ↔ cur + (k - i) * step < stop)) →
+      arrDelLoop size step len fuel mem cur i = delLoop size step stop fuel mem cur i
+  | 0, _, _, _, hle, hfuel, _ => by omega
+  | fuel + 1, mem, cur, i, hle, hfuel, hbound => by
+    unfold arrDelLoop delLoop
+    dsimp only
+    have hiff : i < len ↔ cur < stop := by
+      have := hbound i (Int.le_refl i) hle
+      simpa using this
+    by_cases hi : i < len
+    · rw [iteT hi, iteT (hiff.mp hi)]
+      cases hm : memmove mem (cur - i) (cur + 1) (if cur + step ≥ size then size - cur - 1 else step - 1) with
+      | error e => rfl
+      | ok m =>
+        apply arrDelLoop_eq_delLoop size step stop len fuel m (cur + step) (i + 1) (by omega) (by omega)
+        intro k hk1 hk2
+        rw [hbound k (by omega) hk2]
+        have heq : cur + step + (k - (i + 1)) * step = cur + (k - i) * step := by
+          have hk : k - i = 1 + (k - (i + 1)) := by omega
+          rw [hk, Int.add_mul, Int.one_mul, Int.add_assoc]
+        rw [heq]
+    · rw [iteF hi, iteF (fun h => hi (hiff.mpr h))]
+
+private theorem memmove_noop (mem : List Int) (cur : Int) (h0 : 0 ≤ cur) (h1 : cur < mem.length) :
+    memmove mem cur cur ((mem.length : Int) - cur) = .ok mem := by
+  rw [memmove_ok mem cur cur ((mem.length : Int) - cur) h0 h0 (by omega) (by omega) (by omega)]
+  congr 1
+  list_ext
+
+private theorem wrap_of_nonneg_le (x : Int) (h0 : 0 ≤ x) (h1 : x ≤ RangeSlice.longMax) :
+    RangeSlice.wrap x = x := by
+  unfold RangeSlice.wrap RangeSlice.two64 RangeSlice.longMax at *
+  rw [Int.emod_eq_of_lt h0 (by omega), iteF (by omega)]
+
+private theorem toU_of_nonneg_lt (x : Int) (h0 : 0 ≤ x) (h1 : x < RangeSlice.two64) :
+    RangeSlice.toU x = x := by
+  unfold RangeSlice.toU
+  exact Int.emod_eq_of_lt h0 h1
+
+theorem arrayDelSliceAgree_proven : ArrayDelSliceAgree := by
+  intro a s hx hf
+  have hn : 0 ≤ (a.items.length : Int) := by omega
+  have hmax : (a.items.length : Int) ≤ ssizeMax := by
+    unfold Arr.Fits at hf
+    have : ssizeMax / a.tc.itemsize ≤ ssizeMax := Int.ediv_le_self _ (by unfold ssizeMax; omega)
+    omega
+  by_cases h0 : s.step = some 0
+  · obtain ⟨st, sp, ss⟩ := s
+    simp only at h0; subst h0
+    simp [arrAssSlice, listAssSubscript, adjustSlice, RangeSlice.sliceUnpack, RangeSlice.clampSsize,
+      bind, Except.bind, ssizeMin, ssizeMax, Except.map, throwE]
+  obtain ⟨b, e, c, L, st, sp, c', _hsi, _hL, hb, _hLdef, hsu, hadj, h1, hsg, hc, hc'0, _hpos⟩ :=
+    adjust_spec s a.items.length hn hmax h0
+  have hL0 : 0 ≤ L := by
+    have := adjust_len_nonneg a.items.length st sp c'
+    rw [hadj] at this
+    exact this
+  have hcb : -ssizeMax ≤ c' ∧ c' ≤ ssizeMax := by
+    have hsu' := RangeSlice.sliceUnpack_eq s h0
+    rw [hsu] at hsu'
+    have hce : c' = RangeSlice.clampStep (s.step.getD 1) := by
+      injection hsu' with htuple
+      exact congrArg (fun t => t.2.2) htuple
+    rw [hce]
+    have hs := RangeSlice.clampStep_sign (s.step.getD 1) (RangeSlice.step_getD_ne h0)
+    exact ⟨hs.2.2.1, hs.2.2.2.1⟩
+  have hLc' : RangeSlice.IsLen b e c' L := by
+    have hL_eq : L = RangeSlice.computeRangeLengthSlow b e c' := by
+      have h' := hadj
+      unfold RangeSlice.adjustIndices at h'
+      dsimp only at h'
+      have h1' : RangeSlice.adjustOne st (a.items.length : Int) c' = b := congrArg (·.1) h'
+      have h2' : RangeSlice.adjustOne sp (a.items.length : Int) c' = e := congrArg (·.2.1) h'
+      have h3' : _ = L := congrArg (·.2.2) h'
+      dsimp only at h3'
+      rw [h1', h2'] at h3'
+      rw [← h3']
+      exact RangeSlice.adjust_len b e c' hc'0
+    rw [hL_eq]
+    exact RangeSlice.slow_isLen b e c' hc'0
+  unfold arrAssSlice listAssSubscript adjustSlice
+  simp only [hsu, bind, Except.bind, pure, Except.pure]
+  rw [hadj]
+  dsimp only
+  by_cases hc1 : c' = 1
+  · subst hc1
+    have hcc : c = 1 := h1.mp rfl
+    have hb1 := hb.1 (by omega)
+    rw [iteT rfl, arrAssCore_none]
+    have hmaxb : max b e ≤ a.items.length := by omega
+    have hLm : L = max b e - b := by
+      rw [_hLdef, hcc]
+      unfold RangeSlice.computeRangeLengthSlow
+      rw [iteT (by decide)]
+      split <;> omega
+    obtain ⟨a', hr, hi, _⟩ := arrAssCore_step1 a b e L [] hx (by omega) hmaxb hLm
+      (by simpa using fits_shrink a ((a.items.length : Int) - L) a.items.length (by omega) hf)
+    rw [hr]
+    unfold listAssSlice
+    dsimp only
+    simp only [Except.map]
+    have e1 : (if b < 0 then 0 else if b > (a.items.length : Int) then (a.items.length : Int) else b) = b := by
+      split <;> (try split) <;> omega
+    have e3 : (if (1 : Int) < 0 ∧ b < e ∨ (1 : Int) > 0 ∧ b > e then b else e) = max b e := by
+      split <;> omega
+    have e2 : (if max b e < b then b else if max b e > (a.items.length : Int) then (a.items.length : Int) else max b e) = max b e := by
+      split <;> (try split) <;> omega
+    rw [e1, e3, e2, hi]
+  · rw [iteF hc1]
+    unfold arrAssCore
+    dsimp only
+    rw [iteF (show ¬ ((((0 : Int) = 0 ∨ L ≠ 0) ∧ a.exports > 0)) by omega), iteF hc1, iteT rfl]
+    simp only [bind, Except.bind, pure, Except.pure]
+    by_cases hLz : L ≤ 0
+    · have hL_zero : L = 0 := by omega
+      subst hL_zero
+      rw [iteT (show (0 : Int) ≤ 0 by omega)]
+      simp only [Int.toNat_zero, arrDelLoop,
+        Int.zero_mul, Int.add_zero]
+      rw [iteF (show ¬ (0 : Int) < 0 by omega)]
+      dsimp only
+      generalize (if c' < 0 then (RangeSlice.wrap (b + 1 + c' * (0 - 1) - 1), -c') else (b, c')).fst = st0
+      have hcur0 : 0 ≤ RangeSlice.toU st0 := by
+        unfold RangeSlice.toU RangeSlice.two64
+        exact Int.emod_nonneg _ (by decide)
+      by_cases hcs : RangeSlice.toU st0 < a.items.length
+      · rw [iteT hcs, Int.sub_zero, memmove_noop a.items _ hcur0 hcs]
+        dsimp only
+        obtain ⟨a', hr, hi', _⟩ := arrResize_ok a a.items.length hx hn hf
+        rw [Int.sub_zero, hr]
+        simp only [Except.map, hi', resized_le _ _ hn (Int.le_refl _), Int.toNat_natCast, List.take_length]
+      · rw [iteF hcs, Int.sub_zero]
+        obtain ⟨a', hr, hi', _⟩ := arrResize_ok a a.items.length hx hn hf
+        rw [hr]
+        simp only [Except.map, hi', resized_le _ _ hn (Int.le_refl _), Int.toNat_natCast, List.take_length]
+    · rw [iteF hLz]
+      have hLp : 0 < L := by omega
+      unfold delExtended
+      dsimp only
+      have hL_lt : L ≤ a.items.length := by
+        apply Int.not_lt.mp
+        intro hgt
+        have hin := RangeSlice.indices_in_bounds b e c a.items.length L _hL hb
+        have h0in := hin 0 (by omega) hLp
+        have hlast := hin (L - 1) (by omega) (by omega)
+        by_cases hc_pos : 0 < c
+        · have hm : L - 1 ≤ (L - 1) * c := by
+            have := Int.mul_le_mul_of_nonneg_left (show (1 : Int) ≤ c by omega) (show 0 ≤ L - 1 by omega)
+            rwa [Int.mul_one] at this
+          omega
+        · have hm : (L - 1) * c ≤ -(L - 1) := by
+            have := Int.mul_le_mul_of_nonneg_left (show c ≤ -1 by omega) (show 0 ≤ L - 1 by omega)
+            rwa [Int.mul_neg, Int.mul_one] at this
+          omega
+      have hmain : ∀ (start' stop' step' : Int),
+          0 ≤ start' + L * step' →
+          start' + L * step' < RangeSlice.two64 →
+          (∀ k : Int, 0 ≤ k → k ≤ L → (k < L ↔ start' + (k - 0) * step' < stop')) →
+          Except.map (·.items)
+            (do
+              let mem ← arrDelLoop (a.items.length : Int) step' L (L.toNat + 1) a.items start' 0
+              let cur := RangeSlice.toU (start' + L * step')
+              let mem ← if cur < (a.items.length : Int) then memmove mem (cur - L) cur ((a.items.length : Int) - cur) else pure mem
+              arrResize { a with items := mem } ((a.items.length : Int) - L)) =
+            (do
+              let mem ← delLoop (a.items.length : Int) step' stop' (L.toNat + 1) a.items start' 0
+              let cur := start' + L * step'
+              let mem ← if cur < (a.items.length : Int) then memmove mem (cur - L) cur ((a.items.length : Int) - cur) else pure mem
+              return mem.take ((a.items.length : Int) - L).toNat) := by
+        intro start' stop' step' hcur0 hcur1 hbound
+        dsimp only [bind, Except.bind, pure, Except.pure]
+        rw [arrDelLoop_eq_delLoop (a.items.length : Int) step' stop' L (L.toNat + 1) a.items start' 0 hL0 (by omega) hbound]
+        rw [toU_of_nonneg_lt (start' + L * step') hcur0 hcur1]
+        cases hloop : delLoop (a.items.length : Int) step' stop' (L.toNat + 1) a.items start' 0 with
+        | error err => rfl
+        | ok mem1 =>
+          have hlen1 : mem1.length = a.items.length := delLoop_length _ _ _ _ _ _ _ _ hloop
+          dsimp only
+          split
+          · cases hmm : memmove mem1 (start' + L * step' - L) (start' + L * step') ((a.items.length : Int) - (start' + L * step')) with
+            | error err => rfl
+            | ok mem2 =>
+              have hlen2 : mem2.length = a.items.length := by rw [memmove_length _ _ _ _ _ hmm, hlen1]
+              dsimp only
+              obtain ⟨a', hr, hi', _⟩ := arrResize_ok { a with items := mem2 } ((a.items.length : Int) - L) hx (by omega)
+                (fits_shrink a _ _ (by omega) hf)
+              rw [hr]
+              simp only [Except.map, hi', resized_le mem2 ((a.items.length : Int) - L) (by omega) (by omega)]
+          · obtain ⟨a', hr, hi', _⟩ := arrResize_ok { a with items := mem1 } ((a.items.length : Int) - L) hx (by omega)
+              (fits_shrink a _ _ (by omega) hf)
+            rw [hr]
+            simp only [Except.map, hi', resized_le mem1 ((a.items.length : Int) - L) (by omega) (by omega)]
+      by_cases hcneg : c' < 0
+      · have hb2 := hb.2 (hsg.1 hcneg)
+        have hstart_in : 0 ≤ b + (L - 1) * c' ∧ b + (L - 1) * c' < a.items.length := by
+          have hin := (hLc'.2 (L - 1) (by omega)).1 (by omega)
+          unfold RangeSlice.InSeq at hin
+          rw [iteF (show ¬ 0 < c' by omega)] at hin
+          have hmul : (L - 1) * c' ≤ 0 := Int.mul_nonpos_of_nonneg_of_nonpos (by omega) (by omega)
+          omega
+        have hwrap : RangeSlice.wrap (b + 1 + c' * (L - 1) - 1) = b + 1 + c' * (L - 1) - 1 := by
+          apply wrap_of_nonneg_le
+          · have : b + 1 + c' * (L - 1) - 1 = b + (L - 1) * c' := by rw [Int.mul_comm c' (L - 1)]; omega
+            omega
+          · have : b + 1 + c' * (L - 1) - 1 = b + (L - 1) * c' := by rw [Int.mul_comm c' (L - 1)]; omega
+            unfold RangeSlice.longMax ssizeMax at *
+            omega
+        have heq_cur : b + 1 + c' * (L - 1) - 1 + L * (-c') = b - c' := by
+          calc
+            b + 1 + c' * (L - 1) - 1 + L * (-c')
+                = b + c' * (L - 1) - c' * L := by rw [Int.mul_neg, Int.mul_comm L c']; omega
+            _ = b + c' * ((L - 1) - L) := by rw [Int.sub_eq_add_neg, Int.add_assoc, ← Int.mul_neg, ← Int.mul_add, ← Int.sub_eq_add_neg]
+            _ = b + c' * (-1) := by rw [show (L - 1) - L = -1 by omega]
+            _ = b - c' := by rw [Int.mul_neg, Int.mul_one, ← Int.sub_eq_add_neg]
+        simp only [iteT hcneg, hwrap]
+        have := hmain (b + 1 + c' * (L - 1) - 1) (b + 1) (-c')
+          (by rw [heq_cur]; omega)
+          (by rw [heq_cur]; unfold RangeSlice.two64 ssizeMax at *; omega)
+          (by
+            intro k hk0 _
+            have heq_pos : b + 1 + c' * (L - 1) - 1 + (k - 0) * (-c') = b + (L - 1 - k) * c' := by
+              rw [Int.sub_zero, Int.mul_neg, Int.mul_comm c' (L - 1),
+                show b + 1 + (L - 1) * c' - 1 = b + (L - 1) * c' by omega,
+                Int.add_assoc, ← Int.sub_eq_add_neg, ← Int.sub_mul]
+            rw [heq_pos]
+            constructor
+            · intro hkl
+              have : (L - 1 - k) * c' ≤ 0 := Int.mul_nonpos_of_nonneg_of_nonpos (by omega) (by omega)
+              omega
+            · intro hlt
+              apply Int.not_le.mp
+              intro hge
+              have : (k - (L - 1)) * (-c') ≥ 1 := by
+                have h1' : 1 ≤ k - (L - 1) := by omega
+                have h2' : 1 ≤ -c' := by omega
+                exact Int.le_trans (by decide : (1 : Int) ≤ 1 * 1) (Int.mul_le_mul h1' h2' (by omega) (by omega))
+              have hflip : (L - 1 - k) * c' = (k - (L - 1)) * (-c') := by
+                rw [Int.mul_neg, ← Int.neg_mul, show L - 1 - k = -(k - (L - 1)) by omega]
+              omega)
+        simpa only [bind, Except.bind, pure, Except.pure] using this
+      · have hcpos : 0 < c' := by omega
+        have hb1 := hb.1 (by have := hsg; omega)
+        have hblt : b < e := by
+          have hin := (hLc'.2 0 (by omega)).1 hLp
+          unfold RangeSlice.InSeq at hin
+          rw [iteT hcpos] at hin
+          simpa using hin
+        have hlast_in : b + (L - 1) * c' < e := by
+          have hin := (hLc'.2 (L - 1) (by omega)).1 (by omega)
+          unfold RangeSlice.InSeq at hin
+          rw [iteT hcpos] at hin
+          exact hin
+        simp only [iteF hcneg, show (if c' < 0 ∧ b < e ∨ c' > 0 ∧ b > e then b else e) = e by rw [iteF (by omega)]]
+        have := hmain b e c'
+          (by have := Int.mul_nonneg hL0 (Int.le_of_lt hcpos); omega)
+          (by
+            have : L * c' = (L - 1) * c' + c' := by
+              rw [Int.sub_mul, Int.one_mul]; omega
+            unfold RangeSlice.two64 ssizeMax at *
+            omega)
+          (by
+            intro k hk0 _
+            rw [Int.sub_zero]
+            have hin := hLc'.2 k hk0
+            unfold RangeSlice.InSeq at hin
+            rw [iteT hcpos] at hin
+            exact hin)
+        simpa only [bind, Except.bind, pure, Except.pure] using this
 
 /-- The integer typecodes read and store the same value, through `getarrayitem` and the
 `*_getitem` and `*_setitem` functions, for every in-range value. -/

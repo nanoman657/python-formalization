@@ -149,10 +149,10 @@ def excEntries : List Entry := [
   p "typeobj-exc-oserror-str-fixed-on-cex" []
     "With the strong references of gh-160822, the counterexample state of typeobj-exc-oserror-str-no-crash formats as '[Errno 1] s: fn', what main prints for the reproducer."
     "main's OSError_str (strong references, then the same formats)" ``OsStrC.OsErrorStrFixedOnUaf ``OsStrC.osErrorStrFixedOnUaf_proven,
-  o "typeobj-exc-oserror-str-fixed-no-crash" []
+  p "typeobj-exc-oserror-str-fixed-no-crash" []
     "The fixed OSError_str never reads a freed object from a reachable state."
-    "main's OSError_str" ``OsStrC.OsErrorStrFixedNoCrash
-    "Open: needs a reference-count invariant through runAct (counts cover members, args and pinned references). The 3.15.2 version is refuted.",
+    "main's OSError_str" ``OsStrC.OsErrorStrFixedNoCrash ``OsStrC.osErrorStrFixedNoCrash_proven
+    "The 3.15.2 version is refuted.",
   p "typeobj-exc-oserror-written" ["OSError_written_get", "OSError_written_set"]
     "After e.characters_written = n, reading gives n, except that -1 reads as AttributeError: it is the unset value."
     "exceptions.c:2433-2462" ``OsErrorWrittenRoundTrip ``osErrorWrittenRoundTrip_proven,

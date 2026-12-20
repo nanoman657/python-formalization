@@ -36,6 +36,222 @@ that the split cannot change a consistent merge. -/
 def C3MroMatchesBuiltin : Prop :=
   ∀ (W : World) (fuel : Nat) (cls : Cls), BuiltinC3 W → c3Mro W (fuel + 1) cls [] = .ok (W.mro cls)
 
+private theorem dropLastP_map_fst (key : Nat) : ∀ (l : List (Nat × Nat)),
+    (l.map Prod.fst).Nodup →
+    (dropLastP (fun p => decide (p.1 = key)) l).map Prod.fst =
+      (l.map Prod.fst).filter (· ≠ key)
+  | [], _ => rfl
+  | (a, b) :: xs, hnd => by
+    rw [List.map_cons, List.nodup_cons] at hnd
+    obtain ⟨_, hxs⟩ := hnd
+    simp only [dropLastP, List.map_cons]
+    by_cases hany : xs.any (fun p => decide (p.1 = key)) = true
+    · simp only [hany, ↓reduceIte, List.map_cons]
+      have hmem : ∃ p ∈ xs, p.1 = key := by
+        simpa [List.any_eq_true] using hany
+      obtain ⟨p, hp, hpk⟩ := hmem
+      have ha_ne : a ≠ key := by
+        intro h
+        subst h
+        exact ‹a ∉ xs.map Prod.fst› (List.mem_map.mpr ⟨p, hp, hpk⟩)
+      simp [ha_ne, dropLastP_map_fst key xs hxs]
+    · simp only [hany, Bool.false_eq_true, ↓reduceIte]
+      have hnone : ∀ x ∈ xs.map Prod.fst, x ≠ key := by
+        intro x hx heq
+        obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hx
+        exact hany (List.any_eq_true.mpr ⟨p, hp, by simp [heq]⟩)
+      have hfilt : (xs.map Prod.fst).filter (· ≠ key) = xs.map Prod.fst :=
+        List.filter_eq_self.mpr (fun x hx => by simp [hnone x hx])
+      by_cases ha : a = key
+      · simpa [ha] using hfilt.symm
+      · simpa [ha] using hfilt.symm
+
+private theorem lookup_eq_none_iff_not_mem (key : Nat) : ∀ (l : List (Nat × Nat)),
+    l.lookup key = none ↔ key ∉ l.map Prod.fst
+  | [] => by simp
+  | (a, b) :: xs => by
+    simp only [List.lookup_cons, List.map_cons, List.mem_cons, not_or]
+    by_cases h : key == a
+    · have ha : key = a := eq_of_beq h
+      simp [ha]
+    · have ha : key ≠ a := fun heq => h (by simp [heq])
+      simp [h, ha, lookup_eq_none_iff_not_mem key xs]
+
+private theorem perm_filter_ne_append (k : Nat) (l : List Nat) (hnd : l.Nodup) (hk : k ∈ l) :
+    (l.filter (· ≠ k) ++ [k]).Perm l := by
+  have heq : l.filter (· ≠ k) = l.erase k := by
+    induction l with
+    | nil => rfl
+    | cons a as ih =>
+      rw [List.nodup_cons] at hnd
+      by_cases ha : a = k
+      · subst ha
+        simp only [List.filter_cons, ne_eq, not_true_eq_false, decide_false, Bool.false_eq_true,
+          ↓reduceIte, List.erase_cons_head]
+        exact List.filter_eq_self.mpr (fun x hx => by
+          simp only [decide_eq_true_eq]
+          intro hxk; subst hxk; exact hnd.1 hx)
+      · have hne : decide (a ≠ k) = true := by simp [ha]
+        have hba : (a == k) = false := by simp [ha]
+        have hkas : k ∈ as := by
+          rcases List.mem_cons.mp hk with h | h
+          · exact absurd h.symm ha
+          · exact h
+        simp only [List.filter_cons, hne, ↓reduceIte, List.erase_cons, hba,
+          Bool.false_eq_true, ih hnd.2 hkas]
+  rw [heq]
+  exact List.perm_append_singleton k (l.erase k) |>.trans (List.perm_cons_erase hk).symm
+
+private theorem drop_append_last (m : Nat) (a b : List Nat) (hm : m ≤ b.length) :
+    (a ++ b).drop ((a ++ b).length - m) = b.drop (b.length - m) := by
+  have hlen : (a ++ b).length - m = a.length + (b.length - m) := by
+    simp [List.length_append]; omega
+  rw [hlen, List.drop_append]
+  have : a.length + (b.length - m) - a.length = b.length - m := by omega
+  rw [this]
+  simp [List.drop_eq_nil_of_le (Nat.le_add_right a.length (b.length - m))]
+
+private theorem recency_step_nodup (acc : List Nat) (k : Nat) (hnd : acc.Nodup) :
+    (acc.filter (· ≠ k) ++ [k]).Nodup := by
+  refine List.nodup_append.mpr ⟨hnd.filter _, by simp, ?_⟩
+  intro x hx y hy
+  simp only [List.mem_singleton] at hy
+  subst hy
+  simp only [List.mem_filter, ne_eq, decide_eq_true_eq] at hx
+  exact hx.2
+
+private theorem drop_recency_step (m k : Nat) (acc : List Nat) (hnd : acc.Nodup) :
+    let next := acc.filter (· ≠ k) ++ [k]
+    let t := acc.drop (acc.length - m)
+    next.drop (next.length - m) =
+      if k ∈ t then t.filter (· ≠ k) ++ [k]
+      else (t ++ [k]).drop ((t ++ [k]).length - m) := by
+  intro next t
+  have hnext : next = (acc.take (acc.length - m)).filter (· ≠ k) ++ (t.filter (· ≠ k) ++ [k]) := by
+    have hsplit : acc.filter (· ≠ k) =
+        (acc.take (acc.length - m)).filter (· ≠ k) ++ t.filter (· ≠ k) := by
+      rw [← List.filter_append, List.take_append_drop]
+    simp only [next, hsplit, List.append_assoc]
+  by_cases hle : acc.length ≤ m
+  · have ht : t = acc := by simp [t, Nat.sub_eq_zero_of_le hle]
+    by_cases hk : k ∈ t
+    · simp only [hk, ↓reduceIte]
+      have hlen : next.length ≤ m := by
+        have hperm := perm_filter_ne_append k acc hnd (ht ▸ hk)
+        exact hperm.length_eq ▸ hle
+      rw [Nat.sub_eq_zero_of_le hlen, List.drop_zero, ht]
+    · simp only [hk, ↓reduceIte]
+      have hfilt : acc.filter (· ≠ k) = acc :=
+        List.filter_eq_self.mpr (fun x hx => by
+          simp only [ne_eq, decide_eq_true_eq]
+          intro hxk; subst hxk; exact hk (ht.symm ▸ hx))
+      dsimp only [next]
+      rw [hfilt, ht]
+  · have ht_len : t.length = m := by
+      simp [t, List.length_drop]; omega
+    have ht_nd : t.Nodup := hnd.sublist (List.drop_sublist _ acc)
+    by_cases hk : k ∈ t
+    · simp only [hk, ↓reduceIte]
+      have hperm := perm_filter_ne_append k t ht_nd hk
+      have hblen : (t.filter (· ≠ k) ++ [k]).length = m := hperm.length_eq.trans ht_len
+      rw [hnext, drop_append_last m _ _ (Nat.le_of_eq hblen.symm), hblen, Nat.sub_self, List.drop_zero]
+    · simp only [hk, ↓reduceIte]
+      have hfilt : t.filter (· ≠ k) = t :=
+        List.filter_eq_self.mpr (fun x hx => by
+          simp only [ne_eq, decide_eq_true_eq]
+          intro hxk; subst hxk; exact hk hx)
+      rw [hnext, hfilt]
+      exact drop_append_last m _ _ (by simp [ht_len])
+
+private theorem driveC_recency (g : Nat → Nat) (m fuel : Nat) (hm : 0 < m) :
+    ∀ (ks acc : List Nat) (s : CLru Nat Nat),
+      let cfg : Cfg Nat Nat := ⟨m, fun k _ => .ret (g k), noFaults Nat, 0⟩
+      acc.Nodup →
+      s.links.map Prod.fst = acc.drop (acc.length - m) →
+      s.cache.Perm (s.links.map Prod.fst) →
+      (driveC cfg (fuel + 2) ks s).2.links.map Prod.fst =
+        (ks.foldl (fun l k => l.filter (· ≠ k) ++ [k]) acc).drop
+          ((ks.foldl (fun l k => l.filter (· ≠ k) ++ [k]) acc).length - m)
+  | [], acc, s, _, hlinks, _ => by
+    simpa [driveC] using hlinks
+  | k :: ks, acc, s, hnd, hlinks, hperm => by
+    simp only [driveC, List.foldl_cons]
+    have ht_nd : (s.links.map Prod.fst).Nodup := hlinks ▸ hnd.sublist (List.drop_sublist _ acc)
+    have ht_le : s.links.length ≤ m := by
+      have : (s.links.map Prod.fst).length ≤ m := by rw [hlinks, List.length_drop]; omega
+      simpa using this
+    have hstep := drop_recency_step m k acc hnd
+    dsimp only at hstep
+    have hnext_nd := recency_step_nodup acc k hnd
+    cases hlook : s.links.lookup k with
+    | some v =>
+      have hk_mem : k ∈ s.links.map Prod.fst :=
+        Classical.byContradiction fun hnot => by
+          have := (lookup_eq_none_iff_not_mem k s.links).mpr hnot
+          rw [hlook] at this
+          cases this
+      have hk_t : k ∈ acc.drop (acc.length - m) := hlinks ▸ hk_mem
+      simp only [callC, noFaults, hlook]
+      apply driveC_recency g m fuel hm ks (acc.filter (· ≠ k) ++ [k])
+      · exact hnext_nd
+      · simp only [List.map_append, List.map_singleton, dropLastP_map_fst k s.links ht_nd, hlinks]
+        rw [hstep, ite_eq_left hk_t]
+      · simp only [List.map_append, List.map_singleton, dropLastP_map_fst k s.links ht_nd]
+        exact hperm.trans (perm_filter_ne_append k (s.links.map Prod.fst) ht_nd hk_mem).symm
+    | none =>
+      have hk_nmem : k ∉ s.links.map Prod.fst := (lookup_eq_none_iff_not_mem k s.links).mp hlook
+      have hk_nt : k ∉ acc.drop (acc.length - m) := hlinks ▸ hk_nmem
+      have hlen_eq : s.cache.length = s.links.length := by simpa using hperm.length_eq
+      by_cases hlt : s.cache.length < m ∨ s.links.isEmpty
+      · simp only [callC, noFaults, hlook, runC, hlt, ↓reduceIte]
+        have hlen_lt : s.links.length < m := by
+          rcases hlt with h | h
+          · omega
+          · rw [List.isEmpty_iff.mp h]; exact hm
+        have ht_len_le : (acc.drop (acc.length - m)).length + 1 ≤ m := by
+          rw [← hlinks, List.length_map]; omega
+        apply driveC_recency g m fuel hm ks (acc.filter (· ≠ k) ++ [k])
+        · exact hnext_nd
+        · simp only [List.map_append, List.map_singleton, hlinks]
+          rw [hstep, ite_eq_right hk_nt]
+          have hsub : ((acc.drop (acc.length - m) ++ [k]).length - m) = 0 := by
+            simp only [List.length_append, List.length_singleton]; omega
+          rw [hsub, List.drop_zero]
+        · simp only [List.map_append, List.map_singleton]
+          exact hperm.append_right [k]
+      · simp only [callC, noFaults, hlook, runC, hlt, ↓reduceIte]
+        cases hs : s.links with
+        | nil =>
+          simp [hs] at hlt
+        | cons old rest =>
+          have hlen_m : s.links.length = m := by
+            have hge : m ≤ s.cache.length := by omega
+            omega
+          have hold_mem : old.1 ∈ s.cache :=
+            hperm.mem_iff.mpr (by simp [hs])
+          simp only [hold_mem, not_true_eq_false, ↓reduceIte]
+          apply driveC_recency g m fuel hm ks (acc.filter (· ≠ k) ++ [k])
+          · exact hnext_nd
+          · simp only [List.map_append, List.map_singleton]
+            rw [hstep, ite_eq_right hk_nt]
+            have hdrop_eq : acc.drop (acc.length - m) = old.1 :: rest.map Prod.fst := by
+              simpa [hs] using hlinks.symm
+            rw [hdrop_eq]
+            have hlen_rest : rest.length + 1 = m := by simpa [hs] using hlen_m
+            have hsub : ((old.1 :: rest.map Prod.fst) ++ [k]).length - m = 1 := by
+              simp [hlen_rest]
+            rw [hsub]
+            rfl
+          · simp only [List.map_append, List.map_singleton]
+            have hperm' : s.cache.Perm (old.1 :: rest.map Prod.fst) := by simpa [hs] using hperm
+            have herase : (s.cache.erase old.1).Perm (rest.map Prod.fst) := by
+              simpa using hperm'.erase old.1
+            exact herase.append_right [k]
+
+theorem lruRecency_proven : LruRecency := by
+  intro g m fuel ks hm
+  exact driveC_recency g m fuel hm ks [] emptyC List.nodup_nil (by simp [emptyC]) (List.Perm.refl _)
+
 def entries : List Entry := [
   { id := "corelibs-functools-lru-results"
     pyFile := file
@@ -813,8 +1029,9 @@ def entries : List Entry := [
     pyFns := []
     statement := "After any sequence of calls the bounded cache holds the maxsize most recently used keys, oldest first."
     source := "lru_cache docs"
-    status := .open
+    status := .proven
     prop := ``LruRecency
+    thm := some ``lruRecency_proven
     notes := "Stated on the re-entrant model, not proven: needs a lemma on the last n elements of the recency list. The difftest covers eviction order through hit counts." },
   { id := "corelibs-functools-c3-merge"
     pyFile := file
@@ -847,7 +1064,7 @@ def entries : List Entry := [
     source := "docstring"
     status := .open
     prop := ``C3MroMatchesBuiltin
-    notes := "Stated, not proven: the split of the bases at the last ABC has to be shown harmless for a consistent merge. Every random hierarchy in the difftest compares _c3_mro with the model." },
+    notes := "VACUITY BUG FOUND: BuiltinC3 W quantifies ∀ fuel : Nat including fuel=0 where c3Merge 0 _ = .error .modelFuel, making the hypothesis vacuously false. Restate with sufficient fuel before proving." },
   { id := "corelibs-functools-compose-selects"
     pyFile := file
     pyFns := ["_compose_mro", "_compose_mro.is_related", "_compose_mro.is_strict_base"]

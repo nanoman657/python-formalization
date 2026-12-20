@@ -97,4 +97,307 @@ def AsByteArrayStores : Prop :=
       asByteArrayW (.ofInt v) n signed withExc = ⟨.error (if withExc then
         some (.overflowError "can't convert negative int to unsigned") else none), []⟩)
 
+theorem storeBytesW_spec (n : Nat) : ∀ fuel (st : ABState), st.accumbits < 8 * fuel + 8 →
+    st.out.length ≤ n →
+    storeBytesW n fuel st =
+      if st.out.length + st.accumbits / 8 > n then
+        .error ⟨st.out ++ lowBytes st.accum (n - st.out.length),
+          st.accum / 256 ^ (n - st.out.length),
+          st.accumbits - 8 * (n - st.out.length), st.carry⟩
+      else
+        .ok ⟨st.out ++ lowBytes st.accum (st.accumbits / 8),
+          st.accum / 256 ^ (st.accumbits / 8), st.accumbits % 8, st.carry⟩ := by
+  intro fuel
+  induction fuel with
+  | zero =>
+    intro st h hn
+    have : st.accumbits / 8 = 0 := by omega
+    simp only [storeBytesW, this, Nat.add_zero, show ¬ (st.out.length > n) by omega, ite_false,
+      lowBytes, List.append_nil, Nat.pow_zero, Nat.div_one,
+      Nat.mod_eq_of_lt (show st.accumbits < 8 by omega)]
+  | succ f ih =>
+    intro st h hn
+    unfold storeBytesW
+    by_cases h8 : st.accumbits ≥ 8
+    · simp only [h8, ite_true]
+      by_cases hfull : st.out.length ≥ n
+      · simp only [hfull, ite_true, show st.out.length + st.accumbits / 8 > n by omega]
+        have hsub : n - st.out.length = 0 := by omega
+        simp [hsub, lowBytes]
+      · simp only [hfull, ite_false]
+        rw [ih _ (by simp; omega) (by simp; omega)]
+        simp only [List.length_append, List.length_singleton]
+        have hk : (st.accumbits - 8) / 8 = st.accumbits / 8 - 1 := by omega
+        rw [hk]
+        by_cases hc : st.out.length + 1 + (st.accumbits / 8 - 1) > n
+        · simp only [hc, ite_true, show st.out.length + st.accumbits / 8 > n by omega]
+          have e1 : n - st.out.length = 1 + (n - (st.out.length + 1)) := by omega
+          congr 1
+          congr 1
+          · rw [List.append_assoc, e1, lowBytes_add]
+            simp [lowBytes, Nat.pow_one]
+          · rw [Nat.div_div_eq_div_mul, ← Nat.pow_succ',
+              Nat.succ_eq_add_one, show n - (st.out.length + 1) + 1 = n - st.out.length by omega]
+          · omega
+        · simp only [hc, ite_false, show ¬ (st.out.length + st.accumbits / 8 > n) by omega]
+          have e1 : st.accumbits / 8 = 1 + (st.accumbits / 8 - 1) := by omega
+          congr 1
+          congr 1
+          · rw [List.append_assoc, e1, lowBytes_add]
+            simp [lowBytes, Nat.pow_one]
+          · rw [Nat.div_div_eq_div_mul, ← Nat.pow_succ',
+              Nat.succ_eq_add_one, show st.accumbits / 8 - 1 + 1 = st.accumbits / 8 by omega]
+          · omega
+    · simp only [h8, ite_false]
+      have : st.accumbits / 8 = 0 := by omega
+      simp only [this, Nat.add_zero, show ¬ (st.out.length > n) by omega, ite_false]
+      simp [lowBytes, Nat.mod_eq_of_lt (show st.accumbits < 8 by omega)]
+
+private theorem asByteArrayLoopW_spec (n : Nat) (twos : Bool) : ∀ (ds : List Nat) (st : ABState),
+    (∀ d ∈ ds, d < 2 ^ 30) → st.carry ≤ 1 → st.accum < 2 ^ st.accumbits → st.accumbits < 8 →
+    st.out.length ≤ n →
+    let tot := st.accum + 2 ^ st.accumbits * effVal twos ds st.carry
+    let L := st.accumbits + effBits twos ds st.carry
+    (asByteArrayLoopW n twos ds st).mapError (·.out) =
+      if st.out.length + L / 8 > n then .error (st.out ++ lowBytes tot (n - st.out.length))
+      else .ok ⟨st.out ++ lowBytes tot (L / 8), tot / 256 ^ (L / 8), L % 8,
+        effCarry twos ds st.carry⟩ := by
+  intro ds
+  induction ds with
+  | nil =>
+    intro st _ _ _ hb hn
+    simp only [asByteArrayLoopW, Except.mapError, effVal, effBits, effCarry,
+      Nat.mul_zero, Nat.add_zero]
+    have h0 : st.accumbits / 8 = 0 := by omega
+    obtain ⟨o, a, ab, c⟩ := st
+    simp only at h0 hb hn ⊢
+    simp [h0, lowBytes, Nat.mod_eq_of_lt hb, show ¬ (o.length > n) by omega]
+  | cons d ds ih =>
+    intro st hall hc ha hb hn
+    have hd := hall d (by simp)
+    have hrest : ∀ x ∈ ds, x < 2 ^ 30 := fun x hx => hall x (by simp [hx])
+    obtain ⟨he, hc'⟩ := effStep_lt twos d st.carry hd hc
+    generalize hE : effStep twos d st.carry = E at he hc'
+    obtain ⟨e, c'⟩ := E
+    simp only at he hc'
+    have hstep : (if twos then
+        (((d ^^^ digitMask) + st.carry) &&& digitMask, ((d ^^^ digitMask) + st.carry) >>> 30)
+        else (d, st.carry)) = (e, c') := by rw [← hE]; rfl
+    simp only [asByteArrayLoopW, hstep]
+    have hor : st.accum ||| (e <<< st.accumbits) = st.accum + e * 2 ^ st.accumbits :=
+      or_shift_eq_add _ _ _ ha
+    rw [hor]
+    have hval : effVal twos (d :: ds) st.carry = e + 2 ^ 30 * effVal twos ds c' := by
+      simp only [effVal, hE]
+    have hcar : effCarry twos (d :: ds) st.carry = effCarry twos ds c' := by
+      simp only [effCarry, hE]
+    rw [hval, hcar]
+    have hacc : st.accum + e * 2 ^ st.accumbits < 2 ^ (st.accumbits + 30) := by
+      rw [Nat.pow_add, Nat.mul_comm (2 ^ st.accumbits)]
+      have : e * 2 ^ st.accumbits + 2 ^ st.accumbits ≤ 2 ^ 30 * 2 ^ st.accumbits := by
+        rw [← Nat.succ_mul]; exact Nat.mul_le_mul_right _ he
+      omega
+    cases ds with
+    | nil =>
+      have hbits : effBits twos [d] st.carry =
+          bitLength (if twos = true then e ^^^ digitMask else e) := by
+        simp only [effBits, hE]
+      rw [hbits]
+      simp only [ite_true, effVal, effCarry, Nat.mul_zero, Nat.add_zero]
+      generalize bitLength (if twos = true then e ^^^ digitMask else e) = bl
+      rw [storeBytesW_spec n _ ⟨st.out, st.accum + e * 2 ^ st.accumbits, st.accumbits + bl, c'⟩
+        (by first | omega | (simp; omega) | simp) hn]
+      simp only
+      by_cases hov : st.out.length + (st.accumbits + bl) / 8 > n
+      · simp only [hov, ite_true, Except.mapError, Nat.mul_comm e]
+      · simp only [hov, ite_false, asByteArrayLoopW, Except.mapError, Nat.mul_comm e]
+    | cons d2 ds2 =>
+      have hbits : effBits twos (d :: d2 :: ds2) st.carry = 30 + effBits twos (d2 :: ds2) c' := by
+        simp only [effBits, hE]
+      rw [hbits]
+      simp only [reduceCtorEq, ite_false]
+      rw [storeBytesW_spec n _ ⟨st.out, st.accum + e * 2 ^ st.accumbits, st.accumbits + 30, c'⟩
+        (by first | omega | (simp; omega) | simp) hn]
+      simp only
+      generalize hk : (st.accumbits + 30) / 8 = k
+      generalize hab2 : (st.accumbits + 30) % 8 = ab2
+      have hsplit : st.accumbits + 30 = 8 * k + ab2 := by omega
+      generalize hR : effVal twos (d2 :: ds2) c' = R
+      generalize hB : effBits twos (d2 :: ds2) c' = B
+      generalize hacc' : st.accum + e * 2 ^ st.accumbits = acc at hacc
+      have hpk : 2 ^ (st.accumbits + 30) = 256 ^ k * 2 ^ ab2 := by
+        rw [hsplit, Nat.pow_add, Nat.pow_mul]
+      have htot : st.accum + 2 ^ st.accumbits * (e + 2 ^ 30 * R) = acc + 256 ^ k * (2 ^ ab2 * R) := by
+        rw [← hacc', ← Nat.mul_assoc, ← hpk, Nat.pow_add]
+        grind
+      rw [htot]
+      by_cases hov : st.out.length + k > n
+      · simp only [hov, ite_true, show st.out.length + (st.accumbits + (30 + B)) / 8 > n by omega,
+          Except.mapError, Except.error.injEq]
+        have hmodk : acc % 256 ^ (n - st.out.length) =
+            (acc + 256 ^ k * (2 ^ ab2 * R)) % 256 ^ (n - st.out.length) := by
+          obtain ⟨q, hq⟩ := Nat.pow_dvd_pow 256 (show n - st.out.length ≤ k by omega)
+          rw [hq, Nat.mul_assoc, Nat.add_mul_mod_self_left]
+        rw [lowBytes_mod acc (acc + 256 ^ k * (2 ^ ab2 * R)) (n - st.out.length) hmodk]
+      · simp only [hov, ite_false]
+        have hlt2 : acc / 256 ^ k < 2 ^ ab2 := by
+          apply (Nat.div_lt_iff_lt_mul (Nat.pow_pos (by decide))).mpr
+          rw [Nat.mul_comm, ← hpk]; exact hacc
+        have ih' := ih ⟨st.out ++ lowBytes acc k, acc / 256 ^ k, ab2, c'⟩ hrest hc' hlt2
+          (by show ab2 < 8; omega) (by simp [lowBytes_length]; omega)
+        simp only [hR, hB] at ih'
+        rw [ih']
+        simp only [List.length_append, lowBytes_length]
+        have hL : (st.accumbits + (30 + B)) / 8 = k + (ab2 + B) / 8 := by omega
+        rw [hL]
+        have hdiv : (acc + 256 ^ k * (2 ^ ab2 * R)) / 256 ^ k = acc / 256 ^ k + 2 ^ ab2 * R :=
+          Nat.add_mul_div_left _ _ (Nat.pow_pos (by decide))
+        have hmod : (acc + 256 ^ k * (2 ^ ab2 * R)) % 256 ^ k = acc % 256 ^ k := by
+          rw [Nat.add_mul_mod_self_left]
+        by_cases hov2 : st.out.length + k + (ab2 + B) / 8 > n
+        · simp only [hov2, ite_true, show st.out.length + (k + (ab2 + B) / 8) > n by omega,
+            Except.error.injEq]
+          rw [List.append_assoc, show n - st.out.length = k + (n - (st.out.length + k)) by omega,
+            lowBytes_add, lowBytes_mod _ acc k hmod, hdiv]
+        · simp only [hov2, ite_false, show ¬ (st.out.length + (k + (ab2 + B) / 8) > n) by omega]
+          have f1 : st.out ++ lowBytes acc k ++
+              lowBytes (acc / 256 ^ k + 2 ^ ab2 * R) ((ab2 + B) / 8) =
+              st.out ++ lowBytes (acc + 256 ^ k * (2 ^ ab2 * R)) (k + (ab2 + B) / 8) := by
+            rw [lowBytes_add, lowBytes_mod _ acc k hmod, hdiv, List.append_assoc]
+          have f2 : (acc / 256 ^ k + 2 ^ ab2 * R) / 256 ^ ((ab2 + B) / 8) =
+              (acc + 256 ^ k * (2 ^ ab2 * R)) / 256 ^ (k + (ab2 + B) / 8) := by
+            rw [Nat.pow_add, ← Nat.div_div_eq_div_mul, hdiv]
+          have f3 : (ab2 + B) % 8 = (st.accumbits + (30 + B)) % 8 := by omega
+          rw [f1, f2, f3]
+
+private theorem effVal_mod_eq (v : Int) (n : Nat)
+    (hK : v < 0 → 8 * n ≤ 30 * digitCount v.natAbs) :
+    ((effVal (decide (v < 0)) (digitsOf v.natAbs) (if decide (v < 0) then 1 else 0) %
+        2 ^ (8 * n) : Nat) : Int) = v % 2 ^ (8 * n) := by
+  by_cases hv : v < 0
+  · have hV : 1 ≤ v.natAbs := by omega
+    have hE := (twos_facts v.natAbs hV).1
+    have hK' := hK hv
+    simp only [decide_eq_true hv, ite_true]
+    rw [Int.natCast_emod, show ((2 ^ (8 * n) : Nat) : Int) = (2 : Int) ^ (8 * n) by push_cast; rfl]
+    have hsplit : 2 ^ (30 * digitCount v.natAbs) =
+        2 ^ (30 * digitCount v.natAbs - 8 * n) * 2 ^ (8 * n) := by
+      rw [← Nat.pow_add]; congr 1; omega
+    have hE_int : (effVal true (digitsOf v.natAbs) 1 : Int) =
+        v + ((2 ^ (30 * digitCount v.natAbs - 8 * n) : Nat) : Int) * (2 : Int) ^ (8 * n) := by
+      have : ((effVal true (digitsOf v.natAbs) 1 + v.natAbs : Nat) : Int) =
+          ((2 ^ (30 * digitCount v.natAbs) : Nat) : Int) := congrArg Nat.cast hE
+      rw [hsplit] at this
+      push_cast at this ⊢
+      omega
+    rw [hE_int, Int.add_mul_emod_self_right]
+  · simp only [decide_eq_false hv, Bool.false_eq_true, ite_false]
+    rw [effVal_unsigned, (digitsOf_spec v.natAbs).2.2,
+      show v = (v.natAbs : Int) by omega, Int.natCast_emod]
+    push_cast; rfl
+
+theorem asByteArrayStores_proven : AsByteArrayStores := by
+  intro v n signed withExc
+  constructor
+  · intro hok
+    have hnot' : ¬ (v < 0 ∧ ¬ signed = true) := by
+      rcases hok with h | h <;> simp_all <;> omega
+    let twos := decide (v < 0)
+    let E := effVal twos (digitsOf v.natAbs) (if twos then 1 else 0)
+    let L := effBits twos (digitsOf v.natAbs) (if twos then 1 else 0)
+    have hdig : ∀ d ∈ digitsOf v.natAbs, d < 2 ^ 30 := (digitsOf_spec v.natAbs).2.1
+    have hloopW := asByteArrayLoopW_spec n twos (digitsOf v.natAbs)
+      ⟨[], 0, 0, if twos then 1 else 0⟩ hdig (by cases twos <;> decide)
+      (by simp) (by simp) (by simp)
+    have hloop := asByteArrayLoop_spec n twos (digitsOf v.natAbs)
+      ⟨[], 0, 0, if twos then 1 else 0⟩ hdig (by cases twos <;> decide)
+      (by simp) (by simp) (by simp)
+    simp only [List.length_nil, Nat.zero_add, Nat.pow_zero, Nat.one_mul, List.nil_append,
+      Nat.sub_zero] at hloopW hloop
+    change (asByteArrayLoopW n twos (digitsOf v.natAbs) ⟨[], 0, 0, if twos then 1 else 0⟩).mapError
+        (·.out) = if L / 8 > n then .error (lowBytes E n)
+        else .ok ⟨lowBytes E (L / 8), E / 256 ^ (L / 8), L % 8,
+          effCarry twos (digitsOf v.natAbs) (if twos then 1 else 0)⟩ at hloopW
+    change asByteArrayLoop n twos (digitsOf v.natAbs) ⟨[], 0, 0, if twos then 1 else 0⟩ =
+        if L / 8 > n then none
+        else some ⟨lowBytes E (L / 8), E / 256 ^ (L / 8), L % 8,
+          effCarry twos (digitsOf v.natAbs) (if twos then 1 else 0)⟩ at hloop
+    have hL_le : v < 0 → L ≤ 30 * digitCount v.natAbs := by
+      intro hv
+      have hV : 1 ≤ v.natAbs := by omega
+      have ⟨_, hLb, hL30⟩ := twos_facts v.natAbs hV
+      simpa only [L, twos, decide_eq_true hv, ite_true, hLb] using hL30
+    have hout : BytesOutcome v n signed (asByteArray v n signed) := by
+      by_cases hv : v < 0
+      · have hsg : signed = true := hok.resolve_left (by omega)
+        subst hsg
+        rw [show v = -(v.natAbs : Int) by omega]
+        exact asByteArray_neg v.natAbs n (by omega)
+      · rw [show v = (v.natAbs : Int) by omega]
+        exact asByteArray_nonneg v.natAbs n signed
+    have hrel :
+        ((asByteArrayW (.ofInt v) n signed withExc).ret = .ok () ∧
+          asByteArray v n signed = .ok (asByteArrayW (.ofInt v) n signed withExc).stored) ∨
+        ((asByteArrayW (.ofInt v) n signed withExc).ret =
+            .error (if withExc then some (.overflowError "int too big to convert") else none) ∧
+          (asByteArray v n signed).raises "OverflowError" ∧
+          (asByteArrayW (.ofInt v) n signed withExc).stored = lowBytes E n ∧
+          (v < 0 → 8 * n ≤ 30 * digitCount v.natAbs)) := by
+      unfold asByteArrayW asByteArray
+      dsimp only [Long.ofInt]
+      have hnot_twos : ¬ (decide (v < 0) = true ∧ ¬ signed = true) := by simpa using hnot'
+      simp only [hnot', hnot_twos, ite_false]
+      dsimp only [twos] at hloopW hloop
+      by_cases hov : L / 8 > n
+      · simp only [hov, ite_true] at hloopW hloop
+        rw [hloop]
+        cases hm : asByteArrayLoopW n (decide (v < 0)) (digitsOf v.natAbs)
+            ⟨[], 0, 0, if decide (v < 0) then 1 else 0⟩ with
+        | ok _ => rw [hm] at hloopW; simp [Except.mapError] at hloopW
+        | error st =>
+          rw [hm] at hloopW; simp only [Except.mapError, Except.error.injEq] at hloopW
+          right
+          exact ⟨rfl, ⟨_, rfl, rfl⟩, hloopW, fun hv => by have := hL_le hv; omega⟩
+      · simp only [hov, ite_false] at hloopW hloop
+        rw [hloop]
+        cases hm : asByteArrayLoopW n (decide (v < 0)) (digitsOf v.natAbs)
+            ⟨[], 0, 0, if decide (v < 0) then 1 else 0⟩ with
+        | error _ => rw [hm] at hloopW; simp [Except.mapError] at hloopW
+        | ok st =>
+          rw [hm] at hloopW
+          simp only [Except.mapError, Except.ok.injEq] at hloopW
+          rw [hloopW]
+          simp only [lowBytes_length]
+          by_cases hr : L % 8 > 0
+          · simp only [hr, ite_true]
+            by_cases hfull : L / 8 ≥ n
+            · simp only [hfull, ite_true]
+              have hqn : L / 8 = n := by omega
+              right
+              exact ⟨trivial, ⟨_, rfl, rfl⟩, by rw [hqn], fun hv => by have := hL_le hv; omega⟩
+            · simp only [hfull, ite_false]
+              left; exact ⟨trivial, trivial⟩
+          · simp only [hr, ite_false]
+            by_cases hs : L / 8 = n ∧ signed = true
+            · simp only [hs, and_self, ite_true]
+              by_cases hsb : decide (n > 0 ∧ (lowBytes E n).getLastD 0 ≥ 128) = decide (v < 0)
+              · simp only [hsb, ite_true]; left; exact ⟨trivial, trivial⟩
+              · simp only [hsb, ite_false]; right
+                exact ⟨trivial, ⟨_, rfl, rfl⟩, trivial, fun hv => by have := hL_le hv; omega⟩
+            · simp only [hs, ite_false]; left; exact ⟨trivial, trivial⟩
+    rcases hrel with ⟨hret, heq⟩ | ⟨hret, hraise, hst, hK⟩
+    · rw [heq] at hout
+      rcases hout with ⟨⟨bs, hbs, hlen, _, hval⟩, hfit⟩ | ⟨⟨_, h, _⟩, _⟩
+      · cases hbs
+        refine ⟨hlen, hval, ⟨fun _ => hfit, fun _ => hret⟩, fun hn => absurd hfit hn⟩
+      · cases h
+    · rcases hout with ⟨⟨_, h, _⟩, _⟩ | ⟨_, hnfit⟩
+      · rcases hraise with ⟨_, h', _⟩; rw [h] at h'; cases h'
+      · refine ⟨by rw [hst, lowBytes_length],
+          by rw [hst, bytesVal_lowBytes, pow256]; exact effVal_mod_eq v n hK,
+          ⟨(fun h => by rw [hret] at h; cases h), fun hf => absurd hf hnfit⟩,
+          fun _ => hret⟩
+  · intro hv hs
+    simp [asByteArrayW, Long.ofInt, hv, hs]
+
 end PyLean.LongObj
