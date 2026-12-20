@@ -1977,7 +1977,7 @@ unicodeobj-object-slice-kind	proven	Objects/unicodeobject.c	kind_maxchar_limit
 unicodeobj-object-repeat-length	proven	Objects/unicodeobject.c	
 unicodeobj-object-compare-order	proven	Objects/unicodeobject.c	
 unicodeobj-codec-utf8-rejects-forbidden	proven	Objects/stringlib/codecs.h	
-unicodeobj-codec-utf8-strict-iff-wf	open	Objects/stringlib/codecs.h	
+unicodeobj-codec-utf8-strict-iff-wf	proven	Objects/stringlib/codecs.h	
 unicodeobj-codec-utf8-round-trip	proven	Objects/stringlib/codecs.h	
 unicodeobj-codec-utf16-round-trip	proven	Objects/unicodeobject.c	
 unicodeobj-codec-utf32-round-trip	proven	Objects/unicodeobject.c	
@@ -1990,14 +1990,14 @@ unicodeobj-codec-latin1-round-trip	proven	Objects/unicodeobject.c
 unicodeobj-codec-ucs1-strict-error	proven	Objects/unicodeobject.c	unicode_encode_ucs1,raise_encode_exception
 unicodeobj-codec-ascii-strict	proven	Objects/unicodeobject.c	
 unicodeobj-codec-utf7-direct	proven	Objects/unicodeobject.c	
-unicodeobj-codec-utf7-round-trip	open	Objects/unicodeobject.c	
+unicodeobj-codec-utf7-round-trip	proven	Objects/unicodeobject.c	
 unicodeobj-codec-charmap-decode-string	proven	Objects/unicodeobject.c	
 unicodeobj-codec-charmap-decode-mapping	proven	Objects/unicodeobject.c	
 unicodeobj-codec-charmap-encode-mapping	proven	Objects/unicodeobject.c	
 unicodeobj-codec-charmap-build-fffe	refuted	Objects/unicodeobject.c	
 unicodeobj-codec-replacements-ascii	proven	Objects/unicodeobject.c	
 unicodeobj-codec-normalize-case	proven	Objects/unicodeobject.c	
-unicodeobj-codec-surrogateescape-round-trip	open	Objects/unicodeobject.c	
+unicodeobj-codec-surrogateescape-round-trip	proven	Objects/unicodeobject.c	
 unicodeobj-codec-callback-decode-position	proven	Objects/unicodeobject.c	unicode_decode_call_errorhandler_writer,make_decode_exception
 unicodeobj-codec-callback-encode-position	proven	Objects/unicodeobject.c	unicode_encode_call_errorhandler,make_encode_exception
 unicodeobj-codec-wide-std-callback	proven	Objects/unicodeobject.c	PyUnicode_DecodeUTF16Stateful,PyUnicode_DecodeUTF32Stateful,unicode_decode_call_errorhandler_writer

@@ -141,10 +141,10 @@ def main() -> int:
     if not fpath.is_absolute():
         fpath = REPO_ROOT / fpath
 
-    diag_out = run_server(["diag", str(fpath), "--max", str(args.max_errors)], timeout_s=120)
+    diag_out = run_server(["diag", str(fpath), "--max", "4000"], timeout_s=120)
     goal_out = ""
     if args.goal_line > 0:
-        goal_out = run_server(["goal", str(fpath), str(args.goal_line)], timeout_s=60)
+        goal_out = run_server(["goal", str(fpath), str(args.goal_line), "--max", "2000"], timeout_s=60)
 
     res = build_brief(fpath, diag_out, goal_out, max_errors=args.max_errors)
     if args.json:

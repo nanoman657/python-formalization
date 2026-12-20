@@ -1,6 +1,7 @@
 import PyLean.Registry
 import PyLean.UnicodeObj.CodecProps
 import PyLean.UnicodeObj.CodecCallbackProps
+import PyLean.UnicodeObj.CodecRegProofs
 
 /-! Registry entries of the codecs slice. -/
 
@@ -18,8 +19,7 @@ def codecEntries : List Entry := [
     pyFns := []
     statement := "The strict UTF-8 decoder accepts exactly the well-formed sequences of Table 3-7."
     source := "The Unicode Standard, Table 3-7"
-    status := .open, prop := ``Utf8StrictIffWellFormed
-    notes := "Needs an induction over utf8DecodeLoop and utf8Wf together." },
+    status := .proven, prop := ``Utf8StrictIffWellFormed, thm := some ``utf8StrictIffWellFormed_proven },
   { id := "unicodeobj-codec-utf8-round-trip", pyFile := "Objects/stringlib/codecs.h"
     pyFns := []
     statement := "The strict UTF-8 encoder succeeds on every string of scalar values, and decoding its output gives the string back."
@@ -88,8 +88,7 @@ def codecEntries : List Entry := [
     pyFns := []
     statement := "Encoding to UTF-7 and decoding gives back every string of scalar values."
     source := "invariant: round trip"
-    status := .open, prop := ``Utf7RoundTrip
-    notes := "Held on 200000 random strings. Needs an invariant linking the encoder's and the decoder's base-64 state." },
+    status := .proven, prop := ``Utf7RoundTrip, thm := some ``utf7RoundTrip_proven },
   { id := "unicodeobj-codec-charmap-decode-string", pyFile := "Objects/unicodeobject.c"
     pyFns := []
     statement := "Charmap decoding by a str table maps each byte through the table when no byte is undefined."
@@ -127,8 +126,7 @@ def codecEntries : List Entry := [
     pyFns := []
     statement := "surrogateescape round-trips every byte string through decode and encode."
     source := "PEP 383"
-    status := .open, prop := ``SurrogateEscapeRoundTrip
-    notes := "Not attempted." },
+    status := .proven, prop := ``SurrogateEscapeRoundTrip, thm := some ``surrogateEscapeRoundTrip_proven },
   { id := "unicodeobj-codec-callback-decode-position", pyFile := "Objects/unicodeobject.c"
     pyFns := ["unicode_decode_call_errorhandler_writer", "make_decode_exception"]
     statement := "A decode handler can return any position. What reaches the decoder is inside the object as the handler left it, and a negative one counts from that object's end, for every handler, stateful or not."
