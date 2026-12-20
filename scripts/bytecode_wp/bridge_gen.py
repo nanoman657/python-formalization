@@ -107,6 +107,8 @@ def emit_lean_bridge_module(
     heap_params = [heap_consts[i] for i in sorted(heap_consts.keys())]
     param_sig = "".join(f" ({p} : Val)" for p in heap_params)
 
+    exct_items = [str(b) for b in co.co_exceptiontable]
+
     code_block = (
         f"def {code_def_name}{param_sig} : Code :=\n"
         f"{{\n"
@@ -124,6 +126,7 @@ def emit_lean_bridge_module(
         f"  names := #[{', '.join(names_lean)}]\n"
         f"  localsplusnames := #[{', '.join(locals_lean)}]\n"
         f"  instrs := #[{', '.join(instr_items)}]\n"
+        f"  exceptiontable := #[{', '.join(exct_items)}]\n"
         f"}}\n"
     )
 

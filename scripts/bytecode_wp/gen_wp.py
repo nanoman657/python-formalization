@@ -174,6 +174,7 @@ class SymState:
     bool_vars: List[str] = field(default_factory=list)
     str_vars: List[str] = field(default_factory=list)
     kw_vars: List[str] = field(default_factory=list)
+    func_vars: List[str] = field(default_factory=list)
     hyps: List[Tuple[str, str]] = field(default_factory=list)
     initial_fast_reads: Dict[int, str] = field(default_factory=dict)
     stored_fast_slots: set = field(default_factory=set)
@@ -193,6 +194,7 @@ class SymState:
             bool_vars=list(self.bool_vars),
             str_vars=list(self.str_vars),
             kw_vars=list(self.kw_vars),
+            func_vars=list(self.func_vars),
             hyps=list(self.hyps),
             initial_fast_reads=dict(self.initial_fast_reads),
             stored_fast_slots=set(self.stored_fast_slots),
@@ -231,6 +233,12 @@ class SymState:
         self.kw_vars.append(name)
         return name
 
+    def fresh_func(self, prefix: str = "fnobj") -> str:
+        self.counter += 1
+        name = f"{prefix}{self.counter}"
+        self.func_vars.append(name)
+        return name
+
     def read_fast(self, idx: int) -> str:
         if idx in self.fast:
             return self.fast[idx]
@@ -256,6 +264,7 @@ class PathSpec:
     hyps: List[Tuple[str, str]]
     str_vars: List[str] = field(default_factory=list)
     kw_vars: List[str] = field(default_factory=list)
+    func_vars: List[str] = field(default_factory=list)
 
 
 def _parse_exc_table(co: types.CodeType):
@@ -320,12 +329,14 @@ def explore_paths(
         rt_err = st_e.fresh_rt()
         st_e.hyps.append((f"{hname}_err{st_e.counter}", err_rhs_fn(ev, rt_err)))
         st_e.rt_expr = rt_err
-        handler = _find_exc_handler(exc_entries, err_pc)
+        sz = instrs[err_pc][2] if err_pc in instrs else 1
+        handler = _find_exc_handler(exc_entries, err_pc + sz - 1)
         if handler is not None:
             target, depth, lasti = handler
+            st_e.rt_expr = f"tracebackHere P {{ f with instrPtr := {err_pc} }} ({ev}) ({rt_err})"
             st_e.stack = st_e.stack[:depth]
             if lasti:
-                st_e.stack.append(f"Val.int {err_pc * 2}")
+                st_e.stack.append(f"Val.tagged {err_pc}")
             st_e.stack.append(ev)
             st_e.pc = target
             st_e.steps += 1
@@ -344,6 +355,7 @@ def explore_paths(
                 hyps=st_e.hyps,
                 str_vars=st_e.str_vars,
                 kw_vars=st_e.kw_vars,
+                func_vars=st_e.func_vars,
             ))
 
     while worklist and len(completed) < max_paths:
@@ -377,8 +389,14 @@ def explore_paths(
                 st.stack.append(COMMON_CONSTANTS[arg])
                 st.steps += 1
                 st.pc = next_pc
-            elif op_name in ("LOAD_FAST", "LOAD_FAST_BORROW", "LOAD_FAST_CHECK"):
+            elif op_name in ("LOAD_FAST", "LOAD_FAST_BORROW"):
                 st.stack.append(st.read_fast(arg))
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "LOAD_FAST_CHECK":
+                v = st.read_fast(arg)
+                st.hyps.append((f"hnn{st.counter}", f"({v} == .null) = false"))
+                st.stack.append(v)
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "LOAD_FAST_AND_CLEAR":
@@ -413,18 +431,33 @@ def explore_paths(
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "MAKE_CELL":
-                # Wrap local slot in a cell (modeled transparently in symbolic fast map)
+                v = st.read_fast(arg)
+                cell_ref = f"Val.ref ({st.rt_expr}).heap.size"
+                rt_new = f"{{ ({st.rt_expr}) with heap := ({st.rt_expr}).heap.push (.cell ({v})) }}"
+                st.fast[arg] = cell_ref
+                st.stored_fast_slots.add(arg)
+                st.hyps.append((f"hfsz{arg}_{st.counter}", f"{arg} < f.fast.size"))
+                st.rt_expr = rt_new
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "LOAD_DEREF":
-                st.stack.append(st.read_fast(arg))
+                cell = st.read_fast(arg)
+                v = st.fresh_val("dv")
+                rt_new = st.fresh_rt()
+                st.hyps.append((f"hcell{st.counter}", f"cellGet ({cell}) ({st.rt_expr}) = .ok {v} {rt_new}"))
+                st.hyps.append((f"hcellnn{st.counter}", f"{v} ≠ .null"))
+                st.stack.append(v)
+                st.rt_expr = rt_new
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "STORE_DEREF":
                 if not st.stack:
                     break
                 v = st.stack.pop()
-                st.fast[arg] = v
+                cell = st.read_fast(arg)
+                rt_new = st.fresh_rt()
+                st.hyps.append((f"hcells{st.counter}", f"cellSet ({cell}) ({v}) ({st.rt_expr}) = .ok () {rt_new}"))
+                st.rt_expr = rt_new
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "LIST_APPEND":
@@ -518,7 +551,7 @@ def explore_paths(
                 if arg == 0:
                     st.stack.append(".emptyTuple")
                 else:
-                    arr = "[" + ", ".join(vs) + "].toArray"
+                    arr = "([" + ", ".join(vs) + "] : List Val).toArray"
                     st.stack.append(f".ref ({st.rt_expr}).heap.size")
                     st.rt_expr = f"{{ {st.rt_expr} with heap := ({st.rt_expr}).heap.push (.tuple {arr}) }}"
                 st.steps += 1
@@ -528,7 +561,7 @@ def explore_paths(
                     break
                 vs = st.stack[len(st.stack) - arg:]
                 del st.stack[len(st.stack) - arg:]
-                arr = "[" + ", ".join(vs) + "].toArray"
+                arr = "([" + ", ".join(vs) + "] : List Val).toArray"
                 st.stack.append(f".ref ({st.rt_expr}).heap.size")
                 st.rt_expr = f"{{ {st.rt_expr} with heap := ({st.rt_expr}).heap.push (.list {arr}) }}"
                 st.steps += 1
@@ -621,8 +654,18 @@ def explore_paths(
                     break
                 top = st.stack.pop()
                 st.steps += 1
-                if top == ".none":
+                known_none = (top == ".none" or top == "Val.none") or any(ht == f"{top} = .none" for _, ht in st.hyps)
+                known_not_none = (
+                    any(ht == f"{top} ≠ .none" for _, ht in st.hyps)
+                    or top.startswith((
+                        "Val.int", "Val.bool", "Val.str", "Val.bytes", "Val.float", "Val.ref",
+                        ".int", ".bool", ".str", ".bytes", ".float", ".ref",
+                    ))
+                )
+                if known_none:
                     st.pc = (next_pc + arg) if op_name == "POP_JUMP_IF_NONE" else next_pc
+                elif known_not_none:
+                    st.pc = (next_pc + arg) if op_name == "POP_JUMP_IF_NOT_NONE" else next_pc
                 else:
                     if len(worklist) + len(completed) + 2 <= max_paths:
                         st_n = st.clone()
@@ -1008,10 +1051,15 @@ def explore_paths(
             elif op_name == "BUILD_MAP":
                 if len(st.stack) < 2 * arg:
                     break
+                vs = st.stack[len(st.stack) - 2 * arg:]
                 del st.stack[len(st.stack) - 2 * arg:]
-                res = st.fresh_val("mp")
+                d = st.fresh_val("mp")
+                rt0 = st.fresh_rt()
                 rt_new = st.fresh_rt()
-                st.stack.append(res)
+                vs_lean = "[" + ", ".join(f"({x})" for x in vs) + "]" if vs else "([] : List Val)"
+                st.hyps.append((f"hmkd{st.counter}", f"mkDict ({st.rt_expr}) = .ok {d} {rt0}"))
+                st.hyps.append((f"hdict{st.counter}", f"∀ e, (dictFromItems e ({vs_lean}) ({d}) : RM Unit) ({rt0}) = .ok () {rt_new}"))
+                st.stack.append(d)
                 st.rt_expr = rt_new
                 st.steps += 1
                 st.pc = next_pc
@@ -1162,9 +1210,27 @@ def explore_paths(
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "COPY_FREE_VARS":
+                if arg != 1:
+                    break
+                fn_v = st.fresh_func()
+                c0 = st.fresh_val("cf")
+                slot = len(co.co_varnames) + len(co.co_cellvars) + len(co.co_freevars) - 1
+                st.hyps.append((f"hfn{st.counter}", f"getFunc f.funcobj ({st.rt_expr}) = .ok {fn_v} ({st.rt_expr})"))
+                st.hyps.append((f"hcl{st.counter}", f"(tupleItems {fn_v}.closure : RM (Array Val)) ({st.rt_expr}) = .ok #[{c0}] ({st.rt_expr})"))
+                st.hyps.append((f"hfsz{slot}_{st.counter}", f"{slot} < f.fast.size"))
+                st.fast[slot] = c0
+                st.stored_fast_slots.add(slot)
                 st.steps += 1
                 st.pc = next_pc
-            elif op_name in ("DELETE_FAST", "DELETE_DEREF"):
+            elif op_name == "DELETE_FAST":
+                v = st.read_fast(arg)
+                st.hyps.append((f"hnn{st.counter}", f"({v} == .null) = false"))
+                st.hyps.append((f"hfsz{arg}_{st.counter}", f"{arg} < f.fast.size"))
+                st.fast[arg] = ".null"
+                st.stored_fast_slots.add(arg)
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "DELETE_DEREF":
                 st.fast.pop(arg, None)
                 st.steps += 1
                 st.pc = next_pc
@@ -1229,10 +1295,14 @@ def explore_paths(
             elif op_name == "BUILD_SET":
                 if len(st.stack) < arg:
                     break
+                vs = st.stack[len(st.stack) - arg:]
                 del st.stack[len(st.stack) - arg:]
-                res = st.fresh_val("st")
+                sref = f"Val.ref ({st.rt_expr}).heap.size"
+                rt_set = f"{{ ({st.rt_expr}) with heap := ({st.rt_expr}).heap.push (.set false #[]) }}"
                 rt_new = st.fresh_rt()
-                st.stack.append(res)
+                vs_lean = "[" + ", ".join(f"({x})" for x in vs) + "]" if vs else "([] : List Val)"
+                st.hyps.append((f"hset{st.counter}", f"∀ e, (setAddAll e ({sref}) ({vs_lean}) : RM Unit) ({rt_set}) = .ok () {rt_new}"))
+                st.stack.append(sref)
                 st.rt_expr = rt_new
                 st.steps += 1
                 st.pc = next_pc
@@ -1367,6 +1437,7 @@ def explore_paths(
                         hyps=list(st.hyps),
                         str_vars=list(st.str_vars),
                         kw_vars=list(st.kw_vars),
+                        func_vars=list(st.func_vars),
                     ))
                 res = st.fresh_val("sent")
                 st.stack.append(res)
@@ -1420,23 +1491,26 @@ def explore_paths(
                 _fork_err(
                     st, st.pc, "hiter",
                     lambda ev, rt_err, _o=obj, _rt=st.rt_expr: (
-                        f"∀ ctx, om.getIter ctx ({_o}) ({_rt}) = .error (.exc {ev}) {rt_err}"
+                        f"∀ e c, (getIterStack e c ({_o}) : RM (List Val)) ({_rt}) = .error (.exc {ev}) {rt_err}"
                     ),
                 )
                 it = st.fresh_val("it")
+                idx = st.fresh_val("idx")
                 rt_new = st.fresh_rt()
                 st.hyps.append((
                     f"hiter{st.counter}",
-                    f"∀ ctx, om.getIter ctx ({obj}) ({st.rt_expr}) = .ok {it} {rt_new}",
+                    f"∀ e c, (getIterStack e c ({obj}) : RM (List Val)) ({st.rt_expr}) = .ok [{it}, {idx}] {rt_new}",
                 ))
                 st.stack.append(it)
+                st.stack.append(idx)
                 st.rt_expr = rt_new
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "FOR_ITER":
-                if not st.stack:
+                if len(st.stack) < 2:
                     break
-                it = st.stack[-1]
+                idx = st.stack[-1]
+                it = st.stack[-2]
                 visits = st.loop_visits.get(st.pc, 0)
                 st.steps += 1
                 if visits < 1 and len(worklist) + len(completed) + 1 < max_paths:
@@ -1444,32 +1518,44 @@ def explore_paths(
                     st_step = st.clone()
                     st_step.loop_visits[st.pc] = visits + 1
                     item = st_step.fresh_val("item")
+                    idx_new = st_step.fresh_val("idx")
                     rt_step = st_step.fresh_rt()
                     st_step.hyps.append((
                         f"hnext{st_step.counter}",
-                        f"∀ ctx, om.iterNext ctx ({it}) ({st_step.rt_expr}) = .ok (some {item}) {rt_step}",
+                        f"∀ e, (virtualNext e ({it}) ({idx}) : RM (Option (Val × Val))) ({st_step.rt_expr}) = .ok (some ({item}, {idx_new})) {rt_step}",
                     ))
+                    st_step.stack[-1] = idx_new
                     st_step.stack.append(item)
                     st_step.rt_expr = rt_step
                     st_step.pc = next_pc
                     worklist.append(st_step)
-                # Continue exhausted path
+                # Continue exhausted path (skips END_FOR directly to POP_ITER, keeping stack)
                 rt_ex = st.fresh_rt()
                 st.hyps.append((
                     f"hnext_end{st.counter}",
-                    f"∀ ctx, om.iterNext ctx ({it}) ({st.rt_expr}) = .ok none {rt_ex}",
+                    f"∀ e, (virtualNext e ({it}) ({idx}) : RM (Option (Val × Val))) ({st.rt_expr}) = .ok none {rt_ex}",
                 ))
                 st.rt_expr = rt_ex
-                st.pc = next_pc + arg
-            elif op_name in ("END_FOR", "POP_ITER"):
-                if st.stack:
-                    st.stack.pop()
+                st.pc = next_pc + arg + 1
+            elif op_name == "END_FOR":
+                if not st.stack:
+                    break
+                st.stack.pop()
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "POP_ITER":
+                if len(st.stack) < 2:
+                    break
+                st.stack.pop()
+                st.stack.pop()
                 st.steps += 1
                 st.pc = next_pc
             elif op_name in ("JUMP_BACKWARD", "JUMP_BACKWARD_NO_INTERRUPT"):
                 visits = st.loop_visits.get(st.pc, 0)
                 if visits >= 1:
                     break
+                if op_name == "JUMP_BACKWARD" and st.rt_expr != "rt":
+                    st.hyps.append((f"hpend{st.counter}", f"({st.rt_expr}).pendingExc = .null"))
                 st.loop_visits[st.pc] = visits + 1
                 st.steps += 1
                 st.pc = next_pc - arg
@@ -1477,7 +1563,9 @@ def explore_paths(
                 if not st.stack:
                     break
                 exc = st.stack.pop()
-                st.stack.append(".none")
+                prev_exc_expr = f"pushExcVal ({st.rt_expr})"
+                st.rt_expr = f"setExcInfoVal ({exc}) ({st.rt_expr})"
+                st.stack.append(prev_exc_expr)
                 st.stack.append(exc)
                 st.steps += 1
                 st.pc = next_pc
@@ -1502,29 +1590,76 @@ def explore_paths(
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "POP_EXCEPT":
-                if st.stack:
-                    st.stack.pop()
+                if not st.stack:
+                    break
+                prev_exc = st.stack.pop()
+                st.rt_expr = f"setExcInfoVal (popExcVal ({prev_exc})) ({st.rt_expr})"
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "RERAISE":
-                if not st.stack:
+                if arg == 0:
+                    if not st.stack:
+                        break
+                    ev = st.stack.pop()
+                    handler = _find_exc_handler(exc_entries, st.pc)
+                    if handler is not None:
+                        target, depth, lasti = handler
+                        st.stack = st.stack[:depth]
+                        if lasti:
+                            st.stack.append(f"Val.tagged {st.pc}")
+                        st.stack.append(ev)
+                        st.pc = target
+                        st.steps += 1
+                    else:
+                        completed.append(PathSpec(
+                            kind="unwind",
+                            steps=st.steps + 1,
+                            ret_expr=ev,
+                            final_rt=st.rt_expr,
+                            err_pc=None,
+                            val_vars=st.val_vars,
+                            bool_vars=st.bool_vars,
+                            rt_vars=st.rt_vars,
+                            initial_fast_reads=st.initial_fast_reads,
+                            hyps=st.hyps,
+                            str_vars=st.str_vars,
+                            kw_vars=st.kw_vars,
+                    func_vars=st.func_vars,
+                        ))
+                        break
+                elif arg == 1:
+                    if len(st.stack) < 2:
+                        break
+                    ev = st.stack.pop()
+                    lasti_v = st.stack[-1]
+                    handler = _find_exc_handler(exc_entries, st.pc)
+                    if handler is not None:
+                        target, depth, lasti = handler
+                        st.stack = st.stack[:depth]
+                        if lasti:
+                            st.stack.append(lasti_v)
+                        st.stack.append(ev)
+                        st.pc = target
+                        st.steps += 1
+                    else:
+                        completed.append(PathSpec(
+                            kind="unwind",
+                            steps=st.steps + 1,
+                            ret_expr=ev,
+                            final_rt=st.rt_expr,
+                            err_pc=None,
+                            val_vars=st.val_vars,
+                            bool_vars=st.bool_vars,
+                            rt_vars=st.rt_vars,
+                            initial_fast_reads=st.initial_fast_reads,
+                            hyps=st.hyps,
+                            str_vars=st.str_vars,
+                            kw_vars=st.kw_vars,
+                    func_vars=st.func_vars,
+                        ))
+                        break
+                else:
                     break
-                ev = st.stack.pop()
-                completed.append(PathSpec(
-                    kind="err",
-                    steps=st.steps + 1,
-                    ret_expr=ev,
-                    final_rt=st.rt_expr,
-                    err_pc=st.pc,
-                    val_vars=st.val_vars,
-                    bool_vars=st.bool_vars,
-                    rt_vars=st.rt_vars,
-                    initial_fast_reads=st.initial_fast_reads,
-                    hyps=st.hyps,
-                    str_vars=st.str_vars,
-                    kw_vars=st.kw_vars,
-                ))
-                break
             elif op_name == "RETURN_VALUE":
                 if not st.stack:
                     break
@@ -1542,6 +1677,7 @@ def explore_paths(
                     hyps=st.hyps,
                     str_vars=st.str_vars,
                     kw_vars=st.kw_vars,
+                    func_vars=st.func_vars,
                 ))
                 break
             elif op_name == "RAISE_VARARGS" and arg in (0, 1, 2):
@@ -1560,9 +1696,9 @@ def explore_paths(
                     target, depth, lasti = handler
                     st.stack = st.stack[:depth]
                     if lasti:
-                        st.stack.append(f"Val.int {st.pc * 2}")
+                        st.stack.append(f"Val.tagged {st.pc}")
                     st.stack.append(ev)
-                    st.rt_expr = rt_new
+                    st.rt_expr = f"tracebackHere P {{ f with instrPtr := {st.pc} }} ({ev}) ({rt_new})"
                     st.pc = target
                     st.steps += 1
                 else:
@@ -1579,6 +1715,7 @@ def explore_paths(
                         hyps=st.hyps,
                         str_vars=st.str_vars,
                         kw_vars=st.kw_vars,
+                    func_vars=st.func_vars,
                     ))
                     break
             else:
@@ -1605,6 +1742,8 @@ def render_path_prop(
         binders.append(f"({' '.join(p.str_vars)} : String)")
     if p.kw_vars:
         binders.append(f"({' '.join(p.kw_vars)} : List String)")
+    if p.func_vars:
+        binders.append(f"({' '.join(p.func_vars)} : FuncObj)")
 
     code_app = code_def + "".join(f" {hp}" for hp in heap_params)
     hyps = [
@@ -1627,6 +1766,11 @@ def render_path_prop(
             f"∀ fuel : Nat, evalFrame P om (fuel + {p.steps}) f none rt = "
             f".ok ({p.ret_expr}) {{ {p.final_rt} with pyRecursionRemaining := ({p.final_rt}).pyRecursionRemaining + 1 }}"
         )
+    elif p.kind == "unwind":
+        concl = (
+            f"∀ fuel : Nat, evalFrame P om (fuel + {p.steps}) f none rt = "
+            f".error (.exc ({p.ret_expr})) {{ {p.final_rt} with pyRecursionRemaining := ({p.final_rt}).pyRecursionRemaining + 1 }}"
+        )
     else:
         concl = (
             f"∀ fuel : Nat, evalFrame P om (fuel + {p.steps}) f none rt = "
@@ -1644,7 +1788,7 @@ def validate_paths_for_review(paths: List[PathSpec]) -> Optional[str]:
         any(h[0].startswith(("hg", "hattr", "hsattr", "hsg", "hbin", "hcmp", "hcont", "hssub", "htb", "hneg", "hinv", "hcall")) for h in p.hyps)
         for p in paths
     )
-    has_err_path = any(p.kind == "err" for p in paths)
+    has_err_path = any(p.kind in ("err", "unwind") for p in paths)
     if has_effect and not has_err_path:
         return "hollow: effectful callee(s) assumed to succeed with no failure path"
     return None
