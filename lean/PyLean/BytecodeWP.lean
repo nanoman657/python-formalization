@@ -144,6 +144,32 @@ import PyLean.Bytecode.Wave15n
 import PyLean.Bytecode.Wave15o
 import PyLean.Bytecode.Wave15p
 import PyLean.Bytecode.Wave15q
+import PyLean.Bytecode.Wave16a
+import PyLean.Bytecode.Wave16b
+import PyLean.Bytecode.Wave16c
+import PyLean.Bytecode.Wave16d
+import PyLean.Bytecode.Wave16e
+import PyLean.Bytecode.Wave16f
+import PyLean.Bytecode.Wave16g
+import PyLean.Bytecode.Wave16h
+import PyLean.Bytecode.Wave16i
+import PyLean.Bytecode.Wave16j
+import PyLean.Bytecode.Wave16k
+import PyLean.Bytecode.Wave16l
+import PyLean.Bytecode.Wave16m
+import PyLean.Bytecode.Wave16n
+import PyLean.Bytecode.Wave16o
+import PyLean.Bytecode.Wave16p
+import PyLean.Bytecode.Wave16q
+import PyLean.Bytecode.Wave16r
+import PyLean.Bytecode.Wave16s
+import PyLean.Bytecode.Wave16t
+import PyLean.Bytecode.Wave16u
+import PyLean.Bytecode.Wave16v
+import PyLean.Bytecode.Wave16w
+import PyLean.Bytecode.Wave16x
+import PyLean.Bytecode.Wave16y
+import PyLean.Bytecode.Wave16z
 
 /-!
 Registry umbrella for CPython 3.15.2 bytecode weakest-precondition (WP) verification
@@ -164,6 +190,32 @@ def entries : List Entry :=
   PyLean.Bytecode.WPDemoReg.entries ++
   PyLean.Bytecode.LoopGenDemo.entries ++
   PyLean.Bytecode.DomainBridges.entries ++
+  PyLean.Bytecode.Wave16z.entries ++
+  PyLean.Bytecode.Wave16y.entries ++
+  PyLean.Bytecode.Wave16x.entries ++
+  PyLean.Bytecode.Wave16w.entries ++
+  PyLean.Bytecode.Wave16v.entries ++
+  PyLean.Bytecode.Wave16u.entries ++
+  PyLean.Bytecode.Wave16t.entries ++
+  PyLean.Bytecode.Wave16s.entries ++
+  PyLean.Bytecode.Wave16r.entries ++
+  PyLean.Bytecode.Wave16q.entries ++
+  PyLean.Bytecode.Wave16p.entries ++
+  PyLean.Bytecode.Wave16o.entries ++
+  PyLean.Bytecode.Wave16n.entries ++
+  PyLean.Bytecode.Wave16m.entries ++
+  PyLean.Bytecode.Wave16l.entries ++
+  PyLean.Bytecode.Wave16k.entries ++
+  PyLean.Bytecode.Wave16j.entries ++
+  PyLean.Bytecode.Wave16i.entries ++
+  PyLean.Bytecode.Wave16h.entries ++
+  PyLean.Bytecode.Wave16g.entries ++
+  PyLean.Bytecode.Wave16f.entries ++
+  PyLean.Bytecode.Wave16e.entries ++
+  PyLean.Bytecode.Wave16d.entries ++
+  PyLean.Bytecode.Wave16c.entries ++
+  PyLean.Bytecode.Wave16b.entries ++
+  PyLean.Bytecode.Wave16a.entries ++
   PyLean.Bytecode.Wave15q.entries ++
   PyLean.Bytecode.Wave15p.entries ++
   PyLean.Bytecode.Wave15o.entries ++

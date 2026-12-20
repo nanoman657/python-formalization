@@ -150,6 +150,18 @@ def wire_into_bytecode_wp(umbrella_path: Path, modules: List[str]) -> None:
     umbrella_path.write_text(txt, encoding="utf-8")
 
 
+def _chunk_suffix(ci: int) -> str:
+    """Bijective base-26 lowercase suffix: 0->'a', ..., 25->'z', 26->'aa', 27->'ab', ..."""
+    chars: List[str] = []
+    n = ci
+    while True:
+        chars.append(chr(ord("a") + (n % 26)))
+        n = n // 26 - 1
+        if n < 0:
+            break
+    return "".join(reversed(chars))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Emit Lean Wave<N>.lean module(s) from verified summaries.")
     ap.add_argument("--repo-root", default="/tmp/bytecode-wp-wt")
@@ -185,7 +197,7 @@ def main() -> None:
     total_emitted = 0
 
     for ci, chunk in enumerate(chunks):
-        suffix = "" if len(chunks) == 1 else chr(ord("a") + ci)
+        suffix = "" if len(chunks) == 1 else _chunk_suffix(ci)
         mod_name = f"Wave{args.wave}{suffix}"
         ns = f"PyLean.Bytecode.{mod_name}"
         prefix = f"w{args.wave}{suffix}"
