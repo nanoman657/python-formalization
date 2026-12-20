@@ -237,6 +237,38 @@ import PyLean.Bytecode.Wave17bl
 import PyLean.Bytecode.Wave17bm
 import PyLean.Bytecode.Wave17bn
 import PyLean.Bytecode.Wave17bo
+import PyLean.Bytecode.Wave18a
+import PyLean.Bytecode.Wave18b
+import PyLean.Bytecode.Wave18c
+import PyLean.Bytecode.Wave18d
+import PyLean.Bytecode.Wave18e
+import PyLean.Bytecode.Wave18f
+import PyLean.Bytecode.Wave18g
+import PyLean.Bytecode.Wave18h
+import PyLean.Bytecode.Wave18i
+import PyLean.Bytecode.Wave18j
+import PyLean.Bytecode.Wave18k
+import PyLean.Bytecode.Wave18l
+import PyLean.Bytecode.Wave18m
+import PyLean.Bytecode.Wave18n
+import PyLean.Bytecode.Wave18o
+import PyLean.Bytecode.Wave18p
+import PyLean.Bytecode.Wave18q
+import PyLean.Bytecode.Wave18r
+import PyLean.Bytecode.Wave18s
+import PyLean.Bytecode.Wave18t
+import PyLean.Bytecode.Wave18u
+import PyLean.Bytecode.Wave18v
+import PyLean.Bytecode.Wave18w
+import PyLean.Bytecode.Wave18x
+import PyLean.Bytecode.Wave18y
+import PyLean.Bytecode.Wave18z
+import PyLean.Bytecode.Wave18aa
+import PyLean.Bytecode.Wave18ab
+import PyLean.Bytecode.Wave18ac
+import PyLean.Bytecode.Wave18ad
+import PyLean.Bytecode.Wave18ae
+import PyLean.Bytecode.Wave18af
 
 /-!
 Registry umbrella for CPython 3.15.2 bytecode weakest-precondition (WP) verification
@@ -257,6 +289,38 @@ def entries : List Entry :=
   PyLean.Bytecode.WPDemoReg.entries ++
   PyLean.Bytecode.LoopGenDemo.entries ++
   PyLean.Bytecode.DomainBridges.entries ++
+  PyLean.Bytecode.Wave18af.entries ++
+  PyLean.Bytecode.Wave18ae.entries ++
+  PyLean.Bytecode.Wave18ad.entries ++
+  PyLean.Bytecode.Wave18ac.entries ++
+  PyLean.Bytecode.Wave18ab.entries ++
+  PyLean.Bytecode.Wave18aa.entries ++
+  PyLean.Bytecode.Wave18z.entries ++
+  PyLean.Bytecode.Wave18y.entries ++
+  PyLean.Bytecode.Wave18x.entries ++
+  PyLean.Bytecode.Wave18w.entries ++
+  PyLean.Bytecode.Wave18v.entries ++
+  PyLean.Bytecode.Wave18u.entries ++
+  PyLean.Bytecode.Wave18t.entries ++
+  PyLean.Bytecode.Wave18s.entries ++
+  PyLean.Bytecode.Wave18r.entries ++
+  PyLean.Bytecode.Wave18q.entries ++
+  PyLean.Bytecode.Wave18p.entries ++
+  PyLean.Bytecode.Wave18o.entries ++
+  PyLean.Bytecode.Wave18n.entries ++
+  PyLean.Bytecode.Wave18m.entries ++
+  PyLean.Bytecode.Wave18l.entries ++
+  PyLean.Bytecode.Wave18k.entries ++
+  PyLean.Bytecode.Wave18j.entries ++
+  PyLean.Bytecode.Wave18i.entries ++
+  PyLean.Bytecode.Wave18h.entries ++
+  PyLean.Bytecode.Wave18g.entries ++
+  PyLean.Bytecode.Wave18f.entries ++
+  PyLean.Bytecode.Wave18e.entries ++
+  PyLean.Bytecode.Wave18d.entries ++
+  PyLean.Bytecode.Wave18c.entries ++
+  PyLean.Bytecode.Wave18b.entries ++
+  PyLean.Bytecode.Wave18a.entries ++
   PyLean.Bytecode.Wave17bo.entries ++
   PyLean.Bytecode.Wave17bn.entries ++
   PyLean.Bytecode.Wave17bm.entries ++

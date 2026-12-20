@@ -14,7 +14,7 @@ import json
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional, Set
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -260,6 +260,11 @@ def main() -> None:
         default=0,
         help="Run at most N remaining un-cached targets in this invocation (0 = all)",
     )
+    ap.add_argument(
+        "--keys-file",
+        default="",
+        help="Optional path to newline-delimited keys file restricting targets to that set",
+    )
     args = ap.parse_args()
 
     repo_root = Path(args.repo_root).resolve()
@@ -267,6 +272,12 @@ def main() -> None:
     ckpt_path = Path(args.checkpoint)
     if not ckpt_path.is_absolute():
         ckpt_path = repo_root / ckpt_path
+
+    allowed_keys: Optional[Set[str]] = None
+    if args.keys_file:
+        allowed_keys = {
+            ln.strip() for ln in Path(args.keys_file).read_text(encoding="utf-8").splitlines() if ln.strip()
+        }
 
     all_recs: List[Dict[str, Any]] = []
     for line in ckpt_path.read_text(encoding="utf-8").splitlines():
@@ -276,6 +287,7 @@ def main() -> None:
     targets = [
         r for r in all_recs
         if r.get("strong") and not r.get("lean_verified")
+        and (allowed_keys is None or r["key"] in allowed_keys)
         and (not args.filter_errors or any(sub in (r.get("lean_err") or "") for sub in args.filter_errors))
     ]
 

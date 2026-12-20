@@ -133,6 +133,7 @@ def main() -> None:
     ap.add_argument("--summary-out", required=True)
     ap.add_argument("--verify-lean", action="store_true")
     ap.add_argument("--commit-checkpoint", action="store_true")
+    ap.add_argument("--update-existing", action="store_true", help="Update existing checkpoint entries in place (preserving order, atomic write)")
     ap.add_argument("--timeout", type=int, default=3)
     ap.add_argument("--max-mutants", type=int, default=16)
     ap.add_argument("--lean-timeout", type=int, default=45)
@@ -252,16 +253,53 @@ def main() -> None:
         Path(args.repair_out).write_text(json.dumps(repair_items, indent=2), encoding="utf-8")
 
     if args.commit_checkpoint:
-        done = load_checkpoint_keys(ckpt_path)
         ckpt_path.parent.mkdir(parents=True, exist_ok=True)
-        added = 0
-        with open(ckpt_path, "a", encoding="utf-8") as cf:
+        if args.update_existing:
+            existing_rows: List[Dict[str, Any]] = []
+            idx_by_key: Dict[str, int] = {}
+            if ckpt_path.exists():
+                for line in ckpt_path.read_text(encoding="utf-8").splitlines():
+                    line = line.strip()
+                    if not line:
+                        continue
+                    rec = json.loads(line)
+                    idx_by_key[rec["key"]] = len(existing_rows)
+                    existing_rows.append(rec)
+            updated_cnt = 0
+            added_cnt = 0
             for r in rows_out:
-                if r["key"] in done:
-                    continue
-                cf.write(json.dumps(r) + "\n")
-                added += 1
-        print(f"Checkpoint updated: +{added} records -> {ckpt_path}")
+                k = r["key"]
+                if k in idx_by_key:
+                    existing_rows[idx_by_key[k]] = r
+                    updated_cnt += 1
+                else:
+                    idx_by_key[k] = len(existing_rows)
+                    existing_rows.append(r)
+                    added_cnt += 1
+            uniq_keys = {rec["key"] for rec in existing_rows}
+            assert len(uniq_keys) == len(existing_rows), (
+                f"duplicate keys in checkpoint: {len(existing_rows)} vs {len(uniq_keys)}"
+            )
+            tmp_path = ckpt_path.with_suffix(ckpt_path.suffix + f".tmp.{os.getpid()}")
+            tmp_path.write_text(
+                "".join(json.dumps(rec) + "\n" for rec in existing_rows),
+                encoding="utf-8",
+            )
+            os.replace(tmp_path, ckpt_path)
+            print(
+                f"Checkpoint updated atomically: {updated_cnt} replaced, +{added_cnt} added, "
+                f"{len(existing_rows)} unique -> {ckpt_path}"
+            )
+        else:
+            done = load_checkpoint_keys(ckpt_path)
+            added = 0
+            with open(ckpt_path, "a", encoding="utf-8") as cf:
+                for r in rows_out:
+                    if r["key"] in done:
+                        continue
+                    cf.write(json.dumps(r) + "\n")
+                    added += 1
+            print(f"Checkpoint updated: +{added} records -> {ckpt_path}")
 
     print(
         f"[{Path(args.meta).name}] total={len(metas)} skip={counts['skip']} "
@@ -269,6 +307,9 @@ def main() -> None:
         f"strong={counts['strong']} lean_ok={counts['lean_verified']} lean_def={counts['lean_deferred']} "
         f"repair_items={len(repair_items)}"
     )
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)
 
 
 if __name__ == "__main__":
