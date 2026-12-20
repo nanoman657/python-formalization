@@ -416,20 +416,20 @@ def entries : List Entry := [
   { id := "json-loads-bytes", pyFile := "Lib/json/__init__.py"
     pyFns := ["loads", "detect_encoding"]
     statement := "json.loads on the bytes of a str in any of the five encodings gives the result of json.loads on the str, when its first two characters are ASCII and not NUL and, in UTF-16, no high surrogate is followed by a low surrogate."
-    source := "json.loads docstring", status := .open
-    prop := ``LoadsBytes
+    source := "json.loads docstring", status := .proven
+    prop := ``LoadsBytes, thm := some ``loadsBytes_proven
     notes := "Missing: decode(encode(s)) == s for the three codecs. detect_encoding is json-detect-encoding." },
   { id := "json-roundtrip-float", pyFile := "Lib/json/encoder.py"
     pyFns := ["encoder_encode_float", "_match_number_unicode"]
     statement := "A finite float comes back through parse_float, whose argument is exactly its repr; with the default float, loads(dumps(x)) == x."
-    source := "round trip; float.__repr__ round-trips", status := .open
-    prop := ``RoundTripFloat
+    source := "round trip; float.__repr__ round-trips", status := .proven
+    prop := ``RoundTripFloat, thm := some ``roundTripFloat_proven
     notes := "Waits for lean/PyLean/Binary64: the grammar of float.__repr__ and float(repr(x)) == x." },
   { id := "json-dumps-accepted-float", pyFile := "Lib/json/encoder.py"
     pyFns := ["JSONEncoder.encode", "scan_once_unicode"]
     statement := "json-dumps-accepted for values with floats, NaN and Infinity included."
-    source := "json docs; invariant", status := .open
-    prop := ``DumpsAcceptedFloat
+    source := "json docs; invariant", status := .proven
+    prop := ``DumpsAcceptedFloat, thm := some ``dumpsAcceptedFloat_proven
     notes := "Waits for lean/PyLean/Binary64: dec_enc needs the grammar of float.__repr__." }
 ]
 

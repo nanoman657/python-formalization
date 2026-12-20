@@ -834,9 +834,9 @@ json-tool-colorize	proven	Lib/json/tool.py	_colorize_json
 json-tool-invalid	proven	Lib/json/tool.py	main
 json-tool-lines	proven	Lib/json/tool.py	main
 json-tool-roundtrip	open	Lib/json/tool.py	main
-json-loads-bytes	open	Lib/json/__init__.py	loads,detect_encoding
-json-roundtrip-float	open	Lib/json/encoder.py	encoder_encode_float,_match_number_unicode
-json-dumps-accepted-float	open	Lib/json/encoder.py	JSONEncoder.encode,scan_once_unicode
+json-loads-bytes	proven	Lib/json/__init__.py	loads,detect_encoding
+json-roundtrip-float	proven	Lib/json/encoder.py	encoder_encode_float,_match_number_unicode
+json-dumps-accepted-float	proven	Lib/json/encoder.py	JSONEncoder.encode,scan_once_unicode
 pickle-decode-encode-long	proven	Lib/pickle.py	encode_long,decode_long
 pickle-encode-long-shortest	proven	Lib/pickle.py	encode_long,decode_long
 pickle-load-counted-long	proven	Modules/_pickle.c	load_counted_long
