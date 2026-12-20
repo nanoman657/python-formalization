@@ -4607,9 +4607,9 @@ rand-sysrandom-randbytes-exact	proven	Lib/random.py	SystemRandom.randbytes
 rand-init-subclass-chains	refuted	Lib/random.py	Random.__init_subclass__
 rand-init-subclass-stops	proven	Lib/random.py	Random.__init_subclass__
 rand-main-test	proven	Lib/random.py	main
-rand-randbelow-without-huge	open	Lib/random.py	Random._randbelow_without_getrandbits
-rand-choices-index-in-range	open	Lib/random.py	Random.choices
-rand-uniform-range	open	Lib/random.py	Random.uniform
+rand-randbelow-without-huge	proven	Lib/random.py	Random._randbelow_without_getrandbits
+rand-choices-index-in-range	proven	Lib/random.py	Random.choices
+rand-uniform-range	proven	Lib/random.py	Random.uniform
 rand-binomial-range	open	Lib/random.py	Random.binomialvariate
 warn-twins-narrow	proven	Python/_warnings.c	warn_explicit,get_filter,check_matched,already_warned,update_registry,get_once_registry,get_default_action,get_warnings_attr,call_show_warning,warnings_warn_explicit_impl
 warn-twins-py	proven	Lib/_py_warnings.py	warn_explicit

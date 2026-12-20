@@ -19,6 +19,620 @@ namespace PyLean.CoreLibs.Rand
 
 open PyLean.Registry
 
+section OpenProofs
+
+open PyLean PyLean.Binary64 PyLean.Binary64.F64 PyLean.MathInt
+
+private theorem r_lt_trans {a b c : Rat} (h1 : a < b) (h2 : b < c) : a < c := by grind
+private theorem r_lt_of_le_of_lt {a b c : Rat} (h1 : a ≤ b) (h2 : b < c) : a < c := by grind
+private theorem r_lt_of_lt_of_le {a b c : Rat} (h1 : a < b) (h2 : b ≤ c) : a < c := by grind
+private theorem r_natCast_nonneg (n : Nat) : 0 ≤ (n : Rat) := by grind
+
+private theorem f64_zero_eq [RandLibm] : (0.0 : F64) = F64.zero false := by
+  change F64R.ofDecimal 0 true 1 = F64.zero false; decide +kernel
+
+private theorem f64_one_eq [RandLibm] : (1.0 : F64) = F64.one := by
+  change F64R.ofDecimal 10 true 1 = F64.one; decide +kernel
+
+/-- Predecessor rational value for a positive finite binary64 strictly above `2 ^ -1022`. -/
+private def predVal (x : F64) : Rat :=
+  if 2 ^ 52 < x.mant then ((x.mant - 1 : Nat) : Rat) * pw x.lsbExp
+  else ((2 ^ 53 - 1 : Nat) : Rat) * pw (x.lsbExp - 1)
+
+private theorem predVal_rep {x : F64} (hx : x.isFinite = true) (hxgt : pw (-1022) < x.toRat) :
+    Rep binary64 (predVal x) := by
+  have hmlt := mant_lt x
+  have hge := lsbExp_ge x
+  have hcanon := mant_canon x
+  unfold predVal
+  split
+  · rename_i hm
+    refine ⟨x.mant - 1, x.lsbExp, ?_, hge, Or.inl rfl⟩
+    exact Nat.sub_lt_of_lt hmlt
+  · rename_i hm
+    have hmant : x.mant = 2 ^ 52 := by
+      rcases hcanon with h | h
+      · omega
+      · exfalso
+        have htr : x.toRat ≤ (x.mant : Rat) * pw (-1074) := by
+          rw [toRat_of_finite hx, h]
+          split
+          · have := mantVal_nonneg x; rw [h] at this; grind
+          · exact Rat.le_refl
+        have hle : (x.mant : Rat) * pw (-1074) ≤ ((2 ^ 52 : Nat) : Rat) * pw (-1074) :=
+          Rat.mul_le_mul_of_nonneg_right (Rat.natCast_le_natCast.2 (by omega)) (Rat.le_of_lt (pw_pos _))
+        have h52 : ((2 ^ 52 : Nat) : Rat) * pw (-1074) = pw (-1022) := by
+          rw [← pw_natCast, ← pw_add]; congr 1
+        grind
+    have hgt : -1074 < x.lsbExp := by
+      rcases Int.le_iff_lt_or_eq.1 hge with h | h
+      · exact h
+      · exfalso
+        have htr : x.toRat ≤ (x.mant : Rat) * pw (-1074) := by
+          rw [toRat_of_finite hx, ← h]
+          split
+          · have := mantVal_nonneg x; rw [← h] at this; grind
+          · exact Rat.le_refl
+        have h52 : ((2 ^ 52 : Nat) : Rat) * pw (-1074) = pw (-1022) := by
+          rw [← pw_natCast, ← pw_add]; congr 1
+        rw [hmant, h52] at htr; grind
+    refine ⟨2 ^ 53 - 1, x.lsbExp - 1, ?_, by change -1074 ≤ x.lsbExp - 1; omega, Or.inl rfl⟩
+    decide
+
+private theorem pos_sign_false {x : F64} (hx : x.isFinite = true) (hpos : 0 < x.toRat) :
+    x.sign = false := by
+  cases hs : x.sign
+  · rfl
+  · exfalso
+    have hz : x.isZero = false := by
+      cases h : x.isZero
+      · rfl
+      · rw [toRat_of_isZero h] at hpos; exact absurd hpos (by decide)
+    have hneg : x.toRat < 0 := by rw [toRat_neg_iff_sign hx hz]; exact hs
+    grind
+
+private theorem toRat_eq_mant_pw {x : F64} (hx : x.isFinite = true) (hpos : 0 < x.toRat) :
+    x.toRat = (x.mant : Rat) * pw x.lsbExp := by
+  rw [toRat_of_finite hx, pos_sign_false hx hpos]; simp
+
+private theorem predVal_lt {x : F64} (hx : x.isFinite = true) (hxgt : pw (-1022) < x.toRat) :
+    predVal x < x.toRat := by
+  have hpos : 0 < x.toRat := r_lt_trans (pw_pos (-1022)) hxgt
+  have htx := toRat_eq_mant_pw hx hpos
+  have hcanon := mant_canon x
+  unfold predVal
+  rw [htx]
+  split
+  · rename_i hm
+    have hlt : ((x.mant - 1 : Nat) : Rat) < (x.mant : Rat) := Rat.natCast_lt_natCast.2 (by omega)
+    exact Rat.mul_lt_mul_of_pos_right hlt (pw_pos _)
+  · rename_i hm
+    have hmant : x.mant = 2 ^ 52 := by
+      rcases hcanon with h | h
+      · omega
+      · exfalso
+        have hle : (x.mant : Rat) * pw (-1074) ≤ ((2 ^ 52 : Nat) : Rat) * pw (-1074) :=
+          Rat.mul_le_mul_of_nonneg_right (Rat.natCast_le_natCast.2 (by omega)) (Rat.le_of_lt (pw_pos _))
+        have h52 : ((2 ^ 52 : Nat) : Rat) * pw (-1074) = pw (-1022) := by
+          rw [← pw_natCast, ← pw_add]; congr 1
+        rw [htx, h] at hxgt; grind
+    have h53 : (x.mant : Rat) * pw x.lsbExp = ((2 ^ 53 : Nat) : Rat) * pw (x.lsbExp - 1) := by
+      rw [hmant, show x.lsbExp = (x.lsbExp - 1) + 1 by omega, pw_succ]
+      have : ((2 ^ 53 : Nat) : Rat) = 2 * ((2 ^ 52 : Nat) : Rat) := by decide +kernel
+      grind
+    rw [h53]
+    exact Rat.mul_lt_mul_of_pos_right (Rat.natCast_lt_natCast.2 (by decide)) (pw_pos _)
+
+private theorem predVal_nonneg (x : F64) : 0 ≤ predVal x := by
+  unfold predVal
+  split <;> exact Rat.mul_nonneg (r_natCast_nonneg _) (Rat.le_of_lt (pw_pos _))
+
+private theorem mul_le_mul_right_cancel {a b c : Rat} (hc : 0 < c) (h : a * c ≤ b * c) : a ≤ b := by
+  apply Classical.byContradiction
+  intro hlt
+  have : b * c < a * c := Rat.mul_lt_mul_of_pos_right (Rat.not_le.1 hlt) hc
+  grind
+
+private theorem mul_lt_mul_right_cancel {a b c : Rat} (hc : 0 < c) (h : a * c < b * c) : a < b := by
+  apply Classical.byContradiction
+  intro hle
+  have : b * c ≤ a * c := Rat.mul_le_mul_of_nonneg_right (Rat.not_lt.1 hle) (Rat.le_of_lt hc)
+  grind
+
+private theorem no_gap_predVal {x y : F64} (hx : x.isFinite = true) (hxgt : pw (-1022) < x.toRat)
+    (hy : y.isFinite = true) (hlt : predVal x < y.toRat) : x.toRat ≤ y.toRat := by
+  have hpos : 0 < x.toRat := r_lt_trans (pw_pos (-1022)) hxgt
+  have htx := toRat_eq_mant_pw hx hpos
+  have hypos : 0 < y.toRat := r_lt_of_le_of_lt (predVal_nonneg x) hlt
+  have hty := toRat_eq_mant_pw hy hypos
+  have hcanon := mant_canon x
+  rw [hty] at hlt
+  rw [htx, hty]
+  unfold predVal at hlt
+  split at hlt
+  · rename_i hm
+    by_cases he : x.lsbExp ≤ y.lsbExp
+    · obtain ⟨k, hk⟩ : ∃ k : Nat, y.lsbExp = x.lsbExp + k := ⟨(y.lsbExp - x.lsbExp).toNat, by omega⟩
+      have hty' : (y.mant : Rat) * pw y.lsbExp = ((y.mant * 2 ^ k : Nat) : Rat) * pw x.lsbExp := by
+        rw [hk, pw_add, pw_natCast, Rat.natCast_mul]; grind
+      rw [hty'] at hlt ⊢
+      have hnat : x.mant - 1 < y.mant * 2 ^ k :=
+        Rat.natCast_lt_natCast.1 (mul_lt_mul_right_cancel (pw_pos x.lsbExp) hlt)
+      exact Rat.mul_le_mul_of_nonneg_right (Rat.natCast_le_natCast.2 (by omega)) (Rat.le_of_lt (pw_pos _))
+    · exfalso
+      have hylt : y.lsbExp ≤ x.lsbExp - 1 := by omega
+      have h1 : (y.mant : Rat) * pw y.lsbExp < ((2 ^ 53 : Nat) : Rat) * pw (x.lsbExp - 1) := by
+        have s1 : (y.mant : Rat) * pw y.lsbExp ≤ (y.mant : Rat) * pw (x.lsbExp - 1) :=
+          Rat.mul_le_mul_of_nonneg_left (pw_le hylt) (r_natCast_nonneg _)
+        have s2 : (y.mant : Rat) * pw (x.lsbExp - 1) < ((2 ^ 53 : Nat) : Rat) * pw (x.lsbExp - 1) :=
+          Rat.mul_lt_mul_of_pos_right (Rat.natCast_lt_natCast.2 (mant_lt y)) (pw_pos _)
+        exact r_lt_of_le_of_lt s1 s2
+      have h2 : ((2 ^ 53 : Nat) : Rat) * pw (x.lsbExp - 1) = ((2 ^ 52 : Nat) : Rat) * pw x.lsbExp := by
+        rw [show x.lsbExp = (x.lsbExp - 1) + 1 by omega, pw_succ]
+        have : ((2 ^ 53 : Nat) : Rat) = 2 * ((2 ^ 52 : Nat) : Rat) := by decide +kernel
+        grind
+      have h3 : ((2 ^ 52 : Nat) : Rat) * pw x.lsbExp ≤ ((x.mant - 1 : Nat) : Rat) * pw x.lsbExp :=
+        Rat.mul_le_mul_of_nonneg_right (Rat.natCast_le_natCast.2 (by omega)) (Rat.le_of_lt (pw_pos _))
+      grind
+  · rename_i hm
+    have hmant : x.mant = 2 ^ 52 := by
+      rcases hcanon with h | h
+      · omega
+      · exfalso
+        have hle : (x.mant : Rat) * pw (-1074) ≤ ((2 ^ 52 : Nat) : Rat) * pw (-1074) :=
+          Rat.mul_le_mul_of_nonneg_right (Rat.natCast_le_natCast.2 (by omega)) (Rat.le_of_lt (pw_pos _))
+        have h52 : ((2 ^ 52 : Nat) : Rat) * pw (-1074) = pw (-1022) := by
+          rw [← pw_natCast, ← pw_add]; congr 1
+        rw [htx, h] at hxgt; grind
+    have h53 : (x.mant : Rat) * pw x.lsbExp = ((2 ^ 53 : Nat) : Rat) * pw (x.lsbExp - 1) := by
+      rw [hmant, show x.lsbExp = (x.lsbExp - 1) + 1 by omega, pw_succ]
+      have : ((2 ^ 53 : Nat) : Rat) = 2 * ((2 ^ 52 : Nat) : Rat) := by decide +kernel
+      grind
+    rw [h53]
+    by_cases he : x.lsbExp - 1 ≤ y.lsbExp
+    · obtain ⟨k, hk⟩ : ∃ k : Nat, y.lsbExp = (x.lsbExp - 1) + k := ⟨(y.lsbExp - (x.lsbExp - 1)).toNat, by omega⟩
+      have hty' : (y.mant : Rat) * pw y.lsbExp = ((y.mant * 2 ^ k : Nat) : Rat) * pw (x.lsbExp - 1) := by
+        rw [hk, pw_add, pw_natCast, Rat.natCast_mul]; grind
+      rw [hty'] at hlt ⊢
+      have hnat : 2 ^ 53 - 1 < y.mant * 2 ^ k :=
+        Rat.natCast_lt_natCast.1 (mul_lt_mul_right_cancel (pw_pos (x.lsbExp - 1)) hlt)
+      exact Rat.mul_le_mul_of_nonneg_right (Rat.natCast_le_natCast.2 (by omega)) (Rat.le_of_lt (pw_pos _))
+    · exfalso
+      have hylt : y.lsbExp ≤ x.lsbExp - 2 := by omega
+      have h1 : (y.mant : Rat) * pw y.lsbExp < ((2 ^ 53 : Nat) : Rat) * pw (x.lsbExp - 2) := by
+        have s1 : (y.mant : Rat) * pw y.lsbExp ≤ (y.mant : Rat) * pw (x.lsbExp - 2) :=
+          Rat.mul_le_mul_of_nonneg_left (pw_le hylt) (r_natCast_nonneg _)
+        have s2 : (y.mant : Rat) * pw (x.lsbExp - 2) < ((2 ^ 53 : Nat) : Rat) * pw (x.lsbExp - 2) :=
+          Rat.mul_lt_mul_of_pos_right (Rat.natCast_lt_natCast.2 (mant_lt y)) (pw_pos _)
+        exact r_lt_of_le_of_lt s1 s2
+      have h2 : ((2 ^ 53 : Nat) : Rat) * pw (x.lsbExp - 2) = ((2 ^ 52 : Nat) : Rat) * pw (x.lsbExp - 1) := by
+        rw [show x.lsbExp - 1 = (x.lsbExp - 2) + 1 by omega, pw_succ]
+        have : ((2 ^ 53 : Nat) : Rat) = 2 * ((2 ^ 52 : Nat) : Rat) := by decide +kernel
+        grind
+      have h3 : ((2 ^ 52 : Nat) : Rat) * pw (x.lsbExp - 1) ≤ ((2 ^ 53 - 1 : Nat) : Rat) * pw (x.lsbExp - 1) :=
+        Rat.mul_le_mul_of_nonneg_right (Rat.natCast_le_natCast.2 (by decide)) (Rat.le_of_lt (pw_pos _))
+      grind
+
+private theorem predVal_lt_of_ofRat {x : F64} {q : Rat} (hx : x.isFinite = true)
+    (hxgt : pw (-1022) < x.toRat) (hof : ofRat q = x) : predVal x < q := by
+  have hplt := predVal_lt hx hxgt
+  by_cases hq : x.toRat ≤ q
+  · exact r_lt_of_lt_of_le hplt hq
+  · have hqlt : q < x.toRat := Rat.not_le.1 hq
+    apply Classical.byContradiction
+    intro hle
+    have hqle : q ≤ predVal x := Rat.not_lt.1 hle
+    have hfin : (ofRat q).isFinite = true := by rwa [hof]
+    have hnear := ofRat_nearest_rep q hfin (predVal_rep hx hxgt)
+    rw [hof] at hnear
+    rw [abs_of_nonpos (a := q - x.toRat) (by grind),
+        abs_of_nonpos (a := q - predVal x) (by grind)] at hnear
+    grind
+
+private theorem lt_one_le_prev_one {r : F64} (hr : r.isFinite = true) (hr1 : r.toRat < 1) :
+    r.toRat ≤ 1 - pw (-53) := by
+  have h1f : F64.one.isFinite = true := by decide +kernel
+  have h1gt : pw (-1022) < F64.one.toRat := by
+    rw [show F64.one.toRat = 1 by decide +kernel, ← pw_zero]
+    exact pw_lt (by omega)
+  have hpred : predVal F64.one = 1 - pw (-53) := by
+    have hm : F64.one.mant = 2 ^ 52 := by decide +kernel
+    have he : F64.one.lsbExp = -52 := by decide +kernel
+    unfold predVal
+    rw [hm, he, ite_eq_right (by decide)]
+    have h1 : ((2 ^ 53 - 1 : Nat) : Rat) = ((2 ^ 53 : Nat) : Rat) - 1 := by decide +kernel
+    have h2 : ((2 ^ 53 : Nat) : Rat) * pw (-53) = 1 := by
+      rw [← pw_natCast, ← pw_add]; simp
+    rw [h1, show (-52 : Int) - 1 = -53 by omega]
+    grind
+  rw [← hpred]
+  apply Classical.byContradiction
+  intro hlt
+  have := no_gap_predVal h1f h1gt hr (Rat.not_le.1 hlt)
+  rw [show F64.one.toRat = 1 by decide +kernel] at this
+  grind
+
+private theorem mul_comm_f64 {a b : F64} (ha : a.isFinite = true) (hb : b.isFinite = true) :
+    F64.mul a b = F64.mul b a := by
+  rw [F64Order.mul_eq ha hb, F64Order.mul_eq hb ha]
+  unfold F64Order.rnd
+  have hsign : (a.sign != b.sign) = (b.sign != a.sign) := by cases a.sign <;> cases b.sign <;> rfl
+  rw [Rat.mul_comm, hsign]
+
+private theorem mul_unit_le_pred {x r : F64}
+    (hx : x.isFinite = true) (hxgt : pw (-1022) < x.toRat)
+    (hr : r.isFinite = true) (hr0 : 0 ≤ r.toRat) (hr1 : r.toRat < 1) :
+    (F64.mul r x).isFinite = true ∧
+    0 ≤ (F64.mul r x).toRat ∧
+    (F64.mul r x).toRat ≤ predVal x := by
+  have hpos : 0 < x.toRat := r_lt_trans (pw_pos (-1022)) hxgt
+  have htx := toRat_eq_mant_pw hx hpos
+  have hcanon := mant_canon x
+  have hrprev := lt_one_le_prev_one hr hr1
+  rw [mul_comm_f64 hr hx]
+  obtain ⟨hf', h0', _⟩ := F64Order.mul_unit hx hr (Rat.le_of_lt hpos) hr0 (Rat.le_of_lt hr1)
+  refine ⟨hf', h0', ?_⟩
+  rw [F64Order.mul_eq hx hr] at hf' ⊢
+  unfold F64Order.rnd at hf' ⊢
+  by_cases hq0 : x.toRat * r.toRat = 0
+  · simp only [hq0, ite_true]
+    rw [zero_toRat]; exact predVal_nonneg x
+  · simp only [hq0, ite_false] at hf' ⊢
+    let q := x.toRat * r.toRat
+    have hqle : q ≤ x.toRat * (1 - pw (-53)) :=
+      Rat.mul_le_mul_of_nonneg_left hrprev (Rat.le_of_lt hpos)
+    by_cases hm : 2 ^ 52 < x.mant
+    · have hp : predVal x = ((x.mant - 1 : Nat) : Rat) * pw x.lsbExp := by simp [predVal, hm]
+      have hmid : x.toRat * (1 - pw (-53)) < (predVal x + x.toRat) / 2 := by
+        rw [hp, htx]
+        have hsub : (x.mant : Rat) * pw x.lsbExp * (1 - pw (-53)) =
+            (x.mant : Rat) * pw x.lsbExp - (x.mant : Rat) * pw (x.lsbExp - 53) := by
+          have : pw x.lsbExp * pw (-53) = pw (x.lsbExp - 53) := by rw [← pw_add]; congr 1
+          grind
+        have hhalf : (((x.mant - 1 : Nat) : Rat) * pw x.lsbExp + (x.mant : Rat) * pw x.lsbExp) / 2 =
+            (x.mant : Rat) * pw x.lsbExp - ((2 ^ 52 : Nat) : Rat) * pw (x.lsbExp - 53) := by
+          have h52 : ((2 ^ 52 : Nat) : Rat) * pw (x.lsbExp - 53) = pw x.lsbExp / 2 := by
+            rw [← pw_natCast, ← pw_add, show ((52 : Nat) : Int) + (x.lsbExp - 53) = x.lsbExp - 1 by omega]
+            rw [show x.lsbExp = (x.lsbExp - 1) + 1 by omega, pw_succ]
+            grind
+          have hm1 : ((x.mant - 1 : Nat) : Rat) = (x.mant : Rat) - 1 := by
+            have : (x.mant - 1) + 1 = x.mant := by omega
+            have : ((x.mant - 1 : Nat) : Rat) + 1 = (x.mant : Rat) := by exact_mod_cast this
+            grind
+          rw [h52, hm1]; grind
+        rw [hsub, hhalf]
+        have hgt : ((2 ^ 52 : Nat) : Rat) * pw (x.lsbExp - 53) < (x.mant : Rat) * pw (x.lsbExp - 53) :=
+          Rat.mul_lt_mul_of_pos_right (Rat.natCast_lt_natCast.2 hm) (pw_pos _)
+        grind
+      have hqmid : q < (predVal x + x.toRat) / 2 := r_lt_of_le_of_lt hqle hmid
+      have hplt := predVal_lt hx hxgt
+      apply Classical.byContradiction
+      intro hnotle
+      have hgt := no_gap_predVal hx hxgt hf' (Rat.not_le.1 hnotle)
+      have hnear := ofRat_nearest_rep q hf' (predVal_rep hx hxgt)
+      rw [abs_of_nonpos (a := q - (ofRat q).toRat) (by grind)] at hnear
+      rw [abs_eq_ite (q - predVal x)] at hnear
+      split at hnear <;> grind
+    · have hmant : x.mant = 2 ^ 52 := by
+        rcases hcanon with h | h
+        · omega
+        · exfalso
+          have hle : (x.mant : Rat) * pw (-1074) ≤ ((2 ^ 52 : Nat) : Rat) * pw (-1074) :=
+            Rat.mul_le_mul_of_nonneg_right (Rat.natCast_le_natCast.2 (by omega)) (Rat.le_of_lt (pw_pos _))
+          have h52 : ((2 ^ 52 : Nat) : Rat) * pw (-1074) = pw (-1022) := by
+            rw [← pw_natCast, ← pw_add]; congr 1
+          rw [htx, h] at hxgt; grind
+      have hp : predVal x = ((2 ^ 53 - 1 : Nat) : Rat) * pw (x.lsbExp - 1) := by simp [predVal, hm]
+      have heq : x.toRat * (1 - pw (-53)) = predVal x := by
+        rw [hp, htx, hmant]
+        have h1 : ((2 ^ 53 - 1 : Nat) : Rat) = ((2 ^ 53 : Nat) : Rat) - 1 := by decide +kernel
+        have h2 : ((2 ^ 52 : Nat) : Rat) * pw x.lsbExp = ((2 ^ 53 : Nat) : Rat) * pw (x.lsbExp - 1) := by
+          rw [show x.lsbExp = (x.lsbExp - 1) + 1 by omega, pw_succ]
+          have : ((2 ^ 53 : Nat) : Rat) = 2 * ((2 ^ 52 : Nat) : Rat) := by decide +kernel
+          grind
+        have h3 : ((2 ^ 52 : Nat) : Rat) * pw x.lsbExp * pw (-53) = pw (x.lsbExp - 1) := by
+          rw [← pw_natCast, Rat.mul_assoc, ← pw_add, ← pw_add]; congr 1; omega
+        rw [h1]; grind
+      have hqpred : q ≤ predVal x := by rwa [← heq]
+      have hprep := predVal_rep hx hxgt
+      have hplim : Rat.abs (predVal x) < overflowLimit := by
+        rw [abs_of_nonneg (predVal_nonneg x)]
+        have hxlim := abs_toRat_lt hx
+        rw [abs_of_nonneg (Rat.le_of_lt hpos)] at hxlim
+        exact r_lt_trans (predVal_lt hx hxgt) hxlim
+      have hpf : (ofRat (predVal x)).isFinite = true := (ofRat_isFinite _).2 hplim
+      have hpeq : (ofRat (predVal x)).toRat = predVal x := by
+        have hnear := ofRat_nearest_rep (predVal x) hpf hprep
+        rw [Rat.sub_self, abs_of_nonneg (a := 0) (by decide)] at hnear
+        have := abs_le_zero hnear
+        grind
+      have hmono := ofRat_mono hqpred hf' hpf
+      rwa [hpeq] at hmono
+
+private theorem le_zero_bounds {r : F64} (h : F64.le (F64.zero false) r = true) :
+    r.isNaN = false ∧ (r.isFinite = true → 0 ≤ r.toRat) := by
+  have h0f := zero_isFinite false
+  constructor
+  · cases hn : r.isNaN
+    · rfl
+    · simp [F64.le, F64.lt, F64.eq, hn] at h
+  · intro hrf
+    rw [le_of_finite h0f hrf, zero_toRat] at h
+    exact of_decide_eq_true h
+
+private theorem lt_one_bounds {r : F64} (h : F64.lt r F64.one = true) :
+    r.isNaN = false ∧ (r.isFinite = true → r.toRat < 1) := by
+  have h1f : F64.one.isFinite = true := by decide +kernel
+  constructor
+  · cases hn : r.isNaN
+    · rfl
+    · simp [F64.lt, hn] at h
+  · intro hrf
+    rw [lt_of_finite hrf h1f, show F64.one.toRat = 1 by decide +kernel] at h
+    exact of_decide_eq_true h
+
+private theorem unit_bounds {r : F64} (h0 : F64.le (F64.zero false) r = true)
+    (h1 : F64.lt r F64.one = true) :
+    r.isFinite = true ∧ 0 ≤ r.toRat ∧ r.toRat < 1 := by
+  have h0n := (le_zero_bounds h0).1
+  rcases classify r with hf | hi | hn
+  · exact ⟨hf, (le_zero_bounds h0).2 hf, (lt_one_bounds h1).2 hf⟩
+  · exfalso
+    have h0f := zero_isFinite false
+    have h0n' := isNaN_false_of_finite h0f
+    have h0i' := isInf_false_of_finite h0f
+    have h1n : F64.one.isNaN = false := by decide +kernel
+    have h1i : F64.one.isInf = false := by decide +kernel
+    cases hs : r.sign
+    · simp [F64.lt, h0n, h1n, hi, h1i, hs] at h1
+    · simp [F64.le, F64.lt, F64.eq, h0n', h0n, h0i', hi, hs] at h0
+  · rw [h0n] at hn; cases hn
+
+private theorem ofIntOpt_pos_facts {n : Nat} {x : F64} (hn : 0 < n)
+    (hx : F64R.ofIntOpt (n : Int) = some x) :
+    x = F64.ofRat (n : Rat) ∧ x.isFinite = true ∧ 1 ≤ x.toRat ∧ pw (-1022) < x.toRat := by
+  unfold F64R.ofIntOpt F64.ofInt at hx
+  by_cases hi : (F64.ofRat ((n : Int) : Rat)).isInf = true
+  · simp [hi] at hx
+  · simp only [hi, Bool.false_eq_true, ite_false, Option.some.injEq] at hx
+    have hcast : ((n : Int) : Rat) = (n : Rat) := by norm_cast
+    rw [hcast] at hx
+    subst hx
+    have hfin : (F64.ofRat (n : Rat)).isFinite = true := by
+      rcases classify (F64.ofRat (n : Rat)) with h | h | h
+      · exact h
+      · rw [hcast] at hi; exact absurd h hi
+      · rw [ofRat_isNaN] at h; cases h
+    have hge1 : 1 ≤ (F64.ofRat (n : Rat)).toRat :=
+      ofRat_ge_one (Rat.natCast_le_natCast.2 hn) hfin
+    have hgt : pw (-1022) < (F64.ofRat (n : Rat)).toRat :=
+      r_lt_of_lt_of_le (by rw [← pw_zero]; exact pw_lt (by omega)) hge1
+    exact ⟨rfl, hfin, hge1, hgt⟩
+
+private theorem randbelow_bound {n : Nat} {r x : F64} {v : Int}
+    (hn : 0 < n) (h0 : F64.le (F64.zero false) r = true) (h1 : F64.lt r F64.one = true)
+    (hx : F64R.ofIntOpt (n : Int) = some x) (hv : (r.mul x).floorInt = v)
+    (_hf : (r.mul x).isFinite = true) : 0 ≤ v ∧ v < n := by
+  obtain ⟨hxr, hxf, _, hxgt⟩ := ofIntOpt_pos_facts hn hx
+  obtain ⟨hrf, hr0, hr1⟩ := unit_bounds h0 h1
+  obtain ⟨_, hp0, hple⟩ := mul_unit_le_pred hxf hxgt hrf hr0 hr1
+  have hplt := predVal_lt_of_ofRat hxf hxgt hxr.symm
+  have hlt : (r.mul x).toRat < (n : Rat) := r_lt_of_le_of_lt hple hplt
+  rw [← hv, F64.floorInt]
+  constructor
+  ·
+    exact Rat.le_floor_iff.mpr hp0
+  · have hfl : ((r.mul x).toRat.floor : Rat) ≤ (r.mul x).toRat := Rat.floor_le _
+    have hcast : ((r.mul x).toRat.floor : Rat) < ((n : Int) : Rat) :=
+      r_lt_of_le_of_lt hfl (by rwa [show ((n : Int) : Rat) = (n : Rat) by norm_cast])
+    exact Rat.intCast_lt_intCast.1 hcast
+
+private theorem f64_le_of_finite_rat {a b : F64} (ha : a.isFinite = true) (hb : b.isFinite = true)
+    (h : a.toRat ≤ b.toRat) : F64.le a b = true := by
+  rw [le_of_finite ha hb]
+  exact decide_eq_true h
+
+theorem randbelowWithoutHuge_proven : RandbelowWithoutHuge := by
+  intro n _ r x v hn h0 h1 hx hv
+  have h0' : F64.le (F64.zero false) r = true := by simpa [Flt.le, f64_zero_eq] using h0
+  have h1' : F64.lt r F64.one = true := by simpa [Flt.lt, f64_one_eq] using h1
+  have hpos : 0 < n := by omega
+  change PyLean.CoreLibs.Rand.Flt.mathFloor (F64.mul r x) = .ok v at hv
+  unfold PyLean.CoreLibs.Rand.Flt.mathFloor at hv
+  by_cases hnan : (F64.mul r x).isNaN = true
+  · simp [Flt.isNan, hnan] at hv
+  · by_cases hinf : (F64.mul r x).isInf = true
+    · simp [Flt.isNan, Flt.isInf, hnan, hinf] at hv
+    · simp only [Flt.isNan, Flt.isInf, Flt.floorInt, hnan, hinf, Bool.false_eq_true, ite_false,
+        Except.ok.injEq] at hv
+      have hfin : (F64.mul r x).isFinite = true := by
+        rcases classify (F64.mul r x) with h | h | h
+        · exact h
+        · exact absurd h hinf
+        · exact absurd h hnan
+      exact randbelow_bound hpos h0' h1' hx hv hfin
+
+theorem choicesIndexInRange_proven : ChoicesIndexInRange := by
+  intro n _ r x v hn h0 h1 hx hv
+  have h0' : F64.le (F64.zero false) r = true := by simpa [Flt.le, f64_zero_eq] using h0
+  have h1' : F64.lt r F64.one = true := by simpa [Flt.lt, f64_one_eq] using h1
+  have hxplus : F64.add x (F64.zero false) = x := by
+    obtain ⟨_, hxf, hge1, _⟩ := ofIntOpt_pos_facts hn hx
+    have h0f := zero_isFinite false
+    have hxz : x.isZero = false := by
+      cases hz : x.isZero
+      · rfl
+      · rw [toRat_of_isZero hz] at hge1; exact absurd hge1 (by decide)
+    rw [F64Order.add_eq hxf h0f, zero_toRat, Rat.add_zero]
+    unfold F64Order.rnd
+    rw [ite_eq_right (by grind)]
+    exact ofRat_toRat hxf hxz
+  change PyLean.CoreLibs.Rand.Flt.mathFloor (F64.mul r (F64.add x (0.0 : F64))) = .ok v at hv
+  rw [f64_zero_eq, hxplus] at hv
+  unfold PyLean.CoreLibs.Rand.Flt.mathFloor at hv
+  by_cases hnan : (F64.mul r x).isNaN = true
+  · simp [Flt.isNan, hnan] at hv
+  · by_cases hinf : (F64.mul r x).isInf = true
+    · simp [Flt.isNan, Flt.isInf, hnan, hinf] at hv
+    · simp only [Flt.isNan, Flt.isInf, Flt.floorInt, hnan, hinf, Bool.false_eq_true, ite_false,
+        Except.ok.injEq] at hv
+      have hfin : (F64.mul r x).isFinite = true := by
+        rcases classify (F64.mul r x) with h | h | h
+        · exact h
+        · exact absurd h hinf
+        · exact absurd h hnan
+      exact randbelow_bound hn h0' h1' hx hv hfin
+
+private theorem finite_of_le_sub_finite {a b : F64} (hle : F64.le a b = true)
+    (hd : (F64.sub b a).isFinite = true) :
+    a.isFinite = true ∧ b.isFinite = true ∧ a.toRat ≤ b.toRat := by
+  have han : a.isNaN = false := by
+    cases h : a.isNaN
+    · rfl
+    · simp [F64.le, F64.lt, F64.eq, h] at hle
+  have hbn : b.isNaN = false := by
+    cases h : b.isNaN
+    · rfl
+    · simp [F64.le, F64.lt, F64.eq, h] at hle
+  have haf : a.isFinite = true := by
+    rcases classify a with h | h | h
+    · exact h
+    · exfalso
+      rcases classify b with hb | hb | hb
+      · simp [F64.sub, F64.add, han, hbn, isInf_false_of_finite hb, h, neg_isInf, neg_isNaN] at hd
+        rw [neg_isFinite, not_finite_of_inf h] at hd; cases hd
+      · simp [F64.sub, F64.add, han, hbn, hb, h, neg_isInf, neg_isNaN] at hd
+        split at hd
+        · rw [not_finite_of_inf hb] at hd; cases hd
+        · exact absurd hd (by decide +kernel)
+      · rw [hbn] at hb; cases hb
+    · rw [han] at h; cases h
+  have hbf : b.isFinite = true := by
+    rcases classify b with h | h | h
+    · exact h
+    · exfalso
+      simp [F64.sub, F64.add, han, hbn, isInf_false_of_finite haf, h, neg_isInf, neg_isNaN,
+        not_finite_of_inf] at hd
+    · rw [hbn] at h; cases h
+  rw [le_of_finite haf hbf] at hle
+  exact ⟨haf, hbf, of_decide_eq_true hle⟩
+
+private theorem sub_exact_of_le_min_normal {a b : F64} (ha : a.isFinite = true)
+    (hb : b.isFinite = true) (h0 : 0 ≤ b.toRat - a.toRat) (hle : b.toRat - a.toRat ≤ pw (-1022)) :
+    (F64.sub b a).toRat = b.toRat - a.toRat := by
+  have hna : a.neg.isFinite = true := by rw [neg_isFinite]; exact ha
+  unfold F64.sub
+  rw [F64Order.add_eq hb hna, toRat_neg]
+  have hsub : b.toRat + -a.toRat = b.toRat - a.toRat := by grind
+  rw [hsub]
+  unfold F64Order.rnd
+  by_cases hz : b.toRat - a.toRat = 0
+  · simp [hz, zero_toRat]
+  · simp only [hz, ite_false]
+    have hpos : 0 < b.toRat - a.toRat := Rat.lt_of_le_of_ne h0 (Ne.symm hz)
+    obtain ⟨Za, hZa⟩ := toRat_grid a ha
+    obtain ⟨Zb, hZb⟩ := toRat_grid b hb
+    have hgrid : b.toRat - a.toRat = ((Zb - Za : Int) : Rat) * pw (-1074) := by
+      rw [hZa, hZb, Rat.intCast_sub]; grind
+    have hZpos : 0 < Zb - Za := by
+      have hp : 0 < ((Zb - Za : Int) : Rat) * pw (-1074) := by rwa [← hgrid]
+      have hz' : 0 < ((Zb - Za : Int) : Rat) := by
+        apply Classical.byContradiction
+        intro hnot
+        have : ((Zb - Za : Int) : Rat) * pw (-1074) ≤ 0 := by
+          have := Rat.mul_le_mul_of_nonneg_right (Rat.not_lt.1 hnot) (Rat.le_of_lt (pw_pos (-1074)))
+          simpa using this
+        grind
+      exact Rat.intCast_lt_intCast.1 hz'
+    have hZle : Zb - Za ≤ 2 ^ 52 := by
+      have h52 : pw (-1022) = ((2 ^ 52 : Int) : Rat) * pw (-1074) := by
+        rw [show ((2 ^ 52 : Int) : Rat) = ((2 ^ 52 : Nat) : Rat) by decide +kernel,
+            ← pw_natCast, ← pw_add]; congr 1
+      have hmul : ((Zb - Za : Int) : Rat) * pw (-1074) ≤ ((2 ^ 52 : Int) : Rat) * pw (-1074) := by
+        rw [← hgrid, ← h52]; exact hle
+      exact Rat.intCast_le_intCast.1 (mul_le_mul_right_cancel (pw_pos (-1074)) hmul)
+    have hrep : Rep binary64 (b.toRat - a.toRat) := by
+      by_cases heq : Zb - Za = 2 ^ 52
+      · refine ⟨2 ^ 51, -1073, by decide, by decide, Or.inl ?_⟩
+        rw [hgrid, heq]
+        have : ((2 ^ 52 : Int) : Rat) = 2 * ((2 ^ 51 : Nat) : Rat) := by decide +kernel
+        rw [this, show (-1073 : Int) = -1074 + 1 by omega, pw_succ]; grind
+      · have hlt53 : (Zb - Za).toNat < 2 ^ binary64.p := by
+          have : Zb - Za < 2 ^ 52 := by omega
+          change (Zb - Za).toNat < 2 ^ 53
+          omega
+        refine ⟨(Zb - Za).toNat, -1074, hlt53, by decide, Or.inl ?_⟩
+        rw [hgrid]; congr 1; exact_mod_cast (Int.toNat_of_nonneg (Int.le_of_lt hZpos)).symm
+    have hlim : Rat.abs (b.toRat - a.toRat) < overflowLimit := by
+      rw [abs_of_nonneg h0]
+      have h1 : pw (-1022) < (1 : Rat) := by rw [← pw_zero]; exact pw_lt (by omega)
+      have h2 : (1 : Rat) < ((2 ^ 53 : Nat) : Rat) := by decide
+      exact r_lt_of_le_of_lt hle (r_lt_trans h1 (r_lt_trans h2 pw_natAbs_le_limit))
+    have hf : (ofRat (b.toRat - a.toRat)).isFinite = true := (ofRat_isFinite _).2 hlim
+    have hnear := ofRat_nearest_rep (b.toRat - a.toRat) hf hrep
+    rw [Rat.sub_self, abs_of_nonneg (a := 0) (by decide)] at hnear
+    have := abs_le_zero hnear
+    grind
+
+theorem uniformInRange_proven : UniformInRange := by
+  intro _ a b r hle hd h0 h1
+  have h0' : F64.le (F64.zero false) r = true := by simpa [Flt.le, f64_zero_eq] using h0
+  have h1' : F64.lt r F64.one = true := by simpa [Flt.lt, f64_one_eq] using h1
+  have hle' : F64.le a b = true := by simpa [Flt.le] using hle
+  have hd' : (F64.sub b a).isFinite = true := by
+    have hsub_eq : b - a = F64.sub b a := by rfl
+    rw [hsub_eq] at hd
+    simp only [Flt.isFinite, Bool.not_eq_true', Bool.or_eq_false_iff] at hd
+    rcases classify (F64.sub b a) with h | h | h
+    · exact h
+    · exact absurd h (by simpa [Flt.isInf] using hd.2)
+    · exact absurd h (by simpa [Flt.isNan] using hd.1)
+  obtain ⟨ha, hb, hab⟩ := finite_of_le_sub_finite hle' hd'
+  obtain ⟨hrf, hr0, hr1⟩ := unit_bounds h0' h1'
+  have hd0 := F64Order.sub_nonneg ha hb hab hd'
+  obtain ⟨hm, hm0, hmle⟩ := F64Order.mul_unit hd' hrf hd0 hr0 (Rat.le_of_lt hr1)
+  have hlo : F64.le a (F64.add a (F64.mul (F64.sub b a) r)) = true := F64Order.le_add ha hm hm0
+  refine ⟨hlo, ?_⟩
+  have hpm : (F64.mul (F64.sub b a) r).toRat ≤ b.toRat - a.toRat := by
+    by_cases hdle : (F64.sub b a).toRat ≤ b.toRat - a.toRat
+    · exact Rat.le_trans hmle hdle
+    · have hgt : b.toRat - a.toRat < (F64.sub b a).toRat := Rat.not_le.1 hdle
+      have hmin : pw (-1022) < b.toRat - a.toRat := by
+        apply Classical.byContradiction
+        intro hnot
+        have heq := sub_exact_of_le_min_normal ha hb (by grind) (Rat.not_lt.1 hnot)
+        grind
+      have hdgt : pw (-1022) < (F64.sub b a).toRat := r_lt_trans hmin hgt
+      have hne : b.toRat - a.toRat ≠ 0 := by
+        intro h0; rw [h0] at hmin; exact absurd hmin (Rat.not_lt.2 (Rat.le_of_lt (pw_pos (-1022))))
+      have hdeq : ofRat (b.toRat - a.toRat) = F64.sub b a := by
+        have hna : a.neg.isFinite = true := by rw [neg_isFinite]; exact ha
+        unfold F64.sub
+        rw [F64Order.add_eq hb hna, toRat_neg]
+        unfold F64Order.rnd
+        have hsub : b.toRat + -a.toRat = b.toRat - a.toRat := by grind
+        rw [hsub, ite_eq_right hne]
+      obtain ⟨_, _, hpred⟩ := mul_unit_le_pred hd' hdgt hrf hr0 hr1
+      have hplt := predVal_lt_of_ofRat hd' hdgt hdeq
+      rw [mul_comm_f64 hd' hrf]
+      exact Rat.le_of_lt (r_lt_of_le_of_lt hpred hplt)
+  have hsumle : a.toRat + (F64.mul (F64.sub b a) r).toRat ≤ b.toRat := by grind
+  have hsumge : a.toRat ≤ a.toRat + (F64.mul (F64.sub b a) r).toRat := by grind
+  have hsumlim : Rat.abs (a.toRat + (F64.mul (F64.sub b a) r).toRat) < overflowLimit := by
+    have hla := abs_toRat_lt ha
+    have hlb := abs_toRat_lt hb
+    rw [abs_eq_ite] at hla hlb ⊢
+    split at hla <;> split at hlb <;> split <;> grind
+  have haddf : (F64.add a (F64.mul (F64.sub b a) r)).isFinite = true := by
+    rw [F64Order.add_eq ha hm]; exact F64Order.rnd_isFinite hsumlim
+  have hadd_le : (F64.add a (F64.mul (F64.sub b a) r)).toRat ≤ b.toRat := by
+    rw [F64Order.add_eq ha hm] at haddf ⊢
+    exact F64Order.rnd_le hb hsumle haddf
+  change F64.le (F64.add a (F64.mul (F64.sub b a) r)) b = true
+  exact f64_le_of_finite_rat haddf hb hadd_le
+
+end OpenProofs
+
 def entries : List Entry := [
   /- The C core -/
   { id := "rand-genrand-in-bounds", pyFile := "Modules/_randommodule.c"
@@ -491,17 +1105,20 @@ def entries : List Entry := [
   { id := "rand-randbelow-without-huge", pyFile := "Lib/random.py"
     pyFns := ["Random._randbelow_without_getrandbits"]
     statement := "For n >= 2**53, floor(random() * n) is below n."
-    source := "docstring, Lib/random.py:255", status := .open, prop := ``RandbelowWithoutHuge
+    source := "docstring, Lib/random.py:255", status := .proven
+    prop := ``RandbelowWithoutHuge, thm := some ``randbelowWithoutHuge_proven
     notes := "Needs a bound on the rounding of random() * float(n) near n." },
   { id := "rand-choices-index-in-range", pyFile := "Lib/random.py"
     pyFns := ["Random.choices"]
     statement := "choices on a non-empty population never raises IndexError: floor(random() * n) < n and the bisect result is at most n - 1."
-    source := "Doc/library/random.rst choices", status := .open, prop := ``ChoicesIndexInRange
+    source := "Doc/library/random.rst choices", status := .proven
+    prop := ``ChoicesIndexInRange, thm := some ``choicesIndexInRange_proven
     notes := "Needs a bound on the rounding of random() * n near n. The exact part is rand-choices-exact." },
   { id := "rand-uniform-range", pyFile := "Lib/random.py"
     pyFns := ["Random.uniform"]
     statement := "uniform(a, b) lies between a and b, up to rounding, for finite a and b whose difference does not overflow."
-    source := "docstring, Lib/random.py:501", status := .open, prop := ``UniformInRange
+    source := "docstring, Lib/random.py:501", status := .proven
+    prop := ``UniformInRange, thm := some ``uniformInRange_proven
     notes := "The lower half is proven in rand-uniform-f64; the upper half needs fl(a + fl(fl(b - a) * u)) <= b. python/cpython#134668 records the overflow case as not worth changing." },
   { id := "rand-binomial-range", pyFile := "Lib/random.py"
     pyFns := ["Random.binomialvariate"]

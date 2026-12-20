@@ -107,23 +107,27 @@ def cmd_skeleton(args: argparse.Namespace) -> int:
             orig_ln = work_lines[li]
             # Build a probe copy with the target `sorry` removed (lean_try inserts `first | ...` at line)
             probe_lines = list(work_lines)
-            # Determine if `sorry` sits alone on its line or inline (e.g. `constructor <;> sorry`)
+            # Determine if `sorry` sits alone on its line (optionally after a `·` bullet)
             stripped_code = orig_ln.split("--", 1)[0].strip()
-            if stripped_code == "sorry":
+            bullet_m = re.match(r"^(\s*·\s*)sorry\s*$", orig_ln.split("--", 1)[0])
+            if stripped_code == "sorry" or bullet_m:
                 # Replace sorry line with blank line; lean_try inserts the tactic at li+1
-                indent = orig_ln[: len(orig_ln) - len(orig_ln.lstrip())]
-                probe_lines[li] = indent + "-- leaf"
+                prefix_keep = bullet_m.group(1) if bullet_m else orig_ln[: len(orig_ln) - len(orig_ln.lstrip())]
+                probe_lines[li] = prefix_keep + "-- leaf"
                 tmp_path.write_text("\n".join(probe_lines) + "\n", encoding="utf-8")
                 tac, detail = run_lean_try(tmp_path, li + 1, tactics, timeout_s=args.timeout)
                 if tac:
-                    work_lines[li] = indent + tac
+                    work_lines[li] = prefix_keep + tac
                     closed.append({"line": li + 1, "tactic": tac})
                 else:
                     still_open.append({"line": li + 1, "detail": detail[:240]})
             else:
-                # Inline sorry: replace just this occurrence with a placeholder probe using `first | ...`
+                # Inline sorry: replace just this occurrence with a probe using `first | ...`
                 arms = " | ".join(f'focus (({t}); done; trace "TRY_HIT: {t}")' for t in tactics)
-                probe_lines[li] = orig_ln[:cs] + f"(by first | {arms})" + orig_ln[ce:]
+                before = work_lines[li][:cs].rstrip()
+                is_tactic_pos = before.endswith("<;>") or before.endswith("=>") or before.endswith("by") or before.endswith(";")
+                probe_rep = f"(first | {arms})" if is_tactic_pos else f"(by first | {arms})"
+                probe_lines[li] = orig_ln[:cs] + probe_rep + orig_ln[ce:]
                 tmp_path.write_text("\n".join(probe_lines) + "\n", encoding="utf-8")
                 env = dict(os.environ)
                 env["PATH"] = f"{os.path.expanduser('~/.elan/bin')}:{env.get('PATH', '')}"
@@ -137,9 +141,7 @@ def cmd_skeleton(args: argparse.Namespace) -> int:
                     if m_hit:
                         tac = m_hit.group(1).strip()
                         if not FORBIDDEN_OUT.search(tac):
-                            # Replace inline sorry with `(by <tac>)` (or bare `<tac>` after `<;>`)
-                            before = work_lines[li][:cs].rstrip()
-                            rep = tac if before.endswith("<;>") else f"(by {tac})"
+                            rep = tac if is_tactic_pos else f"(by {tac})"
                             work_lines[li] = work_lines[li][:cs] + rep + work_lines[li][ce:]
                             closed.append({"line": li + 1, "tactic": tac, "inline": True})
                             continue
