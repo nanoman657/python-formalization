@@ -349,6 +349,8 @@ def explore_paths(
     while worklist and len(completed) < max_paths:
         st = worklist.pop(0)
         while st.steps < max_steps:
+            if len(st.rt_expr) > 16384 or sum(len(x) for x in st.stack) > 65536:
+                break
             if st.pc not in instrs:
                 break
             op_name, arg, sz = instrs[st.pc]
