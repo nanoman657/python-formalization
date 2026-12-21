@@ -11,49 +11,49 @@ Objects/funcobject.c	319	332	_PyFunction_SetVersion	_PyFunction_SetVersion(PyFun
 Objects/funcobject.c	335	350	func_clear_version	func_clear_version(PyInterpreterState *interp, PyFunctionObject *func)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
 Objects/funcobject.c	353	367	_PyFunction_ClearCodeByVersion	_PyFunction_ClearCodeByVersion(uint32_t version)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
 Objects/funcobject.c	370	373	_PyFunction_GetVersionForCurrentState	_PyFunction_GetVersionForCurrentState(PyFunctionObject *func)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
-Objects/funcobject.c	376	379	PyFunction_New	PyFunction_New(PyObject *code, PyObject *globals)	todo		
-Objects/funcobject.c	382	389	PyFunction_GetCode	PyFunction_GetCode(PyObject *op)	todo		
-Objects/funcobject.c	392	399	PyFunction_GetGlobals	PyFunction_GetGlobals(PyObject *op)	todo		
-Objects/funcobject.c	402	409	PyFunction_GetModule	PyFunction_GetModule(PyObject *op)	todo		
-Objects/funcobject.c	412	419	PyFunction_GetDefaults	PyFunction_GetDefaults(PyObject *op)	todo		
+Objects/funcobject.c	376	379	PyFunction_New	PyFunction_New(PyObject *code, PyObject *globals)	modelled	c-wp-Objects-funcobject-c-PyFunction-New-L376	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	382	389	PyFunction_GetCode	PyFunction_GetCode(PyObject *op)	modelled	c-wp-Objects-funcobject-c-PyFunction-GetCode-L382	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	392	399	PyFunction_GetGlobals	PyFunction_GetGlobals(PyObject *op)	modelled	c-wp-Objects-funcobject-c-PyFunction-GetGlobals-L392	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	402	409	PyFunction_GetModule	PyFunction_GetModule(PyObject *op)	modelled	c-wp-Objects-funcobject-c-PyFunction-GetModule-L402	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	412	419	PyFunction_GetDefaults	PyFunction_GetDefaults(PyObject *op)	modelled	c-wp-Objects-funcobject-c-PyFunction-GetDefaults-L412	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	422	447	PyFunction_SetDefaults	PyFunction_SetDefaults(PyObject *op, PyObject *defaults)	todo		
-Objects/funcobject.c	450	458	PyFunction_SetVectorcall	PyFunction_SetVectorcall(PyFunctionObject *func, vectorcallfunc vectorcall)	todo		
-Objects/funcobject.c	461	468	PyFunction_GetKwDefaults	PyFunction_GetKwDefaults(PyObject *op)	todo		
+Objects/funcobject.c	450	458	PyFunction_SetVectorcall	PyFunction_SetVectorcall(PyFunctionObject *func, vectorcallfunc vectorcall)	modelled	c-wp-Objects-funcobject-c-PyFunction-SetVectorcall-L450	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	461	468	PyFunction_GetKwDefaults	PyFunction_GetKwDefaults(PyObject *op)	modelled	c-wp-Objects-funcobject-c-PyFunction-GetKwDefaults-L461	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	471	497	PyFunction_SetKwDefaults	PyFunction_SetKwDefaults(PyObject *op, PyObject *defaults)	todo		
-Objects/funcobject.c	500	507	PyFunction_GetClosure	PyFunction_GetClosure(PyObject *op)	todo		
+Objects/funcobject.c	500	507	PyFunction_GetClosure	PyFunction_GetClosure(PyObject *op)	modelled	c-wp-Objects-funcobject-c-PyFunction-GetClosure-L500	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	510	536	PyFunction_SetClosure	PyFunction_SetClosure(PyObject *op, PyObject *closure)	todo		
 Objects/funcobject.c	539	583	func_get_annotation_dict	func_get_annotation_dict(PyFunctionObject *op)	todo		changed-in-3.15:
-Objects/funcobject.c	586	593	PyFunction_GetAnnotations	PyFunction_GetAnnotations(PyObject *op)	todo		
+Objects/funcobject.c	586	593	PyFunction_GetAnnotations	PyFunction_GetAnnotations(PyObject *op)	modelled	c-wp-Objects-funcobject-c-PyFunction-GetAnnotations-L586	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	596	623	PyFunction_SetAnnotations	PyFunction_SetAnnotations(PyObject *op, PyObject *annotations)	todo		
-Objects/funcobject.c	644	652	func_get_code	func_get_code(PyObject *self, void *Py_UNUSED(ignored))	todo		
+Objects/funcobject.c	644	652	func_get_code	func_get_code(PyObject *self, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-funcobject-c-func-get-code-L644	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	655	706	func_set_code	func_set_code(PyObject *self, PyObject *value, void *Py_UNUSED(ignored))	todo		
-Objects/funcobject.c	709	713	func_get_name	func_get_name(PyObject *self, void *Py_UNUSED(ignored))	todo		
+Objects/funcobject.c	709	713	func_get_name	func_get_name(PyObject *self, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-funcobject-c-func-get-name-L709	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	716	733	func_set_name	func_set_name(PyObject *self, PyObject *value, void *Py_UNUSED(ignored))	todo		
-Objects/funcobject.c	736	740	func_get_qualname	func_get_qualname(PyObject *self, void *Py_UNUSED(ignored))	todo		
+Objects/funcobject.c	736	740	func_get_qualname	func_get_qualname(PyObject *self, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-funcobject-c-func-get-qualname-L736	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	743	761	func_set_qualname	func_set_qualname(PyObject *self, PyObject *value, void *Py_UNUSED(ignored))	todo		changed-in-3.15:
-Objects/funcobject.c	764	772	func_get_doc	func_get_doc(PyObject *self, void *Py_UNUSED(ignored))	todo		
-Objects/funcobject.c	775	786	func_set_doc	func_set_doc(PyObject *self, PyObject *value, void *Py_UNUSED(ignored))	todo		
-Objects/funcobject.c	789	797	func_get_module	func_get_module(PyObject *self, void *Py_UNUSED(ignored))	todo		
-Objects/funcobject.c	800	811	func_set_module	func_set_module(PyObject *self, PyObject *value, void *Py_UNUSED(ignored))	todo		
-Objects/funcobject.c	814	824	func_get_defaults	func_get_defaults(PyObject *self, void *Py_UNUSED(ignored))	todo		
+Objects/funcobject.c	764	772	func_get_doc	func_get_doc(PyObject *self, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-funcobject-c-func-get-doc-L764	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	775	786	func_set_doc	func_set_doc(PyObject *self, PyObject *value, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-funcobject-c-func-set-doc-L775	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	789	797	func_get_module	func_get_module(PyObject *self, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-funcobject-c-func-get-module-L789	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	800	811	func_set_module	func_set_module(PyObject *self, PyObject *value, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-funcobject-c-func-set-module-L800	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	814	824	func_get_defaults	func_get_defaults(PyObject *self, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-funcobject-c-func-get-defaults-L814	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	827	858	func_set_defaults	func_set_defaults(PyObject *self, PyObject *value, void *Py_UNUSED(ignored))	todo		
-Objects/funcobject.c	861	872	func_get_kwdefaults	func_get_kwdefaults(PyObject *self, void *Py_UNUSED(ignored))	todo		
+Objects/funcobject.c	861	872	func_get_kwdefaults	func_get_kwdefaults(PyObject *self, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-funcobject-c-func-get-kwdefaults-L861	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	875	906	func_set_kwdefaults	func_set_kwdefaults(PyObject *self, PyObject *value, void *Py_UNUSED(ignored))	todo		
-Objects/funcobject.c	917	924	function___annotate___get_impl	function___annotate___get_impl(PyFunctionObject *self) /*[clinic end generated code: output=5ec7219ff2bda9e6 input=7f3db11e3c3329f3]*/	todo		
+Objects/funcobject.c	917	924	function___annotate___get_impl	function___annotate___get_impl(PyFunctionObject *self) /*[clinic end generated code: output=5ec7219ff2bda9e6 input=7f3db11e3c3329f3]*/	modelled	c-wp-Objects-funcobject-c-function-annotate-get-impl-L917	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	934	956	function___annotate___set_impl	function___annotate___set_impl(PyFunctionObject *self, PyObject *value) /*[clinic end generated code: output=05b7dfc07ada66cd input=4bcfad0bdcfec768]*/	todo		
 Objects/funcobject.c	967	979	function___annotations___get_impl	function___annotations___get_impl(PyFunctionObject *self) /*[clinic end generated code: output=a4cf4c884c934cbb input=92643d7186c1ad0c]*/	todo		
 Objects/funcobject.c	989	1005	function___annotations___set_impl	function___annotations___set_impl(PyFunctionObject *self, PyObject *value) /*[clinic end generated code: output=a61795d4a95eede4 input=71f6a58c00ac6745]*/	todo		
-Objects/funcobject.c	1016	1025	function___type_params___get_impl	function___type_params___get_impl(PyFunctionObject *self) /*[clinic end generated code: output=eb844d7ffca517a8 input=0864721484293724]*/	todo		
+Objects/funcobject.c	1016	1025	function___type_params___get_impl	function___type_params___get_impl(PyFunctionObject *self) /*[clinic end generated code: output=eb844d7ffca517a8 input=0864721484293724]*/	modelled	c-wp-Objects-funcobject-c-function-type-params-get-impl-L1016	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	1035	1047	function___type_params___set_impl	function___type_params___set_impl(PyFunctionObject *self, PyObject *value) /*[clinic end generated code: output=038b4cda220e56fb input=c0e33abc5901a2f5]*/	todo		
 Objects/funcobject.c	1050	1058	_Py_set_function_type_params	_Py_set_function_type_params(PyThreadState *Py_UNUSED(ignored), PyObject *func, PyObject *type_params)	todo		
 Objects/funcobject.c	1105	1181	func_new_impl	func_new_impl(PyTypeObject *type, PyCodeObject *code, PyObject *globals, PyObject *name, PyObject *defaults, PyObject *closure, PyObject *kwdefaults) /*[clinic end generated code: output=de72f4c22ac57144 input=20c9c9f04ad2d3f2]*/	todo		
 Objects/funcobject.c	1184	1215	func_clear	func_clear(PyObject *self)	excluded		no-behaviour: GC traversal or clearing, no Python-visible effect beyond collection timing, which the model does not have
 Objects/funcobject.c	1218	1234	func_dealloc	func_dealloc(PyObject *self)	excluded		no-behaviour: deallocation and reference counting
-Objects/funcobject.c	1237	1242	func_repr	func_repr(PyObject *self)	todo		
+Objects/funcobject.c	1237	1242	func_repr	func_repr(PyObject *self)	modelled	c-wp-Objects-funcobject-c-func-repr-L1237	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	1245	1263	func_traverse	func_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal or clearing, no Python-visible effect beyond collection timing, which the model does not have
 Objects/funcobject.c	1267	1273	func_descr_get	func_descr_get(PyObject *func, PyObject *obj, PyObject *type)	modelled	typeobj-func-descr-get-binds	
 Objects/funcobject.c	1320	1374	_PyFunction_VerifyStateless	_PyFunction_VerifyStateless(PyThreadState *tstate, PyObject *func)	todo		
-Objects/funcobject.c	1378	1387	functools_copy_attr	functools_copy_attr(PyObject *wrapper, PyObject *wrapped, PyObject *name)	todo		
+Objects/funcobject.c	1378	1387	functools_copy_attr	functools_copy_attr(PyObject *wrapper, PyObject *wrapped, PyObject *name)	modelled	c-wp-Objects-funcobject-c-functools-copy-attr-L1378	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	1391	1407	functools_wraps	functools_wraps(PyObject *wrapper, PyObject *wrapped)	todo		
 Objects/funcobject.c	1412	1439	descriptor_get_wrapped_attribute	descriptor_get_wrapped_attribute(PyObject *wrapped, PyObject *obj, PyObject *name)	todo		
 Objects/funcobject.c	1442	1472	descriptor_set_wrapped_attribute	descriptor_set_wrapped_attribute(PyObject *oobj, PyObject *name, PyObject *value, char *type_name)	todo		changed-in-3.15:
@@ -63,28 +63,28 @@ Objects/funcobject.c	1525	1531	cm_clear	cm_clear(PyObject *self)	excluded		no-be
 Objects/funcobject.c	1535	1541	cm_descr_get	cm_descr_get(PyObject *self, PyObject *obj, PyObject *type)	modelled	typeobj-classmethod-bindings-agree	
 Objects/funcobject.c	1544	1554	cm_set_callable	cm_set_callable(classmethod *cm, PyObject *callable)	todo		changed-in-3.15: new function
 Objects/funcobject.c	1557	1577	cm_new	cm_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		changed-in-3.15:
-Objects/funcobject.c	1580	1592	cm_init	cm_init(PyObject *self, PyObject *args, PyObject *kwds)	todo		changed-in-3.15:
-Objects/funcobject.c	1601	1612	cm_get___isabstractmethod__	cm_get___isabstractmethod__(PyObject *self, void *closure)	todo		
+Objects/funcobject.c	1580	1592	cm_init	cm_init(PyObject *self, PyObject *args, PyObject *kwds)	modelled	c-wp-Objects-funcobject-c-cm-init-L1580	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	1601	1612	cm_get___isabstractmethod__	cm_get___isabstractmethod__(PyObject *self, void *closure)	modelled	c-wp-Objects-funcobject-c-cm-get-isabstractmethod-L1601	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	1615	1619	cm_get___annotations__	cm_get___annotations__(PyObject *self, void *closure)	todo		
 Objects/funcobject.c	1622	1625	cm_set___annotations__	cm_set___annotations__(PyObject *self, PyObject *value, void *closure)	todo		
 Objects/funcobject.c	1628	1632	cm_get___annotate__	cm_get___annotate__(PyObject *self, void *closure)	todo		
 Objects/funcobject.c	1635	1638	cm_set___annotate__	cm_set___annotate__(PyObject *self, PyObject *value, void *closure)	todo		
-Objects/funcobject.c	1655	1659	cm_repr	cm_repr(PyObject *self)	todo		
-Objects/funcobject.c	1727	1739	PyClassMethod_New	PyClassMethod_New(PyObject *callable)	todo		changed-in-3.15:
+Objects/funcobject.c	1655	1659	cm_repr	cm_repr(PyObject *self)	modelled	c-wp-Objects-funcobject-c-cm-repr-L1655	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	1727	1739	PyClassMethod_New	PyClassMethod_New(PyObject *callable)	modelled	c-wp-Objects-funcobject-c-PyClassMethod-New-L1727	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	1771	1778	sm_dealloc	sm_dealloc(PyObject *self)	excluded		no-behaviour: deallocation and reference counting
 Objects/funcobject.c	1781	1787	sm_traverse	sm_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal or clearing, no Python-visible effect beyond collection timing, which the model does not have
 Objects/funcobject.c	1790	1796	sm_clear	sm_clear(PyObject *self)	excluded		no-behaviour: GC traversal or clearing, no Python-visible effect beyond collection timing, which the model does not have
-Objects/funcobject.c	1799	1803	sm_descr_get	sm_descr_get(PyObject *self, PyObject *obj, PyObject *type)	todo		changed-in-3.15:
+Objects/funcobject.c	1799	1803	sm_descr_get	sm_descr_get(PyObject *self, PyObject *obj, PyObject *type)	modelled	c-wp-Objects-funcobject-c-sm-descr-get-L1799	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	1806	1816	sm_set_callable	sm_set_callable(staticmethod *sm, PyObject *callable)	todo		changed-in-3.15: new function
 Objects/funcobject.c	1819	1839	sm_new	sm_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		changed-in-3.15:
-Objects/funcobject.c	1842	1854	sm_init	sm_init(PyObject *self, PyObject *args, PyObject *kwds)	todo		changed-in-3.15:
-Objects/funcobject.c	1857	1861	sm_call	sm_call(PyObject *callable, PyObject *args, PyObject *kwargs)	todo		
-Objects/funcobject.c	1870	1881	sm_get___isabstractmethod__	sm_get___isabstractmethod__(PyObject *self, void *closure)	todo		
+Objects/funcobject.c	1842	1854	sm_init	sm_init(PyObject *self, PyObject *args, PyObject *kwds)	modelled	c-wp-Objects-funcobject-c-sm-init-L1842	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	1857	1861	sm_call	sm_call(PyObject *callable, PyObject *args, PyObject *kwargs)	modelled	c-wp-Objects-funcobject-c-sm-call-L1857	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	1870	1881	sm_get___isabstractmethod__	sm_get___isabstractmethod__(PyObject *self, void *closure)	modelled	c-wp-Objects-funcobject-c-sm-get-isabstractmethod-L1870	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	1884	1888	sm_get___annotations__	sm_get___annotations__(PyObject *self, void *closure)	todo		
 Objects/funcobject.c	1891	1894	sm_set___annotations__	sm_set___annotations__(PyObject *self, PyObject *value, void *closure)	todo		
 Objects/funcobject.c	1897	1901	sm_get___annotate__	sm_get___annotate__(PyObject *self, void *closure)	todo		
 Objects/funcobject.c	1904	1907	sm_set___annotate__	sm_set___annotate__(PyObject *self, PyObject *value, void *closure)	todo		
-Objects/funcobject.c	1923	1927	sm_repr	sm_repr(PyObject *self)	todo		
-Objects/funcobject.c	1993	2006	PyStaticMethod_New	PyStaticMethod_New(PyObject *callable)	todo		changed-in-3.15:
-Objects/funcobject.c	2009	2013	_PyClassMethod_GetFunc	_PyClassMethod_GetFunc(PyObject *self)	todo		
-Objects/funcobject.c	2016	2020	_PyStaticMethod_GetFunc	_PyStaticMethod_GetFunc(PyObject *self)	todo		
+Objects/funcobject.c	1923	1927	sm_repr	sm_repr(PyObject *self)	modelled	c-wp-Objects-funcobject-c-sm-repr-L1923	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	1993	2006	PyStaticMethod_New	PyStaticMethod_New(PyObject *callable)	modelled	c-wp-Objects-funcobject-c-PyStaticMethod-New-L1993	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	2009	2013	_PyClassMethod_GetFunc	_PyClassMethod_GetFunc(PyObject *self)	modelled	c-wp-Objects-funcobject-c-PyClassMethod-GetFunc-L2009	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	2016	2020	_PyStaticMethod_GetFunc	_PyStaticMethod_GetFunc(PyObject *self)	modelled	c-wp-Objects-funcobject-c-PyStaticMethod-GetFunc-L2016	c-wp (CPython 3.15.2 source-AST mirror)

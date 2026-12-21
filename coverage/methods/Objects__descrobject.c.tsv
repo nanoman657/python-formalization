@@ -1,11 +1,11 @@
 file	line	endline	name	signature	status	entry	note
 Objects/descrobject.c	23	31	descr_dealloc	descr_dealloc(PyObject *self)	excluded		no-behaviour: deallocation and reference counting
-Objects/descrobject.c	34	39	descr_name	descr_name(PyDescrObject *descr)	todo		
+Objects/descrobject.c	34	39	descr_name	descr_name(PyDescrObject *descr)	modelled	c-wp-Objects-descrobject-c-descr-name-L34	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	42	53	descr_repr	descr_repr(PyDescrObject *descr, const char *kind)	todo		changed-in-3.15:
-Objects/descrobject.c	56	59	method_repr	method_repr(PyObject *descr)	todo		changed-in-3.15:
-Objects/descrobject.c	62	65	member_repr	member_repr(PyObject *descr)	todo		changed-in-3.15:
-Objects/descrobject.c	68	71	getset_repr	getset_repr(PyObject *descr)	todo		changed-in-3.15:
-Objects/descrobject.c	74	77	wrapperdescr_repr	wrapperdescr_repr(PyObject *descr)	todo		changed-in-3.15:
+Objects/descrobject.c	56	59	method_repr	method_repr(PyObject *descr)	modelled	c-wp-Objects-descrobject-c-method-repr-L56	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	62	65	member_repr	member_repr(PyObject *descr)	modelled	c-wp-Objects-descrobject-c-member-repr-L62	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	68	71	getset_repr	getset_repr(PyObject *descr)	modelled	c-wp-Objects-descrobject-c-getset-repr-L68	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	74	77	wrapperdescr_repr	wrapperdescr_repr(PyObject *descr)	modelled	c-wp-Objects-descrobject-c-wrapperdescr-repr-L74	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	80	92	descr_check	descr_check(PyDescrObject *descr, PyObject *obj)	modelled	typeobj-descr-gets-share-guard	
 Objects/descrobject.c	95	135	classmethod_get	classmethod_get(PyObject *self, PyObject *obj, PyObject *type)	todo		
 Objects/descrobject.c	138	160	method_get	method_get(PyObject *self, PyObject *obj, PyObject *type)	modelled	typeobj-descr-gets-share-guard,typeobj-method-get-binds	
@@ -13,7 +13,7 @@ Objects/descrobject.c	163	181	member_get	member_get(PyObject *self, PyObject *ob
 Objects/descrobject.c	184	201	getset_get	getset_get(PyObject *self, PyObject *obj, PyObject *type)	todo		
 Objects/descrobject.c	204	214	wrapperdescr_get	wrapperdescr_get(PyObject *self, PyObject *obj, PyObject *type)	modelled	typeobj-descr-gets-share-guard,typeobj-wrapper-eq-by-binding	
 Objects/descrobject.c	217	230	descr_setcheck	descr_setcheck(PyDescrObject *descr, PyObject *obj, PyObject *value)	todo		
-Objects/descrobject.c	233	240	member_set	member_set(PyObject *self, PyObject *obj, PyObject *value)	todo		
+Objects/descrobject.c	233	240	member_set	member_set(PyObject *self, PyObject *obj, PyObject *value)	modelled	c-wp-Objects-descrobject-c-member-set-L233	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	243	259	getset_set	getset_set(PyObject *self, PyObject *obj, PyObject *value)	todo		
 Objects/descrobject.c	267	293	method_check_args	method_check_args(PyObject *func, PyObject *const *args, Py_ssize_t nargs, PyObject *kwnames)	todo		
 Objects/descrobject.c	298	304	method_enter_call	method_enter_call(PyThreadState *tstate, PyObject *func)	todo		
@@ -39,16 +39,16 @@ Objects/descrobject.c	695	700	wrapperdescr_get_text_signature	wrapperdescr_get_t
 Objects/descrobject.c	710	715	descr_traverse	descr_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal or clearing, no Python-visible effect beyond collection timing, which the model does not have
 Objects/descrobject.c	907	924	descr_new	descr_new(PyTypeObject *descrtype, PyTypeObject *type, const char *name)	todo		
 Objects/descrobject.c	927	970	PyDescr_NewMethod	PyDescr_NewMethod(PyTypeObject *type, PyMethodDef *method)	todo		
-Objects/descrobject.c	973	982	PyDescr_NewClassMethod	PyDescr_NewClassMethod(PyTypeObject *type, PyMethodDef *method)	todo		
-Objects/descrobject.c	985	1000	PyDescr_NewMember	PyDescr_NewMember(PyTypeObject *type, PyMemberDef *member)	todo		
-Objects/descrobject.c	1003	1012	PyDescr_NewGetSet	PyDescr_NewGetSet(PyTypeObject *type, PyGetSetDef *getset)	todo		
-Objects/descrobject.c	1015	1026	PyDescr_NewWrapper	PyDescr_NewWrapper(PyTypeObject *type, struct wrapperbase *base, void *wrapped)	todo		
-Objects/descrobject.c	1029	1032	PyDescr_IsData	PyDescr_IsData(PyObject *ob)	todo		
-Objects/descrobject.c	1045	1049	mappingproxy_len	mappingproxy_len(PyObject *self)	todo		
-Objects/descrobject.c	1052	1056	mappingproxy_getitem	mappingproxy_getitem(PyObject *self, PyObject *key)	todo		
+Objects/descrobject.c	973	982	PyDescr_NewClassMethod	PyDescr_NewClassMethod(PyTypeObject *type, PyMethodDef *method)	modelled	c-wp-Objects-descrobject-c-PyDescr-NewClassMethod-L973	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	985	1000	PyDescr_NewMember	PyDescr_NewMember(PyTypeObject *type, PyMemberDef *member)	modelled	c-wp-Objects-descrobject-c-PyDescr-NewMember-L985	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	1003	1012	PyDescr_NewGetSet	PyDescr_NewGetSet(PyTypeObject *type, PyGetSetDef *getset)	modelled	c-wp-Objects-descrobject-c-PyDescr-NewGetSet-L1003	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	1015	1026	PyDescr_NewWrapper	PyDescr_NewWrapper(PyTypeObject *type, struct wrapperbase *base, void *wrapped)	modelled	c-wp-Objects-descrobject-c-PyDescr-NewWrapper-L1015	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	1029	1032	PyDescr_IsData	PyDescr_IsData(PyObject *ob)	modelled	c-wp-Objects-descrobject-c-PyDescr-IsData-L1029	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	1045	1049	mappingproxy_len	mappingproxy_len(PyObject *self)	modelled	c-wp-Objects-descrobject-c-mappingproxy-len-L1045	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	1052	1056	mappingproxy_getitem	mappingproxy_getitem(PyObject *self, PyObject *key)	modelled	c-wp-Objects-descrobject-c-mappingproxy-getitem-L1052	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	1065	1074	mappingproxy_or	mappingproxy_or(PyObject *left, PyObject *right)	todo		
-Objects/descrobject.c	1077	1081	mappingproxy_ior	mappingproxy_ior(PyObject *self, PyObject *Py_UNUSED(other))	todo		
-Objects/descrobject.c	1089	1096	mappingproxy_contains	mappingproxy_contains(PyObject *self, PyObject *key)	todo		
+Objects/descrobject.c	1077	1081	mappingproxy_ior	mappingproxy_ior(PyObject *self, PyObject *Py_UNUSED(other))	modelled	c-wp-Objects-descrobject-c-mappingproxy-ior-L1077	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	1089	1096	mappingproxy_contains	mappingproxy_contains(PyObject *self, PyObject *key)	modelled	c-wp-Objects-descrobject-c-mappingproxy-contains-L1089	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	1112	1128	mappingproxy_get	mappingproxy_get(PyObject *self, PyObject *const *args, Py_ssize_t nargs)	todo		
 Objects/descrobject.c	1131	1135	mappingproxy_keys	mappingproxy_keys(PyObject *self, PyObject *Py_UNUSED(ignored))	todo		
 Objects/descrobject.c	1138	1142	mappingproxy_values	mappingproxy_values(PyObject *self, PyObject *Py_UNUSED(ignored))	todo		
@@ -56,15 +56,15 @@ Objects/descrobject.c	1145	1149	mappingproxy_items	mappingproxy_items(PyObject *
 Objects/descrobject.c	1152	1156	mappingproxy_copy	mappingproxy_copy(PyObject *self, PyObject *Py_UNUSED(ignored))	todo		
 Objects/descrobject.c	1159	1163	mappingproxy_reversed	mappingproxy_reversed(PyObject *self, PyObject *Py_UNUSED(ignored))	todo		
 Objects/descrobject.c	1188	1194	mappingproxy_dealloc	mappingproxy_dealloc(PyObject *self)	excluded		no-behaviour: deallocation and reference counting
-Objects/descrobject.c	1197	1201	mappingproxy_getiter	mappingproxy_getiter(PyObject *self)	todo		
-Objects/descrobject.c	1204	1208	mappingproxy_hash	mappingproxy_hash(PyObject *self)	todo		
-Objects/descrobject.c	1211	1215	mappingproxy_str	mappingproxy_str(PyObject *self)	todo		
-Objects/descrobject.c	1218	1222	mappingproxy_repr	mappingproxy_repr(PyObject *self)	todo		
+Objects/descrobject.c	1197	1201	mappingproxy_getiter	mappingproxy_getiter(PyObject *self)	modelled	c-wp-Objects-descrobject-c-mappingproxy-getiter-L1197	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	1204	1208	mappingproxy_hash	mappingproxy_hash(PyObject *self)	modelled	c-wp-Objects-descrobject-c-mappingproxy-hash-L1204	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	1211	1215	mappingproxy_str	mappingproxy_str(PyObject *self)	modelled	c-wp-Objects-descrobject-c-mappingproxy-str-L1211	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	1218	1222	mappingproxy_repr	mappingproxy_repr(PyObject *self)	modelled	c-wp-Objects-descrobject-c-mappingproxy-repr-L1218	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	1225	1230	mappingproxy_traverse	mappingproxy_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal or clearing, no Python-visible effect beyond collection timing, which the model does not have
 Objects/descrobject.c	1233	1261	mappingproxy_richcompare	mappingproxy_richcompare(PyObject *self, PyObject *w, int op)	todo		changed-in-3.15:
 Objects/descrobject.c	1264	1275	mappingproxy_check_mapping	mappingproxy_check_mapping(PyObject *mapping)	todo		
-Objects/descrobject.c	1287	1301	mappingproxy_new_impl	mappingproxy_new_impl(PyTypeObject *type, PyObject *mapping) /*[clinic end generated code: output=65f27f02d5b68fa7 input=c156df096ef7590c]*/	todo		
-Objects/descrobject.c	1304	1317	PyDictProxy_New	PyDictProxy_New(PyObject *mapping)	todo		
+Objects/descrobject.c	1287	1301	mappingproxy_new_impl	mappingproxy_new_impl(PyTypeObject *type, PyObject *mapping) /*[clinic end generated code: output=65f27f02d5b68fa7 input=c156df096ef7590c]*/	modelled	c-wp-Objects-descrobject-c-mappingproxy-new-impl-L1287	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	1304	1317	PyDictProxy_New	PyDictProxy_New(PyObject *mapping)	modelled	c-wp-Objects-descrobject-c-PyDictProxy-New-L1304	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	1334	1341	wrapper_dealloc	wrapper_dealloc(PyObject *self)	excluded		no-behaviour: deallocation and reference counting
 Objects/descrobject.c	1344	1367	wrapper_richcompare	wrapper_richcompare(PyObject *a, PyObject *b, int op)	modelled	typeobj-wrapper-eq-by-binding	
 Objects/descrobject.c	1370	1380	wrapper_hash	wrapper_hash(PyObject *self)	modelled	typeobj-wrapper-eq-by-binding	
@@ -74,13 +74,13 @@ Objects/descrobject.c	1411	1416	wrapper_objclass	wrapper_objclass(PyObject *wp, 
 Objects/descrobject.c	1419	1424	wrapper_name	wrapper_name(PyObject *wp, void *Py_UNUSED(ignored))	todo		
 Objects/descrobject.c	1427	1431	wrapper_doc	wrapper_doc(PyObject *self, void *Py_UNUSED(ignored))	todo		
 Objects/descrobject.c	1434	1439	wrapper_text_signature	wrapper_text_signature(PyObject *self, void *Py_UNUSED(ignored))	todo		
-Objects/descrobject.c	1442	1446	wrapper_qualname	wrapper_qualname(PyObject *self, void *Py_UNUSED(ignored))	todo		
-Objects/descrobject.c	1458	1462	wrapper_call	wrapper_call(PyObject *self, PyObject *args, PyObject *kwds)	todo		
+Objects/descrobject.c	1442	1446	wrapper_qualname	wrapper_qualname(PyObject *self, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-descrobject-c-wrapper-qualname-L1442	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	1458	1462	wrapper_call	wrapper_call(PyObject *self, PyObject *args, PyObject *kwds)	modelled	c-wp-Objects-descrobject-c-wrapper-call-L1458	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	1465	1471	wrapper_traverse	wrapper_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal or clearing, no Python-visible effect beyond collection timing, which the model does not have
 Objects/descrobject.c	1512	1529	PyWrapper_New	PyWrapper_New(PyObject *d, PyObject *self)	todo		
-Objects/descrobject.c	1597	1600	property_getter	property_getter(PyObject *self, PyObject *getter)	todo		
-Objects/descrobject.c	1607	1610	property_setter	property_setter(PyObject *self, PyObject *setter)	todo		
-Objects/descrobject.c	1617	1620	property_deleter	property_deleter(PyObject *self, PyObject *deleter)	todo		
+Objects/descrobject.c	1597	1600	property_getter	property_getter(PyObject *self, PyObject *getter)	modelled	c-wp-Objects-descrobject-c-property-getter-L1597	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	1607	1610	property_setter	property_setter(PyObject *self, PyObject *setter)	modelled	c-wp-Objects-descrobject-c-property-setter-L1607	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	1617	1620	property_deleter	property_deleter(PyObject *self, PyObject *deleter)	modelled	c-wp-Objects-descrobject-c-property-deleter-L1617	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	1630	1645	property_set_name	property_set_name(PyObject *self, PyObject *args) {	todo		
 Objects/descrobject.c	1657	1668	property_dealloc	property_dealloc(PyObject *self)	excluded		no-behaviour: deallocation and reference counting
 Objects/descrobject.c	1671	1682	property_name	property_name(propertyobject *prop, PyObject **name)	todo		
@@ -88,7 +88,7 @@ Objects/descrobject.c	1685	1718	property_descr_get	property_descr_get(PyObject *
 Objects/descrobject.c	1721	1783	property_descr_set	property_descr_set(PyObject *self, PyObject *obj, PyObject *value)	todo		
 Objects/descrobject.c	1786	1821	property_copy	property_copy(PyObject *old, PyObject *get, PyObject *set, PyObject *del)	modelled	typeobj-property-copy-doc	
 Objects/descrobject.c	1861	1936	property_init_impl	property_init_impl(propertyobject *self, PyObject *fget, PyObject *fset, PyObject *fdel, PyObject *doc) /*[clinic end generated code: output=01a960742b692b57 input=dfb5dbbffc6932d5]*/	todo		
-Objects/descrobject.c	1939	1951	property_get__name__	property_get__name__(PyObject *op, void *Py_UNUSED(ignored))	todo		
+Objects/descrobject.c	1939	1951	property_get__name__	property_get__name__(PyObject *op, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-descrobject-c-property-get-name-L1939	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	1954	1959	property_set__name__	property_set__name__(PyObject *op, PyObject *value, void *Py_UNUSED(ignored))	todo		
 Objects/descrobject.c	1962	1989	property_get___isabstractmethod__	property_get___isabstractmethod__(PyObject *op, void *closure)	todo		
 Objects/descrobject.c	2000	2009	property_traverse	property_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal or clearing, no Python-visible effect beyond collection timing, which the model does not have
