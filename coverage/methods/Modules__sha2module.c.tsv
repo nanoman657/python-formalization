@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Modules/sha2module.c	71	76	sha2_get_state	sha2_get_state(PyObject *module)	todo		
+Modules/sha2module.c	71	76	sha2_get_state	sha2_get_state(PyObject *module)	modelled	c-wp-Modules-sha2module-c-sha2-get-state-L71	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/sha2module.c	92	101	SHA256copy	SHA256copy(SHA256object *src, SHA256object *dest)	todo		
 Modules/sha2module.c	104	113	SHA512copy	SHA512copy(SHA512object *src, SHA512object *dest)	todo		
 Modules/sha2module.c	116	126	newSHA224object	newSHA224object(sha2_state *state)	todo		
@@ -18,18 +18,18 @@ Modules/sha2module.c	362	371	SHA256Type_hexdigest_impl	SHA256Type_hexdigest_impl
 Modules/sha2module.c	380	389	SHA512Type_hexdigest_impl	SHA512Type_hexdigest_impl(SHA512object *self) /*[clinic end generated code: output=cbd6f844aba1fe7c input=498b877b25cbe0a2]*/	todo		changed-in-3.15:
 Modules/sha2module.c	401	412	SHA256Type_update_impl	SHA256Type_update_impl(SHA256object *self, PyObject *obj) /*[clinic end generated code: output=dc58a580cf8905a5 input=b2d449d5b30f0f5a]*/	todo		changed-in-3.15:
 Modules/sha2module.c	424	435	SHA512Type_update_impl	SHA512Type_update_impl(SHA512object *self, PyObject *obj) /*[clinic end generated code: output=9af211766c0b7365 input=ded2b46656566283]*/	todo		changed-in-3.15:
-Modules/sha2module.c	454	457	SHA256_get_block_size	SHA256_get_block_size(PyObject *Py_UNUSED(self), void *Py_UNUSED(closure))	todo		
-Modules/sha2module.c	460	463	SHA512_get_block_size	SHA512_get_block_size(PyObject *Py_UNUSED(self), void *Py_UNUSED(closure))	todo		
-Modules/sha2module.c	466	470	SHA256_get_digest_size	SHA256_get_digest_size(PyObject *op, void *Py_UNUSED(closure))	todo		
-Modules/sha2module.c	473	477	SHA512_get_digest_size	SHA512_get_digest_size(PyObject *op, void *Py_UNUSED(closure))	todo		
-Modules/sha2module.c	480	487	SHA256_get_name	SHA256_get_name(PyObject *op, void *Py_UNUSED(closure))	todo		
-Modules/sha2module.c	490	497	SHA512_get_name	SHA512_get_name(PyObject *op, void *Py_UNUSED(closure))	todo		
+Modules/sha2module.c	454	457	SHA256_get_block_size	SHA256_get_block_size(PyObject *Py_UNUSED(self), void *Py_UNUSED(closure))	modelled	c-wp-Modules-sha2module-c-SHA256-get-block-size-L454	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/sha2module.c	460	463	SHA512_get_block_size	SHA512_get_block_size(PyObject *Py_UNUSED(self), void *Py_UNUSED(closure))	modelled	c-wp-Modules-sha2module-c-SHA512-get-block-size-L460	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/sha2module.c	466	470	SHA256_get_digest_size	SHA256_get_digest_size(PyObject *op, void *Py_UNUSED(closure))	modelled	c-wp-Modules-sha2module-c-SHA256-get-digest-size-L466	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/sha2module.c	473	477	SHA512_get_digest_size	SHA512_get_digest_size(PyObject *op, void *Py_UNUSED(closure))	modelled	c-wp-Modules-sha2module-c-SHA512-get-digest-size-L473	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/sha2module.c	480	487	SHA256_get_name	SHA256_get_name(PyObject *op, void *Py_UNUSED(closure))	modelled	c-wp-Modules-sha2module-c-SHA256-get-name-L480	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/sha2module.c	490	497	SHA512_get_name	SHA512_get_name(PyObject *op, void *Py_UNUSED(closure))	modelled	c-wp-Modules-sha2module-c-SHA512-get-name-L490	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/sha2module.c	577	622	_sha2_sha256_impl	_sha2_sha256_impl(PyObject *module, PyObject *data, int usedforsecurity, PyObject *string_obj) /*[clinic end generated code: output=49828a7bcd418f45 input=9ce1d70e669abc14]*/	todo		changed-in-3.15:
 Modules/sha2module.c	636	680	_sha2_sha224_impl	_sha2_sha224_impl(PyObject *module, PyObject *data, int usedforsecurity, PyObject *string_obj) /*[clinic end generated code: output=2163cb03b6cf6157 input=612f7682a889bc2a]*/	todo		changed-in-3.15:
 Modules/sha2module.c	694	739	_sha2_sha512_impl	_sha2_sha512_impl(PyObject *module, PyObject *data, int usedforsecurity, PyObject *string_obj) /*[clinic end generated code: output=cc3fcfce001a4538 input=19c9f2c06d59563a]*/	todo		changed-in-3.15:
 Modules/sha2module.c	753	798	_sha2_sha384_impl	_sha2_sha384_impl(PyObject *module, PyObject *data, int usedforsecurity, PyObject *string_obj) /*[clinic end generated code: output=b6e3db593b5a0330 input=9fd50c942ad9e0bf]*/	todo		changed-in-3.15:
 Modules/sha2module.c	811	819	_sha2_traverse	_sha2_traverse(PyObject *module, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (_sha2_traverse)
 Modules/sha2module.c	822	830	_sha2_clear	_sha2_clear(PyObject *module)	excluded		no-behaviour: GC/dealloc/free plumbing (_sha2_clear)
-Modules/sha2module.c	833	836	_sha2_free	_sha2_free(void *module)	todo		
+Modules/sha2module.c	833	836	_sha2_free	_sha2_free(void *module)	modelled	c-wp-Modules-sha2module-c-sha2-free-L833	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/sha2module.c	839	885	sha2_exec	static int sha2_exec(PyObject *module)	excluded		no-behaviour: module init/registration hook (sha2_exec)
 Modules/sha2module.c	907	910	PyInit__sha2	PyInit__sha2(void)	excluded		no-behaviour: module init/registration hook (PyInit__sha2)

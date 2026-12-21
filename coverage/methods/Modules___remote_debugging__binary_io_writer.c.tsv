@@ -1,18 +1,18 @@
 file	line	endline	name	signature	status	entry	note
 Modules/_remote_debugging/binary_io_writer.c	59	107	grow_parallel_arrays	grow_parallel_arrays(void **array1, void **array2, size_t *capacity, size_t elem_size1, size_t elem_size2)	todo		changed-in-3.15: new function
 Modules/_remote_debugging/binary_io_writer.c	113	132	fwrite_checked_allow_threads	fwrite_checked_allow_threads(const void *data, size_t size, FILE *fp)	todo		changed-in-3.15: new function
-Modules/_remote_debugging/binary_io_writer.c	139	144	writer_write_varint_u32	writer_write_varint_u32(BinaryWriter *writer, uint32_t value)	todo		changed-in-3.15: new function
-Modules/_remote_debugging/binary_io_writer.c	152	159	binary_io_zstd_available	binary_io_zstd_available(void)	todo		changed-in-3.15: new function
-Modules/_remote_debugging/binary_io_writer.c	162	169	binary_io_get_best_compression	binary_io_get_best_compression(void)	todo		changed-in-3.15: new function
-Modules/_remote_debugging/binary_io_writer.c	176	212	writer_init_zstd	writer_init_zstd(BinaryWriter *writer)	todo		changed-in-3.15: new function
+Modules/_remote_debugging/binary_io_writer.c	139	144	writer_write_varint_u32	writer_write_varint_u32(BinaryWriter *writer, uint32_t value)	modelled	c-wp-Modules-remote-debugging-binary-io-writer-c-writer-write-varint-u32-L139	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_remote_debugging/binary_io_writer.c	152	159	binary_io_zstd_available	binary_io_zstd_available(void)	modelled	c-wp-Modules-remote-debugging-binary-io-writer-c-binary-io-zstd-available-L152	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_remote_debugging/binary_io_writer.c	162	169	binary_io_get_best_compression	binary_io_get_best_compression(void)	modelled	c-wp-Modules-remote-debugging-binary-io-writer-c-binary-io-get-best-co-29df40-L162	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_remote_debugging/binary_io_writer.c	176	212	writer_init_zstd	writer_init_zstd(BinaryWriter *writer)	modelled	c-wp-Modules-remote-debugging-binary-io-writer-c-writer-init-zstd-L176	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_remote_debugging/binary_io_writer.c	215	259	writer_flush_buffer	writer_flush_buffer(BinaryWriter *writer)	todo		changed-in-3.15: new function
 Modules/_remote_debugging/binary_io_writer.c	262	285	writer_write_bytes	writer_write_bytes(BinaryWriter *writer, const void *data, size_t size)	todo		changed-in-3.15: new function
-Modules/_remote_debugging/binary_io_writer.c	293	302	string_hash_func	string_hash_func(const void *key)	todo		changed-in-3.15: new function
-Modules/_remote_debugging/binary_io_writer.c	305	318	string_compare_func	string_compare_func(const void *key1, const void *key2)	todo		changed-in-3.15: new function
-Modules/_remote_debugging/binary_io_writer.c	321	324	string_key_destroy	string_key_destroy(void *key)	todo		changed-in-3.15: new function
-Modules/_remote_debugging/binary_io_writer.c	327	347	frame_key_hash_func	frame_key_hash_func(const void *key)	todo		changed-in-3.15: new function
+Modules/_remote_debugging/binary_io_writer.c	293	302	string_hash_func	string_hash_func(const void *key)	modelled	c-wp-Modules-remote-debugging-binary-io-writer-c-string-hash-func-L293	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_remote_debugging/binary_io_writer.c	305	318	string_compare_func	string_compare_func(const void *key1, const void *key2)	modelled	c-wp-Modules-remote-debugging-binary-io-writer-c-string-compare-func-L305	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_remote_debugging/binary_io_writer.c	321	324	string_key_destroy	string_key_destroy(void *key)	modelled	c-wp-Modules-remote-debugging-binary-io-writer-c-string-key-destroy-L321	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_remote_debugging/binary_io_writer.c	327	347	frame_key_hash_func	frame_key_hash_func(const void *key)	modelled	c-wp-Modules-remote-debugging-binary-io-writer-c-frame-key-hash-func-L327	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_remote_debugging/binary_io_writer.c	350	361	frame_key_compare_func	frame_key_compare_func(const void *key1, const void *key2)	todo		changed-in-3.15: new function
-Modules/_remote_debugging/binary_io_writer.c	364	367	frame_key_destroy	frame_key_destroy(void *key)	todo		changed-in-3.15: new function
+Modules/_remote_debugging/binary_io_writer.c	364	367	frame_key_destroy	frame_key_destroy(void *key)	modelled	c-wp-Modules-remote-debugging-binary-io-writer-c-frame-key-destroy-L364	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_remote_debugging/binary_io_writer.c	370	432	writer_intern_string	writer_intern_string(BinaryWriter *writer, PyObject *string, uint32_t *index)	todo		changed-in-3.15: new function
 Modules/_remote_debugging/binary_io_writer.c	435	482	writer_intern_frame	writer_intern_frame(BinaryWriter *writer, const FrameEntry *entry, uint32_t *index)	todo		changed-in-3.15: new function
 Modules/_remote_debugging/binary_io_writer.c	488	540	writer_get_or_create_thread_entry	writer_get_or_create_thread_entry(BinaryWriter *writer, uint64_t thread_id, uint32_t interpreter_id, int *is_new)	todo		changed-in-3.15: new function
