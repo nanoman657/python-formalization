@@ -265,26 +265,27 @@ class SymState:
 
 
 def _unwrap_ctor(expr: str, ctor: str) -> Optional[str]:
-    """Safely unwrap `(.<ctor> X)` or `.<ctor> X` with exact balanced parens."""
+    """Safely unwrap `(.<ctor> X)`, `.<ctor> X`, `(CVal.<ctor> X)`, or `CVal.<ctor> X`."""
     s = expr.strip()
-    if s.startswith(f"(.{ctor} ") and s.endswith(")"):
-        # Verify the opening paren matches the closing paren
-        depth = 0
-        for i, ch in enumerate(s):
-            if ch == "(":
-                depth += 1
-            elif ch == ")":
-                depth -= 1
-                if depth == 0:
-                    if i == len(s) - 1:
-                        inner = s[len(f"(.{ctor} ") : -1].strip()
-                        return inner if inner else None
-                    break
-        return None
-    if s.startswith(f".{ctor} "):
-        inner = s[len(f".{ctor} ") :].strip()
-        if inner and " " not in inner and "(" not in inner:
-            return inner
+    for pfx in (f"(.{ctor} ", f"(CVal.{ctor} "):
+        if s.startswith(pfx) and s.endswith(")"):
+            depth = 0
+            for i, ch in enumerate(s):
+                if ch == "(":
+                    depth += 1
+                elif ch == ")":
+                    depth -= 1
+                    if depth == 0:
+                        if i == len(s) - 1:
+                            inner = s[len(pfx) : -1].strip()
+                            return inner if inner else None
+                        break
+            return None
+    for pfx in (f".{ctor} ", f"CVal.{ctor} "):
+        if s.startswith(pfx):
+            inner = s[len(pfx) :].strip()
+            if inner and " " not in inner and "(" not in inner:
+                return inner
     return None
 
 
@@ -301,20 +302,20 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
     k = e.get("k")
     if k == "int":
         v = int(e["v"])
-        return (f"(.int ({v}))" if v < 0 else f"(.int {v})"), sym.st
+        return (f"(CVal.int ({v}))" if v < 0 else f"(CVal.int {v})"), sym.st
     if k == "bool":
-        return f"(.bool {'true' if e['v'] else 'false'})", sym.st
+        return f"(CVal.bool {'true' if e['v'] else 'false'})", sym.st
     if k == "null":
-        return ".null", sym.st
+        return "CVal.null", sym.st
     if k == "void":
-        return ".void", sym.st
+        return "CVal.void", sym.st
     if k == "str":
-        return f"(.str {lean_str(str(e['v']))})", sym.st
+        return f"(CVal.str {lean_str(str(e['v']))})", sym.st
     if k == "var":
         nm = e.get("name", "")
         if nm in sym.locals:
             return sym.locals[nm], sym.st
-        return ".null", sym.st
+        return "CVal.null", sym.st
     if k == "field":
         b = _eval_sym_expr(e["base"], sym, ptrs, ints)
         if not b:
@@ -326,7 +327,7 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
             return f"({st1}.fields {oexpr} {lean_str(fld)})", st1
         if len(bexpr) > 400 or len(st1) > 1200:
             return None
-        return f"(match {bexpr} with | CVal.ptr o => {st1}.fields o {lean_str(fld)} | v => CVal.opaque {lean_str('field:' + fld)} [v])", st1
+        return f"(match {bexpr} with | CVal.ptr o => ({st1}.fields o {lean_str(fld)}, {st1}) | _ => (CVal.opaque (toString \"field:\" ++ toString {lean_str(fld)}) [{bexpr}], {st1})).1", st1
     if k == "index":
         b = _eval_sym_expr(e["base"], sym, ptrs, ints)
         idx = _eval_sym_expr(e["idx"], sym, ptrs, ints)
@@ -340,7 +341,7 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
             return f"({st2}.arr {oexpr} {kexpr})", st2
         if len(bexpr) > 400 or len(iexpr) > 400 or len(st2) > 1200:
             return None
-        return f"(match {bexpr}, {iexpr} with | CVal.ptr o, CVal.int i => {st2}.arr o i | bv, iv => CVal.opaque \"index\" [bv, iv])", st2
+        return f"(match {bexpr}, {iexpr} with | CVal.ptr o, CVal.int i => ({st2}.arr o i, {st2}) | _, _ => (CVal.opaque \"index\" [{bexpr}, {iexpr}], {st2})).1", st2
     if k == "unop":
         op = e.get("op")
         if op not in ("not", "neg", "pos", "bnot", "addr", "deref"):
@@ -364,13 +365,16 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
         return f"(evalBinOp .{op} {l[0]} {r[0]})", r[1]
     if k == "ite":
         c = _eval_sym_expr(e["c"], sym, ptrs, ints)
-        t = _eval_sym_expr(e["t"], sym, ptrs, ints)
-        el = _eval_sym_expr(e["e"], sym, ptrs, ints)
-        if not (c and t and el):
+        if not c:
             return None
-        if len(c[0]) > 400 or len(t[0]) > 400 or len(el[0]) > 400 or len(c[1]) > 1400:
+        t = _eval_sym_expr(e["t"], SymState(c[1], sym.locals, [], {}, None, None, []), ptrs, ints)
+        el = _eval_sym_expr(e["e"], SymState(c[1], sym.locals, [], {}, None, None, []), ptrs, ints)
+        if not (t and el):
             return None
-        return f"(if ({c[0]}).truthy then {t[0]} else {el[0]})", c[1]
+        pair = f"(if ({c[0]}).truthy then ({t[0]}, {t[1]}) else ({el[0]}, {el[1]}))"
+        if len(pair) > 1000:
+            return None
+        return f"{pair}.1", f"{pair}.2"
     if k == "call":
         fn = e.get("fn", "")
         raw_args = e.get("args", [])
@@ -386,34 +390,34 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
                 return None
         # Known zero-cost macro stubs
         if fn in NOOP_CALLS:
-            return (".int 0" if fn == "__cwp_Py_VISIT" else ".void"), st_cur
+            return ("(CVal.int 0)" if fn == "__cwp_Py_VISIT" else "CVal.void"), st_cur
         if fn == "__cwp_Py_None" and not ev_args:
-            return '(.opaque "Py_None" [])', st_cur
+            return '(CVal.opaque "Py_None" [])', st_cur
         if fn == "__cwp_Py_True" and not ev_args:
-            return "(.bool true)", st_cur
+            return "(CVal.bool true)", st_cur
         if fn == "__cwp_Py_False" and not ev_args:
-            return "(.bool false)", st_cur
+            return "(CVal.bool false)", st_cur
         if fn == "__cwp_Py_NotImplemented" and not ev_args:
-            return '(.opaque "Py_NotImplemented" [])', st_cur
+            return '(CVal.opaque "Py_NotImplemented" [])', st_cur
         o0 = _unwrap_ptr(ev_args[0]) if len(ev_args) == 1 else None
         if fn in ("__cwp_Py_SIZE", "__cwp_PyTuple_GET_SIZE", "__cwp_PyList_GET_SIZE", "__cwp_PyUnicode_GET_LENGTH", "__cwp_PyBytes_GET_SIZE", "__cwp_PyDict_GET_SIZE", "__cwp_PySet_GET_SIZE") and o0 is not None:
             return f"({st_cur}.fields {o0} \"__size__\")", st_cur
         if fn == "__cwp_Py_TYPE" and o0 is not None:
             return f"({st_cur}.fields {o0} \"__type__\")", st_cur
         if fn == "__cwp_Py_REFCNT" and o0 is not None:
-            return f"(.int ({st_cur}.refcnt {o0}))", st_cur
+            return f"(CVal.int ({st_cur}.refcnt {o0}))", st_cur
         if fn == "__cwp_Py_NewRef" and o0 is not None:
             return ev_args[0], f"({st_cur}.incRef {o0})"
         if fn in ("__cwp_Py_INCREF", "__cwp_Py_XINCREF") and o0 is not None:
-            return ".void", f"({st_cur}.incRef {o0})"
+            return "CVal.void", f"({st_cur}.incRef {o0})"
         if fn in ("__cwp_Py_DECREF", "__cwp_Py_XDECREF") and o0 is not None:
-            return ".void", f"({st_cur}.decRef {o0})"
+            return "CVal.void", f"({st_cur}.decRef {o0})"
         if fn == "PyErr_Clear" and not ev_args:
-            return ".void", f"({st_cur}.setExc none)"
+            return "CVal.void", f"({st_cur}.setExc none)"
         if fn in ("PyErr_SetNone",):
-            return ".void", f"({st_cur}.setExc (some \"error\"))"
+            return "CVal.void", f"({st_cur}.setExc (some \"error\"))"
         if fn == "PyErr_NoMemory" and not ev_args:
-            return ".null", f"({st_cur}.setExc (some \"MemoryError\"))"
+            return "CVal.null", f"({st_cur}.setExc (some \"MemoryError\"))"
         # Generic callee: keep symbolic `defaultCEnv` call
         arg_list = ", ".join(ev_args)
         if len(arg_list) > 600 or len(st_cur) > 1200:
@@ -425,7 +429,7 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
         nm = str(e.get("name", "unk"))
         raw_args = e.get("args", [])
         if not raw_args:
-            return f"(.opaque {lean_str(nm)} [])", sym.st
+            return f"(CVal.opaque {lean_str(nm)} [])", sym.st
         ev_args = []
         st_cur = sym.st
         for a in raw_args:
@@ -434,7 +438,7 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
                 return None
             ev_args.append(ev[0])
             st_cur = ev[1]
-        return f"(.opaque {lean_str(nm)} [{', '.join(ev_args)}])", st_cur
+        return f"(CVal.opaque {lean_str(nm)} [{', '.join(ev_args)}])", st_cur
     return None
 
 
@@ -457,6 +461,7 @@ def _run_straight_line(stmts: List[Dict[str, Any]], sym: SymState, ptrs: Set[str
             if ex.get("k") == "call":
                 fn = ex.get("fn", "")
                 if fn in NOOP_CALLS:
+                    cur.st = ev[1]
                     continue
                 if fn in ("__cwp_Py_INCREF", "__cwp_Py_XINCREF") and len(ex.get("args", [])) == 1:
                     a0 = _eval_sym_expr(ex["args"][0], cur, ptrs, ints)
@@ -564,12 +569,12 @@ def synthesize_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[str, s
         sp = safe_ident(p)
         if p in ptrs:
             binders.append(f"(o_{sp} : Nat)")
-            arg_exprs.append(f"(.ptr o_{sp})")
-            init_locals[p] = f"(.ptr o_{sp})"
+            arg_exprs.append(f"(CVal.ptr o_{sp})")
+            init_locals[p] = f"(CVal.ptr o_{sp})"
         elif p in ints:
             binders.append(f"(i_{sp} : Int)")
-            arg_exprs.append(f"(.int i_{sp})")
-            init_locals[p] = f"(.int i_{sp})"
+            arg_exprs.append(f"(CVal.int i_{sp})")
+            init_locals[p] = f"(CVal.int i_{sp})"
         else:
             binders.append(f"(a_{sp} : CVal)")
             arg_exprs.append(f"a_{sp}")
