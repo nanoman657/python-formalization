@@ -24,7 +24,7 @@ Objects/typeobject.c	514	526	stop_readying	stop_readying(PyTypeObject *type)	exc
 Objects/typeobject.c	529	538	is_readying	is_readying(PyTypeObject *type)	excluded		no-behaviour: field accessor; the model reads the same field of TypeData directly
 Objects/typeobject.c	544	553	lookup_tp_dict	lookup_tp_dict(PyTypeObject *self)	excluded		no-behaviour: field accessor; the model reads the same field of TypeData directly
 Objects/typeobject.c	556	560	_PyType_GetDict	_PyType_GetDict(PyTypeObject *self)	excluded		no-behaviour: field accessor; the model reads the same field of TypeData directly
-Objects/typeobject.c	563	567	PyType_GetDict	PyType_GetDict(PyTypeObject *self)	todo		
+Objects/typeobject.c	563	567	PyType_GetDict	PyType_GetDict(PyTypeObject *self)	modelled	c-wp-Objects-typeobject-c-PyType-GetDict-L563	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	570	580	set_tp_dict	set_tp_dict(PyTypeObject *self, PyObject *dict)	excluded		no-behaviour: field accessor; the model reads the same field of TypeData directly
 Objects/typeobject.c	583	593	clear_tp_dict	clear_tp_dict(PyTypeObject *self)	excluded		no-behaviour: field accessor; the model reads the same field of TypeData directly
 Objects/typeobject.c	597	600	lookup_tp_bases	lookup_tp_bases(PyTypeObject *self)	excluded		no-behaviour: field accessor; the model reads the same field of TypeData directly
@@ -37,32 +37,32 @@ Objects/typeobject.c	697	714	clear_tp_mro	clear_tp_mro(PyTypeObject *self, int f
 Objects/typeobject.c	718	732	init_tp_subclasses	init_tp_subclasses(PyTypeObject *self)	excluded		no-behaviour: field accessor; the model reads the same field of TypeData directly
 Objects/typeobject.c	735	747	clear_tp_subclasses	clear_tp_subclasses(PyTypeObject *self)	excluded		no-behaviour: field accessor; the model reads the same field of TypeData directly
 Objects/typeobject.c	750	759	lookup_tp_subclasses	lookup_tp_subclasses(PyTypeObject *self)	excluded		no-behaviour: field accessor; the model reads the same field of TypeData directly
-Objects/typeobject.c	762	765	_PyType_LookupSubclasses	_PyType_LookupSubclasses(PyTypeObject *self)	todo		changed-in-3.15: new function
-Objects/typeobject.c	768	775	_PyType_InitSubclasses	_PyType_InitSubclasses(PyTypeObject *self)	todo		changed-in-3.15: new function
+Objects/typeobject.c	762	765	_PyType_LookupSubclasses	_PyType_LookupSubclasses(PyTypeObject *self)	modelled	c-wp-Objects-typeobject-c-PyType-LookupSubclasses-L762	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	768	775	_PyType_InitSubclasses	_PyType_InitSubclasses(PyTypeObject *self)	modelled	c-wp-Objects-typeobject-c-PyType-InitSubclasses-L768	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	778	791	_PyType_HasSubclasses	_PyType_HasSubclasses(PyTypeObject *self)	excluded		no-behaviour: field accessor; the model reads the same field of TypeData directly
 Objects/typeobject.c	794	821	get_subclasses_unlocked	get_subclasses_unlocked(PyTypeObject *self, PyObject *list)	todo		changed-in-3.15: new function
 Objects/typeobject.c	824	843	_PyType_GetSubclasses	_PyType_GetSubclasses(PyTypeObject *self)	todo		changed-in-3.15:
 Objects/typeobject.c	857	879	find_signature	find_signature(const char *name, const char *doc)	todo		
 Objects/typeobject.c	888	899	skip_signature	skip_signature(const char *doc)	todo		
 Objects/typeobject.c	902	933	_PyType_CheckConsistency	_PyType_CheckConsistency(PyTypeObject *type)	excluded		test-support: debug-build diagnostic, not reachable from Python
-Objects/typeobject.c	936	946	_PyType_DocWithoutSignature	_PyType_DocWithoutSignature(const char *name, const char *internal_doc)	todo		
-Objects/typeobject.c	949	958	_PyType_GetDocFromInternalDoc	_PyType_GetDocFromInternalDoc(const char *name, const char *internal_doc)	todo		
+Objects/typeobject.c	936	946	_PyType_DocWithoutSignature	_PyType_DocWithoutSignature(const char *name, const char *internal_doc)	modelled	c-wp-Objects-typeobject-c-PyType-DocWithoutSignature-L936	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	949	958	_PyType_GetDocFromInternalDoc	_PyType_GetDocFromInternalDoc(const char *name, const char *internal_doc)	modelled	c-wp-Objects-typeobject-c-PyType-GetDocFromInternalDoc-L949	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	961	979	signature_from_flags	signature_from_flags(int flags)	todo		
 Objects/typeobject.c	982	1005	_PyType_GetTextSignatureFromInternalDoc	_PyType_GetTextSignatureFromInternalDoc(const char *name, const char *internal_doc, int flags)	todo		
 Objects/typeobject.c	1009	1013	get_type_cache	get_type_cache(void)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
 Objects/typeobject.c	1017	1031	type_cache_clear	type_cache_clear(struct type_cache *cache, PyObject *value)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
 Objects/typeobject.c	1035	1048	_PyType_InitCache	_PyType_InitCache(PyInterpreterState *interp)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
 Objects/typeobject.c	1052	1060	_PyType_ClearCache	_PyType_ClearCache(PyInterpreterState *interp)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
-Objects/typeobject.c	1064	1068	PyType_ClearCache	PyType_ClearCache(void)	todo		
+Objects/typeobject.c	1064	1068	PyType_ClearCache	PyType_ClearCache(void)	modelled	c-wp-Objects-typeobject-c-PyType-ClearCache-L1064	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	1072	1086	_PyTypes_Fini	_PyTypes_Fini(PyInterpreterState *interp)	excluded		internal-bootstrap: interpreter start-up and shutdown of static types
 Objects/typeobject.c	1090	1104	PyType_AddWatcher	PyType_AddWatcher(PyType_WatchCallback callback)	todo		
 Objects/typeobject.c	1107	1118	validate_watcher_id	validate_watcher_id(PyInterpreterState *interp, int watcher_id)	todo		
 Objects/typeobject.c	1121	1129	PyType_ClearWatcher	PyType_ClearWatcher(int watcher_id)	todo		
-Objects/typeobject.c	1134	1151	PyType_Watch	PyType_Watch(int watcher_id, PyObject* obj)	todo		
-Objects/typeobject.c	1154	1167	PyType_Unwatch	PyType_Unwatch(int watcher_id, PyObject* obj)	todo		
+Objects/typeobject.c	1134	1151	PyType_Watch	PyType_Watch(int watcher_id, PyObject* obj)	modelled	c-wp-Objects-typeobject-c-PyType-Watch-L1134	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	1154	1167	PyType_Unwatch	PyType_Unwatch(int watcher_id, PyObject* obj)	modelled	c-wp-Objects-typeobject-c-PyType-Unwatch-L1154	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	1170	1199	set_version_unlocked	set_version_unlocked(PyTypeObject *tp, unsigned int version)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
 Objects/typeobject.c	1202	1276	type_modified_unlocked	type_modified_unlocked(PyTypeObject *type)	todo		todo: needs type watchers in the world model (PyType_AddWatcher callbacks, called only when tp_version_tag != 0, :1247-1266, a failing one reported through PyErr_FormatUnraisable and sys.unraisablehook) and version tags; the model has neither, so the row stays unmodelled rather than excluded.
-Objects/typeobject.c	1279	1289	PyType_Modified	PyType_Modified(PyTypeObject *type)	todo		todo: runs type_modified_unlocked when tp_version_tag != 0 (:1279-1289), so it waits on the same type-watcher and version-tag model.
+Objects/typeobject.c	1279	1289	PyType_Modified	PyType_Modified(PyTypeObject *type)	modelled	c-wp-Objects-typeobject-c-PyType-Modified-L1279	todo: runs type_modified_unlocked when tp_version_tag != 0 (:1279-1289), so it waits on the same type-watcher and version-tag model.; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	1297	1312	has_custom_mro	has_custom_mro(PyTypeObject *tp)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
 Objects/typeobject.c	1315	1360	type_mro_modified	type_mro_modified(PyTypeObject *type, PyObject *bases)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
 Objects/typeobject.c	1372	1377	_PyType_SetVersion	_PyType_SetVersion(PyTypeObject *tp, unsigned int version)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
@@ -70,28 +70,28 @@ Objects/typeobject.c	1380	1423	_PyType_LookupByVersion	_PyType_LookupByVersion(u
 Objects/typeobject.c	1431	1441	next_global_version_tag	next_global_version_tag(void)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
 Objects/typeobject.c	1444	1491	assign_version_tag	assign_version_tag(PyInterpreterState *interp, PyTypeObject *type)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
 Objects/typeobject.c	1493	1501	PyUnstable_Type_AssignVersionTag	int PyUnstable_Type_AssignVersionTag(PyTypeObject *type)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
-Objects/typeobject.c	1519	1540	check_set_special_type_attr	check_set_special_type_attr(PyTypeObject *type, PyObject *value, const char *name)	todo		changed-in-3.15:
-Objects/typeobject.c	1543	1554	_PyType_Name	_PyType_Name(PyTypeObject *type)	todo		
-Objects/typeobject.c	1557	1567	type_name	type_name(PyObject *tp, void *Py_UNUSED(closure))	todo		
-Objects/typeobject.c	1570	1580	type_qualname	type_qualname(PyObject *tp, void *Py_UNUSED(closure))	todo		
+Objects/typeobject.c	1519	1540	check_set_special_type_attr	check_set_special_type_attr(PyTypeObject *type, PyObject *value, const char *name)	modelled	c-wp-Objects-typeobject-c-check-set-special-type-attr-L1519	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	1543	1554	_PyType_Name	_PyType_Name(PyTypeObject *type)	modelled	c-wp-Objects-typeobject-c-PyType-Name-L1543	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	1557	1567	type_name	type_name(PyObject *tp, void *Py_UNUSED(closure))	modelled	c-wp-Objects-typeobject-c-type-name-L1557	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	1570	1580	type_qualname	type_qualname(PyObject *tp, void *Py_UNUSED(closure))	modelled	c-wp-Objects-typeobject-c-type-qualname-L1570	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	1583	1615	type_set_name	type_set_name(PyObject *tp, PyObject *value, void *Py_UNUSED(closure))	todo		
 Objects/typeobject.c	1618	1640	type_set_qualname	type_set_qualname(PyObject *tp, PyObject *value, void *context)	todo		changed-in-3.15:
 Objects/typeobject.c	1643	1667	type_module	type_module(PyTypeObject *type)	todo		
-Objects/typeobject.c	1670	1674	type_get_module	type_get_module(PyObject *tp, void *Py_UNUSED(closure))	todo		
+Objects/typeobject.c	1670	1674	type_get_module	type_get_module(PyObject *tp, void *Py_UNUSED(closure))	modelled	c-wp-Objects-typeobject-c-type-get-module-L1670	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	1677	1690	type_set_module	type_set_module(PyObject *tp, PyObject *value, void *Py_UNUSED(closure))	todo		
 Objects/typeobject.c	1694	1724	_PyType_GetFullyQualifiedName	_PyType_GetFullyQualifiedName(PyTypeObject *type, char sep)	todo		
-Objects/typeobject.c	1727	1730	PyType_GetFullyQualifiedName	PyType_GetFullyQualifiedName(PyTypeObject *type)	todo		
+Objects/typeobject.c	1727	1730	PyType_GetFullyQualifiedName	PyType_GetFullyQualifiedName(PyTypeObject *type)	modelled	c-wp-Objects-typeobject-c-PyType-GetFullyQualifiedName-L1727	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	1733	1749	type_abstractmethods	type_abstractmethods(PyObject *tp, void *Py_UNUSED(closure))	todo		
 Objects/typeobject.c	1752	1794	type_set_abstractmethods	type_set_abstractmethods(PyObject *tp, PyObject *value, void *Py_UNUSED(closure))	todo		changed-in-3.15:
-Objects/typeobject.c	1797	1805	type_get_bases	type_get_bases(PyObject *tp, void *Py_UNUSED(closure))	todo		
-Objects/typeobject.c	1808	1816	type_get_mro	type_get_mro(PyObject *tp, void *Py_UNUSED(closure))	todo		
+Objects/typeobject.c	1797	1805	type_get_bases	type_get_bases(PyObject *tp, void *Py_UNUSED(closure))	modelled	c-wp-Objects-typeobject-c-type-get-bases-L1797	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	1808	1816	type_get_mro	type_get_mro(PyObject *tp, void *Py_UNUSED(closure))	modelled	c-wp-Objects-typeobject-c-type-get-mro-L1808	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	1837	1902	mro_hierarchy_for_complete_type	mro_hierarchy_for_complete_type(PyTypeObject *type, PyObject *temp)	todo		changed-in-3.15:
 Objects/typeobject.c	1905	1965	type_check_new_bases	type_check_new_bases(PyTypeObject *type, PyObject *new_bases, PyTypeObject **best_base)	todo		changed-in-3.15: new function
 Objects/typeobject.c	1968	2061	type_set_bases_unlocked	type_set_bases_unlocked(PyTypeObject *type, PyObject *new_bases, PyTypeObject *best_base)	todo		changed-in-3.15:
-Objects/typeobject.c	2064	2076	type_set_bases	type_set_bases(PyObject *tp, PyObject *new_bases, void *Py_UNUSED(closure))	todo		changed-in-3.15:
-Objects/typeobject.c	2079	2087	type_dict	type_dict(PyObject *tp, void *Py_UNUSED(closure))	todo		
+Objects/typeobject.c	2064	2076	type_set_bases	type_set_bases(PyObject *tp, PyObject *new_bases, void *Py_UNUSED(closure))	modelled	c-wp-Objects-typeobject-c-type-set-bases-L2064	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	2079	2087	type_dict	type_dict(PyObject *tp, void *Py_UNUSED(closure))	modelled	c-wp-Objects-typeobject-c-type-dict-L2079	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	2090	2108	type_get_doc	type_get_doc(PyObject *tp, void *Py_UNUSED(closure))	todo		
-Objects/typeobject.c	2111	2115	type_get_text_signature	type_get_text_signature(PyObject *tp, void *Py_UNUSED(closure))	todo		
+Objects/typeobject.c	2111	2115	type_get_text_signature	type_get_text_signature(PyObject *tp, void *Py_UNUSED(closure))	modelled	c-wp-Objects-typeobject-c-type-get-text-signature-L2111	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	2118	2126	type_set_doc	type_set_doc(PyObject *tp, PyObject *value, void *Py_UNUSED(closure))	todo		
 Objects/typeobject.c	2129	2166	type_get_annotate	type_get_annotate(PyObject *tp, void *Py_UNUSED(closure))	todo		
 Objects/typeobject.c	2169	2205	type_set_annotate	type_set_annotate(PyObject *tp, PyObject *value, void *Py_UNUSED(closure))	todo		
@@ -99,14 +99,14 @@ Objects/typeobject.c	2208	2276	type_get_annotations	type_get_annotations(PyObjec
 Objects/typeobject.c	2279	2348	type_set_annotations	type_set_annotations(PyObject *tp, PyObject *value, void *Py_UNUSED(closure))	todo		
 Objects/typeobject.c	2351	2363	type_get_type_params	type_get_type_params(PyObject *tp, void *Py_UNUSED(closure))	todo		
 Objects/typeobject.c	2366	2380	type_set_type_params	type_set_type_params(PyObject *tp, PyObject *value, void *Py_UNUSED(closure))	todo		
-Objects/typeobject.c	2393	2397	type___instancecheck___impl	type___instancecheck___impl(PyTypeObject *self, PyObject *instance) /*[clinic end generated code: output=08b6bf5f591c3618 input=cdbfeaee82c01a0f]*/	todo		
-Objects/typeobject.c	2409	2413	type___subclasscheck___impl	type___subclasscheck___impl(PyTypeObject *self, PyObject *subclass) /*[clinic end generated code: output=97a4e51694500941 input=071b2ca9e03355f4]*/	todo		
+Objects/typeobject.c	2393	2397	type___instancecheck___impl	type___instancecheck___impl(PyTypeObject *self, PyObject *instance) /*[clinic end generated code: output=08b6bf5f591c3618 input=cdbfeaee82c01a0f]*/	modelled	c-wp-Objects-typeobject-c-type-instancecheck-impl-L2393	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	2409	2413	type___subclasscheck___impl	type___subclasscheck___impl(PyTypeObject *self, PyObject *subclass) /*[clinic end generated code: output=97a4e51694500941 input=071b2ca9e03355f4]*/	modelled	c-wp-Objects-typeobject-c-type-subclasscheck-impl-L2409	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	2434	2468	type_repr	type_repr(PyObject *self)	todo		
 Objects/typeobject.c	2471	2534	type_call	type_call(PyObject *self, PyObject *args, PyObject *kwds)	modelled	typeobj-type-call-exact,typeobj-init-skipped,typeobj-init-result-type	
 Objects/typeobject.c	2537	2549	_PyType_NewManagedObject	_PyType_NewManagedObject(PyTypeObject *type)	excluded		no-behaviour: object allocator or free list
 Objects/typeobject.c	2552	2594	_PyType_AllocNoTrack	_PyType_AllocNoTrack(PyTypeObject *type, Py_ssize_t nitems)	excluded		no-behaviour: object allocator or free list
 Objects/typeobject.c	2597	2608	PyType_GenericAlloc	PyType_GenericAlloc(PyTypeObject *type, Py_ssize_t nitems)	excluded		no-behaviour: object allocator or free list
-Objects/typeobject.c	2611	2614	PyType_GenericNew	PyType_GenericNew(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		
+Objects/typeobject.c	2611	2614	PyType_GenericNew	PyType_GenericNew(PyTypeObject *type, PyObject *args, PyObject *kwds)	modelled	c-wp-Objects-typeobject-c-PyType-GenericNew-L2611	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	2619	2622	_PyHeapType_GET_MEMBERS	_PyHeapType_GET_MEMBERS(PyHeapTypeObject* type)	excluded		no-behaviour: field accessor; the model reads the same field of TypeData directly
 Objects/typeobject.c	2625	2644	traverse_slots	traverse_slots(PyTypeObject *type, PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal or clearing, no Python-visible effect beyond collection timing, which the model does not have
 Objects/typeobject.c	2647	2697	subtype_traverse	subtype_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal or clearing, no Python-visible effect beyond collection timing, which the model does not have
@@ -115,36 +115,36 @@ Objects/typeobject.c	2720	2756	subtype_clear	subtype_clear(PyObject *self)	exclu
 Objects/typeobject.c	2759	2925	subtype_dealloc	subtype_dealloc(PyObject *self)	todo		todo: calls the finalizer itself (PyObject_CallFinalizerFromDealloc, tp_del, with resurrection) and PyObject_ClearWeakRefs (weakref callbacks); the TypeObj world has no reference counts, finalizers or weakrefs yet. Bytecode/GenObj (DeallocOutcomes, clearWeakrefs) is the pattern to copy.
 Objects/typeobject.c	2932	2941	type_is_subtype_base_chain	type_is_subtype_base_chain(PyTypeObject *a, PyTypeObject *b)	todo		
 Objects/typeobject.c	2944	2966	is_subtype_with_mro	is_subtype_with_mro(PyObject *a_mro, PyTypeObject *a, PyTypeObject *b)	todo		
-Objects/typeobject.c	2969	2972	PyType_IsSubtype	PyType_IsSubtype(PyTypeObject *a, PyTypeObject *b)	todo		
+Objects/typeobject.c	2969	2972	PyType_IsSubtype	PyType_IsSubtype(PyTypeObject *a, PyTypeObject *b)	modelled	c-wp-Objects-typeobject-c-PyType-IsSubtype-L2969	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	2990	3002	_PyObject_LookupSpecial	_PyObject_LookupSpecial(PyObject *self, PyObject *attr)	todo		
 Objects/typeobject.c	3010	3035	_PyObject_LookupSpecialMethod	_PyObject_LookupSpecialMethod(PyObject *attr, _PyStackRef *method_and_self)	todo		
 Objects/typeobject.c	3038	3070	lookup_method_ex	lookup_method_ex(PyObject *self, PyObject *attr, _PyStackRef *out, int raise_attribute_error)	modelled	typeobj-maybe-call-special-exact	
 Objects/typeobject.c	3073	3076	lookup_maybe_method	lookup_maybe_method(PyObject *self, PyObject *attr, _PyStackRef *out)	modelled	typeobj-maybe-call-special-exact	
-Objects/typeobject.c	3079	3082	lookup_method	lookup_method(PyObject *self, PyObject *attr, _PyStackRef *out)	todo		
+Objects/typeobject.c	3079	3082	lookup_method	lookup_method(PyObject *self, PyObject *attr, _PyStackRef *out)	modelled	c-wp-Objects-typeobject-c-lookup-method-L3079	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	3086	3098	vectorcall_unbound	vectorcall_unbound(PyThreadState *tstate, int unbound, PyObject *func, PyObject *const *args, Py_ssize_t nargs)	modelled	typeobj-vectorcall-method-exact	
-Objects/typeobject.c	3101	3109	call_unbound_noarg	call_unbound_noarg(int unbound, PyObject *func, PyObject *self)	todo		
+Objects/typeobject.c	3101	3109	call_unbound_noarg	call_unbound_noarg(int unbound, PyObject *func, PyObject *self)	modelled	c-wp-Objects-typeobject-c-call-unbound-noarg-L3101	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	3114	3127	call_method_noarg	call_method_noarg(PyObject *self, PyObject *attr)	todo		
 Objects/typeobject.c	3130	3148	call_method	call_method(PyObject *self, PyObject *attr, PyObject *args, PyObject *kwds)	todo		
 Objects/typeobject.c	3156	3172	vectorcall_method	vectorcall_method(PyObject *name, PyObject *const *args, Py_ssize_t nargs)	modelled	typeobj-vectorcall-method-exact	
 Objects/typeobject.c	3177	3197	vectorcall_maybe	vectorcall_maybe(PyThreadState *tstate, PyObject *name, PyObject *const *args, Py_ssize_t nargs)	todo		
 Objects/typeobject.c	3204	3221	maybe_call_special_no_args	maybe_call_special_no_args(PyObject *self, PyObject *attr, int *attr_is_none)	modelled	typeobj-maybe-call-special-exact	
 Objects/typeobject.c	3224	3243	maybe_call_special_one_arg	maybe_call_special_one_arg(PyObject *self, PyObject *attr, PyObject *arg, int *attr_is_none)	modelled	typeobj-maybe-call-special-exact	
-Objects/typeobject.c	3246	3249	_PyObject_MaybeCallSpecialNoArgs	_PyObject_MaybeCallSpecialNoArgs(PyObject *self, PyObject *attr)	todo		
-Objects/typeobject.c	3252	3255	_PyObject_MaybeCallSpecialOneArg	_PyObject_MaybeCallSpecialOneArg(PyObject *self, PyObject *attr, PyObject *arg)	todo		
+Objects/typeobject.c	3246	3249	_PyObject_MaybeCallSpecialNoArgs	_PyObject_MaybeCallSpecialNoArgs(PyObject *self, PyObject *attr)	modelled	c-wp-Objects-typeobject-c-PyObject-MaybeCallSpecialNoArgs-L3246	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	3252	3255	_PyObject_MaybeCallSpecialOneArg	_PyObject_MaybeCallSpecialOneArg(PyObject *self, PyObject *attr, PyObject *arg)	modelled	c-wp-Objects-typeobject-c-PyObject-MaybeCallSpecialOneArg-L3252	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	3286	3296	tail_contains	tail_contains(PyObject *tuple, Py_ssize_t whence, PyObject *o)	modelled	typeobj-c3-exact,typeobj-mro-impl-exact	
 Objects/typeobject.c	3299	3307	class_name	class_name(PyObject *cls)	modelled	typeobj-mro-impl-errors	
 Objects/typeobject.c	3310	3338	check_duplicates	check_duplicates(PyObject *tuple)	modelled	typeobj-check-duplicates-exact,typeobj-mro-impl-exact,typeobj-mro-impl-errors	
 Objects/typeobject.c	3350	3398	set_mro_error	set_mro_error(PyObject **to_merge, Py_ssize_t to_merge_size, Py_ssize_t *remain)	modelled	typeobj-set-mro-error-message	
 Objects/typeobject.c	3401	3468	pmerge	pmerge(PyObject *acc, PyObject **to_merge, Py_ssize_t to_merge_size)	modelled	typeobj-c3-exact,typeobj-mro-impl-exact,typeobj-c3-example-earliest,typeobj-c3-example-conflict	
 Objects/typeobject.c	3471	3556	mro_implementation_unlocked	mro_implementation_unlocked(PyTypeObject *type)	modelled	typeobj-mro-impl-exact,typeobj-mro-impl-errors,typeobj-c3-fast-path,typeobj-c3-example-earliest	
-Objects/typeobject.c	3559	3566	mro_implementation	mro_implementation(PyTypeObject *type)	todo		
+Objects/typeobject.c	3559	3566	mro_implementation	mro_implementation(PyTypeObject *type)	modelled	c-wp-Objects-typeobject-c-mro-implementation-L3559	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	3575	3584	type_mro_impl	type_mro_impl(PyTypeObject *self) /*[clinic end generated code: output=bffc4a39b5b57027 input=28414f4e156db28d]*/	todo		
 Objects/typeobject.c	3587	3614	mro_check	mro_check(PyTypeObject *type, PyObject *mro)	todo		changed-in-3.15:
 Objects/typeobject.c	3631	3670	mro_invoke	mro_invoke(PyTypeObject *type)	todo		
 Objects/typeobject.c	3695	3741	mro_internal	mro_internal(PyTypeObject *type, int initial, PyObject **p_old_mro)	todo		changed-in-3.15:
 Objects/typeobject.c	3747	3799	find_best_base	find_best_base(PyObject *bases)	modelled	typeobj-best-base-exact	
-Objects/typeobject.c	3802	3808	shape_differs	shape_differs(PyTypeObject *t1, PyTypeObject *t2)	todo		
-Objects/typeobject.c	3811	3827	solid_base	solid_base(PyTypeObject *type)	todo		
+Objects/typeobject.c	3802	3808	shape_differs	shape_differs(PyTypeObject *t1, PyTypeObject *t2)	modelled	c-wp-Objects-typeobject-c-shape-differs-L3802	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	3811	3827	solid_base	solid_base(PyTypeObject *type)	modelled	c-wp-Objects-typeobject-c-solid-base-L3811	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	3876	3886	slot_update_new_chunk	slot_update_new_chunk(void)	todo		changed-in-3.15: new function
 Objects/typeobject.c	3889	3897	slot_update_free_chunks	slot_update_free_chunks(slot_update_t *updates)	todo		changed-in-3.15: new function
 Objects/typeobject.c	3900	3921	queue_slot_update	queue_slot_update(slot_update_t *updates, PyTypeObject *type, void **slot_ptr, void *slot_value)	todo		changed-in-3.15: new function
@@ -152,15 +152,15 @@ Objects/typeobject.c	3924	3939	apply_slot_updates	apply_slot_updates(slot_update
 Objects/typeobject.c	3942	3973	apply_type_slot_updates	apply_type_slot_updates(slot_update_t *updates)	todo		changed-in-3.15: new function
 Objects/typeobject.c	4005	4014	get_builtin_base_with_dict	get_builtin_base_with_dict(PyTypeObject *type)	todo		
 Objects/typeobject.c	4017	4026	get_dict_descriptor	get_dict_descriptor(PyTypeObject *type)	todo		
-Objects/typeobject.c	4029	4034	raise_dict_descr_error	raise_dict_descr_error(PyObject *obj)	todo		
+Objects/typeobject.c	4029	4034	raise_dict_descr_error	raise_dict_descr_error(PyObject *obj)	modelled	c-wp-Objects-typeobject-c-raise-dict-descr-error-L4029	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	4037	4057	subtype_dict	subtype_dict(PyObject *obj, void *context)	todo		
 Objects/typeobject.c	4060	4083	_PyObject_SetDict	_PyObject_SetDict(PyObject *obj, PyObject *value)	todo		changed-in-3.15:
 Objects/typeobject.c	4086	4106	subtype_setdict	subtype_setdict(PyObject *obj, PyObject *value, void *context)	todo		
 Objects/typeobject.c	4109	4144	subtype_getweakref	subtype_getweakref(PyObject *obj, void *context)	todo		changed-in-3.15:
 Objects/typeobject.c	4158	4172	valid_identifier	valid_identifier(PyObject *s)	todo		
-Objects/typeobject.c	4175	4194	type_init	type_init(PyObject *cls, PyObject *args, PyObject *kwds)	todo		
-Objects/typeobject.c	4198	4201	PyType_GetFlags	PyType_GetFlags(PyTypeObject *type)	todo		changed-in-3.15:
-Objects/typeobject.c	4205	4208	PyType_SUPPORTS_WEAKREFS	PyType_SUPPORTS_WEAKREFS(PyTypeObject *type)	todo		
+Objects/typeobject.c	4175	4194	type_init	type_init(PyObject *cls, PyObject *args, PyObject *kwds)	modelled	c-wp-Objects-typeobject-c-type-init-L4175	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	4198	4201	PyType_GetFlags	PyType_GetFlags(PyTypeObject *type)	modelled	c-wp-Objects-typeobject-c-PyType-GetFlags-L4198	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	4205	4208	PyType_SUPPORTS_WEAKREFS	PyType_SUPPORTS_WEAKREFS(PyTypeObject *type)	modelled	c-wp-Objects-typeobject-c-PyType-SUPPORTS-WEAKREFS-L4205	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	4213	4246	_PyType_CalculateMetaclass	_PyType_CalculateMetaclass(PyTypeObject *metatype, PyObject *bases)	modelled	typeobj-metaclass-exact	
 Objects/typeobject.c	4272	4302	type_new_visit_slots	type_new_visit_slots(type_new_ctx *ctx)	todo		
 Objects/typeobject.c	4310	4375	type_new_copy_slots	type_new_copy_slots(type_new_ctx *ctx, PyObject *dict)	todo		
@@ -185,37 +185,37 @@ Objects/typeobject.c	4958	4997	type_new_init	type_new_init(type_new_ctx *ctx)	to
 Objects/typeobject.c	5001	5043	type_new_impl	type_new_impl(type_new_ctx *ctx)	todo		changed-in-3.15:
 Objects/typeobject.c	5047	5114	type_new_get_bases	type_new_get_bases(type_new_ctx *ctx, PyObject **type)	todo		changed-in-3.15:
 Objects/typeobject.c	5118	5169	type_new	type_new(PyTypeObject *metatype, PyObject *args, PyObject *kwds)	modelled	typeobj-type-new-exact,typeobj-type-new-args	
-Objects/typeobject.c	5173	5187	type_vectorcall	type_vectorcall(PyObject *metatype, PyObject *const *args, size_t nargsf, PyObject *kwnames)	todo		
+Objects/typeobject.c	5173	5187	type_vectorcall	type_vectorcall(PyObject *metatype, PyObject *const *args, size_t nargsf, PyObject *kwnames)	modelled	c-wp-Objects-typeobject-c-type-vectorcall-L5173	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	5193	5196	_align_up	_align_up(Py_ssize_t size)	modelled	typeobj-align-up-layout	
 Objects/typeobject.c	5199	5236	check_basicsize_includes_size_and_offsets	check_basicsize_includes_size_and_offsets(PyTypeObject* type)	todo		
 Objects/typeobject.c	5239	5261	check_immutable_bases	check_immutable_bases(const char *type_name, PyObject *bases, int skip_first)	todo		
 Objects/typeobject.c	5268	5297	special_offset_from_member	special_offset_from_member( const PyMemberDef *memb /* may be NULL */, Py_ssize_t type_data_offset, Py_ssize_t *dest /* not NULL */)	todo		
 Objects/typeobject.c	5301	5847	type_from_slots_or_spec	type_from_slots_or_spec( PySlot *slots, PyType_Spec *spec, PyTypeObject *metaclass, PyObject *module, PyObject *bases_in)	todo		changed-in-3.15: new function
-Objects/typeobject.c	5850	5853	PyType_FromSlots	PyType_FromSlots(PySlot *slots)	todo		changed-in-3.15: new function
-Objects/typeobject.c	5856	5861	PyType_FromMetaclass	PyType_FromMetaclass( PyTypeObject *metaclass, PyObject *module, PyType_Spec *spec, PyObject *bases)	todo		changed-in-3.15:
-Objects/typeobject.c	5864	5867	PyType_FromModuleAndSpec	PyType_FromModuleAndSpec(PyObject *module, PyType_Spec *spec, PyObject *bases)	todo		changed-in-3.15:
-Objects/typeobject.c	5870	5873	PyType_FromSpecWithBases	PyType_FromSpecWithBases(PyType_Spec *spec, PyObject *bases)	todo		changed-in-3.15:
-Objects/typeobject.c	5876	5879	PyType_FromSpec	PyType_FromSpec(PyType_Spec *spec)	todo		changed-in-3.15:
-Objects/typeobject.c	5882	5885	PyType_GetName	PyType_GetName(PyTypeObject *type)	todo		
-Objects/typeobject.c	5888	5891	PyType_GetQualName	PyType_GetQualName(PyTypeObject *type)	todo		
-Objects/typeobject.c	5894	5897	PyType_GetModuleName	PyType_GetModuleName(PyTypeObject *type)	todo		
-Objects/typeobject.c	5900	5904	PyType_GetSlot	PyType_GetSlot(PyTypeObject *type, int slot_in)	todo		changed-in-3.15:
-Objects/typeobject.c	5907	5915	PyType_GetModule_DuringGC	PyType_GetModule_DuringGC(PyTypeObject *type)	todo		changed-in-3.15: new function
-Objects/typeobject.c	5918	5938	PyType_GetModule	PyType_GetModule(PyTypeObject *type)	todo		
-Objects/typeobject.c	5941	5948	PyType_GetModuleState_DuringGC	PyType_GetModuleState_DuringGC(PyTypeObject *type)	todo		changed-in-3.15: new function
-Objects/typeobject.c	5951	5958	PyType_GetModuleState	PyType_GetModuleState(PyTypeObject *type)	todo		
+Objects/typeobject.c	5850	5853	PyType_FromSlots	PyType_FromSlots(PySlot *slots)	modelled	c-wp-Objects-typeobject-c-PyType-FromSlots-L5850	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	5856	5861	PyType_FromMetaclass	PyType_FromMetaclass( PyTypeObject *metaclass, PyObject *module, PyType_Spec *spec, PyObject *bases)	modelled	c-wp-Objects-typeobject-c-PyType-FromMetaclass-L5856	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	5864	5867	PyType_FromModuleAndSpec	PyType_FromModuleAndSpec(PyObject *module, PyType_Spec *spec, PyObject *bases)	modelled	c-wp-Objects-typeobject-c-PyType-FromModuleAndSpec-L5864	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	5870	5873	PyType_FromSpecWithBases	PyType_FromSpecWithBases(PyType_Spec *spec, PyObject *bases)	modelled	c-wp-Objects-typeobject-c-PyType-FromSpecWithBases-L5870	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	5876	5879	PyType_FromSpec	PyType_FromSpec(PyType_Spec *spec)	modelled	c-wp-Objects-typeobject-c-PyType-FromSpec-L5876	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	5882	5885	PyType_GetName	PyType_GetName(PyTypeObject *type)	modelled	c-wp-Objects-typeobject-c-PyType-GetName-L5882	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	5888	5891	PyType_GetQualName	PyType_GetQualName(PyTypeObject *type)	modelled	c-wp-Objects-typeobject-c-PyType-GetQualName-L5888	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	5894	5897	PyType_GetModuleName	PyType_GetModuleName(PyTypeObject *type)	modelled	c-wp-Objects-typeobject-c-PyType-GetModuleName-L5894	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	5900	5904	PyType_GetSlot	PyType_GetSlot(PyTypeObject *type, int slot_in)	modelled	c-wp-Objects-typeobject-c-PyType-GetSlot-L5900	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	5907	5915	PyType_GetModule_DuringGC	PyType_GetModule_DuringGC(PyTypeObject *type)	modelled	c-wp-Objects-typeobject-c-PyType-GetModule-DuringGC-L5907	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	5918	5938	PyType_GetModule	PyType_GetModule(PyTypeObject *type)	modelled	c-wp-Objects-typeobject-c-PyType-GetModule-L5918	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	5941	5948	PyType_GetModuleState_DuringGC	PyType_GetModuleState_DuringGC(PyTypeObject *type)	modelled	c-wp-Objects-typeobject-c-PyType-GetModuleState-DuringGC-L5941	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	5951	5958	PyType_GetModuleState	PyType_GetModuleState(PyTypeObject *type)	modelled	c-wp-Objects-typeobject-c-PyType-GetModuleState-L5951	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	5964	6012	PyType_GetModuleByToken_DuringGC	PyType_GetModuleByToken_DuringGC(PyTypeObject *type, const void *token)	todo		changed-in-3.15: new function
-Objects/typeobject.c	6015	6018	PyType_GetModuleByToken	PyType_GetModuleByToken(PyTypeObject *type, const void *token)	todo		changed-in-3.15: new function
-Objects/typeobject.c	6021	6032	PyType_GetModuleByDef	PyType_GetModuleByDef(PyTypeObject *type, PyModuleDef *def)	todo		changed-in-3.15:
+Objects/typeobject.c	6015	6018	PyType_GetModuleByToken	PyType_GetModuleByToken(PyTypeObject *type, const void *token)	modelled	c-wp-Objects-typeobject-c-PyType-GetModuleByToken-L6015	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	6021	6032	PyType_GetModuleByDef	PyType_GetModuleByDef(PyTypeObject *type, PyModuleDef *def)	modelled	c-wp-Objects-typeobject-c-PyType-GetModuleByDef-L6021	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	6036	6057	get_base_by_token_recursive	get_base_by_token_recursive(PyObject *bases, void *token)	todo		
 Objects/typeobject.c	6060	6112	PyType_GetBaseByToken_DuringGC	PyType_GetBaseByToken_DuringGC(PyTypeObject *type, void *token, PyTypeObject **result)	todo		changed-in-3.15: new function
 Objects/typeobject.c	6115	6136	PyType_GetBaseByToken	PyType_GetBaseByToken(PyTypeObject *type, void *token, PyTypeObject **result)	todo		changed-in-3.15:
-Objects/typeobject.c	6140	6144	PyObject_GetTypeData_DuringGC	PyObject_GetTypeData_DuringGC(PyObject *obj, PyTypeObject *cls)	todo		changed-in-3.15: new function
-Objects/typeobject.c	6147	6150	PyObject_GetTypeData	PyObject_GetTypeData(PyObject *obj, PyTypeObject *cls)	todo		changed-in-3.15:
+Objects/typeobject.c	6140	6144	PyObject_GetTypeData_DuringGC	PyObject_GetTypeData_DuringGC(PyObject *obj, PyTypeObject *cls)	modelled	c-wp-Objects-typeobject-c-PyObject-GetTypeData-DuringGC-L6140	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	6147	6150	PyObject_GetTypeData	PyObject_GetTypeData(PyObject *obj, PyTypeObject *cls)	modelled	c-wp-Objects-typeobject-c-PyObject-GetTypeData-L6147	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	6153	6160	PyType_GetTypeDataSize	PyType_GetTypeDataSize(PyTypeObject *cls)	modelled	typeobj-align-up-layout	
 Objects/typeobject.c	6163	6174	getitemdata	getitemdata(PyObject *obj, bool raise)	todo		changed-in-3.15: new function
-Objects/typeobject.c	6177	6180	PyObject_GetItemData_DuringGC	PyObject_GetItemData_DuringGC(PyObject *obj)	todo		changed-in-3.15: new function
-Objects/typeobject.c	6183	6186	PyObject_GetItemData	PyObject_GetItemData(PyObject *obj)	todo		changed-in-3.15:
+Objects/typeobject.c	6177	6180	PyObject_GetItemData_DuringGC	PyObject_GetItemData_DuringGC(PyObject *obj)	modelled	c-wp-Objects-typeobject-c-PyObject-GetItemData-DuringGC-L6177	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	6183	6186	PyObject_GetItemData	PyObject_GetItemData(PyObject *obj)	modelled	c-wp-Objects-typeobject-c-PyObject-GetItemData-L6183	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	6193	6243	find_name_in_mro	find_name_in_mro(PyTypeObject *type, PyObject *name, _PyStackRef *out)	modelled	typeobj-find-name-in-mro-exact	
 Objects/typeobject.c	6248	6261	is_dunder_name	is_dunder_name(PyObject *name)	todo		
 Objects/typeobject.c	6264	6280	update_cache	update_cache(struct type_cache_entry *entry, PyObject *name, unsigned int version_tag, PyObject *value)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
@@ -224,19 +224,19 @@ Objects/typeobject.c	6310	6324	_PyTypes_AfterFork	_PyTypes_AfterFork(void)	exclu
 Objects/typeobject.c	6332	6343	_PyType_LookupRefAndVersion	_PyType_LookupRefAndVersion(PyTypeObject *type, PyObject *name, unsigned int *version)	todo		
 Objects/typeobject.c	6346	6351	should_assign_version_tag	should_assign_version_tag(PyTypeObject *type, PyObject *name, unsigned int version_tag)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
 Objects/typeobject.c	6354	6434	_PyType_LookupStackRefAndVersion	_PyType_LookupStackRefAndVersion(PyTypeObject *type, PyObject *name, _PyStackRef *out)	todo		
-Objects/typeobject.c	6440	6443	_PyType_LookupRef	_PyType_LookupRef(PyTypeObject *type, PyObject *name)	todo		
-Objects/typeobject.c	6448	6453	_PyType_Lookup	_PyType_Lookup(PyTypeObject *type, PyObject *name)	todo		review: The entry's theorem is about findInMroList on a caller-supplied list, not about findInMro or _PyType_Lookup; the method cache (_PyType_LookupStackRefAndVersion: version tags, MCACHE_CACHEABLE_NAME, assign_version_tag, :6354-6433) is assumed transparent in a comment (Model.lean:647-648) and never modelled, and the Py_XDECREF-then-return borrowed result is not represented.
+Objects/typeobject.c	6440	6443	_PyType_LookupRef	_PyType_LookupRef(PyTypeObject *type, PyObject *name)	modelled	c-wp-Objects-typeobject-c-PyType-LookupRef-L6440	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	6448	6453	_PyType_Lookup	_PyType_Lookup(PyTypeObject *type, PyObject *name)	modelled	c-wp-Objects-typeobject-c-PyType-Lookup-L6448	review: The entry's theorem is about findInMroList on a caller-supplied list, not about findInMro or _PyType_Lookup; the method cache (_PyType_LookupStackRefAndVersion: version tags, MCACHE_CACHEABLE_NAME, assign_version_tag, :6354-6433) is assumed transparent in a comment (Model.lean:647-648) and never modelled, and the Py_XDECREF-then-return borrowed result is not represented.; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	6456	6473	_PyType_CacheInitForSpecialization	_PyType_CacheInitForSpecialization(PyHeapTypeObject *type, PyObject *init, unsigned int tp_version)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
 Objects/typeobject.c	6476	6498	_PyType_CacheGetItemForSpecialization	_PyType_CacheGetItemForSpecialization(PyHeapTypeObject *ht, PyObject *descriptor, uint32_t tp_version)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
 Objects/typeobject.c	6501	6510	_PyType_SetFlags	_PyType_SetFlags(PyTypeObject *self, unsigned long mask, unsigned long flags)	todo		changed-in-3.15:
-Objects/typeobject.c	6513	6528	_PyType_Validate	_PyType_Validate(PyTypeObject *ty, _py_validate_type validate, unsigned int *tp_version)	todo		
+Objects/typeobject.c	6513	6528	_PyType_Validate	_PyType_Validate(PyTypeObject *ty, _py_validate_type validate, unsigned int *tp_version)	modelled	c-wp-Objects-typeobject-c-PyType-Validate-L6513	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	6531	6551	set_flags_recursive	set_flags_recursive(PyTypeObject *self, unsigned long mask, unsigned long flags)	todo		
-Objects/typeobject.c	6554	6576	_PyType_SetFlagsRecursive	_PyType_SetFlagsRecursive(PyTypeObject *self, unsigned long mask, unsigned long flags)	todo		changed-in-3.15:
+Objects/typeobject.c	6554	6576	_PyType_SetFlagsRecursive	_PyType_SetFlagsRecursive(PyTypeObject *self, unsigned long mask, unsigned long flags)	modelled	c-wp-Objects-typeobject-c-PyType-SetFlagsRecursive-L6554	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	6591	6598	_Py_type_getattro_impl	_Py_type_getattro_impl(PyTypeObject *type, PyObject *name, int *suppress_missing_attribute)	modelled	typeobj-type-getattro-exact	
-Objects/typeobject.c	6603	6607	_Py_type_getattro	_Py_type_getattro(PyObject *tp, PyObject *name)	todo		
+Objects/typeobject.c	6603	6607	_Py_type_getattro	_Py_type_getattro(PyObject *tp, PyObject *name)	modelled	c-wp-Objects-typeobject-c-Py-type-getattro-L6603	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	6620	6738	_Py_type_getattro_stackref	_Py_type_getattro_stackref(PyTypeObject *type, PyObject *name, int *suppress_missing_attribute)	modelled	typeobj-type-getattro-exact	
 Objects/typeobject.c	6743	6772	type_update_dict	type_update_dict(PyTypeObject *type, PyDictObject *dict, PyObject *name, PyObject *value, PyObject **old_value)	todo		changed-in-3.15:
-Objects/typeobject.c	6775	6801	update_slot_after_setattr	update_slot_after_setattr(PyTypeObject *type, PyObject *name)	todo		changed-in-3.15: new function
+Objects/typeobject.c	6775	6801	update_slot_after_setattr	update_slot_after_setattr(PyTypeObject *type, PyObject *name)	modelled	c-wp-Objects-typeobject-c-update-slot-after-setattr-L6775	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	6804	6899	type_setattro	type_setattro(PyObject *self, PyObject *name, PyObject *value)	todo		changed-in-3.15:
 Objects/typeobject.c	6903	6913	type_dealloc_common	type_dealloc_common(PyTypeObject *type)	excluded		no-behaviour: deallocation and reference counting
 Objects/typeobject.c	6917	6962	clear_static_tp_subclasses	clear_static_tp_subclasses(PyTypeObject *type, int isbuiltin)	excluded		internal-bootstrap: interpreter start-up and shutdown of static types
@@ -246,11 +246,11 @@ Objects/typeobject.c	7002	7016	_PyTypes_FiniExtTypes	_PyTypes_FiniExtTypes(PyInt
 Objects/typeobject.c	7019	7022	_PyStaticType_FiniBuiltin	_PyStaticType_FiniBuiltin(PyInterpreterState *interp, PyTypeObject *type)	excluded		internal-bootstrap: interpreter start-up and shutdown of static types
 Objects/typeobject.c	7026	7030	_PyTypes_FiniCachedDescriptors	_PyTypes_FiniCachedDescriptors(PyInterpreterState *interp)	todo		changed-in-3.15: new function
 Objects/typeobject.c	7034	7101	type_dealloc	type_dealloc(PyObject *self)	todo		changed-in-3.15: was excluded: no-behaviour: deallocation and reference counting
-Objects/typeobject.c	7111	7115	type___subclasses___impl	type___subclasses___impl(PyTypeObject *self) /*[clinic end generated code: output=eb5eb54485942819 input=5af66132436f9a7b]*/	todo		
-Objects/typeobject.c	7118	7122	type_prepare	type_prepare(PyObject *self, PyObject *const *args, Py_ssize_t nargs, PyObject *kwnames)	todo		
+Objects/typeobject.c	7111	7115	type___subclasses___impl	type___subclasses___impl(PyTypeObject *self) /*[clinic end generated code: output=eb5eb54485942819 input=5af66132436f9a7b]*/	modelled	c-wp-Objects-typeobject-c-type-subclasses-impl-L7111	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	7118	7122	type_prepare	type_prepare(PyObject *self, PyObject *const *args, Py_ssize_t nargs, PyObject *kwnames)	modelled	c-wp-Objects-typeobject-c-type-prepare-L7118	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	7134	7184	merge_class_dict	merge_class_dict(PyObject *dict, PyObject *aclass)	todo		
-Objects/typeobject.c	7197	7208	type___dir___impl	type___dir___impl(PyTypeObject *self) /*[clinic end generated code: output=69d02fe92c0f15fa input=7733befbec645968]*/	todo		
-Objects/typeobject.c	7217	7231	type___sizeof___impl	type___sizeof___impl(PyTypeObject *self) /*[clinic end generated code: output=766f4f16cd3b1854 input=99398f24b9cf45d6]*/	todo		
+Objects/typeobject.c	7197	7208	type___dir___impl	type___dir___impl(PyTypeObject *self) /*[clinic end generated code: output=69d02fe92c0f15fa input=7733befbec645968]*/	modelled	c-wp-Objects-typeobject-c-type-dir-impl-L7197	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	7217	7231	type___sizeof___impl	type___sizeof___impl(PyTypeObject *self) /*[clinic end generated code: output=766f4f16cd3b1854 input=99398f24b9cf45d6]*/	modelled	c-wp-Objects-typeobject-c-type-sizeof-impl-L7217	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	7254	7282	type_traverse	type_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal or clearing, no Python-visible effect beyond collection timing, which the model does not have
 Objects/typeobject.c	7285	7332	type_clear	type_clear(PyObject *self)	todo		todo: calls PyType_Modified (type watchers) before PyDict_Clear of tp_dict (:7322-7326); needs the type-watcher model of type_modified_unlocked, and the GC call path that reaches it.
 Objects/typeobject.c	7335	7339	type_is_gc	type_is_gc(PyObject *tp)	excluded		no-behaviour: GC traversal or clearing, no Python-visible effect beyond collection timing, which the model does not have
@@ -259,13 +259,13 @@ Objects/typeobject.c	7442	7459	object_init	object_init(PyObject *self, PyObject 
 Objects/typeobject.c	7462	7529	object_new	object_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	modelled	typeobj-object-new-exact,typeobj-abstract-names-exact	
 Objects/typeobject.c	7532	7535	object_dealloc	object_dealloc(PyObject *self)	excluded		no-behaviour: deallocation and reference counting
 Objects/typeobject.c	7538	7563	object_repr	object_repr(PyObject *self)	todo		
-Objects/typeobject.c	7566	7574	object_str	object_str(PyObject *self)	todo		
+Objects/typeobject.c	7566	7574	object_str	object_str(PyObject *self)	modelled	c-wp-Objects-typeobject-c-object-str-L7566	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	7577	7618	object_richcompare	object_richcompare(PyObject *self, PyObject *other, int op)	modelled	typeobj-object-richcompare-exact	
 Objects/typeobject.c	7621	7624	_Py_BaseObject_RichCompare	_Py_BaseObject_RichCompare(PyObject* self, PyObject* other, int op)	modelled	typeobj-object-richcompare-exact	
-Objects/typeobject.c	7627	7630	object_get_class	object_get_class(PyObject *self, void *closure)	todo		
+Objects/typeobject.c	7627	7630	object_get_class	object_get_class(PyObject *self, void *closure)	modelled	c-wp-Objects-typeobject-c-object-get-class-L7627	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	7633	7641	compatible_with_tp_base	compatible_with_tp_base(PyTypeObject *child)	todo		changed-in-3.15:
 Objects/typeobject.c	7644	7670	same_slots_added	same_slots_added(PyTypeObject *a, PyTypeObject *b)	modelled	typeobj-same-slots-added-exact	
-Objects/typeobject.c	7673	7681	compatible_flags	compatible_flags(int setclass, PyTypeObject *origto, PyTypeObject *newto, unsigned long flags)	todo		
+Objects/typeobject.c	7673	7681	compatible_flags	compatible_flags(int setclass, PyTypeObject *origto, PyTypeObject *newto, unsigned long flags)	modelled	c-wp-Objects-typeobject-c-compatible-flags-L7673	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	7684	7751	compatible_for_assignment	compatible_for_assignment(PyTypeObject *origto, PyTypeObject *newto, const char *attr, int setclass)	modelled	typeobj-compatible-for-assignment-exact	
 Objects/typeobject.c	7756	7853	object_set_class_world_stopped	object_set_class_world_stopped(PyObject *self, PyTypeObject *newto)	modelled	typeobj-set-class-world-stopped-exact	
 Objects/typeobject.c	7856	7895	object_set_class	object_set_class(PyObject *self, PyObject *value, void *closure)	modelled	typeobj-set-class-exact,typeobj-set-class-checks	
@@ -273,21 +273,21 @@ Objects/typeobject.c	7912	7927	import_copyreg	import_copyreg(void)	todo
 Objects/typeobject.c	7930	7976	_PyType_GetSlotNames	_PyType_GetSlotNames(PyTypeObject *cls)	modelled	typeobj-slot-names-exact	
 Objects/typeobject.c	7979	8101	object_getstate_default	object_getstate_default(PyObject *obj, int required)	todo		review: GetstateSlotsLoopFold states the rounds in order and the first exception ending the loop, which holds on 3.15.2 (a, b with b raising reads [a, b] and raises get-b; a missing b is skipped and d raising ends it), and its fuel bound size - i < fuel is an honest, satisfiable model limit (iterFuel 100000 at the call in getstateTail), but its other hypothesis is that from every world w' a successful round j leaves __slotnames__ at length size, with no assumption on w': a getter that leaves the list alone fails it (any w' holding a list of another length where the attribute is missing), so the fold applies only to getters that raise or rewrite the list to that length, not to the case its docstring names; relativising it (length in w' is size -> length in w'' is size, with the start world's length size) would state that case.
 Objects/typeobject.c	8104	8124	object_getstate	object_getstate(PyObject *obj, int required)	todo		
-Objects/typeobject.c	8127	8130	_PyObject_GetState	_PyObject_GetState(PyObject *obj)	todo		
-Objects/typeobject.c	8139	8143	object___getstate___impl	object___getstate___impl(PyObject *self) /*[clinic end generated code: output=5a2500dcb6217e9e input=692314d8fbe194ee]*/	todo		
+Objects/typeobject.c	8127	8130	_PyObject_GetState	_PyObject_GetState(PyObject *obj)	modelled	c-wp-Objects-typeobject-c-PyObject-GetState-L8127	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	8139	8143	object___getstate___impl	object___getstate___impl(PyObject *self) /*[clinic end generated code: output=5a2500dcb6217e9e input=692314d8fbe194ee]*/	modelled	c-wp-Objects-typeobject-c-object-getstate-impl-L8139	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	8146	8235	_PyObject_GetNewArguments	_PyObject_GetNewArguments(PyObject *obj, PyObject **args, PyObject **kwargs)	modelled	typeobj-get-new-arguments-exact,typeobj-check-newargs-ex-exact	
 Objects/typeobject.c	8238	8275	_PyObject_GetItemsIter	_PyObject_GetItemsIter(PyObject *obj, PyObject **listitems, PyObject **dictitems)	todo		
 Objects/typeobject.c	8278	8372	reduce_newobj	reduce_newobj(PyObject *obj)	todo		
-Objects/typeobject.c	8390	8405	_common_reduce	_common_reduce(PyObject *self, int proto)	todo		
-Objects/typeobject.c	8414	8418	object___reduce___impl	object___reduce___impl(PyObject *self) /*[clinic end generated code: output=d4ca691f891c6e2f input=11562e663947e18b]*/	todo		
+Objects/typeobject.c	8390	8405	_common_reduce	_common_reduce(PyObject *self, int proto)	modelled	c-wp-Objects-typeobject-c-common-reduce-L8390	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	8414	8418	object___reduce___impl	object___reduce___impl(PyObject *self) /*[clinic end generated code: output=d4ca691f891c6e2f input=11562e663947e18b]*/	modelled	c-wp-Objects-typeobject-c-object-reduce-impl-L8414	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	8430	8461	object___reduce_ex___impl	object___reduce_ex___impl(PyObject *self, int protocol) /*[clinic end generated code: output=2e157766f6b50094 input=f326b43fb8a4c5ff]*/	todo		
-Objects/typeobject.c	8464	8467	object_subclasshook	object_subclasshook(PyObject *cls, PyObject *args)	todo		
-Objects/typeobject.c	8478	8481	object_init_subclass	object_init_subclass(PyObject *cls, PyObject *arg)	todo		
+Objects/typeobject.c	8464	8467	object_subclasshook	object_subclasshook(PyObject *cls, PyObject *args)	modelled	c-wp-Objects-typeobject-c-object-subclasshook-L8464	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	8478	8481	object_init_subclass	object_init_subclass(PyObject *cls, PyObject *arg)	modelled	c-wp-Objects-typeobject-c-object-init-subclass-L8478	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	8501	8513	object___format___impl	object___format___impl(PyObject *self, PyObject *format_spec) /*[clinic end generated code: output=34897efb543a974b input=b94d8feb006689ea]*/	modelled	typeobj-object-format-exact	
 Objects/typeobject.c	8522	8537	object___sizeof___impl	object___sizeof___impl(PyObject *self) /*[clinic end generated code: output=73edab332f97d550 input=1200ff3dfe485306]*/	todo		
 Objects/typeobject.c	8549	8591	object___dir___impl	object___dir___impl(PyObject *self) /*[clinic end generated code: output=66dd48ea62f26c90 input=0a89305bec669b10]*/	todo		
 Objects/typeobject.c	8657	8721	type_add_method	type_add_method(PyTypeObject *type, PyMethodDef *meth)	todo		changed-in-3.15:
-Objects/typeobject.c	8724	8727	_PyType_AddMethod	_PyType_AddMethod(PyTypeObject *type, PyMethodDef *meth)	todo		
+Objects/typeobject.c	8724	8727	_PyType_AddMethod	_PyType_AddMethod(PyTypeObject *type, PyMethodDef *meth)	modelled	c-wp-Objects-typeobject-c-PyType-AddMethod-L8724	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	8732	8745	type_add_methods	type_add_methods(PyTypeObject *type)	todo		
 Objects/typeobject.c	8749	8769	type_add_members	type_add_members(PyTypeObject *type)	todo		
 Objects/typeobject.c	8773	8794	type_add_getset	type_add_getset(PyTypeObject *type)	todo		
@@ -296,9 +296,9 @@ Objects/typeobject.c	8865	8875	overrides_hash	overrides_hash(PyTypeObject *type)
 Objects/typeobject.c	8878	9071	inherit_slots	inherit_slots(PyTypeObject *type, PyTypeObject *base)	todo		
 Objects/typeobject.c	9079	9105	type_ready_pre_checks	type_ready_pre_checks(PyTypeObject *type)	todo		
 Objects/typeobject.c	9109	9135	type_ready_set_base	type_ready_set_base(PyTypeObject *type)	todo		
-Objects/typeobject.c	9138	9153	type_ready_set_type	type_ready_set_type(PyTypeObject *type)	todo		
+Objects/typeobject.c	9138	9153	type_ready_set_type	type_ready_set_type(PyTypeObject *type)	modelled	c-wp-Objects-typeobject-c-type-ready-set-type-L9138	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	9156	9181	type_ready_set_bases	type_ready_set_bases(PyTypeObject *type, int initial)	todo		
-Objects/typeobject.c	9185	9197	type_ready_set_dict	type_ready_set_dict(PyTypeObject *type)	todo		
+Objects/typeobject.c	9185	9197	type_ready_set_dict	type_ready_set_dict(PyTypeObject *type)	modelled	c-wp-Objects-typeobject-c-type-ready-set-dict-L9185	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	9203	9234	type_dict_set_doc	type_dict_set_doc(PyTypeObject *type)	todo		
 Objects/typeobject.c	9238	9257	type_ready_fill_dict	type_ready_fill_dict(PyTypeObject *type)	todo		
 Objects/typeobject.c	9260	9299	type_ready_preheader	type_ready_preheader(PyTypeObject *type)	todo		changed-in-3.15:
@@ -323,15 +323,15 @@ Objects/typeobject.c	9842	9870	get_subclasses_key	get_subclasses_key(PyTypeObjec
 Objects/typeobject.c	9873	9893	remove_subclass	remove_subclass(PyTypeObject *base, PyTypeObject *type)	todo		
 Objects/typeobject.c	9896	9909	remove_all_subclasses	remove_all_subclasses(PyTypeObject *type, PyObject *bases)	todo		
 Objects/typeobject.c	9912	9925	check_num_args	check_num_args(PyObject *ob, int n)	todo		
-Objects/typeobject.c	9928	9946	check_pow_args	check_pow_args(PyObject *ob)	todo		
-Objects/typeobject.c	9957	9968	wrap_lenfunc	wrap_lenfunc(PyObject *self, PyObject *args, void *wrapped)	todo		
-Objects/typeobject.c	9971	9982	wrap_inquirypred	wrap_inquirypred(PyObject *self, PyObject *args, void *wrapped)	todo		
+Objects/typeobject.c	9928	9946	check_pow_args	check_pow_args(PyObject *ob)	modelled	c-wp-Objects-typeobject-c-check-pow-args-L9928	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	9957	9968	wrap_lenfunc	wrap_lenfunc(PyObject *self, PyObject *args, void *wrapped)	modelled	c-wp-Objects-typeobject-c-wrap-lenfunc-L9957	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	9971	9982	wrap_inquirypred	wrap_inquirypred(PyObject *self, PyObject *args, void *wrapped)	modelled	c-wp-Objects-typeobject-c-wrap-inquirypred-L9971	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	9985	9994	wrap_binaryfunc	wrap_binaryfunc(PyObject *self, PyObject *args, void *wrapped)	todo		
 Objects/typeobject.c	9997	10006	wrap_binaryfunc_l	wrap_binaryfunc_l(PyObject *self, PyObject *args, void *wrapped)	modelled	typeobj-wrap-binary-exact	
 Objects/typeobject.c	10009	10018	wrap_binaryfunc_r	wrap_binaryfunc_r(PyObject *self, PyObject *args, void *wrapped)	modelled	typeobj-wrap-binary-exact	
 Objects/typeobject.c	10021	10039	wrap_ternaryfunc	wrap_ternaryfunc(PyObject *self, PyObject *args, void *wrapped)	todo		
 Objects/typeobject.c	10042	10060	wrap_ternaryfunc_r	wrap_ternaryfunc_r(PyObject *self, PyObject *args, void *wrapped)	todo		
-Objects/typeobject.c	10063	10070	wrap_unaryfunc	wrap_unaryfunc(PyObject *self, PyObject *args, void *wrapped)	todo		
+Objects/typeobject.c	10063	10070	wrap_unaryfunc	wrap_unaryfunc(PyObject *self, PyObject *args, void *wrapped)	modelled	c-wp-Objects-typeobject-c-wrap-unaryfunc-L10063	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	10073	10086	wrap_indexargfunc	wrap_indexargfunc(PyObject *self, PyObject *args, void *wrapped)	todo		
 Objects/typeobject.c	10089	10108	getindex	getindex(PyObject *self, PyObject *arg)	todo		
 Objects/typeobject.c	10111	10127	wrap_sq_item	wrap_sq_item(PyObject *self, PyObject *args, void *wrapped)	todo		
@@ -341,20 +341,20 @@ Objects/typeobject.c	10170	10184	wrap_objobjproc	wrap_objobjproc(PyObject *self,
 Objects/typeobject.c	10187	10199	wrap_objobjargproc	wrap_objobjargproc(PyObject *self, PyObject *args, void *wrapped)	todo		
 Objects/typeobject.c	10202	10215	wrap_delitem	wrap_delitem(PyObject *self, PyObject *args, void *wrapped)	todo		
 Objects/typeobject.c	10222	10267	hackcheck_unlocked	hackcheck_unlocked(PyObject *self, setattrofunc func, const char *what)	todo		
-Objects/typeobject.c	10270	10281	hackcheck	hackcheck(PyObject *self, setattrofunc func, const char *what)	todo		
+Objects/typeobject.c	10270	10281	hackcheck	hackcheck(PyObject *self, setattrofunc func, const char *what)	modelled	c-wp-Objects-typeobject-c-hackcheck-L10270	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	10284	10298	wrap_setattr	wrap_setattr(PyObject *self, PyObject *args, void *wrapped)	todo		
 Objects/typeobject.c	10301	10316	wrap_delattr	wrap_delattr(PyObject *self, PyObject *args, void *wrapped)	todo		
-Objects/typeobject.c	10319	10330	wrap_hashfunc	wrap_hashfunc(PyObject *self, PyObject *args, void *wrapped)	todo		
-Objects/typeobject.c	10333	10338	wrap_call	wrap_call(PyObject *self, PyObject *args, void *wrapped, PyObject *kwds)	todo		
-Objects/typeobject.c	10341	10350	wrap_del	wrap_del(PyObject *self, PyObject *args, void *wrapped)	todo		
+Objects/typeobject.c	10319	10330	wrap_hashfunc	wrap_hashfunc(PyObject *self, PyObject *args, void *wrapped)	modelled	c-wp-Objects-typeobject-c-wrap-hashfunc-L10319	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	10333	10338	wrap_call	wrap_call(PyObject *self, PyObject *args, void *wrapped, PyObject *kwds)	modelled	c-wp-Objects-typeobject-c-wrap-call-L10333	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/typeobject.c	10341	10350	wrap_del	wrap_del(PyObject *self, PyObject *args, void *wrapped)	modelled	c-wp-Objects-typeobject-c-wrap-del-L10341	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	10353	10362	wrap_richcmpfunc	wrap_richcmpfunc(PyObject *self, PyObject *args, void *wrapped, int op)	todo		
-Objects/typeobject.c	10380	10391	wrap_next	wrap_next(PyObject *self, PyObject *args, void *wrapped)	todo		
+Objects/typeobject.c	10380	10391	wrap_next	wrap_next(PyObject *self, PyObject *args, void *wrapped)	modelled	c-wp-Objects-typeobject-c-wrap-next-L10380	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	10394	10412	wrap_descr_get	wrap_descr_get(PyObject *self, PyObject *args, void *wrapped)	todo		
-Objects/typeobject.c	10415	10427	wrap_descr_set	wrap_descr_set(PyObject *self, PyObject *args, void *wrapped)	todo		
+Objects/typeobject.c	10415	10427	wrap_descr_set	wrap_descr_set(PyObject *self, PyObject *args, void *wrapped)	modelled	c-wp-Objects-typeobject-c-wrap-descr-set-L10415	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	10430	10443	wrap_descr_delete	wrap_descr_delete(PyObject *self, PyObject *args, void *wrapped)	todo		
 Objects/typeobject.c	10446	10465	wrap_buffer	wrap_buffer(PyObject *self, PyObject *args, void *wrapped)	todo		
 Objects/typeobject.c	10468	10500	wrap_releasebuffer	wrap_releasebuffer(PyObject *self, PyObject *args, void *wrapped)	todo		
-Objects/typeobject.c	10503	10510	wrap_init	wrap_init(PyObject *self, PyObject *args, void *wrapped, PyObject *kwds)	todo		
+Objects/typeobject.c	10503	10510	wrap_init	wrap_init(PyObject *self, PyObject *args, void *wrapped, PyObject *kwds)	modelled	c-wp-Objects-typeobject-c-wrap-init-L10503	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	10513	10589	tp_new_wrapper	tp_new_wrapper(PyObject *self, PyObject *const *args, Py_ssize_t nargs, PyObject *kwnames)	todo		changed-in-3.15:
 Objects/typeobject.c	10600	10619	add_tp_new_wrapper	add_tp_new_wrapper(PyTypeObject *type)	todo		
 Objects/typeobject.c	10643	10670	method_is_overloaded	method_is_overloaded(PyObject *left, PyObject *right, PyObject *name)	modelled	typeobj-method-is-overloaded-exact	
@@ -374,11 +374,11 @@ Objects/typeobject.c	11059	11063	_Py_slot_tp_getattro	_Py_slot_tp_getattro(PyObj
 Objects/typeobject.c	11066	11088	call_attribute	call_attribute(PyObject *self, PyObject *attr, PyObject *name)	modelled	typeobj-call-attribute-exact	
 Objects/typeobject.c	11091	11139	_Py_slot_tp_getattr_hook	_Py_slot_tp_getattr_hook(PyObject *self, PyObject *name)	modelled	typeobj-getattr-hook-exact,typeobj-getattr-hook-generic-test	
 Objects/typeobject.c	11142	11160	slot_tp_setattro	slot_tp_setattro(PyObject *self, PyObject *name, PyObject *value)	todo		
-Objects/typeobject.c	11172	11182	slot_tp_richcompare	slot_tp_richcompare(PyObject *self, PyObject *other, int op)	todo		
+Objects/typeobject.c	11172	11182	slot_tp_richcompare	slot_tp_richcompare(PyObject *self, PyObject *other, int op)	modelled	c-wp-Objects-typeobject-c-slot-tp-richcompare-L11172	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	11185	11194	has_dunder_getitem	has_dunder_getitem(PyObject *self)	modelled	typeobj-slot-tp-iter-exact	
 Objects/typeobject.c	11197	11215	slot_tp_iter	slot_tp_iter(PyObject *self)	modelled	typeobj-slot-tp-iter-exact,typeobj-iter-none	
 Objects/typeobject.c	11218	11222	slot_tp_iternext	slot_tp_iternext(PyObject *self)	todo		
-Objects/typeobject.c	11225	11228	_PyType_HasSlotTpIternext	_PyType_HasSlotTpIternext(PyTypeObject *type)	todo		changed-in-3.15: new function
+Objects/typeobject.c	11225	11228	_PyType_HasSlotTpIternext	_PyType_HasSlotTpIternext(PyTypeObject *type)	modelled	c-wp-Objects-typeobject-c-PyType-HasSlotTpIternext-L11225	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	11231	11256	slot_tp_descr_get	slot_tp_descr_get(PyObject *self, PyObject *obj, PyObject *type)	todo		changed-in-3.15:
 Objects/typeobject.c	11259	11277	slot_tp_descr_set	slot_tp_descr_set(PyObject *self, PyObject *target, PyObject *value)	todo		
 Objects/typeobject.c	11280	11294	slot_tp_init	slot_tp_init(PyObject *self, PyObject *args, PyObject *kwds)	modelled	typeobj-slot-tp-init-exact	
@@ -389,9 +389,9 @@ Objects/typeobject.c	11364	11372	bufferwrapper_dealloc	bufferwrapper_dealloc(PyO
 Objects/typeobject.c	11375	11399	bufferwrapper_releasebuf	bufferwrapper_releasebuf(PyObject *self, Py_buffer *view)	todo		
 Objects/typeobject.c	11419	11461	slot_bf_getbuffer	slot_bf_getbuffer(PyObject *self, Py_buffer *buffer, int flags)	todo		changed-in-3.15:
 Objects/typeobject.c	11464	11499	releasebuffer_maybe_call_super_unlocked	releasebuffer_maybe_call_super_unlocked(PyObject *self, Py_buffer *buffer)	todo		
-Objects/typeobject.c	11502	11513	releasebuffer_maybe_call_super	releasebuffer_maybe_call_super(PyObject *self, Py_buffer *buffer)	todo		
+Objects/typeobject.c	11502	11513	releasebuffer_maybe_call_super	releasebuffer_maybe_call_super(PyObject *self, Py_buffer *buffer)	modelled	c-wp-Objects-typeobject-c-releasebuffer-maybe-call-super-L11502	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	11516	11572	releasebuffer_call_python	releasebuffer_call_python(PyObject *self, Py_buffer *buffer)	todo		
-Objects/typeobject.c	11586	11590	slot_bf_releasebuffer	slot_bf_releasebuffer(PyObject *self, Py_buffer *buffer)	todo		
+Objects/typeobject.c	11586	11590	slot_bf_releasebuffer	slot_bf_releasebuffer(PyObject *self, Py_buffer *buffer)	modelled	c-wp-Objects-typeobject-c-slot-bf-releasebuffer-L11586	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	11593	11602	slot_am_generic	slot_am_generic(PyObject *self, PyObject *name)	todo		
 Objects/typeobject.c	11605	11608	slot_am_await	slot_am_await(PyObject *self)	todo		
 Objects/typeobject.c	11611	11614	slot_am_aiter	slot_am_aiter(PyObject *self)	todo		
@@ -408,7 +408,7 @@ Objects/typeobject.c	12290	12357	_PyType_InitSlotDefs	_PyType_InitSlotDefs(PyInt
 Objects/typeobject.c	12361	12375	_PyType_GetSlotWrapperNames	_PyType_GetSlotWrapperNames(void)	todo		
 Objects/typeobject.c	12381	12422	type_new_set_names	type_new_set_names(PyTypeObject *type)	todo		
 Objects/typeobject.c	12427	12450	type_new_init_subclass	type_new_init_subclass(PyTypeObject *type, PyObject *kwds)	todo		
-Objects/typeobject.c	12458	12465	update_subclasses	update_subclasses(PyTypeObject *type, PyObject *attr_name, update_callback callback, void *data)	todo		
+Objects/typeobject.c	12458	12465	update_subclasses	update_subclasses(PyTypeObject *type, PyObject *attr_name, update_callback callback, void *data)	modelled	c-wp-Objects-typeobject-c-update-subclasses-L12458	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typeobject.c	12468	12509	recurse_down_subclasses	recurse_down_subclasses(PyTypeObject *type, PyObject *attr_name, update_callback callback, void *data)	todo		
 Objects/typeobject.c	12512	12529	slot_inherited	slot_inherited(PyTypeObject *type, pytype_slotdef *slotdef, void **slot)	todo		
 Objects/typeobject.c	12562	12607	add_operators	add_operators(PyTypeObject *type)	todo		
