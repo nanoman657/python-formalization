@@ -1,9 +1,9 @@
 file	line	endline	name	signature	status	entry	note
 Objects/unicode_writer.c	66	86	_PyUnicodeWriter_Update	_PyUnicodeWriter_Update(_PyUnicodeWriter *writer)	todo		
-Objects/unicode_writer.c	90	101	_PyUnicodeWriter_Init	_PyUnicodeWriter_Init(_PyUnicodeWriter *writer)	todo		
+Objects/unicode_writer.c	90	101	_PyUnicodeWriter_Init	_PyUnicodeWriter_Init(_PyUnicodeWriter *writer)	modelled	c-wp-Objects-unicode-writer-c-PyUnicodeWriter-Init-L90	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicode_writer.c	105	132	PyUnicodeWriter_Create	PyUnicodeWriter_Create(Py_ssize_t length)	todo		
 Objects/unicode_writer.c	135	142	PyUnicodeWriter_Discard	void PyUnicodeWriter_Discard(PyUnicodeWriter *writer)	excluded		no-behaviour: frees the writer
-Objects/unicode_writer.c	147	156	_PyUnicodeWriter_InitWithBuffer	_PyUnicodeWriter_InitWithBuffer(_PyUnicodeWriter *writer, PyObject *buffer)	todo		changed-in-3.15: new function
+Objects/unicode_writer.c	147	156	_PyUnicodeWriter_InitWithBuffer	_PyUnicodeWriter_InitWithBuffer(_PyUnicodeWriter *writer, PyObject *buffer)	modelled	c-wp-Objects-unicode-writer-c-PyUnicodeWriter-InitWithBuffer-L147	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicode_writer.c	160	235	_PyUnicodeWriter_PrepareInternal	_PyUnicodeWriter_PrepareInternal(_PyUnicodeWriter *writer, Py_ssize_t length, Py_UCS4 maxchar)	todo		changed-in-3.15: new function
 Objects/unicode_writer.c	238	256	_PyUnicodeWriter_PrepareKindInternal	_PyUnicodeWriter_PrepareKindInternal(_PyUnicodeWriter *writer, int kind)	todo		changed-in-3.15: new function
 Objects/unicode_writer.c	260	263	_PyUnicodeWriter_WriteChar	_PyUnicodeWriter_WriteChar(_PyUnicodeWriter *writer, Py_UCS4 ch)	modelled	unicodeobj-writer-paths-agree	applyOp .char

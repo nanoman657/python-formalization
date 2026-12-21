@@ -15,12 +15,12 @@ Modules/_threadmodule.c	271	295	ThreadHandle_decref	ThreadHandle_decref(ThreadHa
 Modules/_threadmodule.c	298	329	_PyThread_AfterFork	_PyThread_AfterFork(struct _pythread_runtime_state *state)	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (_PyThread_AfterFork)
 Modules/_threadmodule.c	344	353	thread_bootstate_free	thread_bootstate_free(struct bootstate *boot, int decref)	excluded		no-behaviour: GC/dealloc/free plumbing (thread_bootstate_free)
 Modules/_threadmodule.c	356	419	thread_run	thread_run(void *boot_raw)	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (thread_run)
-Modules/_threadmodule.c	422	429	force_done	force_done(void *arg)	todo		
+Modules/_threadmodule.c	422	429	force_done	force_done(void *arg)	modelled	c-wp-Modules-threadmodule-c-force-done-L422	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_threadmodule.c	432	500	ThreadHandle_start	ThreadHandle_start(ThreadHandle *self, PyObject *func, PyObject *args, PyObject *kwargs, int daemon)	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (ThreadHandle_start)
 Modules/_threadmodule.c	503	520	join_thread	join_thread(void *arg)	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (join_thread)
-Modules/_threadmodule.c	523	531	check_started	check_started(ThreadHandle *self)	todo		
+Modules/_threadmodule.c	523	531	check_started	check_started(ThreadHandle *self)	modelled	c-wp-Modules-threadmodule-c-check-started-L523	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_threadmodule.c	534	594	ThreadHandle_join	ThreadHandle_join(ThreadHandle *self, PyTime_t timeout_ns)	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (ThreadHandle_join)
-Modules/_threadmodule.c	597	608	set_done	set_done(void *arg)	todo		
+Modules/_threadmodule.c	597	608	set_done	set_done(void *arg)	modelled	c-wp-Modules-threadmodule-c-set-done-L597	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_threadmodule.c	611	623	ThreadHandle_set_done	ThreadHandle_set_done(ThreadHandle *self)	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (ThreadHandle_set_done)
 Modules/_threadmodule.c	635	652	PyThreadHandleObject_new	PyThreadHandleObject_new(PyTypeObject *type)	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (PyThreadHandleObject_new)
 Modules/_threadmodule.c	655	658	PyThreadHandleObject_tp_new	PyThreadHandleObject_tp_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (PyThreadHandleObject_tp_new)

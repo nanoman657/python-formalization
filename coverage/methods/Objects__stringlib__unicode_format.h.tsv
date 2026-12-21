@@ -24,10 +24,10 @@ Objects/stringlib/unicode_format.h	807	859	output_markup	output_markup(SubString
 Objects/stringlib/unicode_format.h	868	903	do_markup	do_markup(SubString *input, PyObject *args, PyObject *kwargs, _PyUnicodeWriter *writer, int recursion_depth, AutoNumber *auto_number)	modelled	unicodeobj-format-str-builtin,unicodeobj-format-str-escape,unicodeobj-format-str-many-fields	
 Objects/stringlib/unicode_format.h	911	934	build_string	build_string(SubString *input, PyObject *args, PyObject *kwargs, int recursion_depth, AutoNumber *auto_number)	modelled	unicodeobj-format-str-builtin,unicodeobj-format-str-nested-spec,unicodeobj-format-str-recursion-limit	
 Objects/stringlib/unicode_format.h	942	956	do_string_format	do_string_format(PyObject *self, PyObject *args, PyObject *kwargs)	modelled	unicodeobj-format-str-builtin	
-Objects/stringlib/unicode_format.h	959	962	do_string_format_map	do_string_format_map(PyObject *self, PyObject *obj)	todo		
+Objects/stringlib/unicode_format.h	959	962	do_string_format_map	do_string_format_map(PyObject *self, PyObject *obj)	modelled	c-wp-Objects-stringlib-unicode-format-h-do-string-format-map-L959	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/stringlib/unicode_format.h	981	986	formatteriter_dealloc	formatteriter_dealloc(PyObject *op)	excluded		no-behaviour: releases a reference when the iterator is freed
 Objects/stringlib/unicode_format.h	997	1060	formatteriter_next	formatteriter_next(PyObject *op)	todo		
-Objects/stringlib/unicode_format.h	1104	1123	formatter_parser	formatter_parser(PyObject *Py_UNUSED(module), PyObject *self)	todo		
+Objects/stringlib/unicode_format.h	1104	1123	formatter_parser	formatter_parser(PyObject *Py_UNUSED(module), PyObject *self)	modelled	c-wp-Objects-stringlib-unicode-format-h-formatter-parser-L1104	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/stringlib/unicode_format.h	1142	1147	fieldnameiter_dealloc	fieldnameiter_dealloc(PyObject *op)	excluded		no-behaviour: releases a reference when the iterator is freed
 Objects/stringlib/unicode_format.h	1156	1194	fieldnameiter_next	fieldnameiter_next(PyObject *op)	todo		changed-in-3.15:
 Objects/stringlib/unicode_format.h	1240	1284	formatter_field_name_split	formatter_field_name_split(PyObject *Py_UNUSED(module), PyObject *self)	todo		changed-in-3.15:

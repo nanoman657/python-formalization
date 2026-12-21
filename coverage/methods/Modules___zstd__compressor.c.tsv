@@ -9,7 +9,7 @@ Modules/_zstd/compressor.c	311	325	_zstd_load_c_dict	_zstd_load_c_dict(ZstdCompr
 Modules/_zstd/compressor.c	344	424	_zstd_ZstdCompressor_new_impl	_zstd_ZstdCompressor_new_impl(PyTypeObject *type, PyObject *level, PyObject *options, PyObject *zstd_dict) /*[clinic end generated code: output=cdef61eafecac3d7 input=bbfeeaa06fd3bd4d]*/	todo		changed-in-3.15:
 Modules/_zstd/compressor.c	427	458	ZstdCompressor_dealloc	ZstdCompressor_dealloc(PyObject *ob)	excluded		no-behaviour: GC/dealloc/free plumbing (ZstdCompressor_dealloc)
 Modules/_zstd/compressor.c	461	532	compress_lock_held	compress_lock_held(ZstdCompressor *self, Py_buffer *data, ZSTD_EndDirective end_directive)	todo		changed-in-3.15:
-Modules/_zstd/compressor.c	536	539	mt_continue_should_break	mt_continue_should_break(ZSTD_inBuffer *in, ZSTD_outBuffer *out)	todo		
+Modules/_zstd/compressor.c	536	539	mt_continue_should_break	mt_continue_should_break(ZSTD_inBuffer *in, ZSTD_outBuffer *out)	modelled	c-wp-Modules-zstd-compressor-c-mt-continue-should-break-L536	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_zstd/compressor.c	543	601	compress_mt_continue_lock_held	compress_mt_continue_lock_held(ZstdCompressor *self, Py_buffer *data)	todo		changed-in-3.15:
 Modules/_zstd/compressor.c	619	662	_zstd_ZstdCompressor_compress_impl	_zstd_ZstdCompressor_compress_impl(ZstdCompressor *self, Py_buffer *data, int mode) /*[clinic end generated code: output=ed7982d1cf7b4f98 input=11726dff64d7b2f9]*/	todo		changed-in-3.15:
 Modules/_zstd/compressor.c	679	712	_zstd_ZstdCompressor_flush_impl	_zstd_ZstdCompressor_flush_impl(ZstdCompressor *self, int mode) /*[clinic end generated code: output=b7cf2c8d64dcf2e3 input=130e0b1eddf0f498]*/	todo		changed-in-3.15:

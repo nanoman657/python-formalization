@@ -1,15 +1,15 @@
 file	line	endline	name	signature	status	entry	note
-Python/intrinsics.c	19	23	no_intrinsic1	no_intrinsic1(PyThreadState* tstate, PyObject *unused)	todo		
+Python/intrinsics.c	19	23	no_intrinsic1	no_intrinsic1(PyThreadState* tstate, PyObject *unused)	modelled	c-wp-Python-intrinsics-c-no-intrinsic1-L19	c-wp (CPython 3.15.2 source-AST mirror)
 Python/intrinsics.c	26	35	print_expr	print_expr(PyThreadState* Py_UNUSED(ignored), PyObject *value)	excluded		no-behaviour: diagnostic/debug dumper (print_expr) in Python/intrinsics.c
 Python/intrinsics.c	38	119	import_all_from	import_all_from(PyThreadState *tstate, PyObject *locals, PyObject *v)	todo		
-Python/intrinsics.c	122	138	import_star	import_star(PyThreadState* tstate, PyObject *from)	todo		
+Python/intrinsics.c	122	138	import_star	import_star(PyThreadState* tstate, PyObject *from)	modelled	c-wp-Python-intrinsics-c-import-star-L122	c-wp (CPython 3.15.2 source-AST mirror)
 Python/intrinsics.c	141	182	stopiteration_error	stopiteration_error(PyThreadState* tstate, PyObject *exc)	modelled	gen-pep479-conversion	
-Python/intrinsics.c	185	188	unary_pos	unary_pos(PyThreadState* unused, PyObject *value)	todo		
-Python/intrinsics.c	191	195	list_to_tuple	list_to_tuple(PyThreadState* unused, PyObject *v)	todo		changed-in-3.15:
-Python/intrinsics.c	198	202	make_typevar	make_typevar(PyThreadState* Py_UNUSED(ignored), PyObject *v)	todo		
-Python/intrinsics.c	228	232	no_intrinsic2	no_intrinsic2(PyThreadState* tstate, PyObject *unused1, PyObject *unused2)	todo		
-Python/intrinsics.c	235	239	prep_reraise_star	prep_reraise_star(PyThreadState* unused, PyObject *orig, PyObject *excs)	todo		
-Python/intrinsics.c	242	247	make_typevar_with_bound	make_typevar_with_bound(PyThreadState* Py_UNUSED(ignored), PyObject *name, PyObject *evaluate_bound)	todo		
-Python/intrinsics.c	250	255	make_typevar_with_constraints	make_typevar_with_constraints(PyThreadState* Py_UNUSED(ignored), PyObject *name, PyObject *evaluate_constraints)	todo		
-Python/intrinsics.c	270	276	_PyCompile_GetUnaryIntrinsicName	_PyCompile_GetUnaryIntrinsicName(int index)	todo		
-Python/intrinsics.c	279	285	_PyCompile_GetBinaryIntrinsicName	_PyCompile_GetBinaryIntrinsicName(int index)	todo		
+Python/intrinsics.c	185	188	unary_pos	unary_pos(PyThreadState* unused, PyObject *value)	modelled	c-wp-Python-intrinsics-c-unary-pos-L185	c-wp (CPython 3.15.2 source-AST mirror)
+Python/intrinsics.c	191	195	list_to_tuple	list_to_tuple(PyThreadState* unused, PyObject *v)	modelled	c-wp-Python-intrinsics-c-list-to-tuple-L191	c-wp (CPython 3.15.2 source-AST mirror)
+Python/intrinsics.c	198	202	make_typevar	make_typevar(PyThreadState* Py_UNUSED(ignored), PyObject *v)	modelled	c-wp-Python-intrinsics-c-make-typevar-L198	c-wp (CPython 3.15.2 source-AST mirror)
+Python/intrinsics.c	228	232	no_intrinsic2	no_intrinsic2(PyThreadState* tstate, PyObject *unused1, PyObject *unused2)	modelled	c-wp-Python-intrinsics-c-no-intrinsic2-L228	c-wp (CPython 3.15.2 source-AST mirror)
+Python/intrinsics.c	235	239	prep_reraise_star	prep_reraise_star(PyThreadState* unused, PyObject *orig, PyObject *excs)	modelled	c-wp-Python-intrinsics-c-prep-reraise-star-L235	c-wp (CPython 3.15.2 source-AST mirror)
+Python/intrinsics.c	242	247	make_typevar_with_bound	make_typevar_with_bound(PyThreadState* Py_UNUSED(ignored), PyObject *name, PyObject *evaluate_bound)	modelled	c-wp-Python-intrinsics-c-make-typevar-with-bound-L242	c-wp (CPython 3.15.2 source-AST mirror)
+Python/intrinsics.c	250	255	make_typevar_with_constraints	make_typevar_with_constraints(PyThreadState* Py_UNUSED(ignored), PyObject *name, PyObject *evaluate_constraints)	modelled	c-wp-Python-intrinsics-c-make-typevar-with-constraints-L250	c-wp (CPython 3.15.2 source-AST mirror)
+Python/intrinsics.c	270	276	_PyCompile_GetUnaryIntrinsicName	_PyCompile_GetUnaryIntrinsicName(int index)	modelled	c-wp-Python-intrinsics-c-PyCompile-GetUnaryIntrinsicName-L270	c-wp (CPython 3.15.2 source-AST mirror)
+Python/intrinsics.c	279	285	_PyCompile_GetBinaryIntrinsicName	_PyCompile_GetBinaryIntrinsicName(int index)	modelled	c-wp-Python-intrinsics-c-PyCompile-GetBinaryIntrinsicName-L279	c-wp (CPython 3.15.2 source-AST mirror)
