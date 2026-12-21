@@ -55,7 +55,7 @@ Python/hamt.c	2450	2459	hamt_baseiter_tp_clear	hamt_baseiter_tp_clear(PyObject *
 Python/hamt.c	2462	2467	hamt_baseiter_tp_dealloc	hamt_baseiter_tp_dealloc(PyObject *it)	excluded		no-behaviour: GC/dealloc/free plumbing (hamt_baseiter_tp_dealloc)
 Python/hamt.c	2470	2475	hamt_baseiter_tp_traverse	hamt_baseiter_tp_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (hamt_baseiter_tp_traverse)
 Python/hamt.c	2478	2498	hamt_baseiter_tp_iternext	hamt_baseiter_tp_iternext(PyObject *op)	todo		
-Python/hamt.c	2501	2509	hamt_baseiter_tp_len	hamt_baseiter_tp_len(PyObject *op)	todo		changed-in-3.15:
+Python/hamt.c	2501	2509	hamt_baseiter_tp_len	hamt_baseiter_tp_len(PyObject *op)	modelled	c-wp-Python-hamt-c-hamt-baseiter-tp-len-L2501	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2516	2530	hamt_baseiter_new	hamt_baseiter_new(PyTypeObject *type, binaryfunc yield, PyHamtObject *o)	todo		changed-in-3.15:
 Python/hamt.c	2555	2558	hamt_iter_yield_items	hamt_iter_yield_items(PyObject *key, PyObject *val)	modelled	c-wp-Python-hamt-c-hamt-iter-yield-items-L2555	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2561	2565	_PyHamt_NewIterItems	_PyHamt_NewIterItems(PyHamtObject *o)	modelled	c-wp-Python-hamt-c-PyHamt-NewIterItems-L2561	c-wp (CPython 3.15.2 source-AST mirror)

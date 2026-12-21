@@ -16,7 +16,7 @@ Objects/descrobject.c	217	230	descr_setcheck	descr_setcheck(PyDescrObject *descr
 Objects/descrobject.c	233	240	member_set	member_set(PyObject *self, PyObject *obj, PyObject *value)	modelled	c-wp-Objects-descrobject-c-member-set-L233	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	243	259	getset_set	getset_set(PyObject *self, PyObject *obj, PyObject *value)	todo		
 Objects/descrobject.c	267	293	method_check_args	method_check_args(PyObject *func, PyObject *const *args, Py_ssize_t nargs, PyObject *kwnames)	todo		
-Objects/descrobject.c	298	304	method_enter_call	method_enter_call(PyThreadState *tstate, PyObject *func)	todo		
+Objects/descrobject.c	298	304	method_enter_call	method_enter_call(PyThreadState *tstate, PyObject *func)	modelled	c-wp-Objects-descrobject-c-method-enter-call-L298	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	308	330	method_vectorcall_VARARGS	method_vectorcall_VARARGS( PyObject *func, PyObject *const *args, size_t nargsf, PyObject *kwnames)	todo		changed-in-3.15:
 Objects/descrobject.c	333	366	method_vectorcall_VARARGS_KEYWORDS	method_vectorcall_VARARGS_KEYWORDS( PyObject *func, PyObject *const *args, size_t nargsf, PyObject *kwnames)	todo		changed-in-3.15:
 Objects/descrobject.c	369	386	method_vectorcall_FASTCALL_KEYWORDS_METHOD	method_vectorcall_FASTCALL_KEYWORDS_METHOD( PyObject *func, PyObject *const *args, size_t nargsf, PyObject *kwnames)	todo		
@@ -27,15 +27,15 @@ Objects/descrobject.c	454	479	method_vectorcall_O	method_vectorcall_O( PyObject 
 Objects/descrobject.c	491	513	classmethoddescr_call	classmethoddescr_call(PyObject *_descr, PyObject *args, PyObject *kwds)	todo		
 Objects/descrobject.c	515	533	wrapperdescr_raw_call	Py_LOCAL_INLINE(PyObject *) wrapperdescr_raw_call(PyWrapperDescrObject *descr, PyObject *self, PyObject *args, PyObject *kwds)	todo		
 Objects/descrobject.c	536	573	wrapperdescr_call	wrapperdescr_call(PyObject *_descr, PyObject *args, PyObject *kwds)	todo		
-Objects/descrobject.c	577	581	method_get_doc	method_get_doc(PyObject *_descr, void *closure)	todo		
+Objects/descrobject.c	577	581	method_get_doc	method_get_doc(PyObject *_descr, void *closure)	modelled	c-wp-Objects-descrobject-c-method-get-doc-L577	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	584	590	method_get_text_signature	method_get_text_signature(PyObject *_descr, void *closure)	todo		
 Objects/descrobject.c	593	618	calculate_qualname	calculate_qualname(PyDescrObject *descr)	todo		
 Objects/descrobject.c	621	627	descr_get_qualname	descr_get_qualname(PyObject *self, void *Py_UNUSED(ignored))	todo		
 Objects/descrobject.c	630	635	descr_reduce	descr_reduce(PyObject *self, PyObject *Py_UNUSED(ignored))	modelled	typeobj-reduce-getattr-descr	
 Objects/descrobject.c	656	663	member_get_doc	member_get_doc(PyObject *_descr, void *closure)	todo		
 Objects/descrobject.c	672	679	getset_get_doc	getset_get_doc(PyObject *self, void *closure)	todo		
-Objects/descrobject.c	688	692	wrapperdescr_get_doc	wrapperdescr_get_doc(PyObject *self, void *closure)	todo		
-Objects/descrobject.c	695	700	wrapperdescr_get_text_signature	wrapperdescr_get_text_signature(PyObject *self, void *closure)	todo		
+Objects/descrobject.c	688	692	wrapperdescr_get_doc	wrapperdescr_get_doc(PyObject *self, void *closure)	modelled	c-wp-Objects-descrobject-c-wrapperdescr-get-doc-L688	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	695	700	wrapperdescr_get_text_signature	wrapperdescr_get_text_signature(PyObject *self, void *closure)	modelled	c-wp-Objects-descrobject-c-wrapperdescr-get-text-signature-L695	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	710	715	descr_traverse	descr_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal or clearing, no Python-visible effect beyond collection timing, which the model does not have
 Objects/descrobject.c	907	924	descr_new	descr_new(PyTypeObject *descrtype, PyTypeObject *type, const char *name)	todo		
 Objects/descrobject.c	927	970	PyDescr_NewMethod	PyDescr_NewMethod(PyTypeObject *type, PyMethodDef *method)	todo		
@@ -70,8 +70,8 @@ Objects/descrobject.c	1344	1367	wrapper_richcompare	wrapper_richcompare(PyObject
 Objects/descrobject.c	1370	1380	wrapper_hash	wrapper_hash(PyObject *self)	modelled	typeobj-wrapper-eq-by-binding	
 Objects/descrobject.c	1383	1390	wrapper_repr	wrapper_repr(PyObject *self)	todo		
 Objects/descrobject.c	1393	1398	wrapper_reduce	wrapper_reduce(PyObject *self, PyObject *Py_UNUSED(ignored))	modelled	typeobj-reduce-getattr-descr	
-Objects/descrobject.c	1411	1416	wrapper_objclass	wrapper_objclass(PyObject *wp, void *Py_UNUSED(ignored))	todo		
-Objects/descrobject.c	1419	1424	wrapper_name	wrapper_name(PyObject *wp, void *Py_UNUSED(ignored))	todo		
+Objects/descrobject.c	1411	1416	wrapper_objclass	wrapper_objclass(PyObject *wp, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-descrobject-c-wrapper-objclass-L1411	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/descrobject.c	1419	1424	wrapper_name	wrapper_name(PyObject *wp, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-descrobject-c-wrapper-name-L1419	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	1427	1431	wrapper_doc	wrapper_doc(PyObject *self, void *Py_UNUSED(ignored))	todo		
 Objects/descrobject.c	1434	1439	wrapper_text_signature	wrapper_text_signature(PyObject *self, void *Py_UNUSED(ignored))	todo		
 Objects/descrobject.c	1442	1446	wrapper_qualname	wrapper_qualname(PyObject *self, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-descrobject-c-wrapper-qualname-L1442	c-wp (CPython 3.15.2 source-AST mirror)

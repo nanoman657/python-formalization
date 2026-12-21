@@ -31,7 +31,7 @@ Python/pystate.c	989	993	_PyInterpreterState_Clear	_PyInterpreterState_Clear(PyT
 Python/pystate.c	1001	1053	PyInterpreterState_Delete	PyInterpreterState_Delete(PyInterpreterState *interp)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (PyInterpreterState_Delete)
 Python/pystate.c	1062	1097	_PyInterpreterState_DeleteExceptMain	_PyInterpreterState_DeleteExceptMain(_PyRuntimeState *runtime)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (_PyInterpreterState_DeleteExceptMain)
 Python/pystate.c	1101	1104	set_main_thread	set_main_thread(PyInterpreterState *interp, PyThreadState *tstate)	modelled	c-wp-Python-pystate-c-set-main-thread-L1101	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pystate.c	1107	1110	get_main_thread	get_main_thread(PyInterpreterState *interp)	todo		
+Python/pystate.c	1107	1110	get_main_thread	get_main_thread(PyInterpreterState *interp)	modelled	c-wp-Python-pystate-c-get-main-thread-L1107	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	1113	1116	_PyErr_SetInterpreterAlreadyRunning	_PyErr_SetInterpreterAlreadyRunning(void)	modelled	c-wp-Python-pystate-c-PyErr-SetInterpreterAlreadyRunning-L1113	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	1119	1135	_PyInterpreterState_SetRunningMain	_PyInterpreterState_SetRunningMain(PyInterpreterState *interp)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (_PyInterpreterState_SetRunningMain)
 Python/pystate.c	1138	1142	_PyInterpreterState_SetNotRunningMain	_PyInterpreterState_SetNotRunningMain(PyInterpreterState *interp)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (_PyInterpreterState_SetNotRunningMain)
@@ -111,7 +111,7 @@ Python/pystate.c	2688	2691	PyThreadState_GetUnchecked	PyThreadState_GetUnchecked
 Python/pystate.c	2695	2700	PyThreadState_Get	PyThreadState_Get(void)	modelled	c-wp-Python-pystate-c-PyThreadState-Get-L2695	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	2703	2713	_PyThreadState_Swap	_PyThreadState_Swap(_PyRuntimeState *runtime, PyThreadState *newts)	modelled	c-wp-Python-pystate-c-PyThreadState-Swap-L2703	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	2716	2719	PyThreadState_Swap	PyThreadState_Swap(PyThreadState *newts)	modelled	c-wp-Python-pystate-c-PyThreadState-Swap-L2716	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pystate.c	2723	2735	_PyThreadState_Bind	_PyThreadState_Bind(PyThreadState *tstate)	todo		changed-in-3.15:
+Python/pystate.c	2723	2735	_PyThreadState_Bind	_PyThreadState_Bind(PyThreadState *tstate)	modelled	c-wp-Python-pystate-c-PyThreadState-Bind-L2723	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	2739	2745	_Py_GetThreadLocal_Addr	_Py_GetThreadLocal_Addr(void)	todo		changed-in-3.15:
 Python/pystate.c	2756	2759	PyInterpreterState_Head	PyInterpreterState_Head(void)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (PyInterpreterState_Head)
 Python/pystate.c	2762	2765	PyInterpreterState_Main	PyInterpreterState_Main(void)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (PyInterpreterState_Main)

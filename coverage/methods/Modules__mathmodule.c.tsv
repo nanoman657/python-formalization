@@ -39,7 +39,7 @@ Modules/mathmodule.c	1763	1791	math_fmod_impl	math_fmod_impl(PyObject *module, d
 Modules/mathmodule.c	1897	1945	vector_norm	vector_norm(Py_ssize_t n, double *vec, double max, int found_nan)	todo		
 Modules/mathmodule.c	1966	2044	math_dist_impl	math_dist_impl(PyObject *module, PyObject *p, PyObject *q) /*[clinic end generated code: output=56bd9538d06bbcfe input=74e85e1b6092e68e]*/	modelled	mathint-hypot-dist,mathint-hypot-dist-args	
 Modules/mathmodule.c	2066	2105	math_hypot_impl	math_hypot_impl(PyObject *module, PyObject * const *args, Py_ssize_t args_length) /*[clinic end generated code: output=c9de404e24370068 input=1bceaf7d4fdcd9c2]*/	modelled	mathint-hypot-dist,mathint-hypot-dist-args	
-Modules/mathmodule.c	2115	2118	long_add_would_overflow	long_add_would_overflow(long a, long b)	todo		
+Modules/mathmodule.c	2115	2118	long_add_would_overflow	long_add_would_overflow(long a, long b)	modelled	c-wp-Modules-mathmodule-c-long-add-would-overflow-L2115	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/mathmodule.c	2138	2347	math_sumprod_impl	math_sumprod_impl(PyObject *module, PyObject *p, PyObject *q) /*[clinic end generated code: output=6722dbfe60664554 input=a2880317828c61d2]*/	todo		
 Modules/mathmodule.c	2367	2432	math_pow_impl	math_pow_impl(PyObject *module, double x, double y) /*[clinic end generated code: output=fff93e65abccd6b0 input=c26f1f6075088bfd]*/	modelled	mathint-pow-twin	
 Modules/mathmodule.c	2448	2452	math_degrees_impl	math_degrees_impl(PyObject *module, double x) /*[clinic end generated code: output=7fea78b294acd12f input=81e016555d6e3660]*/	modelled	c-wp-Modules-mathmodule-c-math-degrees-impl-L2448	c-wp (CPython 3.15.2 source-AST mirror)

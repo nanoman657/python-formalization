@@ -5,7 +5,7 @@ Modules/pyexpat.c	160	167	set_xml_error_attr_location	set_xml_error_attr_locatio
 Modules/pyexpat.c	171	202	set_xml_error	set_xml_error(pyexpat_state *state, enum XML_Error code, unsigned long long lineno, unsigned long long column, const char *errmsg)	todo		changed-in-3.15:
 Modules/pyexpat.c	219	223	set_error	set_error(pyexpat_state *state, xmlparseobject *self, enum XML_Error code)	todo		
 Modules/pyexpat.c	227	231	set_invalid_arg	set_invalid_arg(pyexpat_state *state, xmlparseobject *self, const char *errmsg)	todo		
-Modules/pyexpat.c	237	241	have_handler	have_handler(xmlparseobject *self, int type)	todo		
+Modules/pyexpat.c	237	241	have_handler	have_handler(xmlparseobject *self, int type)	modelled	c-wp-Modules-pyexpat-c-have-handler-L237	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	247	256	conv_string_to_unicode	conv_string_to_unicode(const XML_Char *str)	modelled	c-wp-Modules-pyexpat-c-conv-string-to-unicode-L247	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	259	262	conv_string_to_unicode_void	conv_string_to_unicode_void(void *arg)	modelled	c-wp-Modules-pyexpat-c-conv-string-to-unicode-void-L259	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	265	274	conv_string_len_to_unicode	conv_string_len_to_unicode(const XML_Char *str, int len)	modelled	c-wp-Modules-pyexpat-c-conv-string-len-to-unicode-L265	c-wp (CPython 3.15.2 source-AST mirror)

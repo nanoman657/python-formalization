@@ -13,7 +13,7 @@ Python/instrumentation.c	287	296	get_events	get_events(_Py_GlobalMonitors *m, in
 Python/instrumentation.c	309	318	compute_line_delta	compute_line_delta(PyCodeObject *code, int line)	modelled	c-wp-Python-instrumentation-c-compute-line-delta-L309	c-wp (CPython 3.15.2 source-AST mirror)
 Python/instrumentation.c	321	328	compute_line	compute_line(PyCodeObject *code, int line_delta)	modelled	c-wp-Python-instrumentation-c-compute-line-L321	c-wp (CPython 3.15.2 source-AST mirror)
 Python/instrumentation.c	331	337	_PyInstruction_GetLength	_PyInstruction_GetLength(PyCodeObject *code, int offset)	modelled	c-wp-Python-instrumentation-c-PyInstruction-GetLength-L331	c-wp (CPython 3.15.2 source-AST mirror)
-Python/instrumentation.c	340	343	get_original_opcode_ptr	get_original_opcode_ptr(_PyCoLineInstrumentationData *line_data, int index)	todo		
+Python/instrumentation.c	340	343	get_original_opcode_ptr	get_original_opcode_ptr(_PyCoLineInstrumentationData *line_data, int index)	modelled	c-wp-Python-instrumentation-c-get-original-opcode-ptr-L340	c-wp (CPython 3.15.2 source-AST mirror)
 Python/instrumentation.c	346	349	set_original_opcode	set_original_opcode(_PyCoLineInstrumentationData *line_data, int index, uint8_t opcode)	todo		
 Python/instrumentation.c	352	365	get_line_delta	get_line_delta(_PyCoLineInstrumentationData *line_data, int index)	todo		
 Python/instrumentation.c	368	382	set_line_delta	set_line_delta(_PyCoLineInstrumentationData *line_data, int index, int line_delta)	todo		
@@ -42,7 +42,7 @@ Python/instrumentation.c	934	948	add_per_instruction_tools	add_per_instruction_t
 Python/instrumentation.c	952	973	remove_per_instruction_tools	remove_per_instruction_tools(PyCodeObject * code, int offset, int tools)	todo		
 Python/instrumentation.c	978	1003	call_one_instrument	call_one_instrument( PyInterpreterState *interp, PyThreadState *tstate, PyObject **args, size_t nargsf, int8_t tool, int event)	todo		changed-in-3.15:
 Python/instrumentation.c	1015	1021	most_significant_bit	static inline int most_significant_bit(uint8_t bits) {	modelled	c-wp-Python-instrumentation-c-most-significant-bit-L1015	c-wp (CPython 3.15.2 source-AST mirror)
-Python/instrumentation.c	1024	1036	global_version	global_version(PyInterpreterState *interp)	todo		
+Python/instrumentation.c	1024	1036	global_version	global_version(PyInterpreterState *interp)	modelled	c-wp-Python-instrumentation-c-global-version-L1024	c-wp (CPython 3.15.2 source-AST mirror)
 Python/instrumentation.c	1041	1048	set_version_raw	set_version_raw(uintptr_t *ptr, uint32_t version)	todo		
 Python/instrumentation.c	1051	1070	set_global_version	set_global_version(PyThreadState *tstate, uint32_t version)	todo		
 Python/instrumentation.c	1073	1077	is_version_up_to_date	is_version_up_to_date(PyCodeObject *code, PyInterpreterState *interp)	modelled	c-wp-Python-instrumentation-c-is-version-up-to-date-L1073	c-wp (CPython 3.15.2 source-AST mirror)

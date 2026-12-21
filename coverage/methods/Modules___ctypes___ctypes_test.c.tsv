@@ -14,11 +14,11 @@ Modules/_ctypes/_ctypes_test.c	221	224	_testfunc_array_in_struct3D	_testfunc_arr
 Modules/_ctypes/_ctypes_test.c	227	231	_testfunc_array_in_struct3D_set_defaults	_testfunc_array_in_struct3D_set_defaults(void)	todo		
 Modules/_ctypes/_ctypes_test.c	242	245	_testfunc_array_in_struct3E	_testfunc_array_in_struct3E(Test3E in)	todo		
 Modules/_ctypes/_ctypes_test.c	248	252	_testfunc_array_in_struct3E_set_defaults	_testfunc_array_in_struct3E_set_defaults(void)	todo		
-Modules/_ctypes/_ctypes_test.c	272	280	_testfunc_union_by_value1	_testfunc_union_by_value1(Test4 in) {	todo		
-Modules/_ctypes/_ctypes_test.c	283	291	_testfunc_union_by_value2	_testfunc_union_by_value2(Test5 in) {	todo		
+Modules/_ctypes/_ctypes_test.c	272	280	_testfunc_union_by_value1	_testfunc_union_by_value1(Test4 in) {	modelled	c-wp-Modules-ctypes-ctypes-test-c-testfunc-union-by-value1-L272	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_ctypes/_ctypes_test.c	283	291	_testfunc_union_by_value2	_testfunc_union_by_value2(Test5 in) {	modelled	c-wp-Modules-ctypes-ctypes-test-c-testfunc-union-by-value2-L283	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/_ctypes_test.c	294	299	_testfunc_union_by_reference1	_testfunc_union_by_reference1(Test4 *in) {	modelled	c-wp-Modules-ctypes-ctypes-test-c-testfunc-union-by-reference1-L294	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_ctypes/_ctypes_test.c	302	307	_testfunc_union_by_reference2	_testfunc_union_by_reference2(Test4 *in) {	todo		
-Modules/_ctypes/_ctypes_test.c	310	315	_testfunc_union_by_reference3	_testfunc_union_by_reference3(Test5 *in) {	todo		
+Modules/_ctypes/_ctypes_test.c	302	307	_testfunc_union_by_reference2	_testfunc_union_by_reference2(Test4 *in) {	modelled	c-wp-Modules-ctypes-ctypes-test-c-testfunc-union-by-reference2-L302	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_ctypes/_ctypes_test.c	310	315	_testfunc_union_by_reference3	_testfunc_union_by_reference3(Test5 *in) {	modelled	c-wp-Modules-ctypes-ctypes-test-c-testfunc-union-by-reference3-L310	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/_ctypes_test.c	322	330	_testfunc_bitfield_by_value1	_testfunc_bitfield_by_value1(Test6 in) {	modelled	c-wp-Modules-ctypes-ctypes-test-c-testfunc-bitfield-by-value1-L322	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/_ctypes_test.c	333	338	_testfunc_bitfield_by_reference1	_testfunc_bitfield_by_reference1(Test6 *in) {	modelled	c-wp-Modules-ctypes-ctypes-test-c-testfunc-bitfield-by-reference1-L333	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/_ctypes_test.c	345	350	_testfunc_bitfield_by_reference2	_testfunc_bitfield_by_reference2(Test7 *in) {	modelled	c-wp-Modules-ctypes-ctypes-test-c-testfunc-bitfield-by-reference2-L345	c-wp (CPython 3.15.2 source-AST mirror)

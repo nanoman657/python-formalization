@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Python/symtable.c	93	173	ste_new	ste_new(struct symtable *st, identifier name, _Py_block_ty block, void *key, _Py_SourceLocation loc)	todo		changed-in-3.15:
-Python/symtable.c	176	181	ste_repr	ste_repr(PyObject *op)	todo		
+Python/symtable.c	176	181	ste_repr	ste_repr(PyObject *op)	modelled	c-wp-Python-symtable-c-ste-repr-L176	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	184	198	ste_dealloc	ste_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (ste_dealloc)
 Python/symtable.c	287	375	_dump_symtable	static void _dump_symtable(PySTEntryObject* ste, PyObject* prefix)	todo		
 Python/symtable.c	377	383	dump_symtable	static void dump_symtable(PySTEntryObject* ste)	excluded		no-behaviour: diagnostic/debug dumper (dump_symtable) in Python/symtable.c
@@ -32,13 +32,13 @@ Python/symtable.c	1621	1635	check_name	check_name(struct symtable *st, PyObject 
 Python/symtable.c	1638	1647	check_keywords	check_keywords(struct symtable *st, asdl_keyword_seq *keywords)	todo		
 Python/symtable.c	1650	1662	check_kwd_patterns	check_kwd_patterns(struct symtable *st, pattern_ty p)	todo		
 Python/symtable.c	1665	1678	symtable_add_def_ctx	symtable_add_def_ctx(struct symtable *st, PyObject *name, int flag, _Py_SourceLocation loc, expr_context_ty ctx)	todo		
-Python/symtable.c	1681	1686	symtable_add_def	symtable_add_def(struct symtable *st, PyObject *name, int flag, _Py_SourceLocation loc)	todo		
+Python/symtable.c	1681	1686	symtable_add_def	symtable_add_def(struct symtable *st, PyObject *name, int flag, _Py_SourceLocation loc)	modelled	c-wp-Python-symtable-c-symtable-add-def-L1681	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	1689	1738	symtable_enter_type_param_block	symtable_enter_type_param_block(struct symtable *st, identifier name, void *ast, int has_defaults, int has_kwdefaults, enum _stmt_kind kind, _Py_SourceLocation loc)	todo		changed-in-3.15:
 Python/symtable.c	1818	1837	symtable_record_directive	symtable_record_directive(struct symtable *st, identifier name, _Py_SourceLocation loc)	todo		
 Python/symtable.c	1840	1849	has_kwonlydefaults	has_kwonlydefaults(asdl_arg_seq *kwonlyargs, asdl_expr_seq *kw_defaults)	todo		
 Python/symtable.c	1852	1868	check_import_from	check_import_from(struct symtable *st, stmt_ty s)	todo		
 Python/symtable.c	1871	1900	check_lazy_import_context	check_lazy_import_context(struct symtable *st, stmt_ty s, const char* import_type)	todo		changed-in-3.15: new function
-Python/symtable.c	1903	1907	allows_top_level_await	allows_top_level_await(struct symtable *st)	todo		
+Python/symtable.c	1903	1907	allows_top_level_await	allows_top_level_await(struct symtable *st)	modelled	c-wp-Python-symtable-c-allows-top-level-await-L1903	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	1911	1916	maybe_set_ste_coroutine_for_module	maybe_set_ste_coroutine_for_module(struct symtable *st, stmt_ty s)	todo		
 Python/symtable.c	1919	2390	symtable_visit_stmt	symtable_visit_stmt(struct symtable *st, stmt_ty s)	todo		changed-in-3.15:
 Python/symtable.c	2393	2487	symtable_extend_namedexpr_scope	symtable_extend_namedexpr_scope(struct symtable *st, expr_ty e)	todo		

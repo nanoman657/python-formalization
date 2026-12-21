@@ -12,7 +12,7 @@ Objects/lazyimportobject.c	250	260	lazy_import_repr	lazy_import_repr(PyObject *o
 Objects/lazyimportobject.c	265	273	lazy_import_resolve_result	lazy_import_resolve_result(PyThreadState *tstate, PyObject *obj)	modelled	c-wp-Objects-lazyimportobject-c-lazy-import-resolve-result-L265	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/lazyimportobject.c	278	296	lazy_import_replay_from	lazy_import_replay_from(PyThreadState *tstate, PyObject *mod, PyLazyImportObject *lz)	todo		changed-in-3.15: new function
 Objects/lazyimportobject.c	300	355	lazy_import_add_exception_cause	lazy_import_add_exception_cause(PyThreadState *tstate, PyLazyImportObject *lz)	todo		changed-in-3.15: new function
-Objects/lazyimportobject.c	358	365	_PyLazyImport_IsResolving	_PyLazyImport_IsResolving(PyThreadState *tstate, PyObject *op)	todo		changed-in-3.15: new function
+Objects/lazyimportobject.c	358	365	_PyLazyImport_IsResolving	_PyLazyImport_IsResolving(PyThreadState *tstate, PyObject *op)	modelled	c-wp-Objects-lazyimportobject-c-PyLazyImport-IsResolving-L358	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/lazyimportobject.c	368	562	lazy_import_resolve_impl	lazy_import_resolve_impl(PyThreadState *tstate, PyObject *lazy_import, PyObject **imported_module)	todo		changed-in-3.15: new function
 Objects/lazyimportobject.c	565	568	_PyImport_LoadLazyImportTstate	_PyImport_LoadLazyImportTstate(PyThreadState *tstate, PyObject *lazy_import)	modelled	c-wp-Objects-lazyimportobject-c-PyImport-LoadLazyImportTstate-L565	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/lazyimportobject.c	572	612	_PyLazyImport_LoadChild	_PyLazyImport_LoadChild(PyThreadState *tstate, PyObject *declaration, PyObject *name)	todo		changed-in-3.15: new function

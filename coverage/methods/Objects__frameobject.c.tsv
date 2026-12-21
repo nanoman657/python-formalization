@@ -13,7 +13,7 @@ Objects/frameobject.c	454	459	framelocalsproxy_tp_clear	framelocalsproxy_tp_clea
 Objects/frameobject.c	462	467	framelocalsproxy_visit	framelocalsproxy_visit(PyObject *self, visitproc visit, void *arg)	todo		
 Objects/frameobject.c	470	481	framelocalsproxy_iter	framelocalsproxy_iter(PyObject *self)	modelled	c-wp-Objects-frameobject-c-framelocalsproxy-iter-L470	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/frameobject.c	484	512	framelocalsproxy_richcompare	framelocalsproxy_richcompare(PyObject *lhs, PyObject *rhs, int op)	todo		
-Objects/frameobject.c	515	540	framelocalsproxy_repr	framelocalsproxy_repr(PyObject *self)	todo		
+Objects/frameobject.c	515	540	framelocalsproxy_repr	framelocalsproxy_repr(PyObject *self)	modelled	c-wp-Objects-frameobject-c-framelocalsproxy-repr-L515	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/frameobject.c	543	565	framelocalsproxy_or	framelocalsproxy_or(PyObject *self, PyObject *other)	todo		
 Objects/frameobject.c	568	579	framelocalsproxy_inplace_or	framelocalsproxy_inplace_or(PyObject *self, PyObject *other)	todo		
 Objects/frameobject.c	582	617	framelocalsproxy_values	framelocalsproxy_values(PyObject *self, PyObject *Py_UNUSED(ignored))	todo		
@@ -36,7 +36,7 @@ Objects/frameobject.c	1063	1071	frame_globals_get_impl	frame_globals_get_impl(Py
 Objects/frameobject.c	1082	1090	frame_builtins_get_impl	frame_builtins_get_impl(PyFrameObject *self) /*[clinic end generated code: output=45362faa6d42c702 input=27c696d6ffcad2c7]*/	todo		
 Objects/frameobject.c	1100	1107	frame_code_get_impl	frame_code_get_impl(PyFrameObject *self) /*[clinic end generated code: output=a5ed6207395a8cef input=e127e7098c124816]*/	modelled	c-wp-Objects-frameobject-c-frame-code-get-impl-L1100	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/frameobject.c	1116	1124	frame_back_get_impl	frame_back_get_impl(PyFrameObject *self) /*[clinic end generated code: output=3a84c22a55a63c79 input=9e528570d0e1f44a]*/	modelled	c-wp-Objects-frameobject-c-frame-back-get-impl-L1116	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/frameobject.c	1135	1139	frame_trace_opcodes_get_impl	frame_trace_opcodes_get_impl(PyFrameObject *self) /*[clinic end generated code: output=53ff41d09cc32e87 input=4eb91dc88e04677a]*/	todo		
+Objects/frameobject.c	1135	1139	frame_trace_opcodes_get_impl	frame_trace_opcodes_get_impl(PyFrameObject *self) /*[clinic end generated code: output=53ff41d09cc32e87 input=4eb91dc88e04677a]*/	modelled	c-wp-Objects-frameobject-c-frame-trace-opcodes-get-impl-L1135	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/frameobject.c	1148	1167	frame_trace_opcodes_set_impl	frame_trace_opcodes_set_impl(PyFrameObject *self, PyObject *value) /*[clinic end generated code: output=92619da2bfccd449 input=7e286eea3c0333ff]*/	todo		
 Objects/frameobject.c	1184	1195	compatible_kind	compatible_kind(Kind from, Kind to) {	modelled	bytecode-flineno-stack-swap	
 Objects/frameobject.c	1208	1216	push_value	push_value(int64_t stack, Kind kind)	modelled	bytecode-flineno-stack-swap	

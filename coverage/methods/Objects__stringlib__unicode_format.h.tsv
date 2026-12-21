@@ -29,5 +29,5 @@ Objects/stringlib/unicode_format.h	981	986	formatteriter_dealloc	formatteriter_d
 Objects/stringlib/unicode_format.h	997	1060	formatteriter_next	formatteriter_next(PyObject *op)	todo		
 Objects/stringlib/unicode_format.h	1104	1123	formatter_parser	formatter_parser(PyObject *Py_UNUSED(module), PyObject *self)	modelled	c-wp-Objects-stringlib-unicode-format-h-formatter-parser-L1104	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/stringlib/unicode_format.h	1142	1147	fieldnameiter_dealloc	fieldnameiter_dealloc(PyObject *op)	excluded		no-behaviour: releases a reference when the iterator is freed
-Objects/stringlib/unicode_format.h	1156	1194	fieldnameiter_next	fieldnameiter_next(PyObject *op)	todo		changed-in-3.15:
+Objects/stringlib/unicode_format.h	1156	1194	fieldnameiter_next	fieldnameiter_next(PyObject *op)	modelled	c-wp-Objects-stringlib-unicode-format-h-fieldnameiter-next-L1156	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/stringlib/unicode_format.h	1240	1284	formatter_field_name_split	formatter_field_name_split(PyObject *Py_UNUSED(module), PyObject *self)	todo		changed-in-3.15:

@@ -26,7 +26,7 @@ Python/gc.c	490	501	subtract_refs	subtract_refs(PyGC_Head *containers)	todo
 Python/gc.c	505	564	visit_reachable	visit_reachable(PyObject *op, void *arg)	todo		
 Python/gc.c	579	650	move_unreachable	move_unreachable(PyGC_Head *young, PyGC_Head *unreachable)	todo		
 Python/gc.c	665	676	untrack_tuples	untrack_tuples(PyGC_Head *head)	todo		
-Python/gc.c	680	683	has_legacy_finalizer	has_legacy_finalizer(PyObject *op)	todo		
+Python/gc.c	680	683	has_legacy_finalizer	has_legacy_finalizer(PyObject *op)	modelled	c-wp-Python-gc-c-has-legacy-finalizer-L680	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	691	713	move_legacy_finalizers	move_legacy_finalizers(PyGC_Head *unreachable, PyGC_Head *finalizers)	todo		
 Python/gc.c	716	733	clear_unreachable_mask	clear_unreachable_mask(PyGC_Head *unreachable)	todo		
 Python/gc.c	737	749	visit_move	visit_move(PyObject *op, void *arg)	modelled	c-wp-Python-gc-c-visit-move-L737	c-wp (CPython 3.15.2 source-AST mirror)

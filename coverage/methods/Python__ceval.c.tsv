@@ -69,7 +69,7 @@ Python/ceval.c	2592	2602	_PyEval_SetAsyncGenFinalizer	_PyEval_SetAsyncGenFinaliz
 Python/ceval.c	2605	2609	_PyEval_GetAsyncGenFinalizer	_PyEval_GetAsyncGenFinalizer(void)	modelled	c-wp-Python-ceval-c-PyEval-GetAsyncGenFinalizer-L2605	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2612	2616	_PyEval_GetFrame	_PyEval_GetFrame(void)	modelled	c-wp-Python-ceval-c-PyEval-GetFrame-L2612	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2619	2630	PyEval_GetFrame	PyEval_GetFrame(void)	modelled	c-wp-Python-ceval-c-PyEval-GetFrame-L2619	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ceval.c	2633	2640	_PyEval_GetBuiltins	_PyEval_GetBuiltins(PyThreadState *tstate)	todo		
+Python/ceval.c	2633	2640	_PyEval_GetBuiltins	_PyEval_GetBuiltins(PyThreadState *tstate)	modelled	c-wp-Python-ceval-c-PyEval-GetBuiltins-L2633	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2643	2647	PyEval_GetBuiltins	PyEval_GetBuiltins(void)	modelled	c-wp-Python-ceval-c-PyEval-GetBuiltins-L2643	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2651	2658	_PyEval_GetBuiltin	_PyEval_GetBuiltin(PyObject *name)	todo		
 Python/ceval.c	2661	2708	PyEval_GetLocals	PyEval_GetLocals(void)	todo		

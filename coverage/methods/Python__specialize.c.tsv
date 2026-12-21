@@ -4,7 +4,7 @@ Python/specialize.c	63	123	_PyCode_Quicken	_PyCode_Quicken(_Py_CODEUNIT *instruc
 Python/specialize.c	326	344	set_opcode	set_opcode(_Py_CODEUNIT *instr, uint8_t opcode)	todo		
 Python/specialize.c	347	351	set_counter	set_counter(_Py_BackoffCounter *counter, _Py_BackoffCounter value)	modelled	c-wp-Python-specialize-c-set-counter-L347	c-wp (CPython 3.15.2 source-AST mirror)
 Python/specialize.c	354	360	load_counter	load_counter(_Py_BackoffCounter *counter)	modelled	c-wp-Python-specialize-c-load-counter-L354	c-wp (CPython 3.15.2 source-AST mirror)
-Python/specialize.c	363	374	specialize	specialize(_Py_CODEUNIT *instr, uint8_t specialized_opcode)	todo		
+Python/specialize.c	363	374	specialize	specialize(_Py_CODEUNIT *instr, uint8_t specialized_opcode)	modelled	c-wp-Python-specialize-c-specialize-L363	c-wp (CPython 3.15.2 source-AST mirror)
 Python/specialize.c	377	390	unspecialize	unspecialize(_Py_CODEUNIT *instr)	todo		
 Python/specialize.c	398	407	maybe_enable_deferred_ref_count	maybe_enable_deferred_ref_count(PyObject *op)	todo		changed-in-3.15: new function
 Python/specialize.c	412	446	specialize_module_load_attr_lock_held	specialize_module_load_attr_lock_held(PyDictObject *dict, _Py_CODEUNIT *instr, PyObject *name)	todo		changed-in-3.15:

@@ -12,14 +12,14 @@ Modules/_ctypes/cfield.c	349	352	PyCField_is_anonymous	PyCField_is_anonymous(PyO
 Modules/_ctypes/cfield.c	406	412	PyCField_traverse	PyCField_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (PyCField_traverse)
 Modules/_ctypes/cfield.c	415	421	PyCField_clear	PyCField_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (PyCField_clear)
 Modules/_ctypes/cfield.c	424	431	PyCField_dealloc	PyCField_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (PyCField_dealloc)
-Modules/_ctypes/cfield.c	434	456	PyCField_repr	PyCField_repr(PyObject *self)	todo		
+Modules/_ctypes/cfield.c	434	456	PyCField_repr	PyCField_repr(PyObject *self)	modelled	c-wp-Modules-ctypes-cfield-c-PyCField-repr-L434	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	670	683	v_set	v_set(void *ptr, PyObject *value, Py_ssize_t size)	todo		
 Modules/_ctypes/cfield.c	686	690	v_get	v_get(void *ptr, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-v-get-L686	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	694	707	bool_set	bool_set(void *ptr, PyObject *value, Py_ssize_t size)	todo		
 Modules/_ctypes/cfield.c	710	714	bool_get	bool_get(void *ptr, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-bool-get-L710	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_ctypes/cfield.c	718	728	g_set	g_set(void *ptr, PyObject *value, Py_ssize_t size)	todo		
+Modules/_ctypes/cfield.c	718	728	g_set	g_set(void *ptr, PyObject *value, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-g-set-L718	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	731	737	g_get	g_get(void *ptr, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-g-get-L731	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_ctypes/cfield.c	741	751	d_set	d_set(void *ptr, PyObject *value, Py_ssize_t size)	todo		
+Modules/_ctypes/cfield.c	741	751	d_set	d_set(void *ptr, PyObject *value, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-d-set-L741	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	754	760	d_get	d_get(void *ptr, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-d-get-L754	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	772	783	Zd_set	Zd_set(void *ptr, PyObject *value, Py_ssize_t size)	todo		changed-in-3.15: new function
 Modules/_ctypes/cfield.c	786	793	Zd_get	Zd_get(void *ptr, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-Zd-get-L786	c-wp (CPython 3.15.2 source-AST mirror)
@@ -31,13 +31,13 @@ Modules/_ctypes/cfield.c	859	881	Zf_set_sw	Zf_set_sw(void *ptr, PyObject *value,
 Modules/_ctypes/cfield.c	884	894	Zf_get_sw	Zf_get_sw(void *ptr, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-Zf-get-sw-L884	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	898	909	Zg_set	Zg_set(void *ptr, PyObject *value, Py_ssize_t size)	todo		changed-in-3.15: new function
 Modules/_ctypes/cfield.c	912	919	Zg_get	Zg_get(void *ptr, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-Zg-get-L912	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_ctypes/cfield.c	925	941	d_set_sw	d_set_sw(void *ptr, PyObject *value, Py_ssize_t size)	todo		
+Modules/_ctypes/cfield.c	925	941	d_set_sw	d_set_sw(void *ptr, PyObject *value, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-d-set-sw-L925	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	944	952	d_get_sw	d_get_sw(void *ptr, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-d-get-sw-L944	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_ctypes/cfield.c	956	966	f_set	f_set(void *ptr, PyObject *value, Py_ssize_t size)	todo		
+Modules/_ctypes/cfield.c	956	966	f_set	f_set(void *ptr, PyObject *value, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-f-set-L956	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	969	975	f_get	f_get(void *ptr, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-f-get-L969	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_ctypes/cfield.c	978	994	f_set_sw	f_set_sw(void *ptr, PyObject *value, Py_ssize_t size)	todo		
+Modules/_ctypes/cfield.c	978	994	f_set_sw	f_set_sw(void *ptr, PyObject *value, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-f-set-sw-L978	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	997	1005	f_get_sw	f_get_sw(void *ptr, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-f-get-sw-L997	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_ctypes/cfield.c	1019	1031	O_get	O_get(void *ptr, Py_ssize_t size)	todo		
+Modules/_ctypes/cfield.c	1019	1031	O_get	O_get(void *ptr, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-O-get-L1019	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	1034	1040	O_set	O_set(void *ptr, PyObject *value, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-O-set-L1034	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	1045	1088	c_set	c_set(void *ptr, PyObject *value, Py_ssize_t size)	todo		
 Modules/_ctypes/cfield.c	1092	1096	c_get	c_get(void *ptr, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-c-get-L1092	c-wp (CPython 3.15.2 source-AST mirror)
@@ -53,10 +53,10 @@ Modules/_ctypes/cfield.c	1288	1325	Z_set	Z_set(void *ptr, PyObject *value, Py_ss
 Modules/_ctypes/cfield.c	1328	1337	Z_get	Z_get(void *ptr, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-Z-get-L1328	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	1343	1383	X_set	X_set(void *ptr, PyObject *value, Py_ssize_t size)	todo		
 Modules/_ctypes/cfield.c	1387	1399	X_get	X_get(void *ptr, Py_ssize_t size)	todo		
-Modules/_ctypes/cfield.c	1404	1433	P_set	P_set(void *ptr, PyObject *value, Py_ssize_t size)	todo		
+Modules/_ctypes/cfield.c	1404	1433	P_set	P_set(void *ptr, PyObject *value, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-P-set-L1404	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	1436	1443	P_get	P_get(void *ptr, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-P-get-L1436	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	1514	1541	_ctypes_fixint_fielddesc	_ctypes_fixint_fielddesc(Py_ssize_t nbytes, bool is_signed)	todo		
 Modules/_ctypes/cfield.c	1564	1756	_ctypes_init_fielddesc	_ctypes_init_fielddesc(void)	todo		changed-in-3.15:
 Modules/_ctypes/cfield.c	1761	1763	_ctypes_get_simple_type_chars	_ctypes_get_simple_type_chars(void) {	modelled	c-wp-Modules-ctypes-cfield-c-ctypes-get-simple-type-chars-L1761	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_ctypes/cfield.c	1766	1773	_ctypes_get_complex_type_formats	_ctypes_get_complex_type_formats(void) {	todo		changed-in-3.15: new function
+Modules/_ctypes/cfield.c	1766	1773	_ctypes_get_complex_type_formats	_ctypes_get_complex_type_formats(void) {	modelled	c-wp-Modules-ctypes-cfield-c-ctypes-get-complex-type-formats-L1766	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	1776	1835	_ctypes_get_fielddesc	_ctypes_get_fielddesc(const char *fmt)	todo		changed-in-3.15:

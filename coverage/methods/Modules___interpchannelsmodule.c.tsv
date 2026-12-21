@@ -4,7 +4,7 @@ Modules/_interpchannelsmodule.c	141	146	_get_current_interp	_get_current_interp(
 Modules/_interpchannelsmodule.c	149	162	_get_current_module	_get_current_module(void)	modelled	c-wp-Modules-interpchannelsmodule-c-get-current-module-L149	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	165	171	get_module_from_owned_type	get_module_from_owned_type(PyTypeObject *cls)	modelled	c-wp-Modules-interpchannelsmodule-c-get-module-from-owned-type-L165	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	176	182	get_module_from_type	get_module_from_type(PyTypeObject *cls)	modelled	c-wp-Modules-interpchannelsmodule-c-get-module-from-type-L176	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_interpchannelsmodule.c	185	198	add_new_exception	add_new_exception(PyObject *mod, const char *name, PyObject *base)	todo		
+Modules/_interpchannelsmodule.c	185	198	add_new_exception	add_new_exception(PyObject *mod, const char *name, PyObject *base)	modelled	c-wp-Modules-interpchannelsmodule-c-add-new-exception-L185	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	204	221	wait_for_lock	wait_for_lock(PyThread_type_lock mutex, PY_TIMEOUT_T timeout)	todo		
 Modules/_interpchannelsmodule.c	224	237	ensure_highlevel_module_loaded	ensure_highlevel_module_loaded(void)	todo		
 Modules/_interpchannelsmodule.c	260	266	get_module_state	get_module_state(PyObject *mod)	modelled	c-wp-Modules-interpchannelsmodule-c-get-module-state-L260	c-wp (CPython 3.15.2 source-AST mirror)

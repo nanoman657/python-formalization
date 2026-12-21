@@ -2,13 +2,13 @@ file	line	endline	name	signature	status	entry	note
 Python/flowgraph.c	101	105	is_block_push	is_block_push(cfg_instr *i)	modelled	c-wp-Python-flowgraph-c-is-block-push-L101	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	108	111	is_jump	is_jump(cfg_instr *i)	modelled	c-wp-Python-flowgraph-c-is-jump-L108	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	144	158	basicblock_next_instr	basicblock_next_instr(basicblock *b)	todo		
-Python/flowgraph.c	161	168	basicblock_last_instr	basicblock_last_instr(const basicblock *b) {	todo		
+Python/flowgraph.c	161	168	basicblock_last_instr	basicblock_last_instr(const basicblock *b) {	modelled	c-wp-Python-flowgraph-c-basicblock-last-instr-L161	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	175	187	cfg_builder_new_block	cfg_builder_new_block(cfg_builder *g)	modelled	c-wp-Python-flowgraph-c-cfg-builder-new-block-L175	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	190	211	basicblock_addop	basicblock_addop(basicblock *b, int opcode, int oparg, location loc, basicblock *except)	todo		changed-in-3.15:
 Python/flowgraph.c	214	228	basicblock_add_jump	basicblock_add_jump(basicblock *b, int opcode, basicblock *target, location loc, basicblock *except)	todo		changed-in-3.15:
 Python/flowgraph.c	231	241	basicblock_append_instructions	basicblock_append_instructions(basicblock *to, basicblock *from)	todo		
 Python/flowgraph.c	244	249	basicblock_nofallthrough	basicblock_nofallthrough(const basicblock *b) {	todo		
-Python/flowgraph.c	255	269	copy_basicblock	copy_basicblock(cfg_builder *g, basicblock *block)	todo		
+Python/flowgraph.c	255	269	copy_basicblock	copy_basicblock(cfg_builder *g, basicblock *block)	modelled	c-wp-Python-flowgraph-c-copy-basicblock-L255	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	272	279	basicblock_insert_instruction	basicblock_insert_instruction(basicblock *block, int pos, cfg_instr *instr) {	todo		
 Python/flowgraph.c	284	299	dump_instr	dump_instr(cfg_instr *i)	excluded		no-behaviour: diagnostic/debug dumper (dump_instr) in Python/flowgraph.c
 Python/flowgraph.c	302	305	basicblock_returns	basicblock_returns(const basicblock *b) {	todo		
@@ -36,8 +36,8 @@ Python/flowgraph.c	636	645	get_max_label	get_max_label(basicblock *entryblock)	t
 Python/flowgraph.c	649	679	translate_jump_labels_to_targets	translate_jump_labels_to_targets(basicblock *entryblock)	todo		
 Python/flowgraph.c	682	697	mark_except_handlers	mark_except_handlers(basicblock *entryblock) {	todo		
 Python/flowgraph.c	707	717	push_except_block	push_except_block(struct _PyCfgExceptStack *stack, cfg_instr *setup) {	todo		
-Python/flowgraph.c	720	723	pop_except_block	pop_except_block(struct _PyCfgExceptStack *stack) {	todo		
-Python/flowgraph.c	726	728	except_stack_top	except_stack_top(struct _PyCfgExceptStack *stack) {	todo		
+Python/flowgraph.c	720	723	pop_except_block	pop_except_block(struct _PyCfgExceptStack *stack) {	modelled	c-wp-Python-flowgraph-c-pop-except-block-L720	c-wp (CPython 3.15.2 source-AST mirror)
+Python/flowgraph.c	726	728	except_stack_top	except_stack_top(struct _PyCfgExceptStack *stack) {	modelled	c-wp-Python-flowgraph-c-except-stack-top-L726	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	731	740	make_except_stack	make_except_stack(void) {	todo		
 Python/flowgraph.c	743	751	copy_except_stack	copy_except_stack(struct _PyCfgExceptStack *stack) {	modelled	c-wp-Python-flowgraph-c-copy-except-stack-L743	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	754	765	make_cfg_traversal_stack	make_cfg_traversal_stack(basicblock *entryblock) {	todo		
@@ -86,7 +86,7 @@ Python/flowgraph.c	2703	2732	insert_superinstructions	insert_superinstructions(c
 Python/flowgraph.c	2752	2767	ref_stack_push	ref_stack_push(ref_stack *stack, ref r)	todo		
 Python/flowgraph.c	2770	2776	ref_stack_pop	ref_stack_pop(ref_stack *stack)	todo		
 Python/flowgraph.c	2779	2786	ref_stack_swap_top	ref_stack_swap_top(ref_stack *stack, Py_ssize_t off)	todo		
-Python/flowgraph.c	2789	2793	ref_stack_at	ref_stack_at(ref_stack *stack, Py_ssize_t idx)	todo		
+Python/flowgraph.c	2789	2793	ref_stack_at	ref_stack_at(ref_stack *stack, Py_ssize_t idx)	modelled	c-wp-Python-flowgraph-c-ref-stack-at-L2789	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	2796	2799	ref_stack_clear	ref_stack_clear(ref_stack *stack)	modelled	c-wp-Python-flowgraph-c-ref-stack-clear-L2796	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	2802	2810	ref_stack_fini	ref_stack_fini(ref_stack *stack)	todo		
 Python/flowgraph.c	2822	2831	kill_local	kill_local(uint8_t *instr_flags, ref_stack *refs, int local)	todo		

@@ -30,16 +30,16 @@ Objects/codeobject.c	1056	1064	_PyLineTable_InitAddressRange	_PyLineTable_InitAd
 Objects/codeobject.c	1067	1074	_PyCode_InitAddressRange	_PyCode_InitAddressRange(PyCodeObject* co, PyCodeAddressRange *bounds)	todo		
 Objects/codeobject.c	1079	1092	_PyCode_CheckLineNumber	_PyCode_CheckLineNumber(int lasti, PyCodeAddressRange *bounds)	todo		
 Objects/codeobject.c	1095	1098	is_no_line_marker	is_no_line_marker(uint8_t b)	modelled	c-wp-Objects-codeobject-c-is-no-line-marker-L1095	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/codeobject.c	1108	1112	next_code_delta	next_code_delta(PyCodeAddressRange *bounds)	todo		
+Objects/codeobject.c	1108	1112	next_code_delta	next_code_delta(PyCodeAddressRange *bounds)	modelled	c-wp-Objects-codeobject-c-next-code-delta-L1108	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/codeobject.c	1115	1127	previous_code_delta	previous_code_delta(PyCodeAddressRange *bounds)	todo		
-Objects/codeobject.c	1130	1133	read_byte	read_byte(PyCodeAddressRange *bounds)	todo		
+Objects/codeobject.c	1130	1133	read_byte	read_byte(PyCodeAddressRange *bounds)	modelled	c-wp-Objects-codeobject-c-read-byte-L1130	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/codeobject.c	1136	1147	read_varint	read_varint(PyCodeAddressRange *bounds)	todo		
 Objects/codeobject.c	1150	1159	read_signed_varint	read_signed_varint(PyCodeAddressRange *bounds)	modelled	c-wp-Objects-codeobject-c-read-signed-varint-L1150	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/codeobject.c	1162	1179	retreat	retreat(PyCodeAddressRange *bounds)	todo		
 Objects/codeobject.c	1182	1199	advance	advance(PyCodeAddressRange *bounds)	todo		
 Objects/codeobject.c	1202	1254	advance_with_locations	advance_with_locations(PyCodeAddressRange *bounds, int *endline, int *column, int *endcolumn)	todo		
 Objects/codeobject.c	1256	1273	PyCode_Addr2Location	PyCode_Addr2Location(PyCodeObject *co, int addrq, int *start_line, int *start_column, int *end_line, int *end_column)	modelled	c-wp-Objects-codeobject-c-PyCode-Addr2Location-L1256	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/codeobject.c	1277	1279	at_end	at_end(PyCodeAddressRange *bounds) {	todo		
+Objects/codeobject.c	1277	1279	at_end	at_end(PyCodeAddressRange *bounds) {	modelled	c-wp-Objects-codeobject-c-at-end-L1277	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/codeobject.c	1282	1290	_PyLineTable_PreviousAddressRange	_PyLineTable_PreviousAddressRange(PyCodeAddressRange *range)	modelled	c-wp-Objects-codeobject-c-PyLineTable-PreviousAddressRange-L1282	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/codeobject.c	1293	1301	_PyLineTable_NextAddressRange	_PyLineTable_NextAddressRange(PyCodeAddressRange *range)	modelled	c-wp-Objects-codeobject-c-PyLineTable-NextAddressRange-L1293	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/codeobject.c	1312	1317	lineiter_dealloc	lineiter_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (lineiter_dealloc)

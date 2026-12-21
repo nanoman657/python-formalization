@@ -6,7 +6,7 @@ Python/sysmodule.c	137	146	PySys_GetOptionalAttrString	PySys_GetOptionalAttrStri
 Python/sysmodule.c	149	167	PySys_GetObject	PySys_GetObject(const char *name)	todo		
 Python/sysmodule.c	170	189	sys_set_object	sys_set_object(PyInterpreterState *interp, PyObject *key, PyObject *v)	todo		
 Python/sysmodule.c	192	196	_PySys_SetAttr	_PySys_SetAttr(PyObject *key, PyObject *v)	modelled	c-wp-Python-sysmodule-c-PySys-SetAttr-L192	c-wp (CPython 3.15.2 source-AST mirror)
-Python/sysmodule.c	199	206	sys_set_object_str	sys_set_object_str(PyInterpreterState *interp, const char *name, PyObject *v)	todo		
+Python/sysmodule.c	199	206	sys_set_object_str	sys_set_object_str(PyInterpreterState *interp, const char *name, PyObject *v)	modelled	c-wp-Python-sysmodule-c-sys-set-object-str-L199	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	209	213	PySys_SetObject	PySys_SetObject(const char *name, PyObject *v)	modelled	c-wp-Python-sysmodule-c-PySys-SetObject-L209	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	216	227	_PySys_ClearAttrString	_PySys_ClearAttrString(PyInterpreterState *interp, const char *name, int verbose)	modelled	c-wp-Python-sysmodule-c-PySys-ClearAttrString-L216	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	231	241	should_audit	should_audit(PyInterpreterState *interp)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (should_audit)
