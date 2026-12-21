@@ -324,6 +324,8 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
         oexpr = _unwrap_ptr(bexpr)
         if oexpr is not None:
             return f"({st1}.fields {oexpr} {lean_str(fld)})", st1
+        if len(bexpr) > 400 or len(st1) > 1200:
+            return None
         return f"(match {bexpr} with | CVal.ptr o => {st1}.fields o {lean_str(fld)} | v => CVal.opaque {lean_str('field:' + fld)} [v])", st1
     if k == "index":
         b = _eval_sym_expr(e["base"], sym, ptrs, ints)
@@ -336,6 +338,8 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
         kexpr = _unwrap_int(iexpr)
         if oexpr is not None and kexpr is not None:
             return f"({st2}.arr {oexpr} {kexpr})", st2
+        if len(bexpr) > 400 or len(iexpr) > 400 or len(st2) > 1200:
+            return None
         return f"(match {bexpr}, {iexpr} with | CVal.ptr o, CVal.int i => {st2}.arr o i | bv, iv => CVal.opaque \"index\" [bv, iv])", st2
     if k == "unop":
         op = e.get("op")
@@ -355,12 +359,16 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
         r = _eval_sym_expr(e["r"], SymState(l[1], sym.locals, [], {}, None, None, []), ptrs, ints)
         if not r:
             return None
+        if len(l[0]) > 600 or len(r[0]) > 600 or len(r[1]) > 1400:
+            return None
         return f"(evalBinOp .{op} {l[0]} {r[0]})", r[1]
     if k == "ite":
         c = _eval_sym_expr(e["c"], sym, ptrs, ints)
         t = _eval_sym_expr(e["t"], sym, ptrs, ints)
         el = _eval_sym_expr(e["e"], sym, ptrs, ints)
         if not (c and t and el):
+            return None
+        if len(c[0]) > 400 or len(t[0]) > 400 or len(el[0]) > 400 or len(c[1]) > 1400:
             return None
         return f"(if ({c[0]}).truthy then {t[0]} else {el[0]})", c[1]
     if k == "call":
@@ -374,6 +382,8 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
                 return None
             ev_args.append(ev[0])
             st_cur = ev[1]
+            if len(st_cur) > 1400:
+                return None
         # Known zero-cost macro stubs
         if fn in NOOP_CALLS:
             return (".int 0" if fn == "__cwp_Py_VISIT" else ".void"), st_cur
@@ -406,6 +416,8 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
             return ".null", f"({st_cur}.setExc (some \"MemoryError\"))"
         # Generic callee: keep symbolic `defaultCEnv` call
         arg_list = ", ".join(ev_args)
+        if len(arg_list) > 600 or len(st_cur) > 1200:
+            return None
         val_expr = f"(defaultCEnv {lean_str(fn)} [{arg_list}] {st_cur}).1"
         new_st = f"(defaultCEnv {lean_str(fn)} [{arg_list}] {st_cur}).2"
         return val_expr, new_st
@@ -490,6 +502,8 @@ def _run_straight_line(stmts: List[Dict[str, Any]], sym: SymState, ptrs: Set[str
                 cur.fields_mut.append((oexpr, fld, vv[0]))
                 cur.st = f"({vv[1]}.setField {oexpr} {lean_str(fld)} {vv[0]})"
             else:
+                if len(bexpr) > 400 or len(vv[0]) > 400 or len(vv[1]) > 1200:
+                    return None
                 cur.dirty = True
                 cur.st = f"(match {bexpr} with | CVal.ptr o => {vv[1]}.setField o {lean_str(fld)} {vv[0]} | _ => {vv[1]})"
         elif k == "assignIndex":
@@ -504,6 +518,8 @@ def _run_straight_line(stmts: List[Dict[str, Any]], sym: SymState, ptrs: Set[str
             if oexpr is not None and kexpr is not None:
                 cur.st = f"({vv[1]}.setArr {oexpr} {kexpr} {vv[0]})"
             else:
+                if len(bexpr) > 400 or len(iexpr) > 400 or len(vv[0]) > 400 or len(vv[1]) > 1200:
+                    return None
                 cur.dirty = True
                 cur.st = f"(match {bexpr}, {iexpr} with | CVal.ptr o, CVal.int i => {vv[1]}.setArr o i {vv[0]} | _, _ => {vv[1]})"
         elif k == "ret":
@@ -513,6 +529,8 @@ def _run_straight_line(stmts: List[Dict[str, Any]], sym: SymState, ptrs: Set[str
             cur.ret = ev[0]
             cur.st = ev[1]
         else:
+            return None
+        if len(cur.st) > 1600:
             return None
     return cur
 

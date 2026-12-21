@@ -90,7 +90,7 @@ Objects/listobject.c	2788	2792	safe_object_compare	safe_object_compare(PyObject 
 Objects/listobject.c	2799	2832	unsafe_object_compare	unsafe_object_compare(PyObject *v, PyObject *w, MergeState *ms)	modelled	listsort-long-compare,listsort-object-compare	
 Objects/listobject.c	2836	2856	unsafe_latin_compare	unsafe_latin_compare(PyObject *v, PyObject *w, MergeState *ms)	modelled	bytesobj-sort-compare-agree	
 Objects/listobject.c	2860	2881	unsafe_long_compare	unsafe_long_compare(PyObject *v, PyObject *w, MergeState *ms)	modelled	listsort-long-compare	
-Objects/listobject.c	2885	2896	unsafe_float_compare	unsafe_float_compare(PyObject *v, PyObject *w, MergeState *ms)	todo		withdrawn: the only statement compared one abstract order with itself
+Objects/listobject.c	2885	2896	unsafe_float_compare	unsafe_float_compare(PyObject *v, PyObject *w, MergeState *ms)	modelled	c-wp-Objects-listobject-c-unsafe-float-compare-L2885	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/listobject.c	2905	2938	unsafe_tuple_compare	unsafe_tuple_compare(PyObject *v, PyObject *w, MergeState *ms)	modelled	bytesobj-sort-compare-agree	
 Objects/listobject.c	2965	3227	list_sort_impl	list_sort_impl(PyListObject *self, PyObject *keyfunc, int reverse) /*[clinic end generated code: output=57b9f9c5e23fbe42 input=c145526281e1fb9f]*/	modelled	listsort-fail-steps,listsort-fails,listsort-fallible-agree,listsort-int-sorted-stable,listsort-key,listsort-perm-any-compare,listsort-perm-on-error,listsort-presort-select,listsort-reverse-stable,listsort-sort-modified,listsort-sort-push-assert,listsort-stable-sort,listsort-stack-bound	
 Objects/listobject.c	3232	3245	PyList_Sort	PyList_Sort(PyObject *v)	modelled	bytesobj-sort-compare-agree,listsort-fails	
@@ -115,7 +115,7 @@ Objects/listobject.c	3706	3709	_PyList_SliceSubscript	_PyList_SliceSubscript(PyO
 Objects/listobject.c	3712	3733	list_subscript	list_subscript(PyObject* _self, PyObject* item)	modelled	bytesobj-list-subscript-dispatch,sequences-subscript-agree	
 Objects/listobject.c	3736	3750	adjust_slice_indexes	adjust_slice_indexes(PyListObject *lst, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t step)	modelled	sequences-list-slice-assign	
 Objects/listobject.c	3753	3916	list_ass_subscript_lock_held	list_ass_subscript_lock_held(PyObject *_self, PyObject *item, PyObject *value)	modelled	bytesobj-list-ass-slice-errors,bytesobj-list-ass-slice-iter,bytesobj-list-ass-subscript-arms,bytesobj-list-del-slice,sequences-insert-is-slice-assign,sequences-insert-is-slice-assign-ssize,sequences-list-slice-assign	
-Objects/listobject.c	3919	3934	list_ass_subscript	list_ass_subscript(PyObject *self, PyObject *item, PyObject *value)	todo		
+Objects/listobject.c	3919	3934	list_ass_subscript	list_ass_subscript(PyObject *self, PyObject *item, PyObject *value)	modelled	c-wp-Objects-listobject-c-list-ass-subscript-L3919	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/listobject.c	3937	3941	list_iteritem	list_iteritem(PyObject *obj, Py_ssize_t index)	modelled	bytesobj-iteritem-agrees	
 Objects/listobject.c	4052	4069	list_iter	list_iter(PyObject *seq)	modelled	bytesobj-list-iter-safe,bytesobj-list-iter-yields	
 Objects/listobject.c	4072	4079	listiter_dealloc	listiter_dealloc(PyObject *self)	excluded		no-behaviour: drops the iterator's single reference and frees it; there is no order to observe, and object lifetime is outside the model

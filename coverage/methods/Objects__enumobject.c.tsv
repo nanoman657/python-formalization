@@ -7,12 +7,12 @@ Objects/enumobject.c	167	174	enum_traverse	enum_traverse(PyObject *op, visitproc
 Objects/enumobject.c	179	197	increment_longindex_lock_held	increment_longindex_lock_held(enumobject *en)	modelled	bytecode-enum-counts	
 Objects/enumobject.c	200	230	enum_next_long	enum_next_long(enumobject *en, PyObject* next_item)	modelled	bytecode-enum-counts	
 Objects/enumobject.c	233	272	enum_next	enum_next(PyObject *op)	modelled	bytecode-enum-counts	
-Objects/enumobject.c	275	289	enum_reduce	enum_reduce(PyObject *op, PyObject *Py_UNUSED(ignored))	todo		
+Objects/enumobject.c	275	289	enum_reduce	enum_reduce(PyObject *op, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Objects-enumobject-c-enum-reduce-L275	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/enumobject.c	366	407	reversed_new_impl	reversed_new_impl(PyTypeObject *type, PyObject *seq) /*[clinic end generated code: output=f7854cc1df26f570 input=4781869729e3ba50]*/	todo		
 Objects/enumobject.c	410	423	reversed_vectorcall	reversed_vectorcall(PyObject *type, PyObject * const*args, size_t nargsf, PyObject *kwnames)	todo		
 Objects/enumobject.c	426	432	reversed_dealloc	reversed_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (reversed_dealloc)
 Objects/enumobject.c	435	440	reversed_traverse	reversed_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (reversed_traverse)
 Objects/enumobject.c	443	464	reversed_next	reversed_next(PyObject *op)	todo		
 Objects/enumobject.c	467	481	reversed_len	reversed_len(PyObject *op, PyObject *Py_UNUSED(ignored))	todo		
-Objects/enumobject.c	486	496	reversed_reduce	reversed_reduce(PyObject *op, PyObject *Py_UNUSED(ignored))	todo		
+Objects/enumobject.c	486	496	reversed_reduce	reversed_reduce(PyObject *op, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Objects-enumobject-c-reversed-reduce-L486	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/enumobject.c	499	520	reversed_setstate	reversed_setstate(PyObject *op, PyObject *state)	todo		

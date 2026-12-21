@@ -5,7 +5,7 @@ Objects/iterobject.c	45	50	iter_traverse	iter_traverse(PyObject *op, visitproc v
 Objects/iterobject.c	53	83	iter_iternext	iter_iternext(PyObject *iterator)	modelled	typeobj-seqiter-sticky	
 Objects/iterobject.c	86	105	iter_len	iter_len(PyObject *op, PyObject *Py_UNUSED(ignored))	todo		
 Objects/iterobject.c	110	123	iter_reduce	iter_reduce(PyObject *op, PyObject *Py_UNUSED(ignored))	todo		
-Objects/iterobject.c	128	140	iter_setstate	iter_setstate(PyObject *op, PyObject *state)	todo		
+Objects/iterobject.c	128	140	iter_setstate	iter_setstate(PyObject *op, PyObject *state)	modelled	c-wp-Objects-iterobject-c-iter-setstate-L128	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/iterobject.c	193	203	PyCallIter_New	PyCallIter_New(PyObject *callable, PyObject *sentinel)	modelled	bytecode-anext-default-restarts-await,bytecode-calliter-ends	
 Objects/iterobject.c	205	212	calliter_dealloc	calliter_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (calliter_dealloc)
 Objects/iterobject.c	215	221	calliter_traverse	calliter_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (calliter_traverse)
@@ -16,7 +16,7 @@ Objects/iterobject.c	331	337	anextawaitable_traverse	anextawaitable_traverse(PyO
 Objects/iterobject.c	340	368	anextawaitable_getiter	anextawaitable_getiter(anextawaitableobject *obj)	modelled	bytecode-anext-default-restarts-await	
 Objects/iterobject.c	371	408	anextawaitable_iternext	anextawaitable_iternext(PyObject *op)	modelled	bytecode-anext-default-restarts-await	
 Objects/iterobject.c	412	437	anextawaitable_proxy	anextawaitable_proxy(anextawaitableobject *obj, char *meth, PyObject *arg)	modelled	bytecode-anext-default-restarts-await	
-Objects/iterobject.c	441	445	anextawaitable_send	anextawaitable_send(PyObject *op, PyObject *arg)	todo		
-Objects/iterobject.c	449	453	anextawaitable_throw	anextawaitable_throw(PyObject *op, PyObject *args)	todo		
-Objects/iterobject.c	457	461	anextawaitable_close	anextawaitable_close(PyObject *op, PyObject *Py_UNUSED(dummy))	todo		
+Objects/iterobject.c	441	445	anextawaitable_send	anextawaitable_send(PyObject *op, PyObject *arg)	modelled	c-wp-Objects-iterobject-c-anextawaitable-send-L441	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/iterobject.c	449	453	anextawaitable_throw	anextawaitable_throw(PyObject *op, PyObject *args)	modelled	c-wp-Objects-iterobject-c-anextawaitable-throw-L449	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/iterobject.c	457	461	anextawaitable_close	anextawaitable_close(PyObject *op, PyObject *Py_UNUSED(dummy))	modelled	c-wp-Objects-iterobject-c-anextawaitable-close-L457	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/iterobject.c	531	542	PyAnextAwaitable_New	PyAnextAwaitable_New(PyObject *awaitable, PyObject *default_value)	modelled	bytecode-anext-default-restarts-await	
