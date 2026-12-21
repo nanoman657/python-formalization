@@ -12,7 +12,7 @@ Modules/cmathmodule.c	412	421	cmath_cos_impl	cmath_cos_impl(PyObject *module, Py
 Modules/cmathmodule.c	442	490	cmath_cosh_impl	cmath_cosh_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=2e969047da601bdb input=d6b66339e9cc332b]*/	todo		
 Modules/cmathmodule.c	512	560	cmath_exp_impl	cmath_exp_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=edcec61fb9dfda6c input=8b9e6cf8a92174c3]*/	todo		
 Modules/cmathmodule.c	573	639	c_log	c_log(Py_complex z)	todo		
-Modules/cmathmodule.c	649	661	cmath_log10_impl	cmath_log10_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=2922779a7c38cbe1 input=cff5644f73c1519c]*/	todo		
+Modules/cmathmodule.c	649	661	cmath_log10_impl	cmath_log10_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=2922779a7c38cbe1 input=cff5644f73c1519c]*/	modelled	c-wp-Modules-cmathmodule-c-cmath-log10-impl-L649	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/cmathmodule.c	671	682	cmath_sin_impl	cmath_sin_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=980370d2ff0bb5aa input=2d3519842a8b4b85]*/	todo		
 Modules/cmathmodule.c	703	750	cmath_sinh_impl	cmath_sinh_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=38b0a6cce26f3536 input=d2d3fc8c1ddfd2dd]*/	todo		
 Modules/cmathmodule.c	770	835	cmath_sqrt_impl	cmath_sqrt_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=b6507b3029c339fc input=7088b166fc9a58c7]*/	todo		

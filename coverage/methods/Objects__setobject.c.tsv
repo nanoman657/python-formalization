@@ -50,7 +50,7 @@ Objects/setobject.c	1389	1398	make_new_set_basetype_untracked	make_new_set_baset
 Objects/setobject.c	1401	1408	make_new_set_basetype	make_new_set_basetype(PyTypeObject *type, PyObject *iterable)	modelled	c-wp-Objects-setobject-c-make-new-set-basetype-L1401	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	1412	1428	_PyFrozenSet_MaybeUntrack	_PyFrozenSet_MaybeUntrack(PyObject *op)	todo		changed-in-3.15: new function
 Objects/setobject.c	1431	1446	make_new_frozenset	make_new_frozenset(PyTypeObject *type, PyObject *iterable)	modelled	c-wp-Objects-setobject-c-make-new-frozenset-L1431	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/setobject.c	1449	1464	frozenset_new	frozenset_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		
+Objects/setobject.c	1449	1464	frozenset_new	frozenset_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	modelled	c-wp-Objects-setobject-c-frozenset-new-L1449	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	1467	1481	frozenset_vectorcall	frozenset_vectorcall(PyObject *type, PyObject * const*args, size_t nargsf, PyObject *kwnames)	todo		
 Objects/setobject.c	1484	1487	set_new	set_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	modelled	c-wp-Objects-setobject-c-set-new-L1484	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	1491	1497	copy_small_table	copy_small_table(setentry *dest, setentry *src)	excluded		platform: free-threaded build only (Py_GIL_DISABLED); the GIL build the model covers has no such code

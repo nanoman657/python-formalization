@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Python/tracemalloc.c	84	93	tracemalloc_error	tracemalloc_error(const char *format, ...)	todo		
-Python/tracemalloc.c	103	115	get_reentrant	get_reentrant(void)	todo		
-Python/tracemalloc.c	118	131	set_reentrant	set_reentrant(int reentrant)	todo		
+Python/tracemalloc.c	103	115	get_reentrant	get_reentrant(void)	modelled	c-wp-Python-tracemalloc-c-get-reentrant-L103	c-wp (CPython 3.15.2 source-AST mirror)
+Python/tracemalloc.c	118	131	set_reentrant	set_reentrant(int reentrant)	modelled	c-wp-Python-tracemalloc-c-set-reentrant-L118	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	135	139	hashtable_hash_filename	hashtable_hash_filename(const void *key)	modelled	c-wp-Python-tracemalloc-c-hashtable-hash-filename-L135	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	143	148	hashtable_compare_filename	hashtable_compare_filename(const void *key1, const void *key2)	modelled	c-wp-Python-tracemalloc-c-hashtable-compare-filename-L143	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	152	156	hashtable_hash_uint	hashtable_hash_uint(const void *key_raw)	modelled	c-wp-Python-tracemalloc-c-hashtable-hash-uint-L152	c-wp (CPython 3.15.2 source-AST mirror)
@@ -40,7 +40,7 @@ Python/tracemalloc.c	1107	1124	tracemalloc_copy_trace	tracemalloc_copy_trace(_Py
 Python/tracemalloc.c	1128	1143	tracemalloc_copy_traces	tracemalloc_copy_traces(_Py_hashtable_t *traces)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-copy-traces-L1128	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	1147	1164	tracemalloc_copy_domain	tracemalloc_copy_domain(_Py_hashtable_t *domains, const void *key, const void *value, void *user_data)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-copy-domain-L1147	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	1168	1183	tracemalloc_copy_domains	tracemalloc_copy_domains(_Py_hashtable_t *domains)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-copy-domains-L1168	c-wp (CPython 3.15.2 source-AST mirror)
-Python/tracemalloc.c	1187	1207	tracemalloc_get_traces_fill	tracemalloc_get_traces_fill(_Py_hashtable_t *traces, const void *key, const void *value, void *user_data)	todo		changed-in-3.15:
+Python/tracemalloc.c	1187	1207	tracemalloc_get_traces_fill	tracemalloc_get_traces_fill(_Py_hashtable_t *traces, const void *key, const void *value, void *user_data)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-get-traces-fill-L1187	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	1211	1223	tracemalloc_get_traces_domain	tracemalloc_get_traces_domain(_Py_hashtable_t *domains, const void *key, const void *value, void *user_data)	todo		
 Python/tracemalloc.c	1227	1231	tracemalloc_pyobject_decref	tracemalloc_pyobject_decref(void *value)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-pyobject-decref-L1227	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	1235	1251	tracemalloc_get_traceback_unlocked	tracemalloc_get_traceback_unlocked(unsigned int domain, uintptr_t ptr)	todo		
@@ -53,8 +53,8 @@ Python/tracemalloc.c	1364	1385	PyTraceMalloc_Untrack	PyTraceMalloc_Untrack(unsig
 Python/tracemalloc.c	1389	1393	_PyTraceMalloc_Fini	_PyTraceMalloc_Fini(void)	modelled	c-wp-Python-tracemalloc-c-PyTraceMalloc-Fini-L1389	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	1402	1436	_PyTraceMalloc_TraceRef	_PyTraceMalloc_TraceRef(PyObject *op, PyRefTracerEvent event, void* Py_UNUSED(ignore))	todo		
 Python/tracemalloc.c	1440	1457	_PyTraceMalloc_GetTraceback	_PyTraceMalloc_GetTraceback(unsigned int domain, uintptr_t ptr)	todo		changed-in-3.15:
-Python/tracemalloc.c	1460	1466	_PyTraceMalloc_IsTracing	_PyTraceMalloc_IsTracing(void)	todo		
-Python/tracemalloc.c	1469	1476	_PyTraceMalloc_ClearTraces	_PyTraceMalloc_ClearTraces(void)	todo		
+Python/tracemalloc.c	1460	1466	_PyTraceMalloc_IsTracing	_PyTraceMalloc_IsTracing(void)	modelled	c-wp-Python-tracemalloc-c-PyTraceMalloc-IsTracing-L1460	c-wp (CPython 3.15.2 source-AST mirror)
+Python/tracemalloc.c	1469	1476	_PyTraceMalloc_ClearTraces	_PyTraceMalloc_ClearTraces(void)	modelled	c-wp-Python-tracemalloc-c-PyTraceMalloc-ClearTraces-L1469	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	1479	1569	_PyTraceMalloc_GetTraces	_PyTraceMalloc_GetTraces(void)	todo		changed-in-3.15:
 Python/tracemalloc.c	1572	1579	_PyTraceMalloc_GetObjectTraceback	_PyTraceMalloc_GetObjectTraceback(PyObject *obj) /*[clinic end generated code: output=41ee0553a658b0aa input=29495f1b21c53212]*/	modelled	c-wp-Python-tracemalloc-c-PyTraceMalloc-GetObjectTraceback-L1572	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	1581	1584	_PyTraceMalloc_GetTracebackLimit	int _PyTraceMalloc_GetTracebackLimit(void)	modelled	c-wp-Python-tracemalloc-c-PyTraceMalloc-GetTracebackLimit-L1581	c-wp (CPython 3.15.2 source-AST mirror)

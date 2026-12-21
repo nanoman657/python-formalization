@@ -17,7 +17,7 @@ Modules/_asynciomodule.c	554	593	future_awaited_by_add	future_awaited_by_add(asy
 Modules/_asynciomodule.c	596	625	future_awaited_by_discard	future_awaited_by_discard(asyncio_state *state, FutureObj *fut, PyObject *thing)	todo		
 Modules/_asynciomodule.c	629	650	future_set_result	future_set_result(asyncio_state *state, FutureObj *fut, PyObject *res)	modelled	asynciofut-c-no-lost-callback,asynciofut-twins-future	
 Modules/_asynciomodule.c	653	718	future_set_exception	future_set_exception(asyncio_state *state, FutureObj *fut, PyObject *exc)	todo		
-Modules/_asynciomodule.c	721	739	create_cancelled_error	create_cancelled_error(asyncio_state *state, FutureObj *fut)	todo		
+Modules/_asynciomodule.c	721	739	create_cancelled_error	create_cancelled_error(asyncio_state *state, FutureObj *fut)	modelled	c-wp-Modules-asynciomodule-c-create-cancelled-error-L721	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_asynciomodule.c	742	752	future_set_cancelled_error	future_set_cancelled_error(asyncio_state *state, FutureObj *fut)	modelled	c-wp-Modules-asynciomodule-c-future-set-cancelled-error-L742	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_asynciomodule.c	755	786	future_get_result	future_get_result(asyncio_state *state, FutureObj *fut, PyObject **result)	modelled	asynciofut-twins-future	
 Modules/_asynciomodule.c	789	859	future_add_done_callback	future_add_done_callback(asyncio_state *state, FutureObj *fut, PyObject *arg, PyObject *ctx)	modelled	asynciofut-c-no-lost-callback	
@@ -65,8 +65,8 @@ Modules/_asynciomodule.c	2098	2116	TaskStepMethWrapper_call	TaskStepMethWrapper_
 Modules/_asynciomodule.c	2119	2127	TaskStepMethWrapper_traverse	TaskStepMethWrapper_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC slot; nothing Python-visible
 Modules/_asynciomodule.c	2130	2137	TaskStepMethWrapper_get___self__	TaskStepMethWrapper_get___self__(PyObject *op, void *Py_UNUSED(closure))	modelled	c-wp-Modules-asynciomodule-c-TaskStepMethWrapper-get-self-L2130	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_asynciomodule.c	2163	2177	TaskStepMethWrapper_new	TaskStepMethWrapper_new(TaskObj *task, PyObject *arg)	todo		
-Modules/_asynciomodule.c	2191	2200	register_task	register_task(_PyThreadStateImpl *ts, TaskObj *task)	todo		changed-in-3.15:
-Modules/_asynciomodule.c	2203	2211	unregister_task_safe	unregister_task_safe(TaskObj *task)	todo		
+Modules/_asynciomodule.c	2191	2200	register_task	register_task(_PyThreadStateImpl *ts, TaskObj *task)	modelled	c-wp-Modules-asynciomodule-c-register-task-L2191	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_asynciomodule.c	2203	2211	unregister_task_safe	unregister_task_safe(TaskObj *task)	modelled	c-wp-Modules-asynciomodule-c-unregister-task-safe-L2203	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_asynciomodule.c	2214	2233	unregister_task	unregister_task(TaskObj *task)	modelled	c-wp-Modules-asynciomodule-c-unregister-task-L2214	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_asynciomodule.c	2236	2254	enter_task	enter_task(_PyThreadStateImpl *ts, PyObject *loop, PyObject *task)	modelled	asynciofut-twins-task	
 Modules/_asynciomodule.c	2257	2274	leave_task	leave_task(_PyThreadStateImpl *ts, PyObject *loop, PyObject *task)	modelled	asynciofut-twins-task	
@@ -90,7 +90,7 @@ Modules/_asynciomodule.c	2758	2764	_asyncio_Task_set_result_impl	_asyncio_Task_s
 Modules/_asynciomodule.c	2774	2780	_asyncio_Task_set_exception_impl	_asyncio_Task_set_exception_impl(TaskObj *self, PyObject *exception) /*[clinic end generated code: output=96a91790c192cc7d input=9a8f65c83dcf893a]*/	modelled	c-wp-Modules-asynciomodule-c-asyncio-Task-set-exception-impl-L2774	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_asynciomodule.c	2788	2796	_asyncio_Task_get_coro_impl	_asyncio_Task_get_coro_impl(TaskObj *self) /*[clinic end generated code: output=bcac27c8cc6c8073 input=a47f81427e39fe0c]*/	modelled	c-wp-Modules-asynciomodule-c-asyncio-Task-get-coro-impl-L2788	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_asynciomodule.c	2803	2811	_asyncio_Task_get_context_impl	_asyncio_Task_get_context_impl(TaskObj *self) /*[clinic end generated code: output=6996f53d3dc01aef input=87c0b209b8fceeeb]*/	modelled	c-wp-Modules-asynciomodule-c-asyncio-Task-get-context-impl-L2803	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_asynciomodule.c	2819	2834	_asyncio_Task_get_name_impl	_asyncio_Task_get_name_impl(TaskObj *self) /*[clinic end generated code: output=0ecf1570c3b37a8f input=92a8f30c85034249]*/	todo		
+Modules/_asynciomodule.c	2819	2834	_asyncio_Task_get_name_impl	_asyncio_Task_get_name_impl(TaskObj *self) /*[clinic end generated code: output=0ecf1570c3b37a8f input=92a8f30c85034249]*/	modelled	c-wp-Modules-asynciomodule-c-asyncio-Task-get-name-impl-L2819	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_asynciomodule.c	2845	2859	_asyncio_Task_set_name_impl	_asyncio_Task_set_name_impl(TaskObj *self, PyObject *value) /*[clinic end generated code: output=f88ff4c0d64a9a6f input=e8d400ad64bad799]*/	modelled	c-wp-Modules-asynciomodule-c-asyncio-Task-set-name-impl-L2845	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_asynciomodule.c	2862	2922	TaskObj_finalize	TaskObj_finalize(PyObject *op)	todo		
 Modules/_asynciomodule.c	2986	3007	TaskObj_dealloc	TaskObj_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (TaskObj_dealloc)
@@ -103,10 +103,10 @@ Modules/_asynciomodule.c	3446	3473	task_step	task_step(asyncio_state *state, Tas
 Modules/_asynciomodule.c	3476	3533	task_eager_start	task_eager_start(_PyThreadStateImpl *ts, asyncio_state *state, TaskObj *task)	todo		changed-in-3.15:
 Modules/_asynciomodule.c	3536	3592	task_wakeup_lock_held	task_wakeup_lock_held(TaskObj *task, PyObject *o)	todo		
 Modules/_asynciomodule.c	3595	3603	task_wakeup	task_wakeup(PyObject *op, PyObject *arg)	modelled	c-wp-Modules-asynciomodule-c-task-wakeup-L3595	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_asynciomodule.c	3620	3630	_asyncio__get_running_loop_impl	_asyncio__get_running_loop_impl(PyObject *module) /*[clinic end generated code: output=b4390af721411a0a input=0a21627e25a4bd43]*/	todo		
+Modules/_asynciomodule.c	3620	3630	_asyncio__get_running_loop_impl	_asyncio__get_running_loop_impl(PyObject *module) /*[clinic end generated code: output=b4390af721411a0a input=0a21627e25a4bd43]*/	modelled	c-wp-Modules-asynciomodule-c-asyncio-get-running-loop-impl-L3620	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_asynciomodule.c	3644	3653	_asyncio__set_running_loop	_asyncio__set_running_loop(PyObject *module, PyObject *loop) /*[clinic end generated code: output=ae56bf7a28ca189a input=4c9720233d606604]*/	modelled	c-wp-Modules-asynciomodule-c-asyncio-set-running-loop-L3644	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_asynciomodule.c	3669	3674	_asyncio_get_event_loop_impl	_asyncio_get_event_loop_impl(PyObject *module) /*[clinic end generated code: output=2a2d8b2f824c648b input=9364bf2916c8655d]*/	modelled	c-wp-Modules-asynciomodule-c-asyncio-get-event-loop-impl-L3669	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_asynciomodule.c	3685	3698	_asyncio_get_running_loop_impl	_asyncio_get_running_loop_impl(PyObject *module) /*[clinic end generated code: output=c247b5f9e529530e input=2a3bf02ba39f173d]*/	todo		
+Modules/_asynciomodule.c	3685	3698	_asyncio_get_running_loop_impl	_asyncio_get_running_loop_impl(PyObject *module) /*[clinic end generated code: output=c247b5f9e529530e input=2a3bf02ba39f173d]*/	modelled	c-wp-Modules-asynciomodule-c-asyncio-get-running-loop-impl-L3685	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_asynciomodule.c	3711	3731	_asyncio__register_task_impl	_asyncio__register_task_impl(PyObject *module, PyObject *task) /*[clinic end generated code: output=8672dadd69a7d4e2 input=21075aaea14dfbad]*/	todo		changed-in-3.15:
 Modules/_asynciomodule.c	3744	3762	_asyncio__register_eager_task_impl	_asyncio__register_eager_task_impl(PyObject *module, PyObject *task) /*[clinic end generated code: output=dfe1d45367c73f1a input=237f684683398c51]*/	todo		changed-in-3.15:
 Modules/_asynciomodule.c	3776	3791	_asyncio__unregister_task_impl	_asyncio__unregister_task_impl(PyObject *module, PyObject *task) /*[clinic end generated code: output=6e5585706d568a46 input=28fb98c3975f7bdc]*/	todo		

@@ -23,7 +23,7 @@ Modules/_sre/sre.c	481	485	_sre_unicode_tolower_impl	_sre_unicode_tolower_impl(P
 Modules/_sre/sre.c	488	499	state_reset	state_reset(SRE_STATE* state)	modelled	c-wp-Modules-sre-sre-c-state-reset-L488	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	502	537	getstring	getstring(PyObject* string, Py_ssize_t* p_length, int* p_isbytes, int* p_charsize, Py_buffer *view)	todo		
 Modules/_sre/sre.c	540	616	state_init	state_init(SRE_STATE* state, PatternObject* pattern, PyObject* string, Py_ssize_t start, Py_ssize_t end)	todo		
-Modules/_sre/sre.c	619	630	state_fini	state_fini(SRE_STATE* state)	todo		
+Modules/_sre/sre.c	619	630	state_fini	state_fini(SRE_STATE* state)	modelled	c-wp-Modules-sre-sre-c-state-fini-L619	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	637	651	getslice	getslice(int isbytes, const void *ptr, PyObject* string, Py_ssize_t start, Py_ssize_t end)	modelled	c-wp-Modules-sre-sre-c-getslice-L637	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	654	681	state_getslice	state_getslice(SRE_STATE* state, Py_ssize_t index, PyObject* string, int empty)	todo		withdrawn: its laws assume scanLoop succeeds, which nothing states; waits for textlibs-re-sem-agrees-no-self-test
 Modules/_sre/sre.c	684	707	pattern_error	pattern_error(Py_ssize_t status)	todo		
@@ -73,14 +73,14 @@ Modules/_sre/sre.c	2614	2636	match_regs	match_regs(MatchObject* self)	modelled	t
 Modules/_sre/sre.c	2644	2648	_sre_SRE_Match___copy___impl	_sre_SRE_Match___copy___impl(MatchObject *self) /*[clinic end generated code: output=a779c5fc8b5b4eb4 input=3bb4d30b6baddb5b]*/	modelled	c-wp-Modules-sre-sre-c-sre-SRE-Match-copy-impl-L2644	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	2659	2663	_sre_SRE_Match___deepcopy___impl	_sre_SRE_Match___deepcopy___impl(MatchObject *self, PyObject *memo) /*[clinic end generated code: output=2b657578eb03f4a3 input=779d12a31c2c325e]*/	modelled	c-wp-Modules-sre-sre-c-sre-SRE-Match-deepcopy-impl-L2659	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	2675	2681	match_lastindex_get	match_lastindex_get(PyObject *op, void *Py_UNUSED(ignored))	modelled	c-wp-Modules-sre-sre-c-match-lastindex-get-L2675	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_sre/sre.c	2684	2696	match_lastgroup_get	match_lastgroup_get(PyObject *op, void *Py_UNUSED(ignored))	todo		
+Modules/_sre/sre.c	2684	2696	match_lastgroup_get	match_lastgroup_get(PyObject *op, void *Py_UNUSED(ignored))	modelled	c-wp-Modules-sre-sre-c-match-lastgroup-get-L2684	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	2699	2706	match_regs_get	match_regs_get(PyObject *op, void *Py_UNUSED(ignored))	modelled	c-wp-Modules-sre-sre-c-match-regs-get-L2699	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	2709	2722	match_repr	match_repr(PyObject *op)	todo		
 Modules/_sre/sre.c	2726	2798	pattern_new_match	pattern_new_match(_sremodulestate* module_state, PatternObject* pattern, SRE_STATE* state, Py_ssize_t status)	todo		withdrawn: its laws assume scanLoop succeeds, which nothing states; waits for textlibs-re-sem-agrees-no-self-test
 Modules/_sre/sre.c	2805	2811	scanner_traverse	scanner_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (scanner_traverse)
 Modules/_sre/sre.c	2814	2819	scanner_clear	scanner_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (scanner_clear)
 Modules/_sre/sre.c	2822	2831	scanner_dealloc	scanner_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (scanner_dealloc)
-Modules/_sre/sre.c	2834	2848	scanner_begin	scanner_begin(ScannerObject* self)	todo		
+Modules/_sre/sre.c	2834	2848	scanner_begin	scanner_begin(ScannerObject* self)	modelled	c-wp-Modules-sre-sre-c-scanner-begin-L2834	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	2851	2855	scanner_end	scanner_end(ScannerObject* self)	modelled	c-wp-Modules-sre-sre-c-scanner-end-L2851	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	2866	2904	_sre_SRE_Scanner_prefixmatch_impl	_sre_SRE_Scanner_prefixmatch_impl(ScannerObject *self, PyTypeObject *cls) /*[clinic end generated code: output=02b3b9d2954a2157 input=3049b20466c56a8e]*/	todo		changed-in-3.15: new function
 Modules/_sre/sre.c	2916	2954	_sre_SRE_Scanner_search_impl	_sre_SRE_Scanner_search_impl(ScannerObject *self, PyTypeObject *cls) /*[clinic end generated code: output=23e8fc78013f9161 input=056c2d37171d0bf2]*/	todo		withdrawn: its laws assume scanLoop succeeds, which nothing states; waits for textlibs-re-sem-agrees-no-self-test

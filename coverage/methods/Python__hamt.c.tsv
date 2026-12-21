@@ -29,7 +29,7 @@ Python/hamt.c	1564	1582	hamt_node_array_new	hamt_node_array_new(Py_ssize_t count
 Python/hamt.c	1585	1605	hamt_node_array_clone	hamt_node_array_clone(PyHamtNode_Array *node)	todo		
 Python/hamt.c	1608	1688	hamt_node_array_assoc	hamt_node_array_assoc(PyHamtNode_Array *self, uint32_t shift, int32_t hash, PyObject *key, PyObject *val, int* added_leaf)	todo		
 Python/hamt.c	1691	1842	hamt_node_array_without	hamt_node_array_without(PyHamtNode_Array *self, uint32_t shift, int32_t hash, PyObject *key, PyHamtNode **new_node)	todo		
-Python/hamt.c	1845	1862	hamt_node_array_find	hamt_node_array_find(PyHamtNode_Array *self, uint32_t shift, int32_t hash, PyObject *key, PyObject **val)	todo		
+Python/hamt.c	1845	1862	hamt_node_array_find	hamt_node_array_find(PyHamtNode_Array *self, uint32_t shift, int32_t hash, PyObject *key, PyObject **val)	modelled	c-wp-Python-hamt-c-hamt-node-array-find-L1845	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	1865	1873	hamt_node_array_traverse	hamt_node_array_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (hamt_node_array_traverse)
 Python/hamt.c	1876	1885	hamt_node_array_dealloc	hamt_node_array_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (hamt_node_array_dealloc)
 Python/hamt.c	1889	1929	hamt_node_array_dump	hamt_node_array_dump(PyHamtNode_Array *node, PyUnicodeWriter *writer, int level)	todo		
@@ -41,22 +41,22 @@ Python/hamt.c	2070	2081	hamt_iterator_init	hamt_iterator_init(PyHamtIteratorStat
 Python/hamt.c	2084	2118	hamt_iterator_bitmap_next	hamt_iterator_bitmap_next(PyHamtIteratorState *iter, PyObject **key, PyObject **val)	todo		
 Python/hamt.c	2121	2142	hamt_iterator_collision_next	hamt_iterator_collision_next(PyHamtIteratorState *iter, PyObject **key, PyObject **val)	todo		
 Python/hamt.c	2145	2183	hamt_iterator_array_next	hamt_iterator_array_next(PyHamtIteratorState *iter, PyObject **key, PyObject **val)	todo		
-Python/hamt.c	2186	2206	hamt_iterator_next	hamt_iterator_next(PyHamtIteratorState *iter, PyObject **key, PyObject **val)	todo		
+Python/hamt.c	2186	2206	hamt_iterator_next	hamt_iterator_next(PyHamtIteratorState *iter, PyObject **key, PyObject **val)	modelled	c-wp-Python-hamt-c-hamt-iterator-next-L2186	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2213	2247	_PyHamt_Assoc	_PyHamt_Assoc(PyHamtObject *o, PyObject *key, PyObject *val)	todo		
 Python/hamt.c	2250	2288	_PyHamt_Without	_PyHamt_Without(PyHamtObject *o, PyObject *key)	todo		
 Python/hamt.c	2291	2303	hamt_find	hamt_find(PyHamtObject *o, PyObject *key, PyObject **val)	modelled	c-wp-Python-hamt-c-hamt-find-L2291	c-wp (CPython 3.15.2 source-AST mirror)
-Python/hamt.c	2307	2320	_PyHamt_Find	_PyHamt_Find(PyHamtObject *o, PyObject *key, PyObject **val)	todo		
+Python/hamt.c	2307	2320	_PyHamt_Find	_PyHamt_Find(PyHamtObject *o, PyObject *key, PyObject **val)	modelled	c-wp-Python-hamt-c-PyHamt-Find-L2307	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2324	2385	_PyHamt_Eq	_PyHamt_Eq(PyHamtObject *v, PyHamtObject *w)	todo		
 Python/hamt.c	2388	2391	_PyHamt_Len	_PyHamt_Len(PyHamtObject *o)	modelled	c-wp-Python-hamt-c-PyHamt-Len-L2388	c-wp (CPython 3.15.2 source-AST mirror)
-Python/hamt.c	2394	2406	hamt_alloc	hamt_alloc(void)	todo		
+Python/hamt.c	2394	2406	hamt_alloc	hamt_alloc(void)	modelled	c-wp-Python-hamt-c-hamt-alloc-L2394	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2412	2417	_PyHamt_New	_PyHamt_New(void)	modelled	c-wp-Python-hamt-c-PyHamt-New-L2412	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2421	2442	hamt_dump	hamt_dump(PyHamtObject *self)	todo		
 Python/hamt.c	2450	2459	hamt_baseiter_tp_clear	hamt_baseiter_tp_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (hamt_baseiter_tp_clear)
 Python/hamt.c	2462	2467	hamt_baseiter_tp_dealloc	hamt_baseiter_tp_dealloc(PyObject *it)	excluded		no-behaviour: GC/dealloc/free plumbing (hamt_baseiter_tp_dealloc)
 Python/hamt.c	2470	2475	hamt_baseiter_tp_traverse	hamt_baseiter_tp_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (hamt_baseiter_tp_traverse)
-Python/hamt.c	2478	2498	hamt_baseiter_tp_iternext	hamt_baseiter_tp_iternext(PyObject *op)	todo		
+Python/hamt.c	2478	2498	hamt_baseiter_tp_iternext	hamt_baseiter_tp_iternext(PyObject *op)	modelled	c-wp-Python-hamt-c-hamt-baseiter-tp-iternext-L2478	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2501	2509	hamt_baseiter_tp_len	hamt_baseiter_tp_len(PyObject *op)	modelled	c-wp-Python-hamt-c-hamt-baseiter-tp-len-L2501	c-wp (CPython 3.15.2 source-AST mirror)
-Python/hamt.c	2516	2530	hamt_baseiter_new	hamt_baseiter_new(PyTypeObject *type, binaryfunc yield, PyHamtObject *o)	todo		changed-in-3.15:
+Python/hamt.c	2516	2530	hamt_baseiter_new	hamt_baseiter_new(PyTypeObject *type, binaryfunc yield, PyHamtObject *o)	modelled	c-wp-Python-hamt-c-hamt-baseiter-new-L2516	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2555	2558	hamt_iter_yield_items	hamt_iter_yield_items(PyObject *key, PyObject *val)	modelled	c-wp-Python-hamt-c-hamt-iter-yield-items-L2555	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2561	2565	_PyHamt_NewIterItems	_PyHamt_NewIterItems(PyHamtObject *o)	modelled	c-wp-Python-hamt-c-PyHamt-NewIterItems-L2561	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2578	2581	hamt_iter_yield_keys	hamt_iter_yield_keys(PyObject *key, PyObject *val)	modelled	c-wp-Python-hamt-c-hamt-iter-yield-keys-L2578	c-wp (CPython 3.15.2 source-AST mirror)
@@ -69,7 +69,7 @@ Python/hamt.c	2641	2646	hamt_tp_traverse	hamt_tp_traverse(PyObject *op, visitpro
 Python/hamt.c	2649	2667	hamt_tp_dealloc	hamt_tp_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (hamt_tp_dealloc)
 Python/hamt.c	2671	2692	hamt_tp_richcompare	hamt_tp_richcompare(PyObject *v, PyObject *w, int op)	todo		
 Python/hamt.c	2695	2700	hamt_tp_contains	hamt_tp_contains(PyObject *op, PyObject *key)	modelled	c-wp-Python-hamt-c-hamt-tp-contains-L2695	c-wp (CPython 3.15.2 source-AST mirror)
-Python/hamt.c	2703	2719	hamt_tp_subscript	hamt_tp_subscript(PyObject *op, PyObject *key)	todo		
+Python/hamt.c	2703	2719	hamt_tp_subscript	hamt_tp_subscript(PyObject *op, PyObject *key)	modelled	c-wp-Python-hamt-c-hamt-tp-subscript-L2703	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2722	2726	hamt_tp_len	hamt_tp_len(PyObject *op)	modelled	c-wp-Python-hamt-c-hamt-tp-len-L2722	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2729	2733	hamt_tp_iter	hamt_tp_iter(PyObject *op)	modelled	c-wp-Python-hamt-c-hamt-tp-iter-L2729	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2736	2747	hamt_py_set	hamt_py_set(PyObject *op, PyObject *args)	modelled	c-wp-Python-hamt-c-hamt-py-set-L2736	c-wp (CPython 3.15.2 source-AST mirror)

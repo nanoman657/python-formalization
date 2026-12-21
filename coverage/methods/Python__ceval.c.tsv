@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Python/ceval.c	12	16	Py_GetRecursionLimit	Py_GetRecursionLimit(void)	modelled	c-wp-Python-ceval-c-Py-GetRecursionLimit-L12	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	19	31	Py_SetRecursionLimit	Py_SetRecursionLimit(int new_limit)	todo		
-Python/ceval.c	34	55	_Py_ReachedRecursionLimitWithMargin	_Py_ReachedRecursionLimitWithMargin(PyThreadState *tstate, int margin_count)	todo		
+Python/ceval.c	34	55	_Py_ReachedRecursionLimitWithMargin	_Py_ReachedRecursionLimitWithMargin(PyThreadState *tstate, int margin_count)	modelled	c-wp-Python-ceval-c-Py-ReachedRecursionLimitWithMargin-L34	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	58	69	_Py_EnterRecursiveCallUnchecked	_Py_EnterRecursiveCallUnchecked(PyThreadState *tstate)	modelled	c-wp-Python-ceval-c-Py-EnterRecursiveCallUnchecked-L58	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	110	115	pthread_getattr_np	int pthread_getattr_np(pthread_t thread, pthread_attr_t *attr) {	excluded		platform: Emscripten-only shim (reads the Emscripten stack base, end and default guard size); not built on the 3.15.2 POSIX target
 Python/ceval.c	119	123	pthread_attr_getguardsize	int pthread_attr_getguardsize(const pthread_attr_t *restrict a, size_t *restrict size)	excluded		platform: Emscripten-only musl copy for hardware_stack_limits; not built on the POSIX target
@@ -32,7 +32,7 @@ Python/ceval.c	984	1000	_Py_LoadAttr_StackRefSteal	_Py_LoadAttr_StackRefSteal( P
 Python/ceval.c	1026	1045	_Py_CheckRecursiveCallPy	int _Py_CheckRecursiveCallPy( PyThreadState *tstate)	modelled	c-wp-Python-ceval-c-Py-CheckRecursiveCallPy-L1026	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	1066	1086	_PyObjectArray_FromStackRefArray	_PyObjectArray_FromStackRefArray(_PyStackRef *input, Py_ssize_t nargs, PyObject **scratch)	todo		changed-in-3.15:
 Python/ceval.c	1089	1094	_PyObjectArray_Free	_PyObjectArray_Free(PyObject **array, PyObject **scratch)	excluded		no-behaviour: frees a heap array unless it is the caller's scratch buffer (PyMem_Free); allocator plumbing with no Python-visible effect
-Python/ceval.c	1099	1108	stop_tracing_and_jit	stop_tracing_and_jit(PyThreadState *tstate, _PyInterpreterFrame *frame)	todo		changed-in-3.15: new function
+Python/ceval.c	1099	1108	stop_tracing_and_jit	stop_tracing_and_jit(PyThreadState *tstate, _PyInterpreterFrame *frame)	modelled	c-wp-Python-ceval-c-stop-tracing-and-jit-L1099	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	1131	1163	_PyEval_GetIter	_PyEval_GetIter(_PyStackRef iterable, _PyStackRef *index_or_null, int yield_from)	todo		changed-in-3.15: new function
 Python/ceval.c	1166	1175	_Py_ReachedRecursionLimit	_Py_ReachedRecursionLimit(PyThreadState *tstate) {	modelled	c-wp-Python-ceval-c-Py-ReachedRecursionLimit-L1166	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	1195	1215	dtrace_function_entry	dtrace_function_entry(_PyInterpreterFrame *frame)	todo		changed-in-3.15: new function
@@ -71,7 +71,7 @@ Python/ceval.c	2612	2616	_PyEval_GetFrame	_PyEval_GetFrame(void)	modelled	c-wp-P
 Python/ceval.c	2619	2630	PyEval_GetFrame	PyEval_GetFrame(void)	modelled	c-wp-Python-ceval-c-PyEval-GetFrame-L2619	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2633	2640	_PyEval_GetBuiltins	_PyEval_GetBuiltins(PyThreadState *tstate)	modelled	c-wp-Python-ceval-c-PyEval-GetBuiltins-L2633	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2643	2647	PyEval_GetBuiltins	PyEval_GetBuiltins(void)	modelled	c-wp-Python-ceval-c-PyEval-GetBuiltins-L2643	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ceval.c	2651	2658	_PyEval_GetBuiltin	_PyEval_GetBuiltin(PyObject *name)	todo		
+Python/ceval.c	2651	2658	_PyEval_GetBuiltin	_PyEval_GetBuiltin(PyObject *name)	modelled	c-wp-Python-ceval-c-PyEval-GetBuiltin-L2651	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2661	2708	PyEval_GetLocals	PyEval_GetLocals(void)	todo		
 Python/ceval.c	2711	2742	_PyEval_GetFrameLocals	_PyEval_GetFrameLocals(void)	todo		
 Python/ceval.c	2745	2752	_PyEval_GetGlobals	_PyEval_GetGlobals(PyThreadState *tstate)	modelled	c-wp-Python-ceval-c-PyEval-GetGlobals-L2745	c-wp (CPython 3.15.2 source-AST mirror)
@@ -85,10 +85,10 @@ Python/ceval.c	2873	2876	PyEval_GetFrameLocals	PyEval_GetFrameLocals(void)	model
 Python/ceval.c	2878	2886	PyEval_GetFrameGlobals	PyObject* PyEval_GetFrameGlobals(void)	modelled	c-wp-Python-ceval-c-PyEval-GetFrameGlobals-L2878	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2888	2892	PyEval_GetFrameBuiltins	PyObject* PyEval_GetFrameBuiltins(void)	modelled	c-wp-Python-ceval-c-PyEval-GetFrameBuiltins-L2888	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2895	2913	PyEval_MergeCompilerFlags	PyEval_MergeCompilerFlags(PyCompilerFlags *cf)	todo		changed-in-3.15:
-Python/ceval.c	2917	2927	PyEval_GetFuncName	PyEval_GetFuncName(PyObject *func)	todo		
+Python/ceval.c	2917	2927	PyEval_GetFuncName	PyEval_GetFuncName(PyObject *func)	modelled	c-wp-Python-ceval-c-PyEval-GetFuncName-L2917	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2930	2940	PyEval_GetFuncDesc	PyEval_GetFuncDesc(PyObject *func)	modelled	c-wp-Python-ceval-c-PyEval-GetFuncDesc-L2930	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2949	2955	_PyEval_SliceIndex	_PyEval_SliceIndex(PyObject *v, Py_ssize_t *pi)	modelled	c-wp-Python-ceval-c-PyEval-SliceIndex-L2949	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ceval.c	2958	2979	_PyEval_SliceIndexNotNone	_PyEval_SliceIndexNotNone(PyObject *v, Py_ssize_t *pi)	todo		changed-in-3.15:
+Python/ceval.c	2958	2979	_PyEval_SliceIndexNotNone	_PyEval_SliceIndexNotNone(PyObject *v, Py_ssize_t *pi)	modelled	c-wp-Python-ceval-c-PyEval-SliceIndexNotNone-L2958	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2982	2999	_PyEval_UnpackIndices	_PyEval_UnpackIndices(PyObject *start, PyObject *stop, Py_ssize_t len, Py_ssize_t *istart, Py_ssize_t *istop)	modelled	c-wp-Python-ceval-c-PyEval-UnpackIndices-L2982	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	3002	3020	_PyEval_ImportName	_PyEval_ImportName(PyThreadState *tstate, PyObject *builtins, PyObject *globals, PyObject *locals, PyObject *name, PyObject *fromlist, PyObject *level)	todo		changed-in-3.15:
 Python/ceval.c	3023	3048	_PyEval_ImportNameWithImport	_PyEval_ImportNameWithImport(PyThreadState *tstate, PyObject *import_func, PyObject *globals, PyObject *locals, PyObject *name, PyObject *fromlist, PyObject *level)	todo		changed-in-3.15: new function
@@ -101,9 +101,9 @@ Python/ceval.c	3366	3400	_PyEval_CheckExceptStarTypeValid	_PyEval_CheckExceptSta
 Python/ceval.c	3403	3412	_Py_Check_ArgsIterable	_Py_Check_ArgsIterable(PyThreadState *tstate, PyObject *func, PyObject *args)	modelled	bytecode-call-generic	
 Python/ceval.c	3415	3446	_PyEval_FormatKwargsError	_PyEval_FormatKwargsError(PyThreadState *tstate, PyObject *func, PyObject *kwargs, PyObject *dupkey)	modelled	bytecode-builders	
 Python/ceval.c	3449	3475	_PyEval_FormatExcCheckArg	_PyEval_FormatExcCheckArg(PyThreadState *tstate, PyObject *exc, const char *format_str, PyObject *obj)	todo		review: formatExcCheckArg takes the name as a Lean String and asserts PyUnicode_AsUTF8 cannot fail, but a code-object name with a lone surrogate makes it return NULL (UnicodeEncodeError, no NameError), and `%s` of obj_str stops at an embedded NUL, truncating the name in the message; neither path is mirrored.
-Python/ceval.c	3478	3492	_PyEval_FormatExcUnbound	_PyEval_FormatExcUnbound(PyThreadState *tstate, PyCodeObject *co, int oparg)	todo		review: FormatExcUnboundRules states the message with the whole name, which does not hold for a co_localsplusnames entry with an embedded NUL (the %s in _PyEval_FormatExcCheckArg truncates it) or a lone surrogate (UnicodeEncodeError); String names cannot express either.
+Python/ceval.c	3478	3492	_PyEval_FormatExcUnbound	_PyEval_FormatExcUnbound(PyThreadState *tstate, PyCodeObject *co, int oparg)	modelled	c-wp-Python-ceval-c-PyEval-FormatExcUnbound-L3478	review: FormatExcUnboundRules states the message with the whole name, which does not hold for a co_localsplusnames entry with an embedded NUL (the %s in _PyEval_FormatExcCheckArg truncates it) or a lone surrogate (UnicodeEncodeError); String names cannot express either.; c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	3495	3511	_PyEval_FormatAwaitableError	_PyEval_FormatAwaitableError(PyThreadState *tstate, PyTypeObject *type, int oparg)	modelled	bytecode-get-awaitable	
-Python/ceval.c	3515	3542	PyUnstable_Eval_RequestCodeExtraIndex	PyUnstable_Eval_RequestCodeExtraIndex(freefunc free)	todo		
+Python/ceval.c	3515	3542	PyUnstable_Eval_RequestCodeExtraIndex	PyUnstable_Eval_RequestCodeExtraIndex(freefunc free)	modelled	c-wp-Python-ceval-c-PyUnstable-Eval-RequestCodeExtraIndex-L3515	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	3547	3550	Py_EnterRecursiveCall	int Py_EnterRecursiveCall(const char *where)	modelled	c-wp-Python-ceval-c-Py-EnterRecursiveCall-L3547	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	3552	3555	Py_LeaveRecursiveCall	void Py_LeaveRecursiveCall(void)	modelled	c-wp-Python-ceval-c-Py-LeaveRecursiveCall-L3552	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	3558	3594	_PyEval_GetANext	_PyEval_GetANext(PyObject *aiter)	modelled	bytecode-get-anext	
@@ -112,4 +112,4 @@ Python/ceval.c	3646	3667	_PyEval_GetAwaitable	_PyEval_GetAwaitable(PyObject *ite
 Python/ceval.c	3670	3707	_PyEval_LoadName	_PyEval_LoadName(PyThreadState *tstate, _PyInterpreterFrame *frame, PyObject *name)	todo		changed-in-3.15:
 Python/ceval.c	3709	3739	_PyForIter_VirtualIteratorNext	_PyStackRef _PyForIter_VirtualIteratorNext(PyThreadState* tstate, _PyInterpreterFrame* frame, _PyStackRef iter, _PyStackRef* index_ptr)	todo		changed-in-3.15: new function
 Python/ceval.c	3743	3749	type_has_special_method	type_has_special_method(PyTypeObject *cls, PyObject *name)	modelled	c-wp-Python-ceval-c-type-has-special-method-L3743	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ceval.c	3752	3769	_PyEval_SpecialMethodCanSuggest	_PyEval_SpecialMethodCanSuggest(PyObject *self, int oparg)	todo		
+Python/ceval.c	3752	3769	_PyEval_SpecialMethodCanSuggest	_PyEval_SpecialMethodCanSuggest(PyObject *self, int oparg)	modelled	c-wp-Python-ceval-c-PyEval-SpecialMethodCanSuggest-L3752	c-wp (CPython 3.15.2 source-AST mirror)

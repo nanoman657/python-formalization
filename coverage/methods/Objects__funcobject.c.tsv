@@ -1,9 +1,9 @@
 file	line	endline	name	signature	status	entry	note
-Objects/funcobject.c	18	27	func_event_name	func_event_name(PyFunction_WatchEvent event) {	todo		
+Objects/funcobject.c	18	27	func_event_name	func_event_name(PyFunction_WatchEvent event) {	modelled	c-wp-Objects-funcobject-c-func-event-name-L18	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	30	50	notify_func_watchers	notify_func_watchers(PyInterpreterState *interp, PyFunction_WatchEvent event, PyFunctionObject *func, PyObject *new_value)	todo		
-Objects/funcobject.c	53	79	handle_func_event	handle_func_event(PyFunction_WatchEvent event, PyFunctionObject *func, PyObject *new_value)	todo		changed-in-3.15:
+Objects/funcobject.c	53	79	handle_func_event	handle_func_event(PyFunction_WatchEvent event, PyFunctionObject *func, PyObject *new_value)	modelled	c-wp-Objects-funcobject-c-handle-func-event-L53	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	82	95	PyFunction_AddWatcher	PyFunction_AddWatcher(PyFunction_WatchCallback callback)	todo		
-Objects/funcobject.c	98	114	PyFunction_ClearWatcher	PyFunction_ClearWatcher(int watcher_id)	todo		
+Objects/funcobject.c	98	114	PyFunction_ClearWatcher	PyFunction_ClearWatcher(int watcher_id)	modelled	c-wp-Objects-funcobject-c-PyFunction-ClearWatcher-L98	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	116	154	_PyFunction_FromConstructor	_PyFunction_FromConstructor(PyFrameConstructor *constr)	todo		
 Objects/funcobject.c	157	249	PyFunction_NewWithQualName	PyFunction_NewWithQualName(PyObject *code, PyObject *globals, PyObject *qualname)	todo		changed-in-3.15:
 Objects/funcobject.c	311	315	get_cache_item	get_cache_item(PyInterpreterState *interp, uint32_t version)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
@@ -41,7 +41,7 @@ Objects/funcobject.c	861	872	func_get_kwdefaults	func_get_kwdefaults(PyObject *s
 Objects/funcobject.c	875	906	func_set_kwdefaults	func_set_kwdefaults(PyObject *self, PyObject *value, void *Py_UNUSED(ignored))	todo		
 Objects/funcobject.c	917	924	function___annotate___get_impl	function___annotate___get_impl(PyFunctionObject *self) /*[clinic end generated code: output=5ec7219ff2bda9e6 input=7f3db11e3c3329f3]*/	modelled	c-wp-Objects-funcobject-c-function-annotate-get-impl-L917	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	934	956	function___annotate___set_impl	function___annotate___set_impl(PyFunctionObject *self, PyObject *value) /*[clinic end generated code: output=05b7dfc07ada66cd input=4bcfad0bdcfec768]*/	todo		
-Objects/funcobject.c	967	979	function___annotations___get_impl	function___annotations___get_impl(PyFunctionObject *self) /*[clinic end generated code: output=a4cf4c884c934cbb input=92643d7186c1ad0c]*/	todo		
+Objects/funcobject.c	967	979	function___annotations___get_impl	function___annotations___get_impl(PyFunctionObject *self) /*[clinic end generated code: output=a4cf4c884c934cbb input=92643d7186c1ad0c]*/	modelled	c-wp-Objects-funcobject-c-function-annotations-get-impl-L967	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	989	1005	function___annotations___set_impl	function___annotations___set_impl(PyFunctionObject *self, PyObject *value) /*[clinic end generated code: output=a61795d4a95eede4 input=71f6a58c00ac6745]*/	todo		
 Objects/funcobject.c	1016	1025	function___type_params___get_impl	function___type_params___get_impl(PyFunctionObject *self) /*[clinic end generated code: output=eb844d7ffca517a8 input=0864721484293724]*/	modelled	c-wp-Objects-funcobject-c-function-type-params-get-impl-L1016	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	1035	1047	function___type_params___set_impl	function___type_params___set_impl(PyFunctionObject *self, PyObject *value) /*[clinic end generated code: output=038b4cda220e56fb input=c0e33abc5901a2f5]*/	todo		
@@ -65,10 +65,10 @@ Objects/funcobject.c	1544	1554	cm_set_callable	cm_set_callable(classmethod *cm, 
 Objects/funcobject.c	1557	1577	cm_new	cm_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		changed-in-3.15:
 Objects/funcobject.c	1580	1592	cm_init	cm_init(PyObject *self, PyObject *args, PyObject *kwds)	modelled	c-wp-Objects-funcobject-c-cm-init-L1580	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	1601	1612	cm_get___isabstractmethod__	cm_get___isabstractmethod__(PyObject *self, void *closure)	modelled	c-wp-Objects-funcobject-c-cm-get-isabstractmethod-L1601	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/funcobject.c	1615	1619	cm_get___annotations__	cm_get___annotations__(PyObject *self, void *closure)	todo		
-Objects/funcobject.c	1622	1625	cm_set___annotations__	cm_set___annotations__(PyObject *self, PyObject *value, void *closure)	todo		
-Objects/funcobject.c	1628	1632	cm_get___annotate__	cm_get___annotate__(PyObject *self, void *closure)	todo		
-Objects/funcobject.c	1635	1638	cm_set___annotate__	cm_set___annotate__(PyObject *self, PyObject *value, void *closure)	todo		
+Objects/funcobject.c	1615	1619	cm_get___annotations__	cm_get___annotations__(PyObject *self, void *closure)	modelled	c-wp-Objects-funcobject-c-cm-get-annotations-L1615	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	1622	1625	cm_set___annotations__	cm_set___annotations__(PyObject *self, PyObject *value, void *closure)	modelled	c-wp-Objects-funcobject-c-cm-set-annotations-L1622	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	1628	1632	cm_get___annotate__	cm_get___annotate__(PyObject *self, void *closure)	modelled	c-wp-Objects-funcobject-c-cm-get-annotate-L1628	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	1635	1638	cm_set___annotate__	cm_set___annotate__(PyObject *self, PyObject *value, void *closure)	modelled	c-wp-Objects-funcobject-c-cm-set-annotate-L1635	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	1655	1659	cm_repr	cm_repr(PyObject *self)	modelled	c-wp-Objects-funcobject-c-cm-repr-L1655	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	1727	1739	PyClassMethod_New	PyClassMethod_New(PyObject *callable)	modelled	c-wp-Objects-funcobject-c-PyClassMethod-New-L1727	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	1771	1778	sm_dealloc	sm_dealloc(PyObject *self)	excluded		no-behaviour: deallocation and reference counting
@@ -80,10 +80,10 @@ Objects/funcobject.c	1819	1839	sm_new	sm_new(PyTypeObject *type, PyObject *args,
 Objects/funcobject.c	1842	1854	sm_init	sm_init(PyObject *self, PyObject *args, PyObject *kwds)	modelled	c-wp-Objects-funcobject-c-sm-init-L1842	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	1857	1861	sm_call	sm_call(PyObject *callable, PyObject *args, PyObject *kwargs)	modelled	c-wp-Objects-funcobject-c-sm-call-L1857	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	1870	1881	sm_get___isabstractmethod__	sm_get___isabstractmethod__(PyObject *self, void *closure)	modelled	c-wp-Objects-funcobject-c-sm-get-isabstractmethod-L1870	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/funcobject.c	1884	1888	sm_get___annotations__	sm_get___annotations__(PyObject *self, void *closure)	todo		
-Objects/funcobject.c	1891	1894	sm_set___annotations__	sm_set___annotations__(PyObject *self, PyObject *value, void *closure)	todo		
-Objects/funcobject.c	1897	1901	sm_get___annotate__	sm_get___annotate__(PyObject *self, void *closure)	todo		
-Objects/funcobject.c	1904	1907	sm_set___annotate__	sm_set___annotate__(PyObject *self, PyObject *value, void *closure)	todo		
+Objects/funcobject.c	1884	1888	sm_get___annotations__	sm_get___annotations__(PyObject *self, void *closure)	modelled	c-wp-Objects-funcobject-c-sm-get-annotations-L1884	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	1891	1894	sm_set___annotations__	sm_set___annotations__(PyObject *self, PyObject *value, void *closure)	modelled	c-wp-Objects-funcobject-c-sm-set-annotations-L1891	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	1897	1901	sm_get___annotate__	sm_get___annotate__(PyObject *self, void *closure)	modelled	c-wp-Objects-funcobject-c-sm-get-annotate-L1897	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/funcobject.c	1904	1907	sm_set___annotate__	sm_set___annotate__(PyObject *self, PyObject *value, void *closure)	modelled	c-wp-Objects-funcobject-c-sm-set-annotate-L1904	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	1923	1927	sm_repr	sm_repr(PyObject *self)	modelled	c-wp-Objects-funcobject-c-sm-repr-L1923	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	1993	2006	PyStaticMethod_New	PyStaticMethod_New(PyObject *callable)	modelled	c-wp-Objects-funcobject-c-PyStaticMethod-New-L1993	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	2009	2013	_PyClassMethod_GetFunc	_PyClassMethod_GetFunc(PyObject *self)	modelled	c-wp-Objects-funcobject-c-PyClassMethod-GetFunc-L2009	c-wp (CPython 3.15.2 source-AST mirror)

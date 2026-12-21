@@ -14,10 +14,10 @@ Python/ceval_gil.c	432	438	_PyEval_GetSwitchInterval	unsigned long _PyEval_GetSw
 Python/ceval_gil.c	442	453	_PyEval_ThreadsInitialized	_PyEval_ThreadsInitialized(void)	modelled	c-wp-Python-ceval-gil-c-PyEval-ThreadsInitialized-L442	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	456	460	PyEval_ThreadsInitialized	PyAPI_FUNC(int) PyEval_ThreadsInitialized(void)	modelled	c-wp-Python-ceval-gil-c-PyEval-ThreadsInitialized-L456	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	464	477	current_thread_holds_gil	current_thread_holds_gil(struct _gil_runtime_state *gil, PyThreadState *tstate)	modelled	c-wp-Python-ceval-gil-c-current-thread-holds-gil-L464	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ceval_gil.c	481	486	init_shared_gil	init_shared_gil(PyInterpreterState *interp, struct _gil_runtime_state *gil)	todo		
-Python/ceval_gil.c	489	500	init_own_gil	init_own_gil(PyInterpreterState *interp, struct _gil_runtime_state *gil)	todo		
-Python/ceval_gil.c	503	521	_PyEval_InitGIL	_PyEval_InitGIL(PyThreadState *tstate, int own_gil)	todo		
-Python/ceval_gil.c	524	551	_PyEval_FiniGIL	_PyEval_FiniGIL(PyInterpreterState *interp)	todo		
+Python/ceval_gil.c	481	486	init_shared_gil	init_shared_gil(PyInterpreterState *interp, struct _gil_runtime_state *gil)	modelled	c-wp-Python-ceval-gil-c-init-shared-gil-L481	c-wp (CPython 3.15.2 source-AST mirror)
+Python/ceval_gil.c	489	500	init_own_gil	init_own_gil(PyInterpreterState *interp, struct _gil_runtime_state *gil)	modelled	c-wp-Python-ceval-gil-c-init-own-gil-L489	c-wp (CPython 3.15.2 source-AST mirror)
+Python/ceval_gil.c	503	521	_PyEval_InitGIL	_PyEval_InitGIL(PyThreadState *tstate, int own_gil)	modelled	c-wp-Python-ceval-gil-c-PyEval-InitGIL-L503	c-wp (CPython 3.15.2 source-AST mirror)
+Python/ceval_gil.c	524	551	_PyEval_FiniGIL	_PyEval_FiniGIL(PyInterpreterState *interp)	modelled	c-wp-Python-ceval-gil-c-PyEval-FiniGIL-L524	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	554	557	PyEval_InitThreads	PyEval_InitThreads(void)	todo		
 Python/ceval_gil.c	560	565	_PyEval_Fini	_PyEval_Fini(void)	todo		
 Python/ceval_gil.c	568	575	PyEval_AcquireLock	PyAPI_FUNC(void) PyEval_AcquireLock(void)	modelled	c-wp-Python-ceval-gil-c-PyEval-AcquireLock-L568	c-wp (CPython 3.15.2 source-AST mirror)
@@ -36,7 +36,7 @@ Python/ceval_gil.c	744	758	_next_pending_call	_next_pending_call(struct _pending
 Python/ceval_gil.c	762	772	_pop_pending_call	_pop_pending_call(struct _pending_calls *pending, int (**func)(void *), void **arg, int *flags)	todo		
 Python/ceval_gil.c	780	808	_PyEval_AddPendingCall	_PyEval_AddPendingCall(PyInterpreterState *interp, _Py_pending_call_func func, void *arg, int flags)	todo		
 Python/ceval_gil.c	811	825	Py_AddPendingCall	Py_AddPendingCall(_Py_pending_call_func func, void *arg)	modelled	c-wp-Python-ceval-gil-c-Py-AddPendingCall-L811	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ceval_gil.c	828	841	handle_signals	handle_signals(PyThreadState *tstate)	todo		
+Python/ceval_gil.c	828	841	handle_signals	handle_signals(PyThreadState *tstate)	modelled	c-wp-Python-ceval-gil-c-handle-signals-L828	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	844	889	_make_pending_calls	_make_pending_calls(struct _pending_calls *pending, int32_t *p_npending)	todo		
 Python/ceval_gil.c	892	899	signal_pending_calls	signal_pending_calls(PyThreadState *tstate, PyInterpreterState *interp)	modelled	c-wp-Python-ceval-gil-c-signal-pending-calls-L892	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	902	909	unsignal_pending_calls	unsignal_pending_calls(PyThreadState *tstate, PyInterpreterState *interp)	modelled	c-wp-Python-ceval-gil-c-unsignal-pending-calls-L902	c-wp (CPython 3.15.2 source-AST mirror)
@@ -45,7 +45,7 @@ Python/ceval_gil.c	920	976	make_pending_calls	make_pending_calls(PyThreadState *
 Python/ceval_gil.c	980	986	_Py_set_eval_breaker_bit_all	_Py_set_eval_breaker_bit_all(PyInterpreterState *interp, uintptr_t bit)	todo		
 Python/ceval_gil.c	989	995	_Py_unset_eval_breaker_bit_all	_Py_unset_eval_breaker_bit_all(PyInterpreterState *interp, uintptr_t bit)	todo		
 Python/ceval_gil.c	998	1031	_Py_FinishPendingCalls	_Py_FinishPendingCalls(PyThreadState *tstate)	todo		
-Python/ceval_gil.c	1034	1054	_PyEval_MakePendingCalls	_PyEval_MakePendingCalls(PyThreadState *tstate)	todo		
+Python/ceval_gil.c	1034	1054	_PyEval_MakePendingCalls	_PyEval_MakePendingCalls(PyThreadState *tstate)	modelled	c-wp-Python-ceval-gil-c-PyEval-MakePendingCalls-L1034	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	1059	1071	Py_MakePendingCalls	Py_MakePendingCalls(void)	todo		
 Python/ceval_gil.c	1074	1077	_PyEval_InitState	_PyEval_InitState(PyInterpreterState *interp)	modelled	c-wp-Python-ceval-gil-c-PyEval-InitState-L1074	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	1081	1130	_PyEval_EnableGILTransient	_PyEval_EnableGILTransient(PyThreadState *tstate)	todo		
@@ -55,4 +55,4 @@ Python/ceval_gil.c	1198	1217	run_remote_debugger_source	static inline int run_re
 Python/ceval_gil.c	1221	1256	run_remote_debugger_script	static inline void run_remote_debugger_script(PyObject *path)	todo		
 Python/ceval_gil.c	1258	1294	_PyRunRemoteDebugger	int _PyRunRemoteDebugger(PyThreadState *tstate)	todo		
 Python/ceval_gil.c	1357	1436	_Py_HandlePending	_Py_HandlePending(PyThreadState *tstate)	todo		changed-in-3.15:
-Python/ceval_gil.c	1439	1451	_PyEval_RaiseAsyncExc	_PyEval_RaiseAsyncExc(PyThreadState *tstate)	todo		changed-in-3.15: new function
+Python/ceval_gil.c	1439	1451	_PyEval_RaiseAsyncExc	_PyEval_RaiseAsyncExc(PyThreadState *tstate)	modelled	c-wp-Python-ceval-gil-c-PyEval-RaiseAsyncExc-L1439	c-wp (CPython 3.15.2 source-AST mirror)

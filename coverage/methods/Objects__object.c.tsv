@@ -39,7 +39,7 @@ Objects/object.c	544	552	PyObject_InitVar	PyObject_InitVar(PyVarObject *op, PyTy
 Objects/object.c	555	563	_PyObject_New	_PyObject_New(PyTypeObject *tp)	excluded		no-behaviour: object allocator or free list
 Objects/object.c	566	576	_PyObject_NewVar	_PyObject_NewVar(PyTypeObject *tp, Py_ssize_t nitems)	excluded		no-behaviour: object allocator or free list
 Objects/object.c	579	593	PyObject_CallFinalizer	PyObject_CallFinalizer(PyObject *self)	todo		
-Objects/object.c	596	631	PyObject_CallFinalizerFromDealloc	PyObject_CallFinalizerFromDealloc(PyObject *self)	todo		
+Objects/object.c	596	631	PyObject_CallFinalizerFromDealloc	PyObject_CallFinalizerFromDealloc(PyObject *self)	modelled	c-wp-Objects-object-c-PyObject-CallFinalizerFromDealloc-L596	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	634	695	PyObject_Print	PyObject_Print(PyObject *op, FILE *fp, int flags)	todo		
 Objects/object.c	699	701	_Py_BreakPoint	_Py_BreakPoint(void)	excluded		test-support: debug-build diagnostic, not reachable from Python
 Objects/object.c	711	717	_PyObject_IsFreed	_PyObject_IsFreed(PyObject *op)	excluded		test-support: debug-build diagnostic, not reachable from Python
@@ -57,12 +57,12 @@ Objects/object.c	1100	1117	PyObject_RichCompare	PyObject_RichCompare(PyObject *v
 Objects/object.c	1122	1148	PyObject_RichCompareBool	PyObject_RichCompareBool(PyObject *v, PyObject *w, int op)	modelled	typeobj-richcomparebool-identity	
 Objects/object.c	1151	1156	PyObject_HashNotImplemented	PyObject_HashNotImplemented(PyObject *v)	modelled	c-wp-Objects-object-c-PyObject-HashNotImplemented-L1151	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	1159	1177	PyObject_Hash	PyObject_Hash(PyObject *v)	todo		
-Objects/object.c	1180	1192	PyObject_GetAttrString	PyObject_GetAttrString(PyObject *v, const char *name)	todo		
+Objects/object.c	1180	1192	PyObject_GetAttrString	PyObject_GetAttrString(PyObject *v, const char *name)	modelled	c-wp-Objects-object-c-PyObject-GetAttrString-L1180	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	1195	1201	PyObject_HasAttrStringWithError	PyObject_HasAttrStringWithError(PyObject *obj, const char *name)	modelled	c-wp-Objects-object-c-PyObject-HasAttrStringWithError-L1195	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	1205	1216	PyObject_HasAttrString	PyObject_HasAttrString(PyObject *obj, const char *name)	modelled	c-wp-Objects-object-c-PyObject-HasAttrString-L1205	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	1219	1243	PyObject_SetAttrString	PyObject_SetAttrString(PyObject *v, const char *name, PyObject *w)	todo		changed-in-3.15:
 Objects/object.c	1246	1249	PyObject_DelAttrString	PyObject_DelAttrString(PyObject *v, const char *name)	modelled	c-wp-Objects-object-c-PyObject-DelAttrString-L1246	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/object.c	1252	1266	_PyObject_IsAbstract	_PyObject_IsAbstract(PyObject *obj)	todo		
+Objects/object.c	1252	1266	_PyObject_IsAbstract	_PyObject_IsAbstract(PyObject *obj)	modelled	c-wp-Objects-object-c-PyObject-IsAbstract-L1252	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	1269	1280	_PyObject_GetAttrId	_PyObject_GetAttrId(PyObject *v, _Py_Identifier *name)	modelled	c-wp-Objects-object-c-PyObject-GetAttrId-L1269	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	1283	1308	_PyObject_SetAttributeErrorContext	_PyObject_SetAttributeErrorContext(PyObject* v, PyObject* name)	todo		changed-in-3.15:
 Objects/object.c	1311	1342	PyObject_GetAttr	PyObject_GetAttr(PyObject *v, PyObject *name)	modelled	typeobj-optional-attr-agrees	

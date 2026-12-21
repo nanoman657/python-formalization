@@ -5,7 +5,7 @@ Python/errors.c	59	99	_PyErr_Restore	_PyErr_Restore(PyThreadState *tstate, PyObj
 Python/errors.c	102	106	PyErr_Restore	PyErr_Restore(PyObject *type, PyObject *value, PyObject *traceback)	modelled	c-wp-Python-errors-c-PyErr-Restore-L102	c-wp (CPython 3.15.2 source-AST mirror)
 Python/errors.c	109	113	PyErr_SetRaisedException	PyErr_SetRaisedException(PyObject *exc)	modelled	c-wp-Python-errors-c-PyErr-SetRaisedException-L109	c-wp (CPython 3.15.2 source-AST mirror)
 Python/errors.c	116	127	_PyErr_GetTopmostException	_PyErr_GetTopmostException(PyThreadState *tstate)	todo		
-Python/errors.c	130	149	get_normalization_failure_note	get_normalization_failure_note(PyThreadState *tstate, PyObject *exception, PyObject *value)	todo		
+Python/errors.c	130	149	get_normalization_failure_note	get_normalization_failure_note(PyThreadState *tstate, PyObject *exception, PyObject *value)	modelled	c-wp-Python-errors-c-get-normalization-failure-note-L130	c-wp (CPython 3.15.2 source-AST mirror)
 Python/errors.c	152	241	_PyErr_SetObject	_PyErr_SetObject(PyThreadState *tstate, PyObject *exception, PyObject *value)	todo		
 Python/errors.c	244	248	PyErr_SetObject	PyErr_SetObject(PyObject *exception, PyObject *value)	modelled	c-wp-Python-errors-c-PyErr-SetObject-L244	c-wp (CPython 3.15.2 source-AST mirror)
 Python/errors.c	258	275	_PyErr_SetKeyError	_PyErr_SetKeyError(PyObject *arg)	todo		
@@ -29,7 +29,7 @@ Python/errors.c	556	560	PyErr_Clear	PyErr_Clear(void)	modelled	c-wp-Python-error
 Python/errors.c	563	574	get_exc_type	get_exc_type(PyObject *exc_value) /* returns a strong ref */	modelled	c-wp-Python-errors-c-get-exc-type-L563	c-wp (CPython 3.15.2 source-AST mirror)
 Python/errors.c	577	587	get_exc_traceback	get_exc_traceback(PyObject *exc_value) /* returns a strong ref */	modelled	c-wp-Python-errors-c-get-exc-traceback-L577	c-wp (CPython 3.15.2 source-AST mirror)
 Python/errors.c	590	598	_PyErr_GetExcInfo	_PyErr_GetExcInfo(PyThreadState *tstate, PyObject **p_type, PyObject **p_value, PyObject **p_traceback)	todo		
-Python/errors.c	601	609	_PyErr_GetHandledException	_PyErr_GetHandledException(PyThreadState *tstate)	todo		
+Python/errors.c	601	609	_PyErr_GetHandledException	_PyErr_GetHandledException(PyThreadState *tstate)	modelled	c-wp-Python-errors-c-PyErr-GetHandledException-L601	c-wp (CPython 3.15.2 source-AST mirror)
 Python/errors.c	612	616	PyErr_GetHandledException	PyErr_GetHandledException(void)	modelled	c-wp-Python-errors-c-PyErr-GetHandledException-L612	c-wp (CPython 3.15.2 source-AST mirror)
 Python/errors.c	619	622	_PyErr_SetHandledException	_PyErr_SetHandledException(PyThreadState *tstate, PyObject *exc)	todo		
 Python/errors.c	625	629	PyErr_SetHandledException	PyErr_SetHandledException(PyObject *exc)	modelled	c-wp-Python-errors-c-PyErr-SetHandledException-L625	c-wp (CPython 3.15.2 source-AST mirror)
@@ -83,9 +83,9 @@ Python/errors.c	1802	1805	PyErr_WriteUnraisable	PyErr_WriteUnraisable(PyObject *
 Python/errors.c	1809	1812	PyErr_SyntaxLocation	PyErr_SyntaxLocation(const char *filename, int lineno)	modelled	c-wp-Python-errors-c-PyErr-SyntaxLocation-L1809	c-wp (CPython 3.15.2 source-AST mirror)
 Python/errors.c	1820	1921	PyErr_SyntaxLocationObjectEx	PyErr_SyntaxLocationObjectEx(PyObject *filename, int lineno, int col_offset, int end_lineno, int end_col_offset)	todo		
 Python/errors.c	1924	1926	PyErr_SyntaxLocationObject	PyErr_SyntaxLocationObject(PyObject *filename, int lineno, int col_offset) {	modelled	c-wp-Python-errors-c-PyErr-SyntaxLocationObject-L1924	c-wp (CPython 3.15.2 source-AST mirror)
-Python/errors.c	1935	1950	PyErr_SyntaxLocationEx	PyErr_SyntaxLocationEx(const char *filename, int lineno, int col_offset)	todo		
+Python/errors.c	1935	1950	PyErr_SyntaxLocationEx	PyErr_SyntaxLocationEx(const char *filename, int lineno, int col_offset)	modelled	c-wp-Python-errors-c-PyErr-SyntaxLocationEx-L1935	c-wp (CPython 3.15.2 source-AST mirror)
 Python/errors.c	1956	1973	_PyErr_RaiseSyntaxError	_PyErr_RaiseSyntaxError(PyObject *msg, PyObject *filename, int lineno, int col_offset, int end_lineno, int end_col_offset)	todo		
-Python/errors.c	1980	1997	_PyErr_EmitSyntaxWarning	_PyErr_EmitSyntaxWarning(PyObject *msg, PyObject *filename, int lineno, int col_offset, int end_lineno, int end_col_offset, PyObject *module)	todo		changed-in-3.15:
+Python/errors.c	1980	1997	_PyErr_EmitSyntaxWarning	_PyErr_EmitSyntaxWarning(PyObject *msg, PyObject *filename, int lineno, int col_offset, int end_lineno, int end_col_offset, PyObject *module)	modelled	c-wp-Python-errors-c-PyErr-EmitSyntaxWarning-L1980	c-wp (CPython 3.15.2 source-AST mirror)
 Python/errors.c	2006	2044	err_programtext	err_programtext(FILE *fp, int lineno, const char* encoding)	todo		
 Python/errors.c	2047	2061	PyErr_ProgramText	PyErr_ProgramText(const char *filename, int lineno)	modelled	c-wp-Python-errors-c-PyErr-ProgramText-L2047	c-wp (CPython 3.15.2 source-AST mirror)
 Python/errors.c	2067	2098	_PyErr_ProgramDecodedTextObject	_PyErr_ProgramDecodedTextObject(PyObject *filename, int lineno, const char* encoding)	todo		

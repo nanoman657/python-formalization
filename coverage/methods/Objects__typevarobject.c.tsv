@@ -8,7 +8,7 @@ Objects/typevarobject.c	154	159	constevaluator_traverse	constevaluator_traverse(
 Objects/typevarobject.c	162	167	constevaluator_clear	constevaluator_clear(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (constevaluator_clear)
 Objects/typevarobject.c	170	174	constevaluator_repr	constevaluator_repr(PyObject *self)	modelled	c-wp-Objects-typevarobject-c-constevaluator-repr-L170	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typevarobject.c	177	225	constevaluator_call	constevaluator_call(PyObject *self, PyObject *args, PyObject *kwargs)	todo		
-Objects/typevarobject.c	228	240	constevaluator_alloc	constevaluator_alloc(PyObject *value)	todo		
+Objects/typevarobject.c	228	240	constevaluator_alloc	constevaluator_alloc(PyObject *value)	modelled	c-wp-Objects-typevarobject-c-constevaluator-alloc-L228	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typevarobject.c	268	332	_Py_typing_type_repr	_Py_typing_type_repr(PyUnicodeWriter *writer, PyObject *p)	todo		
 Objects/typevarobject.c	336	351	call_typing_func_object	call_typing_func_object(const char *name, PyObject **args, size_t nargs)	modelled	c-wp-Objects-typevarobject-c-call-typing-func-object-L336	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/typevarobject.c	354	368	type_check	type_check(PyObject *arg, const char *msg)	modelled	c-wp-Objects-typevarobject-c-type-check-L354	c-wp (CPython 3.15.2 source-AST mirror)

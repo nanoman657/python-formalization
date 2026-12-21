@@ -42,8 +42,8 @@ Python/gc.c	1169	1219	deduce_unreachable	deduce_unreachable(PyGC_Head *base, PyG
 Python/gc.c	1235	1251	handle_resurrected_objects	handle_resurrected_objects(PyGC_Head *unreachable, PyGC_Head* still_unreachable, PyGC_Head *old_generation)	modelled	c-wp-Python-gc-c-handle-resurrected-objects-L1235	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1258	1309	invoke_gc_callback	invoke_gc_callback(PyThreadState *tstate, const char *phase, int generation, struct gc_generation_stats *stats)	todo		changed-in-3.15:
 Python/gc.c	1316	1365	gc_select_generation	gc_select_generation(GCState *gcstate)	todo		
-Python/gc.c	1368	1382	gc_get_stats	gc_get_stats(GCState *gcstate, int gen)	todo		changed-in-3.15: new function
-Python/gc.c	1385	1397	gc_get_prev_stats	gc_get_prev_stats(GCState *gcstate, int gen)	todo		changed-in-3.15: new function
+Python/gc.c	1368	1382	gc_get_stats	gc_get_stats(GCState *gcstate, int gen)	modelled	c-wp-Python-gc-c-gc-get-stats-L1368	c-wp (CPython 3.15.2 source-AST mirror)
+Python/gc.c	1385	1397	gc_get_prev_stats	gc_get_prev_stats(GCState *gcstate, int gen)	modelled	c-wp-Python-gc-c-gc-get-prev-stats-L1385	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1400	1424	add_stats	add_stats(GCState *gcstate, int gen, struct gc_generation_stats *stats)	todo		changed-in-3.15: new function
 Python/gc.c	1429	1656	gc_collect_main	gc_collect_main(PyThreadState *tstate, int generation, _PyGC_Reason reason)	todo		changed-in-3.15:
 Python/gc.c	1659	1669	referrersvisit	referrersvisit(PyObject* obj, void *arg)	todo		
@@ -51,12 +51,12 @@ Python/gc.c	1672	1690	gc_referrers_for	gc_referrers_for(PyObject *objs, PyGC_Hea
 Python/gc.c	1693	1708	_PyGC_GetReferrers	_PyGC_GetReferrers(PyInterpreterState *interp, PyObject *objs)	todo		
 Python/gc.c	1711	1739	_PyGC_GetObjects	_PyGC_GetObjects(PyInterpreterState *interp, int generation)	todo		
 Python/gc.c	1742	1749	_PyGC_Freeze	_PyGC_Freeze(PyInterpreterState *interp)	todo		
-Python/gc.c	1752	1757	_PyGC_Unfreeze	_PyGC_Unfreeze(PyInterpreterState *interp)	todo		
+Python/gc.c	1752	1757	_PyGC_Unfreeze	_PyGC_Unfreeze(PyInterpreterState *interp)	modelled	c-wp-Python-gc-c-PyGC-Unfreeze-L1752	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1760	1764	_PyGC_GetFreezeCount	_PyGC_GetFreezeCount(PyInterpreterState *interp)	modelled	c-wp-Python-gc-c-PyGC-GetFreezeCount-L1760	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1768	1774	PyGC_Enable	PyGC_Enable(void)	modelled	c-wp-Python-gc-c-PyGC-Enable-L1768	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1777	1783	PyGC_Disable	PyGC_Disable(void)	modelled	c-wp-Python-gc-c-PyGC-Disable-L1777	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1786	1790	PyGC_IsEnabled	PyGC_IsEnabled(void)	modelled	c-wp-Python-gc-c-PyGC-IsEnabled-L1786	c-wp (CPython 3.15.2 source-AST mirror)
-Python/gc.c	1794	1809	PyGC_Collect	PyGC_Collect(void)	todo		
+Python/gc.c	1794	1809	PyGC_Collect	PyGC_Collect(void)	modelled	c-wp-Python-gc-c-PyGC-Collect-L1794	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1812	1815	_PyGC_Collect	_PyGC_Collect(PyThreadState *tstate, int generation, _PyGC_Reason reason)	modelled	c-wp-Python-gc-c-PyGC-Collect-L1812	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1818	1827	_PyGC_CollectNoFail	_PyGC_CollectNoFail(PyThreadState *tstate)	modelled	c-wp-Python-gc-c-PyGC-CollectNoFail-L1818	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1830	1869	_PyGC_DumpShutdownStats	_PyGC_DumpShutdownStats(PyInterpreterState *interp)	todo		
@@ -69,7 +69,7 @@ Python/gc.c	1954	1962	PyObject_GC_UnTrack	PyObject_GC_UnTrack(void *op_raw)	mode
 Python/gc.c	1965	1968	PyObject_IS_GC	PyObject_IS_GC(PyObject *obj)	modelled	c-wp-Python-gc-c-PyObject-IS-GC-L1965	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1971	1977	_Py_ScheduleGC	_Py_ScheduleGC(PyThreadState *tstate)	modelled	c-wp-Python-gc-c-Py-ScheduleGC-L1971	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1980	1999	_PyObject_GC_Link	_PyObject_GC_Link(PyObject *op)	todo		
-Python/gc.c	2002	2009	_Py_RunGC	_Py_RunGC(PyThreadState *tstate)	todo		
+Python/gc.c	2002	2009	_Py_RunGC	_Py_RunGC(PyThreadState *tstate)	modelled	c-wp-Python-gc-c-Py-RunGC-L2002	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	2012	2028	gc_alloc	gc_alloc(PyTypeObject *tp, size_t basicsize, size_t presize)	modelled	c-wp-Python-gc-c-gc-alloc-L2012	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	2032	2048	_PyObject_GC_New	_PyObject_GC_New(PyTypeObject *tp)	todo		
 Python/gc.c	2051	2067	_PyObject_GC_NewVar	_PyObject_GC_NewVar(PyTypeObject *tp, Py_ssize_t nitems)	modelled	c-wp-Python-gc-c-PyObject-GC-NewVar-L2051	c-wp (CPython 3.15.2 source-AST mirror)

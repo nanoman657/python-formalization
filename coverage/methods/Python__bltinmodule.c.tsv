@@ -43,7 +43,7 @@ Python/bltinmodule.c	1898	1914	builtin_iter	builtin_iter(PyObject *self, PyObjec
 Python/bltinmodule.c	1936	1940	builtin_aiter	builtin_aiter(PyObject *module, PyObject *async_iterable) /*[clinic end generated code: output=1bae108d86f7960e input=473993d0cacc7d23]*/	modelled	c-wp-Python-bltinmodule-c-builtin-aiter-L1936	c-wp (CPython 3.15.2 source-AST mirror)
 Python/bltinmodule.c	1958	1985	builtin_anext_impl	builtin_anext_impl(PyObject *module, PyObject *aiterator, PyObject *default_value) /*[clinic end generated code: output=f02c060c163a81fa input=f3dc5a93f073e5ac]*/	todo		
 Python/bltinmodule.c	1998	2009	builtin_len	builtin_len(PyObject *module, PyObject *obj) /*[clinic end generated code: output=fa7a270d314dfb6c input=bc55598da9e9c9b5]*/	modelled	c-wp-Python-bltinmodule-c-builtin-len-L1998	c-wp (CPython 3.15.2 source-AST mirror)
-Python/bltinmodule.c	2024	2042	builtin_locals_impl	builtin_locals_impl(PyObject *module) /*[clinic end generated code: output=b46c94015ce11448 input=989cc75c22167c42]*/	todo		
+Python/bltinmodule.c	2024	2042	builtin_locals_impl	builtin_locals_impl(PyObject *module) /*[clinic end generated code: output=b46c94015ce11448 input=989cc75c22167c42]*/	modelled	c-wp-Python-bltinmodule-c-builtin-locals-impl-L2024	c-wp (CPython 3.15.2 source-AST mirror)
 Python/bltinmodule.c	2046	2161	min_max	min_max(PyObject *const *args, Py_ssize_t nargs, PyObject *kwnames, int op)	todo		
 Python/bltinmodule.c	2165	2168	builtin_min	builtin_min(PyObject *self, PyObject *const *args, Py_ssize_t nargs, PyObject *kwnames)	modelled	c-wp-Python-bltinmodule-c-builtin-min-L2165	c-wp (CPython 3.15.2 source-AST mirror)
 Python/bltinmodule.c	2182	2185	builtin_max	builtin_max(PyObject *self, PyObject *const *args, Py_ssize_t nargs, PyObject *kwnames)	modelled	c-wp-Python-bltinmodule-c-builtin-max-L2182	c-wp (CPython 3.15.2 source-AST mirror)
@@ -57,7 +57,7 @@ Python/bltinmodule.c	2695	2712	builtin_round_impl	builtin_round_impl(PyObject *m
 Python/bltinmodule.c	2745	2773	builtin_sorted	builtin_sorted(PyObject *self, PyObject *const *args, Py_ssize_t nargs, PyObject *kwnames)	todo		
 Python/bltinmodule.c	2778	2810	builtin_vars	builtin_vars(PyObject *self, PyObject *args)	todo		
 Python/bltinmodule.c	2832	2835	cs_from_double	cs_from_double(double x)	modelled	c-wp-Python-bltinmodule-c-cs-from-double-L2832	c-wp (CPython 3.15.2 source-AST mirror)
-Python/bltinmodule.c	2838	2848	cs_add	cs_add(CompensatedSum total, double x)	todo		
+Python/bltinmodule.c	2838	2848	cs_add	cs_add(CompensatedSum total, double x)	modelled	c-wp-Python-bltinmodule-c-cs-add-L2838	c-wp (CPython 3.15.2 source-AST mirror)
 Python/bltinmodule.c	2851	2860	cs_to_double	cs_to_double(CompensatedSum total)	modelled	c-wp-Python-bltinmodule-c-cs-to-double-L2851	c-wp (CPython 3.15.2 source-AST mirror)
 Python/bltinmodule.c	2878	3111	builtin_sum_impl	builtin_sum_impl(PyObject *module, PyObject *iterable, PyObject *start) /*[clinic end generated code: output=df758cec7d1d302f input=d464d57815196b73]*/	todo		
 Python/bltinmodule.c	3130	3140	builtin_isinstance_impl	builtin_isinstance_impl(PyObject *module, PyObject *obj, PyObject *class_or_tuple) /*[clinic end generated code: output=6faf01472c13b003 input=5d74d547df498f38]*/	modelled	c-wp-Python-bltinmodule-c-builtin-isinstance-impl-L3130	c-wp (CPython 3.15.2 source-AST mirror)
