@@ -69,6 +69,10 @@ import PyLean.CWP.CWave12d
 import PyLean.CWP.CWave12e
 import PyLean.CWP.CWave12f
 import PyLean.CWP.CWave12g
+import PyLean.CWP.CWave13a
+import PyLean.CWP.CWave13b
+import PyLean.CWP.CWave13c
+import PyLean.CWP.CWave13d
 
 /-!
 PyLean.CWP — Aggregator module for C-level formalization entries emitted by
@@ -146,6 +150,10 @@ def entries : List Entry :=
   PyLean.CWP.CWave12d.entries ++
   PyLean.CWP.CWave12e.entries ++
   PyLean.CWP.CWave12f.entries ++
-  PyLean.CWP.CWave12g.entries
+  PyLean.CWP.CWave12g.entries ++
+  PyLean.CWP.CWave13a.entries ++
+  PyLean.CWP.CWave13b.entries ++
+  PyLean.CWP.CWave13c.entries ++
+  PyLean.CWP.CWave13d.entries
 
 end PyLean.CWP

@@ -1,9 +1,9 @@
 file	line	endline	name	signature	status	entry	note
-Python/flowgraph.c	101	105	is_block_push	is_block_push(cfg_instr *i)	todo		
-Python/flowgraph.c	108	111	is_jump	is_jump(cfg_instr *i)	todo		
+Python/flowgraph.c	101	105	is_block_push	is_block_push(cfg_instr *i)	modelled	c-wp-Python-flowgraph-c-is-block-push-L101	c-wp (CPython 3.15.2 source-AST mirror)
+Python/flowgraph.c	108	111	is_jump	is_jump(cfg_instr *i)	modelled	c-wp-Python-flowgraph-c-is-jump-L108	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	144	158	basicblock_next_instr	basicblock_next_instr(basicblock *b)	todo		
 Python/flowgraph.c	161	168	basicblock_last_instr	basicblock_last_instr(const basicblock *b) {	todo		
-Python/flowgraph.c	175	187	cfg_builder_new_block	cfg_builder_new_block(cfg_builder *g)	todo		
+Python/flowgraph.c	175	187	cfg_builder_new_block	cfg_builder_new_block(cfg_builder *g)	modelled	c-wp-Python-flowgraph-c-cfg-builder-new-block-L175	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	190	211	basicblock_addop	basicblock_addop(basicblock *b, int opcode, int oparg, location loc, basicblock *except)	todo		changed-in-3.15:
 Python/flowgraph.c	214	228	basicblock_add_jump	basicblock_add_jump(basicblock *b, int opcode, basicblock *target, location loc, basicblock *except)	todo		changed-in-3.15:
 Python/flowgraph.c	231	241	basicblock_append_instructions	basicblock_append_instructions(basicblock *to, basicblock *from)	todo		
@@ -18,16 +18,16 @@ Python/flowgraph.c	345	351	cfg_builder_use_next_block	cfg_builder_use_next_block
 Python/flowgraph.c	354	357	basicblock_exits_scope	basicblock_exits_scope(const basicblock *b) {	todo		
 Python/flowgraph.c	360	367	basicblock_has_eval_break	basicblock_has_eval_break(const basicblock *b) {	todo		
 Python/flowgraph.c	370	387	cfg_builder_current_block_is_terminated	cfg_builder_current_block_is_terminated(cfg_builder *g)	todo		
-Python/flowgraph.c	390	402	cfg_builder_maybe_start_new_block	cfg_builder_maybe_start_new_block(cfg_builder *g)	todo		
+Python/flowgraph.c	390	402	cfg_builder_maybe_start_new_block	cfg_builder_maybe_start_new_block(cfg_builder *g)	modelled	c-wp-Python-flowgraph-c-cfg-builder-maybe-start-new-block-L390	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	406	421	cfg_builder_check	cfg_builder_check(cfg_builder *g)	todo		
 Python/flowgraph.c	425	435	init_cfg_builder	init_cfg_builder(cfg_builder *g)	todo		
-Python/flowgraph.c	438	451	_PyCfgBuilder_New	_PyCfgBuilder_New(void)	todo		
+Python/flowgraph.c	438	451	_PyCfgBuilder_New	_PyCfgBuilder_New(void)	modelled	c-wp-Python-flowgraph-c-PyCfgBuilder-New-L438	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	454	470	_PyCfgBuilder_Free	_PyCfgBuilder_Free(cfg_builder *g)	todo		
 Python/flowgraph.c	473	484	_PyCfgBuilder_CheckSize	_PyCfgBuilder_CheckSize(cfg_builder *g)	todo		
 Python/flowgraph.c	487	491	_PyCfgBuilder_UseLabel	_PyCfgBuilder_UseLabel(cfg_builder *g, jump_target_label lbl)	todo		
-Python/flowgraph.c	494	498	_PyCfgBuilder_Addop	_PyCfgBuilder_Addop(cfg_builder *g, int opcode, int oparg, location loc)	todo		changed-in-3.15:
+Python/flowgraph.c	494	498	_PyCfgBuilder_Addop	_PyCfgBuilder_Addop(cfg_builder *g, int opcode, int oparg, location loc)	modelled	c-wp-Python-flowgraph-c-PyCfgBuilder-Addop-L494	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	502	508	next_nonempty_block	next_nonempty_block(basicblock *b)	todo		
-Python/flowgraph.c	516	521	no_redundant_nops	no_redundant_nops(cfg_builder *g) {	todo		
+Python/flowgraph.c	516	521	no_redundant_nops	no_redundant_nops(cfg_builder *g) {	modelled	c-wp-Python-flowgraph-c-no-redundant-nops-L516	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	524	542	no_redundant_jumps	no_redundant_jumps(cfg_builder *g) {	todo		
 Python/flowgraph.c	548	600	normalize_jumps_in_block	normalize_jumps_in_block(cfg_builder *g, basicblock *b) {	todo		changed-in-3.15:
 Python/flowgraph.c	604	615	normalize_jumps	normalize_jumps(cfg_builder *g)	todo		
@@ -39,7 +39,7 @@ Python/flowgraph.c	707	717	push_except_block	push_except_block(struct _PyCfgExce
 Python/flowgraph.c	720	723	pop_except_block	pop_except_block(struct _PyCfgExceptStack *stack) {	todo		
 Python/flowgraph.c	726	728	except_stack_top	except_stack_top(struct _PyCfgExceptStack *stack) {	todo		
 Python/flowgraph.c	731	740	make_except_stack	make_except_stack(void) {	todo		
-Python/flowgraph.c	743	751	copy_except_stack	copy_except_stack(struct _PyCfgExceptStack *stack) {	todo		
+Python/flowgraph.c	743	751	copy_except_stack	copy_except_stack(struct _PyCfgExceptStack *stack) {	modelled	c-wp-Python-flowgraph-c-copy-except-stack-L743	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	754	765	make_cfg_traversal_stack	make_cfg_traversal_stack(basicblock *entryblock) {	todo		
 Python/flowgraph.c	781	802	get_stack_effects	Py_LOCAL(int) get_stack_effects(int opcode, int oparg, int jump, stack_effects *effects)	todo		
 Python/flowgraph.c	804	817	stackdepth_push	Py_LOCAL_INLINE(int) stackdepth_push(basicblock ***sp, basicblock *b, int depth)	todo		
@@ -54,7 +54,7 @@ Python/flowgraph.c	1213	1220	basicblock_has_no_lineno	basicblock_has_no_lineno(b
 Python/flowgraph.c	1231	1262	basicblock_inline_small_or_no_lineno_blocks	basicblock_inline_small_or_no_lineno_blocks(basicblock *bb) {	todo		
 Python/flowgraph.c	1265	1278	inline_small_or_no_lineno_blocks	inline_small_or_no_lineno_blocks(basicblock *entryblock) {	todo		
 Python/flowgraph.c	1284	1305	jump_thread	jump_thread(basicblock *bb, cfg_instr *inst, cfg_instr *target, int opcode)	todo		changed-in-3.15:
-Python/flowgraph.c	1308	1313	loads_const	loads_const(int opcode)	todo		changed-in-3.15:
+Python/flowgraph.c	1308	1313	loads_const	loads_const(int opcode)	modelled	c-wp-Python-flowgraph-c-loads-const-L1308	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	1317	1346	get_const_value	get_const_value(int opcode, int oparg, PyObject *co_consts)	todo		changed-in-3.15:
 Python/flowgraph.c	1350	1384	add_const	add_const(PyObject *newconst, PyObject *consts, PyObject *const_cache, _Py_hashtable_t *consts_index)	todo		
 Python/flowgraph.c	1394	1412	get_const_loading_instrs	get_const_loading_instrs(basicblock *bb, int start, cfg_instr **instrs, int size)	todo		
@@ -87,7 +87,7 @@ Python/flowgraph.c	2752	2767	ref_stack_push	ref_stack_push(ref_stack *stack, ref
 Python/flowgraph.c	2770	2776	ref_stack_pop	ref_stack_pop(ref_stack *stack)	todo		
 Python/flowgraph.c	2779	2786	ref_stack_swap_top	ref_stack_swap_top(ref_stack *stack, Py_ssize_t off)	todo		
 Python/flowgraph.c	2789	2793	ref_stack_at	ref_stack_at(ref_stack *stack, Py_ssize_t idx)	todo		
-Python/flowgraph.c	2796	2799	ref_stack_clear	ref_stack_clear(ref_stack *stack)	todo		
+Python/flowgraph.c	2796	2799	ref_stack_clear	ref_stack_clear(ref_stack *stack)	modelled	c-wp-Python-flowgraph-c-ref-stack-clear-L2796	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	2802	2810	ref_stack_fini	ref_stack_fini(ref_stack *stack)	todo		
 Python/flowgraph.c	2822	2831	kill_local	kill_local(uint8_t *instr_flags, ref_stack *refs, int local)	todo		
 Python/flowgraph.c	2834	2840	store_local	store_local(uint8_t *instr_flags, ref_stack *refs, int local, ref r)	todo		
@@ -103,11 +103,11 @@ Python/flowgraph.c	3477	3523	mark_cold	mark_cold(basicblock *entryblock) {	todo
 Python/flowgraph.c	3527	3605	push_cold_blocks_to_end	push_cold_blocks_to_end(cfg_builder *g) {	todo		changed-in-3.15:
 Python/flowgraph.c	3608	3640	convert_pseudo_conditional_jumps	convert_pseudo_conditional_jumps(cfg_builder *g)	todo		
 Python/flowgraph.c	3643	3663	convert_pseudo_ops	convert_pseudo_ops(cfg_builder *g)	todo		
-Python/flowgraph.c	3666	3673	is_exit_or_eval_check_without_lineno	is_exit_or_eval_check_without_lineno(basicblock *b) {	todo		
+Python/flowgraph.c	3666	3673	is_exit_or_eval_check_without_lineno	is_exit_or_eval_check_without_lineno(basicblock *b) {	modelled	c-wp-Python-flowgraph-c-is-exit-or-eval-check-without-lineno-L3666	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	3686	3728	duplicate_exits_without_lineno	duplicate_exits_without_lineno(cfg_builder *g)	todo		
 Python/flowgraph.c	3740	3746	maybe_propagate_location	maybe_propagate_location(basicblock *b, int i, location loc)	todo		changed-in-3.15: new function
 Python/flowgraph.c	3749	3777	propagate_line_numbers	propagate_line_numbers(basicblock *entryblock)	todo		changed-in-3.15:
-Python/flowgraph.c	3780	3785	resolve_line_numbers	resolve_line_numbers(cfg_builder *g, int firstlineno)	todo		
+Python/flowgraph.c	3780	3785	resolve_line_numbers	resolve_line_numbers(cfg_builder *g, int firstlineno)	modelled	c-wp-Python-flowgraph-c-resolve-line-numbers-L3780	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	3788	3838	_PyCfg_OptimizeCodeUnit	_PyCfg_OptimizeCodeUnit(cfg_builder *g, PyObject *consts, PyObject *const_cache, int nlocals, int nparams, int firstlineno)	todo		
 Python/flowgraph.c	3841	3885	build_cellfixedoffsets	build_cellfixedoffsets(_PyCompile_CodeUnitMetadata *umd)	todo		
 Python/flowgraph.c	3891	3945	insert_prefix_instructions	insert_prefix_instructions(_PyCompile_CodeUnitMetadata *umd, basicblock *entryblock, int *fixed, int nfreevars)	todo		changed-in-3.15:
@@ -116,8 +116,8 @@ Python/flowgraph.c	3993	4024	prepare_localsplus	prepare_localsplus(_PyCompile_Co
 Python/flowgraph.c	4027	4089	_PyCfg_FromInstructionSequence	_PyCfg_FromInstructionSequence(_PyInstructionSequence *seq)	todo		
 Python/flowgraph.c	4092	4126	_PyCfg_ToInstructionSequence	_PyCfg_ToInstructionSequence(cfg_builder *g, _PyInstructionSequence *seq)	todo		
 Python/flowgraph.c	4130	4165	_PyCfg_OptimizedCfgToInstructionSequence	_PyCfg_OptimizedCfgToInstructionSequence(cfg_builder *g, _PyCompile_CodeUnitMetadata *umd, int *stackdepth, int *nlocalsplus, _PyInstructionSequence *seq)	todo		changed-in-3.15:
-Python/flowgraph.c	4171	4176	_PyCfg_JumpLabelsToTargets	_PyCfg_JumpLabelsToTargets(cfg_builder *g)	todo		
-Python/flowgraph.c	4181	4188	PyCompile_OpcodeStackEffectWithJump	PyCompile_OpcodeStackEffectWithJump(int opcode, int oparg, int jump)	todo		
-Python/flowgraph.c	4191	4198	PyCompile_OpcodeStackEffect	PyCompile_OpcodeStackEffect(int opcode, int oparg)	todo		
-Python/flowgraph.c	4207	4218	cfg_to_instruction_sequence	cfg_to_instruction_sequence(cfg_builder *g)	todo		
+Python/flowgraph.c	4171	4176	_PyCfg_JumpLabelsToTargets	_PyCfg_JumpLabelsToTargets(cfg_builder *g)	modelled	c-wp-Python-flowgraph-c-PyCfg-JumpLabelsToTargets-L4171	c-wp (CPython 3.15.2 source-AST mirror)
+Python/flowgraph.c	4181	4188	PyCompile_OpcodeStackEffectWithJump	PyCompile_OpcodeStackEffectWithJump(int opcode, int oparg, int jump)	modelled	c-wp-Python-flowgraph-c-PyCompile-OpcodeStackEffectWithJump-L4181	c-wp (CPython 3.15.2 source-AST mirror)
+Python/flowgraph.c	4191	4198	PyCompile_OpcodeStackEffect	PyCompile_OpcodeStackEffect(int opcode, int oparg)	modelled	c-wp-Python-flowgraph-c-PyCompile-OpcodeStackEffect-L4191	c-wp (CPython 3.15.2 source-AST mirror)
+Python/flowgraph.c	4207	4218	cfg_to_instruction_sequence	cfg_to_instruction_sequence(cfg_builder *g)	modelled	c-wp-Python-flowgraph-c-cfg-to-instruction-sequence-L4207	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	4221	4260	_PyCompile_OptimizeCfg	_PyCompile_OptimizeCfg(PyObject *seq, PyObject *consts, int nlocals)	todo		

@@ -5,10 +5,10 @@ Python/sysmodule.c	118	134	PySys_GetOptionalAttr	PySys_GetOptionalAttr(PyObject 
 Python/sysmodule.c	137	146	PySys_GetOptionalAttrString	PySys_GetOptionalAttrString(const char *name, PyObject **value)	todo		changed-in-3.15: new function
 Python/sysmodule.c	149	167	PySys_GetObject	PySys_GetObject(const char *name)	todo		
 Python/sysmodule.c	170	189	sys_set_object	sys_set_object(PyInterpreterState *interp, PyObject *key, PyObject *v)	todo		
-Python/sysmodule.c	192	196	_PySys_SetAttr	_PySys_SetAttr(PyObject *key, PyObject *v)	todo		
+Python/sysmodule.c	192	196	_PySys_SetAttr	_PySys_SetAttr(PyObject *key, PyObject *v)	modelled	c-wp-Python-sysmodule-c-PySys-SetAttr-L192	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	199	206	sys_set_object_str	sys_set_object_str(PyInterpreterState *interp, const char *name, PyObject *v)	todo		
-Python/sysmodule.c	209	213	PySys_SetObject	PySys_SetObject(const char *name, PyObject *v)	todo		
-Python/sysmodule.c	216	227	_PySys_ClearAttrString	_PySys_ClearAttrString(PyInterpreterState *interp, const char *name, int verbose)	todo		
+Python/sysmodule.c	209	213	PySys_SetObject	PySys_SetObject(const char *name, PyObject *v)	modelled	c-wp-Python-sysmodule-c-PySys-SetObject-L209	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	216	227	_PySys_ClearAttrString	_PySys_ClearAttrString(PyInterpreterState *interp, const char *name, int verbose)	modelled	c-wp-Python-sysmodule-c-PySys-ClearAttrString-L216	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	231	241	should_audit	should_audit(PyInterpreterState *interp)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (should_audit)
 Python/sysmodule.c	245	369	sys_audit_tstate	sys_audit_tstate(PyThreadState *ts, const char *event, const char *argFormat, va_list vargs)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (sys_audit_tstate)
 Python/sysmodule.c	372	380	_PySys_Audit	_PySys_Audit(PyThreadState *tstate, const char *event, const char *argFormat, ...)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (_PySys_Audit)
@@ -24,17 +24,17 @@ Python/sysmodule.c	685	740	sys_displayhook_unencodable	sys_displayhook_unencodab
 Python/sysmodule.c	752	812	sys_displayhook	sys_displayhook(PyObject *module, PyObject *o) /*[clinic end generated code: output=347477d006df92ed input=08ba730166d7ef72]*/	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (sys_displayhook)
 Python/sysmodule.c	827	833	sys_excepthook_impl	sys_excepthook_impl(PyObject *module, PyObject *exctype, PyObject *value, PyObject *traceback) /*[clinic end generated code: output=18d99fdda21b6b5e input=ecf606fa826f19d9]*/	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (sys_excepthook_impl)
 Python/sysmodule.c	847	855	sys_exception_impl	sys_exception_impl(PyObject *module) /*[clinic end generated code: output=2381ee2f25953e40 input=c88fbb94b6287431]*/	todo		
-Python/sysmodule.c	868	873	sys_exc_info_impl	sys_exc_info_impl(PyObject *module) /*[clinic end generated code: output=3afd0940cf3a4d30 input=b5c5bf077788a3e5]*/	todo		
+Python/sysmodule.c	868	873	sys_exc_info_impl	sys_exc_info_impl(PyObject *module) /*[clinic end generated code: output=3afd0940cf3a4d30 input=b5c5bf077788a3e5]*/	modelled	c-wp-Python-sysmodule-c-sys-exc-info-impl-L868	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	894	898	sys_unraisablehook	sys_unraisablehook(PyObject *module, PyObject *unraisable) /*[clinic end generated code: output=bb92838b32abaa14 input=ec3af148294af8d3]*/	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (sys_unraisablehook)
-Python/sysmodule.c	916	922	sys_exit_impl	sys_exit_impl(PyObject *module, PyObject *status) /*[clinic end generated code: output=13870986c1ab2ec0 input=b86ca9497baa94f2]*/	todo		
+Python/sysmodule.c	916	922	sys_exit_impl	sys_exit_impl(PyObject *module, PyObject *status) /*[clinic end generated code: output=13870986c1ab2ec0 input=b86ca9497baa94f2]*/	modelled	c-wp-Python-sysmodule-c-sys-exit-impl-L916	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	926	931	get_utf8_unicode	get_utf8_unicode(void)	todo		
-Python/sysmodule.c	940	944	sys_getdefaultencoding_impl	sys_getdefaultencoding_impl(PyObject *module) /*[clinic end generated code: output=256d19dfcc0711e6 input=d416856ddbef6909]*/	todo		
+Python/sysmodule.c	940	944	sys_getdefaultencoding_impl	sys_getdefaultencoding_impl(PyObject *module) /*[clinic end generated code: output=256d19dfcc0711e6 input=d416856ddbef6909]*/	modelled	c-wp-Python-sysmodule-c-sys-getdefaultencoding-impl-L940	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	953	969	sys_getfilesystemencoding_impl	sys_getfilesystemencoding_impl(PyObject *module) /*[clinic end generated code: output=1dc4bdbe9be44aa7 input=8475f8649b8c7d8c]*/	todo		
 Python/sysmodule.c	978	989	sys_getfilesystemencodeerrors_impl	sys_getfilesystemencodeerrors_impl(PyObject *module) /*[clinic end generated code: output=ba77b36bbf7c96f5 input=22a1e8365566f1e5]*/	todo		
-Python/sysmodule.c	1005	1019	sys_intern_impl	sys_intern_impl(PyObject *module, PyObject *s) /*[clinic end generated code: output=be680c24f5c9e5d6 input=849483c006924e2f]*/	todo		
-Python/sysmodule.c	1032	1036	sys__is_interned_impl	sys__is_interned_impl(PyObject *module, PyObject *string) /*[clinic end generated code: output=c3678267b4e9d7ed input=039843e17883b606]*/	todo		
-Python/sysmodule.c	1050	1054	sys__is_immortal_impl	sys__is_immortal_impl(PyObject *module, PyObject *op) /*[clinic end generated code: output=c2f5d6a80efb8d1a input=4609c9bf5481db76]*/	todo		
-Python/sysmodule.c	1073	1084	call_trampoline	call_trampoline(PyThreadState *tstate, PyObject* callback, PyFrameObject *frame, int what, PyObject *arg)	todo		
+Python/sysmodule.c	1005	1019	sys_intern_impl	sys_intern_impl(PyObject *module, PyObject *s) /*[clinic end generated code: output=be680c24f5c9e5d6 input=849483c006924e2f]*/	modelled	c-wp-Python-sysmodule-c-sys-intern-impl-L1005	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	1032	1036	sys__is_interned_impl	sys__is_interned_impl(PyObject *module, PyObject *string) /*[clinic end generated code: output=c3678267b4e9d7ed input=039843e17883b606]*/	modelled	c-wp-Python-sysmodule-c-sys-is-interned-impl-L1032	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	1050	1054	sys__is_immortal_impl	sys__is_immortal_impl(PyObject *module, PyObject *op) /*[clinic end generated code: output=c2f5d6a80efb8d1a input=4609c9bf5481db76]*/	modelled	c-wp-Python-sysmodule-c-sys-is-immortal-impl-L1050	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	1073	1084	call_trampoline	call_trampoline(PyThreadState *tstate, PyObject* callback, PyFrameObject *frame, int what, PyObject *arg)	modelled	c-wp-Python-sysmodule-c-call-trampoline-L1073	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	1087	1099	profile_trampoline	profile_trampoline(PyObject *self, PyFrameObject *frame, int what, PyObject *arg)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (profile_trampoline)
 Python/sysmodule.c	1102	1131	trace_trampoline	trace_trampoline(PyObject *self, PyFrameObject *frame, int what, PyObject *arg)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (trace_trampoline)
 Python/sysmodule.c	1146	1161	sys_settrace	sys_settrace(PyObject *module, PyObject *function) /*[clinic end generated code: output=999d12e9d6ec4678 input=8107feb01c5f1c4e]*/	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (sys_settrace)
@@ -43,60 +43,60 @@ Python/sysmodule.c	1204	1213	sys_gettrace_impl	sys_gettrace_impl(PyObject *modul
 Python/sysmodule.c	1228	1243	sys_setprofile	sys_setprofile(PyObject *module, PyObject *function) /*[clinic end generated code: output=1c3503105939db9c input=055d0d7961413a62]*/	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (sys_setprofile)
 Python/sysmodule.c	1259	1275	sys__setprofileallthreads	sys__setprofileallthreads(PyObject *module, PyObject *arg) /*[clinic end generated code: output=2d61319e27b309fe input=9a3dc3352c63b471]*/	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (sys__setprofileallthreads)
 Python/sysmodule.c	1286	1295	sys_getprofile_impl	sys_getprofile_impl(PyObject *module) /*[clinic end generated code: output=579b96b373448188 input=1b3209d89a32965d]*/	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (sys_getprofile_impl)
-Python/sysmodule.c	1315	1325	sys_setswitchinterval_impl	sys_setswitchinterval_impl(PyObject *module, double interval) /*[clinic end generated code: output=65a19629e5153983 input=561b477134df91d9]*/	todo		
-Python/sysmodule.c	1335	1339	sys_getswitchinterval_impl	sys_getswitchinterval_impl(PyObject *module) /*[clinic end generated code: output=a38c277c85b5096d input=bdf9d39c0ebbbb6f]*/	todo		
+Python/sysmodule.c	1315	1325	sys_setswitchinterval_impl	sys_setswitchinterval_impl(PyObject *module, double interval) /*[clinic end generated code: output=65a19629e5153983 input=561b477134df91d9]*/	modelled	c-wp-Python-sysmodule-c-sys-setswitchinterval-impl-L1315	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	1335	1339	sys_getswitchinterval_impl	sys_getswitchinterval_impl(PyObject *module) /*[clinic end generated code: output=a38c277c85b5096d input=bdf9d39c0ebbbb6f]*/	modelled	c-wp-Python-sysmodule-c-sys-getswitchinterval-impl-L1335	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	1355	1379	sys_setrecursionlimit_impl	sys_setrecursionlimit_impl(PyObject *module, int new_limit) /*[clinic end generated code: output=35e1c64754800ace input=b0f7a23393924af3]*/	todo		
-Python/sysmodule.c	1395	1402	sys_set_coroutine_origin_tracking_depth_impl	sys_set_coroutine_origin_tracking_depth_impl(PyObject *module, int depth) /*[clinic end generated code: output=0a2123c1cc6759c5 input=a1d0a05f89d2c426]*/	todo		
-Python/sysmodule.c	1411	1415	sys_get_coroutine_origin_tracking_depth_impl	sys_get_coroutine_origin_tracking_depth_impl(PyObject *module) /*[clinic end generated code: output=3699f7be95a3afb8 input=335266a71205b61a]*/	todo		
+Python/sysmodule.c	1395	1402	sys_set_coroutine_origin_tracking_depth_impl	sys_set_coroutine_origin_tracking_depth_impl(PyObject *module, int depth) /*[clinic end generated code: output=0a2123c1cc6759c5 input=a1d0a05f89d2c426]*/	modelled	c-wp-Python-sysmodule-c-sys-set-coroutine-origin-tracking-depth-impl-L1395	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	1411	1415	sys_get_coroutine_origin_tracking_depth_impl	sys_get_coroutine_origin_tracking_depth_impl(PyObject *module) /*[clinic end generated code: output=3699f7be95a3afb8 input=335266a71205b61a]*/	modelled	c-wp-Python-sysmodule-c-sys-get-coroutine-origin-tracking-depth-impl-L1411	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	1439	1494	sys_set_asyncgen_hooks	sys_set_asyncgen_hooks(PyObject *self, PyObject *args, PyObject *kw)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (sys_set_asyncgen_hooks)
 Python/sysmodule.c	1511	1535	sys_get_asyncgen_hooks_impl	sys_get_asyncgen_hooks_impl(PyObject *module) /*[clinic end generated code: output=53a253707146f6cf input=3676b9ea62b14625]*/	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (sys_get_asyncgen_hooks_impl)
 Python/sysmodule.c	1569	1603	get_hash_info	get_hash_info(PyThreadState *tstate)	todo		changed-in-3.15:
-Python/sysmodule.c	1615	1619	sys_getrecursionlimit_impl	sys_getrecursionlimit_impl(PyObject *module) /*[clinic end generated code: output=d571fb6b4549ef2e input=1c6129fd2efaeea8]*/	todo		
+Python/sysmodule.c	1615	1619	sys_getrecursionlimit_impl	sys_getrecursionlimit_impl(PyObject *module) /*[clinic end generated code: output=d571fb6b4549ef2e input=1c6129fd2efaeea8]*/	modelled	c-wp-Python-sysmodule-c-sys-getrecursionlimit-impl-L1615	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	1649	1692	_sys_getwindowsversion_from_kernel32	_sys_getwindowsversion_from_kernel32(void)	todo		changed-in-3.15:
 Python/sysmodule.c	1717	1790	sys_getwindowsversion_impl	sys_getwindowsversion_impl(PyObject *module) /*[clinic end generated code: output=1ec063280b932857 input=73a228a328fee63a]*/	excluded		platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Python/sysmodule.c); not in the Linux build this project models
 Python/sysmodule.c	1807	1821	sys__enablelegacywindowsfsencoding_impl	sys__enablelegacywindowsfsencoding_impl(PyObject *module) /*[clinic end generated code: output=f5c3855b45e24fe9 input=2bfa931a20704492]*/	excluded		platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Python/sysmodule.c); not in the Linux build this project models
-Python/sysmodule.c	1845	1851	sys_setdlopenflags_impl	sys_setdlopenflags_impl(PyObject *module, int new_val) /*[clinic end generated code: output=ec918b7fe0a37281 input=4c838211e857a77f]*/	todo		
-Python/sysmodule.c	1863	1869	sys_getdlopenflags_impl	sys_getdlopenflags_impl(PyObject *module) /*[clinic end generated code: output=e92cd1bc5005da6e input=dc4ea0899c53b4b6]*/	todo		
+Python/sysmodule.c	1845	1851	sys_setdlopenflags_impl	sys_setdlopenflags_impl(PyObject *module, int new_val) /*[clinic end generated code: output=ec918b7fe0a37281 input=4c838211e857a77f]*/	modelled	c-wp-Python-sysmodule-c-sys-setdlopenflags-impl-L1845	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	1863	1869	sys_getdlopenflags_impl	sys_getdlopenflags_impl(PyObject *module) /*[clinic end generated code: output=e92cd1bc5005da6e input=dc4ea0899c53b4b6]*/	modelled	c-wp-Python-sysmodule-c-sys-getdlopenflags-impl-L1863	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	1885	1891	sys_mdebug_impl	sys_mdebug_impl(PyObject *module, int flag) /*[clinic end generated code: output=5431d545847c3637 input=151d150ae1636f8a]*/	todo		
 Python/sysmodule.c	1903	1909	sys_get_int_max_str_digits_impl	sys_get_int_max_str_digits_impl(PyObject *module) /*[clinic end generated code: output=0042f5e8ae0e8631 input=77fb74e987ba7ecb]*/	todo		
-Python/sysmodule.c	1922	1929	sys_set_int_max_str_digits_impl	sys_set_int_max_str_digits_impl(PyObject *module, int maxdigits) /*[clinic end generated code: output=734d4c2511f2a56d input=d4c0bf50c466d57a]*/	todo		
+Python/sysmodule.c	1922	1929	sys_set_int_max_str_digits_impl	sys_set_int_max_str_digits_impl(PyObject *module, int maxdigits) /*[clinic end generated code: output=734d4c2511f2a56d input=d4c0bf50c466d57a]*/	modelled	c-wp-Python-sysmodule-c-sys-set-int-max-str-digits-impl-L1922	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	1932	1980	_PySys_GetSizeOf	_PySys_GetSizeOf(PyObject *o)	todo		
 Python/sysmodule.c	1983	2008	sys_getsizeof	sys_getsizeof(PyObject *self, PyObject *args, PyObject *kwds)	todo		
-Python/sysmodule.c	2029	2033	sys_getrefcount_impl	sys_getrefcount_impl(PyObject *module, PyObject *object) /*[clinic end generated code: output=5fd477f2264b85b2 input=bf474efd50a21535]*/	todo		
+Python/sysmodule.c	2029	2033	sys_getrefcount_impl	sys_getrefcount_impl(PyObject *module, PyObject *object) /*[clinic end generated code: output=5fd477f2264b85b2 input=bf474efd50a21535]*/	modelled	c-wp-Python-sysmodule-c-sys-getrefcount-impl-L2029	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	2041	2047	sys_gettotalrefcount_impl	sys_gettotalrefcount_impl(PyObject *module) /*[clinic end generated code: output=4103886cf17c25bc input=53b744faa5d2e4f6]*/	todo		
-Python/sysmodule.c	2058	2064	sys_getallocatedblocks_impl	sys_getallocatedblocks_impl(PyObject *module) /*[clinic end generated code: output=f0c4e873f0b6dcf7 input=dab13ee346a0673e]*/	todo		
-Python/sysmodule.c	2076	2085	sys_getunicodeinternedsize_impl	sys_getunicodeinternedsize_impl(PyObject *module, int _only_immortal) /*[clinic end generated code: output=29a6377a94a14f70 input=0330b3408dd5bcc6]*/	todo		
+Python/sysmodule.c	2058	2064	sys_getallocatedblocks_impl	sys_getallocatedblocks_impl(PyObject *module) /*[clinic end generated code: output=f0c4e873f0b6dcf7 input=dab13ee346a0673e]*/	modelled	c-wp-Python-sysmodule-c-sys-getallocatedblocks-impl-L2058	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	2076	2085	sys_getunicodeinternedsize_impl	sys_getunicodeinternedsize_impl(PyObject *module, int _only_immortal) /*[clinic end generated code: output=29a6377a94a14f70 input=0330b3408dd5bcc6]*/	modelled	c-wp-Python-sysmodule-c-sys-getunicodeinternedsize-impl-L2076	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	2105	2132	sys__getframe_impl	sys__getframe_impl(PyObject *module, int depth) /*[clinic end generated code: output=d438776c04d59804 input=c1be8a6464b11ee5]*/	todo		
-Python/sysmodule.c	2144	2148	sys__current_frames_impl	sys__current_frames_impl(PyObject *module) /*[clinic end generated code: output=d2a41ac0a0a3809a input=e1ce34f43501e0d6]*/	todo		
-Python/sysmodule.c	2160	2164	sys__current_exceptions_impl	sys__current_exceptions_impl(PyObject *module) /*[clinic end generated code: output=2ccfd838c746f0ba input=4ba429b6cfcd736d]*/	todo		
-Python/sysmodule.c	2181	2185	sys_call_tracing_impl	sys_call_tracing_impl(PyObject *module, PyObject *func, PyObject *funcargs) /*[clinic end generated code: output=7e4999853cd4e5a6 input=5102e8b11049f92f]*/	todo		
-Python/sysmodule.c	2197	2208	sys__debugmallocstats_impl	sys__debugmallocstats_impl(PyObject *module) /*[clinic end generated code: output=ec3565f8c7cee46a input=33c0c9c416f98424]*/	todo		
-Python/sysmodule.c	2223	2236	sys__clear_type_cache_impl	sys__clear_type_cache_impl(PyObject *module) /*[clinic end generated code: output=20e48ca54a6f6971 input=127f3e04a8d9b555]*/	todo		
-Python/sysmodule.c	2245	2259	sys__clear_internal_caches_impl	sys__clear_internal_caches_impl(PyObject *module) /*[clinic end generated code: output=0ee128670a4966d6 input=253e741ca744f6e8]*/	todo		
-Python/sysmodule.c	2271	2275	sys_is_finalizing_impl	sys_is_finalizing_impl(PyObject *module) /*[clinic end generated code: output=735b5ff7962ab281 input=f0df747a039948a5]*/	todo		
+Python/sysmodule.c	2144	2148	sys__current_frames_impl	sys__current_frames_impl(PyObject *module) /*[clinic end generated code: output=d2a41ac0a0a3809a input=e1ce34f43501e0d6]*/	modelled	c-wp-Python-sysmodule-c-sys-current-frames-impl-L2144	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	2160	2164	sys__current_exceptions_impl	sys__current_exceptions_impl(PyObject *module) /*[clinic end generated code: output=2ccfd838c746f0ba input=4ba429b6cfcd736d]*/	modelled	c-wp-Python-sysmodule-c-sys-current-exceptions-impl-L2160	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	2181	2185	sys_call_tracing_impl	sys_call_tracing_impl(PyObject *module, PyObject *func, PyObject *funcargs) /*[clinic end generated code: output=7e4999853cd4e5a6 input=5102e8b11049f92f]*/	modelled	c-wp-Python-sysmodule-c-sys-call-tracing-impl-L2181	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	2197	2208	sys__debugmallocstats_impl	sys__debugmallocstats_impl(PyObject *module) /*[clinic end generated code: output=ec3565f8c7cee46a input=33c0c9c416f98424]*/	modelled	c-wp-Python-sysmodule-c-sys-debugmallocstats-impl-L2197	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	2223	2236	sys__clear_type_cache_impl	sys__clear_type_cache_impl(PyObject *module) /*[clinic end generated code: output=20e48ca54a6f6971 input=127f3e04a8d9b555]*/	modelled	c-wp-Python-sysmodule-c-sys-clear-type-cache-impl-L2223	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	2245	2259	sys__clear_internal_caches_impl	sys__clear_internal_caches_impl(PyObject *module) /*[clinic end generated code: output=0ee128670a4966d6 input=253e741ca744f6e8]*/	modelled	c-wp-Python-sysmodule-c-sys-clear-internal-caches-impl-L2245	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	2271	2275	sys_is_finalizing_impl	sys_is_finalizing_impl(PyObject *module) /*[clinic end generated code: output=735b5ff7962ab281 input=f0df747a039948a5]*/	modelled	c-wp-Python-sysmodule-c-sys-is-finalizing-impl-L2271	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	2286	2293	sys__stats_on_impl	sys__stats_on_impl(PyObject *module) /*[clinic end generated code: output=aca53eafcbb4d9fe input=43b5bfe145299e55]*/	todo		changed-in-3.15:
 Python/sysmodule.c	2302	2307	sys__stats_off_impl	sys__stats_off_impl(PyObject *module) /*[clinic end generated code: output=1534c1ee63812214 input=d1a84c60c56cbce2]*/	todo		
 Python/sysmodule.c	2316	2321	sys__stats_clear_impl	sys__stats_clear_impl(PyObject *module) /*[clinic end generated code: output=fb65a2525ee50604 input=3e03f2654f44da96]*/	todo		
 Python/sysmodule.c	2333	2339	sys__stats_dump_impl	sys__stats_dump_impl(PyObject *module) /*[clinic end generated code: output=6e346b4ba0de4489 input=7f3b7758cb59d2ff]*/	todo		
 Python/sysmodule.c	2351	2355	sys_getandroidapilevel_impl	sys_getandroidapilevel_impl(PyObject *module) /*[clinic end generated code: output=214abf183a1c70c1 input=3e6d6c9fcdd24ac6]*/	todo		
 Python/sysmodule.c	2368	2413	sys_activate_stack_trampoline_impl	sys_activate_stack_trampoline_impl(PyObject *module, const char *backend) /*[clinic end generated code: output=5783cdeb51874b43 input=a12df928758a82b4]*/	todo		changed-in-3.15:
-Python/sysmodule.c	2425	2432	sys_deactivate_stack_trampoline_impl	sys_deactivate_stack_trampoline_impl(PyObject *module) /*[clinic end generated code: output=b50da25465df0ef1 input=9f629a6be9fe7fc8]*/	todo		
-Python/sysmodule.c	2441	2450	sys_is_stack_trampoline_active_impl	sys_is_stack_trampoline_active_impl(PyObject *module) /*[clinic end generated code: output=ab2746de0ad9d293 input=29616b7bf6a0b703]*/	todo		
-Python/sysmodule.c	2460	2469	sys_is_remote_debug_enabled_impl	sys_is_remote_debug_enabled_impl(PyObject *module) /*[clinic end generated code: output=7ca3d38bdd5935eb input=7335c4a2fe8cf4f3]*/	todo		
+Python/sysmodule.c	2425	2432	sys_deactivate_stack_trampoline_impl	sys_deactivate_stack_trampoline_impl(PyObject *module) /*[clinic end generated code: output=b50da25465df0ef1 input=9f629a6be9fe7fc8]*/	modelled	c-wp-Python-sysmodule-c-sys-deactivate-stack-trampoline-impl-L2425	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	2441	2450	sys_is_stack_trampoline_active_impl	sys_is_stack_trampoline_active_impl(PyObject *module) /*[clinic end generated code: output=ab2746de0ad9d293 input=29616b7bf6a0b703]*/	modelled	c-wp-Python-sysmodule-c-sys-is-stack-trampoline-active-impl-L2441	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	2460	2469	sys_is_remote_debug_enabled_impl	sys_is_remote_debug_enabled_impl(PyObject *module) /*[clinic end generated code: output=7ca3d38bdd5935eb input=7335c4a2fe8cf4f3]*/	modelled	c-wp-Python-sysmodule-c-sys-is-remote-debug-enabled-impl-L2460	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	2498	2565	sys_remote_exec_impl	sys_remote_exec_impl(PyObject *module, int pid, PyObject *script) /*[clinic end generated code: output=7d94c56afe4a52c0 input=7bd58f8da20cb74c]*/	todo		changed-in-3.15:
 Python/sysmodule.c	2578	2591	sys__dump_tracelets_impl	sys__dump_tracelets_impl(PyObject *module, PyObject *outpath) /*[clinic end generated code: output=a7fe265e2bc3b674 input=5bff6880cd28ffd1]*/	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (sys__dump_tracelets_impl)
 Python/sysmodule.c	2609	2629	sys__getframemodulename_impl	sys__getframemodulename_impl(PyObject *module, int depth) /*[clinic end generated code: output=1d70ef691f09d2db input=d4f1a8ed43b8fb46]*/	todo		
-Python/sysmodule.c	2638	2643	sys__get_cpu_count_config_impl	sys__get_cpu_count_config_impl(PyObject *module) /*[clinic end generated code: output=36611bb5efad16dc input=523e1ade2204084e]*/	todo		
-Python/sysmodule.c	2652	2658	sys__baserepl_impl	sys__baserepl_impl(PyObject *module) /*[clinic end generated code: output=f19a36375ebe0a45 input=ade0ebb9fab56f3c]*/	todo		
-Python/sysmodule.c	2668	2676	sys__is_gil_enabled_impl	sys__is_gil_enabled_impl(PyObject *module) /*[clinic end generated code: output=57732cf53f5b9120 input=7e9c47f15a00e809]*/	todo		
+Python/sysmodule.c	2638	2643	sys__get_cpu_count_config_impl	sys__get_cpu_count_config_impl(PyObject *module) /*[clinic end generated code: output=36611bb5efad16dc input=523e1ade2204084e]*/	modelled	c-wp-Python-sysmodule-c-sys-get-cpu-count-config-impl-L2638	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	2652	2658	sys__baserepl_impl	sys__baserepl_impl(PyObject *module) /*[clinic end generated code: output=f19a36375ebe0a45 input=ade0ebb9fab56f3c]*/	modelled	c-wp-Python-sysmodule-c-sys-baserepl-impl-L2652	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	2668	2676	sys__is_gil_enabled_impl	sys__is_gil_enabled_impl(PyObject *module) /*[clinic end generated code: output=57732cf53f5b9120 input=7e9c47f15a00e809]*/	modelled	c-wp-Python-sysmodule-c-sys-is-gil-enabled-impl-L2668	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	2683	2712	PyUnstable_PerfMapState_Init	PyAPI_FUNC(int) PyUnstable_PerfMapState_Init(void) {	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (PyUnstable_PerfMapState_Init)
 Python/sysmodule.c	2734	2747	PyUnstable_PerfMapState_Fini	PyAPI_FUNC(void) PyUnstable_PerfMapState_Fini(void) {	todo		
 Python/sysmodule.c	2749	2793	PyUnstable_CopyPerfMapFile	PyAPI_FUNC(int) PyUnstable_CopyPerfMapFile(const char* parent_filename) {	todo		
-Python/sysmodule.c	2812	2820	sys_set_lazy_imports_filter_impl	sys_set_lazy_imports_filter_impl(PyObject *module, PyObject *filter) /*[clinic end generated code: output=10251d49469c278c input=fd51ed8df6ab54b7]*/	todo		changed-in-3.15: new function
-Python/sysmodule.c	2831	2840	sys_get_lazy_imports_filter_impl	sys_get_lazy_imports_filter_impl(PyObject *module) /*[clinic end generated code: output=3bf73022892165af input=cf1e07cb8e203c94]*/	todo		changed-in-3.15: new function
+Python/sysmodule.c	2812	2820	sys_set_lazy_imports_filter_impl	sys_set_lazy_imports_filter_impl(PyObject *module, PyObject *filter) /*[clinic end generated code: output=10251d49469c278c input=fd51ed8df6ab54b7]*/	modelled	c-wp-Python-sysmodule-c-sys-set-lazy-imports-filter-impl-L2812	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	2831	2840	sys_get_lazy_imports_filter_impl	sys_get_lazy_imports_filter_impl(PyObject *module) /*[clinic end generated code: output=3bf73022892165af input=cf1e07cb8e203c94]*/	modelled	c-wp-Python-sysmodule-c-sys-get-lazy-imports-filter-impl-L2831	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	2860	2885	sys_set_lazy_imports_impl	sys_set_lazy_imports_impl(PyObject *module, PyObject *mode) /*[clinic end generated code: output=1ff34ba6c4feaf73 input=db3242f0ff6e5dcc]*/	todo		changed-in-3.15: new function
 Python/sysmodule.c	2898	2910	sys_get_lazy_imports_impl	sys_get_lazy_imports_impl(PyObject *module) /*[clinic end generated code: output=4147dec48c51ae99 input=6f8dd4f2c82893f2]*/	todo		changed-in-3.15: new function
-Python/sysmodule.c	2995	3011	list_builtin_module_names	list_builtin_module_names(void)	todo		
+Python/sysmodule.c	2995	3011	list_builtin_module_names	list_builtin_module_names(void)	modelled	c-wp-Python-sysmodule-c-list-builtin-module-names-L2995	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	3015	3036	list_stdlib_module_names	list_stdlib_module_names(void)	todo		
 Python/sysmodule.c	3065	3082	_alloc_preinit_entry	_alloc_preinit_entry(const wchar_t *value)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (_alloc_preinit_entry)
 Python/sysmodule.c	3085	3104	_append_preinit_entry	_append_preinit_entry(_Py_PreInitEntry *optionlist, const wchar_t *value)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (_append_preinit_entry)
@@ -105,19 +105,19 @@ Python/sysmodule.c	3122	3136	_PySys_ReadPreinitWarnOptions	_PySys_ReadPreinitWar
 Python/sysmodule.c	3140	3154	_PySys_ReadPreinitXOptions	_PySys_ReadPreinitXOptions(PyConfig *config)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (_PySys_ReadPreinitXOptions)
 Python/sysmodule.c	3158	3186	get_warnoptions	get_warnoptions(PyThreadState *tstate)	todo		changed-in-3.15:
 Python/sysmodule.c	3188	3206	PySys_ResetWarnOptions	PyAPI_FUNC(void) PySys_ResetWarnOptions(void)	todo		changed-in-3.15:
-Python/sysmodule.c	3209	3222	_PySys_AddWarnOptionWithError	_PySys_AddWarnOptionWithError(PyThreadState *tstate, PyObject *option)	todo		
-Python/sysmodule.c	3225	3235	PySys_AddWarnOptionUnicode	PyAPI_FUNC(void) PySys_AddWarnOptionUnicode(PyObject *option)	todo		
-Python/sysmodule.c	3238	3255	PySys_AddWarnOption	PyAPI_FUNC(void) PySys_AddWarnOption(const wchar_t *s)	todo		
+Python/sysmodule.c	3209	3222	_PySys_AddWarnOptionWithError	_PySys_AddWarnOptionWithError(PyThreadState *tstate, PyObject *option)	modelled	c-wp-Python-sysmodule-c-PySys-AddWarnOptionWithError-L3209	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	3225	3235	PySys_AddWarnOptionUnicode	PyAPI_FUNC(void) PySys_AddWarnOptionUnicode(PyObject *option)	modelled	c-wp-Python-sysmodule-c-PySys-AddWarnOptionUnicode-L3225	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	3238	3255	PySys_AddWarnOption	PyAPI_FUNC(void) PySys_AddWarnOption(const wchar_t *s)	modelled	c-wp-Python-sysmodule-c-PySys-AddWarnOption-L3238	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	3258	3270	PySys_HasWarnOptions	PyAPI_FUNC(int) PySys_HasWarnOptions(void)	todo		changed-in-3.15:
 Python/sysmodule.c	3273	3301	get_xoptions	get_xoptions(PyThreadState *tstate)	todo		changed-in-3.15:
 Python/sysmodule.c	3304	3345	_PySys_AddXOptionWithError	_PySys_AddXOptionWithError(const wchar_t *s)	todo		
-Python/sysmodule.c	3348	3360	PySys_AddXOption	PyAPI_FUNC(void) PySys_AddXOption(const wchar_t *s)	todo		
-Python/sysmodule.c	3363	3369	PySys_GetXOptions	PySys_GetXOptions(void)	todo		
-Python/sysmodule.c	3521	3528	sys_set_flag	sys_set_flag(PyObject *flags, Py_ssize_t pos, PyObject *value)	todo		
+Python/sysmodule.c	3348	3360	PySys_AddXOption	PyAPI_FUNC(void) PySys_AddXOption(const wchar_t *s)	modelled	c-wp-Python-sysmodule-c-PySys-AddXOption-L3348	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	3363	3369	PySys_GetXOptions	PySys_GetXOptions(void)	modelled	c-wp-Python-sysmodule-c-PySys-GetXOptions-L3363	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	3521	3528	sys_set_flag	sys_set_flag(PyObject *flags, Py_ssize_t pos, PyObject *value)	modelled	c-wp-Python-sysmodule-c-sys-set-flag-L3521	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	3532	3567	_PySys_SetFlagObj	_PySys_SetFlagObj(Py_ssize_t pos, PyObject *value)	todo		changed-in-3.15:
-Python/sysmodule.c	3571	3581	_PySys_SetFlagInt	_PySys_SetFlagInt(Py_ssize_t pos, int value)	todo		
+Python/sysmodule.c	3571	3581	_PySys_SetFlagInt	_PySys_SetFlagInt(Py_ssize_t pos, int value)	modelled	c-wp-Python-sysmodule-c-PySys-SetFlagInt-L3571	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	3585	3637	set_flags_from_config	set_flags_from_config(PyInterpreterState *interp, PyObject *flags)	todo		changed-in-3.15:
-Python/sysmodule.c	3641	3653	make_flags	make_flags(PyInterpreterState *interp)	todo		
+Python/sysmodule.c	3641	3653	make_flags	make_flags(PyInterpreterState *interp)	modelled	c-wp-Python-sysmodule-c-make-flags-L3641	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	3680	3723	make_version_info	make_version_info(PyThreadState *tstate)	todo		
 Python/sysmodule.c	3744	3817	make_impl_info	make_impl_info(PyObject *version_info)	todo		changed-in-3.15:
 Python/sysmodule.c	3821	3876	make_abi_info	make_abi_info(void)	todo		changed-in-3.15: new function
@@ -125,18 +125,18 @@ Python/sysmodule.c	3943	3999	make_emscripten_info	make_emscripten_info(void)	exc
 Python/sysmodule.c	4033	4158	_PySys_InitCore	_PySys_InitCore(PyThreadState *tstate, PyObject *sysdict)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (_PySys_InitCore)
 Python/sysmodule.c	4164	4248	_PySys_UpdateConfig	_PySys_UpdateConfig(PyThreadState *tstate)	todo		
 Python/sysmodule.c	4259	4277	_PySys_SetPreliminaryStderr	_PySys_SetPreliminaryStderr(PyObject *sysdict)	todo		
-Python/sysmodule.c	4295	4304	_jit_is_available_impl	_jit_is_available_impl(PyObject *module) /*[clinic end generated code: output=6849a9cd2ff4aac9 input=d009d751ae64c9ef]*/	todo		
-Python/sysmodule.c	4313	4318	_jit_is_enabled_impl	_jit_is_enabled_impl(PyObject *module) /*[clinic end generated code: output=55865f8de993fe42 input=0524151e857f4f3a]*/	todo		
-Python/sysmodule.c	4327	4332	_jit_is_active_impl	_jit_is_active_impl(PyObject *module) /*[clinic end generated code: output=7facca06b10064d4 input=081ee32563dc2086]*/	todo		
+Python/sysmodule.c	4295	4304	_jit_is_available_impl	_jit_is_available_impl(PyObject *module) /*[clinic end generated code: output=6849a9cd2ff4aac9 input=d009d751ae64c9ef]*/	modelled	c-wp-Python-sysmodule-c-jit-is-available-impl-L4295	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	4313	4318	_jit_is_enabled_impl	_jit_is_enabled_impl(PyObject *module) /*[clinic end generated code: output=55865f8de993fe42 input=0524151e857f4f3a]*/	modelled	c-wp-Python-sysmodule-c-jit-is-enabled-impl-L4313	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	4327	4332	_jit_is_active_impl	_jit_is_active_impl(PyObject *module) /*[clinic end generated code: output=7facca06b10064d4 input=081ee32563dc2086]*/	modelled	c-wp-Python-sysmodule-c-jit-is-active-impl-L4327	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	4352	4436	_PySys_Create	_PySys_Create(PyThreadState *tstate, PyObject **sysmod_p)	todo		changed-in-3.15:
 Python/sysmodule.c	4440	4454	_PySys_FiniTypes	_PySys_FiniTypes(PyInterpreterState *interp)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (_PySys_FiniTypes)
 Python/sysmodule.c	4458	4488	makepathobject	makepathobject(const wchar_t *path, wchar_t delim)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (makepathobject)
 Python/sysmodule.c	4491	4502	PySys_SetPath	PyAPI_FUNC(void) PySys_SetPath(const wchar_t *path)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (PySys_SetPath)
 Python/sysmodule.c	4505	4521	make_sys_argv	make_sys_argv(int argc, wchar_t * const * argv)	todo		
 Python/sysmodule.c	4524	4568	PySys_SetArgvEx	PySys_SetArgvEx(int argc, wchar_t **argv, int updatepath)	todo		changed-in-3.15:
-Python/sysmodule.c	4571	4577	PySys_SetArgv	PySys_SetArgv(int argc, wchar_t **argv)	todo		
+Python/sysmodule.c	4571	4577	PySys_SetArgv	PySys_SetArgv(int argc, wchar_t **argv)	modelled	c-wp-Python-sysmodule-c-PySys-SetArgv-L4571	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	4583	4594	sys_pyfile_write_unicode	sys_pyfile_write_unicode(PyObject *unicode, PyObject *file)	todo		
-Python/sysmodule.c	4597	4612	sys_pyfile_write	sys_pyfile_write(const char *text, PyObject *file)	todo		
+Python/sysmodule.c	4597	4612	sys_pyfile_write	sys_pyfile_write(const char *text, PyObject *file)	modelled	c-wp-Python-sysmodule-c-sys-pyfile-write-L4597	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	4643	4664	sys_write	sys_write(PyObject *key, FILE *fp, const char *format, va_list va)	todo		changed-in-3.15:
 Python/sysmodule.c	4667	4674	PySys_WriteStdout	PySys_WriteStdout(const char *format, ...)	todo		
 Python/sysmodule.c	4677	4684	PySys_WriteStderr	PySys_WriteStderr(const char *format, ...)	todo		
