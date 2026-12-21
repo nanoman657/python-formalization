@@ -8,6 +8,7 @@ import PyLean.CWP.CWave1b
 import PyLean.CWP.CWave1c
 import PyLean.CWP.ASDL
 import PyLean.CWP.BytecodesBridge
+import PyLean.CWP.CWave2a
 
 /-!
 PyLean.CWP — Aggregator module for C-level formalization entries emitted by
@@ -24,6 +25,7 @@ def entries : List Entry :=
   PyLean.CWP.CWave1b.entries ++
   PyLean.CWP.CWave1c.entries ++
   PyLean.CWP.ASDL.entries ++
-  PyLean.CWP.BytecodesBridge.entries
+  PyLean.CWP.BytecodesBridge.entries ++
+  PyLean.CWP.CWave2a.entries
 
 end PyLean.CWP

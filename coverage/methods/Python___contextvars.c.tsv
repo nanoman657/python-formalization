@@ -1,4 +1,4 @@
 file	line	endline	name	signature	status	entry	note
-Python/_contextvars.c	16	20	_contextvars_copy_context_impl	_contextvars_copy_context_impl(PyObject *module) /*[clinic end generated code: output=1fcd5da7225c4fa9 input=89bb9ae485888440]*/	todo		
+Python/_contextvars.c	16	20	_contextvars_copy_context_impl	_contextvars_copy_context_impl(PyObject *module) /*[clinic end generated code: output=1fcd5da7225c4fa9 input=89bb9ae485888440]*/	modelled	c-wp-Python-contextvars-c-contextvars-copy-context-impl-L16	c-wp (CPython 3.15.2 source-AST mirror)
 Python/_contextvars.c	31	43	_contextvars_exec	_contextvars_exec(PyObject *m)	excluded		no-behaviour: module init/registration hook (_contextvars_exec)
 Python/_contextvars.c	66	69	PyInit__contextvars	PyInit__contextvars(void)	excluded		no-behaviour: module init/registration hook (PyInit__contextvars)

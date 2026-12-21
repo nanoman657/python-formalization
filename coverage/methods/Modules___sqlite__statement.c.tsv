@@ -2,4 +2,4 @@ file	line	endline	name	signature	status	entry	note
 Modules/_sqlite/statement.c	41	113	pysqlite_statement_create	pysqlite_statement_create(pysqlite_Connection *connection, PyObject *sql)	todo		changed-in-3.15:
 Modules/_sqlite/statement.c	116	135	stmt_dealloc	stmt_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (stmt_dealloc)
 Modules/_sqlite/statement.c	148	193	lstrip_sql	lstrip_sql(const char *sql)	todo		
-Modules/_sqlite/statement.c	210	219	pysqlite_statement_setup_types	pysqlite_statement_setup_types(PyObject *module)	todo		
+Modules/_sqlite/statement.c	210	219	pysqlite_statement_setup_types	pysqlite_statement_setup_types(PyObject *module)	modelled	c-wp-Modules-sqlite-statement-c-pysqlite-statement-setup-types-L210	c-wp (CPython 3.15.2 source-AST mirror)
