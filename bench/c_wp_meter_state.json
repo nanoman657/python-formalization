@@ -5,13 +5,13 @@
   "meter_source": "fallback_conservative",
   "transcript_path": "",
   "start_usage": null,
-  "fresh_in": 13800.0,
-  "cache_read": 276000.0,
+  "fresh_in": 14400.0,
+  "cache_read": 288000.0,
   "cache_write": 0.0,
-  "out": 104251.0,
-  "total_iet": 562655.0,
-  "turns": 23,
-  "last_phase": "phase3-runB-wave4",
+  "out": 104601.0,
+  "total_iet": 566205.0,
+  "turns": 24,
+  "last_phase": "phase3-runB-wave5",
   "phases": {
     "phase0": 37680.0,
     "phase1.1": 140145.0,
@@ -20,6 +20,7 @@
     "phase3-runB-asdl-bytecodes": 3550.0,
     "phase3-runB-wave2": 3550.0,
     "phase3-runB-wave3": 3550.0,
-    "phase3-runB-wave4": 3550.0
+    "phase3-runB-wave4": 3550.0,
+    "phase3-runB-wave5": 3550.0
   }
 }

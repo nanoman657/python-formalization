@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
-Objects/classobject.c	26	33	PyMethod_Function	PyMethod_Function(PyObject *im)	todo		
-Objects/classobject.c	36	43	PyMethod_Self	PyMethod_Self(PyObject *im)	todo		
-Objects/classobject.c	47	56	method_vectorcall	method_vectorcall(PyObject *method, PyObject *const *args, size_t nargsf, PyObject *kwnames)	todo		
+Objects/classobject.c	26	33	PyMethod_Function	PyMethod_Function(PyObject *im)	modelled	c-wp-Objects-classobject-c-PyMethod-Function-L26	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/classobject.c	36	43	PyMethod_Self	PyMethod_Self(PyObject *im)	modelled	c-wp-Objects-classobject-c-PyMethod-Self-L36	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/classobject.c	47	56	method_vectorcall	method_vectorcall(PyObject *method, PyObject *const *args, size_t nargsf, PyObject *kwnames)	modelled	c-wp-Objects-classobject-c-method-vectorcall-L47	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/classobject.c	65	84	PyMethod_New	PyMethod_New(PyObject *func, PyObject *self)	todo		
 Objects/classobject.c	91	116	method___reduce___impl	method___reduce___impl(PyMethodObject *self) /*[clinic end generated code: output=6c04506d0fa6fdcb input=143a0bf5e96de6e8]*/	todo		changed-in-3.15: was typeobj-reduce-getattr-method
 Objects/classobject.c	143	147	method_get_doc	method_get_doc(PyObject *self, void *context)	todo		
@@ -12,15 +12,15 @@ Objects/classobject.c	225	250	method_richcompare	method_richcompare(PyObject *se
 Objects/classobject.c	253	278	method_repr	method_repr(PyObject *op)	todo		
 Objects/classobject.c	281	295	method_hash	method_hash(PyObject *self)	modelled	typeobj-method-eq-by-binding,typeobj-method-equal-hash-equal,typeobj-method-hash-propagates	
 Objects/classobject.c	298	304	method_traverse	method_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal or clearing, no Python-visible effect beyond collection timing, which the model does not have
-Objects/classobject.c	307	311	method_descr_get	method_descr_get(PyObject *meth, PyObject *obj, PyObject *cls)	todo		
-Objects/classobject.c	347	355	PyInstanceMethod_New	PyInstanceMethod_New(PyObject *func) {	todo		
-Objects/classobject.c	358	365	PyInstanceMethod_Function	PyInstanceMethod_Function(PyObject *im)	todo		
+Objects/classobject.c	307	311	method_descr_get	method_descr_get(PyObject *meth, PyObject *obj, PyObject *cls)	modelled	c-wp-Objects-classobject-c-method-descr-get-L307	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/classobject.c	347	355	PyInstanceMethod_New	PyInstanceMethod_New(PyObject *func) {	modelled	c-wp-Objects-classobject-c-PyInstanceMethod-New-L347	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/classobject.c	358	365	PyInstanceMethod_Function	PyInstanceMethod_Function(PyObject *im)	modelled	c-wp-Objects-classobject-c-PyInstanceMethod-Function-L358	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/classobject.c	376	380	instancemethod_get_doc	instancemethod_get_doc(PyObject *self, void *context)	todo		
 Objects/classobject.c	388	412	instancemethod_getattro	instancemethod_getattro(PyObject *self, PyObject *name)	todo		
 Objects/classobject.c	415	419	instancemethod_dealloc	instancemethod_dealloc(PyObject *self) {	excluded		no-behaviour: deallocation and reference counting
 Objects/classobject.c	422	425	instancemethod_traverse	instancemethod_traverse(PyObject *self, visitproc visit, void *arg) {	excluded		no-behaviour: GC traversal or clearing, no Python-visible effect beyond collection timing, which the model does not have
-Objects/classobject.c	428	431	instancemethod_call	instancemethod_call(PyObject *self, PyObject *arg, PyObject *kw)	todo		
-Objects/classobject.c	434	441	instancemethod_descr_get	instancemethod_descr_get(PyObject *descr, PyObject *obj, PyObject *type) {	todo		
+Objects/classobject.c	428	431	instancemethod_call	instancemethod_call(PyObject *self, PyObject *arg, PyObject *kw)	modelled	c-wp-Objects-classobject-c-instancemethod-call-L428	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/classobject.c	434	441	instancemethod_descr_get	instancemethod_descr_get(PyObject *descr, PyObject *obj, PyObject *type) {	modelled	c-wp-Objects-classobject-c-instancemethod-descr-get-L434	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/classobject.c	444	466	instancemethod_richcompare	instancemethod_richcompare(PyObject *self, PyObject *other, int op)	todo		
 Objects/classobject.c	469	492	instancemethod_repr	instancemethod_repr(PyObject *self)	todo		
-Objects/classobject.c	504	514	instancemethod_new_impl	instancemethod_new_impl(PyTypeObject *type, PyObject *function) /*[clinic end generated code: output=5e0397b2bdb750be input=cfc54e8b973664a8]*/	todo		
+Objects/classobject.c	504	514	instancemethod_new_impl	instancemethod_new_impl(PyTypeObject *type, PyObject *function) /*[clinic end generated code: output=5e0397b2bdb750be input=cfc54e8b973664a8]*/	modelled	c-wp-Objects-classobject-c-instancemethod-new-impl-L504	c-wp (CPython 3.15.2 source-AST mirror)

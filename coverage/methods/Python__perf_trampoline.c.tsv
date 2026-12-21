@@ -1,19 +1,19 @@
 file	line	endline	name	signature	status	entry	note
 Python/perf_trampoline.c	157	163	invalidate_icache	static void invalidate_icache(char* begin, char*end) {	todo		
 Python/perf_trampoline.c	213	220	perf_trampoline_clear_code_watcher	perf_trampoline_clear_code_watcher(void)	todo		
-Python/perf_trampoline.c	223	227	perf_trampoline_reset_state	perf_trampoline_reset_state(void)	todo		
+Python/perf_trampoline.c	223	227	perf_trampoline_reset_state	perf_trampoline_reset_state(void)	modelled	c-wp-Python-perf-trampoline-c-perf-trampoline-reset-state-L223	c-wp (CPython 3.15.2 source-AST mirror)
 Python/perf_trampoline.c	230	248	perf_trampoline_code_watcher	perf_trampoline_code_watcher(PyCodeEvent event, PyCodeObject *co)	todo		
 Python/perf_trampoline.c	251	278	perf_map_write_entry	perf_map_write_entry(void *state, const void *code_addr, size_t code_size, PyCodeObject *co)	todo		changed-in-3.15:
 Python/perf_trampoline.c	281	288	perf_map_init_state	perf_map_init_state(void)	todo		changed-in-3.15:
-Python/perf_trampoline.c	291	295	perf_map_free_state	perf_map_free_state(void *state)	todo		
-Python/perf_trampoline.c	304	323	round_up	static size_t round_up(int64_t value, int64_t multiple) {	todo		
+Python/perf_trampoline.c	291	295	perf_map_free_state	perf_map_free_state(void *state)	modelled	c-wp-Python-perf-trampoline-c-perf-map-free-state-L291	c-wp (CPython 3.15.2 source-AST mirror)
+Python/perf_trampoline.c	304	323	round_up	static size_t round_up(int64_t value, int64_t multiple) {	modelled	c-wp-Python-perf-trampoline-c-round-up-L304	c-wp (CPython 3.15.2 source-AST mirror)
 Python/perf_trampoline.c	328	395	new_code_arena	new_code_arena(void)	todo		changed-in-3.15:
 Python/perf_trampoline.c	398	409	free_code_arenas	free_code_arenas(void)	todo		
 Python/perf_trampoline.c	412	421	code_arena_new_code	code_arena_new_code(code_arena_t *code_arena)	todo		changed-in-3.15:
 Python/perf_trampoline.c	424	435	compile_trampoline	compile_trampoline(void)	todo		
 Python/perf_trampoline.c	438	471	py_trampoline_evaluator	py_trampoline_evaluator(PyThreadState *ts, _PyInterpreterFrame *frame, int throw)	todo		changed-in-3.15:
 Python/perf_trampoline.c	474	493	PyUnstable_PerfTrampoline_CompileCode	int PyUnstable_PerfTrampoline_CompileCode(PyCodeObject *co)	todo		
-Python/perf_trampoline.c	496	503	_PyIsPerfTrampolineActive	_PyIsPerfTrampolineActive(void)	todo		
+Python/perf_trampoline.c	496	503	_PyIsPerfTrampolineActive	_PyIsPerfTrampolineActive(void)	modelled	c-wp-Python-perf-trampoline-c-PyIsPerfTrampolineActive-L496	c-wp (CPython 3.15.2 source-AST mirror)
 Python/perf_trampoline.c	506	517	_PyPerfTrampoline_GetCallbacks	_PyPerfTrampoline_GetCallbacks(_PyPerf_Callbacks *callbacks)	todo		
 Python/perf_trampoline.c	520	535	_PyPerfTrampoline_SetCallbacks	_PyPerfTrampoline_SetCallbacks(_PyPerf_Callbacks *callbacks)	todo		
 Python/perf_trampoline.c	538	574	_PyPerfTrampoline_Init	_PyPerfTrampoline_Init(int activate)	todo		changed-in-3.15:

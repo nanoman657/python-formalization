@@ -1,10 +1,10 @@
 file	line	endline	name	signature	status	entry	note
-Modules/_localemodule.c	41	46	get_locale_state	get_locale_state(PyObject *m)	todo		
+Modules/_localemodule.c	41	46	get_locale_state	get_locale_state(PyObject *m)	modelled	c-wp-Modules-localemodule-c-get-locale-state-L41	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_localemodule.c	59	88	copy_grouping	copy_grouping(const char* s)	todo		
 Modules/_localemodule.c	97	105	check_locale_name	check_locale_name(const char *locale, const char *end)	excluded		platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Modules/_localemodule.c); not in the Linux build this project models
 Modules/_localemodule.c	108	122	check_locale_name_all	check_locale_name_all(const char *locale)	excluded		platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Modules/_localemodule.c); not in the Linux build this project models
 Modules/_localemodule.c	136	186	_locale_setlocale_impl	_locale_setlocale_impl(PyObject *module, int category, const char *locale) /*[clinic end generated code: output=a0e777ae5d2ff117 input=b53449b63407179b]*/	todo		
-Modules/_localemodule.c	189	192	locale_is_ascii	locale_is_ascii(const char *str)	todo		
+Modules/_localemodule.c	189	192	locale_is_ascii	locale_is_ascii(const char *str)	modelled	c-wp-Modules-localemodule-c-locale-is-ascii-L189	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_localemodule.c	195	203	is_all_ascii	is_all_ascii(const char *str)	todo		
 Modules/_localemodule.c	206	283	locale_decode_monetary	locale_decode_monetary(PyObject *dict, struct lconv *lc)	todo		
 Modules/_localemodule.c	292	391	_locale_localeconv_impl	_locale_localeconv_impl(PyObject *module) /*[clinic end generated code: output=43a54515e0a2aef5 input=f1132d15accf4444]*/	todo		
@@ -15,15 +15,15 @@ Modules/_localemodule.c	678	702	change_locale	change_locale(int category, char *
 Modules/_localemodule.c	706	712	restore_locale	restore_locale(char *oldloc)	todo		
 Modules/_localemodule.c	717	741	decode_strings	decode_strings(const char *result, size_t max_count)	todo		
 Modules/_localemodule.c	755	812	_locale_nl_langinfo_impl	_locale_nl_langinfo_impl(PyObject *module, int item) /*[clinic end generated code: output=6aea457b47e077a3 input=00798143eecfeddc]*/	todo		
-Modules/_localemodule.c	829	833	_locale_gettext_impl	_locale_gettext_impl(PyObject *module, const char *in) /*[clinic end generated code: output=493bb4b38a4704fe input=949fc8efc2bb3bc3]*/	todo		
-Modules/_localemodule.c	848	852	_locale_dgettext_impl	_locale_dgettext_impl(PyObject *module, const char *domain, const char *in) /*[clinic end generated code: output=3c0cd5287b972c8f input=a277388a635109d8]*/	todo		
-Modules/_localemodule.c	866	871	_locale_dcgettext_impl	_locale_dcgettext_impl(PyObject *module, const char *domain, const char *msgid, int category) /*[clinic end generated code: output=0f4cc4fce0aa283f input=ec5f8fed4336de67]*/	todo		
-Modules/_localemodule.c	883	892	_locale_textdomain_impl	_locale_textdomain_impl(PyObject *module, const char *domain) /*[clinic end generated code: output=7992df06aadec313 input=66359716f5eb1d38]*/	todo		
+Modules/_localemodule.c	829	833	_locale_gettext_impl	_locale_gettext_impl(PyObject *module, const char *in) /*[clinic end generated code: output=493bb4b38a4704fe input=949fc8efc2bb3bc3]*/	modelled	c-wp-Modules-localemodule-c-locale-gettext-impl-L829	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_localemodule.c	848	852	_locale_dgettext_impl	_locale_dgettext_impl(PyObject *module, const char *domain, const char *in) /*[clinic end generated code: output=3c0cd5287b972c8f input=a277388a635109d8]*/	modelled	c-wp-Modules-localemodule-c-locale-dgettext-impl-L848	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_localemodule.c	866	871	_locale_dcgettext_impl	_locale_dcgettext_impl(PyObject *module, const char *domain, const char *msgid, int category) /*[clinic end generated code: output=0f4cc4fce0aa283f input=ec5f8fed4336de67]*/	modelled	c-wp-Modules-localemodule-c-locale-dcgettext-impl-L866	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_localemodule.c	883	892	_locale_textdomain_impl	_locale_textdomain_impl(PyObject *module, const char *domain) /*[clinic end generated code: output=7992df06aadec313 input=66359716f5eb1d38]*/	modelled	c-wp-Modules-localemodule-c-locale-textdomain-impl-L883	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_localemodule.c	905	934	_locale_bindtextdomain_impl	_locale_bindtextdomain_impl(PyObject *module, const char *domain, PyObject *dirname_obj) /*[clinic end generated code: output=6d6f3c7b345d785c input=c0dff085acfe272b]*/	todo		
-Modules/_localemodule.c	949	958	_locale_bind_textdomain_codeset_impl	_locale_bind_textdomain_codeset_impl(PyObject *module, const char *domain, const char *codeset) /*[clinic end generated code: output=fa452f9c8b1b9e89 input=23fbe3540400f259]*/	todo		
-Modules/_localemodule.c	971	975	_locale_getencoding_impl	_locale_getencoding_impl(PyObject *module) /*[clinic end generated code: output=86b326b971872e46 input=6503d11e5958b360]*/	todo		
+Modules/_localemodule.c	949	958	_locale_bind_textdomain_codeset_impl	_locale_bind_textdomain_codeset_impl(PyObject *module, const char *domain, const char *codeset) /*[clinic end generated code: output=fa452f9c8b1b9e89 input=23fbe3540400f259]*/	modelled	c-wp-Modules-localemodule-c-locale-bind-textdomain-codeset-impl-L949	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_localemodule.c	971	975	_locale_getencoding_impl	_locale_getencoding_impl(PyObject *module) /*[clinic end generated code: output=86b326b971872e46 input=6503d11e5958b360]*/	modelled	c-wp-Modules-localemodule-c-locale-getencoding-impl-L971	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_localemodule.c	1008	1055	_locale_exec	_locale_exec(PyObject *module)	excluded		no-behaviour: module init/registration hook (_locale_exec)
 Modules/_localemodule.c	1066	1071	locale_traverse	locale_traverse(PyObject *module, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (locale_traverse)
 Modules/_localemodule.c	1074	1079	locale_clear	locale_clear(PyObject *module)	excluded		no-behaviour: GC/dealloc/free plumbing (locale_clear)
-Modules/_localemodule.c	1082	1085	locale_free	locale_free(void *module)	todo		
+Modules/_localemodule.c	1082	1085	locale_free	locale_free(void *module)	modelled	c-wp-Modules-localemodule-c-locale-free-L1082	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_localemodule.c	1100	1103	PyInit__locale	PyInit__locale(void)	excluded		no-behaviour: module init/registration hook (PyInit__locale)
