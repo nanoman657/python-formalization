@@ -1,12 +1,12 @@
 file	line	endline	name	signature	status	entry	note
 Python/compile.c	112	156	compiler_setup	compiler_setup(compiler *c, mod_ty mod, PyObject *filename, PyCompilerFlags *flags, int optimize, PyArena *arena, PyObject *module)	todo		changed-in-3.15:
 Python/compile.c	159	169	compiler_free	compiler_free(compiler *c)	excluded		no-behaviour: GC/dealloc/free plumbing (compiler_free)
-Python/compile.c	172	185	new_compiler	new_compiler(mod_ty mod, PyObject *filename, PyCompilerFlags *pflags, int optimize, PyArena *arena, PyObject *module)	todo		changed-in-3.15:
+Python/compile.c	172	185	new_compiler	new_compiler(mod_ty mod, PyObject *filename, PyCompilerFlags *pflags, int optimize, PyArena *arena, PyObject *module)	modelled	c-wp-Python-compile-c-new-compiler-L172	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	188	206	compiler_unit_free	compiler_unit_free(struct compiler_unit *u)	excluded		no-behaviour: GC/dealloc/free plumbing (compiler_unit_free)
 Python/compile.c	211	234	_PyCompile_MaybeAddStaticAttributeToClass	_PyCompile_MaybeAddStaticAttributeToClass(compiler *c, expr_ty e)	todo		
 Python/compile.c	237	337	_PyCompile_SetQualname	_PyCompile_SetQualname(compiler *c)	todo		changed-in-3.15: new function
 Python/compile.c	343	452	const_cache_insert	const_cache_insert(PyObject *const_cache, PyObject *o, bool recursive)	todo		
-Python/compile.c	455	458	merge_consts_recursive	merge_consts_recursive(PyObject *const_cache, PyObject *o)	todo		
+Python/compile.c	455	458	merge_consts_recursive	merge_consts_recursive(PyObject *const_cache, PyObject *o)	modelled	c-wp-Python-compile-c-merge-consts-recursive-L455	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	461	484	_PyCompile_DictAddObj	_PyCompile_DictAddObj(PyObject *dict, PyObject *o)	todo		
 Python/compile.c	487	497	_PyCompile_AddConst	_PyCompile_AddConst(compiler *c, PyObject *o)	todo		
 Python/compile.c	500	523	list2dict	list2dict(PyObject *list)	todo		
@@ -22,7 +22,7 @@ Python/compile.c	849	861	start_location	start_location(asdl_stmt_seq *stmts)	tod
 Python/compile.c	864	891	compiler_codegen	compiler_codegen(compiler *c, mod_ty mod)	todo		
 Python/compile.c	894	908	compiler_mod	compiler_mod(compiler *c, mod_ty mod)	todo		
 Python/compile.c	911	934	_PyCompile_GetRefType	_PyCompile_GetRefType(compiler *c, PyObject *name)	todo		
-Python/compile.c	937	944	dict_lookup_arg	dict_lookup_arg(PyObject *dict, PyObject *name)	todo		
+Python/compile.c	937	944	dict_lookup_arg	dict_lookup_arg(PyObject *dict, PyObject *name)	modelled	c-wp-Python-compile-c-dict-lookup-arg-L937	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	947	951	_PyCompile_LookupCellvar	_PyCompile_LookupCellvar(compiler *c, PyObject *name)	todo		
 Python/compile.c	954	990	_PyCompile_LookupArg	_PyCompile_LookupArg(compiler *c, PyCodeObject *co, PyObject *name)	todo		
 Python/compile.c	993	1007	_PyCompile_StaticAttributesAsTuple	_PyCompile_StaticAttributesAsTuple(compiler *c)	todo		
@@ -40,9 +40,9 @@ Python/compile.c	1292	1295	_PyCompile_InstrSequence	_PyCompile_InstrSequence(com
 Python/compile.c	1298	1308	_PyCompile_StartAnnotationSetup	_PyCompile_StartAnnotationSetup(struct _PyCompiler *c)	todo		
 Python/compile.c	1311	1323	_PyCompile_EndAnnotationSetup	_PyCompile_EndAnnotationSetup(struct _PyCompiler *c)	todo		
 Python/compile.c	1327	1330	_PyCompile_FutureFeatures	_PyCompile_FutureFeatures(compiler *c)	todo		
-Python/compile.c	1333	1336	_PyCompile_Symtable	_PyCompile_Symtable(compiler *c)	todo		
+Python/compile.c	1333	1336	_PyCompile_Symtable	_PyCompile_Symtable(compiler *c)	modelled	c-wp-Python-compile-c-PyCompile-Symtable-L1333	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	1339	1342	_PyCompile_SymtableEntry	_PyCompile_SymtableEntry(compiler *c)	todo		
-Python/compile.c	1345	1348	_PyCompile_OptimizationLevel	_PyCompile_OptimizationLevel(compiler *c)	todo		
+Python/compile.c	1345	1348	_PyCompile_OptimizationLevel	_PyCompile_OptimizationLevel(compiler *c)	modelled	c-wp-Python-compile-c-PyCompile-OptimizationLevel-L1345	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	1351	1357	_PyCompile_IsInteractiveTopLevel	_PyCompile_IsInteractiveTopLevel(compiler *c)	todo		
 Python/compile.c	1360	1363	_PyCompile_ScopeType	_PyCompile_ScopeType(compiler *c)	todo		
 Python/compile.c	1366	1369	_PyCompile_IsInInlinedComp	_PyCompile_IsInInlinedComp(compiler *c)	todo		
@@ -52,10 +52,10 @@ Python/compile.c	1386	1401	_PyCompile_ConstCacheMergeOne	_PyCompile_ConstCacheMe
 Python/compile.c	1404	1426	consts_dict_keys_inorder	consts_dict_keys_inorder(PyObject *dict)	todo		
 Python/compile.c	1429	1459	compute_code_flags	compute_code_flags(compiler *c)	todo		
 Python/compile.c	1462	1505	optimize_and_assemble_code_unit	optimize_and_assemble_code_unit(struct compiler_unit *u, PyObject *const_cache, int code_flags, PyObject *filename)	todo		changed-in-3.15:
-Python/compile.c	1509	1525	_PyCompile_OptimizeAndAssemble	_PyCompile_OptimizeAndAssemble(compiler *c, int addNone)	todo		
+Python/compile.c	1509	1525	_PyCompile_OptimizeAndAssemble	_PyCompile_OptimizeAndAssemble(compiler *c, int addNone)	modelled	c-wp-Python-compile-c-PyCompile-OptimizeAndAssemble-L1509	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	1528	1541	_PyAST_Compile	_PyAST_Compile(mod_ty mod, PyObject *filename, PyCompilerFlags *pflags, int optimize, PyArena *arena, PyObject *module)	todo		changed-in-3.15:
 Python/compile.c	1544	1562	_PyCompile_AstPreprocess	_PyCompile_AstPreprocess(mod_ty mod, PyObject *filename, PyCompilerFlags *cf, int optimize, PyArena *arena, int no_const_folding, PyObject *module)	todo		changed-in-3.15:
 Python/compile.c	1569	1652	_PyCompile_CleanDoc	_PyCompile_CleanDoc(PyObject *doc)	todo		
 Python/compile.c	1661	1745	_PyCompile_CodeGen	_PyCompile_CodeGen(PyObject *ast, PyObject *filename, PyCompilerFlags *pflags, int optimize, int compile_mode)	todo		changed-in-3.15:
 Python/compile.c	1750	1798	_PyCompile_Assemble	_PyCompile_Assemble(_PyCompile_CodeUnitMetadata *umd, PyObject *filename, PyObject *seq)	todo		changed-in-3.15:
-Python/compile.c	1804	1808	PyCode_Optimize	PyCode_Optimize(PyObject *code, PyObject* Py_UNUSED(consts), PyObject *Py_UNUSED(names), PyObject *Py_UNUSED(lnotab_obj))	todo		
+Python/compile.c	1804	1808	PyCode_Optimize	PyCode_Optimize(PyObject *code, PyObject* Py_UNUSED(consts), PyObject *Py_UNUSED(names), PyObject *Py_UNUSED(lnotab_obj))	modelled	c-wp-Python-compile-c-PyCode-Optimize-L1804	c-wp (CPython 3.15.2 source-AST mirror)
