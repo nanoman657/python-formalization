@@ -7,7 +7,7 @@ Python/symtable.c	377	383	dump_symtable	static void dump_symtable(PySTEntryObjec
 Python/symtable.c	390	413	symtable_new	symtable_new(void)	todo		
 Python/symtable.c	416	492	_PySymtable_Build	_PySymtable_Build(mod_ty mod, PyObject *filename, _PyFutureFeatures *future)	todo		
 Python/symtable.c	496	502	_PySymtable_Free	_PySymtable_Free(struct symtable *st)	modelled	c-wp-Python-symtable-c-PySymtable-Free-L496	c-wp (CPython 3.15.2 source-AST mirror)
-Python/symtable.c	505	520	_PySymtable_Lookup	_PySymtable_Lookup(struct symtable *st, void *key)	todo		
+Python/symtable.c	505	520	_PySymtable_Lookup	_PySymtable_Lookup(struct symtable *st, void *key)	modelled	c-wp-Python-symtable-c-PySymtable-Lookup-L505	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	523	535	_PySymtable_LookupOptional	_PySymtable_LookupOptional(struct symtable *st, void *key, PySTEntryObject **out)	modelled	c-wp-Python-symtable-c-PySymtable-LookupOptional-L523	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	538	556	_PyST_GetSymbol	_PyST_GetSymbol(PySTEntryObject *ste, PyObject *name)	todo		
 Python/symtable.c	559	566	_PyST_GetScope	_PyST_GetScope(PySTEntryObject *ste, PyObject *name)	modelled	c-wp-Python-symtable-c-PyST-GetScope-L559	c-wp (CPython 3.15.2 source-AST mirror)
@@ -31,7 +31,7 @@ Python/symtable.c	1528	1618	symtable_add_def_helper	symtable_add_def_helper(stru
 Python/symtable.c	1621	1635	check_name	check_name(struct symtable *st, PyObject *name, _Py_SourceLocation loc, expr_context_ty ctx)	todo		
 Python/symtable.c	1638	1647	check_keywords	check_keywords(struct symtable *st, asdl_keyword_seq *keywords)	todo		
 Python/symtable.c	1650	1662	check_kwd_patterns	check_kwd_patterns(struct symtable *st, pattern_ty p)	todo		
-Python/symtable.c	1665	1678	symtable_add_def_ctx	symtable_add_def_ctx(struct symtable *st, PyObject *name, int flag, _Py_SourceLocation loc, expr_context_ty ctx)	todo		
+Python/symtable.c	1665	1678	symtable_add_def_ctx	symtable_add_def_ctx(struct symtable *st, PyObject *name, int flag, _Py_SourceLocation loc, expr_context_ty ctx)	modelled	c-wp-Python-symtable-c-symtable-add-def-ctx-L1665	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	1681	1686	symtable_add_def	symtable_add_def(struct symtable *st, PyObject *name, int flag, _Py_SourceLocation loc)	modelled	c-wp-Python-symtable-c-symtable-add-def-L1681	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	1689	1738	symtable_enter_type_param_block	symtable_enter_type_param_block(struct symtable *st, identifier name, void *ast, int has_defaults, int has_kwdefaults, enum _stmt_kind kind, _Py_SourceLocation loc)	todo		changed-in-3.15:
 Python/symtable.c	1818	1837	symtable_record_directive	symtable_record_directive(struct symtable *st, identifier name, _Py_SourceLocation loc)	todo		
@@ -39,7 +39,7 @@ Python/symtable.c	1840	1849	has_kwonlydefaults	has_kwonlydefaults(asdl_arg_seq *
 Python/symtable.c	1852	1868	check_import_from	check_import_from(struct symtable *st, stmt_ty s)	todo		
 Python/symtable.c	1871	1900	check_lazy_import_context	check_lazy_import_context(struct symtable *st, stmt_ty s, const char* import_type)	todo		changed-in-3.15: new function
 Python/symtable.c	1903	1907	allows_top_level_await	allows_top_level_await(struct symtable *st)	modelled	c-wp-Python-symtable-c-allows-top-level-await-L1903	c-wp (CPython 3.15.2 source-AST mirror)
-Python/symtable.c	1911	1916	maybe_set_ste_coroutine_for_module	maybe_set_ste_coroutine_for_module(struct symtable *st, stmt_ty s)	todo		
+Python/symtable.c	1911	1916	maybe_set_ste_coroutine_for_module	maybe_set_ste_coroutine_for_module(struct symtable *st, stmt_ty s)	modelled	c-wp-Python-symtable-c-maybe-set-ste-coroutine-for-module-L1911	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	1919	2390	symtable_visit_stmt	symtable_visit_stmt(struct symtable *st, stmt_ty s)	todo		changed-in-3.15:
 Python/symtable.c	2393	2487	symtable_extend_namedexpr_scope	symtable_extend_namedexpr_scope(struct symtable *st, expr_ty e)	todo		
 Python/symtable.c	2490	2506	symtable_handle_namedexpr	symtable_handle_namedexpr(struct symtable *st, expr_ty e)	todo		
@@ -47,7 +47,7 @@ Python/symtable.c	2509	2694	symtable_visit_expr	symtable_visit_expr(struct symta
 Python/symtable.c	2697	2734	symtable_visit_type_param_bound_or_default	symtable_visit_type_param_bound_or_default( struct symtable *st, expr_ty e, identifier name, type_param_ty tp, const char *ste_scope_info)	todo		
 Python/symtable.c	2737	2790	symtable_visit_type_param	symtable_visit_type_param(struct symtable *st, type_param_ty tp)	todo		
 Python/symtable.c	2793	2846	symtable_visit_pattern	symtable_visit_pattern(struct symtable *st, pattern_ty p)	todo		
-Python/symtable.c	2849	2860	symtable_implicit_arg	symtable_implicit_arg(struct symtable *st, int pos)	todo		
+Python/symtable.c	2849	2860	symtable_implicit_arg	symtable_implicit_arg(struct symtable *st, int pos)	modelled	c-wp-Python-symtable-c-symtable-implicit-arg-L2849	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	2863	2874	symtable_visit_params	symtable_visit_params(struct symtable *st, asdl_arg_seq *args)	todo		
 Python/symtable.c	2877	2928	symtable_visit_annotation	symtable_visit_annotation(struct symtable *st, expr_ty annotation, void *key)	todo		
 Python/symtable.c	2931	2944	symtable_visit_argannotations	symtable_visit_argannotations(struct symtable *st, asdl_arg_seq *args)	todo		
@@ -60,10 +60,10 @@ Python/symtable.c	3047	3080	symtable_visit_alias	symtable_visit_alias(struct sym
 Python/symtable.c	3084	3097	symtable_visit_comprehension	symtable_visit_comprehension(struct symtable *st, comprehension_ty lc)	todo		
 Python/symtable.c	3101	3105	symtable_visit_keyword	symtable_visit_keyword(struct symtable *st, keyword_ty k)	todo		
 Python/symtable.c	3109	3177	symtable_handle_comprehension	symtable_handle_comprehension(struct symtable *st, expr_ty e, identifier scope_name, asdl_comprehension_seq *generators, expr_ty elt, expr_ty value)	todo		
-Python/symtable.c	3180	3185	symtable_visit_genexp	symtable_visit_genexp(struct symtable *st, expr_ty e)	todo		changed-in-3.15:
-Python/symtable.c	3188	3193	symtable_visit_listcomp	symtable_visit_listcomp(struct symtable *st, expr_ty e)	todo		changed-in-3.15:
-Python/symtable.c	3196	3201	symtable_visit_setcomp	symtable_visit_setcomp(struct symtable *st, expr_ty e)	todo		changed-in-3.15:
-Python/symtable.c	3204	3210	symtable_visit_dictcomp	symtable_visit_dictcomp(struct symtable *st, expr_ty e)	todo		changed-in-3.15:
+Python/symtable.c	3180	3185	symtable_visit_genexp	symtable_visit_genexp(struct symtable *st, expr_ty e)	modelled	c-wp-Python-symtable-c-symtable-visit-genexp-L3180	c-wp (CPython 3.15.2 source-AST mirror)
+Python/symtable.c	3188	3193	symtable_visit_listcomp	symtable_visit_listcomp(struct symtable *st, expr_ty e)	modelled	c-wp-Python-symtable-c-symtable-visit-listcomp-L3188	c-wp (CPython 3.15.2 source-AST mirror)
+Python/symtable.c	3196	3201	symtable_visit_setcomp	symtable_visit_setcomp(struct symtable *st, expr_ty e)	modelled	c-wp-Python-symtable-c-symtable-visit-setcomp-L3196	c-wp (CPython 3.15.2 source-AST mirror)
+Python/symtable.c	3204	3210	symtable_visit_dictcomp	symtable_visit_dictcomp(struct symtable *st, expr_ty e)	modelled	c-wp-Python-symtable-c-symtable-visit-dictcomp-L3204	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	3213	3238	symtable_raise_if_annotation_block	symtable_raise_if_annotation_block(struct symtable *st, const char *name, expr_ty e)	todo		
 Python/symtable.c	3241	3250	symtable_raise_if_comprehension_block	symtable_raise_if_comprehension_block(struct symtable *st, expr_ty e) {	todo		
 Python/symtable.c	3253	3260	symtable_raise_if_not_coroutine	symtable_raise_if_not_coroutine(struct symtable *st, const char *msg, _Py_SourceLocation loc) {	todo		

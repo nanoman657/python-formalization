@@ -7,9 +7,9 @@ Objects/unicodeobject.c	145	148	PyUnicode_SET_UTF8_LENGTH	static inline void PyU
 Objects/unicodeobject.c	159	162	PyUnicode_SET_HASH	static inline void PyUnicode_SET_HASH(PyObject *op, Py_hash_t hash)	excluded		no-behaviour: field accessor for a cached UTF-8 or hash slot, read through the functions that are modelled
 Objects/unicodeobject.c	167	172	_PyUnicode_SHARE_UTF8	static inline int _PyUnicode_SHARE_UTF8(PyObject *op)	excluded		no-behaviour: field accessor for a cached UTF-8 or hash slot, read through the functions that are modelled
 Objects/unicodeobject.c	176	181	_PyUnicode_HAS_UTF8_MEMORY	static inline int _PyUnicode_HAS_UTF8_MEMORY(PyObject *op)	excluded		no-behaviour: field accessor for a cached UTF-8 or hash slot, read through the functions that are modelled
-Objects/unicodeobject.c	202	206	_PyUnicode_GetEmpty	_PyUnicode_GetEmpty(void)	todo		changed-in-3.15: new function
+Objects/unicodeobject.c	202	206	_PyUnicode_GetEmpty	_PyUnicode_GetEmpty(void)	modelled	c-wp-Objects-unicodeobject-c-PyUnicode-GetEmpty-L202	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	211	214	get_interned_dict	static inline PyObject *get_interned_dict(PyInterpreterState *interp)	modelled	c-wp-Objects-unicodeobject-c-get-interned-dict-L211	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/unicodeobject.c	223	227	_PyUnicode_InternedSize	_PyUnicode_InternedSize(void)	todo		
+Objects/unicodeobject.c	223	227	_PyUnicode_InternedSize	_PyUnicode_InternedSize(void)	modelled	c-wp-Objects-unicodeobject-c-PyUnicode-InternedSize-L223	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	231	249	_PyUnicode_InternedSize_Immortal	_PyUnicode_InternedSize_Immortal(void)	todo		
 Objects/unicodeobject.c	254	257	hashtable_unicode_hash	hashtable_unicode_hash(const void *key)	modelled	c-wp-Objects-unicodeobject-c-hashtable-unicode-hash-L254	review: Not start-up only: it is the hash callback of INTERNED_STRINGS, which intern_common queries on every intern (:14360), so it decides which static string sys.intern returns.; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	260	270	hashtable_unicode_compare	hashtable_unicode_compare(const void *key1, const void *key2)	modelled	c-wp-Objects-unicodeobject-c-hashtable-unicode-compare-L260	review: Not start-up only: it is the equality callback of the INTERNED_STRINGS lookup run by intern_common at :14360 on every intern.; c-wp (CPython 3.15.2 source-AST mirror)
@@ -46,10 +46,10 @@ Objects/unicodeobject.c	1588	1593	unicode_invalid_character	unicode_invalid_char
 Objects/unicodeobject.c	1602	1637	find_maxchar_surrogates	find_maxchar_surrogates(const wchar_t *begin, const wchar_t *end, Py_UCS4 *maxchar, Py_ssize_t *num_surrogates)	modelled	unicodeobj-writer-text	
 Objects/unicodeobject.c	1640	1725	unicode_dealloc	unicode_dealloc(PyObject *unicode)	excluded		no-behaviour: memory management with no Python-visible effect
 Objects/unicodeobject.c	1729	1743	unicode_is_singleton	unicode_is_singleton(PyObject *unicode)	todo		
-Objects/unicodeobject.c	1748	1766	_PyUnicode_IsModifiable	_PyUnicode_IsModifiable(PyObject *unicode)	todo		changed-in-3.15: new function
+Objects/unicodeobject.c	1748	1766	_PyUnicode_IsModifiable	_PyUnicode_IsModifiable(PyObject *unicode)	modelled	c-wp-Objects-unicodeobject-c-PyUnicode-IsModifiable-L1748	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	1769	1807	unicode_resize	unicode_resize(PyObject **p_unicode, Py_ssize_t length)	todo		changed-in-3.15:
 Objects/unicodeobject.c	1810	1824	PyUnicode_Resize	PyUnicode_Resize(PyObject **p_unicode, Py_ssize_t length)	modelled	c-wp-Objects-unicodeobject-c-PyUnicode-Resize-L1810	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/unicodeobject.c	1827	1831	get_latin1_char	get_latin1_char(Py_UCS1 ch)	todo		
+Objects/unicodeobject.c	1827	1831	get_latin1_char	get_latin1_char(Py_UCS1 ch)	modelled	c-wp-Objects-unicodeobject-c-get-latin1-char-L1827	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	1834	1855	unicode_char	unicode_char(Py_UCS4 ch)	modelled	unicodeobj-iter-drains,unicodeobj-unicode-char-spec	
 Objects/unicodeobject.c	1859	1910	unicode_write_widechar	unicode_write_widechar(int kind, void *data, const wchar_t *u, Py_ssize_t size, Py_ssize_t num_surrogates)	todo		
 Objects/unicodeobject.c	1914	1969	PyUnicode_FromWideChar	PyUnicode_FromWideChar(const wchar_t *u, Py_ssize_t size)	todo		
@@ -64,7 +64,7 @@ Objects/unicodeobject.c	2172	2192	_PyUnicode_FromUCS1	_PyUnicode_FromUCS1(const 
 Objects/unicodeobject.c	2195	2218	_PyUnicode_FromUCS2	_PyUnicode_FromUCS2(const Py_UCS2 *u, Py_ssize_t size)	todo		
 Objects/unicodeobject.c	2221	2267	_PyUnicode_FromUCS4	_PyUnicode_FromUCS4(const Py_UCS4 *u, Py_ssize_t size)	todo		changed-in-3.15:
 Objects/unicodeobject.c	2271	2330	PyUnicodeWriter_WriteUCS4	PyUnicodeWriter_WriteUCS4(PyUnicodeWriter *pub_writer, const Py_UCS4 *str, Py_ssize_t size)	todo		review: Its only entry, WriterPathsAgree, uses size = len(s), so the 'size must be positive' ValueError and a size shorter than the buffer never run (WriterText covers them but does not name this function).
-Objects/unicodeobject.c	2334	2351	PyUnicode_FromKindAndData	PyUnicode_FromKindAndData(int kind, const void *buffer, Py_ssize_t size)	todo		
+Objects/unicodeobject.c	2334	2351	PyUnicode_FromKindAndData	PyUnicode_FromKindAndData(int kind, const void *buffer, Py_ssize_t size)	modelled	c-wp-Objects-unicodeobject-c-PyUnicode-FromKindAndData-L2334	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	2354	2386	_PyUnicode_FindMaxChar	_PyUnicode_FindMaxChar(PyObject *unicode, Py_ssize_t start, Py_ssize_t end)	todo		
 Objects/unicodeobject.c	2392	2432	unicode_adjust_maxchar	unicode_adjust_maxchar(PyObject **p_unicode)	todo		
 Objects/unicodeobject.c	2435	2455	_PyUnicode_Copy	_PyUnicode_Copy(PyObject *unicode)	todo		
@@ -85,10 +85,10 @@ Objects/unicodeobject.c	3220	3240	unicode_get_widechar_size	unicode_get_widechar
 Objects/unicodeobject.c	3243	3285	unicode_copy_as_widechar	unicode_copy_as_widechar(PyObject *unicode, wchar_t *w, Py_ssize_t size)	todo		
 Objects/unicodeobject.c	3298	3337	PyUnicode_AsWideChar	PyUnicode_AsWideChar(PyObject *unicode, wchar_t *w, Py_ssize_t size)	todo		
 Objects/unicodeobject.c	3340	3383	PyUnicode_AsWideCharString	PyUnicode_AsWideCharString(PyObject *unicode, Py_ssize_t *size)	todo		
-Objects/unicodeobject.c	3388	3407	_PyUnicode_WideCharString_Converter	_PyUnicode_WideCharString_Converter(PyObject *obj, void *ptr)	todo		
+Objects/unicodeobject.c	3388	3407	_PyUnicode_WideCharString_Converter	_PyUnicode_WideCharString_Converter(PyObject *obj, void *ptr)	modelled	c-wp-Objects-unicodeobject-c-PyUnicode-WideCharString-Converter-L3388	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	3410	3433	_PyUnicode_WideCharString_Opt_Converter	_PyUnicode_WideCharString_Opt_Converter(PyObject *obj, void *ptr)	todo		
 Objects/unicodeobject.c	3436	3445	PyUnicode_FromOrdinal	PyUnicode_FromOrdinal(int ordinal)	modelled	c-wp-Objects-unicodeobject-c-PyUnicode-FromOrdinal-L3436	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/unicodeobject.c	3448	3464	PyUnicode_FromObject	PyUnicode_FromObject(PyObject *obj)	todo		
+Objects/unicodeobject.c	3448	3464	PyUnicode_FromObject	PyUnicode_FromObject(PyObject *obj)	modelled	c-wp-Objects-unicodeobject-c-PyUnicode-FromObject-L3448	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	3467	3517	PyUnicode_FromEncodedObject	PyUnicode_FromEncodedObject(PyObject *obj, const char *encoding, const char *errors)	todo		
 Objects/unicodeobject.c	3523	3567	_Py_normalize_encoding	_Py_normalize_encoding(const char *encoding, char *lower, size_t lower_len, int to_lower)	todo		changed-in-3.15:
 Objects/unicodeobject.c	3570	3657	PyUnicode_Decode	PyUnicode_Decode(const char *s, Py_ssize_t size, const char *encoding, const char *errors)	todo		changed-in-3.15:
@@ -228,9 +228,9 @@ Objects/unicodeobject.c	10258	10297	pad	pad(PyObject *self, Py_ssize_t left, Py_
 Objects/unicodeobject.c	10300	10332	PyUnicode_Splitlines	PyUnicode_Splitlines(PyObject *string, int keepends)	todo		
 Objects/unicodeobject.c	10335	10424	split	split(PyObject *self, PyObject *substring, Py_ssize_t maxcount)	modelled	strsearch-replace-split-join,strsearch-split-str-bytes	
 Objects/unicodeobject.c	10427	10516	rsplit	rsplit(PyObject *self, PyObject *substring, Py_ssize_t maxcount)	todo		review: Its only entry, SplitStrBytes, holds only for byte-valued strings, so the kind1 < kind2 shortcut (:10477) and every wide-kind input are never exercised; its pyFns also say 'str.rsplit', not this name.
-Objects/unicodeobject.c	10519	10534	anylib_find	anylib_find(int kind, PyObject *str1, const void *buf1, Py_ssize_t len1, PyObject *str2, const void *buf2, Py_ssize_t len2, Py_ssize_t offset)	todo		
-Objects/unicodeobject.c	10537	10549	anylib_count	anylib_count(int kind, PyObject *sstr, const void* sbuf, Py_ssize_t slen, PyObject *str1, const void *buf1, Py_ssize_t len1, Py_ssize_t maxcount)	todo		
-Objects/unicodeobject.c	10552	10574	replace_1char_inplace	replace_1char_inplace(PyObject *u, Py_ssize_t pos, Py_UCS4 u1, Py_UCS4 u2, Py_ssize_t maxcount)	todo		
+Objects/unicodeobject.c	10519	10534	anylib_find	anylib_find(int kind, PyObject *str1, const void *buf1, Py_ssize_t len1, PyObject *str2, const void *buf2, Py_ssize_t len2, Py_ssize_t offset)	modelled	c-wp-Objects-unicodeobject-c-anylib-find-L10519	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/unicodeobject.c	10537	10549	anylib_count	anylib_count(int kind, PyObject *sstr, const void* sbuf, Py_ssize_t slen, PyObject *str1, const void *buf1, Py_ssize_t len1, Py_ssize_t maxcount)	modelled	c-wp-Objects-unicodeobject-c-anylib-count-L10537	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/unicodeobject.c	10552	10574	replace_1char_inplace	replace_1char_inplace(PyObject *u, Py_ssize_t pos, Py_UCS4 u1, Py_UCS4 u2, Py_ssize_t maxcount)	modelled	c-wp-Objects-unicodeobject-c-replace-1char-inplace-L10552	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	10577	10853	replace	replace(PyObject *self, PyObject *str1, PyObject *str2, Py_ssize_t maxcount)	modelled	strsearch-replace-split-join,strsearch-replace-str-bytes	
 Objects/unicodeobject.c	10867	10871	unicode_title_impl	unicode_title_impl(PyObject *self) /*[clinic end generated code: output=c75ae03809574902 input=2a07e2c7df94627a]*/	modelled	unicodeobj-meth-case-doc	
 Objects/unicodeobject.c	10883	10889	unicode_capitalize_impl	unicode_capitalize_impl(PyObject *self) /*[clinic end generated code: output=e49a4c333cdb7667 input=e50e50ed45a654cf]*/	modelled	unicodeobj-meth-case-doc	
@@ -239,7 +239,7 @@ Objects/unicodeobject.c	10910	10927	convert_uc	convert_uc(PyObject *obj, void *a
 Objects/unicodeobject.c	10943	10955	unicode_center_impl	unicode_center_impl(PyObject *self, Py_ssize_t width, Py_UCS4 fillchar) /*[clinic end generated code: output=420c8859effc7c0c input=df91017dfd186a78]*/	modelled	unicodeobj-meth-pad-args,unicodeobj-meth-pad-doc	
 Objects/unicodeobject.c	10960	11073	unicode_compare	unicode_compare(PyObject *str1, PyObject *str2)	todo		
 Objects/unicodeobject.c	11077	11085	_PyUnicode_Equal	_PyUnicode_Equal(PyObject *str1, PyObject *str2)	modelled	c-wp-Objects-unicodeobject-c-PyUnicode-Equal-L11077	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/unicodeobject.c	11089	11103	PyUnicode_Equal	PyUnicode_Equal(PyObject *str1, PyObject *str2)	todo		
+Objects/unicodeobject.c	11089	11103	PyUnicode_Equal	PyUnicode_Equal(PyObject *str1, PyObject *str2)	modelled	c-wp-Objects-unicodeobject-c-PyUnicode-Equal-L11089	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	11107	11121	PyUnicode_Compare	PyUnicode_Compare(PyObject *left, PyObject *right)	todo		
 Objects/unicodeobject.c	11124	11166	PyUnicode_CompareWithASCIIString	PyUnicode_CompareWithASCIIString(PyObject* uni, const char* str)	todo		
 Objects/unicodeobject.c	11169	11172	PyUnicode_EqualToUTF8	PyUnicode_EqualToUTF8(PyObject *unicode, const char *str)	modelled	c-wp-Objects-unicodeobject-c-PyUnicode-EqualToUTF8-L11169	c-wp (CPython 3.15.2 source-AST mirror)
@@ -284,7 +284,7 @@ Objects/unicodeobject.c	12515	12519	unicode_strip_impl	unicode_strip_impl(PyObje
 Objects/unicodeobject.c	12534	12538	unicode_lstrip_impl	unicode_lstrip_impl(PyObject *self, PyObject *chars) /*[clinic end generated code: output=3b43683251f79ca7 input=529f9f3834448671]*/	modelled	unicodeobj-meth-strip-doc	
 Objects/unicodeobject.c	12553	12557	unicode_rstrip_impl	unicode_rstrip_impl(PyObject *self, PyObject *chars) /*[clinic end generated code: output=4a59230017cc3b7a input=62566c627916557f]*/	modelled	unicodeobj-meth-strip-doc	
 Objects/unicodeobject.c	12561	12612	unicode_repeat	unicode_repeat(PyObject *str, Py_ssize_t len)	todo		
-Objects/unicodeobject.c	12615	12624	PyUnicode_Replace	PyUnicode_Replace(PyObject *str, PyObject *substr, PyObject *replstr, Py_ssize_t maxcount)	todo		
+Objects/unicodeobject.c	12615	12624	PyUnicode_Replace	PyUnicode_Replace(PyObject *str, PyObject *substr, PyObject *replstr, Py_ssize_t maxcount)	modelled	c-wp-Objects-unicodeobject-c-PyUnicode-Replace-L12615	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	12643	12648	unicode_replace_impl	unicode_replace_impl(PyObject *self, PyObject *old, PyObject *new, Py_ssize_t count) /*[clinic end generated code: output=b63f1a8b5eebf448 input=d15a6886b05e2edc]*/	modelled	c-wp-Objects-unicodeobject-c-unicode-replace-impl-L12643	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	12664	12676	unicode_removeprefix_impl	unicode_removeprefix_impl(PyObject *self, PyObject *prefix) /*[clinic end generated code: output=f1e5945e9763bcb9 input=90d162724944bfa7]*/	modelled	unicodeobj-meth-removeaffix-doc	
 Objects/unicodeobject.c	12692	12704	unicode_removesuffix_impl	unicode_removesuffix_impl(PyObject *self, PyObject *suffix) /*[clinic end generated code: output=d36629e227636822 input=6efc96152d4bfcd5]*/	modelled	unicodeobj-meth-removeaffix-doc	
@@ -293,13 +293,13 @@ Objects/unicodeobject.c	12808	12817	unicode_rfind_impl	unicode_rfind_impl(PyObje
 Objects/unicodeobject.c	12830	12842	unicode_rindex_impl	unicode_rindex_impl(PyObject *str, PyObject *substr, Py_ssize_t start, Py_ssize_t end) /*[clinic end generated code: output=5f3aef124c867fe1 input=e29d446c8234c9d9]*/	modelled	c-wp-Objects-unicodeobject-c-unicode-rindex-impl-L12830	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	12858	12865	unicode_rjust_impl	unicode_rjust_impl(PyObject *self, Py_ssize_t width, Py_UCS4 fillchar) /*[clinic end generated code: output=804a1a57fbe8d5cf input=1256a8d659589907]*/	modelled	unicodeobj-meth-pad-args,unicodeobj-meth-pad-doc	
 Objects/unicodeobject.c	12868	12874	PyUnicode_Split	PyUnicode_Split(PyObject *s, PyObject *sep, Py_ssize_t maxsplit)	modelled	c-wp-Objects-unicodeobject-c-PyUnicode-Split-L12868	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/unicodeobject.c	12901	12913	unicode_split_impl	unicode_split_impl(PyObject *self, PyObject *sep, Py_ssize_t maxsplit) /*[clinic end generated code: output=3a65b1db356948dc input=288cfd6bc8828f5a]*/	todo		
+Objects/unicodeobject.c	12901	12913	unicode_split_impl	unicode_split_impl(PyObject *self, PyObject *sep, Py_ssize_t maxsplit) /*[clinic end generated code: output=3a65b1db356948dc input=288cfd6bc8828f5a]*/	modelled	c-wp-Objects-unicodeobject-c-unicode-split-impl-L12901	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	12916	12964	PyUnicode_Partition	PyUnicode_Partition(PyObject *str_obj, PyObject *sep_obj)	modelled	unicodeobj-meth-partition-doc	
 Objects/unicodeobject.c	12968	13016	PyUnicode_RPartition	PyUnicode_RPartition(PyObject *str_obj, PyObject *sep_obj)	modelled	unicodeobj-meth-partition-doc	
 Objects/unicodeobject.c	13035	13039	unicode_partition	unicode_partition(PyObject *self, PyObject *sep) /*[clinic end generated code: output=e4ced7bd253ca3c4 input=e45faa8c26270cb1]*/	modelled	unicodeobj-meth-partition-doc	
 Objects/unicodeobject.c	13056	13060	unicode_rpartition	unicode_rpartition(PyObject *self, PyObject *sep) /*[clinic end generated code: output=1aa13cf1156572aa input=53a7f8cb19975b7c]*/	modelled	unicodeobj-meth-partition-doc	
 Objects/unicodeobject.c	13063	13069	PyUnicode_RSplit	PyUnicode_RSplit(PyObject *s, PyObject *sep, Py_ssize_t maxsplit)	modelled	c-wp-Objects-unicodeobject-c-PyUnicode-RSplit-L13063	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/unicodeobject.c	13081	13093	unicode_rsplit_impl	unicode_rsplit_impl(PyObject *self, PyObject *sep, Py_ssize_t maxsplit) /*[clinic end generated code: output=c2b815c63bcabffc input=0f762e30d267fa83]*/	todo		
+Objects/unicodeobject.c	13081	13093	unicode_rsplit_impl	unicode_rsplit_impl(PyObject *self, PyObject *sep, Py_ssize_t maxsplit) /*[clinic end generated code: output=c2b815c63bcabffc input=0f762e30d267fa83]*/	modelled	c-wp-Objects-unicodeobject-c-unicode-rsplit-impl-L13081	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	13108	13112	unicode_splitlines_impl	unicode_splitlines_impl(PyObject *self, int keepends) /*[clinic end generated code: output=f664dcdad153ec40 input=b45ea0f87645a06d]*/	modelled	c-wp-Objects-unicodeobject-c-unicode-splitlines-impl-L13108	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	13115	13118	unicode_str	PyObject *unicode_str(PyObject *self)	modelled	c-wp-Objects-unicodeobject-c-unicode-str-L13115	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	13128	13132	unicode_swapcase_impl	unicode_swapcase_impl(PyObject *self) /*[clinic end generated code: output=5d28966bf6d7b2af input=85bc39a9b4e8ee91]*/	modelled	unicodeobj-meth-case-doc	
@@ -310,7 +310,7 @@ Objects/unicodeobject.c	13310	13316	unicode_upper_impl	unicode_upper_impl(PyObje
 Objects/unicodeobject.c	13331	13362	unicode_zfill_impl	unicode_zfill_impl(PyObject *self, Py_ssize_t width) /*[clinic end generated code: output=e13fb6bdf8e3b9df input=25a4ee0ea3e58ce0]*/	modelled	unicodeobj-meth-pad-args,unicodeobj-meth-pad-doc	
 Objects/unicodeobject.c	13381	13418	unicode_startswith_impl	unicode_startswith_impl(PyObject *self, PyObject *subobj, Py_ssize_t start, Py_ssize_t end) /*[clinic end generated code: output=4bd7cfd0803051d4 input=766bdbd33df251dc]*/	modelled	unicodeobj-meth-startsends-doc	
 Objects/unicodeobject.c	13438	13474	unicode_endswith_impl	unicode_endswith_impl(PyObject *self, PyObject *subobj, Py_ssize_t start, Py_ssize_t end) /*[clinic end generated code: output=cce6f8ceb0102ca9 input=b66bf6d5547ba1aa]*/	modelled	unicodeobj-meth-startsends-doc	
-Objects/unicodeobject.c	13504	13519	unicode___format___impl	unicode___format___impl(PyObject *self, PyObject *format_spec) /*[clinic end generated code: output=45fceaca6d2ba4c8 input=77a2a19f3f7969f2]*/	todo		
+Objects/unicodeobject.c	13504	13519	unicode___format___impl	unicode___format___impl(PyObject *self, PyObject *format_spec) /*[clinic end generated code: output=45fceaca6d2ba4c8 input=77a2a19f3f7969f2]*/	modelled	c-wp-Objects-unicodeobject-c-unicode-format-impl-L13504	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	13528	13554	unicode_sizeof_impl	unicode_sizeof_impl(PyObject *self) /*[clinic end generated code: output=6dbc2f5a408b6d4f input=6dd011c108e33fb0]*/	todo		
 Objects/unicodeobject.c	13557	13563	unicode_getnewargs	unicode_getnewargs(PyObject *v, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Objects-unicodeobject-c-unicode-getnewargs-L13557	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	13572	13643	search_longest_common_leading_whitespace	search_longest_common_leading_whitespace( const char *const src, const char *const end, const char **output)	todo		review: One of its two entries, dedent-textwrap, states an 'exact match of textwrap.dedent' quoted from the 3.14.7 comment; 3.15.2 replaced it with 'Unlike textwrap.dedent, this only supports spaces and tabs' (:13645-13649), so the refuted property is documented behaviour.
@@ -330,7 +330,7 @@ Objects/unicodeobject.c	14192	14207	_PyUnicode_InitTypes	_PyUnicode_InitTypes(Py
 Objects/unicodeobject.c	14210	14246	intern_static	intern_static(PyInterpreterState *interp, PyObject *s /* stolen */)	excluded		internal-bootstrap: runs only during runtime initialization
 Objects/unicodeobject.c	14249	14256	_PyUnicode_InternStatic	_PyUnicode_InternStatic(PyInterpreterState *interp, PyObject **p)	excluded		internal-bootstrap: asserts the runtime is not initialized
 Objects/unicodeobject.c	14259	14276	immortalize_interned	immortalize_interned(PyObject *s)	modelled	unicodeobj-intern-spec	immortalizeInterned
-Objects/unicodeobject.c	14280	14287	can_immortalize_safely	can_immortalize_safely(PyObject *s)	todo		
+Objects/unicodeobject.c	14280	14287	can_immortalize_safely	can_immortalize_safely(PyObject *s)	modelled	c-wp-Objects-unicodeobject-c-can-immortalize-safely-L14280	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicodeobject.c	14291	14460	intern_common	intern_common(PyInterpreterState *interp, PyObject *s /* stolen */, bool immortalize)	modelled	unicodeobj-intern-canonical,unicodeobj-intern-spec	
 Objects/unicodeobject.c	14463	14467	_PyUnicode_InternImmortal	_PyUnicode_InternImmortal(PyInterpreterState *interp, PyObject **p)	modelled	unicodeobj-intern-mortality	internImmortal
 Objects/unicodeobject.c	14470	14474	_PyUnicode_InternMortal	_PyUnicode_InternMortal(PyInterpreterState *interp, PyObject **p)	modelled	unicodeobj-intern-mortality	internMortal

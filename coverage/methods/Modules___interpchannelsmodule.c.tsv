@@ -5,8 +5,8 @@ Modules/_interpchannelsmodule.c	149	162	_get_current_module	_get_current_module(
 Modules/_interpchannelsmodule.c	165	171	get_module_from_owned_type	get_module_from_owned_type(PyTypeObject *cls)	modelled	c-wp-Modules-interpchannelsmodule-c-get-module-from-owned-type-L165	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	176	182	get_module_from_type	get_module_from_type(PyTypeObject *cls)	modelled	c-wp-Modules-interpchannelsmodule-c-get-module-from-type-L176	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	185	198	add_new_exception	add_new_exception(PyObject *mod, const char *name, PyObject *base)	modelled	c-wp-Modules-interpchannelsmodule-c-add-new-exception-L185	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_interpchannelsmodule.c	204	221	wait_for_lock	wait_for_lock(PyThread_type_lock mutex, PY_TIMEOUT_T timeout)	todo		
-Modules/_interpchannelsmodule.c	224	237	ensure_highlevel_module_loaded	ensure_highlevel_module_loaded(void)	todo		
+Modules/_interpchannelsmodule.c	204	221	wait_for_lock	wait_for_lock(PyThread_type_lock mutex, PY_TIMEOUT_T timeout)	modelled	c-wp-Modules-interpchannelsmodule-c-wait-for-lock-L204	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_interpchannelsmodule.c	224	237	ensure_highlevel_module_loaded	ensure_highlevel_module_loaded(void)	modelled	c-wp-Modules-interpchannelsmodule-c-ensure-highlevel-module-loaded-L224	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	260	266	get_module_state	get_module_state(PyObject *mod)	modelled	c-wp-Modules-interpchannelsmodule-c-get-module-state-L260	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	269	281	_get_current_module_state	_get_current_module_state(void)	modelled	c-wp-Modules-interpchannelsmodule-c-get-current-module-state-L269	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	284	302	traverse_module_state	traverse_module_state(module_state *state, visitproc visit, void *arg)	todo		
@@ -15,13 +15,13 @@ Modules/_interpchannelsmodule.c	325	340	clear_module_state	clear_module_state(mo
 Modules/_interpchannelsmodule.c	363	392	exceptions_init	exceptions_init(PyObject *mod)	todo		
 Modules/_interpchannelsmodule.c	395	442	handle_channel_error	handle_channel_error(int err, PyObject *mod, int64_t cid)	todo		
 Modules/_interpchannelsmodule.c	462	475	_waiting_init	_waiting_init(_waiting_t *waiting)	modelled	c-wp-Modules-interpchannelsmodule-c-waiting-init-L462	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_interpchannelsmodule.c	478	486	_waiting_clear	_waiting_clear(_waiting_t *waiting)	todo		
+Modules/_interpchannelsmodule.c	478	486	_waiting_clear	_waiting_clear(_waiting_t *waiting)	modelled	c-wp-Modules-interpchannelsmodule-c-waiting-clear-L478	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	489	492	_waiting_get_itemid	_waiting_get_itemid(_waiting_t *waiting)	modelled	c-wp-Modules-interpchannelsmodule-c-waiting-get-itemid-L489	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	495	500	_waiting_acquire	_waiting_acquire(_waiting_t *waiting)	modelled	c-wp-Modules-interpchannelsmodule-c-waiting-acquire-L495	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_interpchannelsmodule.c	503	516	_waiting_release	_waiting_release(_waiting_t *waiting, int received)	todo		
+Modules/_interpchannelsmodule.c	503	516	_waiting_release	_waiting_release(_waiting_t *waiting, int received)	modelled	c-wp-Modules-interpchannelsmodule-c-waiting-release-L503	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	519	528	_waiting_finish_releasing	_waiting_finish_releasing(_waiting_t *waiting)	todo		
 Modules/_interpchannelsmodule.c	545	548	_channelitem_ID	_channelitem_ID(_channelitem *item)	modelled	c-wp-Modules-interpchannelsmodule-c-channelitem-ID-L545	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_interpchannelsmodule.c	551	572	_channelitem_init	_channelitem_init(_channelitem *item, int64_t interpid, _PyXIData_t *data, _waiting_t *waiting, unboundop_t unboundop)	todo		
+Modules/_interpchannelsmodule.c	551	572	_channelitem_init	_channelitem_init(_channelitem *item, int64_t interpid, _PyXIData_t *data, _waiting_t *waiting, unboundop_t unboundop)	modelled	c-wp-Modules-interpchannelsmodule-c-channelitem-init-L551	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	575	589	_channelitem_clear_data	_channelitem_clear_data(_channelitem *item, int removed)	todo		
 Modules/_interpchannelsmodule.c	592	596	_channelitem_clear	_channelitem_clear(_channelitem *item)	modelled	c-wp-Modules-interpchannelsmodule-c-channelitem-clear-L592	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	599	609	_channelitem_new	_channelitem_new(int64_t interpid, _PyXIData_t *data, _waiting_t *waiting, unboundop_t unboundop)	modelled	c-wp-Modules-interpchannelsmodule-c-channelitem-new-L599	c-wp (CPython 3.15.2 source-AST mirror)
@@ -33,7 +33,7 @@ Modules/_interpchannelsmodule.c	679	690	_channelqueue_new	_channelqueue_new(void
 Modules/_interpchannelsmodule.c	693	699	_channelqueue_clear	_channelqueue_clear(_channelqueue *queue)	modelled	c-wp-Modules-interpchannelsmodule-c-channelqueue-clear-L693	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	702	706	_channelqueue_free	_channelqueue_free(_channelqueue *queue)	modelled	c-wp-Modules-interpchannelsmodule-c-channelqueue-free-L702	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	709	732	_channelqueue_put	_channelqueue_put(_channelqueue *queue, int64_t interpid, _PyXIData_t *data, _waiting_t *waiting, unboundop_t unboundop)	todo		
-Modules/_interpchannelsmodule.c	735	751	_channelqueue_get	_channelqueue_get(_channelqueue *queue, _PyXIData_t **p_data, _waiting_t **p_waiting, int *p_unboundop)	todo		
+Modules/_interpchannelsmodule.c	735	751	_channelqueue_get	_channelqueue_get(_channelqueue *queue, _PyXIData_t **p_data, _waiting_t **p_waiting, int *p_unboundop)	modelled	c-wp-Modules-interpchannelsmodule-c-channelqueue-get-L735	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	754	784	_channelqueue_find	_channelqueue_find(_channelqueue *queue, _channelitem_id_t itemid, _channelitem **p_item, _channelitem **p_prev)	todo		
 Modules/_interpchannelsmodule.c	787	817	_channelqueue_remove	_channelqueue_remove(_channelqueue *queue, _channelitem_id_t itemid, _PyXIData_t **p_data, _waiting_t **p_waiting)	todo		
 Modules/_interpchannelsmodule.c	820	844	_channelqueue_clear_interpreter	_channelqueue_clear_interpreter(_channelqueue *queue, int64_t interpid)	todo		
@@ -41,11 +41,11 @@ Modules/_interpchannelsmodule.c	858	869	_channelend_new	_channelend_new(int64_t 
 Modules/_interpchannelsmodule.c	872	875	_channelend_free	_channelend_free(_channelend *end)	modelled	c-wp-Modules-interpchannelsmodule-c-channelend-free-L872	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	878	885	_channelend_free_all	_channelend_free_all(_channelend *end)	todo		
 Modules/_interpchannelsmodule.c	888	903	_channelend_find	_channelend_find(_channelend *first, int64_t interpid, _channelend **pprev)	todo		
-Modules/_interpchannelsmodule.c	917	929	_channelends_new	_channelends_new(void)	todo		
+Modules/_interpchannelsmodule.c	917	929	_channelends_new	_channelends_new(void)	modelled	c-wp-Modules-interpchannelsmodule-c-channelends-new-L917	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	932	941	_channelends_clear	_channelends_clear(_channelends *ends)	modelled	c-wp-Modules-interpchannelsmodule-c-channelends-clear-L932	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	944	948	_channelends_free	_channelends_free(_channelends *ends)	modelled	c-wp-Modules-interpchannelsmodule-c-channelends-free-L944	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_interpchannelsmodule.c	951	977	_channelends_add	_channelends_add(_channelends *ends, _channelend *prev, int64_t interpid, int send)	todo		
-Modules/_interpchannelsmodule.c	980	996	_channelends_associate	_channelends_associate(_channelends *ends, int64_t interpid, int send)	todo		
+Modules/_interpchannelsmodule.c	951	977	_channelends_add	_channelends_add(_channelends *ends, _channelend *prev, int64_t interpid, int send)	modelled	c-wp-Modules-interpchannelsmodule-c-channelends-add-L951	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_interpchannelsmodule.c	980	996	_channelends_associate	_channelends_associate(_channelends *ends, int64_t interpid, int send)	modelled	c-wp-Modules-interpchannelsmodule-c-channelends-associate-L980	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	999	1012	_channelends_is_open	_channelends_is_open(_channelends *ends)	modelled	c-wp-Modules-interpchannelsmodule-c-channelends-is-open-L999	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	1015	1024	_channelends_release_end	_channelends_release_end(_channelends *ends, _channelend *end, int send)	todo		
 Modules/_interpchannelsmodule.c	1027	1054	_channelends_release_interpreter	_channelends_release_interpreter(_channelends *ends, int64_t interpid, int which)	todo		
@@ -59,24 +59,24 @@ Modules/_interpchannelsmodule.c	1212	1229	_channel_remove	_channel_remove(_chann
 Modules/_interpchannelsmodule.c	1232	1253	_channel_release_interpreter	_channel_release_interpreter(_channel_state *chan, int64_t interpid, int end)	todo		
 Modules/_interpchannelsmodule.c	1256	1282	_channel_release_all	_channel_release_all(_channel_state *chan, int end, int force)	todo		
 Modules/_interpchannelsmodule.c	1285	1294	_channel_clear_interpreter	_channel_clear_interpreter(_channel_state *chan, int64_t interpid)	todo		
-Modules/_interpchannelsmodule.c	1310	1322	_channelref_new	_channelref_new(int64_t cid, _channel_state *chan)	todo		
+Modules/_interpchannelsmodule.c	1310	1322	_channelref_new	_channelref_new(int64_t cid, _channel_state *chan)	modelled	c-wp-Modules-interpchannelsmodule-c-channelref-new-L1310	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	1334	1341	_channelref_free	_channelref_free(_channelref *ref)	modelled	c-wp-Modules-interpchannelsmodule-c-channelref-free-L1334	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	1344	1359	_channelref_find	_channelref_find(_channelref *first, int64_t cid, _channelref **pprev)	todo		
 Modules/_interpchannelsmodule.c	1370	1380	_channels_init	_channels_init(_channels *channels, PyThread_type_lock mutex)	todo		
 Modules/_interpchannelsmodule.c	1383	1395	_channels_fini	_channels_fini(_channels *channels, PyThread_type_lock *p_mutex)	modelled	c-wp-Modules-interpchannelsmodule-c-channels-fini-L1383	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_interpchannelsmodule.c	1398	1407	_channels_next_id	_channels_next_id(_channels *channels) // needs lock	todo		
+Modules/_interpchannelsmodule.c	1398	1407	_channels_next_id	_channels_next_id(_channels *channels) // needs lock	modelled	c-wp-Modules-interpchannelsmodule-c-channels-next-id-L1398	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	1410	1444	_channels_lookup	_channels_lookup(_channels *channels, int64_t cid, PyThread_type_lock *pmutex, _channel_state **res)	todo		
 Modules/_interpchannelsmodule.c	1447	1473	_channels_add	_channels_add(_channels *channels, _channel_state *chan)	todo		
 Modules/_interpchannelsmodule.c	1479	1541	_channels_close	_channels_close(_channels *channels, int64_t cid, _channel_state **pchan, int end, int force)	todo		
-Modules/_interpchannelsmodule.c	1544	1559	_channels_remove_ref	_channels_remove_ref(_channels *channels, _channelref *ref, _channelref *prev, _channel_state **pchan)	todo		
+Modules/_interpchannelsmodule.c	1544	1559	_channels_remove_ref	_channels_remove_ref(_channels *channels, _channelref *ref, _channelref *prev, _channel_state **pchan)	modelled	c-wp-Modules-interpchannelsmodule-c-channels-remove-ref-L1544	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	1562	1584	_channels_remove	_channels_remove(_channels *channels, int64_t cid, _channel_state **pchan)	todo		
 Modules/_interpchannelsmodule.c	1587	1603	_channels_add_id_object	_channels_add_id_object(_channels *channels, int64_t cid)	todo		
 Modules/_interpchannelsmodule.c	1606	1629	_channels_release_cid_object	_channels_release_cid_object(_channels *channels, int64_t cid)	todo		
 Modules/_interpchannelsmodule.c	1637	1661	_channels_list_all	_channels_list_all(_channels *channels, int64_t *count)	todo		
 Modules/_interpchannelsmodule.c	1664	1676	_channels_clear_interpreter	_channels_clear_interpreter(_channels *channels, int64_t interpid)	todo		
 Modules/_interpchannelsmodule.c	1686	1709	_channel_set_closing	_channel_set_closing(_channelref *ref, PyThread_type_lock mutex) {	todo		
-Modules/_interpchannelsmodule.c	1712	1719	_channel_clear_closing	_channel_clear_closing(_channel_state *chan) {	todo		
-Modules/_interpchannelsmodule.c	1722	1732	_channel_finish_closing	_channel_finish_closing(_channel_state *chan) {	todo		
+Modules/_interpchannelsmodule.c	1712	1719	_channel_clear_closing	_channel_clear_closing(_channel_state *chan) {	modelled	c-wp-Modules-interpchannelsmodule-c-channel-clear-closing-L1712	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_interpchannelsmodule.c	1722	1732	_channel_finish_closing	_channel_finish_closing(_channel_state *chan) {	modelled	c-wp-Modules-interpchannelsmodule-c-channel-finish-closing-L1722	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	1739	1756	channel_create	channel_create(_channels *channels, struct _channeldefaults defaults)	todo		
 Modules/_interpchannelsmodule.c	1760	1771	channel_destroy	channel_destroy(_channels *channels, int64_t cid)	modelled	c-wp-Modules-interpchannelsmodule-c-channel-destroy-L1760	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	1777	1822	channel_send	channel_send(_channels *channels, int64_t cid, PyObject *obj, _waiting_t *waiting, unboundop_t unboundop, xidata_fallback_t fallback)	todo		
@@ -103,7 +103,7 @@ Modules/_interpchannelsmodule.c	2566	2578	_channelobj_from_cidobj	_channelobj_fr
 Modules/_interpchannelsmodule.c	2587	2632	_channelid_from_xid	_channelid_from_xid(_PyXIData_t *data)	todo		
 Modules/_interpchannelsmodule.c	2635	2661	_channelid_shared	_channelid_shared(PyThreadState *tstate, PyObject *obj, _PyXIData_t *data)	todo		changed-in-3.15:
 Modules/_interpchannelsmodule.c	2664	2694	channelid_end	channelid_end(PyObject *self, void *end)	todo		
-Modules/_interpchannelsmodule.c	2735	2751	add_channelid_type	add_channelid_type(PyObject *mod)	todo		
+Modules/_interpchannelsmodule.c	2735	2751	add_channelid_type	add_channelid_type(PyObject *mod)	modelled	c-wp-Modules-interpchannelsmodule-c-add-channelid-type-L2735	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	2759	2787	_get_current_channelend_type	_get_current_channelend_type(int end)	todo		
 Modules/_interpchannelsmodule.c	2790	2804	_channelend_from_xid	_channelend_from_xid(_PyXIData_t *data)	todo		
 Modules/_interpchannelsmodule.c	2807	2820	_channelend_shared	_channelend_shared(PyThreadState *tstate, PyObject *obj, _PyXIData_t *data)	todo		
@@ -111,7 +111,7 @@ Modules/_interpchannelsmodule.c	2823	2856	set_channelend_types	set_channelend_ty
 Modules/_interpchannelsmodule.c	2871	2888	_globals_init	_globals_init(void)	todo		
 Modules/_interpchannelsmodule.c	2891	2903	_globals_fini	_globals_fini(void)	todo		
 Modules/_interpchannelsmodule.c	2906	2908	_global_channels	_global_channels(void) {	modelled	c-wp-Modules-interpchannelsmodule-c-global-channels-L2906	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_interpchannelsmodule.c	2912	2921	clear_interpreter	clear_interpreter(void *data)	todo		
+Modules/_interpchannelsmodule.c	2912	2921	clear_interpreter	clear_interpreter(void *data)	modelled	c-wp-Modules-interpchannelsmodule-c-clear-interpreter-L2912	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	2925	2970	channelsmod_create	channelsmod_create(PyObject *self, PyObject *args, PyObject *kwds)	todo		
 Modules/_interpchannelsmodule.c	2978	2996	channelsmod_destroy	channelsmod_destroy(PyObject *self, PyObject *args, PyObject *kwds)	todo		
 Modules/_interpchannelsmodule.c	3005	3053	channelsmod_list_all	channelsmod_list_all(PyObject *self, PyObject *Py_UNUSED(ignored))	todo		
@@ -124,7 +124,7 @@ Modules/_interpchannelsmodule.c	3360	3391	channelsmod_release	channelsmod_releas
 Modules/_interpchannelsmodule.c	3401	3421	channelsmod_get_count	channelsmod_get_count(PyObject *self, PyObject *args, PyObject *kwds)	todo		
 Modules/_interpchannelsmodule.c	3429	3448	channelsmod_get_info	channelsmod_get_info(PyObject *self, PyObject *args, PyObject *kwds)	todo		
 Modules/_interpchannelsmodule.c	3456	3477	channelsmod_get_channel_defaults	channelsmod_get_channel_defaults(PyObject *self, PyObject *args, PyObject *kwds)	todo		
-Modules/_interpchannelsmodule.c	3485	3498	channelsmod__channel_id	channelsmod__channel_id(PyObject *self, PyObject *args, PyObject *kwds)	todo		
+Modules/_interpchannelsmodule.c	3485	3498	channelsmod__channel_id	channelsmod__channel_id(PyObject *self, PyObject *args, PyObject *kwds)	modelled	c-wp-Modules-interpchannelsmodule-c-channelsmod-channel-id-L3485	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpchannelsmodule.c	3501	3527	channelsmod__register_end_types	channelsmod__register_end_types(PyObject *self, PyObject *args, PyObject *kwds)	todo		
 Modules/_interpchannelsmodule.c	3570	3616	module_exec	module_exec(PyObject *mod)	excluded		no-behaviour: module init/registration hook (module_exec)
 Modules/_interpchannelsmodule.c	3627	3632	module_traverse	module_traverse(PyObject *mod, visitproc visit, void *arg)	modelled	c-wp-Modules-interpchannelsmodule-c-module-traverse-L3627	c-wp (CPython 3.15.2 source-AST mirror)

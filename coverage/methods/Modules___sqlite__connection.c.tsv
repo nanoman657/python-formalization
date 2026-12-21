@@ -9,7 +9,7 @@ Modules/_sqlite/connection.c	234	345	pysqlite_connection_init_impl	pysqlite_conn
 Modules/_sqlite/connection.c	384	397	connection_traverse	connection_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (connection_traverse)
 Modules/_sqlite/connection.c	400	406	clear_callback_context	clear_callback_context(callback_context *ctx)	todo		
 Modules/_sqlite/connection.c	409	420	connection_clear	connection_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (connection_clear)
-Modules/_sqlite/connection.c	423	428	free_callback_contexts	free_callback_contexts(pysqlite_Connection *self)	todo		
+Modules/_sqlite/connection.c	423	428	free_callback_contexts	free_callback_contexts(pysqlite_Connection *self)	modelled	c-wp-Modules-sqlite-connection-c-free-callback-contexts-L423	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/connection.c	431	443	remove_callbacks	remove_callbacks(sqlite3 *db)	modelled	c-wp-Modules-sqlite-connection-c-remove-callbacks-L431	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/connection.c	446	472	connection_close	connection_close(pysqlite_Connection *self)	modelled	c-wp-Modules-sqlite-connection-c-connection-close-L446	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/connection.c	475	509	connection_finalize	connection_finalize(PyObject *self)	todo		
@@ -26,17 +26,17 @@ Modules/_sqlite/connection.c	745	768	pysqlite_connection_commit_impl	pysqlite_co
 Modules/_sqlite/connection.c	779	802	pysqlite_connection_rollback_impl	pysqlite_connection_rollback_impl(pysqlite_Connection *self) /*[clinic end generated code: output=b66fa0d43e7ef305 input=7f60a2f1076f16b3]*/	todo		
 Modules/_sqlite/connection.c	805	854	_pysqlite_set_result	_pysqlite_set_result(sqlite3_context* context, PyObject* py_val)	todo		
 Modules/_sqlite/connection.c	857	922	_pysqlite_build_py_params	_pysqlite_build_py_params(sqlite3_context *context, int argc, sqlite3_value **argv)	todo		
-Modules/_sqlite/connection.c	925	936	print_or_clear_traceback	print_or_clear_traceback(callback_context *ctx)	todo		
-Modules/_sqlite/connection.c	940	954	set_sqlite_error	set_sqlite_error(sqlite3_context *context, const char *msg)	todo		
+Modules/_sqlite/connection.c	925	936	print_or_clear_traceback	print_or_clear_traceback(callback_context *ctx)	modelled	c-wp-Modules-sqlite-connection-c-print-or-clear-traceback-L925	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_sqlite/connection.c	940	954	set_sqlite_error	set_sqlite_error(sqlite3_context *context, const char *msg)	modelled	c-wp-Modules-sqlite-connection-c-set-sqlite-error-L940	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/connection.c	957	984	func_callback	func_callback(sqlite3_context *context, int argc, sqlite3_value **argv)	todo		
 Modules/_sqlite/connection.c	987	1040	step_callback	step_callback(sqlite3_context *context, int argc, sqlite3_value **params)	todo		
 Modules/_sqlite/connection.c	1043	1096	final_callback	final_callback(sqlite3_context *context)	todo		
 Modules/_sqlite/connection.c	1105	1119	create_callback_context	create_callback_context(PyTypeObject *cls, PyObject *callable)	todo		
 Modules/_sqlite/connection.c	1122	1129	free_callback_context	free_callback_context(callback_context *ctx)	modelled	c-wp-Modules-sqlite-connection-c-free-callback-context-L1122	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/connection.c	1132	1138	incref_callback_context	incref_callback_context(callback_context *ctx)	modelled	c-wp-Modules-sqlite-connection-c-incref-callback-context-L1132	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_sqlite/connection.c	1141	1150	decref_callback_context	decref_callback_context(callback_context *ctx)	todo		
-Modules/_sqlite/connection.c	1153	1161	set_callback_context	set_callback_context(callback_context **ctx_pp, callback_context *ctx)	todo		
-Modules/_sqlite/connection.c	1164	1173	destructor_callback	destructor_callback(void *ctx)	todo		
+Modules/_sqlite/connection.c	1141	1150	decref_callback_context	decref_callback_context(callback_context *ctx)	modelled	c-wp-Modules-sqlite-connection-c-decref-callback-context-L1141	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_sqlite/connection.c	1153	1161	set_callback_context	set_callback_context(callback_context **ctx_pp, callback_context *ctx)	modelled	c-wp-Modules-sqlite-connection-c-set-callback-context-L1153	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_sqlite/connection.c	1164	1173	destructor_callback	destructor_callback(void *ctx)	modelled	c-wp-Modules-sqlite-connection-c-destructor-callback-L1164	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/connection.c	1176	1187	check_num_params	check_num_params(pysqlite_Connection *self, const int n, const char *name)	modelled	c-wp-Modules-sqlite-connection-c-check-num-params-L1176	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/connection.c	1204	1239	pysqlite_connection_create_function_impl	pysqlite_connection_create_function_impl(pysqlite_Connection *self, PyTypeObject *cls, const char *name, int narg, PyObject *func, int deterministic) /*[clinic end generated code: output=8a811529287ad240 input=a896096ed5390ae1]*/	todo		
 Modules/_sqlite/connection.c	1250	1290	inverse_callback	inverse_callback(sqlite3_context *context, int argc, sqlite3_value **params)	todo		
@@ -69,12 +69,12 @@ Modules/_sqlite/connection.c	2277	2309	serialize_impl	serialize_impl(pysqlite_Co
 Modules/_sqlite/connection.c	2333	2376	deserialize_impl	deserialize_impl(pysqlite_Connection *self, Py_buffer *data, const char *name) /*[clinic end generated code: output=e394c798b98bad89 input=5d20e028d98c0686]*/	todo		
 Modules/_sqlite/connection.c	2389	2396	pysqlite_connection_enter_impl	pysqlite_connection_enter_impl(pysqlite_Connection *self) /*[clinic end generated code: output=457b09726d3e9dcd input=127d7a4f17e86d8f]*/	modelled	c-wp-Modules-sqlite-connection-c-pysqlite-connection-enter-impl-L2389	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/connection.c	2413	2447	pysqlite_connection_exit_impl	pysqlite_connection_exit_impl(pysqlite_Connection *self, PyObject *exc_type, PyObject *exc_value, PyObject *exc_tb) /*[clinic end generated code: output=0705200e9321202a input=8fdb0392ee6f3466]*/	todo		
-Modules/_sqlite/connection.c	2467	2480	setlimit_impl	setlimit_impl(pysqlite_Connection *self, int category, int limit) /*[clinic end generated code: output=0d208213f8d68ccd input=5c2e430091206677]*/	todo		
+Modules/_sqlite/connection.c	2467	2480	setlimit_impl	setlimit_impl(pysqlite_Connection *self, int category, int limit) /*[clinic end generated code: output=0d208213f8d68ccd input=5c2e430091206677]*/	modelled	c-wp-Modules-sqlite-connection-c-setlimit-impl-L2467	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/connection.c	2493	2497	getlimit_impl	getlimit_impl(pysqlite_Connection *self, int category) /*[clinic end generated code: output=7c3f5d11f24cecb1 input=61e0849fb4fb058f]*/	modelled	c-wp-Modules-sqlite-connection-c-getlimit-impl-L2493	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_sqlite/connection.c	2500	2541	is_int_config	is_int_config(const int op)	todo		
+Modules/_sqlite/connection.c	2500	2541	is_int_config	is_int_config(const int op)	modelled	c-wp-Modules-sqlite-connection-c-is-int-config-L2500	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/connection.c	2555	2576	setconfig_impl	setconfig_impl(pysqlite_Connection *self, int op, int enable) /*[clinic end generated code: output=c60b13e618aff873 input=a10f1539c2d7da6b]*/	todo		
 Modules/_sqlite/connection.c	2589	2607	getconfig_impl	getconfig_impl(pysqlite_Connection *self, int op) /*[clinic end generated code: output=25ac05044c7b78a3 input=b0526d7e432e3f2f]*/	todo		
-Modules/_sqlite/connection.c	2610	2623	get_autocommit	get_autocommit(PyObject *op, void *Py_UNUSED(closure))	todo		
+Modules/_sqlite/connection.c	2610	2623	get_autocommit	get_autocommit(PyObject *op, void *Py_UNUSED(closure))	modelled	c-wp-Modules-sqlite-connection-c-get-autocommit-L2610	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/connection.c	2626	2655	set_autocommit	set_autocommit(PyObject *op, PyObject *val, void *Py_UNUSED(closure))	todo		changed-in-3.15:
 Modules/_sqlite/connection.c	2658	2661	get_sig	get_sig(PyObject *Py_UNUSED(self), void *Py_UNUSED(closure))	modelled	c-wp-Modules-sqlite-connection-c-get-sig-L2658	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/connection.c	2751	2760	pysqlite_connection_setup_types	pysqlite_connection_setup_types(PyObject *module)	modelled	c-wp-Modules-sqlite-connection-c-pysqlite-connection-setup-types-L2751	c-wp (CPython 3.15.2 source-AST mirror)
