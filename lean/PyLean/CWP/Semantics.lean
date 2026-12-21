@@ -204,6 +204,8 @@ def cenvErr (fn : String) (args : List CVal) (h : CHeap) : Option (CVal × CHeap
 
 def cenvAlloc (fn : String) (args : List CVal) (h : CHeap) : Option (CVal × CHeap) :=
   match fn, args with
+  | "_PyArena_Malloc", _ => let (o, h') := h.alloc; some (.ptr o, h')
+  | "PyArena_Malloc", _ => let (o, h') := h.alloc; some (.ptr o, h')
   | "PyMem_Malloc", _ => let (o, h') := h.alloc; some (.ptr o, h')
   | "PyMem_RawMalloc", _ => let (o, h') := h.alloc; some (.ptr o, h')
   | "PyObject_Malloc", _ => let (o, h') := h.alloc; some (.ptr o, h')

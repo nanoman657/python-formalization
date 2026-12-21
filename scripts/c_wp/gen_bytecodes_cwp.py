@@ -100,6 +100,7 @@ def main() -> int:
         "import PyLean.Bytecode.Opcode\n\n"
         "namespace PyLean.CWP.BytecodesBridge\n\n"
         "open PyLean.Registry PyLean.Bytecode\n\n"
+        "set_option maxRecDepth 2000\n\n"
     )
     entries_blk = "\ndef entries : List Entry := [\n" + ",\n".join(entry_parts) + "\n]\n\nend PyLean.CWP.BytecodesBridge\n"
     OUT_PATH.write_text(header + "\n".join(code_parts) + entries_blk, encoding="utf-8")

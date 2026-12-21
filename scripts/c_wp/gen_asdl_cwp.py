@@ -79,8 +79,8 @@ def main() -> int:
             fields = ctor_fields[cname]
             params = fields[:6] + (["arena"] if fields else ["arena"])
             # Mirror: allocate node, assign `kind := cname` and each field
-            body_stmts = [f'(.callAssign "_p" "PyArena_Malloc" [(.var "arena")])']
-            body_stmts.append(f'(.assignField (.var "_p") "kind" (.str {gen_c_wp.lean_str(cname)}))')
+            body_stmts = [f'(.callAssign "_p" "_PyArena_Malloc" [(.var "arena")])']
+            body_stmts.append(f'(.assignField (.var "_p") "__kind__" (.str {gen_c_wp.lean_str(cname)}))')
             for fld in fields[:6]:
                 body_stmts.append(f'(.assignField (.var "_p") {gen_c_wp.lean_str(fld)} (.var {gen_c_wp.lean_str(fld)}))')
             body_stmts.append('(.ret (.var "_p"))')
@@ -90,7 +90,7 @@ def main() -> int:
             p_lits = ", ".join(gen_c_wp.lean_str(p) for p in params)
             f_bind = " ".join(f"(a_{gen_c_wp.safe_ident(p)} : CVal)" for p in params)
             f_args = ", ".join(f"a_{gen_c_wp.safe_ident(p)}" for p in params)
-            fld_checks = [f'(callCFuncHeap {lname}_fn [{f_args}] h).fields h.nextObj "kind" = .str {gen_c_wp.lean_str(cname)}']
+            fld_checks = [f'(callCFuncHeap {lname}_fn [{f_args}] h).fields h.nextObj "__kind__" = .str {gen_c_wp.lean_str(cname)}']
             for fld in fields[:6]:
                 fld_checks.append(f'(callCFuncHeap {lname}_fn [{f_args}] h).fields h.nextObj {gen_c_wp.lean_str(fld)} = a_{gen_c_wp.safe_ident(fld)}')
             fld_checks.append(f'callCFuncRet {lname}_fn [{f_args}] h = .ptr h.nextObj')
@@ -104,9 +104,7 @@ def main() -> int:
                 f"  ∀ (h : CHeap) {f_bind},\n    {spec_rhs}\n\n"
                 f"theorem {lname}_thm : {lname}_spec := by\n"
                 f"  unfold {lname}_spec {lname}_fn\n"
-                f"  intro h {' '.join('a_' + gen_c_wp.safe_ident(p) for p in params)}\n"
-                f"  simp only [runCFunc, callCFuncRet, callCFuncHeap, CState.init, c_wp_simp, defaultCEnv, cenvRefcount, cenvHeader, cenvContainer, cenvMisc, cenvErr, cenvAlloc, CHeap.alloc, Option.isSome_none, Option.isSome_some, Option.getD_some, Bool.false_eq_true, ↓reduceIte, ne_eq, not_false_eq_true]\n"
-                f"  and_intros <;> simp [CHeap.setField]\n"
+                f"  c_wp\n"
             )
             entry_parts.append(
                 f"  {{ id := {gen_c_wp.lean_str(eid)}\n"

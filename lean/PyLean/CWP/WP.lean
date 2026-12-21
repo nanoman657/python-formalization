@@ -334,5 +334,13 @@ namespace PyLean.CWP
 @[c_wp_simp] theorem cenv_bool_from (v : CVal) (h : CHeap) : defaultCEnv "PyBool_FromLong" [v] h = (.bool v.truthy, h) := rfl
 @[c_wp_simp] theorem cenv_py_isnone (x : CVal) (h : CHeap) : defaultCEnv "__cwp_Py_IsNone" [x] h = (.bool (x == .opaque "Py_None" []), h) := rfl
 @[c_wp_simp] theorem cenv_py_is (x y : CVal) (h : CHeap) : defaultCEnv "__cwp_Py_Is" [x, y] h = (.bool (x == y), h) := rfl
+@[c_wp_simp] theorem cenv_pyarena_malloc_u (vs : List CVal) (h : CHeap) : defaultCEnv "_PyArena_Malloc" vs h = (.ptr h.nextObj, { h with nextObj := h.nextObj + 1, refcnt := fun o' => if o' = h.nextObj then 1 else h.refcnt o' }) := rfl
+@[c_wp_simp] theorem cenv_pyarena_malloc (vs : List CVal) (h : CHeap) : defaultCEnv "PyArena_Malloc" vs h = (.ptr h.nextObj, { h with nextObj := h.nextObj + 1, refcnt := fun o' => if o' = h.nextObj then 1 else h.refcnt o' }) := rfl
+@[c_wp_simp] theorem cenv_pymem_malloc (vs : List CVal) (h : CHeap) : defaultCEnv "PyMem_Malloc" vs h = (.ptr h.nextObj, { h with nextObj := h.nextObj + 1, refcnt := fun o' => if o' = h.nextObj then 1 else h.refcnt o' }) := rfl
+@[c_wp_simp] theorem cenv_pymem_rawmalloc (vs : List CVal) (h : CHeap) : defaultCEnv "PyMem_RawMalloc" vs h = (.ptr h.nextObj, { h with nextObj := h.nextObj + 1, refcnt := fun o' => if o' = h.nextObj then 1 else h.refcnt o' }) := rfl
+@[c_wp_simp] theorem cenv_pyobj_malloc (vs : List CVal) (h : CHeap) : defaultCEnv "PyObject_Malloc" vs h = (.ptr h.nextObj, { h with nextObj := h.nextObj + 1, refcnt := fun o' => if o' = h.nextObj then 1 else h.refcnt o' }) := rfl
+@[c_wp_simp] theorem cenv_pymem_calloc (vs : List CVal) (h : CHeap) : defaultCEnv "PyMem_Calloc" vs h = (.ptr h.nextObj, { h with nextObj := h.nextObj + 1, refcnt := fun o' => if o' = h.nextObj then 1 else h.refcnt o' }) := rfl
+@[c_wp_simp] theorem cenv_pymem_free (vs : List CVal) (h : CHeap) : defaultCEnv "PyMem_Free" vs h = (.void, h) := rfl
+@[c_wp_simp] theorem cenv_pyobj_free (vs : List CVal) (h : CHeap) : defaultCEnv "PyObject_Free" vs h = (.void, h) := rfl
 
 end PyLean.CWP
