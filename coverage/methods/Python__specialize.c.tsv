@@ -2,18 +2,18 @@ file	line	endline	name	signature	status	entry	note
 Python/specialize.c	47	59	fixup_getiter	fixup_getiter(_Py_CODEUNIT *instruction, int flags)	todo		changed-in-3.15: new function
 Python/specialize.c	63	123	_PyCode_Quicken	_PyCode_Quicken(_Py_CODEUNIT *instructions, Py_ssize_t size, int enable_counters, int flags)	todo		changed-in-3.15:
 Python/specialize.c	326	344	set_opcode	set_opcode(_Py_CODEUNIT *instr, uint8_t opcode)	todo		
-Python/specialize.c	347	351	set_counter	set_counter(_Py_BackoffCounter *counter, _Py_BackoffCounter value)	todo		
-Python/specialize.c	354	360	load_counter	load_counter(_Py_BackoffCounter *counter)	todo		
+Python/specialize.c	347	351	set_counter	set_counter(_Py_BackoffCounter *counter, _Py_BackoffCounter value)	modelled	c-wp-Python-specialize-c-set-counter-L347	c-wp (CPython 3.15.2 source-AST mirror)
+Python/specialize.c	354	360	load_counter	load_counter(_Py_BackoffCounter *counter)	modelled	c-wp-Python-specialize-c-load-counter-L354	c-wp (CPython 3.15.2 source-AST mirror)
 Python/specialize.c	363	374	specialize	specialize(_Py_CODEUNIT *instr, uint8_t specialized_opcode)	todo		
 Python/specialize.c	377	390	unspecialize	unspecialize(_Py_CODEUNIT *instr)	todo		
 Python/specialize.c	398	407	maybe_enable_deferred_ref_count	maybe_enable_deferred_ref_count(PyObject *op)	todo		changed-in-3.15: new function
 Python/specialize.c	412	446	specialize_module_load_attr_lock_held	specialize_module_load_attr_lock_held(PyDictObject *dict, _Py_CODEUNIT *instr, PyObject *name)	todo		changed-in-3.15:
-Python/specialize.c	449	464	specialize_module_load_attr	specialize_module_load_attr( PyObject *owner, _Py_CODEUNIT *instr, PyObject *name)	todo		
-Python/specialize.c	469	488	_Py_Specialize_LoadSuperAttr	_Py_Specialize_LoadSuperAttr(_PyStackRef global_super_st, _PyStackRef cls_st, _Py_CODEUNIT *instr, int load_method) {	todo		changed-in-3.15:
+Python/specialize.c	449	464	specialize_module_load_attr	specialize_module_load_attr( PyObject *owner, _Py_CODEUNIT *instr, PyObject *name)	modelled	c-wp-Python-specialize-c-specialize-module-load-attr-L449	c-wp (CPython 3.15.2 source-AST mirror)
+Python/specialize.c	469	488	_Py_Specialize_LoadSuperAttr	_Py_Specialize_LoadSuperAttr(_PyStackRef global_super_st, _PyStackRef cls_st, _Py_CODEUNIT *instr, int load_method) {	modelled	c-wp-Python-specialize-c-Py-Specialize-LoadSuperAttr-L469	c-wp (CPython 3.15.2 source-AST mirror)
 Python/specialize.c	509	548	classify_descriptor	classify_descriptor(PyObject *descriptor, bool has_getattr)	todo		
-Python/specialize.c	551	555	descriptor_is_class	descriptor_is_class(PyObject *descriptor, PyObject *name)	todo		
+Python/specialize.c	551	555	descriptor_is_class	descriptor_is_class(PyObject *descriptor, PyObject *name)	modelled	c-wp-Python-specialize-c-descriptor-is-class-L551	c-wp (CPython 3.15.2 source-AST mirror)
 Python/specialize.c	558	615	analyze_descriptor_load	analyze_descriptor_load(PyTypeObject *type, PyObject *name, PyObject **descr, unsigned int *tp_version) {	todo		
-Python/specialize.c	618	630	analyze_descriptor_store	analyze_descriptor_store(PyTypeObject *type, PyObject *name, PyObject **descr, unsigned int *tp_version)	todo		
+Python/specialize.c	618	630	analyze_descriptor_store	analyze_descriptor_store(PyTypeObject *type, PyObject *name, PyObject **descr, unsigned int *tp_version)	modelled	c-wp-Python-specialize-c-analyze-descriptor-store-L618	c-wp (CPython 3.15.2 source-AST mirror)
 Python/specialize.c	633	660	specialize_dict_access_inline	specialize_dict_access_inline( PyObject *owner, _Py_CODEUNIT *instr, PyTypeObject *type, PyObject *name, unsigned int tp_version, int base_op, int values_op)	todo		
 Python/specialize.c	663	692	specialize_dict_access_hint	specialize_dict_access_hint( PyDictObject *dict, _Py_CODEUNIT *instr, PyTypeObject *type, PyObject *name, unsigned int tp_version, int base_op, int hint_op)	todo		
 Python/specialize.c	696	743	specialize_dict_access	specialize_dict_access( PyObject *owner, _Py_CODEUNIT *instr, PyTypeObject *type, DescriptorClassification kind, PyObject *name, unsigned int tp_version, int base_op, int values_op, int hint_op)	todo		
@@ -26,10 +26,10 @@ Python/specialize.c	1131	1163	load_attr_fail_kind	load_attr_fail_kind(Descriptor
 Python/specialize.c	1167	1254	specialize_class_load_attr	specialize_class_load_attr(PyObject *owner, _Py_CODEUNIT *instr, PyObject *name)	todo		changed-in-3.15:
 Python/specialize.c	1260	1344	specialize_attr_loadclassattr	specialize_attr_loadclassattr(PyObject *owner, _Py_CODEUNIT *instr, PyObject *name, PyObject *descr, unsigned int tp_version, DescriptorClassification kind, bool is_method, uint32_t shared_keys_version)	todo		
 Python/specialize.c	1347	1451	specialize_load_global_lock_held	specialize_load_global_lock_held( PyObject *globals, PyObject *builtins, _Py_CODEUNIT *instr, PyObject *name)	todo		changed-in-3.15:
-Python/specialize.c	1454	1469	_Py_Specialize_LoadGlobal	_Py_Specialize_LoadGlobal( PyObject *globals, PyObject *builtins, _Py_CODEUNIT *instr, PyObject *name)	todo		changed-in-3.15:
-Python/specialize.c	1472	1481	function_kind	function_kind(PyCodeObject *code) {	todo		
+Python/specialize.c	1454	1469	_Py_Specialize_LoadGlobal	_Py_Specialize_LoadGlobal( PyObject *globals, PyObject *builtins, _Py_CODEUNIT *instr, PyObject *name)	modelled	c-wp-Python-specialize-c-Py-Specialize-LoadGlobal-L1454	c-wp (CPython 3.15.2 source-AST mirror)
+Python/specialize.c	1472	1481	function_kind	function_kind(PyCodeObject *code) {	modelled	c-wp-Python-specialize-c-function-kind-L1472	c-wp (CPython 3.15.2 source-AST mirror)
 Python/specialize.c	1485	1500	function_check_args	function_check_args(PyObject *o, int expected_argcount, int opcode)	todo		
-Python/specialize.c	1504	1514	function_get_version	function_get_version(PyObject *o, int opcode)	todo		
+Python/specialize.c	1504	1514	function_get_version	function_get_version(PyObject *o, int opcode)	modelled	c-wp-Python-specialize-c-function-get-version-L1504	c-wp (CPython 3.15.2 source-AST mirror)
 Python/specialize.c	1518	1578	store_subscr_fail_kind	store_subscr_fail_kind(PyObject *container, PyObject *sub)	todo		
 Python/specialize.c	1582	1622	_Py_Specialize_StoreSubscr	_Py_Specialize_StoreSubscr(_PyStackRef container_st, _PyStackRef sub_st, _Py_CODEUNIT *instr)	todo		changed-in-3.15:
 Python/specialize.c	1626	1652	get_init_for_simple_managed_python_class	get_init_for_simple_managed_python_class(PyTypeObject *tp, unsigned int *tp_version)	todo		
@@ -41,19 +41,19 @@ Python/specialize.c	1827	1870	specialize_c_call	specialize_c_call(PyObject *call
 Python/specialize.c	1873	1912	_Py_Specialize_Call	_Py_Specialize_Call(_PyStackRef callable_st, _PyStackRef self_or_null_st, _Py_CODEUNIT *instr, int nargs)	todo		changed-in-3.15:
 Python/specialize.c	1915	1943	_Py_Specialize_CallKw	_Py_Specialize_CallKw(_PyStackRef callable_st, _Py_CODEUNIT *instr, int nargs)	todo		changed-in-3.15:
 Python/specialize.c	1947	2129	binary_op_fail_kind	binary_op_fail_kind(int oparg, PyObject *lhs, PyObject *rhs)	todo		changed-in-3.15:
-Python/specialize.c	2137	2141	is_compactlong	is_compactlong(PyObject *v)	todo		
-Python/specialize.c	2147	2155	seq_int_multiply	seq_int_multiply(PyObject *seq, PyObject *n, ssizeargfunc repeat)	todo		changed-in-3.15: new function
-Python/specialize.c	2158	2161	str_int_multiply	str_int_multiply(PyObject *lhs, PyObject *rhs)	todo		changed-in-3.15: new function
-Python/specialize.c	2164	2167	int_str_multiply	int_str_multiply(PyObject *lhs, PyObject *rhs)	todo		changed-in-3.15: new function
-Python/specialize.c	2170	2173	bytes_int_multiply	bytes_int_multiply(PyObject *lhs, PyObject *rhs)	todo		changed-in-3.15: new function
-Python/specialize.c	2176	2179	int_bytes_multiply	int_bytes_multiply(PyObject *lhs, PyObject *rhs)	todo		changed-in-3.15: new function
-Python/specialize.c	2182	2185	tuple_int_multiply	tuple_int_multiply(PyObject *lhs, PyObject *rhs)	todo		changed-in-3.15: new function
-Python/specialize.c	2188	2191	int_tuple_multiply	int_tuple_multiply(PyObject *lhs, PyObject *rhs)	todo		changed-in-3.15: new function
-Python/specialize.c	2194	2197	compactlongs_guard	compactlongs_guard(PyObject *lhs, PyObject *rhs)	todo		
+Python/specialize.c	2137	2141	is_compactlong	is_compactlong(PyObject *v)	modelled	c-wp-Python-specialize-c-is-compactlong-L2137	c-wp (CPython 3.15.2 source-AST mirror)
+Python/specialize.c	2147	2155	seq_int_multiply	seq_int_multiply(PyObject *seq, PyObject *n, ssizeargfunc repeat)	modelled	c-wp-Python-specialize-c-seq-int-multiply-L2147	c-wp (CPython 3.15.2 source-AST mirror)
+Python/specialize.c	2158	2161	str_int_multiply	str_int_multiply(PyObject *lhs, PyObject *rhs)	modelled	c-wp-Python-specialize-c-str-int-multiply-L2158	c-wp (CPython 3.15.2 source-AST mirror)
+Python/specialize.c	2164	2167	int_str_multiply	int_str_multiply(PyObject *lhs, PyObject *rhs)	modelled	c-wp-Python-specialize-c-int-str-multiply-L2164	c-wp (CPython 3.15.2 source-AST mirror)
+Python/specialize.c	2170	2173	bytes_int_multiply	bytes_int_multiply(PyObject *lhs, PyObject *rhs)	modelled	c-wp-Python-specialize-c-bytes-int-multiply-L2170	c-wp (CPython 3.15.2 source-AST mirror)
+Python/specialize.c	2176	2179	int_bytes_multiply	int_bytes_multiply(PyObject *lhs, PyObject *rhs)	modelled	c-wp-Python-specialize-c-int-bytes-multiply-L2176	c-wp (CPython 3.15.2 source-AST mirror)
+Python/specialize.c	2182	2185	tuple_int_multiply	tuple_int_multiply(PyObject *lhs, PyObject *rhs)	modelled	c-wp-Python-specialize-c-tuple-int-multiply-L2182	c-wp (CPython 3.15.2 source-AST mirror)
+Python/specialize.c	2188	2191	int_tuple_multiply	int_tuple_multiply(PyObject *lhs, PyObject *rhs)	modelled	c-wp-Python-specialize-c-int-tuple-multiply-L2188	c-wp (CPython 3.15.2 source-AST mirror)
+Python/specialize.c	2194	2197	compactlongs_guard	compactlongs_guard(PyObject *lhs, PyObject *rhs)	modelled	c-wp-Python-specialize-c-compactlongs-guard-L2194	c-wp (CPython 3.15.2 source-AST mirror)
 Python/specialize.c	2215	2223	float_compactlong_guard	float_compactlong_guard(PyObject *lhs, PyObject *rhs)	todo		changed-in-3.15:
-Python/specialize.c	2226	2231	nonzero_float_compactlong_guard	nonzero_float_compactlong_guard(PyObject *lhs, PyObject *rhs)	todo		changed-in-3.15:
-Python/specialize.c	2250	2258	compactlong_float_guard	compactlong_float_guard(PyObject *lhs, PyObject *rhs)	todo		changed-in-3.15:
-Python/specialize.c	2261	2266	nonzero_compactlong_float_guard	nonzero_compactlong_float_guard(PyObject *lhs, PyObject *rhs)	todo		changed-in-3.15:
+Python/specialize.c	2226	2231	nonzero_float_compactlong_guard	nonzero_float_compactlong_guard(PyObject *lhs, PyObject *rhs)	modelled	c-wp-Python-specialize-c-nonzero-float-compactlong-guard-L2226	c-wp (CPython 3.15.2 source-AST mirror)
+Python/specialize.c	2250	2258	compactlong_float_guard	compactlong_float_guard(PyObject *lhs, PyObject *rhs)	modelled	c-wp-Python-specialize-c-compactlong-float-guard-L2250	c-wp (CPython 3.15.2 source-AST mirror)
+Python/specialize.c	2261	2266	nonzero_compactlong_float_guard	nonzero_compactlong_float_guard(PyObject *lhs, PyObject *rhs)	modelled	c-wp-Python-specialize-c-nonzero-compactlong-float-guard-L2261	c-wp (CPython 3.15.2 source-AST mirror)
 Python/specialize.c	2351	2369	binary_op_extended_specialization	binary_op_extended_specialization(PyObject *lhs, PyObject *rhs, int oparg, _PyBinaryOpSpecializationDescr **descr)	todo		changed-in-3.15:
 Python/specialize.c	2372	2502	_Py_Specialize_BinaryOp	_Py_Specialize_BinaryOp(_PyStackRef lhs_st, _PyStackRef rhs_st, _Py_CODEUNIT *instr, int oparg, _PyStackRef *locals)	todo		changed-in-3.15:
 Python/specialize.c	2507	2537	compare_op_fail_kind	compare_op_fail_kind(PyObject *lhs, PyObject *rhs)	todo		
