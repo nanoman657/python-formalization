@@ -19,6 +19,7 @@ import PyLean.Binary64.RatioProps
 import PyLean.Binary64.Pack4Props
 import PyLean.Binary64.OpenProps
 import PyLean.Binary64.OpenProofs
+import PyLean.Binary64.OpenProofs2
 import PyLean.Binary64.Complex
 import PyLean.Binary64.ComplexProps
 import PyLean.Binary64.FloatArith
@@ -419,7 +420,7 @@ def entries : List Entry := [
   { id := "dtoa-d2b", pyFile := dtoaFile, pyFns := ["d2b"]
     statement := "d2b writes a positive finite float as an odd integer times a power of two, with its bit count."
     source := "Comment at dtoa.c:1030-1037"
-    status := .open, prop := ``D2bSpec
+    status := .proven, prop := ``D2bSpec, thm := some ``d2bSpec_proven
     notes := "Follows from Lo0bitsSpec with the word layout. Difftested through dtoa." },
   { id := "dtoa-b2d", pyFile := dtoaFile, pyFns := ["b2d"]
     statement := "b2d gives the leading bits of a Bigint as a double in [1, 2), with the exponent."
