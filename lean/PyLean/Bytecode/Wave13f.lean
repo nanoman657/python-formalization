@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 13 (Wave13f): 30 CPython 3.15.2 functions passing
+Wave 13 (Wave13f): 26 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -214,7 +214,6 @@ theorem w13f_Lib_ssl_py__check_sslobject_params_wp : w13f_Lib_ssl_py__check_sslo
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13f_Lib_ssl_py_SSLContext__encode_hostname_code : Code :=
 {
   name := "_encode_hostname"
@@ -316,7 +315,6 @@ theorem w13f_Lib_ssl_py_SSLContext__encode_hostname_wp : w13f_Lib_ssl_py_SSLCont
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13f_Lib_ssl_py_SSLContext_wrap_socket_code (k_0 : Val) : Code :=
 {
   name := "wrap_socket"
@@ -375,7 +373,6 @@ theorem w13f_Lib_ssl_py_SSLContext_wrap_socket_wp : w13f_Lib_ssl_py_SSLContext_w
   unfold w13f_Lib_ssl_py_SSLContext_wrap_socket_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13f_Lib_ssl_py_SSLContext_wrap_bio_code (k_0 : Val) : Code :=
 {
@@ -440,7 +437,6 @@ theorem w13f_Lib_ssl_py_SSLContext_wrap_bio_wp : w13f_Lib_ssl_py_SSLContext_wrap
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13f_Lib_ssl_py_SSLContext_load_default_certs_code : Code :=
 {
   name := "load_default_certs"
@@ -499,7 +495,6 @@ theorem w13f_Lib_ssl_py_SSLContext_load_default_certs_wp : w13f_Lib_ssl_py_SSLCo
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13f_Lib_ssl_py_SSLContext_hostname_checks_common_name_code : Code :=
 {
   name := "hostname_checks_common_name"
@@ -553,7 +548,6 @@ theorem w13f_Lib_ssl_py_SSLContext_hostname_checks_common_name_wp : w13f_Lib_ssl
   unfold w13f_Lib_ssl_py_SSLContext_hostname_checks_common_name_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13f_Lib_ssl_py_create_default_context_code : Code :=
 {
@@ -613,7 +607,6 @@ theorem w13f_Lib_ssl_py_create_default_context_wp : w13f_Lib_ssl_py_create_defau
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13f_Lib_ssl_py__create_unverified_context_code : Code :=
 {
   name := "_create_unverified_context"
@@ -672,7 +665,6 @@ theorem w13f_Lib_ssl_py__create_unverified_context_wp : w13f_Lib_ssl_py__create_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13f_Lib_ssl_py_SSLObject___init___code : Code :=
 {
   name := "__init__"
@@ -727,7 +719,6 @@ theorem w13f_Lib_ssl_py_SSLObject___init___wp : w13f_Lib_ssl_py_SSLObject___init
   unfold w13f_Lib_ssl_py_SSLObject___init___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13f_Lib_ssl_py_SSLObject__create_code (k_0 : Val) (k_1 : Val) : Code :=
 {
@@ -799,7 +790,6 @@ theorem w13f_Lib_ssl_py_SSLObject__create_wp : w13f_Lib_ssl_py_SSLObject__create
   unfold w13f_Lib_ssl_py_SSLObject__create_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13f_Lib_ssl_py_SSLObject_read_code : Code :=
 {
@@ -894,7 +884,6 @@ theorem w13f_Lib_ssl_py_SSLObject_read_wp : w13f_Lib_ssl_py_SSLObject_read_spec 
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13f_Lib_ssl_py_SSLObject_getpeercert_code : Code :=
 {
   name := "getpeercert"
@@ -948,117 +937,6 @@ theorem w13f_Lib_ssl_py_SSLObject_getpeercert_wp : w13f_Lib_ssl_py_SSLObject_get
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
-def w13f_Lib_ssl_py_SSLObject_get_verified_chain_code : Code :=
-{
-  name := "get_verified_chain"
-  qualname := "SSLObject.get_verified_chain"
-  flags := 201326595
-  argcount := 1
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 3
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 7
-  consts := #[.str "Returns verified certificate chain provided by the other\nend of the SSL channel as a list of DER-encoded bytes.\n\nIf certificate verification was disabled method acts the same as\n``SSLSocket.get_unverified_chain``.\n"]
-  names := #["_sslobj", "get_verified_chain", "public_bytes", "_ssl", "ENCODING_DER"]
-  localsplusnames := #["self", "chain", "cert"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .POP_JUMP_IF_NOT_NONE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .BUILD_LIST, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST, arg := 1 }, { op := .LOAD_FAST_AND_CLEAR, arg := 2 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 33 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 34 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 35 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w13f_Lib_ssl_py_SSLObject_get_verified_chain_spec : Prop :=
-  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w13f_Lib_ssl_py_SSLObject_get_verified_chain_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getAttr ctx (arg0) "_sslobj" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))) ∧
-  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt1 rt3 rt7 : Rt) (arg0 a2 m4 self5 call6 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w13f_Lib_ssl_py_SSLObject_get_verified_chain_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getAttr ctx (arg0) "_sslobj" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .ok a2 rt1) →
-    (∀ ctx, om.getMethod ctx (a2) "get_verified_chain" (rt1) = .ok (m4, self5) rt3) →
-    (methodParts (m4) (rt3) = .ok none (rt3)) →
-    (isFunction (m4) (rt3) = .ok false (rt3)) →
-    (∀ ctx, om.call ctx (m4) (withSelf (self5) []) [] (rt3) = .ok call6 rt7) →
-    (rt7.pendingExc = .null) →
-    (1 < f.fast.size) →
-    (call6 = .none) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 12) f none rt = .ok (.ref (rt7).heap.size) { { rt7 with heap := (rt7).heap.push (.list [].toArray) } with pyRecursionRemaining := ({ rt7 with heap := (rt7).heap.push (.list [].toArray) }).pyRecursionRemaining + 1 })
-
-theorem w13f_Lib_ssl_py_SSLObject_get_verified_chain_wp : w13f_Lib_ssl_py_SSLObject_get_verified_chain_spec := by
-  unfold w13f_Lib_ssl_py_SSLObject_get_verified_chain_spec
-  exact ⟨by intros; bytecode_wp,
-   by intros; bytecode_wp⟩
-
-
-def w13f_Lib_ssl_py_SSLObject_get_unverified_chain_code : Code :=
-{
-  name := "get_unverified_chain"
-  qualname := "SSLObject.get_unverified_chain"
-  flags := 201326595
-  argcount := 1
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 3
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 7
-  consts := #[.str "Returns raw certificate chain provided by the other\nend of the SSL channel as a list of DER-encoded bytes.\n"]
-  names := #["_sslobj", "get_unverified_chain", "public_bytes", "_ssl", "ENCODING_DER"]
-  localsplusnames := #["self", "chain", "cert"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .POP_JUMP_IF_NOT_NONE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .BUILD_LIST, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST, arg := 1 }, { op := .LOAD_FAST_AND_CLEAR, arg := 2 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 33 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 34 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 35 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w13f_Lib_ssl_py_SSLObject_get_unverified_chain_spec : Prop :=
-  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w13f_Lib_ssl_py_SSLObject_get_unverified_chain_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getAttr ctx (arg0) "_sslobj" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))) ∧
-  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt1 rt3 rt7 : Rt) (arg0 a2 m4 self5 call6 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w13f_Lib_ssl_py_SSLObject_get_unverified_chain_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getAttr ctx (arg0) "_sslobj" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .ok a2 rt1) →
-    (∀ ctx, om.getMethod ctx (a2) "get_unverified_chain" (rt1) = .ok (m4, self5) rt3) →
-    (methodParts (m4) (rt3) = .ok none (rt3)) →
-    (isFunction (m4) (rt3) = .ok false (rt3)) →
-    (∀ ctx, om.call ctx (m4) (withSelf (self5) []) [] (rt3) = .ok call6 rt7) →
-    (rt7.pendingExc = .null) →
-    (1 < f.fast.size) →
-    (call6 = .none) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 12) f none rt = .ok (.ref (rt7).heap.size) { { rt7 with heap := (rt7).heap.push (.list [].toArray) } with pyRecursionRemaining := ({ rt7 with heap := (rt7).heap.push (.list [].toArray) }).pyRecursionRemaining + 1 })
-
-theorem w13f_Lib_ssl_py_SSLObject_get_unverified_chain_wp : w13f_Lib_ssl_py_SSLObject_get_unverified_chain_spec := by
-  unfold w13f_Lib_ssl_py_SSLObject_get_unverified_chain_spec
-  exact ⟨by intros; bytecode_wp,
-   by intros; bytecode_wp⟩
-
-
 def w13f_Lib_ssl_py_SSLObject_selected_npn_protocol_code (k_2 : Val) : Code :=
 {
   name := "selected_npn_protocol"
@@ -1110,7 +988,6 @@ theorem w13f_Lib_ssl_py_SSLObject_selected_npn_protocol_wp : w13f_Lib_ssl_py_SSL
   unfold w13f_Lib_ssl_py_SSLObject_selected_npn_protocol_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13f_Lib_ssl_py_SSLObject_get_channel_binding_code : Code :=
 {
@@ -1164,7 +1041,6 @@ theorem w13f_Lib_ssl_py_SSLObject_get_channel_binding_wp : w13f_Lib_ssl_py_SSLOb
   unfold w13f_Lib_ssl_py_SSLObject_get_channel_binding_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13f_Lib_ssl_py_SSLSocket___init___code : Code :=
 {
@@ -1220,7 +1096,6 @@ theorem w13f_Lib_ssl_py_SSLSocket___init___wp : w13f_Lib_ssl_py_SSLSocket___init
   unfold w13f_Lib_ssl_py_SSLSocket___init___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13f_Lib_ssl_py_SSLSocket_session_code : Code :=
 {
@@ -1285,7 +1160,6 @@ theorem w13f_Lib_ssl_py_SSLSocket_session_wp : w13f_Lib_ssl_py_SSLSocket_session
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13f_Lib_ssl_py_SSLSocket_session_reused_code : Code :=
 {
   name := "session_reused"
@@ -1349,7 +1223,6 @@ theorem w13f_Lib_ssl_py_SSLSocket_session_reused_wp : w13f_Lib_ssl_py_SSLSocket_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13f_Lib_ssl_py_SSLSocket_dup_code : Code :=
 {
   name := "dup"
@@ -1403,7 +1276,6 @@ theorem w13f_Lib_ssl_py_SSLSocket_dup_wp : w13f_Lib_ssl_py_SSLSocket_dup_spec :=
   unfold w13f_Lib_ssl_py_SSLSocket_dup_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13f_Lib_ssl_py_SSLSocket__check_connected_code : Code :=
 {
@@ -1471,7 +1343,6 @@ theorem w13f_Lib_ssl_py_SSLSocket__check_connected_wp : w13f_Lib_ssl_py_SSLSocke
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13f_Lib_ssl_py_SSLSocket_read_code : Code :=
 {
   name := "read"
@@ -1488,6 +1359,7 @@ def w13f_Lib_ssl_py_SSLSocket_read_code : Code :=
   names := #["_checkClosed", "_sslobj", "ValueError", "read", "SSLError", "args", "SSL_ERROR_EOF", "suppress_ragged_eofs"]
   localsplusnames := #["self", "len", "buffer", "x"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_NOT_NONE, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .POP_JUMP_IF_NONE, arg := 28 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 18 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 69 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST, arg := 3 }, { op := .LOAD_ATTR, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 35 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST, arg := 2 }, { op := .POP_JUMP_IF_NONE, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .STORE_FAST, arg := 3 }, { op := .DELETE_FAST, arg := 3 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .STORE_FAST, arg := 3 }, { op := .DELETE_FAST, arg := 3 }, { op := .LOAD_CONST, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .RAISE_VARARGS, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .STORE_FAST, arg := 3 }, { op := .DELETE_FAST, arg := 3 }, { op := .RERAISE, arg := 1 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[172, 30, 65, 38, 0, 193, 11, 26, 65, 38, 0, 193, 38, 11, 66, 53, 3, 193, 49, 50, 66, 48, 3, 194, 47, 1, 66, 48, 3, 194, 48, 5, 66, 53, 3]
 }
 
 def w13f_Lib_ssl_py_SSLSocket_read_spec : Prop :=
@@ -1585,7 +1457,6 @@ theorem w13f_Lib_ssl_py_SSLSocket_read_wp : w13f_Lib_ssl_py_SSLSocket_read_spec 
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13f_Lib_ssl_py_SSLSocket_write_code : Code :=
 {
   name := "write"
@@ -1670,7 +1541,6 @@ theorem w13f_Lib_ssl_py_SSLSocket_write_wp : w13f_Lib_ssl_py_SSLSocket_write_spe
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13f_Lib_ssl_py_SSLSocket_getpeercert_code : Code :=
 {
   name := "getpeercert"
@@ -1734,117 +1604,6 @@ theorem w13f_Lib_ssl_py_SSLSocket_getpeercert_wp : w13f_Lib_ssl_py_SSLSocket_get
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
-def w13f_Lib_ssl_py_SSLSocket_get_verified_chain_code : Code :=
-{
-  name := "get_verified_chain"
-  qualname := "SSLSocket.get_verified_chain"
-  flags := 134217731
-  argcount := 1
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 3
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 7
-  consts := #[.none]
-  names := #["_sslobj", "get_verified_chain", "public_bytes", "_ssl", "ENCODING_DER"]
-  localsplusnames := #["self", "chain", "cert"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .POP_JUMP_IF_NOT_NONE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .BUILD_LIST, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST, arg := 1 }, { op := .LOAD_FAST_AND_CLEAR, arg := 2 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 33 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 34 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 35 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w13f_Lib_ssl_py_SSLSocket_get_verified_chain_spec : Prop :=
-  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w13f_Lib_ssl_py_SSLSocket_get_verified_chain_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getAttr ctx (arg0) "_sslobj" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))) ∧
-  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt1 rt3 rt7 : Rt) (arg0 a2 m4 self5 call6 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w13f_Lib_ssl_py_SSLSocket_get_verified_chain_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getAttr ctx (arg0) "_sslobj" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .ok a2 rt1) →
-    (∀ ctx, om.getMethod ctx (a2) "get_verified_chain" (rt1) = .ok (m4, self5) rt3) →
-    (methodParts (m4) (rt3) = .ok none (rt3)) →
-    (isFunction (m4) (rt3) = .ok false (rt3)) →
-    (∀ ctx, om.call ctx (m4) (withSelf (self5) []) [] (rt3) = .ok call6 rt7) →
-    (rt7.pendingExc = .null) →
-    (1 < f.fast.size) →
-    (call6 = .none) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 12) f none rt = .ok (.ref (rt7).heap.size) { { rt7 with heap := (rt7).heap.push (.list [].toArray) } with pyRecursionRemaining := ({ rt7 with heap := (rt7).heap.push (.list [].toArray) }).pyRecursionRemaining + 1 })
-
-theorem w13f_Lib_ssl_py_SSLSocket_get_verified_chain_wp : w13f_Lib_ssl_py_SSLSocket_get_verified_chain_spec := by
-  unfold w13f_Lib_ssl_py_SSLSocket_get_verified_chain_spec
-  exact ⟨by intros; bytecode_wp,
-   by intros; bytecode_wp⟩
-
-
-def w13f_Lib_ssl_py_SSLSocket_get_unverified_chain_code : Code :=
-{
-  name := "get_unverified_chain"
-  qualname := "SSLSocket.get_unverified_chain"
-  flags := 134217731
-  argcount := 1
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 3
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 7
-  consts := #[.none]
-  names := #["_sslobj", "get_unverified_chain", "public_bytes", "_ssl", "ENCODING_DER"]
-  localsplusnames := #["self", "chain", "cert"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .POP_JUMP_IF_NOT_NONE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .BUILD_LIST, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST, arg := 1 }, { op := .LOAD_FAST_AND_CLEAR, arg := 2 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 33 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 34 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 35 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w13f_Lib_ssl_py_SSLSocket_get_unverified_chain_spec : Prop :=
-  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w13f_Lib_ssl_py_SSLSocket_get_unverified_chain_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getAttr ctx (arg0) "_sslobj" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))) ∧
-  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt1 rt3 rt7 : Rt) (arg0 a2 m4 self5 call6 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w13f_Lib_ssl_py_SSLSocket_get_unverified_chain_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getAttr ctx (arg0) "_sslobj" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .ok a2 rt1) →
-    (∀ ctx, om.getMethod ctx (a2) "get_unverified_chain" (rt1) = .ok (m4, self5) rt3) →
-    (methodParts (m4) (rt3) = .ok none (rt3)) →
-    (isFunction (m4) (rt3) = .ok false (rt3)) →
-    (∀ ctx, om.call ctx (m4) (withSelf (self5) []) [] (rt3) = .ok call6 rt7) →
-    (rt7.pendingExc = .null) →
-    (1 < f.fast.size) →
-    (call6 = .none) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 12) f none rt = .ok (.ref (rt7).heap.size) { { rt7 with heap := (rt7).heap.push (.list [].toArray) } with pyRecursionRemaining := ({ rt7 with heap := (rt7).heap.push (.list [].toArray) }).pyRecursionRemaining + 1 })
-
-theorem w13f_Lib_ssl_py_SSLSocket_get_unverified_chain_wp : w13f_Lib_ssl_py_SSLSocket_get_unverified_chain_spec := by
-  unfold w13f_Lib_ssl_py_SSLSocket_get_unverified_chain_spec
-  exact ⟨by intros; bytecode_wp,
-   by intros; bytecode_wp⟩
-
-
 def w13f_Lib_ssl_py_SSLSocket_selected_npn_protocol_code (k_1 : Val) : Code :=
 {
   name := "selected_npn_protocol"
@@ -1903,7 +1662,6 @@ theorem w13f_Lib_ssl_py_SSLSocket_selected_npn_protocol_wp : w13f_Lib_ssl_py_SSL
   unfold w13f_Lib_ssl_py_SSLSocket_selected_npn_protocol_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13f_Lib_ssl_py_SSLSocket_selected_alpn_protocol_code : Code :=
 {
@@ -2006,7 +1764,6 @@ theorem w13f_Lib_ssl_py_SSLSocket_selected_alpn_protocol_wp : w13f_Lib_ssl_py_SS
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13f_Lib_ssl_py_SSLSocket_cipher_code : Code :=
 {
   name := "cipher"
@@ -2084,7 +1841,6 @@ theorem w13f_Lib_ssl_py_SSLSocket_cipher_wp : w13f_Lib_ssl_py_SSLSocket_cipher_s
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13f_Lib_ssl_py_SSLSocket_group_code : Code :=
 {
   name := "group"
@@ -2161,7 +1917,6 @@ theorem w13f_Lib_ssl_py_SSLSocket_group_wp : w13f_Lib_ssl_py_SSLSocket_group_spe
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w13f-Lib-ssl-py--check-sslobject-params"
@@ -2260,22 +2015,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w13f_Lib_ssl_py_SSLObject_getpeercert_spec
     thm := some ``w13f_Lib_ssl_py_SSLObject_getpeercert_wp },
-  { id := "bytecode-wp-w13f-Lib-ssl-py-SSLObject-get-verified-chain"
-    pyFile := "Lib/ssl.py"
-    pyFns := ["SSLObject.get_verified_chain"]
-    statement := "Certified bytecode WP with E37 blind external spec (2/2 non-trivial mutants killed, 2 paths, sha256=f0dfb28e75d5aa32)."
-    source := "Lib/ssl.py:SSLObject.get_verified_chain"
-    status := .proven
-    prop := ``w13f_Lib_ssl_py_SSLObject_get_verified_chain_spec
-    thm := some ``w13f_Lib_ssl_py_SSLObject_get_verified_chain_wp },
-  { id := "bytecode-wp-w13f-Lib-ssl-py-SSLObject-get-unverified-chain"
-    pyFile := "Lib/ssl.py"
-    pyFns := ["SSLObject.get_unverified_chain"]
-    statement := "Certified bytecode WP with E37 blind external spec (2/2 non-trivial mutants killed, 2 paths, sha256=f0dfb28e75d5aa32)."
-    source := "Lib/ssl.py:SSLObject.get_unverified_chain"
-    status := .proven
-    prop := ``w13f_Lib_ssl_py_SSLObject_get_unverified_chain_spec
-    thm := some ``w13f_Lib_ssl_py_SSLObject_get_unverified_chain_wp },
   { id := "bytecode-wp-w13f-Lib-ssl-py-SSLObject-selected-npn-protocol"
     pyFile := "Lib/ssl.py"
     pyFns := ["SSLObject.selected_npn_protocol"]
@@ -2356,22 +2095,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w13f_Lib_ssl_py_SSLSocket_getpeercert_spec
     thm := some ``w13f_Lib_ssl_py_SSLSocket_getpeercert_wp },
-  { id := "bytecode-wp-w13f-Lib-ssl-py-SSLSocket-get-verified-chain"
-    pyFile := "Lib/ssl.py"
-    pyFns := ["SSLSocket.get_verified_chain"]
-    statement := "Certified bytecode WP with E37 blind external spec (2/2 non-trivial mutants killed, 2 paths, sha256=f0dfb28e75d5aa32)."
-    source := "Lib/ssl.py:SSLSocket.get_verified_chain"
-    status := .proven
-    prop := ``w13f_Lib_ssl_py_SSLSocket_get_verified_chain_spec
-    thm := some ``w13f_Lib_ssl_py_SSLSocket_get_verified_chain_wp },
-  { id := "bytecode-wp-w13f-Lib-ssl-py-SSLSocket-get-unverified-chain"
-    pyFile := "Lib/ssl.py"
-    pyFns := ["SSLSocket.get_unverified_chain"]
-    statement := "Certified bytecode WP with E37 blind external spec (2/2 non-trivial mutants killed, 2 paths, sha256=f0dfb28e75d5aa32)."
-    source := "Lib/ssl.py:SSLSocket.get_unverified_chain"
-    status := .proven
-    prop := ``w13f_Lib_ssl_py_SSLSocket_get_unverified_chain_spec
-    thm := some ``w13f_Lib_ssl_py_SSLSocket_get_unverified_chain_wp },
   { id := "bytecode-wp-w13f-Lib-ssl-py-SSLSocket-selected-npn-protocol"
     pyFile := "Lib/ssl.py"
     pyFns := ["SSLSocket.selected_npn_protocol"]

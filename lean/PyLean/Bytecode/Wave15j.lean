@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 15 (Wave15j): 30 CPython 3.15.2 functions passing
+Wave 15 (Wave15j): 29 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -75,7 +75,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_paste_wp : w15j_Lib_idlelib_edit
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15j_Lib_idlelib_editor_py_EditorWindow_select_all_code : Code :=
 {
   name := "select_all"
@@ -140,7 +139,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_select_all_wp : w15j_Lib_idlelib
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15j_Lib_idlelib_editor_py_EditorWindow_remove_selection_code : Code :=
 {
   name := "remove_selection"
@@ -199,7 +197,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_remove_selection_wp : w15j_Lib_i
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15j_Lib_idlelib_editor_py_EditorWindow_del_word_left_code : Code :=
 {
   name := "del_word_left"
@@ -251,7 +248,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_del_word_left_wp : w15j_Lib_idle
   unfold w15j_Lib_idlelib_editor_py_EditorWindow_del_word_left_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15j_Lib_idlelib_editor_py_EditorWindow_del_word_right_code : Code :=
 {
@@ -305,7 +301,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_del_word_right_wp : w15j_Lib_idl
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15j_Lib_idlelib_editor_py_EditorWindow_find_event_code : Code :=
 {
   name := "find_event"
@@ -357,7 +352,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_find_event_wp : w15j_Lib_idlelib
   unfold w15j_Lib_idlelib_editor_py_EditorWindow_find_event_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15j_Lib_idlelib_editor_py_EditorWindow_find_again_event_code : Code :=
 {
@@ -411,7 +405,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_find_again_event_wp : w15j_Lib_i
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15j_Lib_idlelib_editor_py_EditorWindow_find_selection_event_code : Code :=
 {
   name := "find_selection_event"
@@ -463,7 +456,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_find_selection_event_wp : w15j_L
   unfold w15j_Lib_idlelib_editor_py_EditorWindow_find_selection_event_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15j_Lib_idlelib_editor_py_EditorWindow_find_in_files_event_code : Code :=
 {
@@ -519,7 +511,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_find_in_files_event_wp : w15j_Li
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15j_Lib_idlelib_editor_py_EditorWindow_replace_event_code : Code :=
 {
   name := "replace_event"
@@ -571,7 +562,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_replace_event_wp : w15j_Lib_idle
   unfold w15j_Lib_idlelib_editor_py_EditorWindow_replace_event_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15j_Lib_idlelib_editor_py_EditorWindow_goto_line_event_code : Code :=
 {
@@ -674,7 +664,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_goto_line_event_wp : w15j_Lib_id
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15j_Lib_idlelib_editor_py_EditorWindow_open_module_event_code : Code :=
 {
   name := "open_module_event"
@@ -726,7 +715,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_open_module_event_wp : w15j_Lib_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15j_Lib_idlelib_editor_py_EditorWindow_open_module_browser_code (k_2 : Val) : Code :=
 {
   name := "open_module_browser"
@@ -762,7 +750,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_open_module_browser_wp : w15j_Li
   unfold w15j_Lib_idlelib_editor_py_EditorWindow_open_module_browser_spec
   intros
   bytecode_wp
-
 
 def w15j_Lib_idlelib_editor_py_EditorWindow_open_path_browser_code (k_1 : Val) : Code :=
 {
@@ -823,7 +810,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_open_path_browser_wp : w15j_Lib_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15j_Lib_idlelib_editor_py_EditorWindow_open_turtle_demo_code (k_3 : Val) : Code :=
 {
   name := "open_turtle_demo"
@@ -881,7 +867,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_open_turtle_demo_wp : w15j_Lib_i
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15j_Lib_idlelib_editor_py_EditorWindow_gotoline_code : Code :=
 {
   name := "gotoline"
@@ -929,7 +914,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_gotoline_wp : w15j_Lib_idlelib_e
   unfold w15j_Lib_idlelib_editor_py_EditorWindow_gotoline_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15j_Lib_idlelib_editor_py_EditorWindow_close_hook_code : Code :=
 {
@@ -998,7 +982,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_close_hook_wp : w15j_Lib_idlelib
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15j_Lib_idlelib_editor_py_EditorWindow_filename_change_hook_code : Code :=
 {
@@ -1099,7 +1082,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_filename_change_hook_wp : w15j_L
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15j_Lib_idlelib_editor_py_EditorWindow__rmcolorizer_code : Code :=
 {
   name := "_rmcolorizer"
@@ -1174,7 +1156,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow__rmcolorizer_wp : w15j_Lib_idlel
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15j_Lib_idlelib_editor_py_EditorWindow_ResetColorizer_code : Code :=
 {
@@ -1363,7 +1344,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_ResetColorizer_wp : w15j_Lib_idl
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15j_Lib_idlelib_editor_py_EditorWindow_colorize_syntax_error_code : Code :=
 {
   name := "colorize_syntax_error"
@@ -1399,7 +1379,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_colorize_syntax_error_wp : w15j_
   unfold w15j_Lib_idlelib_editor_py_EditorWindow_colorize_syntax_error_spec
   intros
   bytecode_wp
-
 
 def w15j_Lib_idlelib_editor_py_EditorWindow_ResetFont_code : Code :=
 {
@@ -1580,7 +1559,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_ResetFont_wp : w15j_Lib_idlelib_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15j_Lib_idlelib_editor_py_EditorWindow_reset_help_menu_entries_code (k_2 : Val) : Code :=
 {
   name := "reset_help_menu_entries"
@@ -1615,45 +1593,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_reset_help_menu_entries_wp : w15
   unfold w15j_Lib_idlelib_editor_py_EditorWindow_reset_help_menu_entries_spec
   intros
   bytecode_wp
-
-
-def w15j_Lib_idlelib_editor_py_EditorWindow_update_recent_files_list_code (k_3 : Val) (k_12 : Val) (k_14 : Val) : Code :=
-{
-  name := "update_recent_files_list"
-  qualname := "EditorWindow.update_recent_files_list"
-  flags := 201326595
-  argcount := 2
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 15
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 10
-  consts := #[.str "Load and update the recent files list and menus", .str "utf_8", .str "replace", k_3, .str "\n", .str "\x00", .str "1234567890ABCDEFGHIJK", .str "w", .str "recentfiles_message", .str "IDLE Warning", .str "Cannot save Recent Files list to disk.\n  ", .str "\nSelect OK to continue.", k_12, .str " ", k_14]
-  names := #["recent_files_path", "os", "path", "exists", "open", "readlines", "abspath", "remove", "insert", "append", "len", "writelines", "OSError", "getattr", "root", "recentfiles_message", "messagebox", "showwarning", "text", "top", "instance_dict", "recent_files_menu", "delete", "END", "enumerate", "rstrip", "_EditorWindow__recent_file_callback", "add_command"]
-  localsplusnames := #["self", "new_file", "rf_list", "file_path", "rf_list_file", "bad_paths", "path", "ulchars", "rf_file", "err", "instance", "menu", "i", "file_name", "callback"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BUILD_LIST, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 85 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 48 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_CONST, arg := 3 }, { op := .CALL_KW, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 80 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 4 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 18 }, { op := .CONTAINS_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_ATTR, arg := 15 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_ATTR, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .BUILD_LIST, arg := 0 }, { op := .STORE_FAST, arg := 5 }, { op := .LOAD_FAST, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 69 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 6 }, { op := .LOAD_CONST, arg := 5 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .CONTAINS_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 43 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 11 }, { op := .BINARY_SLICE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_BACKWARD, arg := 52 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .LOAD_ATTR, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .JUMP_BACKWARD, arg := 71 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .LOAD_FAST, arg := 2 }, { op := .LOAD_FAST_AND_CLEAR, arg := 6 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 102 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .CONTAINS_OP, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_BACKWARD, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 15 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .STORE_FAST, arg := 6 }, { op := .LOAD_CONST, arg := 6 }, { op := .STORE_FAST, arg := 7 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .LOAD_GLOBAL, arg := 21 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 7 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BINARY_SLICE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 51 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_CONST, arg := 7 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_CONST, arg := 3 }, { op := .CALL_KW, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 8 }, { op := .LOAD_FAST_BORROW, arg := 8 }, { op := .LOAD_ATTR, arg := 23 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 38 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 40 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 131 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 10 }, { op := .LOAD_FAST_BORROW, arg := 10 }, { op := .LOAD_ATTR, arg := 42 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 11 }, { op := .LOAD_FAST_BORROW, arg := 11 }, { op := .LOAD_ATTR, arg := 45 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .LOAD_GLOBAL, arg := 46 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 49 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 78 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 205 }, { op := .LOAD_FAST_BORROW, arg := 13 }, { op := .LOAD_ATTR, arg := 51 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 13 }, { op := .LOAD_FAST_BORROW, arg := 10 }, { op := .LOAD_ATTR, arg := 53 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 13 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 14 }, { op := .LOAD_FAST_BORROW, arg := 11 }, { op := .LOAD_ATTR, arg := 55 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 124 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 13 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 13 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 14 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .LOAD_CONST, arg := 14 }, { op := .CALL_KW, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .JUMP_BACKWARD, arg := 80 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .JUMP_BACKWARD, arg := 133 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .EXTENDED_ARG, arg := 1 }, { op := .JUMP_BACKWARD_NO_INTERRUPT, arg := 186 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 6 }, { op := .RERAISE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .JUMP_BACKWARD_NO_INTERRUPT, arg := 201 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 24 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 97 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .STORE_FAST, arg := 9 }, { op := .LOAD_GLOBAL, arg := 27 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 28 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 8 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 57 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 28 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_ATTR, arg := 15 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 32 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 34 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_CONST, arg := 9 }, { op := .LOAD_CONST, arg := 10 }, { op := .LOAD_FAST, arg := 9 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .LOAD_CONST, arg := 11 }, { op := .BUILD_STRING, arg := 3 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 36 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 12 }, { op := .CALL_KW, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .STORE_FAST, arg := 9 }, { op := .DELETE_FAST, arg := 9 }, { op := .EXTENDED_ARG, arg := 1 }, { op := .JUMP_BACKWARD_NO_INTERRUPT, arg := 50 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .STORE_FAST, arg := 9 }, { op := .DELETE_FAST, arg := 9 }, { op := .RERAISE, arg := 1 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
-}
-
-def w15j_Lib_idlelib_editor_py_EditorWindow_update_recent_files_list_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (k_3 k_12 k_14 arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w15j_Lib_idlelib_editor_py_EditorWindow_update_recent_files_list_code k_3 k_12 k_14) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (2 < f.fast.size) →
-    (∀ ctx, om.getAttr ctx (arg0) "recent_files_path" ({ { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } with heap := ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }).heap.push (.list [].toArray) }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 5) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 5 } (ev1) (rt2))
-
-theorem w15j_Lib_idlelib_editor_py_EditorWindow_update_recent_files_list_wp : w15j_Lib_idlelib_editor_py_EditorWindow_update_recent_files_list_spec := by
-  unfold w15j_Lib_idlelib_editor_py_EditorWindow_update_recent_files_list_spec
-  intros
-  bytecode_wp
-
 
 def w15j_Lib_idlelib_editor_py_EditorWindow_set_saved_code : Code :=
 {
@@ -1734,7 +1673,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_set_saved_wp : w15j_Lib_idlelib_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15j_Lib_idlelib_editor_py_EditorWindow_short_title_code : Code :=
 {
   name := "short_title"
@@ -1807,7 +1745,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_short_title_wp : w15j_Lib_idleli
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15j_Lib_idlelib_editor_py_EditorWindow_long_title_code : Code :=
 {
   name := "long_title"
@@ -1871,7 +1808,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_long_title_wp : w15j_Lib_idlelib
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15j_Lib_idlelib_editor_py_EditorWindow_center_insert_event_code : Code :=
 {
   name := "center_insert_event"
@@ -1922,7 +1858,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_center_insert_event_wp : w15j_Li
   unfold w15j_Lib_idlelib_editor_py_EditorWindow_center_insert_event_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15j_Lib_idlelib_editor_py_EditorWindow_getlineno_code : Code :=
 {
@@ -1987,7 +1922,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_getlineno_wp : w15j_Lib_idlelib_
   unfold w15j_Lib_idlelib_editor_py_EditorWindow_getlineno_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15j_Lib_idlelib_editor_py_EditorWindow_get_geometry_code : Code :=
 {
@@ -2064,7 +1998,6 @@ theorem w15j_Lib_idlelib_editor_py_EditorWindow_get_geometry_wp : w15j_Lib_idlel
   unfold w15j_Lib_idlelib_editor_py_EditorWindow_get_geometry_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w15j-Lib-idlelib-editor-py-EditorWindow-paste"
@@ -2251,14 +2184,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w15j_Lib_idlelib_editor_py_EditorWindow_reset_help_menu_entries_spec
     thm := some ``w15j_Lib_idlelib_editor_py_EditorWindow_reset_help_menu_entries_wp },
-  { id := "bytecode-wp-w15j-Lib-idlelib-editor-py-EditorWindow-update-recent-files-list"
-    pyFile := "Lib/idlelib/editor.py"
-    pyFns := ["EditorWindow.update_recent_files_list"]
-    statement := "Certified bytecode WP with E37 blind external spec (16/16 non-trivial mutants killed, 1 paths, sha256=b81843e795c29ec7)."
-    source := "Lib/idlelib/editor.py:EditorWindow.update_recent_files_list"
-    status := .proven
-    prop := ``w15j_Lib_idlelib_editor_py_EditorWindow_update_recent_files_list_spec
-    thm := some ``w15j_Lib_idlelib_editor_py_EditorWindow_update_recent_files_list_wp },
   { id := "bytecode-wp-w15j-Lib-idlelib-editor-py-EditorWindow-set-saved"
     pyFile := "Lib/idlelib/editor.py"
     pyFns := ["EditorWindow.set_saved"]

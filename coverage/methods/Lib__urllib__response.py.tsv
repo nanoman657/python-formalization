@@ -1,13 +1,13 @@
 file	line	endline	name	signature	status	entry	note
 Lib/urllib/response.py	19	22	addbase.__init__	__init__(self, fp)	todo		
-Lib/urllib/response.py	24	26	addbase.__repr__	__repr__(self)	todo		
-Lib/urllib/response.py	28	31	addbase.__enter__	__enter__(self)	todo		
-Lib/urllib/response.py	33	34	addbase.__exit__	__exit__(self, type, value, traceback)	todo		
-Lib/urllib/response.py	40	43	addclosehook.__init__	__init__(self, fp, closehook, *hookargs)	todo		
-Lib/urllib/response.py	45	54	addclosehook.close	close(self)	todo		
-Lib/urllib/response.py	60	62	addinfo.__init__	__init__(self, fp, headers)	todo		
+Lib/urllib/response.py	24	26	addbase.__repr__	__repr__(self)	modelled	bytecode-wp-w14d-Lib-urllib-response-py-addbase---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/urllib/response.py	28	31	addbase.__enter__	__enter__(self)	modelled	bytecode-wp-w14d-Lib-urllib-response-py-addbase---enter--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/urllib/response.py	33	34	addbase.__exit__	__exit__(self, type, value, traceback)	modelled	bytecode-wp-w18v-Lib-urllib-response-py-addbase---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/urllib/response.py	40	43	addclosehook.__init__	__init__(self, fp, closehook, *hookargs)	modelled	bytecode-wp-w18v-Lib-urllib-response-py-addclosehook---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/urllib/response.py	45	54	addclosehook.close	close(self)	modelled	bytecode-wp-w17aw-Lib-urllib-response-py-addclosehook-close	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/urllib/response.py	60	62	addinfo.__init__	__init__(self, fp, headers)	modelled	bytecode-wp-w18v-Lib-urllib-response-py-addinfo---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/response.py	64	65	addinfo.info	info(self)	excluded		trivial: returns self.headers (:65), one field with no branch.
-Lib/urllib/response.py	71	74	addinfourl.__init__	__init__(self, fp, headers, url, code=None)	todo		
+Lib/urllib/response.py	71	74	addinfourl.__init__	__init__(self, fp, headers, url, code=None)	modelled	bytecode-wp-w18v-Lib-urllib-response-py-addinfourl---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/response.py	77	78	addinfourl.status	status(self)	excluded		trivial: returns self.code (:78), one field with no branch.
 Lib/urllib/response.py	80	81	addinfourl.getcode	getcode(self)	excluded		trivial: returns self.code (:81), one field with no branch.
 Lib/urllib/response.py	83	84	addinfourl.geturl	geturl(self)	excluded		trivial: returns self.url (:84), one field with no branch.

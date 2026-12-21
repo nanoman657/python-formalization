@@ -105,7 +105,6 @@ theorem w12n_Lib_profiling_sampling_gecko_collector_py__write_member_name_wp : w
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12n_Lib_profiling_sampling_gecko_collector_py__stream_array_code : Code :=
 {
   name := "_stream_array"
@@ -141,7 +140,6 @@ theorem w12n_Lib_profiling_sampling_gecko_collector_py__stream_array_wp : w12n_L
   unfold w12n_Lib_profiling_sampling_gecko_collector_py__stream_array_spec
   intros
   bytecode_wp
-
 
 def w12n_Lib_profiling_sampling_heatmap_collector_py__HtmlRenderer__render_folder_code (k_19 : Val) (k_20 : Val) (k_21 : Val) (k_24 : Val) : Code :=
 {
@@ -179,7 +177,6 @@ theorem w12n_Lib_profiling_sampling_heatmap_collector_py__HtmlRenderer__render_f
   intros
   bytecode_wp
 
-
 def w12n_Lib_profiling_sampling_heatmap_collector_py__HtmlRenderer__render_file_item_code : Code :=
 {
   name := "_render_file_item"
@@ -214,7 +211,6 @@ theorem w12n_Lib_profiling_sampling_heatmap_collector_py__HtmlRenderer__render_f
   unfold w12n_Lib_profiling_sampling_heatmap_collector_py__HtmlRenderer__render_file_item_spec
   intros
   bytecode_wp
-
 
 def w12n_Lib_profiling_sampling_heatmap_collector_py_HeatmapCollector__is_valid_frame_code : Code :=
 {
@@ -305,7 +301,6 @@ theorem w12n_Lib_profiling_sampling_heatmap_collector_py_HeatmapCollector__is_va
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12n_Lib_profiling_sampling_heatmap_collector_py_HeatmapCollector_export_code : Code :=
 {
   name := "export"
@@ -322,6 +317,7 @@ def w12n_Lib_profiling_sampling_heatmap_collector_py_HeatmapCollector_export_cod
   names := #["file_samples", "print", "_prepare_output_directory", "_calculate_file_stats", "_create_file_index", "_generate_file_reports", "_generate_index_html", "_print_export_summary", "Exception"]
   localsplusnames := #["self", "output_path", "output_dir", "file_stats", "e"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .RETURN_VALUE, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 35 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_CONST, arg := 2 }, { op := .BINARY_OP, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 15 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 35 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 16 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 21 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_GLOBAL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 3 }, { op := .LOAD_FAST, arg := 4 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .BUILD_STRING, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .RAISE_VARARGS, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .STORE_FAST, arg := 4 }, { op := .DELETE_FAST, arg := 4 }, { op := .RERAISE, arg := 1 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[162, 65, 45, 66, 17, 0, 194, 17, 11, 66, 48, 3, 194, 28, 15, 66, 43, 3, 194, 43, 5, 66, 48, 3]
 }
 
 def w12n_Lib_profiling_sampling_heatmap_collector_py_HeatmapCollector_export_spec : Prop :=
@@ -406,7 +402,6 @@ theorem w12n_Lib_profiling_sampling_heatmap_collector_py_HeatmapCollector_export
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12n_Lib_profiling_sampling_heatmap_collector_py_HeatmapCollector__prepare_output_directory_code (k_2 : Val) : Code :=
 {
   name := "_prepare_output_directory"
@@ -423,6 +418,7 @@ def w12n_Lib_profiling_sampling_heatmap_collector_py_HeatmapCollector__prepare_o
   names := #["Path", "suffix", "with_suffix", "mkdir", "IOError", "OSError", "RuntimeError"]
   localsplusnames := #["self", "output_path", "output_dir", "e"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 8 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .LOAD_CONST, arg := 2 }, { op := .CALL_KW, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BUILD_TUPLE, arg := 2 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 24 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_GLOBAL, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 3 }, { op := .LOAD_FAST, arg := 2 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .LOAD_CONST, arg := 4 }, { op := .LOAD_FAST, arg := 3 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .BUILD_STRING, arg := 4 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 3 }, { op := .RAISE_VARARGS, arg := 2 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .STORE_FAST, arg := 3 }, { op := .DELETE_FAST, arg := 3 }, { op := .RERAISE, arg := 1 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[176, 19, 65, 5, 0, 193, 5, 17, 65, 45, 3, 193, 22, 18, 65, 40, 3, 193, 40, 5, 65, 45, 3]
 }
 
 def w12n_Lib_profiling_sampling_heatmap_collector_py_HeatmapCollector__prepare_output_directory_spec : Prop :=
@@ -441,7 +437,6 @@ theorem w12n_Lib_profiling_sampling_heatmap_collector_py_HeatmapCollector__prepa
   unfold w12n_Lib_profiling_sampling_heatmap_collector_py_HeatmapCollector__prepare_output_directory_spec
   intros
   bytecode_wp
-
 
 def w12n_Lib_profiling_sampling_heatmap_collector_py_HeatmapCollector__print_export_summary_code : Code :=
 {
@@ -477,7 +472,6 @@ theorem w12n_Lib_profiling_sampling_heatmap_collector_py_HeatmapCollector__print
   unfold w12n_Lib_profiling_sampling_heatmap_collector_py_HeatmapCollector__print_export_summary_spec
   intros
   bytecode_wp
-
 
 def w12n_Lib_profiling_sampling_heatmap_collector_py_HeatmapCollector__build_line_html_code (k_4 : Val) (k_5 : Val) : Code :=
 {
@@ -515,7 +509,6 @@ theorem w12n_Lib_profiling_sampling_heatmap_collector_py_HeatmapCollector__build
   intros
   bytecode_wp
 
-
 def w12n_Lib_profiling_sampling_heatmap_collector_py_HeatmapCollector__format_specialization_color_code : Code :=
 {
   name := "_format_specialization_color"
@@ -552,7 +545,6 @@ theorem w12n_Lib_profiling_sampling_heatmap_collector_py_HeatmapCollector__forma
   intros
   bytecode_wp
 
-
 def w12n_Lib_profiling_sampling_jsonl_collector_py_JsonlCollector__location_to_export_fields_code : Code :=
 {
   name := "_location_to_export_fields"
@@ -587,7 +579,6 @@ theorem w12n_Lib_profiling_sampling_jsonl_collector_py_JsonlCollector__location_
   unfold w12n_Lib_profiling_sampling_jsonl_collector_py_JsonlCollector__location_to_export_fields_spec
   intros
   bytecode_wp
-
 
 def w12n_Lib_profiling_sampling_jsonl_collector_py_JsonlCollector__write_message_code (k_1 : Val) (k_3 : Val) : Code :=
 {
@@ -652,7 +643,6 @@ theorem w12n_Lib_profiling_sampling_jsonl_collector_py_JsonlCollector__write_mes
   unfold w12n_Lib_profiling_sampling_jsonl_collector_py_JsonlCollector__write_message_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector_elapsed_time_code : Code :=
 {
@@ -806,7 +796,6 @@ theorem w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollect
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector_current_time_display_code : Code :=
 {
   name := "current_time_display"
@@ -910,7 +899,6 @@ theorem w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollect
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector__get_current_thread_data_code : Code :=
 {
   name := "_get_current_thread_data"
@@ -947,7 +935,6 @@ theorem w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollect
   intros
   bytecode_wp
 
-
 def w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector__get_current_result_source_code : Code :=
 {
   name := "_get_current_result_source"
@@ -983,7 +970,6 @@ theorem w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollect
   unfold w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector__get_current_result_source_spec
   intros
   bytecode_wp
-
 
 def w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector_collect_failed_sample_code : Code :=
 {
@@ -1037,7 +1023,6 @@ theorem w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollect
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector_build_stats_list_code (k_13 : Val) (k_14 : Val) (k_15 : Val) (k_16 : Val) (k_17 : Val) (k_18 : Val) : Code :=
 {
   name := "build_stats_list"
@@ -1074,7 +1059,6 @@ theorem w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollect
   unfold w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector_build_stats_list_spec
   intros
   bytecode_wp
-
 
 def w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector__handle_finished_input_update_code : Code :=
 {
@@ -1178,7 +1162,6 @@ theorem w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollect
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector__move_selection_down_code : Code :=
 {
   name := "_move_selection_down"
@@ -1226,7 +1209,6 @@ theorem w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollect
   unfold w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector__move_selection_down_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector__move_selection_up_code : Code :=
 {
@@ -1276,7 +1258,6 @@ theorem w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollect
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector__navigate_to_previous_thread_code : Code :=
 {
   name := "_navigate_to_previous_thread"
@@ -1312,7 +1293,6 @@ theorem w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollect
   intros
   bytecode_wp
 
-
 def w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector__navigate_to_next_thread_code : Code :=
 {
   name := "_navigate_to_next_thread"
@@ -1347,7 +1327,6 @@ theorem w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollect
   unfold w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector__navigate_to_next_thread_spec
   intros
   bytecode_wp
-
 
 def w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector__show_terminal_too_small_code : Code :=
 {
@@ -1385,7 +1364,6 @@ theorem w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollect
   intros
   bytecode_wp
 
-
 def w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector__show_terminal_size_warning_and_wait_code : Code :=
 {
   name := "_show_terminal_size_warning_and_wait"
@@ -1421,7 +1399,6 @@ theorem w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollect
   unfold w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector__show_terminal_size_warning_and_wait_spec
   intros
   bytecode_wp
-
 
 def w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollector_export_code : Code :=
 {
@@ -1473,7 +1450,6 @@ theorem w12n_Lib_profiling_sampling_live_collector_collector_py_LiveStatsCollect
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12n_Lib_profiling_sampling_live_collector_display_py_DisplayInterface_add_str_code : Code :=
 {
   name := "add_str"
@@ -1507,7 +1483,6 @@ theorem w12n_Lib_profiling_sampling_live_collector_display_py_DisplayInterface_a
   unfold w12n_Lib_profiling_sampling_live_collector_display_py_DisplayInterface_add_str_spec
   intros
   bytecode_wp
-
 
 def w12n_Lib_profiling_sampling_live_collector_display_py_CursesDisplay_get_attr_code : Code :=
 {
@@ -1559,7 +1534,6 @@ theorem w12n_Lib_profiling_sampling_live_collector_display_py_CursesDisplay_get_
   unfold w12n_Lib_profiling_sampling_live_collector_display_py_CursesDisplay_get_attr_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12n_Lib_profiling_sampling_live_collector_display_py_MockDisplay_clear_code : Code :=
 {
@@ -1614,7 +1588,6 @@ theorem w12n_Lib_profiling_sampling_live_collector_display_py_MockDisplay_clear_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12n_Lib_profiling_sampling_live_collector_display_py_MockDisplay_add_str_code : Code :=
 {
   name := "add_str"
@@ -1650,7 +1623,6 @@ theorem w12n_Lib_profiling_sampling_live_collector_display_py_MockDisplay_add_st
   unfold w12n_Lib_profiling_sampling_live_collector_display_py_MockDisplay_add_str_spec
   intros
   bytecode_wp
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w12n-Lib-profiling-sampling-gecko-collector-py--write-member-name"

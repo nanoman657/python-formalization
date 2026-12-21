@@ -4,8 +4,8 @@ Lib/_pylong.py	139	176	int_to_decimal	int_to_decimal(n)	todo
 Lib/_pylong.py	178	221	int_to_decimal_string	int_to_decimal_string(n)	modelled	longobj-pylong-decimal	
 Lib/_pylong.py	223	247	_str_to_int_inner	_str_to_int_inner(s)	modelled	longobj-pylong-from-string	
 Lib/_pylong.py	271	387	_dec_str_to_int_inner	_dec_str_to_int_inner(s, *, GUARD=8)	todo		
-Lib/_pylong.py	389	400	int_from_string	int_from_string(s)	todo		
-Lib/_pylong.py	402	411	str_to_int	str_to_int(s)	todo		
+Lib/_pylong.py	389	400	int_from_string	int_from_string(s)	modelled	bytecode-wp-w9h-Lib--pylong-py-int-from-string	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pylong.py	402	411	str_to_int	str_to_int(s)	modelled	bytecode-wp-w9h-Lib--pylong-py-str-to-int	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pylong.py	422	449	_div2n1n	_div2n1n(a, b, n)	modelled	longobj-pylong-divmod	
 Lib/_pylong.py	452	462	_div3n2n	_div3n2n(a12, a3, b, b1, b2, n)	modelled	longobj-pylong-divmod	
 Lib/_pylong.py	465	493	_int2digits	_int2digits(a, n)	modelled	longobj-pylong-divmod	

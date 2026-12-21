@@ -77,7 +77,6 @@ theorem w12c_Lib_multiprocessing_shared_memory_py_ShareableList___repr___wp : w1
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_shared_memory_py_ShareableList__format_size_metainfo_code : Code :=
 {
   name := "_format_size_metainfo"
@@ -127,7 +126,6 @@ theorem w12c_Lib_multiprocessing_shared_memory_py_ShareableList__format_size_met
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_shared_memory_py_ShareableList__format_packing_metainfo_code : Code :=
 {
   name := "_format_packing_metainfo"
@@ -175,7 +173,6 @@ theorem w12c_Lib_multiprocessing_shared_memory_py_ShareableList__format_packing_
   unfold w12c_Lib_multiprocessing_shared_memory_py_ShareableList__format_packing_metainfo_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12c_Lib_multiprocessing_shared_memory_py_ShareableList__format_back_transform_codes_code : Code :=
 {
@@ -225,7 +222,6 @@ theorem w12c_Lib_multiprocessing_shared_memory_py_ShareableList__format_back_tra
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_shared_memory_py_ShareableList__offset_data_start_code : Code :=
 {
   name := "_offset_data_start"
@@ -274,7 +270,6 @@ theorem w12c_Lib_multiprocessing_shared_memory_py_ShareableList__offset_data_sta
   unfold w12c_Lib_multiprocessing_shared_memory_py_ShareableList__offset_data_start_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12c_Lib_multiprocessing_shared_memory_py_ShareableList__offset_packing_formats_code : Code :=
 {
@@ -326,7 +321,6 @@ theorem w12c_Lib_multiprocessing_shared_memory_py_ShareableList__offset_packing_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_shared_memory_py_ShareableList__offset_back_transform_codes_code : Code :=
 {
   name := "_offset_back_transform_codes"
@@ -376,7 +370,6 @@ theorem w12c_Lib_multiprocessing_shared_memory_py_ShareableList__offset_back_tra
   unfold w12c_Lib_multiprocessing_shared_memory_py_ShareableList__offset_back_transform_codes_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12c_Lib_multiprocessing_sharedctypes_py_SynchronizedBase___repr___code : Code :=
 {
@@ -432,7 +425,6 @@ theorem w12c_Lib_multiprocessing_sharedctypes_py_SynchronizedBase___repr___wp : 
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_spawn_py_set_executable_code : Code :=
 {
   name := "set_executable"
@@ -482,7 +474,6 @@ theorem w12c_Lib_multiprocessing_spawn_py_set_executable_wp : w12c_Lib_multiproc
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_spawn_py_is_forking_code : Code :=
 {
   name := "is_forking"
@@ -517,7 +508,6 @@ theorem w12c_Lib_multiprocessing_spawn_py_is_forking_wp : w12c_Lib_multiprocessi
   unfold w12c_Lib_multiprocessing_spawn_py_is_forking_spec
   intros
   bytecode_wp
-
 
 def w12c_Lib_multiprocessing_spawn_py__fixup_main_from_name_code (k_4 : Val) : Code :=
 {
@@ -554,7 +544,6 @@ theorem w12c_Lib_multiprocessing_spawn_py__fixup_main_from_name_wp : w12c_Lib_mu
   intros
   bytecode_wp
 
-
 def w12c_Lib_multiprocessing_spawn_py__fixup_main_from_path_code (k_4 : Val) : Code :=
 {
   name := "_fixup_main_from_path"
@@ -589,7 +578,6 @@ theorem w12c_Lib_multiprocessing_spawn_py__fixup_main_from_path_wp : w12c_Lib_mu
   unfold w12c_Lib_multiprocessing_spawn_py__fixup_main_from_path_spec
   intros
   bytecode_wp
-
 
 def w12c_Lib_multiprocessing_synchronize_py_SemLock__cleanup_code (k_1 : Val) : Code :=
 {
@@ -653,7 +641,6 @@ theorem w12c_Lib_multiprocessing_synchronize_py_SemLock__cleanup_wp : w12c_Lib_m
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_synchronize_py_SemLock___getstate___code : Code :=
 {
   name := "__getstate__"
@@ -688,7 +675,6 @@ theorem w12c_Lib_multiprocessing_synchronize_py_SemLock___getstate___wp : w12c_L
   unfold w12c_Lib_multiprocessing_synchronize_py_SemLock___getstate___spec
   intros
   bytecode_wp
-
 
 def w12c_Lib_multiprocessing_synchronize_py_SemLock___setstate___code : Code :=
 {
@@ -758,7 +744,6 @@ theorem w12c_Lib_multiprocessing_synchronize_py_SemLock___setstate___wp : w12c_L
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_synchronize_py_SemLock__make_name_code : Code :=
 {
   name := "_make_name"
@@ -820,7 +805,6 @@ theorem w12c_Lib_multiprocessing_synchronize_py_SemLock__make_name_wp : w12c_Lib
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_synchronize_py_Semaphore___init___code (k_0 : Val) : Code :=
 {
   name := "__init__"
@@ -877,7 +861,6 @@ theorem w12c_Lib_multiprocessing_synchronize_py_Semaphore___init___wp : w12c_Lib
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_synchronize_py_BoundedSemaphore___init___code (k_0 : Val) : Code :=
 {
   name := "__init__"
@@ -933,7 +916,6 @@ theorem w12c_Lib_multiprocessing_synchronize_py_BoundedSemaphore___init___wp : w
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_synchronize_py_Lock___init___code (k_1 : Val) : Code :=
 {
   name := "__init__"
@@ -988,7 +970,6 @@ theorem w12c_Lib_multiprocessing_synchronize_py_Lock___init___wp : w12c_Lib_mult
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_synchronize_py_RLock___init___code (k_1 : Val) : Code :=
 {
   name := "__init__"
@@ -1042,7 +1023,6 @@ theorem w12c_Lib_multiprocessing_synchronize_py_RLock___init___wp : w12c_Lib_mul
   unfold w12c_Lib_multiprocessing_synchronize_py_RLock___init___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12c_Lib_multiprocessing_synchronize_py_Condition___init___code : Code :=
 {
@@ -1160,7 +1140,6 @@ theorem w12c_Lib_multiprocessing_synchronize_py_Condition___init___wp : w12c_Lib
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_synchronize_py_Condition_wait_code : Code :=
 {
   name := "wait"
@@ -1177,6 +1156,7 @@ def w12c_Lib_multiprocessing_synchronize_py_Condition_wait_code : Code :=
   names := #["_lock", "_semlock", "_is_mine", "_sleeping_count", "release", "_count", "range", "_wait_semaphore", "acquire", "_woken_count"]
   localsplusnames := #["self", "timeout", "count", "i"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 0 }, { op := .LOAD_CONST, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_GLOBAL, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .JUMP_BACKWARD, arg := 31 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .JUMP_BACKWARD, arg := 31 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .JUMP_BACKWARD, arg := 31 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[194, 31, 27, 68, 2, 0, 196, 2, 65, 9, 69, 11, 3]
 }
 
 def w12c_Lib_multiprocessing_synchronize_py_Condition_wait_spec : Prop :=
@@ -1191,6 +1171,65 @@ def w12c_Lib_multiprocessing_synchronize_py_Condition_wait_spec : Prop :=
     f.fast[0]? = some arg0 →
     (∀ ctx, om.getAttr ctx (arg0) "_lock" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
     ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))) ∧
+  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt1 rt3 rt5 rt9 rt11 rt12 rt14 rt18 rt19 rt21 rt23 rt27 rt29 rt31 rt34 rt35 rt36 rt38 rt42 rt43 rt45 rt49 rt51 rt53 rt56 rt57 : Rt) (arg0 a2 a4 m6 self7 call8 a13 m15 self16 call17 a20 a22 m24 self25 call26 g28 call30 it32 idx33 a37 m39 self40 arg1 call41 a44 m46 self47 call48 g50 call52 it54 idx55 : Val),
+    P[0]? = some WPDemo.trampolineCode →
+    P[f.code]? = some (w12c_Lib_multiprocessing_synchronize_py_Condition_wait_code) →
+    f.instrPtr = 0 →
+    f.stack = [] →
+    f.owner = .thread →
+    0 < rt.pyRecursionRemaining →
+    rt.pendingExc = .null →
+    f.fast[0]? = some arg0 →
+    f.fast[1]? = some arg1 →
+    (∀ ctx, om.getAttr ctx (arg0) "_lock" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .ok a2 rt1) →
+    (∀ ctx, om.getAttr ctx (a2) "_semlock" (rt1) = .ok a4 rt3) →
+    (∀ ctx, om.getMethod ctx (a4) "_is_mine" (rt3) = .ok (m6, self7) rt5) →
+    (methodParts (m6) (rt5) = .ok none (rt5)) →
+    (isFunction (m6) (rt5) = .ok false (rt5)) →
+    (∀ ctx, om.call ctx (m6) (withSelf (self7) []) [] (rt5) = .ok call8 rt9) →
+    (rt9.pendingExc = .null) →
+    (∀ ctx, om.isTrue ctx (call8) (rt9) = .ok true rt11) →
+    (∀ ctx, om.getAttr ctx (arg0) "_sleeping_count" (rt11) = .ok a13 rt12) →
+    (∀ ctx, om.getMethod ctx (a13) "release" (rt12) = .ok (m15, self16) rt14) →
+    (methodParts (m15) (rt14) = .ok none (rt14)) →
+    (isFunction (m15) (rt14) = .ok false (rt14)) →
+    (∀ ctx, om.call ctx (m15) (withSelf (self16) []) [] (rt14) = .ok call17 rt18) →
+    (rt18.pendingExc = .null) →
+    (∀ ctx, om.getAttr ctx (arg0) "_lock" (rt18) = .ok a20 rt19) →
+    (∀ ctx, om.getAttr ctx (a20) "_semlock" (rt19) = .ok a22 rt21) →
+    (∀ ctx, om.getMethod ctx (a22) "_count" (rt21) = .ok (m24, self25) rt23) →
+    (methodParts (m24) (rt23) = .ok none (rt23)) →
+    (isFunction (m24) (rt23) = .ok false (rt23)) →
+    (∀ ctx, om.call ctx (m24) (withSelf (self25) []) [] (rt23) = .ok call26 rt27) →
+    (rt27.pendingExc = .null) →
+    (2 < f.fast.size) →
+    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = rt27 → loadGlobal e "range" r = .ok g28 { r with rt := rt29 }) →
+    (methodParts (g28) (rt29) = .ok none (rt29)) →
+    (isFunction (g28) (rt29) = .ok false (rt29)) →
+    (∀ ctx, om.call ctx (g28) (withSelf (.null) [call26]) [] (rt29) = .ok call30 rt31) →
+    (rt31.pendingExc = .null) →
+    (∀ e c, (getIterStack e c (call30) : RM (List Val)) (rt31) = .ok [it32, idx33] rt34) →
+    (∀ e, (virtualNext e (it32) (idx33) : RM (Option (Val × Val))) (rt34) = .ok none rt35) →
+    (∀ ctx, om.getAttr ctx (arg0) "_wait_semaphore" (rt35) = .ok a37 rt36) →
+    (∀ ctx, om.getMethod ctx (a37) "acquire" (rt36) = .ok (m39, self40) rt38) →
+    (methodParts (m39) (rt38) = .ok none (rt38)) →
+    (isFunction (m39) (rt38) = .ok false (rt38)) →
+    (∀ ctx, om.call ctx (m39) (withSelf (self40) [.bool true, arg1]) [] (rt38) = .ok call41 rt42) →
+    (rt42.pendingExc = .null) →
+    (∀ ctx, om.getAttr ctx (arg0) "_woken_count" (rt42) = .ok a44 rt43) →
+    (∀ ctx, om.getMethod ctx (a44) "release" (rt43) = .ok (m46, self47) rt45) →
+    (methodParts (m46) (rt45) = .ok none (rt45)) →
+    (isFunction (m46) (rt45) = .ok false (rt45)) →
+    (∀ ctx, om.call ctx (m46) (withSelf (self47) []) [] (rt45) = .ok call48 rt49) →
+    (rt49.pendingExc = .null) →
+    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = rt49 → loadGlobal e "range" r = .ok g50 { r with rt := rt51 }) →
+    (methodParts (g50) (rt51) = .ok none (rt51)) →
+    (isFunction (g50) (rt51) = .ok false (rt51)) →
+    (∀ ctx, om.call ctx (g50) (withSelf (.null) [call26]) [] (rt51) = .ok call52 rt53) →
+    (rt53.pendingExc = .null) →
+    (∀ e c, (getIterStack e c (call52) : RM (List Val)) (rt53) = .ok [it54, idx55] rt56) →
+    (∀ e, (virtualNext e (it54) (idx55) : RM (Option (Val × Val))) (rt56) = .ok none rt57) →
+    ∀ fuel : Nat, evalFrame P om (fuel + 45) f none rt = .ok (call41) { rt57 with pyRecursionRemaining := (rt57).pyRecursionRemaining + 1 }) ∧
   (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt1 rt3 rt5 rt9 rt11 rt13 rt15 : Rt) (arg0 a2 a4 m6 self7 call8 call12 ev14 : Val),
     P[0]? = some WPDemo.trampolineCode →
     P[f.code]? = some (w12c_Lib_multiprocessing_synchronize_py_Condition_wait_code) →
@@ -1213,13 +1252,229 @@ def w12c_Lib_multiprocessing_synchronize_py_Condition_wait_spec : Prop :=
     (∀ ctx, om.call ctx (.cls "AssertionError") (withSelf (.str "must acquire() condition before using wait()") []) [] (rt11) = .ok call12 rt13) →
     (rt13.pendingExc = .null) →
     (∀ ctx, doRaise om ctx (call12) (Val.null) (rt13) = .error (.exc ev14) rt15) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 13) f none rt = .error (.exc (ev14)) (excFinalRt P { f with instrPtr := 50 } (ev14) (rt15)))
+    ∀ fuel : Nat, evalFrame P om (fuel + 13) f none rt = .error (.exc (ev14)) (excFinalRt P { f with instrPtr := 50 } (ev14) (rt15))) ∧
+  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt1 rt3 rt5 rt9 rt11 rt12 rt14 rt18 rt19 rt21 rt23 rt27 rt29 rt31 rt34 rt37 rt38 rt40 rt44 rt45 rt46 rt48 rt52 rt53 rt55 rt59 rt61 rt63 rt66 rt67 : Rt) (arg0 a2 a4 m6 self7 call8 a13 m15 self16 call17 a20 a22 m24 self25 call26 g28 call30 it32 idx33 item35 idx36 a39 m41 self42 call43 a47 m49 self50 arg1 call51 a54 m56 self57 call58 g60 call62 it64 idx65 : Val),
+    P[0]? = some WPDemo.trampolineCode →
+    P[f.code]? = some (w12c_Lib_multiprocessing_synchronize_py_Condition_wait_code) →
+    f.instrPtr = 0 →
+    f.stack = [] →
+    f.owner = .thread →
+    0 < rt.pyRecursionRemaining →
+    rt.pendingExc = .null →
+    f.fast[0]? = some arg0 →
+    f.fast[1]? = some arg1 →
+    (∀ ctx, om.getAttr ctx (arg0) "_lock" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .ok a2 rt1) →
+    (∀ ctx, om.getAttr ctx (a2) "_semlock" (rt1) = .ok a4 rt3) →
+    (∀ ctx, om.getMethod ctx (a4) "_is_mine" (rt3) = .ok (m6, self7) rt5) →
+    (methodParts (m6) (rt5) = .ok none (rt5)) →
+    (isFunction (m6) (rt5) = .ok false (rt5)) →
+    (∀ ctx, om.call ctx (m6) (withSelf (self7) []) [] (rt5) = .ok call8 rt9) →
+    (rt9.pendingExc = .null) →
+    (∀ ctx, om.isTrue ctx (call8) (rt9) = .ok true rt11) →
+    (∀ ctx, om.getAttr ctx (arg0) "_sleeping_count" (rt11) = .ok a13 rt12) →
+    (∀ ctx, om.getMethod ctx (a13) "release" (rt12) = .ok (m15, self16) rt14) →
+    (methodParts (m15) (rt14) = .ok none (rt14)) →
+    (isFunction (m15) (rt14) = .ok false (rt14)) →
+    (∀ ctx, om.call ctx (m15) (withSelf (self16) []) [] (rt14) = .ok call17 rt18) →
+    (rt18.pendingExc = .null) →
+    (∀ ctx, om.getAttr ctx (arg0) "_lock" (rt18) = .ok a20 rt19) →
+    (∀ ctx, om.getAttr ctx (a20) "_semlock" (rt19) = .ok a22 rt21) →
+    (∀ ctx, om.getMethod ctx (a22) "_count" (rt21) = .ok (m24, self25) rt23) →
+    (methodParts (m24) (rt23) = .ok none (rt23)) →
+    (isFunction (m24) (rt23) = .ok false (rt23)) →
+    (∀ ctx, om.call ctx (m24) (withSelf (self25) []) [] (rt23) = .ok call26 rt27) →
+    (rt27.pendingExc = .null) →
+    (2 < f.fast.size) →
+    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = rt27 → loadGlobal e "range" r = .ok g28 { r with rt := rt29 }) →
+    (methodParts (g28) (rt29) = .ok none (rt29)) →
+    (isFunction (g28) (rt29) = .ok false (rt29)) →
+    (∀ ctx, om.call ctx (g28) (withSelf (.null) [call26]) [] (rt29) = .ok call30 rt31) →
+    (rt31.pendingExc = .null) →
+    (∀ e c, (getIterStack e c (call30) : RM (List Val)) (rt31) = .ok [it32, idx33] rt34) →
+    (∀ e, (virtualNext e (it32) (idx33) : RM (Option (Val × Val))) (rt34) = .ok (some (item35, idx36)) rt37) →
+    (3 < f.fast.size) →
+    (∀ ctx, om.getAttr ctx (arg0) "_lock" (rt37) = .ok a39 rt38) →
+    (∀ ctx, om.getMethod ctx (a39) "release" (rt38) = .ok (m41, self42) rt40) →
+    (methodParts (m41) (rt40) = .ok none (rt40)) →
+    (isFunction (m41) (rt40) = .ok false (rt40)) →
+    (∀ ctx, om.call ctx (m41) (withSelf (self42) []) [] (rt40) = .ok call43 rt44) →
+    (rt44.pendingExc = .null) →
+    ((rt44).pendingExc = .null) →
+    (∀ e, (virtualNext e (it32) (idx36) : RM (Option (Val × Val))) (rt44) = .ok none rt45) →
+    (∀ ctx, om.getAttr ctx (arg0) "_wait_semaphore" (rt45) = .ok a47 rt46) →
+    (∀ ctx, om.getMethod ctx (a47) "acquire" (rt46) = .ok (m49, self50) rt48) →
+    (methodParts (m49) (rt48) = .ok none (rt48)) →
+    (isFunction (m49) (rt48) = .ok false (rt48)) →
+    (∀ ctx, om.call ctx (m49) (withSelf (self50) [.bool true, arg1]) [] (rt48) = .ok call51 rt52) →
+    (rt52.pendingExc = .null) →
+    (∀ ctx, om.getAttr ctx (arg0) "_woken_count" (rt52) = .ok a54 rt53) →
+    (∀ ctx, om.getMethod ctx (a54) "release" (rt53) = .ok (m56, self57) rt55) →
+    (methodParts (m56) (rt55) = .ok none (rt55)) →
+    (isFunction (m56) (rt55) = .ok false (rt55)) →
+    (∀ ctx, om.call ctx (m56) (withSelf (self57) []) [] (rt55) = .ok call58 rt59) →
+    (rt59.pendingExc = .null) →
+    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = rt59 → loadGlobal e "range" r = .ok g60 { r with rt := rt61 }) →
+    (methodParts (g60) (rt61) = .ok none (rt61)) →
+    (isFunction (g60) (rt61) = .ok false (rt61)) →
+    (∀ ctx, om.call ctx (g60) (withSelf (.null) [call26]) [] (rt61) = .ok call62 rt63) →
+    (rt63.pendingExc = .null) →
+    (∀ e c, (getIterStack e c (call62) : RM (List Val)) (rt63) = .ok [it64, idx65] rt66) →
+    (∀ e, (virtualNext e (it64) (idx65) : RM (Option (Val × Val))) (rt66) = .ok none rt67) →
+    ∀ fuel : Nat, evalFrame P om (fuel + 53) f none rt = .ok (call51) { rt67 with pyRecursionRemaining := (rt67).pyRecursionRemaining + 1 }) ∧
+  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt1 rt3 rt5 rt9 rt11 rt12 rt14 rt18 rt19 rt21 rt23 rt27 rt29 rt31 rt34 rt35 rt36 rt38 rt42 rt43 rt45 rt49 rt51 rt53 rt56 rt59 rt60 rt62 rt66 rt67 : Rt) (arg0 a2 a4 m6 self7 call8 a13 m15 self16 call17 a20 a22 m24 self25 call26 g28 call30 it32 idx33 a37 m39 self40 arg1 call41 a44 m46 self47 call48 g50 call52 it54 idx55 item57 idx58 a61 m63 self64 call65 : Val),
+    P[0]? = some WPDemo.trampolineCode →
+    P[f.code]? = some (w12c_Lib_multiprocessing_synchronize_py_Condition_wait_code) →
+    f.instrPtr = 0 →
+    f.stack = [] →
+    f.owner = .thread →
+    0 < rt.pyRecursionRemaining →
+    rt.pendingExc = .null →
+    f.fast[0]? = some arg0 →
+    f.fast[1]? = some arg1 →
+    (∀ ctx, om.getAttr ctx (arg0) "_lock" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .ok a2 rt1) →
+    (∀ ctx, om.getAttr ctx (a2) "_semlock" (rt1) = .ok a4 rt3) →
+    (∀ ctx, om.getMethod ctx (a4) "_is_mine" (rt3) = .ok (m6, self7) rt5) →
+    (methodParts (m6) (rt5) = .ok none (rt5)) →
+    (isFunction (m6) (rt5) = .ok false (rt5)) →
+    (∀ ctx, om.call ctx (m6) (withSelf (self7) []) [] (rt5) = .ok call8 rt9) →
+    (rt9.pendingExc = .null) →
+    (∀ ctx, om.isTrue ctx (call8) (rt9) = .ok true rt11) →
+    (∀ ctx, om.getAttr ctx (arg0) "_sleeping_count" (rt11) = .ok a13 rt12) →
+    (∀ ctx, om.getMethod ctx (a13) "release" (rt12) = .ok (m15, self16) rt14) →
+    (methodParts (m15) (rt14) = .ok none (rt14)) →
+    (isFunction (m15) (rt14) = .ok false (rt14)) →
+    (∀ ctx, om.call ctx (m15) (withSelf (self16) []) [] (rt14) = .ok call17 rt18) →
+    (rt18.pendingExc = .null) →
+    (∀ ctx, om.getAttr ctx (arg0) "_lock" (rt18) = .ok a20 rt19) →
+    (∀ ctx, om.getAttr ctx (a20) "_semlock" (rt19) = .ok a22 rt21) →
+    (∀ ctx, om.getMethod ctx (a22) "_count" (rt21) = .ok (m24, self25) rt23) →
+    (methodParts (m24) (rt23) = .ok none (rt23)) →
+    (isFunction (m24) (rt23) = .ok false (rt23)) →
+    (∀ ctx, om.call ctx (m24) (withSelf (self25) []) [] (rt23) = .ok call26 rt27) →
+    (rt27.pendingExc = .null) →
+    (2 < f.fast.size) →
+    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = rt27 → loadGlobal e "range" r = .ok g28 { r with rt := rt29 }) →
+    (methodParts (g28) (rt29) = .ok none (rt29)) →
+    (isFunction (g28) (rt29) = .ok false (rt29)) →
+    (∀ ctx, om.call ctx (g28) (withSelf (.null) [call26]) [] (rt29) = .ok call30 rt31) →
+    (rt31.pendingExc = .null) →
+    (∀ e c, (getIterStack e c (call30) : RM (List Val)) (rt31) = .ok [it32, idx33] rt34) →
+    (∀ e, (virtualNext e (it32) (idx33) : RM (Option (Val × Val))) (rt34) = .ok none rt35) →
+    (∀ ctx, om.getAttr ctx (arg0) "_wait_semaphore" (rt35) = .ok a37 rt36) →
+    (∀ ctx, om.getMethod ctx (a37) "acquire" (rt36) = .ok (m39, self40) rt38) →
+    (methodParts (m39) (rt38) = .ok none (rt38)) →
+    (isFunction (m39) (rt38) = .ok false (rt38)) →
+    (∀ ctx, om.call ctx (m39) (withSelf (self40) [.bool true, arg1]) [] (rt38) = .ok call41 rt42) →
+    (rt42.pendingExc = .null) →
+    (∀ ctx, om.getAttr ctx (arg0) "_woken_count" (rt42) = .ok a44 rt43) →
+    (∀ ctx, om.getMethod ctx (a44) "release" (rt43) = .ok (m46, self47) rt45) →
+    (methodParts (m46) (rt45) = .ok none (rt45)) →
+    (isFunction (m46) (rt45) = .ok false (rt45)) →
+    (∀ ctx, om.call ctx (m46) (withSelf (self47) []) [] (rt45) = .ok call48 rt49) →
+    (rt49.pendingExc = .null) →
+    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = rt49 → loadGlobal e "range" r = .ok g50 { r with rt := rt51 }) →
+    (methodParts (g50) (rt51) = .ok none (rt51)) →
+    (isFunction (g50) (rt51) = .ok false (rt51)) →
+    (∀ ctx, om.call ctx (g50) (withSelf (.null) [call26]) [] (rt51) = .ok call52 rt53) →
+    (rt53.pendingExc = .null) →
+    (∀ e c, (getIterStack e c (call52) : RM (List Val)) (rt53) = .ok [it54, idx55] rt56) →
+    (∀ e, (virtualNext e (it54) (idx55) : RM (Option (Val × Val))) (rt56) = .ok (some (item57, idx58)) rt59) →
+    (3 < f.fast.size) →
+    (∀ ctx, om.getAttr ctx (arg0) "_lock" (rt59) = .ok a61 rt60) →
+    (∀ ctx, om.getMethod ctx (a61) "acquire" (rt60) = .ok (m63, self64) rt62) →
+    (methodParts (m63) (rt62) = .ok none (rt62)) →
+    (isFunction (m63) (rt62) = .ok false (rt62)) →
+    (∀ ctx, om.call ctx (m63) (withSelf (self64) []) [] (rt62) = .ok call65 rt66) →
+    (rt66.pendingExc = .null) →
+    ((rt66).pendingExc = .null) →
+    (∀ e, (virtualNext e (it54) (idx58) : RM (Option (Val × Val))) (rt66) = .ok none rt67) →
+    ∀ fuel : Nat, evalFrame P om (fuel + 53) f none rt = .ok (call41) { rt67 with pyRecursionRemaining := (rt67).pyRecursionRemaining + 1 }) ∧
+  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt1 rt3 rt5 rt9 rt11 rt12 rt14 rt18 rt19 rt21 rt23 rt27 rt29 rt31 rt34 rt37 rt38 rt40 rt44 rt45 rt46 rt48 rt52 rt53 rt55 rt59 rt61 rt63 rt66 rt69 rt70 rt72 rt76 rt77 : Rt) (arg0 a2 a4 m6 self7 call8 a13 m15 self16 call17 a20 a22 m24 self25 call26 g28 call30 it32 idx33 item35 idx36 a39 m41 self42 call43 a47 m49 self50 arg1 call51 a54 m56 self57 call58 g60 call62 it64 idx65 item67 idx68 a71 m73 self74 call75 : Val),
+    P[0]? = some WPDemo.trampolineCode →
+    P[f.code]? = some (w12c_Lib_multiprocessing_synchronize_py_Condition_wait_code) →
+    f.instrPtr = 0 →
+    f.stack = [] →
+    f.owner = .thread →
+    0 < rt.pyRecursionRemaining →
+    rt.pendingExc = .null →
+    f.fast[0]? = some arg0 →
+    f.fast[1]? = some arg1 →
+    (∀ ctx, om.getAttr ctx (arg0) "_lock" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .ok a2 rt1) →
+    (∀ ctx, om.getAttr ctx (a2) "_semlock" (rt1) = .ok a4 rt3) →
+    (∀ ctx, om.getMethod ctx (a4) "_is_mine" (rt3) = .ok (m6, self7) rt5) →
+    (methodParts (m6) (rt5) = .ok none (rt5)) →
+    (isFunction (m6) (rt5) = .ok false (rt5)) →
+    (∀ ctx, om.call ctx (m6) (withSelf (self7) []) [] (rt5) = .ok call8 rt9) →
+    (rt9.pendingExc = .null) →
+    (∀ ctx, om.isTrue ctx (call8) (rt9) = .ok true rt11) →
+    (∀ ctx, om.getAttr ctx (arg0) "_sleeping_count" (rt11) = .ok a13 rt12) →
+    (∀ ctx, om.getMethod ctx (a13) "release" (rt12) = .ok (m15, self16) rt14) →
+    (methodParts (m15) (rt14) = .ok none (rt14)) →
+    (isFunction (m15) (rt14) = .ok false (rt14)) →
+    (∀ ctx, om.call ctx (m15) (withSelf (self16) []) [] (rt14) = .ok call17 rt18) →
+    (rt18.pendingExc = .null) →
+    (∀ ctx, om.getAttr ctx (arg0) "_lock" (rt18) = .ok a20 rt19) →
+    (∀ ctx, om.getAttr ctx (a20) "_semlock" (rt19) = .ok a22 rt21) →
+    (∀ ctx, om.getMethod ctx (a22) "_count" (rt21) = .ok (m24, self25) rt23) →
+    (methodParts (m24) (rt23) = .ok none (rt23)) →
+    (isFunction (m24) (rt23) = .ok false (rt23)) →
+    (∀ ctx, om.call ctx (m24) (withSelf (self25) []) [] (rt23) = .ok call26 rt27) →
+    (rt27.pendingExc = .null) →
+    (2 < f.fast.size) →
+    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = rt27 → loadGlobal e "range" r = .ok g28 { r with rt := rt29 }) →
+    (methodParts (g28) (rt29) = .ok none (rt29)) →
+    (isFunction (g28) (rt29) = .ok false (rt29)) →
+    (∀ ctx, om.call ctx (g28) (withSelf (.null) [call26]) [] (rt29) = .ok call30 rt31) →
+    (rt31.pendingExc = .null) →
+    (∀ e c, (getIterStack e c (call30) : RM (List Val)) (rt31) = .ok [it32, idx33] rt34) →
+    (∀ e, (virtualNext e (it32) (idx33) : RM (Option (Val × Val))) (rt34) = .ok (some (item35, idx36)) rt37) →
+    (3 < f.fast.size) →
+    (∀ ctx, om.getAttr ctx (arg0) "_lock" (rt37) = .ok a39 rt38) →
+    (∀ ctx, om.getMethod ctx (a39) "release" (rt38) = .ok (m41, self42) rt40) →
+    (methodParts (m41) (rt40) = .ok none (rt40)) →
+    (isFunction (m41) (rt40) = .ok false (rt40)) →
+    (∀ ctx, om.call ctx (m41) (withSelf (self42) []) [] (rt40) = .ok call43 rt44) →
+    (rt44.pendingExc = .null) →
+    ((rt44).pendingExc = .null) →
+    (∀ e, (virtualNext e (it32) (idx36) : RM (Option (Val × Val))) (rt44) = .ok none rt45) →
+    (∀ ctx, om.getAttr ctx (arg0) "_wait_semaphore" (rt45) = .ok a47 rt46) →
+    (∀ ctx, om.getMethod ctx (a47) "acquire" (rt46) = .ok (m49, self50) rt48) →
+    (methodParts (m49) (rt48) = .ok none (rt48)) →
+    (isFunction (m49) (rt48) = .ok false (rt48)) →
+    (∀ ctx, om.call ctx (m49) (withSelf (self50) [.bool true, arg1]) [] (rt48) = .ok call51 rt52) →
+    (rt52.pendingExc = .null) →
+    (∀ ctx, om.getAttr ctx (arg0) "_woken_count" (rt52) = .ok a54 rt53) →
+    (∀ ctx, om.getMethod ctx (a54) "release" (rt53) = .ok (m56, self57) rt55) →
+    (methodParts (m56) (rt55) = .ok none (rt55)) →
+    (isFunction (m56) (rt55) = .ok false (rt55)) →
+    (∀ ctx, om.call ctx (m56) (withSelf (self57) []) [] (rt55) = .ok call58 rt59) →
+    (rt59.pendingExc = .null) →
+    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = rt59 → loadGlobal e "range" r = .ok g60 { r with rt := rt61 }) →
+    (methodParts (g60) (rt61) = .ok none (rt61)) →
+    (isFunction (g60) (rt61) = .ok false (rt61)) →
+    (∀ ctx, om.call ctx (g60) (withSelf (.null) [call26]) [] (rt61) = .ok call62 rt63) →
+    (rt63.pendingExc = .null) →
+    (∀ e c, (getIterStack e c (call62) : RM (List Val)) (rt63) = .ok [it64, idx65] rt66) →
+    (∀ e, (virtualNext e (it64) (idx65) : RM (Option (Val × Val))) (rt66) = .ok (some (item67, idx68)) rt69) →
+    (3 < f.fast.size) →
+    (∀ ctx, om.getAttr ctx (arg0) "_lock" (rt69) = .ok a71 rt70) →
+    (∀ ctx, om.getMethod ctx (a71) "acquire" (rt70) = .ok (m73, self74) rt72) →
+    (methodParts (m73) (rt72) = .ok none (rt72)) →
+    (isFunction (m73) (rt72) = .ok false (rt72)) →
+    (∀ ctx, om.call ctx (m73) (withSelf (self74) []) [] (rt72) = .ok call75 rt76) →
+    (rt76.pendingExc = .null) →
+    ((rt76).pendingExc = .null) →
+    (∀ e, (virtualNext e (it64) (idx68) : RM (Option (Val × Val))) (rt76) = .ok none rt77) →
+    ∀ fuel : Nat, evalFrame P om (fuel + 61) f none rt = .ok (call51) { rt77 with pyRecursionRemaining := (rt77).pyRecursionRemaining + 1 })
 
 theorem w12c_Lib_multiprocessing_synchronize_py_Condition_wait_wp : w12c_Lib_multiprocessing_synchronize_py_Condition_wait_spec := by
   unfold w12c_Lib_multiprocessing_synchronize_py_Condition_wait_spec
   exact ⟨by intros; bytecode_wp,
+   by intros; bytecode_wp,
+   by intros; bytecode_wp,
+   by intros; bytecode_wp,
+   by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12c_Lib_multiprocessing_synchronize_py_Event___init___code : Code :=
 {
@@ -1285,7 +1540,6 @@ theorem w12c_Lib_multiprocessing_synchronize_py_Event___init___wp : w12c_Lib_mul
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_synchronize_py_Event_is_set_code : Code :=
 {
   name := "is_set"
@@ -1302,6 +1556,7 @@ def w12c_Lib_multiprocessing_synchronize_py_Event_is_set_code : Code :=
   names := #["_cond", "_flag", "acquire", "release"]
   localsplusnames := #["self"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 38 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .RETURN_VALUE, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[150, 61, 65, 40, 5, 193, 29, 1, 65, 40, 5, 193, 40, 11, 65, 57, 9]
 }
 
 def w12c_Lib_multiprocessing_synchronize_py_Event_is_set_spec : Prop :=
@@ -1385,7 +1640,6 @@ theorem w12c_Lib_multiprocessing_synchronize_py_Event_is_set_wp : w12c_Lib_multi
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_synchronize_py_Event_set_code : Code :=
 {
   name := "set"
@@ -1402,6 +1656,7 @@ def w12c_Lib_multiprocessing_synchronize_py_Event_set_code : Code :=
   names := #["_cond", "_flag", "acquire", "release", "notify_all"]
   localsplusnames := #["self"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[150, 65, 16, 65, 48, 5, 193, 48, 11, 66, 1, 9]
 }
 
 def w12c_Lib_multiprocessing_synchronize_py_Event_set_spec : Prop :=
@@ -1461,7 +1716,6 @@ theorem w12c_Lib_multiprocessing_synchronize_py_Event_set_wp : w12c_Lib_multipro
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_synchronize_py_Event_clear_code : Code :=
 {
   name := "clear"
@@ -1478,6 +1732,7 @@ def w12c_Lib_multiprocessing_synchronize_py_Event_clear_code : Code :=
   names := #["_cond", "_flag", "acquire"]
   localsplusnames := #["self"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[150, 28, 60, 5, 188, 11, 65, 13, 9]
 }
 
 def w12c_Lib_multiprocessing_synchronize_py_Event_clear_spec : Prop :=
@@ -1525,7 +1780,6 @@ theorem w12c_Lib_multiprocessing_synchronize_py_Event_clear_wp : w12c_Lib_multip
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_synchronize_py_Event_wait_code : Code :=
 {
   name := "wait"
@@ -1542,6 +1796,7 @@ def w12c_Lib_multiprocessing_synchronize_py_Event_wait_code : Code :=
   names := #["_cond", "_flag", "acquire", "release", "wait"]
   localsplusnames := #["self", "timeout"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 28 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .JUMP_FORWARD, arg := 27 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 38 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .RETURN_VALUE, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[150, 66, 20, 66, 63, 5, 194, 52, 1, 66, 63, 5, 194, 63, 11, 67, 16, 9]
 }
 
 def w12c_Lib_multiprocessing_synchronize_py_Event_wait_spec : Prop :=
@@ -1743,7 +1998,6 @@ theorem w12c_Lib_multiprocessing_synchronize_py_Event_wait_wp : w12c_Lib_multipr
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_synchronize_py_Barrier__state_code : Code :=
 {
   name := "_state"
@@ -1791,7 +2045,6 @@ theorem w12c_Lib_multiprocessing_synchronize_py_Barrier__state_wp : w12c_Lib_mul
   unfold w12c_Lib_multiprocessing_synchronize_py_Barrier__state_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12c_Lib_multiprocessing_synchronize_py_Barrier__count_code : Code :=
 {
@@ -1841,7 +2094,6 @@ theorem w12c_Lib_multiprocessing_synchronize_py_Barrier__count_wp : w12c_Lib_mul
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12c_Lib_multiprocessing_util_py__platform_supports_abstract_sockets_code (k_1 : Val) : Code :=
 {
   name := "_platform_supports_abstract_sockets"
@@ -1888,7 +2140,6 @@ theorem w12c_Lib_multiprocessing_util_py__platform_supports_abstract_sockets_wp 
   unfold w12c_Lib_multiprocessing_util_py__platform_supports_abstract_sockets_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w12c-Lib-multiprocessing-shared-memory-py-ShareableList---repr--"
@@ -2062,7 +2313,7 @@ def entries : List Entry := [
   { id := "bytecode-wp-w12c-Lib-multiprocessing-synchronize-py-Condition-wait"
     pyFile := "Lib/multiprocessing/synchronize.py"
     pyFns := ["Condition.wait"]
-    statement := "Certified bytecode WP with E37 blind external spec (1/2 non-trivial mutants killed, 2 paths, sha256=59b6e9e4584a0721)."
+    statement := "Certified bytecode WP with E37 blind external spec (1/2 non-trivial mutants killed, 6 paths, sha256=59b6e9e4584a0721)."
     source := "Lib/multiprocessing/synchronize.py:Condition.wait"
     status := .proven
     prop := ``w12c_Lib_multiprocessing_synchronize_py_Condition_wait_spec

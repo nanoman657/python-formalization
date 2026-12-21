@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 15 (Wave15g): 30 CPython 3.15.2 functions passing
+Wave 15 (Wave15g): 29 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -119,7 +119,6 @@ theorem w15g_Lib_idlelib_config_py_IdleUserConfParser_SetOption_wp : w15g_Lib_id
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15g_Lib_idlelib_config_py_IdleUserConfParser_RemoveOption_code : Code :=
 {
   name := "RemoveOption"
@@ -197,7 +196,6 @@ theorem w15g_Lib_idlelib_config_py_IdleUserConfParser_RemoveOption_wp : w15g_Lib
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15g_Lib_idlelib_config_py_IdleUserConfParser_AddSection_code : Code :=
 {
   name := "AddSection"
@@ -274,7 +272,6 @@ theorem w15g_Lib_idlelib_config_py_IdleUserConfParser_AddSection_wp : w15g_Lib_i
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15g_Lib_idlelib_config_py_IdleConf_GetSectionList_code : Code :=
 {
   name := "GetSectionList"
@@ -331,7 +328,6 @@ theorem w15g_Lib_idlelib_config_py_IdleConf_GetSectionList_wp : w15g_Lib_idlelib
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15g_Lib_idlelib_config_py_IdleConf_GetHighlight_code : Code :=
 {
   name := "GetHighlight"
@@ -368,7 +364,6 @@ theorem w15g_Lib_idlelib_config_py_IdleConf_GetHighlight_wp : w15g_Lib_idlelib_c
   intros
   bytecode_wp
 
-
 def w15g_Lib_idlelib_config_py_IdleConf_GetThemeDict_code (k_42 : Val) (k_43 : Val) : Code :=
 {
   name := "GetThemeDict"
@@ -404,7 +399,6 @@ theorem w15g_Lib_idlelib_config_py_IdleConf_GetThemeDict_wp : w15g_Lib_idlelib_c
   unfold w15g_Lib_idlelib_config_py_IdleConf_GetThemeDict_spec
   intros
   bytecode_wp
-
 
 def w15g_Lib_idlelib_config_py_IdleConf_CurrentTheme_code : Code :=
 {
@@ -457,7 +451,6 @@ theorem w15g_Lib_idlelib_config_py_IdleConf_CurrentTheme_wp : w15g_Lib_idlelib_c
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15g_Lib_idlelib_config_py_IdleConf_CurrentKeys_code : Code :=
 {
   name := "CurrentKeys"
@@ -509,7 +502,6 @@ theorem w15g_Lib_idlelib_config_py_IdleConf_CurrentKeys_wp : w15g_Lib_idlelib_co
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15g_Lib_idlelib_config_py_IdleConf_current_colors_and_keys_code (k_7 : Val) (k_9 : Val) : Code :=
 {
   name := "current_colors_and_keys"
@@ -546,7 +538,6 @@ theorem w15g_Lib_idlelib_config_py_IdleConf_current_colors_and_keys_wp : w15g_Li
   intros
   bytecode_wp
 
-
 def w15g_Lib_idlelib_config_py_IdleConf_default_keys_code (k_0 : Val) : Code :=
 {
   name := "default_keys"
@@ -581,7 +572,6 @@ theorem w15g_Lib_idlelib_config_py_IdleConf_default_keys_wp : w15g_Lib_idlelib_c
   unfold w15g_Lib_idlelib_config_py_IdleConf_default_keys_spec
   intros
   bytecode_wp
-
 
 def w15g_Lib_idlelib_config_py_IdleConf_IsCoreBinding_code : Code :=
 {
@@ -638,7 +628,6 @@ theorem w15g_Lib_idlelib_config_py_IdleConf_IsCoreBinding_wp : w15g_Lib_idlelib_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15g_Lib_idlelib_config_py_IdleConf_GetExtraHelpSourceList_code (k_7 : Val) (k_8 : Val) (k_9 : Val) : Code :=
 {
   name := "GetExtraHelpSourceList"
@@ -675,7 +664,6 @@ theorem w15g_Lib_idlelib_config_py_IdleConf_GetExtraHelpSourceList_wp : w15g_Lib
   unfold w15g_Lib_idlelib_config_py_IdleConf_GetExtraHelpSourceList_spec
   intros
   bytecode_wp
-
 
 def w15g_Lib_idlelib_config_py_IdleConf_GetAllExtraHelpSourcesList_code : Code :=
 {
@@ -735,7 +723,6 @@ theorem w15g_Lib_idlelib_config_py_IdleConf_GetAllExtraHelpSourcesList_wp : w15g
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15g_Lib_idlelib_config_py_IdleConf_GetFont_code (k_3 : Val) (k_7 : Val) (k_10 : Val) (k_12 : Val) : Code :=
 {
   name := "GetFont"
@@ -771,7 +758,6 @@ theorem w15g_Lib_idlelib_config_py_IdleConf_GetFont_wp : w15g_Lib_idlelib_config
   unfold w15g_Lib_idlelib_config_py_IdleConf_GetFont_spec
   intros
   bytecode_wp
-
 
 def w15g_Lib_idlelib_config_py_ConfigChanges_save_option_code : Code :=
 {
@@ -838,7 +824,6 @@ theorem w15g_Lib_idlelib_config_py_ConfigChanges_save_option_wp : w15g_Lib_idlel
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15g_Lib_idlelib_config_key_py_GetKeysFrame_set_modifiers_for_platform_code (k_4 : Val) (k_5 : Val) : Code :=
 {
   name := "set_modifiers_for_platform"
@@ -873,44 +858,6 @@ theorem w15g_Lib_idlelib_config_key_py_GetKeysFrame_set_modifiers_for_platform_w
   unfold w15g_Lib_idlelib_config_key_py_GetKeysFrame_set_modifiers_for_platform_spec
   intros
   bytecode_wp
-
-
-def w15g_Lib_idlelib_config_key_py_GetKeysFrame_keys_ok_code (k_4 : Val) (k_6 : Val) (k_10 : Val) : Code :=
-{
-  name := "keys_ok"
-  qualname := "GetKeysFrame.keys_ok"
-  flags := 201326595
-  argcount := 2
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 9
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 8
-  consts := #[.str "Validity check on user's 'basic' keybinding selection.\n\nDoesn't check the string produced by the advanced dialog because\n'modifiers' isn't set.\n", .str "anchor", .str ">", .str "Missing the final Key", k_4, .str "No modifier key(s) specified.", k_6, .str "Shift", .str "The shift modifier by itself may not be used with this key symbol.", .str "This key combination is already in use.", k_10]
-  names := #["list_keys_final", "get", "get_modifiers", "keyerror_title", "current_key_sequences", "endswith", "showerror", "FUNCTION_KEYS", "MOVE_KEYS"]
-  localsplusnames := #["self", "keys", "final_key", "modifiers", "title", "keylist", "key", "key_sequences", "msg"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 5 }, { op := .LOAD_FAST_AND_CLEAR, arg := 6 }, { op := .SWAP, arg := 3 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 15 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 5 }, { op := .LOAD_FAST, arg := 5 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 6 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .LIST_APPEND, arg := 5 }, { op := .JUMP_BACKWARD, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .JUMP_BACKWARD, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .STORE_FAST, arg := 7 }, { op := .STORE_FAST, arg := 5 }, { op := .STORE_FAST, arg := 6 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 22 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 64 }, { op := .LOAD_CONST, arg := 3 }, { op := .LOAD_CONST, arg := 4 }, { op := .CALL_KW, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 44 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_GLOBAL, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 16 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CONTAINS_OP, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 22 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 64 }, { op := .LOAD_CONST, arg := 5 }, { op := .LOAD_CONST, arg := 6 }, { op := .CALL_KW, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_CONST, arg := 7 }, { op := .BUILD_LIST, arg := 1 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 53 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_GLOBAL, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 16 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 10 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CONTAINS_OP, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 24 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_CONST, arg := 8 }, { op := .STORE_FAST, arg := 8 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 64 }, { op := .LOAD_FAST_BORROW, arg := 8 }, { op := .LOAD_CONST, arg := 6 }, { op := .CALL_KW, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 23 }, { op := .CONTAINS_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 24 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_CONST, arg := 9 }, { op := .STORE_FAST, arg := 8 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 64 }, { op := .LOAD_FAST_BORROW, arg := 8 }, { op := .LOAD_CONST, arg := 6 }, { op := .CALL_KW, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .STORE_FAST, arg := 6 }, { op := .STORE_FAST, arg := 5 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w15g_Lib_idlelib_config_key_py_GetKeysFrame_keys_ok_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (k_4 k_6 k_10 arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w15g_Lib_idlelib_config_key_py_GetKeysFrame_keys_ok_code k_4 k_6 k_10) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getAttr ctx (arg0) "list_keys_final" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))
-
-theorem w15g_Lib_idlelib_config_key_py_GetKeysFrame_keys_ok_wp : w15g_Lib_idlelib_config_key_py_GetKeysFrame_keys_ok_spec := by
-  unfold w15g_Lib_idlelib_config_key_py_GetKeysFrame_keys_ok_spec
-  intros
-  bytecode_wp
-
 
 def w15g_Lib_idlelib_configdialog_py_FontPage_var_changed_font_code : Code :=
 {
@@ -1002,7 +949,6 @@ theorem w15g_Lib_idlelib_configdialog_py_FontPage_var_changed_font_wp : w15g_Lib
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15g_Lib_idlelib_configdialog_py_FontPage_on_fontlist_select_code : Code :=
 {
   name := "on_fontlist_select"
@@ -1038,7 +984,6 @@ theorem w15g_Lib_idlelib_configdialog_py_FontPage_on_fontlist_select_wp : w15g_L
   unfold w15g_Lib_idlelib_configdialog_py_FontPage_on_fontlist_select_spec
   intros
   bytecode_wp
-
 
 def w15g_Lib_idlelib_configdialog_py_FontPage_set_samples_code : Code :=
 {
@@ -1153,7 +1098,6 @@ theorem w15g_Lib_idlelib_configdialog_py_FontPage_set_samples_wp : w15g_Lib_idle
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15g_Lib_idlelib_configdialog_py_HighPage_var_changed_custom_name_code : Code :=
 {
   name := "var_changed_custom_name"
@@ -1189,7 +1133,6 @@ theorem w15g_Lib_idlelib_configdialog_py_HighPage_var_changed_custom_name_wp : w
   unfold w15g_Lib_idlelib_configdialog_py_HighPage_var_changed_custom_name_spec
   intros
   bytecode_wp
-
 
 def w15g_Lib_idlelib_configdialog_py_HighPage_var_changed_theme_source_code : Code :=
 {
@@ -1286,7 +1229,6 @@ theorem w15g_Lib_idlelib_configdialog_py_HighPage_var_changed_theme_source_wp : 
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15g_Lib_idlelib_configdialog_py_HighPage_get_new_theme_name_code : Code :=
 {
   name := "get_new_theme_name"
@@ -1353,7 +1295,6 @@ theorem w15g_Lib_idlelib_configdialog_py_HighPage_get_new_theme_name_wp : w15g_L
   unfold w15g_Lib_idlelib_configdialog_py_HighPage_get_new_theme_name_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15g_Lib_idlelib_configdialog_py_HighPage_save_as_new_theme_code : Code :=
 {
@@ -1431,7 +1372,6 @@ theorem w15g_Lib_idlelib_configdialog_py_HighPage_save_as_new_theme_wp : w15g_Li
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15g_Lib_idlelib_configdialog_py_HighPage_set_highlight_target_code (k_2 : Val) (k_3 : Val) : Code :=
 {
   name := "set_highlight_target"
@@ -1468,7 +1408,6 @@ theorem w15g_Lib_idlelib_configdialog_py_HighPage_set_highlight_target_wp : w15g
   intros
   bytecode_wp
 
-
 def w15g_Lib_idlelib_configdialog_py_KeysPage_var_changed_custom_name_code : Code :=
 {
   name := "var_changed_custom_name"
@@ -1504,7 +1443,6 @@ theorem w15g_Lib_idlelib_configdialog_py_KeysPage_var_changed_custom_name_wp : w
   unfold w15g_Lib_idlelib_configdialog_py_KeysPage_var_changed_custom_name_spec
   intros
   bytecode_wp
-
 
 def w15g_Lib_idlelib_configdialog_py_KeysPage_var_changed_keyset_source_code : Code :=
 {
@@ -1601,7 +1539,6 @@ theorem w15g_Lib_idlelib_configdialog_py_KeysPage_var_changed_keyset_source_wp :
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15g_Lib_idlelib_configdialog_py_KeysPage_get_new_keys_name_code : Code :=
 {
   name := "get_new_keys_name"
@@ -1668,7 +1605,6 @@ theorem w15g_Lib_idlelib_configdialog_py_KeysPage_get_new_keys_name_wp : w15g_Li
   unfold w15g_Lib_idlelib_configdialog_py_KeysPage_get_new_keys_name_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15g_Lib_idlelib_configdialog_py_KeysPage_save_as_new_key_set_code : Code :=
 {
@@ -1746,7 +1682,6 @@ theorem w15g_Lib_idlelib_configdialog_py_KeysPage_save_as_new_key_set_wp : w15g_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15g_Lib_idlelib_configdialog_py_KeysPage_on_bindingslist_select_code (k_2 : Val) : Code :=
 {
   name := "on_bindingslist_select"
@@ -1782,7 +1717,6 @@ theorem w15g_Lib_idlelib_configdialog_py_KeysPage_on_bindingslist_select_wp : w1
   unfold w15g_Lib_idlelib_configdialog_py_KeysPage_on_bindingslist_select_spec
   intros
   bytecode_wp
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w15g-Lib-idlelib-config-py-IdleUserConfParser-SetOption"
@@ -1913,14 +1847,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w15g_Lib_idlelib_config_key_py_GetKeysFrame_set_modifiers_for_platform_spec
     thm := some ``w15g_Lib_idlelib_config_key_py_GetKeysFrame_set_modifiers_for_platform_wp },
-  { id := "bytecode-wp-w15g-Lib-idlelib-config-key-py-GetKeysFrame-keys-ok"
-    pyFile := "Lib/idlelib/config_key.py"
-    pyFns := ["GetKeysFrame.keys_ok"]
-    statement := "Certified bytecode WP with E37 blind external spec (13/16 non-trivial mutants killed, 1 paths, sha256=58a1309bfcba6c93)."
-    source := "Lib/idlelib/config_key.py:GetKeysFrame.keys_ok"
-    status := .proven
-    prop := ``w15g_Lib_idlelib_config_key_py_GetKeysFrame_keys_ok_spec
-    thm := some ``w15g_Lib_idlelib_config_key_py_GetKeysFrame_keys_ok_wp },
   { id := "bytecode-wp-w15g-Lib-idlelib-configdialog-py-FontPage-var-changed-font"
     pyFile := "Lib/idlelib/configdialog.py"
     pyFns := ["FontPage.var_changed_font"]

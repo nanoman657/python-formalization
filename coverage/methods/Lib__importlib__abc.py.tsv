@@ -1,16 +1,16 @@
 file	line	endline	name	signature	status	entry	note
-Lib/importlib/abc.py	25	33	_register	_register(abstract_cls, *classes)	todo		
+Lib/importlib/abc.py	25	33	_register	_register(abstract_cls, *classes)	modelled	bytecode-wp-w17ac-Lib-importlib-abc-py--register	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/abc.py	43	46	MetaPathFinder.invalidate_caches	invalidate_caches(self)	todo		
 Lib/importlib/abc.py	48	55	MetaPathFinder.discover	discover(self, parent=None)	todo		changed-in-3.15: new function
 Lib/importlib/abc.py	66	69	PathEntryFinder.invalidate_caches	invalidate_caches(self)	todo		
 Lib/importlib/abc.py	71	78	PathEntryFinder.discover	discover(self, parent=None)	todo		changed-in-3.15: new function
-Lib/importlib/abc.py	96	99	ResourceLoader.get_data	get_data(self, path)	todo		
-Lib/importlib/abc.py	111	117	InspectLoader.is_package	is_package(self, fullname)	todo		
-Lib/importlib/abc.py	119	130	InspectLoader.get_code	get_code(self, fullname)	todo		changed-in-3.15:
-Lib/importlib/abc.py	133	139	InspectLoader.get_source	get_source(self, fullname)	todo		
-Lib/importlib/abc.py	142	147	InspectLoader.source_to_code	source_to_code(data, path='<string>', fullname=None)	todo		changed-in-3.15:
-Lib/importlib/abc.py	164	170	ExecutionLoader.get_filename	get_filename(self, fullname)	todo		
-Lib/importlib/abc.py	172	185	ExecutionLoader.get_code	get_code(self, fullname)	todo		changed-in-3.15:
-Lib/importlib/abc.py	220	228	SourceLoader.path_mtime	path_mtime(self, path)	todo		
-Lib/importlib/abc.py	230	239	SourceLoader.path_stats	path_stats(self, path)	todo		
+Lib/importlib/abc.py	96	99	ResourceLoader.get_data	get_data(self, path)	modelled	bytecode-wp-w11i-Lib-importlib-abc-py-ResourceLoader-get-data	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/abc.py	111	117	InspectLoader.is_package	is_package(self, fullname)	modelled	bytecode-wp-w11i-Lib-importlib-abc-py-InspectLoader-is-package	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/abc.py	119	130	InspectLoader.get_code	get_code(self, fullname)	modelled	bytecode-wp-w11i-Lib-importlib-abc-py-InspectLoader-get-code	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/abc.py	133	139	InspectLoader.get_source	get_source(self, fullname)	modelled	bytecode-wp-w11i-Lib-importlib-abc-py-InspectLoader-get-source	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/abc.py	142	147	InspectLoader.source_to_code	source_to_code(data, path='<string>', fullname=None)	modelled	bytecode-wp-w11i-Lib-importlib-abc-py-InspectLoader-source-to-code	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/abc.py	164	170	ExecutionLoader.get_filename	get_filename(self, fullname)	modelled	bytecode-wp-w11i-Lib-importlib-abc-py-ExecutionLoader-get-filename	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/abc.py	172	185	ExecutionLoader.get_code	get_code(self, fullname)	modelled	bytecode-wp-w11i-Lib-importlib-abc-py-ExecutionLoader-get-code	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/abc.py	220	228	SourceLoader.path_mtime	path_mtime(self, path)	modelled	bytecode-wp-w17ac-Lib-importlib-abc-py-SourceLoader-path-mtime	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/abc.py	230	239	SourceLoader.path_stats	path_stats(self, path)	modelled	bytecode-wp-w17ac-Lib-importlib-abc-py-SourceLoader-path-stats	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/abc.py	241	249	SourceLoader.set_data	set_data(self, path, data)	todo		

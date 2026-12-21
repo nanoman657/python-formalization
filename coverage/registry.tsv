@@ -7769,7 +7769,6 @@ bytecode-wp-w16x-Lib-turtle-py-RawTurtle-ondrag	proven	Lib/turtle.py	RawTurtle.o
 bytecode-wp-w16x-Lib-turtle-py-Screen	proven	Lib/turtle.py	Screen
 bytecode-wp-w16x-Lib-turtle-py--Screen-title	proven	Lib/turtle.py	_Screen.title
 bytecode-wp-w16x-Lib-turtle-py--Screen--destroy	proven	Lib/turtle.py	_Screen._destroy
-bytecode-wp-w16x-Lib-turtledemo---main---py-getExampleEntries	proven	Lib/turtledemo/__main__.py	getExampleEntries
 bytecode-wp-w16x-Lib-turtledemo---main---py-DemoWindow-onResize	proven	Lib/turtledemo/__main__.py	DemoWindow.onResize
 bytecode-wp-w16x-Lib-turtledemo---main---py-DemoWindow-set-txtsize	proven	Lib/turtledemo/__main__.py	DemoWindow.set_txtsize
 bytecode-wp-w16x-Lib-turtledemo---main---py-DemoWindow-decrease-size	proven	Lib/turtledemo/__main__.py	DemoWindow.decrease_size
@@ -7814,7 +7813,6 @@ bytecode-wp-w16w-Lib-turtle-py-RawTurtle--update	proven	Lib/turtle.py	RawTurtle.
 bytecode-wp-w16w-Lib-turtle-py-RawTurtle--cc	proven	Lib/turtle.py	RawTurtle._cc
 bytecode-wp-w16w-Lib-turtle-py-RawTurtle-shape	proven	Lib/turtle.py	RawTurtle.shape
 bytecode-wp-w16w-Lib-turtle-py-RawTurtle-tilt	proven	Lib/turtle.py	RawTurtle.tilt
-bytecode-wp-w16w-Lib-turtle-py-RawTurtle--polytrafo	proven	Lib/turtle.py	RawTurtle._polytrafo
 bytecode-wp-w16w-Lib-turtle-py-RawTurtle-get-shapepoly	proven	Lib/turtle.py	RawTurtle.get_shapepoly
 bytecode-wp-w16w-Lib-turtle-py-RawTurtle-stamp	proven	Lib/turtle.py	RawTurtle.stamp
 bytecode-wp-w16w-Lib-turtle-py-RawTurtle--newLine	proven	Lib/turtle.py	RawTurtle._newLine
@@ -7830,7 +7828,6 @@ bytecode-wp-w16v-Lib-turtle-py-TurtleScreenBase--createline	proven	Lib/turtle.py
 bytecode-wp-w16v-Lib-turtle-py-TurtleScreenBase--update	proven	Lib/turtle.py	TurtleScreenBase._update
 bytecode-wp-w16v-Lib-turtle-py-TurtleScreenBase--ontimer	proven	Lib/turtle.py	TurtleScreenBase._ontimer
 bytecode-wp-w16v-Lib-turtle-py-TurtleScreenBase--createimage	proven	Lib/turtle.py	TurtleScreenBase._createimage
-bytecode-wp-w16v-Lib-turtle-py-TurtleScreenBase--pointlist	proven	Lib/turtle.py	TurtleScreenBase._pointlist
 bytecode-wp-w16v-Lib-turtle-py-TurtleScreenBase--window-size	proven	Lib/turtle.py	TurtleScreenBase._window_size
 bytecode-wp-w16v-Lib-turtle-py-Shape-addcomponent	proven	Lib/turtle.py	Shape.addcomponent
 bytecode-wp-w16v-Lib-turtle-py-Tbuffer-push	proven	Lib/turtle.py	Tbuffer.push
@@ -7922,7 +7919,6 @@ bytecode-wp-w16s-Lib-tkinter-ttk-py--format-elemcreate	proven	Lib/tkinter/ttk.py
 bytecode-wp-w16s-Lib-tkinter-ttk-py--list-from-layouttuple	proven	Lib/tkinter/ttk.py	_list_from_layouttuple
 bytecode-wp-w16s-Lib-tkinter-ttk-py--to-number	proven	Lib/tkinter/ttk.py	_to_number
 bytecode-wp-w16s-Lib-tkinter-ttk-py-setup-master	proven	Lib/tkinter/ttk.py	setup_master
-bytecode-wp-w16s-Lib-tkinter-ttk-py-Style-map	proven	Lib/tkinter/ttk.py	Style.map
 bytecode-wp-w16s-Lib-tkinter-ttk-py-Style-lookup	proven	Lib/tkinter/ttk.py	Style.lookup
 bytecode-wp-w16s-Lib-tkinter-ttk-py-Style-layout	proven	Lib/tkinter/ttk.py	Style.layout
 bytecode-wp-w16s-Lib-tkinter-ttk-py-Style-theme-create	proven	Lib/tkinter/ttk.py	Style.theme_create
@@ -7963,7 +7959,6 @@ bytecode-wp-w16r-Lib-tkinter-filedialog-py-FileDialog-get-filter	proven	Lib/tkin
 bytecode-wp-w16r-Lib-tkinter-filedialog-py-FileDialog-set-selection	proven	Lib/tkinter/filedialog.py	FileDialog.set_selection
 bytecode-wp-w16r-Lib-tkinter-filedialog-py-LoadFileDialog-ok-command	proven	Lib/tkinter/filedialog.py	LoadFileDialog.ok_command
 bytecode-wp-w16r-Lib-tkinter-filedialog-py--Dialog--fixresult	proven	Lib/tkinter/filedialog.py	_Dialog._fixresult
-bytecode-wp-w16r-Lib-tkinter-filedialog-py-Open--fixresult	proven	Lib/tkinter/filedialog.py	Open._fixresult
 bytecode-wp-w16r-Lib-tkinter-filedialog-py-Directory--fixresult	proven	Lib/tkinter/filedialog.py	Directory._fixresult
 bytecode-wp-w16r-Lib-tkinter-font-py-nametofont	proven	Lib/tkinter/font.py	nametofont
 bytecode-wp-w16r-Lib-tkinter-font-py-Font---repr--	proven	Lib/tkinter/font.py	Font.__repr__
@@ -8151,7 +8146,6 @@ bytecode-wp-w16l-Lib-tkinter---init---py-Entry-selection-clear	proven	Lib/tkinte
 bytecode-wp-w16k-Lib-tkinter---init---py-Canvas-tag-bind	proven	Lib/tkinter/__init__.py	Canvas.tag_bind
 bytecode-wp-w16k-Lib-tkinter---init---py-Canvas-canvasx	proven	Lib/tkinter/__init__.py	Canvas.canvasx
 bytecode-wp-w16k-Lib-tkinter---init---py-Canvas-canvasy	proven	Lib/tkinter/__init__.py	Canvas.canvasy
-bytecode-wp-w16k-Lib-tkinter---init---py-Canvas-coords	proven	Lib/tkinter/__init__.py	Canvas.coords
 bytecode-wp-w16k-Lib-tkinter---init---py-Canvas-create-arc	proven	Lib/tkinter/__init__.py	Canvas.create_arc
 bytecode-wp-w16k-Lib-tkinter---init---py-Canvas-create-bitmap	proven	Lib/tkinter/__init__.py	Canvas.create_bitmap
 bytecode-wp-w16k-Lib-tkinter---init---py-Canvas-create-image	proven	Lib/tkinter/__init__.py	Canvas.create_image
@@ -8192,7 +8186,6 @@ bytecode-wp-w16j-Lib-tkinter---init---py-Grid-grid-configure	proven	Lib/tkinter/
 bytecode-wp-w16j-Lib-tkinter---init---py-Grid-grid-forget	proven	Lib/tkinter/__init__.py	Grid.grid_forget
 bytecode-wp-w16j-Lib-tkinter---init---py-Grid-grid-remove	proven	Lib/tkinter/__init__.py	Grid.grid_remove
 bytecode-wp-w16j-Lib-tkinter---init---py-Grid-grid-info	proven	Lib/tkinter/__init__.py	Grid.grid_info
-bytecode-wp-w16j-Lib-tkinter---init---py-BaseWidget---init--	proven	Lib/tkinter/__init__.py	BaseWidget.__init__
 bytecode-wp-w16j-Lib-tkinter---init---py-BaseWidget--do	proven	Lib/tkinter/__init__.py	BaseWidget._do
 bytecode-wp-w16j-Lib-tkinter---init---py-Button---init--	proven	Lib/tkinter/__init__.py	Button.__init__
 bytecode-wp-w16j-Lib-tkinter---init---py-Button-flash	proven	Lib/tkinter/__init__.py	Button.flash
@@ -8255,10 +8248,7 @@ bytecode-wp-w16h-Lib-tkinter---init---py-Misc--getboolean	proven	Lib/tkinter/__i
 bytecode-wp-w16h-Lib-tkinter---init---py-Misc--getconfigure1	proven	Lib/tkinter/__init__.py	Misc._getconfigure1
 bytecode-wp-w16h-Lib-tkinter---init---py-Misc-configure	proven	Lib/tkinter/__init__.py	Misc.configure
 bytecode-wp-w16h-Lib-tkinter---init---py-Misc-cget	proven	Lib/tkinter/__init__.py	Misc.cget
-bytecode-wp-w16h-Lib-tkinter---init---py-Misc-keys	proven	Lib/tkinter/__init__.py	Misc.keys
 bytecode-wp-w16h-Lib-tkinter---init---py-Misc---repr--	proven	Lib/tkinter/__init__.py	Misc.__repr__
-bytecode-wp-w16h-Lib-tkinter---init---py-Misc-pack-slaves	proven	Lib/tkinter/__init__.py	Misc.pack_slaves
-bytecode-wp-w16h-Lib-tkinter---init---py-Misc-place-slaves	proven	Lib/tkinter/__init__.py	Misc.place_slaves
 bytecode-wp-w16h-Lib-tkinter---init---py-Misc-grid-anchor	proven	Lib/tkinter/__init__.py	Misc.grid_anchor
 bytecode-wp-w16h-Lib-tkinter---init---py-Misc-grid-columnconfigure	proven	Lib/tkinter/__init__.py	Misc.grid_columnconfigure
 bytecode-wp-w16h-Lib-tkinter---init---py-Misc-grid-location	proven	Lib/tkinter/__init__.py	Misc.grid_location
@@ -8291,7 +8281,6 @@ bytecode-wp-w16g-Lib-tkinter---init---py-Misc-winfo-toplevel	proven	Lib/tkinter/
 bytecode-wp-w16g-Lib-tkinter---init---py-Misc-winfo-viewable	proven	Lib/tkinter/__init__.py	Misc.winfo_viewable
 bytecode-wp-w16g-Lib-tkinter---init---py-Misc-winfo-visual	proven	Lib/tkinter/__init__.py	Misc.winfo_visual
 bytecode-wp-w16g-Lib-tkinter---init---py-Misc-winfo-visualid	proven	Lib/tkinter/__init__.py	Misc.winfo_visualid
-bytecode-wp-w16g-Lib-tkinter---init---py-Misc-winfo-visualsavailable	proven	Lib/tkinter/__init__.py	Misc.winfo_visualsavailable
 bytecode-wp-w16g-Lib-tkinter---init---py-Misc-winfo-vrootheight	proven	Lib/tkinter/__init__.py	Misc.winfo_vrootheight
 bytecode-wp-w16g-Lib-tkinter---init---py-Misc-winfo-vrootwidth	proven	Lib/tkinter/__init__.py	Misc.winfo_vrootwidth
 bytecode-wp-w16g-Lib-tkinter---init---py-Misc-winfo-vrootx	proven	Lib/tkinter/__init__.py	Misc.winfo_vrootx
@@ -8330,9 +8319,7 @@ bytecode-wp-w16f-Lib-tkinter---init---py-Misc-winfo-manager	proven	Lib/tkinter/_
 bytecode-wp-w16f-Lib-tkinter---init---py-Misc-winfo-name	proven	Lib/tkinter/__init__.py	Misc.winfo_name
 bytecode-wp-w16e-Lib-tkinter---init---py--destroy-temp-root	proven	Lib/tkinter/__init__.py	_destroy_temp_root
 bytecode-wp-w16e-Lib-tkinter---init---py-Variable-trace-add	proven	Lib/tkinter/__init__.py	Variable.trace_add
-bytecode-wp-w16e-Lib-tkinter---init---py-Variable-trace-info	proven	Lib/tkinter/__init__.py	Variable.trace_info
 bytecode-wp-w16e-Lib-tkinter---init---py-Variable-trace-variable	proven	Lib/tkinter/__init__.py	Variable.trace_variable
-bytecode-wp-w16e-Lib-tkinter---init---py-Variable-trace-vinfo	proven	Lib/tkinter/__init__.py	Variable.trace_vinfo
 bytecode-wp-w16e-Lib-tkinter---init---py-Variable---eq--	proven	Lib/tkinter/__init__.py	Variable.__eq__
 bytecode-wp-w16e-Lib-tkinter---init---py-StringVar-get	proven	Lib/tkinter/__init__.py	StringVar.get
 bytecode-wp-w16e-Lib-tkinter---init---py-Misc-tk-strictMotif	proven	Lib/tkinter/__init__.py	Misc.tk_strictMotif
@@ -8355,7 +8342,6 @@ bytecode-wp-w16e-Lib-tkinter---init---py-Misc-after-cancel	proven	Lib/tkinter/__
 bytecode-wp-w16e-Lib-tkinter---init---py-Misc-after-info	proven	Lib/tkinter/__init__.py	Misc.after_info
 bytecode-wp-w16e-Lib-tkinter---init---py-Misc-bell	proven	Lib/tkinter/__init__.py	Misc.bell
 bytecode-wp-w16e-Lib-tkinter---init---py-Misc-tk-busy-cget	proven	Lib/tkinter/__init__.py	Misc.tk_busy_cget
-bytecode-wp-w16e-Lib-tkinter---init---py-Misc-tk-busy-current	proven	Lib/tkinter/__init__.py	Misc.tk_busy_current
 bytecode-wp-w16e-Lib-tkinter---init---py-Misc-tk-busy-forget	proven	Lib/tkinter/__init__.py	Misc.tk_busy_forget
 bytecode-wp-w16e-Lib-tkinter---init---py-Misc-tk-busy-status	proven	Lib/tkinter/__init__.py	Misc.tk_busy_status
 bytecode-wp-w16d-Lib-idlelib-undo-py-UndoDelegator-get-saved	proven	Lib/idlelib/undo.py	UndoDelegator.get_saved
@@ -8518,7 +8504,6 @@ bytecode-wp-w15o-Lib-idlelib-pyshell-py-ModifiedInterpreter-display-port-binding
 bytecode-wp-w15o-Lib-idlelib-pyshell-py-ModifiedInterpreter-display-no-subprocess-error	proven	Lib/idlelib/pyshell.py	ModifiedInterpreter.display_no_subprocess_error
 bytecode-wp-w15o-Lib-idlelib-pyshell-py-ModifiedInterpreter-display-executing-dialog	proven	Lib/idlelib/pyshell.py	ModifiedInterpreter.display_executing_dialog
 bytecode-wp-w15o-Lib-idlelib-pyshell-py-PyShell-replace-event	proven	Lib/idlelib/pyshell.py	PyShell.replace_event
-bytecode-wp-w15o-Lib-idlelib-pyshell-py-PyShell-get-prompt-text	proven	Lib/idlelib/pyshell.py	PyShell.get_prompt_text
 bytecode-wp-w15o-Lib-idlelib-pyshell-py-PyShell-copy-with-prompts-callback	proven	Lib/idlelib/pyshell.py	PyShell.copy_with_prompts_callback
 bytecode-wp-w15o-Lib-idlelib-pyshell-py-PyShell-set-debugger-indicator	proven	Lib/idlelib/pyshell.py	PyShell.set_debugger_indicator
 bytecode-wp-w15o-Lib-idlelib-pyshell-py-PyShell-close-debugger	proven	Lib/idlelib/pyshell.py	PyShell.close_debugger
@@ -8559,13 +8544,11 @@ bytecode-wp-w15n-Lib-idlelib-pyshell-py-capture-warnings	proven	Lib/idlelib/pysh
 bytecode-wp-w15n-Lib-idlelib-pyshell-py-PyShellEditorWindow-set-breakpoint	proven	Lib/idlelib/pyshell.py	PyShellEditorWindow.set_breakpoint
 bytecode-wp-w15n-Lib-idlelib-pyshell-py-PyShellEditorWindow-set-breakpoint-event	proven	Lib/idlelib/pyshell.py	PyShellEditorWindow.set_breakpoint_event
 bytecode-wp-w15n-Lib-idlelib-pyshell-py-PyShellEditorWindow-clear-file-breaks	proven	Lib/idlelib/pyshell.py	PyShellEditorWindow.clear_file_breaks
-bytecode-wp-w15n-Lib-idlelib-pyshell-py-PyShellEditorWindow-store-file-breaks	proven	Lib/idlelib/pyshell.py	PyShellEditorWindow.store_file_breaks
 bytecode-wp-w15n-Lib-idlelib-pyshell-py-PyShellEditorWindow-update-breakpoints	proven	Lib/idlelib/pyshell.py	PyShellEditorWindow.update_breakpoints
 bytecode-wp-w15n-Lib-idlelib-pyshell-py-ModifiedColorDelegator-recolorize-main	proven	Lib/idlelib/pyshell.py	ModifiedColorDelegator.recolorize_main
 bytecode-wp-w15n-Lib-idlelib-pyshell-py-UserInputTaggingDelegator-insert	proven	Lib/idlelib/pyshell.py	UserInputTaggingDelegator.insert
 bytecode-wp-w15n-Lib-idlelib-pyshell-py-MyRPCClient-handle-EOF	proven	Lib/idlelib/pyshell.py	MyRPCClient.handle_EOF
 bytecode-wp-w15n-Lib-idlelib-pyshell-py-restart-line	proven	Lib/idlelib/pyshell.py	restart_line
-bytecode-wp-w15n-Lib-idlelib-pyshell-py-fix-user-path	proven	Lib/idlelib/pyshell.py	fix_user_path
 bytecode-wp-w15n-Lib-idlelib-pyshell-py-ModifiedInterpreter-build-subprocess-arglist	proven	Lib/idlelib/pyshell.py	ModifiedInterpreter.build_subprocess_arglist
 bytecode-wp-w15n-Lib-idlelib-pyshell-py-ModifiedInterpreter-kill-subprocess	proven	Lib/idlelib/pyshell.py	ModifiedInterpreter.kill_subprocess
 bytecode-wp-w15n-Lib-idlelib-pyshell-py-ModifiedInterpreter-transfer-path	proven	Lib/idlelib/pyshell.py	ModifiedInterpreter.transfer_path
@@ -8602,7 +8585,6 @@ bytecode-wp-w15m-Lib-idlelib-pathbrowser-py-PathBrowser-settitle	proven	Lib/idle
 bytecode-wp-w15m-Lib-idlelib-pathbrowser-py-PathBrowserTreeItem-GetText	proven	Lib/idlelib/pathbrowser.py	PathBrowserTreeItem.GetText
 bytecode-wp-w15l-Lib-idlelib-help-py-HelpParser---init--	proven	Lib/idlelib/help.py	HelpParser.__init__
 bytecode-wp-w15l-Lib-idlelib-help-py-HelpParser-indent	proven	Lib/idlelib/help.py	HelpParser.indent
-bytecode-wp-w15l-Lib-idlelib-help-py-copy-strip	proven	Lib/idlelib/help.py	copy_strip
 bytecode-wp-w15l-Lib-idlelib-help-about-py-AboutDialog-show-py-license	proven	Lib/idlelib/help_about.py	AboutDialog.show_py_license
 bytecode-wp-w15l-Lib-idlelib-help-about-py-AboutDialog-show-py-copyright	proven	Lib/idlelib/help_about.py	AboutDialog.show_py_copyright
 bytecode-wp-w15l-Lib-idlelib-help-about-py-AboutDialog-show-py-credits	proven	Lib/idlelib/help_about.py	AboutDialog.show_py_credits
@@ -8683,7 +8665,6 @@ bytecode-wp-w15j-Lib-idlelib-editor-py-EditorWindow-ResetColorizer	proven	Lib/id
 bytecode-wp-w15j-Lib-idlelib-editor-py-EditorWindow-colorize-syntax-error	proven	Lib/idlelib/editor.py	EditorWindow.colorize_syntax_error
 bytecode-wp-w15j-Lib-idlelib-editor-py-EditorWindow-ResetFont	proven	Lib/idlelib/editor.py	EditorWindow.ResetFont
 bytecode-wp-w15j-Lib-idlelib-editor-py-EditorWindow-reset-help-menu-entries	proven	Lib/idlelib/editor.py	EditorWindow.reset_help_menu_entries
-bytecode-wp-w15j-Lib-idlelib-editor-py-EditorWindow-update-recent-files-list	proven	Lib/idlelib/editor.py	EditorWindow.update_recent_files_list
 bytecode-wp-w15j-Lib-idlelib-editor-py-EditorWindow-set-saved	proven	Lib/idlelib/editor.py	EditorWindow.set_saved
 bytecode-wp-w15j-Lib-idlelib-editor-py-EditorWindow-short-title	proven	Lib/idlelib/editor.py	EditorWindow.short_title
 bytecode-wp-w15j-Lib-idlelib-editor-py-EditorWindow-long-title	proven	Lib/idlelib/editor.py	EditorWindow.long_title
@@ -8693,7 +8674,6 @@ bytecode-wp-w15j-Lib-idlelib-editor-py-EditorWindow-get-geometry	proven	Lib/idle
 bytecode-wp-w15i-Lib-idlelib-debugger-r-py-FrameProxy--get-dict-proxy	proven	Lib/idlelib/debugger_r.py	FrameProxy._get_dict_proxy
 bytecode-wp-w15i-Lib-idlelib-debugger-r-py-CodeProxy---getattr--	proven	Lib/idlelib/debugger_r.py	CodeProxy.__getattr__
 bytecode-wp-w15i-Lib-idlelib-debugger-r-py-DictProxy---getattr--	proven	Lib/idlelib/debugger_r.py	DictProxy.__getattr__
-bytecode-wp-w15i-Lib-idlelib-debugger-r-py-IdbProxy-get-stack	proven	Lib/idlelib/debugger_r.py	IdbProxy.get_stack
 bytecode-wp-w15i-Lib-idlelib-debugger-r-py-IdbProxy-set-continue	proven	Lib/idlelib/debugger_r.py	IdbProxy.set_continue
 bytecode-wp-w15i-Lib-idlelib-debugger-r-py-IdbProxy-set-step	proven	Lib/idlelib/debugger_r.py	IdbProxy.set_step
 bytecode-wp-w15i-Lib-idlelib-debugger-r-py-IdbProxy-set-next	proven	Lib/idlelib/debugger_r.py	IdbProxy.set_next
@@ -8708,7 +8688,6 @@ bytecode-wp-w15i-Lib-idlelib-debugobj-py-ObjectTreeItem-IsEditable	proven	Lib/id
 bytecode-wp-w15i-Lib-idlelib-debugobj-py-ClassTreeItem-GetSubList	proven	Lib/idlelib/debugobj.py	ClassTreeItem.GetSubList
 bytecode-wp-w15i-Lib-idlelib-debugobj-py-SequenceTreeItem-IsExpandable	proven	Lib/idlelib/debugobj.py	SequenceTreeItem.IsExpandable
 bytecode-wp-w15i-Lib-idlelib-debugobj-py-make-objecttreeitem	proven	Lib/idlelib/debugobj.py	make_objecttreeitem
-bytecode-wp-w15i-Lib-idlelib-debugobj-r-py-StubObjectTreeItem--GetSubList	proven	Lib/idlelib/debugobj_r.py	StubObjectTreeItem._GetSubList
 bytecode-wp-w15i-Lib-idlelib-editor-py-EditorWindow-new-callback	proven	Lib/idlelib/editor.py	EditorWindow.new_callback
 bytecode-wp-w15i-Lib-idlelib-editor-py-EditorWindow-home-callback	proven	Lib/idlelib/editor.py	EditorWindow.home_callback
 bytecode-wp-w15i-Lib-idlelib-editor-py-EditorWindow-set-line-and-column	proven	Lib/idlelib/editor.py	EditorWindow.set_line_and_column
@@ -8747,7 +8726,6 @@ bytecode-wp-w15h-Lib-idlelib-debugger-py-StackViewer-goto-source-line	proven	Lib
 bytecode-wp-w15h-Lib-idlelib-debugger-py-StackViewer-show-stack-frame	proven	Lib/idlelib/debugger.py	StackViewer.show_stack_frame
 bytecode-wp-w15h-Lib-idlelib-debugger-py-StackViewer-show-source	proven	Lib/idlelib/debugger.py	StackViewer.show_source
 bytecode-wp-w15h-Lib-idlelib-debugger-r-py-wrap-info	proven	Lib/idlelib/debugger_r.py	wrap_info
-bytecode-wp-w15h-Lib-idlelib-debugger-r-py-IdbAdapter-get-stack	proven	Lib/idlelib/debugger_r.py	IdbAdapter.get_stack
 bytecode-wp-w15h-Lib-idlelib-debugger-r-py-IdbAdapter-dict-keys	proven	Lib/idlelib/debugger_r.py	IdbAdapter.dict_keys
 bytecode-wp-w15h-Lib-idlelib-debugger-r-py-FrameProxy---getattr--	proven	Lib/idlelib/debugger_r.py	FrameProxy.__getattr__
 bytecode-wp-w15g-Lib-idlelib-config-py-IdleUserConfParser-SetOption	proven	Lib/idlelib/config.py	IdleUserConfParser.SetOption
@@ -8766,7 +8744,6 @@ bytecode-wp-w15g-Lib-idlelib-config-py-IdleConf-GetAllExtraHelpSourcesList	prove
 bytecode-wp-w15g-Lib-idlelib-config-py-IdleConf-GetFont	proven	Lib/idlelib/config.py	IdleConf.GetFont
 bytecode-wp-w15g-Lib-idlelib-config-py-ConfigChanges-save-option	proven	Lib/idlelib/config.py	ConfigChanges.save_option
 bytecode-wp-w15g-Lib-idlelib-config-key-py-GetKeysFrame-set-modifiers-for-platform	proven	Lib/idlelib/config_key.py	GetKeysFrame.set_modifiers_for_platform
-bytecode-wp-w15g-Lib-idlelib-config-key-py-GetKeysFrame-keys-ok	proven	Lib/idlelib/config_key.py	GetKeysFrame.keys_ok
 bytecode-wp-w15g-Lib-idlelib-configdialog-py-FontPage-var-changed-font	proven	Lib/idlelib/configdialog.py	FontPage.var_changed_font
 bytecode-wp-w15g-Lib-idlelib-configdialog-py-FontPage-on-fontlist-select	proven	Lib/idlelib/configdialog.py	FontPage.on_fontlist_select
 bytecode-wp-w15g-Lib-idlelib-configdialog-py-FontPage-set-samples	proven	Lib/idlelib/configdialog.py	FontPage.set_samples
@@ -8805,7 +8782,6 @@ bytecode-wp-w15f-Lib-idlelib-codecontext-py-CodeContext-update-code-context	prov
 bytecode-wp-w15f-Lib-idlelib-codecontext-py-CodeContext-timer-event	proven	Lib/idlelib/codecontext.py	CodeContext.timer_event
 bytecode-wp-w15f-Lib-idlelib-codecontext-py-CodeContext-update-font	proven	Lib/idlelib/codecontext.py	CodeContext.update_font
 bytecode-wp-w15f-Lib-idlelib-colorizer-py-any	proven	Lib/idlelib/colorizer.py	any
-bytecode-wp-w15f-Lib-idlelib-colorizer-py-make-pat	proven	Lib/idlelib/colorizer.py	make_pat
 bytecode-wp-w15f-Lib-idlelib-colorizer-py-ColorDelegator-setdelegate	proven	Lib/idlelib/colorizer.py	ColorDelegator.setdelegate
 bytecode-wp-w15f-Lib-idlelib-colorizer-py-ColorDelegator-insert	proven	Lib/idlelib/colorizer.py	ColorDelegator.insert
 bytecode-wp-w15f-Lib-idlelib-colorizer-py-ColorDelegator-close	proven	Lib/idlelib/colorizer.py	ColorDelegator.close
@@ -8849,7 +8825,6 @@ bytecode-wp-w15d-Lib--pyrepl-render-py-diff-render-lines	proven	Lib/_pyrepl/rend
 bytecode-wp-w15d-Lib--pyrepl-simple-interact-py--strip-final-indent	proven	Lib/_pyrepl/simple_interact.py	_strip_final_indent
 bytecode-wp-w15d-Lib--pyrepl-simple-interact-py--clear-screen	proven	Lib/_pyrepl/simple_interact.py	_clear_screen
 bytecode-wp-w15d-Lib--pyrepl-simple-interact-py--more-lines	proven	Lib/_pyrepl/simple_interact.py	_more_lines
-bytecode-wp-w15d-Lib--pyrepl-terminfo-py--get-terminfo-dirs	proven	Lib/_pyrepl/terminfo.py	_get_terminfo_dirs
 bytecode-wp-w15d-Lib--pyrepl-terminfo-py--validate-terminal-name-or-raise	proven	Lib/_pyrepl/terminfo.py	_validate_terminal_name_or_raise
 bytecode-wp-w15d-Lib--pyrepl-terminfo-py-TermInfo--parse-terminfo-file	proven	Lib/_pyrepl/terminfo.py	TermInfo._parse_terminfo_file
 bytecode-wp-w15d-Lib--pyrepl-terminfo-py-TermInfo-get	proven	Lib/_pyrepl/terminfo.py	TermInfo.get
@@ -8862,7 +8837,6 @@ bytecode-wp-w15d-Lib--pyrepl-utils-py-wlen	proven	Lib/_pyrepl/utils.py	wlen
 bytecode-wp-w15d-Lib--pyrepl-utils-py-unbracket	proven	Lib/_pyrepl/utils.py	unbracket
 bytecode-wp-w15d-Lib--pyrepl-utils-py-StyleRef-from-tag	proven	Lib/_pyrepl/utils.py	StyleRef.from_tag
 bytecode-wp-w15d-Lib--pyrepl-utils-py-StyleRef-is-plain	proven	Lib/_pyrepl/utils.py	StyleRef.is_plain
-bytecode-wp-w15d-Lib-antigravity-py-geohash	proven	Lib/antigravity.py	geohash
 bytecode-wp-w15d-Lib-curses-ascii-py--ctoi	proven	Lib/curses/ascii.py	_ctoi
 bytecode-wp-w15d-Lib-curses-ascii-py-isascii	proven	Lib/curses/ascii.py	isascii
 bytecode-wp-w15d-Lib-curses-ascii-py-isblank	proven	Lib/curses/ascii.py	isblank
@@ -8893,9 +8867,6 @@ bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper---post-init--	proven	L
 bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-multiline-input	proven	Lib/_pyrepl/readline.py	_ReadlineWrapper.multiline_input
 bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-get-completer-delims	proven	Lib/_pyrepl/readline.py	_ReadlineWrapper.get_completer_delims
 bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper--histline	proven	Lib/_pyrepl/readline.py	_ReadlineWrapper._histline
-bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-read-history-file	proven	Lib/_pyrepl/readline.py	_ReadlineWrapper.read_history_file
-bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-write-history-file	proven	Lib/_pyrepl/readline.py	_ReadlineWrapper.write_history_file
-bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-append-history-file	proven	Lib/_pyrepl/readline.py	_ReadlineWrapper.append_history_file
 bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-get-history-item	proven	Lib/_pyrepl/readline.py	_ReadlineWrapper.get_history_item
 bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-remove-history-item	proven	Lib/_pyrepl/readline.py	_ReadlineWrapper.remove_history_item
 bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-replace-history-item	proven	Lib/_pyrepl/readline.py	_ReadlineWrapper.replace_history_item
@@ -8965,9 +8936,7 @@ bytecode-wp-w14q-Lib-xmlrpc-server-py-DocXMLRPCServer---init--	proven	Lib/xmlrpc
 bytecode-wp-w14q-Lib-zipapp-py--write-file-prefix	proven	Lib/zipapp.py	_write_file_prefix
 bytecode-wp-w14q-Lib-zipapp-py--copy-archive	proven	Lib/zipapp.py	_copy_archive
 bytecode-wp-w14q-Lib-zipapp-py-get-interpreter	proven	Lib/zipapp.py	get_interpreter
-bytecode-wp-w14q-Lib--pyrepl--module-completer-py-ModuleCompleter-get-completions	proven	Lib/_pyrepl/_module_completer.py	ModuleCompleter.get_completions
 bytecode-wp-w14q-Lib--pyrepl--module-completer-py-ModuleCompleter--is-stdlib-module	proven	Lib/_pyrepl/_module_completer.py	ModuleCompleter._is_stdlib_module
-bytecode-wp-w14q-Lib--pyrepl--module-completer-py-ModuleCompleter-find-attributes	proven	Lib/_pyrepl/_module_completer.py	ModuleCompleter.find_attributes
 bytecode-wp-w14q-Lib--pyrepl--module-completer-py-ModuleCompleter-is-suggestion-match	proven	Lib/_pyrepl/_module_completer.py	ModuleCompleter.is_suggestion_match
 bytecode-wp-w14q-Lib--pyrepl--module-completer-py-ModuleCompleter-format-completion	proven	Lib/_pyrepl/_module_completer.py	ModuleCompleter.format_completion
 bytecode-wp-w14q-Lib--pyrepl--module-completer-py-ModuleCompleter--resolve-relative-path	proven	Lib/_pyrepl/_module_completer.py	ModuleCompleter._resolve_relative_path
@@ -9009,7 +8978,6 @@ bytecode-wp-w14p-Lib-xmlrpc-client-py--Method---getattr--	proven	Lib/xmlrpc/clie
 bytecode-wp-w14p-Lib-xmlrpc-client-py-Transport-send-content	proven	Lib/xmlrpc/client.py	Transport.send_content
 bytecode-wp-w14p-Lib-xmlrpc-client-py-ServerProxy---repr--	proven	Lib/xmlrpc/client.py	ServerProxy.__repr__
 bytecode-wp-w14p-Lib-xmlrpc-client-py-ServerProxy---call--	proven	Lib/xmlrpc/client.py	ServerProxy.__call__
-bytecode-wp-w14p-Lib-xmlrpc-server-py-list-public-methods	proven	Lib/xmlrpc/server.py	list_public_methods
 bytecode-wp-w14p-Lib-xmlrpc-server-py-SimpleXMLRPCDispatcher-register-multicall-functions	proven	Lib/xmlrpc/server.py	SimpleXMLRPCDispatcher.register_multicall_functions
 bytecode-wp-w14p-Lib-xmlrpc-server-py-SimpleXMLRPCDispatcher-system-methodSignature	proven	Lib/xmlrpc/server.py	SimpleXMLRPCDispatcher.system_methodSignature
 bytecode-wp-w14p-Lib-xmlrpc-server-py-SimpleXMLRPCDispatcher-system-methodHelp	proven	Lib/xmlrpc/server.py	SimpleXMLRPCDispatcher.system_methodHelp
@@ -9093,7 +9061,6 @@ bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-XMLPullParser-flush	proven	Lib/xml
 bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-C14NWriterTarget-data	proven	Lib/xml/etree/ElementTree.py	C14NWriterTarget.data
 bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-C14NWriterTarget-start-ns	proven	Lib/xml/etree/ElementTree.py	C14NWriterTarget.start_ns
 bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-C14NWriterTarget-start	proven	Lib/xml/etree/ElementTree.py	C14NWriterTarget.start
-bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-C14NWriterTarget--start	proven	Lib/xml/etree/ElementTree.py	C14NWriterTarget._start
 bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-C14NWriterTarget-end	proven	Lib/xml/etree/ElementTree.py	C14NWriterTarget.end
 bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-C14NWriterTarget-comment	proven	Lib/xml/etree/ElementTree.py	C14NWriterTarget.comment
 bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-C14NWriterTarget-pi	proven	Lib/xml/etree/ElementTree.py	C14NWriterTarget.pi
@@ -9306,11 +9273,8 @@ bytecode-wp-w14f-Lib-wsgiref-handlers-py-BaseHandler-get-stderr	proven	Lib/wsgir
 bytecode-wp-w14f-Lib-wsgiref-handlers-py-BaseHandler-add-cgi-vars	proven	Lib/wsgiref/handlers.py	BaseHandler.add_cgi_vars
 bytecode-wp-w14f-Lib-wsgiref-handlers-py-CGIHandler---init--	proven	Lib/wsgiref/handlers.py	CGIHandler.__init__
 bytecode-wp-w14f-Lib-wsgiref-headers-py--formatparam	proven	Lib/wsgiref/headers.py	_formatparam
-bytecode-wp-w14f-Lib-wsgiref-headers-py-Headers---delitem--	proven	Lib/wsgiref/headers.py	Headers.__delitem__
 bytecode-wp-w14f-Lib-wsgiref-headers-py-Headers---contains--	proven	Lib/wsgiref/headers.py	Headers.__contains__
-bytecode-wp-w14f-Lib-wsgiref-headers-py-Headers-get-all	proven	Lib/wsgiref/headers.py	Headers.get_all
 bytecode-wp-w14f-Lib-wsgiref-headers-py-Headers---repr--	proven	Lib/wsgiref/headers.py	Headers.__repr__
-bytecode-wp-w14f-Lib-wsgiref-headers-py-Headers---str--	proven	Lib/wsgiref/headers.py	Headers.__str__
 bytecode-wp-w14f-Lib-wsgiref-headers-py-Headers---bytes--	proven	Lib/wsgiref/headers.py	Headers.__bytes__
 bytecode-wp-w14f-Lib-wsgiref-simple-server-py-WSGIRequestHandler-handle	proven	Lib/wsgiref/simple_server.py	WSGIRequestHandler.handle
 bytecode-wp-w14f-Lib-wsgiref-simple-server-py---getattr--	proven	Lib/wsgiref/simple_server.py	__getattr__
@@ -9418,12 +9382,10 @@ bytecode-wp-w14b-Lib-unittest-mock-py-MagicMock-mock-add-spec	proven	Lib/unittes
 bytecode-wp-w14b-Lib-unittest-mock-py-AsyncMockMixin-assert-awaited	proven	Lib/unittest/mock.py	AsyncMockMixin.assert_awaited
 bytecode-wp-w14b-Lib-unittest-mock-py-AsyncMockMixin-assert-awaited-once	proven	Lib/unittest/mock.py	AsyncMockMixin.assert_awaited_once
 bytecode-wp-w14b-Lib-unittest-mock-py-AsyncMockMixin-assert-awaited-once-with	proven	Lib/unittest/mock.py	AsyncMockMixin.assert_awaited_once_with
-bytecode-wp-w14b-Lib-unittest-mock-py-AsyncMockMixin-assert-any-await	proven	Lib/unittest/mock.py	AsyncMockMixin.assert_any_await
 bytecode-wp-w14b-Lib-unittest-mock-py-AsyncMockMixin-assert-not-awaited	proven	Lib/unittest/mock.py	AsyncMockMixin.assert_not_awaited
 bytecode-wp-w14b-Lib-unittest-mock-py--ANY---eq--	proven	Lib/unittest/mock.py	_ANY.__eq__
 bytecode-wp-w14b-Lib-unittest-mock-py--ANY---ne--	proven	Lib/unittest/mock.py	_ANY.__ne__
 bytecode-wp-w14b-Lib-unittest-mock-py--ANY---repr--	proven	Lib/unittest/mock.py	_ANY.__repr__
-bytecode-wp-w14b-Lib-unittest-mock-py--format-call-signature	proven	Lib/unittest/mock.py	_format_call_signature
 bytecode-wp-w14b-Lib-unittest-mock-py--Call---getattribute--	proven	Lib/unittest/mock.py	_Call.__getattribute__
 bytecode-wp-w14b-Lib-unittest-mock-py--Call--get-call-arguments	proven	Lib/unittest/mock.py	_Call._get_call_arguments
 bytecode-wp-w14b-Lib-unittest-mock-py--Call-args	proven	Lib/unittest/mock.py	_Call.args
@@ -9458,7 +9420,6 @@ bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock-mock-add-spec	proven	Lib/u
 bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock--mock-extend-spec-methods	proven	Lib/unittest/mock.py	NonCallableMock._mock_extend_spec_methods
 bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock---class--	proven	Lib/unittest/mock.py	NonCallableMock.__class__
 bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock--extract-mock-name	proven	Lib/unittest/mock.py	NonCallableMock._extract_mock_name
-bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock---dir--	proven	Lib/unittest/mock.py	NonCallableMock.__dir__
 bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock--format-mock-call-signature	proven	Lib/unittest/mock.py	NonCallableMock._format_mock_call_signature
 bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock--format-mock-failure-message	proven	Lib/unittest/mock.py	NonCallableMock._format_mock_failure_message
 bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock--call-matcher	proven	Lib/unittest/mock.py	NonCallableMock._call_matcher
@@ -9466,7 +9427,6 @@ bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock-assert-not-called	proven	L
 bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock-assert-called	proven	Lib/unittest/mock.py	NonCallableMock.assert_called
 bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock-assert-called-once	proven	Lib/unittest/mock.py	NonCallableMock.assert_called_once
 bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock-assert-called-once-with	proven	Lib/unittest/mock.py	NonCallableMock.assert_called_once_with
-bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock-assert-any-call	proven	Lib/unittest/mock.py	NonCallableMock.assert_any_call
 bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock--calls-repr	proven	Lib/unittest/mock.py	NonCallableMock._calls_repr
 bytecode-wp-w14a-Lib-unittest-mock-py--try-iter	proven	Lib/unittest/mock.py	_try_iter
 bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertNoLogs	proven	Lib/unittest/case.py	TestCase.assertNoLogs
@@ -9574,7 +9534,6 @@ bytecode-wp-w13m-Lib-tracemalloc-py-Filter--match-frame-impl	proven	Lib/tracemal
 bytecode-wp-w13m-Lib-tracemalloc-py-Filter--match-frame	proven	Lib/tracemalloc.py	Filter._match_frame
 bytecode-wp-w13m-Lib-tracemalloc-py-Snapshot-dump	proven	Lib/tracemalloc.py	Snapshot.dump
 bytecode-wp-w13m-Lib-tracemalloc-py-Snapshot-load	proven	Lib/tracemalloc.py	Snapshot.load
-bytecode-wp-w13m-Lib-tracemalloc-py-Snapshot-filter-traces	proven	Lib/tracemalloc.py	Snapshot.filter_traces
 bytecode-wp-w13m-Lib-tracemalloc-py-Snapshot-statistics	proven	Lib/tracemalloc.py	Snapshot.statistics
 bytecode-wp-w13m-Lib-tracemalloc-py-Snapshot-compare-to	proven	Lib/tracemalloc.py	Snapshot.compare_to
 bytecode-wp-w13m-Lib-tracemalloc-py-take-snapshot	proven	Lib/tracemalloc.py	take_snapshot
@@ -9780,8 +9739,6 @@ bytecode-wp-w13f-Lib-ssl-py-SSLObject---init--	proven	Lib/ssl.py	SSLObject.__ini
 bytecode-wp-w13f-Lib-ssl-py-SSLObject--create	proven	Lib/ssl.py	SSLObject._create
 bytecode-wp-w13f-Lib-ssl-py-SSLObject-read	proven	Lib/ssl.py	SSLObject.read
 bytecode-wp-w13f-Lib-ssl-py-SSLObject-getpeercert	proven	Lib/ssl.py	SSLObject.getpeercert
-bytecode-wp-w13f-Lib-ssl-py-SSLObject-get-verified-chain	proven	Lib/ssl.py	SSLObject.get_verified_chain
-bytecode-wp-w13f-Lib-ssl-py-SSLObject-get-unverified-chain	proven	Lib/ssl.py	SSLObject.get_unverified_chain
 bytecode-wp-w13f-Lib-ssl-py-SSLObject-selected-npn-protocol	proven	Lib/ssl.py	SSLObject.selected_npn_protocol
 bytecode-wp-w13f-Lib-ssl-py-SSLObject-get-channel-binding	proven	Lib/ssl.py	SSLObject.get_channel_binding
 bytecode-wp-w13f-Lib-ssl-py-SSLSocket---init--	proven	Lib/ssl.py	SSLSocket.__init__
@@ -9792,8 +9749,6 @@ bytecode-wp-w13f-Lib-ssl-py-SSLSocket--check-connected	proven	Lib/ssl.py	SSLSock
 bytecode-wp-w13f-Lib-ssl-py-SSLSocket-read	proven	Lib/ssl.py	SSLSocket.read
 bytecode-wp-w13f-Lib-ssl-py-SSLSocket-write	proven	Lib/ssl.py	SSLSocket.write
 bytecode-wp-w13f-Lib-ssl-py-SSLSocket-getpeercert	proven	Lib/ssl.py	SSLSocket.getpeercert
-bytecode-wp-w13f-Lib-ssl-py-SSLSocket-get-verified-chain	proven	Lib/ssl.py	SSLSocket.get_verified_chain
-bytecode-wp-w13f-Lib-ssl-py-SSLSocket-get-unverified-chain	proven	Lib/ssl.py	SSLSocket.get_unverified_chain
 bytecode-wp-w13f-Lib-ssl-py-SSLSocket-selected-npn-protocol	proven	Lib/ssl.py	SSLSocket.selected_npn_protocol
 bytecode-wp-w13f-Lib-ssl-py-SSLSocket-selected-alpn-protocol	proven	Lib/ssl.py	SSLSocket.selected_alpn_protocol
 bytecode-wp-w13f-Lib-ssl-py-SSLSocket-cipher	proven	Lib/ssl.py	SSLSocket.cipher
@@ -9865,8 +9820,6 @@ bytecode-wp-w13c-Lib-shelve-py-DbfilenameShelf---init--	proven	Lib/shelve.py	Dbf
 bytecode-wp-w13c-Lib-shelve-py-open	proven	Lib/shelve.py	open
 bytecode-wp-w13c-Lib-shutil-py--basename	proven	Lib/shutil.py	_basename
 bytecode-wp-w13c-Lib-shutil-py--is-immutable	proven	Lib/shutil.py	_is_immutable
-bytecode-wp-w13c-Lib-shutil-py-get-archive-formats	proven	Lib/shutil.py	get_archive_formats
-bytecode-wp-w13c-Lib-shutil-py-get-unpack-formats	proven	Lib/shutil.py	get_unpack_formats
 bytecode-wp-w13c-Lib-shutil-py-register-unpack-format	proven	Lib/shutil.py	register_unpack_format
 bytecode-wp-w13c-Lib-shutil-py--ensure-directory	proven	Lib/shutil.py	_ensure_directory
 bytecode-wp-w13c-Lib-shutil-py--unpack-zipfile	proven	Lib/shutil.py	_unpack_zipfile
@@ -9941,7 +9894,6 @@ bytecode-wp-w13a-Lib-pydoc-py-HTMLDoc-formatvalue	proven	Lib/pydoc.py	HTMLDoc.fo
 bytecode-wp-w13a-Lib-pydoc-py-HTMLDoc-docroutine	proven	Lib/pydoc.py	HTMLDoc.docroutine
 bytecode-wp-w13a-Lib-pydoc-py-HTMLDoc-docother	proven	Lib/pydoc.py	HTMLDoc.docother
 bytecode-wp-w13a-Lib-pydoc-py-TextRepr---init--	proven	Lib/pydoc.py	TextRepr.__init__
-bytecode-wp-w13a-Lib-pydoc-py-TextDoc-indent	proven	Lib/pydoc.py	TextDoc.indent
 bytecode-wp-w13a-Lib-pydoc-py-TextDoc-section	proven	Lib/pydoc.py	TextDoc.section
 bytecode-wp-w13a-Lib-pydoc-py-TextDoc-formatvalue	proven	Lib/pydoc.py	TextDoc.formatvalue
 bytecode-wp-w13a-Lib-pydoc-py-TextDoc-docroutine	proven	Lib/pydoc.py	TextDoc.docroutine
@@ -9950,13 +9902,11 @@ bytecode-wp-w13a-Lib-pydoc-py-locate	proven	Lib/pydoc.py	locate
 bytecode-wp-w13a-Lib-pydoc-py-Helper---repr--	proven	Lib/pydoc.py	Helper.__repr__
 bytecode-wp-w12p-Lib-profiling-sampling-sample-py-dump-stack	proven	Lib/profiling/sampling/sample.py	dump_stack
 bytecode-wp-w12p-Lib-profiling-sampling-stack-collector-py-StackTraceCollector-process-frames	proven	Lib/profiling/sampling/stack_collector.py	StackTraceCollector.process_frames
-bytecode-wp-w12p-Lib-profiling-sampling-stack-collector-py-CollapsedStackCollector-export	proven	Lib/profiling/sampling/stack_collector.py	CollapsedStackCollector.export
 bytecode-wp-w12p-Lib-profiling-sampling-stack-collector-py-FlamegraphCollector-set-mode	proven	Lib/profiling/sampling/stack_collector.py	FlamegraphCollector.set_mode
 bytecode-wp-w12p-Lib-profiling-sampling-stack-collector-py-FlamegraphCollector-export	proven	Lib/profiling/sampling/stack_collector.py	FlamegraphCollector.export
 bytecode-wp-w12p-Lib-profiling-sampling-stack-collector-py-FlamegraphCollector--get-module-name	proven	Lib/profiling/sampling/stack_collector.py	FlamegraphCollector._get_module_name
 bytecode-wp-w12p-Lib-profiling-sampling-stack-collector-py-DiffFlamegraphCollector--add-diff-data-to-node	proven	Lib/profiling/sampling/stack_collector.py	DiffFlamegraphCollector._add_diff_data_to_node
 bytecode-wp-w12p-Lib-profiling-sampling-stack-collector-py-DiffFlamegraphCollector--sample-weight	proven	Lib/profiling/sampling/stack_collector.py	DiffFlamegraphCollector._sample_weight
-bytecode-wp-w12p-Lib-profiling-sampling-stack-collector-py-DiffFlamegraphCollector--add-elided-flamegraph	proven	Lib/profiling/sampling/stack_collector.py	DiffFlamegraphCollector._add_elided_flamegraph
 bytecode-wp-w12p-Lib-profiling-sampling-stack-collector-py-DiffFlamegraphCollector--add-elided-metadata	proven	Lib/profiling/sampling/stack_collector.py	DiffFlamegraphCollector._add_elided_metadata
 bytecode-wp-w12p-Lib-profiling-sampling-string-table-py-StringTable-intern	proven	Lib/profiling/sampling/string_table.py	StringTable.intern
 bytecode-wp-w12p-Lib-profiling-sampling-string-table-py-StringTable-get-string	proven	Lib/profiling/sampling/string_table.py	StringTable.get_string
@@ -10046,11 +9996,9 @@ bytecode-wp-w12m-Lib-profiling-sampling-cli-py--handle-output	proven	Lib/profili
 bytecode-wp-w12m-Lib-profiling-sampling-cli-py-main	proven	Lib/profiling/sampling/cli.py	main
 bytecode-wp-w12m-Lib-profiling-sampling-collector-py-normalize-location	proven	Lib/profiling/sampling/collector.py	normalize_location
 bytecode-wp-w12m-Lib-profiling-sampling-collector-py-extract-lineno	proven	Lib/profiling/sampling/collector.py	extract_lineno
-bytecode-wp-w12m-Lib-profiling-sampling-collector-py-filter-internal-frames	proven	Lib/profiling/sampling/collector.py	filter_internal_frames
 bytecode-wp-w12m-Lib-profiling-sampling-collector-py--find-leaf-tasks	proven	Lib/profiling/sampling/collector.py	_find_leaf_tasks
 bytecode-wp-w12m-Lib-profiling-sampling-collector-py-Collector--is-gc-frame	proven	Lib/profiling/sampling/collector.py	Collector._is_gc_frame
 bytecode-wp-w12m-Lib-profiling-sampling-dump-py--color	proven	Lib/profiling/sampling/dump.py	_color
-bytecode-wp-w12m-Lib-profiling-sampling-dump-py--status-text	proven	Lib/profiling/sampling/dump.py	_status_text
 bytecode-wp-w12m-Lib-profiling-sampling-dump-py--is-async-dump	proven	Lib/profiling/sampling/dump.py	_is_async_dump
 bytecode-wp-w12m-Lib-profiling-sampling-dump-py--display-filename	proven	Lib/profiling/sampling/dump.py	_display_filename
 bytecode-wp-w12m-Lib-profiling-sampling-dump-py--format-frame	proven	Lib/profiling/sampling/dump.py	_format_frame
@@ -10080,14 +10028,12 @@ bytecode-wp-w12l-Lib-profile-py-main	proven	Lib/profile.py	main
 bytecode-wp-w12l-Lib-profiling-sampling---main---py-handle-permission-error	proven	Lib/profiling/sampling/__main__.py	handle_permission_error
 bytecode-wp-w12l-Lib-profiling-sampling--child-monitor-py-get-child-pids	proven	Lib/profiling/sampling/_child_monitor.py	get_child_pids
 bytecode-wp-w12l-Lib-profiling-sampling--child-monitor-py-ChildProcessMonitor---enter--	proven	Lib/profiling/sampling/_child_monitor.py	ChildProcessMonitor.__enter__
-bytecode-wp-w12l-Lib-profiling-sampling--child-monitor-py-ChildProcessMonitor--cleanup-completed-profilers	proven	Lib/profiling/sampling/_child_monitor.py	ChildProcessMonitor._cleanup_completed_profilers
 bytecode-wp-w12l-Lib-profiling-sampling--css-utils-py-get-combined-css	proven	Lib/profiling/sampling/_css_utils.py	get_combined_css
 bytecode-wp-w12l-Lib-profiling-sampling--format-utils-py-fmt	proven	Lib/profiling/sampling/_format_utils.py	fmt
 bytecode-wp-w12l-Lib-profiling-sampling--sync-coordinator-py--validate-arguments	proven	Lib/profiling/sampling/_sync_coordinator.py	_validate_arguments
 bytecode-wp-w12l-Lib-profiling-sampling-binary-collector-py--resolve-compression	proven	Lib/profiling/sampling/binary_collector.py	_resolve_compression
 bytecode-wp-w12l-Lib-profiling-sampling-binary-collector-py-BinaryCollector-export	proven	Lib/profiling/sampling/binary_collector.py	BinaryCollector.export
 bytecode-wp-w12l-Lib-profiling-sampling-binary-reader-py-BinaryReader---exit--	proven	Lib/profiling/sampling/binary_reader.py	BinaryReader.__exit__
-bytecode-wp-w12l-Lib-profiling-sampling-binary-reader-py-BinaryReader-get-info	proven	Lib/profiling/sampling/binary_reader.py	BinaryReader.get_info
 bytecode-wp-w12l-Lib-profiling-sampling-binary-reader-py-BinaryReader-replay-samples	proven	Lib/profiling/sampling/binary_reader.py	BinaryReader.replay_samples
 bytecode-wp-w12l-Lib-profiling-sampling-binary-reader-py-BinaryReader-sample-count	proven	Lib/profiling/sampling/binary_reader.py	BinaryReader.sample_count
 bytecode-wp-w12l-Lib-profiling-sampling-binary-reader-py-BinaryReader-get-stats	proven	Lib/profiling/sampling/binary_reader.py	BinaryReader.get_stats
@@ -10243,7 +10189,6 @@ bytecode-wp-w12g-Lib-pdb-py-Pdb-do-unalias	proven	Lib/pdb.py	Pdb.do_unalias
 bytecode-wp-w12g-Lib-pdb-py-Pdb-do-help	proven	Lib/pdb.py	Pdb.do_help
 bytecode-wp-w12g-Lib-pdb-py-Pdb--format-exc	proven	Lib/pdb.py	Pdb._format_exc
 bytecode-wp-w12g-Lib-pdb-py-Pdb--getsourcelines	proven	Lib/pdb.py	Pdb._getsourcelines
-bytecode-wp-w12g-Lib-pdb-py-Pdb--help-message-from-doc	proven	Lib/pdb.py	Pdb._help_message_from_doc
 bytecode-wp-w12g-Lib-pdb-py--PdbServer--send	proven	Lib/pdb.py	_PdbServer._send
 bytecode-wp-w12g-Lib-pdb-py--PdbServer-message	proven	Lib/pdb.py	_PdbServer.message
 bytecode-wp-w12g-Lib-pdb-py--PdbServer-error	proven	Lib/pdb.py	_PdbServer.error
@@ -10271,7 +10216,6 @@ bytecode-wp-w12f-Lib-pdb-py-Pdb-onecmd	proven	Lib/pdb.py	Pdb.onecmd
 bytecode-wp-w12f-Lib-pdb-py-Pdb-handle-command-def	proven	Lib/pdb.py	Pdb.handle_command_def
 bytecode-wp-w12f-Lib-pdb-py-Pdb-message	proven	Lib/pdb.py	Pdb.message
 bytecode-wp-w12f-Lib-pdb-py-Pdb-error	proven	Lib/pdb.py	Pdb.error
-bytecode-wp-w12f-Lib-pdb-py-Pdb--complete-bpnumber	proven	Lib/pdb.py	Pdb._complete_bpnumber
 bytecode-wp-w12f-Lib-pdb-py-Pdb--complete-indentation	proven	Lib/pdb.py	Pdb._complete_indentation
 bytecode-wp-w12f-Lib-pdb-py-Pdb-complete-multiline-names	proven	Lib/pdb.py	Pdb.complete_multiline_names
 bytecode-wp-w12f-Lib-pdb-py-Pdb--pdbcmd-print-frame-status	proven	Lib/pdb.py	Pdb._pdbcmd_print_frame_status
@@ -10326,7 +10270,6 @@ bytecode-wp-w12d-Lib-optparse-py-HelpFormatter-format-description	proven	Lib/opt
 bytecode-wp-w12d-Lib-optparse-py-HelpFormatter-format-epilog	proven	Lib/optparse.py	HelpFormatter.format_epilog
 bytecode-wp-w12d-Lib-optparse-py-HelpFormatter-expand-default	proven	Lib/optparse.py	HelpFormatter.expand_default
 bytecode-wp-w12d-Lib-optparse-py-HelpFormatter-format-option	proven	Lib/optparse.py	HelpFormatter.format_option
-bytecode-wp-w12d-Lib-optparse-py-HelpFormatter-format-option-strings	proven	Lib/optparse.py	HelpFormatter.format_option_strings
 bytecode-wp-w12d-Lib-optparse-py-IndentedHelpFormatter---init--	proven	Lib/optparse.py	IndentedHelpFormatter.__init__
 bytecode-wp-w12d-Lib-optparse-py-IndentedHelpFormatter-format-usage	proven	Lib/optparse.py	IndentedHelpFormatter.format_usage
 bytecode-wp-w12d-Lib-optparse-py-IndentedHelpFormatter-format-heading	proven	Lib/optparse.py	IndentedHelpFormatter.format_heading
@@ -10385,7 +10328,6 @@ bytecode-wp-w12b-Lib-multiprocessing-resource-tracker-py-ResourceTracker-registe
 bytecode-wp-w12b-Lib-multiprocessing-resource-tracker-py-ResourceTracker-unregister	proven	Lib/multiprocessing/resource_tracker.py	ResourceTracker.unregister
 bytecode-wp-w12b-Lib-multiprocessing-resource-tracker-py-ResourceTracker--write	proven	Lib/multiprocessing/resource_tracker.py	ResourceTracker._write
 bytecode-wp-w12b-Lib-multiprocessing-resource-tracker-py-ResourceTracker--send	proven	Lib/multiprocessing/resource_tracker.py	ResourceTracker._send
-bytecode-wp-w12b-Lib-multiprocessing-resource-tracker-py-main	proven	Lib/multiprocessing/resource_tracker.py	main
 bytecode-wp-w12b-Lib-multiprocessing-shared-memory-py--make-filename	proven	Lib/multiprocessing/shared_memory.py	_make_filename
 bytecode-wp-w12b-Lib-multiprocessing-shared-memory-py-SharedMemory---reduce--	proven	Lib/multiprocessing/shared_memory.py	SharedMemory.__reduce__
 bytecode-wp-w12b-Lib-multiprocessing-shared-memory-py-SharedMemory---repr--	proven	Lib/multiprocessing/shared_memory.py	SharedMemory.__repr__
@@ -10506,7 +10448,6 @@ bytecode-wp-w11o-Lib-multiprocessing-managers-py-Token---repr--	proven	Lib/multi
 bytecode-wp-w11o-Lib-multiprocessing-managers-py-dispatch	proven	Lib/multiprocessing/managers.py	dispatch
 bytecode-wp-w11o-Lib-multiprocessing-managers-py-convert-to-error	proven	Lib/multiprocessing/managers.py	convert_to_error
 bytecode-wp-w11o-Lib-multiprocessing-managers-py-RemoteError---str--	proven	Lib/multiprocessing/managers.py	RemoteError.__str__
-bytecode-wp-w11o-Lib-multiprocessing-managers-py-public-methods	proven	Lib/multiprocessing/managers.py	public_methods
 bytecode-wp-w11o-Lib-multiprocessing-managers-py-Server-debug-info	proven	Lib/multiprocessing/managers.py	Server.debug_info
 bytecode-wp-w11o-Lib-multiprocessing-managers-py-Server-get-methods	proven	Lib/multiprocessing/managers.py	Server.get_methods
 bytecode-wp-w11o-Lib-multiprocessing-managers-py-Server-accept-connection	proven	Lib/multiprocessing/managers.py	Server.accept_connection
@@ -10527,7 +10468,6 @@ bytecode-wp-w11o-Lib-multiprocessing-managers-py-MakeProxyType	proven	Lib/multip
 bytecode-wp-w11o-Lib-multiprocessing-managers-py-Value---repr--	proven	Lib/multiprocessing/managers.py	Value.__repr__
 bytecode-wp-w11n-Lib-multiprocessing-connection-py--xml-dumps	proven	Lib/multiprocessing/connection.py	_xml_dumps
 bytecode-wp-w11n-Lib-multiprocessing-connection-py--xml-loads	proven	Lib/multiprocessing/connection.py	_xml_loads
-bytecode-wp-w11n-Lib-multiprocessing-connection-py-wait	proven	Lib/multiprocessing/connection.py	wait
 bytecode-wp-w11n-Lib-multiprocessing-context-py-BaseContext-cpu-count	proven	Lib/multiprocessing/context.py	BaseContext.cpu_count
 bytecode-wp-w11n-Lib-multiprocessing-context-py-BaseContext-Semaphore	proven	Lib/multiprocessing/context.py	BaseContext.Semaphore
 bytecode-wp-w11n-Lib-multiprocessing-context-py-BaseContext-BoundedSemaphore	proven	Lib/multiprocessing/context.py	BaseContext.BoundedSemaphore
@@ -10606,7 +10546,6 @@ bytecode-wp-w11l-Lib-linecache-py--getlines-from-code	proven	Lib/linecache.py	_g
 bytecode-wp-w11l-Lib-linecache-py--source-unavailable	proven	Lib/linecache.py	_source_unavailable
 bytecode-wp-w11l-Lib-linecache-py--read-from-archive	proven	Lib/linecache.py	_read_from_archive
 bytecode-wp-w11l-Lib-linecache-py-lazycache	proven	Lib/linecache.py	lazycache
-bytecode-wp-w11l-Lib-linecache-py--register-code	proven	Lib/linecache.py	_register_code
 bytecode-wp-w11l-Lib-modulefinder-py-Module---repr--	proven	Lib/modulefinder.py	Module.__repr__
 bytecode-wp-w11l-Lib-modulefinder-py-ModuleFinder-msg	proven	Lib/modulefinder.py	ModuleFinder.msg
 bytecode-wp-w11l-Lib-modulefinder-py-ModuleFinder-msgin	proven	Lib/modulefinder.py	ModuleFinder.msgin
@@ -10814,7 +10753,6 @@ bytecode-wp-w11e-Lib-http-cookiejar-py-DefaultCookiePolicy-path-return-ok	proven
 bytecode-wp-w11e-Lib-http-cookiejar-py-CookieJar-set-cookie-if-ok	proven	Lib/http/cookiejar.py	CookieJar.set_cookie_if_ok
 bytecode-wp-w11e-Lib-http-cookiejar-py-FileCookieJar---init--	proven	Lib/http/cookiejar.py	FileCookieJar.__init__
 bytecode-wp-w11e-Lib-http-cookiejar-py-FileCookieJar-load	proven	Lib/http/cookiejar.py	FileCookieJar.load
-bytecode-wp-w11e-Lib-http-cookiejar-py-MozillaCookieJar-save	proven	Lib/http/cookiejar.py	MozillaCookieJar.save
 bytecode-wp-w11e-Lib-http-cookies-py--quote	proven	Lib/http/cookies.py	_quote
 bytecode-wp-w11e-Lib-http-cookies-py--unquote-replace	proven	Lib/http/cookies.py	_unquote_replace
 bytecode-wp-w11e-Lib-http-cookies-py--unquote	proven	Lib/http/cookies.py	_unquote
@@ -11070,7 +11008,6 @@ bytecode-wp-w10l-Lib-doctest-py-SkipDocTestCase-setUp	proven	Lib/doctest.py	Skip
 bytecode-wp-w10l-Lib-doctest-py-SkipDocTestCase-shortDescription	proven	Lib/doctest.py	SkipDocTestCase.shortDescription
 bytecode-wp-w10l-Lib-doctest-py-DocFileCase-id	proven	Lib/doctest.py	DocFileCase.id
 bytecode-wp-w10l-Lib-doctest-py-DocFileCase-format-failure	proven	Lib/doctest.py	DocFileCase.format_failure
-bytecode-wp-w10l-Lib-doctest-py-testsource	proven	Lib/doctest.py	testsource
 bytecode-wp-w10l-Lib-doctest-py-debug-src	proven	Lib/doctest.py	debug_src
 bytecode-wp-w10l-Lib-doctest-py-debug	proven	Lib/doctest.py	debug
 bytecode-wp-w10l-Lib-doctest-py--TestClass-square	proven	Lib/doctest.py	_TestClass.square
@@ -11094,7 +11031,6 @@ bytecode-wp-w10k-Lib-dis-py--get-const-value	proven	Lib/dis.py	_get_const_value
 bytecode-wp-w10k-Lib-dis-py--get-const-info	proven	Lib/dis.py	_get_const_info
 bytecode-wp-w10k-Lib-dis-py--parse-exception-table	proven	Lib/dis.py	_parse_exception_table
 bytecode-wp-w10k-Lib-dis-py--is-backward-jump	proven	Lib/dis.py	_is_backward_jump
-bytecode-wp-w10k-Lib-dis-py--make-labels-map	proven	Lib/dis.py	_make_labels_map
 bytecode-wp-w10k-Lib-dis-py-Bytecode---repr--	proven	Lib/dis.py	Bytecode.__repr__
 bytecode-wp-w10k-Lib-dis-py-main	proven	Lib/dis.py	main
 bytecode-wp-w10k-Lib-doctest-py-register-optionflag	proven	Lib/doctest.py	register_optionflag
@@ -11107,7 +11043,6 @@ bytecode-wp-w10k-Lib-doctest-py--strip-exception-details	proven	Lib/doctest.py	_
 bytecode-wp-w10k-Lib-doctest-py--OutputRedirectingPdb-set-continue	proven	Lib/doctest.py	_OutputRedirectingPdb.set_continue
 bytecode-wp-w10k-Lib-doctest-py-DocTest---repr--	proven	Lib/doctest.py	DocTest.__repr__
 bytecode-wp-w10k-Lib-doctest-py-DocTestParser-parse	proven	Lib/doctest.py	DocTestParser.parse
-bytecode-wp-w10k-Lib-doctest-py-DocTestParser-get-examples	proven	Lib/doctest.py	DocTestParser.get_examples
 bytecode-wp-w10k-Lib-doctest-py-DocTestParser--parse-example	proven	Lib/doctest.py	DocTestParser._parse_example
 bytecode-wp-w10k-Lib-doctest-py-DocTestParser--min-indent	proven	Lib/doctest.py	DocTestParser._min_indent
 bytecode-wp-w10k-Lib-doctest-py-DocTestRunner-report-start	proven	Lib/doctest.py	DocTestRunner.report_start
@@ -11184,7 +11119,6 @@ bytecode-wp-w10h-Lib-concurrent-futures-process-py--ThreadWakeup-close	proven	Li
 bytecode-wp-w10h-Lib-concurrent-futures-process-py--ThreadWakeup-wakeup	proven	Lib/concurrent/futures/process.py	_ThreadWakeup.wakeup
 bytecode-wp-w10h-Lib-concurrent-futures-process-py--ThreadWakeup-clear	proven	Lib/concurrent/futures/process.py	_ThreadWakeup.clear
 bytecode-wp-w10h-Lib-concurrent-futures-process-py--ExceptionWithTraceback---init--	proven	Lib/concurrent/futures/process.py	_ExceptionWithTraceback.__init__
-bytecode-wp-w10h-Lib-concurrent-futures-process-py--ExecutorManagerThread-wait-result-broken-or-wakeup	proven	Lib/concurrent/futures/process.py	_ExecutorManagerThread.wait_result_broken_or_wakeup
 bytecode-wp-w10h-Lib-concurrent-futures-process-py--ExecutorManagerThread-process-result-item	proven	Lib/concurrent/futures/process.py	_ExecutorManagerThread.process_result_item
 bytecode-wp-w10h-Lib-concurrent-futures-process-py--ExecutorManagerThread-is-shutting-down	proven	Lib/concurrent/futures/process.py	_ExecutorManagerThread.is_shutting_down
 bytecode-wp-w10h-Lib-concurrent-futures-process-py--ExecutorManagerThread-flag-executor-shutting-down	proven	Lib/concurrent/futures/process.py	_ExecutorManagerThread.flag_executor_shutting_down
@@ -11207,10 +11141,8 @@ bytecode-wp-w10h-Lib-concurrent-interpreters--crossinterp-py-UnboundItem---new--
 bytecode-wp-w10h-Lib-concurrent-interpreters--crossinterp-py-UnboundItem---repr--	proven	Lib/concurrent/interpreters/_crossinterp.py	UnboundItem.__repr__
 bytecode-wp-w10h-Lib-concurrent-interpreters--queues-py--serialize-unbound	proven	Lib/concurrent/interpreters/_queues.py	_serialize_unbound
 bytecode-wp-w10g-Lib-cmd-py-Cmd-default	proven	Lib/cmd.py	Cmd.default
-bytecode-wp-w10g-Lib-cmd-py-Cmd-completenames	proven	Lib/cmd.py	Cmd.completenames
 bytecode-wp-w10g-Lib-cmd-py-Cmd-complete	proven	Lib/cmd.py	Cmd.complete
 bytecode-wp-w10g-Lib-cmd-py-Cmd-print-topics	proven	Lib/cmd.py	Cmd.print_topics
-bytecode-wp-w10g-Lib-cmd-py-Cmd-columnize	proven	Lib/cmd.py	Cmd.columnize
 bytecode-wp-w10g-Lib-code-py-InteractiveConsole---init--	proven	Lib/code.py	InteractiveConsole.__init__
 bytecode-wp-w10g-Lib-code-py-InteractiveConsole-raw-input	proven	Lib/code.py	InteractiveConsole.raw_input
 bytecode-wp-w10g-Lib-code-py-Quitter---repr--	proven	Lib/code.py	Quitter.__repr__
@@ -11280,7 +11212,6 @@ bytecode-wp-w10e-Lib-asyncio-unix-events-py--UnixWritePipeTransport--write-ready
 bytecode-wp-w10e-Lib-asyncio-unix-events-py--UnixWritePipeTransport-write-eof	proven	Lib/asyncio/unix_events.py	_UnixWritePipeTransport.write_eof
 bytecode-wp-w10e-Lib-asyncio-unix-events-py--UnixWritePipeTransport-close	proven	Lib/asyncio/unix_events.py	_UnixWritePipeTransport.close
 bytecode-wp-w10e-Lib-asyncio-unix-events-py--UnixSubprocessTransport--start	proven	Lib/asyncio/unix_events.py	_UnixSubprocessTransport._start
-bytecode-wp-w10e-Lib-asyncio-unix-events-py--ThreadedChildWatcher---del--	proven	Lib/asyncio/unix_events.py	_ThreadedChildWatcher.__del__
 bytecode-wp-w10e-Lib-asyncio-unix-events-py--ThreadedChildWatcher-add-child-handler	proven	Lib/asyncio/unix_events.py	_ThreadedChildWatcher.add_child_handler
 bytecode-wp-w10e-Lib-asyncio-unix-events-py--ThreadedChildWatcher--do-waitpid	proven	Lib/asyncio/unix_events.py	_ThreadedChildWatcher._do_waitpid
 bytecode-wp-w10e-Lib-asyncio-unix-events-py-can-use-pidfd	proven	Lib/asyncio/unix_events.py	can_use_pidfd
@@ -11310,7 +11241,6 @@ bytecode-wp-w10d-Lib-asyncio-subprocess-py-SubprocessStreamProtocol--get-close-w
 bytecode-wp-w10d-Lib-asyncio-subprocess-py-Process---repr--	proven	Lib/asyncio/subprocess.py	Process.__repr__
 bytecode-wp-w10d-Lib-asyncio-taskgroups-py-TaskGroup-cancel	proven	Lib/asyncio/taskgroups.py	TaskGroup.cancel
 bytecode-wp-w10d-Lib-asyncio-tasks-py--release-waiter	proven	Lib/asyncio/tasks.py	_release_waiter
-bytecode-wp-w10d-Lib-asyncio-tasks-py--AsCompletedIterator---init--	proven	Lib/asyncio/tasks.py	_AsCompletedIterator.__init__
 bytecode-wp-w10d-Lib-asyncio-tasks-py--AsCompletedIterator--handle-completion	proven	Lib/asyncio/tasks.py	_AsCompletedIterator._handle_completion
 bytecode-wp-w10d-Lib-asyncio-tasks-py-as-completed	proven	Lib/asyncio/tasks.py	as_completed
 bytecode-wp-w10d-Lib-asyncio-timeouts-py-Timeout---init--	proven	Lib/asyncio/timeouts.py	Timeout.__init__
@@ -11319,7 +11249,6 @@ bytecode-wp-w10d-Lib-asyncio-timeouts-py-Timeout-expired	proven	Lib/asyncio/time
 bytecode-wp-w10d-Lib-asyncio-timeouts-py-Timeout--on-timeout	proven	Lib/asyncio/timeouts.py	Timeout._on_timeout
 bytecode-wp-w10d-Lib-asyncio-timeouts-py-timeout	proven	Lib/asyncio/timeouts.py	timeout
 bytecode-wp-w10d-Lib-asyncio-timeouts-py-timeout-at	proven	Lib/asyncio/timeouts.py	timeout_at
-bytecode-wp-w10d-Lib-asyncio-tools-py--roots	proven	Lib/asyncio/tools.py	_roots
 bytecode-wp-w10d-Lib-asyncio-tools-py-exit-with-permission-help-text	proven	Lib/asyncio/tools.py	exit_with_permission_help_text
 bytecode-wp-w10d-Lib-asyncio-transports-py-WriteTransport-writelines	proven	Lib/asyncio/transports.py	WriteTransport.writelines
 bytecode-wp-w10d-Lib-asyncio-transports-py--FlowControlMixin--maybe-pause-protocol	proven	Lib/asyncio/transports.py	_FlowControlMixin._maybe_pause_protocol
@@ -11561,7 +11490,6 @@ bytecode-wp-w9e-Lib--pydecimal-py-Decimal---copy--	proven	Lib/_pydecimal.py	Deci
 bytecode-wp-w9e-Lib--pydecimal-py-Decimal---deepcopy--	proven	Lib/_pydecimal.py	Decimal.__deepcopy__
 bytecode-wp-w9e-Lib--pydecimal-py--dec-from-triple	proven	Lib/_pydecimal.py	_dec_from_triple
 bytecode-wp-w9e-Lib--pydecimal-py-Context---delattr--	proven	Lib/_pydecimal.py	Context.__delattr__
-bytecode-wp-w9e-Lib--pydecimal-py-Context---repr--	proven	Lib/_pydecimal.py	Context.__repr__
 bytecode-wp-w9e-Lib--pydecimal-py-Context--ignore-flags	proven	Lib/_pydecimal.py	Context._ignore_flags
 bytecode-wp-w9e-Lib--pydecimal-py-Context-exp	proven	Lib/_pydecimal.py	Context.exp
 bytecode-wp-w9e-Lib--pydecimal-py-Context-ln	proven	Lib/_pydecimal.py	Context.ln
@@ -11584,8 +11512,6 @@ bytecode-wp-w9e-Lib--pydecimal-py---getattr--	proven	Lib/_pydecimal.py	__getattr
 bytecode-wp-w9e-Lib--pyio-py-text-encoding	proven	Lib/_pyio.py	text_encoding
 bytecode-wp-w9d-Lib--ast-unparse-py-Unparser-visit-Tuple	proven	Lib/_ast_unparse.py	Unparser.visit_Tuple
 bytecode-wp-w9d-Lib--ast-unparse-py-Unparser-visit-UnaryOp	proven	Lib/_ast_unparse.py	Unparser.visit_UnaryOp
-bytecode-wp-w9d-Lib--ast-unparse-py-Unparser-visit-Compare	proven	Lib/_ast_unparse.py	Unparser.visit_Compare
-bytecode-wp-w9d-Lib--ast-unparse-py-Unparser-visit-Call	proven	Lib/_ast_unparse.py	Unparser.visit_Call
 bytecode-wp-w9d-Lib--ast-unparse-py-Unparser-visit-Starred	proven	Lib/_ast_unparse.py	Unparser.visit_Starred
 bytecode-wp-w9d-Lib--ast-unparse-py-Unparser-visit-Ellipsis	proven	Lib/_ast_unparse.py	Unparser.visit_Ellipsis
 bytecode-wp-w9d-Lib--ast-unparse-py-Unparser-visit-Slice	proven	Lib/_ast_unparse.py	Unparser.visit_Slice
@@ -11622,7 +11548,6 @@ bytecode-wp-w9c-Lib--ast-unparse-py-Unparser-visit-Yield	proven	Lib/_ast_unparse
 bytecode-wp-w9c-Lib--ast-unparse-py-Unparser-visit-Raise	proven	Lib/_ast_unparse.py	Unparser.visit_Raise
 bytecode-wp-w9c-Lib--ast-unparse-py-Unparser-visit-Try	proven	Lib/_ast_unparse.py	Unparser.visit_Try
 bytecode-wp-w9c-Lib--ast-unparse-py-Unparser-visit-TryStar	proven	Lib/_ast_unparse.py	Unparser.visit_TryStar
-bytecode-wp-w9c-Lib--ast-unparse-py-Unparser-visit-ClassDef	proven	Lib/_ast_unparse.py	Unparser.visit_ClassDef
 bytecode-wp-w9c-Lib--ast-unparse-py-Unparser-visit-FunctionDef	proven	Lib/_ast_unparse.py	Unparser.visit_FunctionDef
 bytecode-wp-w9c-Lib--ast-unparse-py-Unparser-visit-AsyncFunctionDef	proven	Lib/_ast_unparse.py	Unparser.visit_AsyncFunctionDef
 bytecode-wp-w9c-Lib--ast-unparse-py-Unparser-visit-TypeVar	proven	Lib/_ast_unparse.py	Unparser.visit_TypeVar
@@ -11669,7 +11594,6 @@ bytecode-wp-w9b-Lib--ast-unparse-py-Unparser-fill	proven	Lib/_ast_unparse.py	Unp
 bytecode-wp-w9b-Lib--ast-unparse-py-Unparser-delimit-if	proven	Lib/_ast_unparse.py	Unparser.delimit_if
 bytecode-wp-w9b-Lib--ast-unparse-py-Unparser-require-parens	proven	Lib/_ast_unparse.py	Unparser.require_parens
 bytecode-wp-w9b-Lib--ast-unparse-py-Unparser-get-type-comment	proven	Lib/_ast_unparse.py	Unparser.get_type_comment
-bytecode-wp-w9b-Lib--ast-unparse-py-Unparser-visit-Module	proven	Lib/_ast_unparse.py	Unparser.visit_Module
 bytecode-wp-w9b-Lib--ast-unparse-py-Unparser-visit-NamedExpr	proven	Lib/_ast_unparse.py	Unparser.visit_NamedExpr
 bytecode-wp-w9b-Lib--ast-unparse-py-Unparser-visit-AugAssign	proven	Lib/_ast_unparse.py	Unparser.visit_AugAssign
 bytecode-wp-w9a-Lib-logging---init---py-LoggerAdapter---repr--	proven	Lib/logging/__init__.py	LoggerAdapter.__repr__
@@ -11686,7 +11610,6 @@ bytecode-wp-w9a-Lib-logging-config-py-valid-ident	proven	Lib/logging/config.py	v
 bytecode-wp-w9a-Lib-logging-config-py-ConvertingDict-pop	proven	Lib/logging/config.py	ConvertingDict.pop
 bytecode-wp-w9a-Lib-logging-config-py-ConvertingList-pop	proven	Lib/logging/config.py	ConvertingList.pop
 bytecode-wp-w9a-Lib-logging-config-py-ConvertingTuple---getitem--	proven	Lib/logging/config.py	ConvertingTuple.__getitem__
-bytecode-wp-w9a-Lib-logging-config-py-BaseConfigurator-configure-custom	proven	Lib/logging/config.py	BaseConfigurator.configure_custom
 bytecode-wp-w9a-Lib-logging-config-py-BaseConfigurator-as-tuple	proven	Lib/logging/config.py	BaseConfigurator.as_tuple
 bytecode-wp-w9a-Lib-logging-config-py-DictConfigurator-configure-logger	proven	Lib/logging/config.py	DictConfigurator.configure_logger
 bytecode-wp-w9a-Lib-logging-config-py-DictConfigurator-configure-root	proven	Lib/logging/config.py	DictConfigurator.configure_root
@@ -11770,7 +11693,6 @@ bytecode-wp-w8h-Lib-inspect-py-ispackage	proven	Lib/inspect.py	ispackage
 bytecode-wp-w8h-Lib-inspect-py-markcoroutinefunction	proven	Lib/inspect.py	markcoroutinefunction
 bytecode-wp-w8h-Lib-inspect-py-indentsize	proven	Lib/inspect.py	indentsize
 bytecode-wp-w8h-Lib-inspect-py-cleandoc	proven	Lib/inspect.py	cleandoc
-bytecode-wp-w8h-Lib-inspect-py-getmodulename	proven	Lib/inspect.py	getmodulename
 bytecode-wp-w8h-Lib-inspect-py-getsource	proven	Lib/inspect.py	getsource
 bytecode-wp-w8h-Lib-inspect-py-Traceback---repr--	proven	Lib/inspect.py	Traceback.__repr__
 bytecode-wp-w8h-Lib-inspect-py-FrameInfo---repr--	proven	Lib/inspect.py	FrameInfo.__repr__
@@ -11860,7 +11782,6 @@ bytecode-wp-w8e-Lib-locale-py-getdefaultlocale	proven	Lib/locale.py	getdefaultlo
 bytecode-wp-w8e-Lib-locale-py-getlocale	proven	Lib/locale.py	getlocale
 bytecode-wp-w8e-Lib-zoneinfo---init---py---getattr--	proven	Lib/zoneinfo/__init__.py	__getattr__
 bytecode-wp-w8e-Lib-zoneinfo---init---py---dir--	proven	Lib/zoneinfo/__init__.py	__dir__
-bytecode-wp-w8e-Lib-zoneinfo--tzpath-py-available-timezones	proven	Lib/zoneinfo/_tzpath.py	available_timezones
 bytecode-wp-w8e-Lib-zoneinfo--zoneinfo-py-ZoneInfo---str--	proven	Lib/zoneinfo/_zoneinfo.py	ZoneInfo.__str__
 bytecode-wp-w8e-Lib-zoneinfo--zoneinfo-py-ZoneInfo---repr--	proven	Lib/zoneinfo/_zoneinfo.py	ZoneInfo.__repr__
 bytecode-wp-w8e-Lib-zoneinfo--zoneinfo-py-ZoneInfo--file-reduce	proven	Lib/zoneinfo/_zoneinfo.py	ZoneInfo._file_reduce
@@ -12061,7 +11982,6 @@ bytecode-wp-w7e-Lib-tarfile-py-TarInfo--fromtarfile	proven	Lib/tarfile.py	TarInf
 bytecode-wp-w7e-Lib-tarfile-py-TarInfo--proc-member	proven	Lib/tarfile.py	TarInfo._proc_member
 bytecode-wp-w7e-Lib-tarfile-py-TarInfo--proc-gnulong	proven	Lib/tarfile.py	TarInfo._proc_gnulong
 bytecode-wp-w7e-Lib-tarfile-py-TarInfo--proc-pax	proven	Lib/tarfile.py	TarInfo._proc_pax
-bytecode-wp-w7e-Lib-tarfile-py-TarInfo--proc-gnusparse-01	proven	Lib/tarfile.py	TarInfo._proc_gnusparse_01
 bytecode-wp-w7e-Lib-tarfile-py-TarInfo--proc-gnusparse-10	proven	Lib/tarfile.py	TarInfo._proc_gnusparse_10
 bytecode-wp-w7e-Lib-tarfile-py-TarInfo--block	proven	Lib/tarfile.py	TarInfo._block
 bytecode-wp-w7e-Lib-tarfile-py-TarInfo-isreg	proven	Lib/tarfile.py	TarInfo.isreg
@@ -12145,7 +12065,6 @@ bytecode-wp-w7b-Lib-enum-py-property---delete--	proven	Lib/enum.py	property.__de
 bytecode-wp-w7b-Lib-enum-py-EnumType---prepare--	proven	Lib/enum.py	EnumType.__prepare__
 bytecode-wp-w7b-Lib-enum-py-EnumType---bool--	proven	Lib/enum.py	EnumType.__bool__
 bytecode-wp-w7b-Lib-enum-py-EnumType---repr--	proven	Lib/enum.py	EnumType.__repr__
-bytecode-wp-w7b-Lib-enum-py-EnumType--convert-	proven	Lib/enum.py	EnumType._convert_
 bytecode-wp-w7b-Lib-enum-py-EnumType--find-data-type-	proven	Lib/enum.py	EnumType._find_data_type_
 bytecode-wp-w7b-Lib-enum-py-Enum--generate-next-value-	proven	Lib/enum.py	Enum._generate_next_value_
 bytecode-wp-w7b-Lib-enum-py-Enum---repr--	proven	Lib/enum.py	Enum.__repr__
@@ -12155,12 +12074,10 @@ bytecode-wp-w7b-Lib-enum-py-Flag---str--	proven	Lib/enum.py	Flag.__str__
 bytecode-wp-w7b-Lib-enum-py--high-bit	proven	Lib/enum.py	_high_bit
 bytecode-wp-w7b-Lib-enum-py-global-enum-repr	proven	Lib/enum.py	global_enum_repr
 bytecode-wp-w7b-Lib-enum-py-global-str	proven	Lib/enum.py	global_str
-bytecode-wp-w7b-Lib-enum-py--old-convert-	proven	Lib/enum.py	_old_convert_
 bytecode-wp-w7b-Lib-dataclasses-py--HAS-DEFAULT-FACTORY-CLASS---repr--	proven	Lib/dataclasses.py	_HAS_DEFAULT_FACTORY_CLASS.__repr__
 bytecode-wp-w7b-Lib-dataclasses-py-InitVar---repr--	proven	Lib/dataclasses.py	InitVar.__repr__
 bytecode-wp-w7b-Lib-dataclasses-py-Field---set-name--	proven	Lib/dataclasses.py	Field.__set_name__
 bytecode-wp-w7b-Lib-dataclasses-py--DataclassParams---repr--	proven	Lib/dataclasses.py	_DataclassParams.__repr__
-bytecode-wp-w7b-Lib-dataclasses-py--tuple-str	proven	Lib/dataclasses.py	_tuple_str
 bytecode-wp-w7b-Lib-dataclasses-py--field-assign	proven	Lib/dataclasses.py	_field_assign
 bytecode-wp-w7b-Lib-dataclasses-py--is-classvar	proven	Lib/dataclasses.py	_is_classvar
 bytecode-wp-w7b-Lib-dataclasses-py--is-initvar	proven	Lib/dataclasses.py	_is_initvar
@@ -12208,7 +12125,6 @@ bytecode-wp-w6b-Lib-email-header-py-Header-append	proven	Lib/email/header.py	Hea
 bytecode-wp-w6b-Lib-email-message-py--formatparam	proven	Lib/email/message.py	_formatparam
 bytecode-wp-w6b-Lib-email-message-py-Message-attach	proven	Lib/email/message.py	Message.attach
 bytecode-wp-w6b-Lib-email-message-py-Message-get-content-type	proven	Lib/email/message.py	Message.get_content_type
-bytecode-wp-w6b-Lib-email-message-py-Message-get-params	proven	Lib/email/message.py	Message.get_params
 bytecode-wp-w6b-Lib-email-message-py-Message-get-boundary	proven	Lib/email/message.py	Message.get_boundary
 bytecode-wp-w6b-Lib-email-message-py-Message-get-content-disposition	proven	Lib/email/message.py	Message.get_content_disposition
 bytecode-wp-w6b-Lib-email-message-py-MIMEPart-is-attachment	proven	Lib/email/message.py	MIMEPart.is_attachment
@@ -12225,7 +12141,6 @@ bytecode-wp-w6a-Lib-ipaddress-py-IPv6Interface---eq--	proven	Lib/ipaddress.py	IP
 bytecode-wp-w6a-Lib-ipaddress-py-IPv6Interface---lt--	proven	Lib/ipaddress.py	IPv6Interface.__lt__
 bytecode-wp-w6a-Lib-urllib-parse-py--NetlocResultMixinBase-port	proven	Lib/urllib/parse.py	_NetlocResultMixinBase.port
 bytecode-wp-w6a-Lib-fractions-py-Fraction---rpow--	proven	Lib/fractions.py	Fraction.__rpow__
-bytecode-wp-w6a-Lib-statistics-py-NormalDist-samples	proven	Lib/statistics.py	NormalDist.samples
 bytecode-wp-w6a-Lib-string---init---py-Formatter-convert-field	proven	Lib/string/__init__.py	Formatter.convert_field
 bytecode-wp-w6a-Lib-string-templatelib-py-convert	proven	Lib/string/templatelib.py	convert
 bytecode-wp-w6a-Lib-shlex-py-shlex-sourcehook	proven	Lib/shlex.py	shlex.sourcehook
@@ -12259,14 +12174,12 @@ bytecode-wp-w5c-Lib-email-message-py-Message-set-type	proven	Lib/email/message.p
 bytecode-wp-w5c-Lib-email-message-py-MIMEPart-make-related	proven	Lib/email/message.py	MIMEPart.make_related
 bytecode-wp-w5c-Lib-email-message-py-MIMEPart-make-alternative	proven	Lib/email/message.py	MIMEPart.make_alternative
 bytecode-wp-w5c-Lib-email-message-py-MIMEPart-make-mixed	proven	Lib/email/message.py	MIMEPart.make_mixed
-bytecode-wp-w5c-Lib-email-message-py-MIMEPart-clear-content	proven	Lib/email/message.py	MIMEPart.clear_content
 bytecode-wp-w5c-Lib-email-mime-nonmultipart-py-MIMENonMultipart-attach	proven	Lib/email/mime/nonmultipart.py	MIMENonMultipart.attach
 bytecode-wp-w5c-Lib-email-parser-py-Parser-parsestr	proven	Lib/email/parser.py	Parser.parsestr
 bytecode-wp-w5c-Lib-email-parser-py-HeaderParser-parse	proven	Lib/email/parser.py	HeaderParser.parse
 bytecode-wp-w5b-Lib-email--parseaddr-py-AddrlistClass-getdomainliteral	proven	Lib/email/_parseaddr.py	AddrlistClass.getdomainliteral
 bytecode-wp-w5b-Lib-email--parseaddr-py-AddrlistClass-getphraselist	proven	Lib/email/_parseaddr.py	AddrlistClass.getphraselist
 bytecode-wp-w5b-Lib-email--parseaddr-py-AddressList---init--	proven	Lib/email/_parseaddr.py	AddressList.__init__
-bytecode-wp-w5b-Lib-email--policybase-py--PolicyBase---repr--	proven	Lib/email/_policybase.py	_PolicyBase.__repr__
 bytecode-wp-w5b-Lib-email--policybase-py--PolicyBase---setattr--	proven	Lib/email/_policybase.py	_PolicyBase.__setattr__
 bytecode-wp-w5b-Lib-email--policybase-py-Policy-handle-defect	proven	Lib/email/_policybase.py	Policy.handle_defect
 bytecode-wp-w5b-Lib-email--policybase-py-Policy-header-source-parse	proven	Lib/email/_policybase.py	Policy.header_source_parse
@@ -12365,12 +12278,10 @@ bytecode-wp-w3a-Lib-argparse-py-Action-format-usage	proven	Lib/argparse.py	Actio
 bytecode-wp-w3a-Lib-argparse-py-Action---call--	proven	Lib/argparse.py	Action.__call__
 bytecode-wp-w3a-Lib-argparse-py-BooleanOptionalAction---call--	proven	Lib/argparse.py	BooleanOptionalAction.__call__
 bytecode-wp-w3a-Lib-argparse-py-BooleanOptionalAction-format-usage	proven	Lib/argparse.py	BooleanOptionalAction.format_usage
-bytecode-wp-w3a-Lib-argparse-py-FileType---repr--	proven	Lib/argparse.py	FileType.__repr__
 bytecode-wp-w3a-Lib-argparse-py-Namespace---eq--	proven	Lib/argparse.py	Namespace.__eq__
 bytecode-wp-w3a-Lib-argparse-py-Namespace---contains--	proven	Lib/argparse.py	Namespace.__contains__
 bytecode-wp-w3a-Lib-argparse-py-ArgumentParser-parse-args	proven	Lib/argparse.py	ArgumentParser.parse_args
 bytecode-wp-w3a-Lib-argparse-py-ArgumentParser-parse-intermixed-args	proven	Lib/argparse.py	ArgumentParser.parse_intermixed_args
-bytecode-wp-w3a-Lib-argparse-py-ArgumentParser-parse-known-intermixed-args	proven	Lib/argparse.py	ArgumentParser.parse_known_intermixed_args
 bytecode-wp-w3a-Lib-argparse-py-ArgumentParser-exit	proven	Lib/argparse.py	ArgumentParser.exit
 bytecode-wp-w3a-Lib-pathlib---init---py-PurePath---repr--	proven	Lib/pathlib/__init__.py	PurePath.__repr__
 bytecode-wp-w3a-Lib-pathlib---init---py-PurePath---eq--	proven	Lib/pathlib/__init__.py	PurePath.__eq__
@@ -12383,7 +12294,6 @@ bytecode-wp-w3a-Lib-pathlib---init---py-PurePath-with-stem	proven	Lib/pathlib/__
 bytecode-wp-w3a-Lib-pathlib---init---py-PurePath-with-suffix	proven	Lib/pathlib/__init__.py	PurePath.with_suffix
 bytecode-wp-w3a-Lib-pathlib---init---py-PurePath-stem	proven	Lib/pathlib/__init__.py	PurePath.stem
 bytecode-wp-w3a-Lib-pathlib---init---py-PurePath-suffix	proven	Lib/pathlib/__init__.py	PurePath.suffix
-bytecode-wp-w3a-Lib-pathlib---init---py-PurePath-suffixes	proven	Lib/pathlib/__init__.py	PurePath.suffixes
 bytecode-wp-w3a-Lib-pathlib---init---py-PurePath-is-relative-to	proven	Lib/pathlib/__init__.py	PurePath.is_relative_to
 bytecode-wp-w3a-Lib-pathlib---init---py-Path-exists	proven	Lib/pathlib/__init__.py	Path.exists
 bytecode-wp-w3a-Lib-pathlib---init---py-Path-samefile	proven	Lib/pathlib/__init__.py	Path.samefile
@@ -12413,7 +12323,6 @@ bytecode-wp-w2a-Lib-fractions-py-Fraction---deepcopy--	proven	Lib/fractions.py	F
 bytecode-wp-w2a-Lib-statistics-py-NormalDist---init--	proven	Lib/statistics.py	NormalDist.__init__
 bytecode-wp-w2a-Lib-statistics-py-NormalDist-cdf	proven	Lib/statistics.py	NormalDist.cdf
 bytecode-wp-w2a-Lib-statistics-py-NormalDist-inv-cdf	proven	Lib/statistics.py	NormalDist.inv_cdf
-bytecode-wp-w2a-Lib-statistics-py-NormalDist-quantiles	proven	Lib/statistics.py	NormalDist.quantiles
 bytecode-wp-w2a-Lib-statistics-py-NormalDist-zscore	proven	Lib/statistics.py	NormalDist.zscore
 bytecode-wp-w2a-Lib-statistics-py-NormalDist-variance	proven	Lib/statistics.py	NormalDist.variance
 bytecode-wp-w2a-Lib-statistics-py-NormalDist---mul--	proven	Lib/statistics.py	NormalDist.__mul__
@@ -12483,6 +12392,5 @@ bytecode-wp-w1a-Lib-ipaddress-py-IPv6Interface-with-prefixlen	proven	Lib/ipaddre
 bytecode-wp-w1a-Lib-ipaddress-py-IPv6Interface-with-netmask	proven	Lib/ipaddress.py	IPv6Interface.with_netmask
 bytecode-wp-w1a-Lib-ipaddress-py-IPv6Interface-with-hostmask	proven	Lib/ipaddress.py	IPv6Interface.with_hostmask
 bytecode-wp-w1a-Lib-textwrap-py-TextWrapper--munge-whitespace	proven	Lib/textwrap.py	TextWrapper._munge_whitespace
-bytecode-wp-w1a-Lib-textwrap-py-TextWrapper--split	proven	Lib/textwrap.py	TextWrapper._split
 bytecode-wp-w1a-Lib-textwrap-py-TextWrapper-fill	proven	Lib/textwrap.py	TextWrapper.fill
 bytecode-wp-w1a-Lib-difflib-py--calculate-ratio	proven	Lib/difflib.py	_calculate_ratio

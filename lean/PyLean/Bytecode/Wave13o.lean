@@ -51,7 +51,6 @@ theorem w13o_Lib_typing_py_BinaryIO_write_wp : w13o_Lib_typing_py_BinaryIO_write
   intros
   bytecode_wp
 
-
 def w13o_Lib_typing_py_TextIO_errors_code : Code :=
 {
   name := "errors"
@@ -85,7 +84,6 @@ theorem w13o_Lib_typing_py_TextIO_errors_wp : w13o_Lib_typing_py_TextIO_errors_s
   unfold w13o_Lib_typing_py_TextIO_errors_spec
   intros
   bytecode_wp
-
 
 def w13o_Lib_typing_py_reveal_type_code (k_2 : Val) : Code :=
 {
@@ -146,7 +144,6 @@ theorem w13o_Lib_typing_py_reveal_type_wp : w13o_Lib_typing_py_reveal_type_spec 
   unfold w13o_Lib_typing_py_reveal_type_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13o_Lib_typing_py_is_protocol_code : Code :=
 {
@@ -250,7 +247,6 @@ theorem w13o_Lib_typing_py_is_protocol_wp : w13o_Lib_typing_py_is_protocol_spec 
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13o_Lib_typing_py_get_protocol_members_code : Code :=
 {
   name := "get_protocol_members"
@@ -332,7 +328,6 @@ theorem w13o_Lib_typing_py_get_protocol_members_wp : w13o_Lib_typing_py_get_prot
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13o_Lib_unittest___init___py___getattr___code (k_1 : Val) : Code :=
 {
   name := "__getattr__"
@@ -368,7 +363,6 @@ theorem w13o_Lib_unittest___init___py___getattr___wp : w13o_Lib_unittest___init_
   unfold w13o_Lib_unittest___init___py___getattr___spec
   intros
   bytecode_wp
-
 
 def w13o_Lib_unittest__log_py__AssertLogsContext___init___code : Code :=
 {
@@ -469,7 +463,6 @@ theorem w13o_Lib_unittest__log_py__AssertLogsContext___init___wp : w13o_Lib_unit
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13o_Lib_unittest__log_py__AssertLogsContext___exit___code : Code :=
 {
   name := "__exit__"
@@ -530,7 +523,6 @@ theorem w13o_Lib_unittest__log_py__AssertLogsContext___exit___wp : w13o_Lib_unit
   unfold w13o_Lib_unittest__log_py__AssertLogsContext___exit___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13o_Lib_unittest_async_case_py_IsolatedAsyncioTestCase___del___code : Code :=
 {
@@ -597,7 +589,6 @@ theorem w13o_Lib_unittest_async_case_py_IsolatedAsyncioTestCase___del___wp : w13
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13o_Lib_unittest_case_py__addSkip_code : Code :=
 {
@@ -687,7 +678,6 @@ theorem w13o_Lib_unittest_case_py__addSkip_wp : w13o_Lib_unittest_case_py__addSk
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13o_Lib_unittest_case_py__addError_code : Code :=
 {
@@ -809,7 +799,6 @@ theorem w13o_Lib_unittest_case_py__addError_wp : w13o_Lib_unittest_case_py__addE
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13o_Lib_unittest_case_py_skipIf_code : Code :=
 {
   name := "skipIf"
@@ -875,7 +864,6 @@ theorem w13o_Lib_unittest_case_py_skipIf_wp : w13o_Lib_unittest_case_py_skipIf_s
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13o_Lib_unittest_case_py_skipUnless_code : Code :=
 {
@@ -943,7 +931,6 @@ theorem w13o_Lib_unittest_case_py_skipUnless_wp : w13o_Lib_unittest_case_py_skip
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13o_Lib_unittest_case_py__BaseTestCaseContext__raiseFailure_code : Code :=
 {
   name := "_raiseFailure"
@@ -1005,7 +992,6 @@ theorem w13o_Lib_unittest_case_py__BaseTestCaseContext__raiseFailure_wp : w13o_L
   unfold w13o_Lib_unittest_case_py__BaseTestCaseContext__raiseFailure_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13o_Lib_unittest_case_py__AssertRaisesBaseContext___init___code : Code :=
 {
@@ -1100,7 +1086,6 @@ theorem w13o_Lib_unittest_case_py__AssertRaisesBaseContext___init___wp : w13o_Li
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13o_Lib_unittest_case_py_TestCase_countTestCases_code : Code :=
 {
   name := "countTestCases"
@@ -1134,7 +1119,6 @@ theorem w13o_Lib_unittest_case_py_TestCase_countTestCases_wp : w13o_Lib_unittest
   unfold w13o_Lib_unittest_case_py_TestCase_countTestCases_spec
   intros
   bytecode_wp
-
 
 def w13o_Lib_unittest_case_py_TestCase_shortDescription_code : Code :=
 {
@@ -1215,7 +1199,6 @@ theorem w13o_Lib_unittest_case_py_TestCase_shortDescription_wp : w13o_Lib_unitte
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13o_Lib_unittest_case_py_TestCase_id_code : Code :=
 {
   name := "id"
@@ -1269,7 +1252,6 @@ theorem w13o_Lib_unittest_case_py_TestCase_id_wp : w13o_Lib_unittest_case_py_Tes
   unfold w13o_Lib_unittest_case_py_TestCase_id_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13o_Lib_unittest_case_py_TestCase___eq___code : Code :=
 {
@@ -1355,7 +1337,6 @@ theorem w13o_Lib_unittest_case_py_TestCase___eq___wp : w13o_Lib_unittest_case_py
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13o_Lib_unittest_case_py_TestCase___str___code : Code :=
 {
   name := "__str__"
@@ -1413,7 +1394,6 @@ theorem w13o_Lib_unittest_case_py_TestCase___str___wp : w13o_Lib_unittest_case_p
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13o_Lib_unittest_case_py_TestCase___repr___code : Code :=
 {
   name := "__repr__"
@@ -1468,7 +1448,6 @@ theorem w13o_Lib_unittest_case_py_TestCase___repr___wp : w13o_Lib_unittest_case_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13o_Lib_unittest_case_py_TestCase_skipTest_code : Code :=
 {
   name := "skipTest"
@@ -1519,7 +1498,6 @@ theorem w13o_Lib_unittest_case_py_TestCase_skipTest_wp : w13o_Lib_unittest_case_
   unfold w13o_Lib_unittest_case_py_TestCase_skipTest_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13o_Lib_unittest_case_py_TestCase_fail_code : Code :=
 {
@@ -1573,7 +1551,6 @@ theorem w13o_Lib_unittest_case_py_TestCase_fail_wp : w13o_Lib_unittest_case_py_T
   unfold w13o_Lib_unittest_case_py_TestCase_fail_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13o_Lib_unittest_case_py_TestCase_assertFalse_code : Code :=
 {
@@ -1654,7 +1631,6 @@ theorem w13o_Lib_unittest_case_py_TestCase_assertFalse_wp : w13o_Lib_unittest_ca
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13o_Lib_unittest_case_py_TestCase_assertTrue_code : Code :=
 {
   name := "assertTrue"
@@ -1734,7 +1710,6 @@ theorem w13o_Lib_unittest_case_py_TestCase_assertTrue_wp : w13o_Lib_unittest_cas
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13o_Lib_unittest_case_py_TestCase__formatMessage_code : Code :=
 {
   name := "_formatMessage"
@@ -1751,6 +1726,7 @@ def w13o_Lib_unittest_case_py_TestCase__formatMessage_code : Code :=
   names := #["longMessage", "UnicodeDecodeError", "safe_repr"]
   localsplusnames := #["self", "msg", "standardMsg"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST, arg := 1 }, { op := .COPY, arg := 1 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .POP_JUMP_IF_NOT_NONE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CONVERT_VALUE, arg := 1 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CONVERT_VALUE, arg := 1 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .BUILD_STRING, arg := 3 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 31 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CONVERT_VALUE, arg := 1 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_GLOBAL, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CONVERT_VALUE, arg := 1 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .BUILD_STRING, arg := 3 }, { op := .SWAP, arg := 2 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[167, 8, 48, 0, 176, 38, 65, 25, 3, 193, 24, 1, 65, 25, 3]
 }
 
 def w13o_Lib_unittest_case_py_TestCase__formatMessage_spec : Prop :=
@@ -1835,7 +1811,6 @@ theorem w13o_Lib_unittest_case_py_TestCase__formatMessage_wp : w13o_Lib_unittest
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13o_Lib_unittest_case_py_TestCase_assertRaises_code : Code :=
 {
   name := "assertRaises"
@@ -1852,6 +1827,7 @@ def w13o_Lib_unittest_case_py_TestCase_assertRaises_code : Code :=
   names := #["_AssertRaisesContext", "handle"]
   localsplusnames := #["self", "expected_exception", "args", "kwargs", "context"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 16 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 35 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .STORE_FAST, arg := 4 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .STORE_FAST, arg := 4 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[142, 17, 34, 0, 162, 4, 38, 3]
 }
 
 def w13o_Lib_unittest_case_py_TestCase_assertRaises_spec : Prop :=
@@ -1895,7 +1871,6 @@ theorem w13o_Lib_unittest_case_py_TestCase_assertRaises_wp : w13o_Lib_unittest_c
   unfold w13o_Lib_unittest_case_py_TestCase_assertRaises_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13o_Lib_unittest_case_py_TestCase_assertWarns_code : Code :=
 {
@@ -1956,7 +1931,6 @@ theorem w13o_Lib_unittest_case_py_TestCase_assertWarns_wp : w13o_Lib_unittest_ca
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13o_Lib_unittest_case_py_TestCase__assertNotWarns_code : Code :=
 {
   name := "_assertNotWarns"
@@ -2015,7 +1989,6 @@ theorem w13o_Lib_unittest_case_py_TestCase__assertNotWarns_wp : w13o_Lib_unittes
   unfold w13o_Lib_unittest_case_py_TestCase__assertNotWarns_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13o_Lib_unittest_case_py_TestCase_assertLogs_code (k_1 : Val) (k_2 : Val) : Code :=
 {
@@ -2084,7 +2057,6 @@ theorem w13o_Lib_unittest_case_py_TestCase_assertLogs_wp : w13o_Lib_unittest_cas
   unfold w13o_Lib_unittest_case_py_TestCase_assertLogs_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w13o-Lib-typing-py-BinaryIO-write"

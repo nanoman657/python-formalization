@@ -1,18 +1,18 @@
 file	line	endline	name	signature	status	entry	note
-Lib/encodings/utf_8_sig.py	14	16	encode	encode(input, errors='strict')	todo		
-Lib/encodings/utf_8_sig.py	18	24	decode	decode(input, errors='strict')	todo		
-Lib/encodings/utf_8_sig.py	27	29	IncrementalEncoder.__init__	__init__(self, errors='strict')	todo		
-Lib/encodings/utf_8_sig.py	31	37	IncrementalEncoder.encode	encode(self, input, final=False)	todo		
-Lib/encodings/utf_8_sig.py	39	41	IncrementalEncoder.reset	reset(self)	todo		
+Lib/encodings/utf_8_sig.py	14	16	encode	encode(input, errors='strict')	modelled	bytecode-wp-w10o-Lib-encodings-utf-8-sig-py-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/utf_8_sig.py	18	24	decode	decode(input, errors='strict')	modelled	bytecode-wp-w10o-Lib-encodings-utf-8-sig-py-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/utf_8_sig.py	27	29	IncrementalEncoder.__init__	__init__(self, errors='strict')	modelled	bytecode-wp-w10o-Lib-encodings-utf-8-sig-py-IncrementalEncoder---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/utf_8_sig.py	31	37	IncrementalEncoder.encode	encode(self, input, final=False)	modelled	bytecode-wp-w10o-Lib-encodings-utf-8-sig-py-IncrementalEncoder-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/utf_8_sig.py	39	41	IncrementalEncoder.reset	reset(self)	modelled	bytecode-wp-w10p-Lib-encodings-utf-8-sig-py-IncrementalEncoder-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/utf_8_sig.py	43	44	IncrementalEncoder.getstate	getstate(self)	excluded		trivial: returns self.first (:44), one field with no branch.
-Lib/encodings/utf_8_sig.py	46	47	IncrementalEncoder.setstate	setstate(self, state)	todo		
-Lib/encodings/utf_8_sig.py	50	52	IncrementalDecoder.__init__	__init__(self, errors='strict')	todo		
-Lib/encodings/utf_8_sig.py	54	69	IncrementalDecoder._buffer_decode	_buffer_decode(self, input, errors, final)	todo		
-Lib/encodings/utf_8_sig.py	71	73	IncrementalDecoder.reset	reset(self)	todo		
-Lib/encodings/utf_8_sig.py	75	78	IncrementalDecoder.getstate	getstate(self)	todo		
-Lib/encodings/utf_8_sig.py	80	83	IncrementalDecoder.setstate	setstate(self, state)	todo		
+Lib/encodings/utf_8_sig.py	46	47	IncrementalEncoder.setstate	setstate(self, state)	modelled	bytecode-wp-w18e-Lib-encodings-utf-8-sig-py-IncrementalEncoder-setstate	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/utf_8_sig.py	50	52	IncrementalDecoder.__init__	__init__(self, errors='strict')	modelled	bytecode-wp-w10p-Lib-encodings-utf-8-sig-py-IncrementalDecoder---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/utf_8_sig.py	54	69	IncrementalDecoder._buffer_decode	_buffer_decode(self, input, errors, final)	modelled	bytecode-wp-w17x-Lib-encodings-utf-8-sig-py-IncrementalDecoder--buffer-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/utf_8_sig.py	71	73	IncrementalDecoder.reset	reset(self)	modelled	bytecode-wp-w10p-Lib-encodings-utf-8-sig-py-IncrementalDecoder-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/utf_8_sig.py	75	78	IncrementalDecoder.getstate	getstate(self)	modelled	bytecode-wp-w10p-Lib-encodings-utf-8-sig-py-IncrementalDecoder-getstate	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/utf_8_sig.py	80	83	IncrementalDecoder.setstate	setstate(self, state)	modelled	bytecode-wp-w10p-Lib-encodings-utf-8-sig-py-IncrementalDecoder-setstate	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/utf_8_sig.py	86	91	StreamWriter.reset	reset(self)	todo		
-Lib/encodings/utf_8_sig.py	93	95	StreamWriter.encode	encode(self, input, errors='strict')	todo		
+Lib/encodings/utf_8_sig.py	93	95	StreamWriter.encode	encode(self, input, errors='strict')	modelled	bytecode-wp-w10p-Lib-encodings-utf-8-sig-py-StreamWriter-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/utf_8_sig.py	98	103	StreamReader.reset	reset(self)	todo		
-Lib/encodings/utf_8_sig.py	105	117	StreamReader.decode	decode(self, input, errors='strict')	todo		
-Lib/encodings/utf_8_sig.py	121	130	getregentry	getregentry()	todo		
+Lib/encodings/utf_8_sig.py	105	117	StreamReader.decode	decode(self, input, errors='strict')	modelled	bytecode-wp-w10p-Lib-encodings-utf-8-sig-py-StreamReader-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/utf_8_sig.py	121	130	getregentry	getregentry()	modelled	bytecode-wp-w17x-Lib-encodings-utf-8-sig-py-getregentry	bytecode-wp (CPython 3.15.2, E37 external spec)

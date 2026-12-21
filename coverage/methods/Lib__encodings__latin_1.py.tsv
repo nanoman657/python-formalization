@@ -1,4 +1,4 @@
 file	line	endline	name	signature	status	entry	note
-Lib/encodings/latin_1.py	21	22	IncrementalEncoder.encode	encode(self, input, final=False)	todo		
-Lib/encodings/latin_1.py	25	26	IncrementalDecoder.decode	decode(self, input, final=False)	todo		
-Lib/encodings/latin_1.py	41	50	getregentry	getregentry()	todo		
+Lib/encodings/latin_1.py	21	22	IncrementalEncoder.encode	encode(self, input, final=False)	modelled	bytecode-wp-w10m-Lib-encodings-latin-1-py-IncrementalEncoder-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/latin_1.py	25	26	IncrementalDecoder.decode	decode(self, input, final=False)	modelled	bytecode-wp-w10m-Lib-encodings-latin-1-py-IncrementalDecoder-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/latin_1.py	41	50	getregentry	getregentry()	modelled	bytecode-wp-w17x-Lib-encodings-latin-1-py-getregentry	bytecode-wp (CPython 3.15.2, E37 external spec)

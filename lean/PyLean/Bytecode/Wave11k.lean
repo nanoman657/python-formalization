@@ -96,7 +96,6 @@ theorem w11k_Lib_importlib_metadata___init___py__top_level_declared_wp : w11k_Li
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11k_Lib_importlib_metadata__collections_py_Pair_parse_code : Code :=
 {
   name := "parse"
@@ -160,7 +159,6 @@ theorem w11k_Lib_importlib_metadata__collections_py_Pair_parse_wp : w11k_Lib_imp
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11k_Lib_importlib_metadata__context_py_ExceptionTrap_type_code : Code :=
 {
   name := "type"
@@ -208,7 +206,6 @@ theorem w11k_Lib_importlib_metadata__context_py_ExceptionTrap_type_wp : w11k_Lib
   unfold w11k_Lib_importlib_metadata__context_py_ExceptionTrap_type_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11k_Lib_importlib_metadata__context_py_ExceptionTrap_value_code : Code :=
 {
@@ -258,7 +255,6 @@ theorem w11k_Lib_importlib_metadata__context_py_ExceptionTrap_value_wp : w11k_Li
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11k_Lib_importlib_metadata__context_py_ExceptionTrap_tb_code : Code :=
 {
   name := "tb"
@@ -306,7 +302,6 @@ theorem w11k_Lib_importlib_metadata__context_py_ExceptionTrap_tb_wp : w11k_Lib_i
   unfold w11k_Lib_importlib_metadata__context_py_ExceptionTrap_tb_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11k_Lib_importlib_metadata__context_py_ExceptionTrap___exit___code : Code :=
 {
@@ -424,7 +419,6 @@ theorem w11k_Lib_importlib_metadata__context_py_ExceptionTrap___exit___wp : w11k
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11k_Lib_importlib_metadata__itertools_py_bucket___contains___code : Code :=
 {
   name := "__contains__"
@@ -441,6 +435,7 @@ def w11k_Lib_importlib_metadata__itertools_py_bucket___contains___code : Code :=
   names := #["_validator", "next", "_cache", "appendleft", "StopIteration"]
   localsplusnames := #["self", "value", "item"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .RETURN_VALUE, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 1 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .RETURN_VALUE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[156, 17, 65, 17, 0, 193, 17, 11, 65, 32, 3, 193, 31, 1, 65, 32, 3]
 }
 
 def w11k_Lib_importlib_metadata__itertools_py_bucket___contains___spec : Prop :=
@@ -510,7 +505,6 @@ theorem w11k_Lib_importlib_metadata__itertools_py_bucket___contains___wp : w11k_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11k_Lib_importlib_metadata__text_py_FoldedCase___lt___code : Code :=
 {
   name := "__lt__"
@@ -568,7 +562,6 @@ theorem w11k_Lib_importlib_metadata__text_py_FoldedCase___lt___wp : w11k_Lib_imp
   unfold w11k_Lib_importlib_metadata__text_py_FoldedCase___lt___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11k_Lib_importlib_metadata__text_py_FoldedCase___gt___code : Code :=
 {
@@ -628,7 +621,6 @@ theorem w11k_Lib_importlib_metadata__text_py_FoldedCase___gt___wp : w11k_Lib_imp
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11k_Lib_importlib_metadata__text_py_FoldedCase___eq___code : Code :=
 {
   name := "__eq__"
@@ -686,7 +678,6 @@ theorem w11k_Lib_importlib_metadata__text_py_FoldedCase___eq___wp : w11k_Lib_imp
   unfold w11k_Lib_importlib_metadata__text_py_FoldedCase___eq___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11k_Lib_importlib_metadata__text_py_FoldedCase___ne___code : Code :=
 {
@@ -746,7 +737,6 @@ theorem w11k_Lib_importlib_metadata__text_py_FoldedCase___ne___wp : w11k_Lib_imp
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11k_Lib_importlib_metadata__text_py_FoldedCase_in__code : Code :=
 {
   name := "in_"
@@ -799,7 +789,6 @@ theorem w11k_Lib_importlib_metadata__text_py_FoldedCase_in__wp : w11k_Lib_import
   unfold w11k_Lib_importlib_metadata__text_py_FoldedCase_in__spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11k_Lib_importlib_metadata__text_py_FoldedCase_split_code : Code :=
 {
@@ -868,7 +857,6 @@ theorem w11k_Lib_importlib_metadata__text_py_FoldedCase_split_wp : w11k_Lib_impo
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11k_Lib_importlib_resources__adapters_py__io_wrapper_code : Code :=
 {
   name := "_io_wrapper"
@@ -904,7 +892,6 @@ theorem w11k_Lib_importlib_resources__adapters_py__io_wrapper_wp : w11k_Lib_impo
   unfold w11k_Lib_importlib_resources__adapters_py__io_wrapper_spec
   intros
   bytecode_wp
-
 
 def w11k_Lib_importlib_resources__adapters_py_CompatibilityFiles_SpecPath_joinpath_code : Code :=
 {
@@ -982,7 +969,6 @@ theorem w11k_Lib_importlib_resources__adapters_py_CompatibilityFiles_SpecPath_jo
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11k_Lib_importlib_resources__adapters_py_CompatibilityFiles_OrphanPath___init___code : Code :=
 {
   name := "__init__"
@@ -1017,7 +1003,6 @@ theorem w11k_Lib_importlib_resources__adapters_py_CompatibilityFiles_OrphanPath_
   unfold w11k_Lib_importlib_resources__adapters_py_CompatibilityFiles_OrphanPath___init___spec
   intros
   bytecode_wp
-
 
 def w11k_Lib_importlib_resources__adapters_py_CompatibilityFiles_OrphanPath_name_code : Code :=
 {
@@ -1066,7 +1051,6 @@ theorem w11k_Lib_importlib_resources__adapters_py_CompatibilityFiles_OrphanPath_
   unfold w11k_Lib_importlib_resources__adapters_py_CompatibilityFiles_OrphanPath_name_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11k_Lib_importlib_resources__adapters_py_CompatibilityFiles_OrphanPath_open_code : Code :=
 {
@@ -1117,7 +1101,6 @@ theorem w11k_Lib_importlib_resources__adapters_py_CompatibilityFiles_OrphanPath_
   unfold w11k_Lib_importlib_resources__adapters_py_CompatibilityFiles_OrphanPath_open_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11k_Lib_importlib_resources__adapters_py_CompatibilityFiles__native_code : Code :=
 {
@@ -1191,7 +1174,6 @@ theorem w11k_Lib_importlib_resources__adapters_py_CompatibilityFiles__native_wp 
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11k_Lib_importlib_resources__common_py_get_resource_reader_code : Code :=
 {
@@ -1275,7 +1257,6 @@ theorem w11k_Lib_importlib_resources__common_py_get_resource_reader_wp : w11k_Li
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11k_Lib_importlib_resources__common_py__assert_spec_code : Code :=
 {
   name := "_assert_spec"
@@ -1346,7 +1327,6 @@ theorem w11k_Lib_importlib_resources__common_py__assert_spec_wp : w11k_Lib_impor
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11k_Lib_importlib_resources__common_py__is_present_dir_code : Code :=
 {
   name := "_is_present_dir"
@@ -1363,6 +1343,7 @@ def w11k_Lib_importlib_resources__common_py__is_present_dir_code : Code :=
   names := #["contextlib", "suppress", "FileNotFoundError", "is_dir"]
   localsplusnames := #["path"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_GLOBAL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .SWAP, arg := 2 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .RETURN_VALUE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[164, 16, 63, 5, 191, 11, 65, 16, 9]
 }
 
 def w11k_Lib_importlib_resources__common_py__is_present_dir_spec : Prop :=
@@ -1413,7 +1394,6 @@ theorem w11k_Lib_importlib_resources__common_py__is_present_dir_wp : w11k_Lib_im
   unfold w11k_Lib_importlib_resources__common_py__is_present_dir_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11k_Lib_importlib_resources__functional_py_open_binary_code : Code :=
 {
@@ -1470,7 +1450,6 @@ theorem w11k_Lib_importlib_resources__functional_py_open_binary_wp : w11k_Lib_im
   unfold w11k_Lib_importlib_resources__functional_py_open_binary_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11k_Lib_importlib_resources__functional_py_open_text_code (k_2 : Val) : Code :=
 {
@@ -1538,7 +1517,6 @@ theorem w11k_Lib_importlib_resources__functional_py_open_text_wp : w11k_Lib_impo
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11k_Lib_importlib_resources__functional_py_read_text_code (k_1 : Val) : Code :=
 {
   name := "read_text"
@@ -1605,7 +1583,6 @@ theorem w11k_Lib_importlib_resources__functional_py_read_text_wp : w11k_Lib_impo
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11k_Lib_importlib_resources__functional_py__get_encoding_arg_code : Code :=
 {
   name := "_get_encoding_arg"
@@ -1653,7 +1630,6 @@ theorem w11k_Lib_importlib_resources__functional_py__get_encoding_arg_wp : w11k_
   unfold w11k_Lib_importlib_resources__functional_py__get_encoding_arg_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11k_Lib_importlib_resources__functional_py__get_resource_code : Code :=
 {
@@ -1745,7 +1721,6 @@ theorem w11k_Lib_importlib_resources__functional_py__get_resource_wp : w11k_Lib_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11k_Lib_importlib_resources_abc_py_Traversable___truediv___code : Code :=
 {
   name := "__truediv__"
@@ -1797,7 +1772,6 @@ theorem w11k_Lib_importlib_resources_abc_py_Traversable___truediv___wp : w11k_Li
   unfold w11k_Lib_importlib_resources_abc_py_Traversable___truediv___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11k_Lib_importlib_resources_abc_py_TraversableResources_open_resource_code : Code :=
 {
@@ -1861,7 +1835,6 @@ theorem w11k_Lib_importlib_resources_abc_py_TraversableResources_open_resource_w
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11k_Lib_importlib_resources_abc_py_TraversableResources_resource_path_code : Code :=
 {
   name := "resource_path"
@@ -1912,7 +1885,6 @@ theorem w11k_Lib_importlib_resources_abc_py_TraversableResources_resource_path_w
   unfold w11k_Lib_importlib_resources_abc_py_TraversableResources_resource_path_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w11k-Lib-importlib-metadata---init---py--top-level-declared"

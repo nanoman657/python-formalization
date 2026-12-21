@@ -72,7 +72,6 @@ theorem w16i_Lib_tkinter___init___py_XView_xview_scroll_wp : w16i_Lib_tkinter___
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16i_Lib_tkinter___init___py_YView_yview_moveto_code : Code :=
 {
   name := "yview_moveto"
@@ -126,7 +125,6 @@ theorem w16i_Lib_tkinter___init___py_YView_yview_moveto_wp : w16i_Lib_tkinter___
   unfold w16i_Lib_tkinter___init___py_YView_yview_moveto_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16i_Lib_tkinter___init___py_YView_yview_scroll_code : Code :=
 {
@@ -182,7 +180,6 @@ theorem w16i_Lib_tkinter___init___py_YView_yview_scroll_wp : w16i_Lib_tkinter___
   unfold w16i_Lib_tkinter___init___py_YView_yview_scroll_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16i_Lib_tkinter___init___py_Wm_wm_aspect_code : Code :=
 {
@@ -246,7 +243,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_aspect_wp : w16i_Lib_tkinter___init__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16i_Lib_tkinter___init___py_Wm_wm_client_code : Code :=
 {
   name := "wm_client"
@@ -301,7 +297,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_client_wp : w16i_Lib_tkinter___init__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16i_Lib_tkinter___init___py_Wm_wm_colormapwindows_code : Code :=
 {
   name := "wm_colormapwindows"
@@ -318,6 +313,7 @@ def w16i_Lib_tkinter___init___py_Wm_wm_colormapwindows_code : Code :=
   names := #["len", "_w", "tk", "call", "splitlist", "_nametowidget"]
   localsplusnames := #["self", "wlist", "args", "x"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 1 }, { op := .COMPARE_OP, arg := 148 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .BUILD_TUPLE, arg := 1 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BUILD_TUPLE, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 30 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 3 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 20 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 22 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 3 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 3 }, { op := .RERAISE, arg := 0 }]
+  exceptiontable := #[194, 5, 28, 66, 36, 4]
 }
 
 def w16i_Lib_tkinter___init___py_Wm_wm_colormapwindows_spec : Prop :=
@@ -336,7 +332,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_colormapwindows_wp : w16i_Lib_tkinter
   unfold w16i_Lib_tkinter___init___py_Wm_wm_colormapwindows_spec
   intros
   bytecode_wp
-
 
 def w16i_Lib_tkinter___init___py_Wm_wm_command_code : Code :=
 {
@@ -392,7 +387,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_command_wp : w16i_Lib_tkinter___init_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16i_Lib_tkinter___init___py_Wm_wm_deiconify_code : Code :=
 {
   name := "wm_deiconify"
@@ -445,7 +439,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_deiconify_wp : w16i_Lib_tkinter___ini
   unfold w16i_Lib_tkinter___init___py_Wm_wm_deiconify_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16i_Lib_tkinter___init___py_Wm_wm_focusmodel_code : Code :=
 {
@@ -501,7 +494,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_focusmodel_wp : w16i_Lib_tkinter___in
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16i_Lib_tkinter___init___py_Wm_wm_forget_code : Code :=
 {
   name := "wm_forget"
@@ -554,7 +546,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_forget_wp : w16i_Lib_tkinter___init__
   unfold w16i_Lib_tkinter___init___py_Wm_wm_forget_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16i_Lib_tkinter___init___py_Wm_wm_frame_code : Code :=
 {
@@ -609,7 +600,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_frame_wp : w16i_Lib_tkinter___init___
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16i_Lib_tkinter___init___py_Wm_wm_geometry_code : Code :=
 {
   name := "wm_geometry"
@@ -663,7 +653,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_geometry_wp : w16i_Lib_tkinter___init
   unfold w16i_Lib_tkinter___init___py_Wm_wm_geometry_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16i_Lib_tkinter___init___py_Wm_wm_grid_code : Code :=
 {
@@ -727,7 +716,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_grid_wp : w16i_Lib_tkinter___init___p
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16i_Lib_tkinter___init___py_Wm_wm_group_code : Code :=
 {
   name := "wm_group"
@@ -781,7 +769,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_group_wp : w16i_Lib_tkinter___init___
   unfold w16i_Lib_tkinter___init___py_Wm_wm_group_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16i_Lib_tkinter___init___py_Wm_wm_iconbitmap_code : Code :=
 {
@@ -875,7 +862,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_iconbitmap_wp : w16i_Lib_tkinter___in
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16i_Lib_tkinter___init___py_Wm_wm_iconify_code : Code :=
 {
   name := "wm_iconify"
@@ -928,7 +914,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_iconify_wp : w16i_Lib_tkinter___init_
   unfold w16i_Lib_tkinter___init___py_Wm_wm_iconify_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16i_Lib_tkinter___init___py_Wm_wm_iconmask_code : Code :=
 {
@@ -984,7 +969,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_iconmask_wp : w16i_Lib_tkinter___init
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16i_Lib_tkinter___init___py_Wm_wm_iconname_code : Code :=
 {
   name := "wm_iconname"
@@ -1038,7 +1022,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_iconname_wp : w16i_Lib_tkinter___init
   unfold w16i_Lib_tkinter___init___py_Wm_wm_iconname_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16i_Lib_tkinter___init___py_Wm_wm_iconposition_code : Code :=
 {
@@ -1100,7 +1083,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_iconposition_wp : w16i_Lib_tkinter___
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16i_Lib_tkinter___init___py_Wm_wm_iconwindow_code : Code :=
 {
   name := "wm_iconwindow"
@@ -1155,7 +1137,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_iconwindow_wp : w16i_Lib_tkinter___in
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16i_Lib_tkinter___init___py_Wm_wm_manage_code : Code :=
 {
   name := "wm_manage"
@@ -1208,7 +1189,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_manage_wp : w16i_Lib_tkinter___init__
   unfold w16i_Lib_tkinter___init___py_Wm_wm_manage_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16i_Lib_tkinter___init___py_Wm_wm_maxsize_code : Code :=
 {
@@ -1270,7 +1250,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_maxsize_wp : w16i_Lib_tkinter___init_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16i_Lib_tkinter___init___py_Wm_wm_minsize_code : Code :=
 {
   name := "wm_minsize"
@@ -1331,7 +1310,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_minsize_wp : w16i_Lib_tkinter___init_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16i_Lib_tkinter___init___py_Wm_wm_overrideredirect_code : Code :=
 {
   name := "wm_overrideredirect"
@@ -1391,7 +1369,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_overrideredirect_wp : w16i_Lib_tkinte
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16i_Lib_tkinter___init___py_Wm_wm_positionfrom_code : Code :=
 {
   name := "wm_positionfrom"
@@ -1445,7 +1422,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_positionfrom_wp : w16i_Lib_tkinter___
   unfold w16i_Lib_tkinter___init___py_Wm_wm_positionfrom_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16i_Lib_tkinter___init___py_Wm_wm_protocol_code : Code :=
 {
@@ -1540,7 +1516,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_protocol_wp : w16i_Lib_tkinter___init
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16i_Lib_tkinter___init___py_Wm_wm_resizable_code : Code :=
 {
   name := "wm_resizable"
@@ -1596,7 +1571,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_resizable_wp : w16i_Lib_tkinter___ini
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16i_Lib_tkinter___init___py_Wm_wm_sizefrom_code : Code :=
 {
   name := "wm_sizefrom"
@@ -1650,7 +1624,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_sizefrom_wp : w16i_Lib_tkinter___init
   unfold w16i_Lib_tkinter___init___py_Wm_wm_sizefrom_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16i_Lib_tkinter___init___py_Wm_wm_state_code : Code :=
 {
@@ -1706,7 +1679,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_state_wp : w16i_Lib_tkinter___init___
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16i_Lib_tkinter___init___py_Wm_wm_title_code : Code :=
 {
   name := "wm_title"
@@ -1760,7 +1732,6 @@ theorem w16i_Lib_tkinter___init___py_Wm_wm_title_wp : w16i_Lib_tkinter___init___
   unfold w16i_Lib_tkinter___init___py_Wm_wm_title_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w16i-Lib-tkinter---init---py-XView-xview-scroll"

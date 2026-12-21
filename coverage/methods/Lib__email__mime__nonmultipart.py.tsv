@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Lib/email/mime/nonmultipart.py	16	21	MIMENonMultipart.attach	attach(self, payload)	todo		
+Lib/email/mime/nonmultipart.py	16	21	MIMENonMultipart.attach	attach(self, payload)	modelled	bytecode-wp-w5c-Lib-email-mime-nonmultipart-py-MIMENonMultipart-attach	bytecode-wp (CPython 3.15.2, E37 external spec)

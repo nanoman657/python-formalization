@@ -52,7 +52,6 @@ theorem w13i_Lib_sysconfig___init___py__installation_is_relocated_wp : w13i_Lib_
   intros
   bytecode_wp
 
-
 def w13i_Lib_sysconfig___init___py__init_posix_code : Code :=
 {
   name := "_init_posix"
@@ -109,7 +108,6 @@ theorem w13i_Lib_sysconfig___init___py__init_posix_wp : w13i_Lib_sysconfig___ini
   unfold w13i_Lib_sysconfig___init___py__init_posix_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13i_Lib_sysconfig___init___py_get_config_h_filename_code : Code :=
 {
@@ -169,7 +167,6 @@ theorem w13i_Lib_sysconfig___init___py_get_config_h_filename_wp : w13i_Lib_sysco
   unfold w13i_Lib_sysconfig___init___py_get_config_h_filename_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13i_Lib_sysconfig___init___py_get_paths_code : Code :=
 {
@@ -240,7 +237,6 @@ theorem w13i_Lib_sysconfig___init___py_get_paths_wp : w13i_Lib_sysconfig___init_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13i_Lib_sysconfig___init___py_get_path_code : Code :=
 {
   name := "get_path"
@@ -295,7 +291,6 @@ theorem w13i_Lib_sysconfig___init___py_get_path_wp : w13i_Lib_sysconfig___init__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13i_Lib_sysconfig___init___py_get_platform_code (k_21 : Val) (k_26 : Val) (k_31 : Val) (k_33 : Val) (k_34 : Val) : Code :=
 {
   name := "get_platform"
@@ -330,7 +325,6 @@ theorem w13i_Lib_sysconfig___init___py_get_platform_wp : w13i_Lib_sysconfig___in
   unfold w13i_Lib_sysconfig___init___py_get_platform_spec
   intros
   bytecode_wp
-
 
 def w13i_Lib_sysconfig___init___py__get_python_version_abi_code : Code :=
 {
@@ -383,7 +377,6 @@ theorem w13i_Lib_sysconfig___init___py__get_python_version_abi_wp : w13i_Lib_sys
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13i_Lib_sysconfig___main___py__get_pybuilddir_code : Code :=
 {
   name := "_get_pybuilddir"
@@ -418,7 +411,6 @@ theorem w13i_Lib_sysconfig___main___py__get_pybuilddir_wp : w13i_Lib_sysconfig__
   unfold w13i_Lib_sysconfig___main___py__get_pybuilddir_spec
   intros
   bytecode_wp
-
 
 def w13i_Lib_sysconfig___main___py__get_json_data_name_code : Code :=
 {
@@ -505,7 +497,6 @@ theorem w13i_Lib_sysconfig___main___py__get_json_data_name_wp : w13i_Lib_sysconf
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13i_Lib_tabnanny_py_Whitespace_longest_run_of_spaces_code : Code :=
 {
   name := "longest_run_of_spaces"
@@ -567,7 +558,6 @@ theorem w13i_Lib_tabnanny_py_Whitespace_longest_run_of_spaces_wp : w13i_Lib_tabn
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13i_Lib_tabnanny_py_Whitespace_equal_code : Code :=
 {
   name := "equal"
@@ -618,7 +608,6 @@ theorem w13i_Lib_tabnanny_py_Whitespace_equal_wp : w13i_Lib_tabnanny_py_Whitespa
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13i_Lib_tabnanny_py_Whitespace_less_code : Code :=
 {
   name := "less"
@@ -654,7 +643,6 @@ theorem w13i_Lib_tabnanny_py_Whitespace_less_wp : w13i_Lib_tabnanny_py_Whitespac
   unfold w13i_Lib_tabnanny_py_Whitespace_less_spec
   intros
   bytecode_wp
-
 
 def w13i_Lib_tabnanny_py___getattr___code (k_1 : Val) (k_2 : Val) (k_6 : Val) : Code :=
 {
@@ -692,7 +680,6 @@ theorem w13i_Lib_tabnanny_py___getattr___wp : w13i_Lib_tabnanny_py___getattr___s
   intros
   bytecode_wp
 
-
 def w13i_Lib_tempfile_py__RandomNameSequence_rng_code : Code :=
 {
   name := "rng"
@@ -727,7 +714,6 @@ theorem w13i_Lib_tempfile_py__RandomNameSequence_rng_wp : w13i_Lib_tempfile_py__
   unfold w13i_Lib_tempfile_py__RandomNameSequence_rng_spec
   intros
   bytecode_wp
-
 
 def w13i_Lib_tempfile_py__RandomNameSequence___next___code (k_1 : Val) : Code :=
 {
@@ -787,7 +773,6 @@ theorem w13i_Lib_tempfile_py__RandomNameSequence___next___wp : w13i_Lib_tempfile
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13i_Lib_tempfile_py__resetperms_code : Code :=
 {
   name := "_resetperms"
@@ -844,7 +829,6 @@ theorem w13i_Lib_tempfile_py__resetperms_wp : w13i_Lib_tempfile_py__resetperms_s
   unfold w13i_Lib_tempfile_py__resetperms_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13i_Lib_tempfile_py__resetperms_fd_code : Code :=
 {
@@ -937,7 +921,6 @@ theorem w13i_Lib_tempfile_py__resetperms_fd_wp : w13i_Lib_tempfile_py__resetperm
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13i_Lib_tempfile_py__TemporaryFileCloser_cleanup_code : Code :=
 {
   name := "cleanup"
@@ -954,6 +937,7 @@ def w13i_Lib_tempfile_py__TemporaryFileCloser_cleanup_code : Code :=
   names := #["cleanup_called", "close_called", "file", "close", "delete", "delete_on_close", "name", "FileNotFoundError"]
   localsplusnames := #["self", "windows", "unlink"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 129 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .STORE_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 34 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .STORE_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 50 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 22 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 65 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST, arg := 1 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 38 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST, arg := 2 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }, { op := .RERAISE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[156, 51, 66, 40, 0, 193, 60, 18, 66, 22, 0, 194, 22, 11, 66, 37, 3, 194, 36, 1, 66, 37, 3, 194, 40, 45, 67, 60, 3, 195, 22, 18, 67, 41, 4, 195, 40, 1, 67, 60, 3, 195, 41, 11, 67, 55, 7, 195, 52, 2, 67, 60, 3, 195, 54, 1, 67, 55, 7, 195, 55, 5, 67, 60, 3]
 }
 
 def w13i_Lib_tempfile_py__TemporaryFileCloser_cleanup_spec : Prop :=
@@ -1202,7 +1186,6 @@ theorem w13i_Lib_tempfile_py__TemporaryFileCloser_cleanup_wp : w13i_Lib_tempfile
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13i_Lib_tempfile_py__TemporaryFileCloser_close_code : Code :=
 {
   name := "close"
@@ -1219,6 +1202,7 @@ def w13i_Lib_tempfile_py__TemporaryFileCloser_close_code : Code :=
   names := #["close_called", "file", "close", "delete", "delete_on_close", "cleanup"]
   localsplusnames := #["self"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 93 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .STORE_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 39 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 37 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[156, 26, 65, 50, 0, 193, 50, 56, 66, 42, 3]
 }
 
 def w13i_Lib_tempfile_py__TemporaryFileCloser_close_spec : Prop :=
@@ -1326,7 +1310,6 @@ theorem w13i_Lib_tempfile_py__TemporaryFileCloser_close_wp : w13i_Lib_tempfile_p
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13i_Lib_tempfile_py__TemporaryFileCloser___del___code : Code :=
 {
   name := "__del__"
@@ -1408,7 +1391,6 @@ theorem w13i_Lib_tempfile_py__TemporaryFileCloser___del___wp : w13i_Lib_tempfile
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13i_Lib_tempfile_py__TemporaryFileWrapper___repr___code : Code :=
 {
   name := "__repr__"
@@ -1466,7 +1448,6 @@ theorem w13i_Lib_tempfile_py__TemporaryFileWrapper___repr___wp : w13i_Lib_tempfi
   unfold w13i_Lib_tempfile_py__TemporaryFileWrapper___repr___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13i_Lib_tempfile_py_SpooledTemporaryFile__check_code : Code :=
 {
@@ -1531,7 +1512,6 @@ theorem w13i_Lib_tempfile_py_SpooledTemporaryFile__check_wp : w13i_Lib_tempfile_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13i_Lib_tempfile_py_SpooledTemporaryFile___enter___code : Code :=
 {
@@ -1601,7 +1581,6 @@ theorem w13i_Lib_tempfile_py_SpooledTemporaryFile___enter___wp : w13i_Lib_tempfi
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13i_Lib_tempfile_py_SpooledTemporaryFile_truncate_code : Code :=
 {
@@ -1673,7 +1652,6 @@ theorem w13i_Lib_tempfile_py_SpooledTemporaryFile_truncate_wp : w13i_Lib_tempfil
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13i_Lib_tempfile_py_SpooledTemporaryFile_writelines_code : Code :=
 {
   name := "writelines"
@@ -1709,7 +1687,6 @@ theorem w13i_Lib_tempfile_py_SpooledTemporaryFile_writelines_wp : w13i_Lib_tempf
   unfold w13i_Lib_tempfile_py_SpooledTemporaryFile_writelines_spec
   intros
   bytecode_wp
-
 
 def w13i_Lib_tempfile_py_TemporaryDirectory___init___code (k_1 : Val) : Code :=
 {
@@ -1786,7 +1763,6 @@ theorem w13i_Lib_tempfile_py_TemporaryDirectory___init___wp : w13i_Lib_tempfile_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13i_Lib_tempfile_py_TemporaryDirectory___repr___code : Code :=
 {
   name := "__repr__"
@@ -1839,7 +1815,6 @@ theorem w13i_Lib_tempfile_py_TemporaryDirectory___repr___wp : w13i_Lib_tempfile_
   unfold w13i_Lib_tempfile_py_TemporaryDirectory___repr___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13i_Lib_tempfile_py_TemporaryDirectory___exit___code : Code :=
 {
@@ -1906,7 +1881,6 @@ theorem w13i_Lib_tempfile_py_TemporaryDirectory___exit___wp : w13i_Lib_tempfile_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13i_Lib_threading_py_RLock_code : Code :=
 {
@@ -1976,7 +1950,6 @@ theorem w13i_Lib_threading_py_RLock_wp : w13i_Lib_threading_py_RLock_spec := by
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13i_Lib_threading_py__RLock___init___code : Code :=
 {
   name := "__init__"
@@ -2029,7 +2002,6 @@ theorem w13i_Lib_threading_py__RLock___init___wp : w13i_Lib_threading_py__RLock_
   unfold w13i_Lib_threading_py__RLock___init___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w13i-Lib-sysconfig---init---py--installation-is-relocated"

@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 14 (Wave14f): 30 CPython 3.15.2 functions passing
+Wave 14 (Wave14f): 27 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -80,7 +80,6 @@ theorem w14f_Lib_webbrowser_py_main_wp : w14f_Lib_webbrowser_py_main_spec := by
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14f_Lib_wsgiref_handlers_py_BaseHandler_cleanup_headers_code : Code :=
 {
   name := "cleanup_headers"
@@ -146,7 +145,6 @@ theorem w14f_Lib_wsgiref_handlers_py_BaseHandler_cleanup_headers_wp : w14f_Lib_w
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14f_Lib_wsgiref_handlers_py_BaseHandler__convert_string_type_code : Code :=
 {
@@ -234,7 +232,6 @@ theorem w14f_Lib_wsgiref_handlers_py_BaseHandler__convert_string_type_wp : w14f_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14f_Lib_wsgiref_handlers_py_BaseHandler_write_code : Code :=
 {
@@ -405,7 +402,6 @@ theorem w14f_Lib_wsgiref_handlers_py_BaseHandler_write_wp : w14f_Lib_wsgiref_han
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14f_Lib_wsgiref_handlers_py_BaseHandler_sendfile_code : Code :=
 {
   name := "sendfile"
@@ -439,7 +435,6 @@ theorem w14f_Lib_wsgiref_handlers_py_BaseHandler_sendfile_wp : w14f_Lib_wsgiref_
   unfold w14f_Lib_wsgiref_handlers_py_BaseHandler_sendfile_spec
   intros
   bytecode_wp
-
 
 def w14f_Lib_wsgiref_handlers_py_BaseHandler_finish_content_code : Code :=
 {
@@ -512,7 +507,6 @@ theorem w14f_Lib_wsgiref_handlers_py_BaseHandler_finish_content_wp : w14f_Lib_ws
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14f_Lib_wsgiref_handlers_py_BaseHandler_send_headers_code : Code :=
 {
@@ -650,7 +644,6 @@ theorem w14f_Lib_wsgiref_handlers_py_BaseHandler_send_headers_wp : w14f_Lib_wsgi
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14f_Lib_wsgiref_handlers_py_BaseHandler_result_is_file_code : Code :=
 {
   name := "result_is_file"
@@ -720,7 +713,6 @@ theorem w14f_Lib_wsgiref_handlers_py_BaseHandler_result_is_file_wp : w14f_Lib_ws
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14f_Lib_wsgiref_handlers_py_BaseHandler_client_is_modern_code : Code :=
 {
   name := "client_is_modern"
@@ -774,7 +766,6 @@ theorem w14f_Lib_wsgiref_handlers_py_BaseHandler_client_is_modern_wp : w14f_Lib_
   unfold w14f_Lib_wsgiref_handlers_py_BaseHandler_client_is_modern_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14f_Lib_wsgiref_handlers_py_BaseHandler_handle_error_code : Code :=
 {
@@ -872,7 +863,6 @@ theorem w14f_Lib_wsgiref_handlers_py_BaseHandler_handle_error_wp : w14f_Lib_wsgi
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14f_Lib_wsgiref_handlers_py_BaseHandler__write_code : Code :=
 {
   name := "_write"
@@ -918,7 +908,6 @@ theorem w14f_Lib_wsgiref_handlers_py_BaseHandler__write_wp : w14f_Lib_wsgiref_ha
   unfold w14f_Lib_wsgiref_handlers_py_BaseHandler__write_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14f_Lib_wsgiref_handlers_py_BaseHandler__flush_code : Code :=
 {
@@ -966,7 +955,6 @@ theorem w14f_Lib_wsgiref_handlers_py_BaseHandler__flush_wp : w14f_Lib_wsgiref_ha
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14f_Lib_wsgiref_handlers_py_BaseHandler_get_stdin_code : Code :=
 {
   name := "get_stdin"
@@ -1012,7 +1000,6 @@ theorem w14f_Lib_wsgiref_handlers_py_BaseHandler_get_stdin_wp : w14f_Lib_wsgiref
   unfold w14f_Lib_wsgiref_handlers_py_BaseHandler_get_stdin_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14f_Lib_wsgiref_handlers_py_BaseHandler_get_stderr_code : Code :=
 {
@@ -1060,7 +1047,6 @@ theorem w14f_Lib_wsgiref_handlers_py_BaseHandler_get_stderr_wp : w14f_Lib_wsgire
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14f_Lib_wsgiref_handlers_py_BaseHandler_add_cgi_vars_code : Code :=
 {
   name := "add_cgi_vars"
@@ -1106,7 +1092,6 @@ theorem w14f_Lib_wsgiref_handlers_py_BaseHandler_add_cgi_vars_wp : w14f_Lib_wsgi
   unfold w14f_Lib_wsgiref_handlers_py_BaseHandler_add_cgi_vars_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14f_Lib_wsgiref_handlers_py_CGIHandler___init___code (k_1 : Val) : Code :=
 {
@@ -1173,7 +1158,6 @@ theorem w14f_Lib_wsgiref_handlers_py_CGIHandler___init___wp : w14f_Lib_wsgiref_h
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14f_Lib_wsgiref_headers_py__formatparam_code : Code :=
 {
   name := "_formatparam"
@@ -1222,44 +1206,6 @@ theorem w14f_Lib_wsgiref_headers_py__formatparam_wp : w14f_Lib_wsgiref_headers_p
   unfold w14f_Lib_wsgiref_headers_py__formatparam_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
-
-def w14f_Lib_wsgiref_headers_py_Headers___delitem___code (k_1 : Val) (k_2 : Val) : Code :=
-{
-  name := "__delitem__"
-  qualname := "Headers.__delitem__"
-  flags := 201326595
-  argcount := 2
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 3
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 6
-  consts := #[.str "Delete all occurrences of a header, if present.\n\nDoes *not* raise an exception if the header is missing.\n", k_1, k_2]
-  names := #["_convert_string_type", "lower", "_headers"]
-  localsplusnames := #["self", "name", "kv"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL_KW, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 2 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 34 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 34 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .COMPARE_OP, arg := 119 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_BACKWARD, arg := 32 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 36 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .STORE_SUBSCR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w14f_Lib_wsgiref_headers_py_Headers___delitem___spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (k_1 k_2 arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w14f_Lib_wsgiref_headers_py_Headers___delitem___code k_1 k_2) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getMethod ctx (arg0) "_convert_string_type" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))
-
-theorem w14f_Lib_wsgiref_headers_py_Headers___delitem___wp : w14f_Lib_wsgiref_headers_py_Headers___delitem___spec := by
-  unfold w14f_Lib_wsgiref_headers_py_Headers___delitem___spec
-  intros
-  bytecode_wp
-
 
 def w14f_Lib_wsgiref_headers_py_Headers___contains___code : Code :=
 {
@@ -1313,44 +1259,6 @@ theorem w14f_Lib_wsgiref_headers_py_Headers___contains___wp : w14f_Lib_wsgiref_h
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
-def w14f_Lib_wsgiref_headers_py_Headers_get_all_code (k_1 : Val) : Code :=
-{
-  name := "get_all"
-  qualname := "Headers.get_all"
-  flags := 201326595
-  argcount := 2
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 3
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 6
-  consts := #[.str "Return a list of all the values for the named field.\n\nThese will be sorted in the order they appeared in the original header\nlist or were added to this instance, and may contain duplicates.  Any\nfields deleted and re-inserted are always appended to the header list.\nIf no fields exist with the given name, returns an empty list.\n", k_1]
-  names := #["_convert_string_type", "lower", "_headers"]
-  localsplusnames := #["self", "name", "kv"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL_KW, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 2 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 41 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 34 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_BACKWARD, arg := 32 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_SMALL_INT, arg := 1 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 43 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w14f_Lib_wsgiref_headers_py_Headers_get_all_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (k_1 arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w14f_Lib_wsgiref_headers_py_Headers_get_all_code k_1) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getMethod ctx (arg0) "_convert_string_type" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))
-
-theorem w14f_Lib_wsgiref_headers_py_Headers_get_all_wp : w14f_Lib_wsgiref_headers_py_Headers_get_all_spec := by
-  unfold w14f_Lib_wsgiref_headers_py_Headers_get_all_spec
-  intros
-  bytecode_wp
-
-
 def w14f_Lib_wsgiref_headers_py_Headers___repr___code : Code :=
 {
   name := "__repr__"
@@ -1401,43 +1309,6 @@ theorem w14f_Lib_wsgiref_headers_py_Headers___repr___wp : w14f_Lib_wsgiref_heade
   unfold w14f_Lib_wsgiref_headers_py_Headers___repr___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
-
-def w14f_Lib_wsgiref_headers_py_Headers___str___code : Code :=
-{
-  name := "__str__"
-  qualname := "Headers.__str__"
-  flags := 201326595
-  argcount := 1
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 2
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 8
-  consts := #[.str "str() returns the formatted headers, complete with end line,\nsuitable for direct HTTP transmission.", .str "\r\n", .str "%s: %s"]
-  names := #["join", "_headers"]
-  localsplusnames := #["self", "kv"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .BINARY_OP, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_COMMON_CONSTANT, arg := 8 }, { op := .LOAD_COMMON_CONSTANT, arg := 8 }, { op := .BUILD_LIST, arg := 2 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 1 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w14f_Lib_wsgiref_headers_py_Headers___str___spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w14f_Lib_wsgiref_headers_py_Headers___str___code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    (∀ ctx, om.getMethod ctx (.str "\r\n") "join" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))
-
-theorem w14f_Lib_wsgiref_headers_py_Headers___str___wp : w14f_Lib_wsgiref_headers_py_Headers___str___spec := by
-  unfold w14f_Lib_wsgiref_headers_py_Headers___str___spec
-  intros
-  bytecode_wp
-
 
 def w14f_Lib_wsgiref_headers_py_Headers___bytes___code : Code :=
 {
@@ -1494,7 +1365,6 @@ theorem w14f_Lib_wsgiref_headers_py_Headers___bytes___wp : w14f_Lib_wsgiref_head
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14f_Lib_wsgiref_simple_server_py_WSGIRequestHandler_handle_code (k_4 : Val) : Code :=
 {
   name := "handle"
@@ -1531,7 +1401,6 @@ theorem w14f_Lib_wsgiref_simple_server_py_WSGIRequestHandler_handle_wp : w14f_Li
   intros
   bytecode_wp
 
-
 def w14f_Lib_wsgiref_simple_server_py___getattr___code (k_1 : Val) (k_2 : Val) (k_6 : Val) : Code :=
 {
   name := "__getattr__"
@@ -1567,7 +1436,6 @@ theorem w14f_Lib_wsgiref_simple_server_py___getattr___wp : w14f_Lib_wsgiref_simp
   unfold w14f_Lib_wsgiref_simple_server_py___getattr___spec
   intros
   bytecode_wp
-
 
 def w14f_Lib_wsgiref_util_py_FileWrapper___next___code : Code :=
 {
@@ -1646,7 +1514,6 @@ theorem w14f_Lib_wsgiref_util_py_FileWrapper___next___wp : w14f_Lib_wsgiref_util
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14f_Lib_wsgiref_util_py_shift_path_info_code : Code :=
 {
   name := "shift_path_info"
@@ -1663,6 +1530,7 @@ def w14f_Lib_wsgiref_util_py_shift_path_info_code : Code :=
   names := #["get", "split", "posixpath", "normpath", "endswith", "join"]
   localsplusnames := #["environ", "path_info", "path_parts", "p", "name", "script_name"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_COMMON_CONSTANT, arg := 8 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_SMALL_INT, arg := 1 }, { op := .LOAD_COMMON_CONSTANT, arg := 11 }, { op := .BINARY_SLICE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 3 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 23 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 51 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_BACKWARD, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_CONST, arg := 3 }, { op := .COMPARE_OP, arg := 119 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_BACKWARD, arg := 21 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 25 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_SMALL_INT, arg := 1 }, { op := .LOAD_COMMON_CONSTANT, arg := 11 }, { op := .STORE_SLICE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_SMALL_INT, arg := 1 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_SMALL_INT, arg := 1 }, { op := .DELETE_SUBSCR, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 4 }, { op := .LOAD_COMMON_CONSTANT, arg := 8 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 5 }, { op := .LOAD_GLOBAL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .LOAD_CONST, arg := 2 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 5 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 11 }, { op := .BINARY_SLICE, arg := 0 }, { op := .STORE_FAST, arg := 5 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 33 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .LOAD_CONST, arg := 2 }, { op := .BINARY_OP, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 5 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 80 }, { op := .LOAD_CONST, arg := 4 }, { op := .STORE_SUBSCR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .STORE_SUBSCR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .LOAD_CONST, arg := 3 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 3 }, { op := .RERAISE, arg := 0 }]
+  exceptiontable := #[181, 31, 68, 3, 4]
 }
 
 def w14f_Lib_wsgiref_util_py_shift_path_info_spec : Prop :=
@@ -1700,7 +1568,6 @@ theorem w14f_Lib_wsgiref_util_py_shift_path_info_wp : w14f_Lib_wsgiref_util_py_s
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14f_Lib_wsgiref_util_py_setup_testing_defaults_code (k_15 : Val) (k_24 : Val) : Code :=
 {
   name := "setup_testing_defaults"
@@ -1736,7 +1603,6 @@ theorem w14f_Lib_wsgiref_util_py_setup_testing_defaults_wp : w14f_Lib_wsgiref_ut
   unfold w14f_Lib_wsgiref_util_py_setup_testing_defaults_spec
   intros
   bytecode_wp
-
 
 def w14f_Lib_wsgiref_validate_py_assert__code : Code :=
 {
@@ -1803,7 +1669,6 @@ theorem w14f_Lib_wsgiref_validate_py_assert__wp : w14f_Lib_wsgiref_validate_py_a
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14f_Lib_wsgiref_validate_py_check_string_type_code : Code :=
 {
@@ -1891,7 +1756,6 @@ theorem w14f_Lib_wsgiref_validate_py_check_string_type_wp : w14f_Lib_wsgiref_val
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w14f-Lib-webbrowser-py-main"
@@ -2030,14 +1894,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w14f_Lib_wsgiref_headers_py__formatparam_spec
     thm := some ``w14f_Lib_wsgiref_headers_py__formatparam_wp },
-  { id := "bytecode-wp-w14f-Lib-wsgiref-headers-py-Headers---delitem--"
-    pyFile := "Lib/wsgiref/headers.py"
-    pyFns := ["Headers.__delitem__"]
-    statement := "Certified bytecode WP with E37 blind external spec (2/3 non-trivial mutants killed, 1 paths, sha256=0b9e66c54236c789)."
-    source := "Lib/wsgiref/headers.py:Headers.__delitem__"
-    status := .proven
-    prop := ``w14f_Lib_wsgiref_headers_py_Headers___delitem___spec
-    thm := some ``w14f_Lib_wsgiref_headers_py_Headers___delitem___wp },
   { id := "bytecode-wp-w14f-Lib-wsgiref-headers-py-Headers---contains--"
     pyFile := "Lib/wsgiref/headers.py"
     pyFns := ["Headers.__contains__"]
@@ -2046,14 +1902,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w14f_Lib_wsgiref_headers_py_Headers___contains___spec
     thm := some ``w14f_Lib_wsgiref_headers_py_Headers___contains___wp },
-  { id := "bytecode-wp-w14f-Lib-wsgiref-headers-py-Headers-get-all"
-    pyFile := "Lib/wsgiref/headers.py"
-    pyFns := ["Headers.get_all"]
-    statement := "Certified bytecode WP with E37 blind external spec (3/4 non-trivial mutants killed, 1 paths, sha256=79554dd6520dc8e7)."
-    source := "Lib/wsgiref/headers.py:Headers.get_all"
-    status := .proven
-    prop := ``w14f_Lib_wsgiref_headers_py_Headers_get_all_spec
-    thm := some ``w14f_Lib_wsgiref_headers_py_Headers_get_all_wp },
   { id := "bytecode-wp-w14f-Lib-wsgiref-headers-py-Headers---repr--"
     pyFile := "Lib/wsgiref/headers.py"
     pyFns := ["Headers.__repr__"]
@@ -2062,14 +1910,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w14f_Lib_wsgiref_headers_py_Headers___repr___spec
     thm := some ``w14f_Lib_wsgiref_headers_py_Headers___repr___wp },
-  { id := "bytecode-wp-w14f-Lib-wsgiref-headers-py-Headers---str--"
-    pyFile := "Lib/wsgiref/headers.py"
-    pyFns := ["Headers.__str__"]
-    statement := "Certified bytecode WP with E37 blind external spec (6/6 non-trivial mutants killed, 1 paths, sha256=ac7de3517caa89e5)."
-    source := "Lib/wsgiref/headers.py:Headers.__str__"
-    status := .proven
-    prop := ``w14f_Lib_wsgiref_headers_py_Headers___str___spec
-    thm := some ``w14f_Lib_wsgiref_headers_py_Headers___str___wp },
   { id := "bytecode-wp-w14f-Lib-wsgiref-headers-py-Headers---bytes--"
     pyFile := "Lib/wsgiref/headers.py"
     pyFns := ["Headers.__bytes__"]

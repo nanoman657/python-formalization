@@ -7,4 +7,4 @@ Lib/email/_encoded_words.py	100	136	decode_b	decode_b(encoded)	todo
 Lib/email/_encoded_words.py	138	139	encode_b	encode_b(bstring)	todo		
 Lib/email/_encoded_words.py	141	144	len_b	len_b(bstring)	todo		
 Lib/email/_encoded_words.py	152	191	decode	decode(ew)	todo		
-Lib/email/_encoded_words.py	204	233	encode	encode(string, charset='utf-8', encoding=None, lang='')	todo		
+Lib/email/_encoded_words.py	204	233	encode	encode(string, charset='utf-8', encoding=None, lang='')	modelled	bytecode-wp-w5a-Lib-email--encoded-words-py-encode	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 15 (Wave15h): 30 CPython 3.15.2 functions passing
+Wave 15 (Wave15h): 29 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -191,7 +191,6 @@ theorem w15h_Lib_idlelib_configdialog_py_WinPage_load_windows_cfg_wp : w15h_Lib_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15h_Lib_idlelib_configdialog_py_ShedPage_load_shelled_cfg_code (k_4 : Val) (k_8 : Val) : Code :=
 {
   name := "load_shelled_cfg"
@@ -289,7 +288,6 @@ theorem w15h_Lib_idlelib_configdialog_py_ShedPage_load_shelled_cfg_wp : w15h_Lib
   unfold w15h_Lib_idlelib_configdialog_py_ShedPage_load_shelled_cfg_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15h_Lib_idlelib_configdialog_py_ExtPage_set_extension_value_code : Code :=
 {
@@ -424,7 +422,6 @@ theorem w15h_Lib_idlelib_configdialog_py_ExtPage_set_extension_value_wp : w15h_L
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15h_Lib_idlelib_configdialog_py_HelpFrame_help_source_selected_code : Code :=
 {
   name := "help_source_selected"
@@ -461,7 +458,6 @@ theorem w15h_Lib_idlelib_configdialog_py_HelpFrame_help_source_selected_wp : w15
   intros
   bytecode_wp
 
-
 def w15h_Lib_idlelib_configdialog_py_HelpFrame_set_add_delete_state_code (k_1 : Val) (k_2 : Val) : Code :=
 {
   name := "set_add_delete_state"
@@ -497,7 +493,6 @@ theorem w15h_Lib_idlelib_configdialog_py_HelpFrame_set_add_delete_state_wp : w15
   unfold w15h_Lib_idlelib_configdialog_py_HelpFrame_set_add_delete_state_spec
   intros
   bytecode_wp
-
 
 def w15h_Lib_idlelib_configdialog_py_HelpFrame_helplist_item_add_code : Code :=
 {
@@ -589,7 +584,6 @@ theorem w15h_Lib_idlelib_configdialog_py_HelpFrame_helplist_item_add_wp : w15h_L
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15h_Lib_idlelib_configdialog_py_VarTrace_add_code : Code :=
 {
@@ -683,7 +677,6 @@ theorem w15h_Lib_idlelib_configdialog_py_VarTrace_add_wp : w15h_Lib_idlelib_conf
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15h_Lib_idlelib_configdialog_py_VarTrace_attach_code : Code :=
 {
   name := "attach"
@@ -766,7 +759,6 @@ theorem w15h_Lib_idlelib_configdialog_py_VarTrace_attach_wp : w15h_Lib_idlelib_c
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15h_Lib_idlelib_configdialog_py_VarTrace_detach_code : Code :=
 {
@@ -858,7 +850,6 @@ theorem w15h_Lib_idlelib_configdialog_py_VarTrace_detach_wp : w15h_Lib_idlelib_c
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15h_Lib_idlelib_configdialog_py_is_int_code : Code :=
 {
   name := "is_int"
@@ -875,6 +866,7 @@ def w15h_Lib_idlelib_configdialog_py_is_int_code : Code :=
   names := #["int", "ValueError"]
   localsplusnames := #["s"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .RETURN_VALUE, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .RETURN_VALUE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[141, 11, 26, 0, 154, 11, 41, 3, 168, 1, 41, 3]
 }
 
 def w15h_Lib_idlelib_configdialog_py_is_int_spec : Prop :=
@@ -923,7 +915,6 @@ theorem w15h_Lib_idlelib_configdialog_py_is_int_wp : w15h_Lib_idlelib_configdial
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15h_Lib_idlelib_debugger_py_Idb_user_line_code : Code :=
 {
   name := "user_line"
@@ -940,6 +931,7 @@ def w15h_Lib_idlelib_debugger_py_Idb_user_line_code : Code :=
   names := #["_in_rpc_code", "set_step", "_frame2message", "gui", "interaction", "TclError"]
   localsplusnames := #["self", "frame", "message"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 33 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[177, 27, 65, 14, 0, 193, 14, 11, 65, 29, 3, 193, 28, 1, 65, 29, 3]
 }
 
 def w15h_Lib_idlelib_debugger_py_Idb_user_line_spec : Prop :=
@@ -1010,7 +1002,6 @@ theorem w15h_Lib_idlelib_debugger_py_Idb_user_line_wp : w15h_Lib_idlelib_debugge
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15h_Lib_idlelib_debugger_py_Idb_user_exception_code : Code :=
 {
@@ -1099,7 +1090,6 @@ theorem w15h_Lib_idlelib_debugger_py_Idb_user_exception_wp : w15h_Lib_idlelib_de
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15h_Lib_idlelib_debugger_py__in_rpc_code_code : Code :=
 {
@@ -1267,7 +1257,6 @@ theorem w15h_Lib_idlelib_debugger_py__in_rpc_code_wp : w15h_Lib_idlelib_debugger
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15h_Lib_idlelib_debugger_py__frame2message_code : Code :=
 {
   name := "_frame2message"
@@ -1303,7 +1292,6 @@ theorem w15h_Lib_idlelib_debugger_py__frame2message_wp : w15h_Lib_idlelib_debugg
   unfold w15h_Lib_idlelib_debugger_py__frame2message_spec
   intros
   bytecode_wp
-
 
 def w15h_Lib_idlelib_debugger_py_Debugger_abort_loop_code : Code :=
 {
@@ -1357,7 +1345,6 @@ theorem w15h_Lib_idlelib_debugger_py_Debugger_abort_loop_wp : w15h_Lib_idlelib_d
   unfold w15h_Lib_idlelib_debugger_py_Debugger_abort_loop_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15h_Lib_idlelib_debugger_py_Debugger_show_stack_code : Code :=
 {
@@ -1640,7 +1627,6 @@ theorem w15h_Lib_idlelib_debugger_py_Debugger_show_stack_wp : w15h_Lib_idlelib_d
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15h_Lib_idlelib_debugger_py_Debugger_show_source_code : Code :=
 {
   name := "show_source"
@@ -1717,7 +1703,6 @@ theorem w15h_Lib_idlelib_debugger_py_Debugger_show_source_wp : w15h_Lib_idlelib_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15h_Lib_idlelib_debugger_py_Debugger_show_frame_code : Code :=
 {
   name := "show_frame"
@@ -1771,7 +1756,6 @@ theorem w15h_Lib_idlelib_debugger_py_Debugger_show_frame_wp : w15h_Lib_idlelib_d
   unfold w15h_Lib_idlelib_debugger_py_Debugger_show_frame_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15h_Lib_idlelib_debugger_py_Debugger_show_locals_code : Code :=
 {
@@ -1927,7 +1911,6 @@ theorem w15h_Lib_idlelib_debugger_py_Debugger_show_locals_wp : w15h_Lib_idlelib_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15h_Lib_idlelib_debugger_py_Debugger_show_globals_code : Code :=
 {
   name := "show_globals"
@@ -2082,7 +2065,6 @@ theorem w15h_Lib_idlelib_debugger_py_Debugger_show_globals_wp : w15h_Lib_idlelib
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15h_Lib_idlelib_debugger_py_StackViewer_popup_event_code : Code :=
 {
   name := "popup_event"
@@ -2151,7 +2133,6 @@ theorem w15h_Lib_idlelib_debugger_py_StackViewer_popup_event_wp : w15h_Lib_idlel
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15h_Lib_idlelib_debugger_py_StackViewer_fill_menu_code (k_2 : Val) : Code :=
 {
   name := "fill_menu"
@@ -2214,7 +2195,6 @@ theorem w15h_Lib_idlelib_debugger_py_StackViewer_fill_menu_wp : w15h_Lib_idlelib
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15h_Lib_idlelib_debugger_py_StackViewer_on_select_code : Code :=
 {
   name := "on_select"
@@ -2250,7 +2230,6 @@ theorem w15h_Lib_idlelib_debugger_py_StackViewer_on_select_wp : w15h_Lib_idlelib
   unfold w15h_Lib_idlelib_debugger_py_StackViewer_on_select_spec
   intros
   bytecode_wp
-
 
 def w15h_Lib_idlelib_debugger_py_StackViewer_goto_source_line_code : Code :=
 {
@@ -2310,7 +2289,6 @@ theorem w15h_Lib_idlelib_debugger_py_StackViewer_goto_source_line_wp : w15h_Lib_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15h_Lib_idlelib_debugger_py_StackViewer_show_stack_frame_code : Code :=
 {
   name := "show_stack_frame"
@@ -2347,7 +2325,6 @@ theorem w15h_Lib_idlelib_debugger_py_StackViewer_show_stack_frame_wp : w15h_Lib_
   intros
   bytecode_wp
 
-
 def w15h_Lib_idlelib_debugger_py_StackViewer_show_source_code : Code :=
 {
   name := "show_source"
@@ -2383,7 +2360,6 @@ theorem w15h_Lib_idlelib_debugger_py_StackViewer_show_source_wp : w15h_Lib_idlel
   unfold w15h_Lib_idlelib_debugger_py_StackViewer_show_source_spec
   intros
   bytecode_wp
-
 
 def w15h_Lib_idlelib_debugger_r_py_wrap_info_code : Code :=
 {
@@ -2489,43 +2465,6 @@ theorem w15h_Lib_idlelib_debugger_r_py_wrap_info_wp : w15h_Lib_idlelib_debugger_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
-def w15h_Lib_idlelib_debugger_r_py_IdbAdapter_get_stack_code : Code :=
-{
-  name := "get_stack"
-  qualname := "IdbAdapter.get_stack"
-  flags := 134217731
-  argcount := 3
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 9
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 8
-  consts := #[.none]
-  names := #["frametable", "tracebacktable", "idb", "get_stack", "wrap_frame"]
-  localsplusnames := #["self", "fid", "tbid", "frame", "tb", "stack", "i", "frame2", "k"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .POP_JUMP_IF_NOT_NONE, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .STORE_FAST, arg := 4 }, { op := .JUMP_FORWARD, arg := 13 }, { op := .LOAD_GLOBAL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 52 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 86 }, { op := .LOAD_FAST, arg := 5 }, { op := .LOAD_FAST_AND_CLEAR, arg := 7 }, { op := .LOAD_FAST_AND_CLEAR, arg := 8 }, { op := .SWAP, arg := 3 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 120 }, { op := .LOAD_GLOBAL, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 7 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 8 }, { op := .BUILD_TUPLE, arg := 2 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 20 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .STORE_FAST, arg := 5 }, { op := .STORE_FAST, arg := 7 }, { op := .STORE_FAST, arg := 8 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 86 }, { op := .BUILD_TUPLE, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .STORE_FAST, arg := 8 }, { op := .STORE_FAST, arg := 7 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w15h_Lib_idlelib_debugger_r_py_IdbAdapter_get_stack_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w15h_Lib_idlelib_debugger_r_py_IdbAdapter_get_stack_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } → loadGlobal e "frametable" r = .error (.exc ev1) { r with rt := rt2 }) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 2) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 2 } (ev1) (rt2))
-
-theorem w15h_Lib_idlelib_debugger_r_py_IdbAdapter_get_stack_wp : w15h_Lib_idlelib_debugger_r_py_IdbAdapter_get_stack_spec := by
-  unfold w15h_Lib_idlelib_debugger_r_py_IdbAdapter_get_stack_spec
-  intros
-  bytecode_wp
-
-
 def w15h_Lib_idlelib_debugger_r_py_IdbAdapter_dict_keys_code : Code :=
 {
   name := "dict_keys"
@@ -2576,7 +2515,6 @@ theorem w15h_Lib_idlelib_debugger_r_py_IdbAdapter_dict_keys_wp : w15h_Lib_idleli
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15h_Lib_idlelib_debugger_r_py_FrameProxy___getattr___code (k_0 : Val) : Code :=
 {
   name := "__getattr__"
@@ -2612,7 +2550,6 @@ theorem w15h_Lib_idlelib_debugger_r_py_FrameProxy___getattr___wp : w15h_Lib_idle
   unfold w15h_Lib_idlelib_debugger_r_py_FrameProxy___getattr___spec
   intros
   bytecode_wp
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w15h-Lib-idlelib-configdialog-py-WinPage-load-windows-cfg"
@@ -2831,14 +2768,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w15h_Lib_idlelib_debugger_r_py_wrap_info_spec
     thm := some ``w15h_Lib_idlelib_debugger_r_py_wrap_info_wp },
-  { id := "bytecode-wp-w15h-Lib-idlelib-debugger-r-py-IdbAdapter-get-stack"
-    pyFile := "Lib/idlelib/debugger_r.py"
-    pyFns := ["IdbAdapter.get_stack"]
-    statement := "Certified bytecode WP with E37 blind external spec (2/2 non-trivial mutants killed, 1 paths, sha256=0c446c7d4acecdef)."
-    source := "Lib/idlelib/debugger_r.py:IdbAdapter.get_stack"
-    status := .proven
-    prop := ``w15h_Lib_idlelib_debugger_r_py_IdbAdapter_get_stack_spec
-    thm := some ``w15h_Lib_idlelib_debugger_r_py_IdbAdapter_get_stack_wp },
   { id := "bytecode-wp-w15h-Lib-idlelib-debugger-r-py-IdbAdapter-dict-keys"
     pyFile := "Lib/idlelib/debugger_r.py"
     pyFns := ["IdbAdapter.dict_keys"]

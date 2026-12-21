@@ -1,15 +1,15 @@
 file	line	endline	name	signature	status	entry	note
-Lib/zipimport.py	62	95	zipimporter.__init__	__init__(self, path)	todo		
-Lib/zipimport.py	98	123	zipimporter.find_spec	find_spec(self, fullname, target=None)	todo		
+Lib/zipimport.py	62	95	zipimporter.__init__	__init__(self, path)	modelled	bytecode-wp-w17f-Lib-zipimport-py-zipimporter---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipimport.py	98	123	zipimporter.find_spec	find_spec(self, fullname, target=None)	modelled	bytecode-wp-w17f-Lib-zipimport-py-zipimporter-find-spec	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipimport.py	125	132	zipimporter.get_code	get_code(self, fullname)	todo		
 Lib/zipimport.py	135	154	zipimporter.get_data	get_data(self, pathname)	todo		
-Lib/zipimport.py	158	168	zipimporter.get_filename	get_filename(self, fullname)	todo		changed-in-3.15:
-Lib/zipimport.py	171	193	zipimporter.get_source	get_source(self, fullname)	todo		
-Lib/zipimport.py	197	206	zipimporter.is_package	is_package(self, fullname)	todo		
+Lib/zipimport.py	158	168	zipimporter.get_filename	get_filename(self, fullname)	modelled	bytecode-wp-w7d-Lib-zipimport-py-zipimporter-get-filename	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipimport.py	171	193	zipimporter.get_source	get_source(self, fullname)	modelled	bytecode-wp-w17f-Lib-zipimport-py-zipimporter-get-source	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipimport.py	197	206	zipimporter.is_package	is_package(self, fullname)	modelled	bytecode-wp-w17f-Lib-zipimport-py-zipimporter-is-package	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipimport.py	209	213	zipimporter.get_resource_reader	get_resource_reader(self, fullname)	todo		
 Lib/zipimport.py	216	226	zipimporter._get_files	_get_files(self)	todo		
 Lib/zipimport.py	229	231	zipimporter.invalidate_caches	invalidate_caches(self)	todo		
-Lib/zipimport.py	234	235	zipimporter.__repr__	__repr__(self)	todo		
+Lib/zipimport.py	234	235	zipimporter.__repr__	__repr__(self)	modelled	bytecode-wp-w7d-Lib-zipimport-py-zipimporter---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipimport.py	252	253	_get_module_path	_get_module_path(self, fullname)	todo		
 Lib/zipimport.py	256	262	_is_dir	_is_dir(self, path)	todo		
 Lib/zipimport.py	265	271	_get_module_info	_get_module_info(self, fullname)	todo		

@@ -20,7 +20,7 @@ Lib/pickletools.py	670	696	read_unicodestring4	read_unicodestring4(f)	modelled	p
 Lib/pickletools.py	711	737	read_unicodestring8	read_unicodestring8(f)	modelled	pickletools-read-unicode-exact	
 Lib/pickletools.py	752	772	read_decimalnl_short	read_decimalnl_short(f)	modelled	pickletools-decimal-short-twin	
 Lib/pickletools.py	774	788	read_decimalnl_long	read_decimalnl_long(f)	modelled	pickletools-decimal-long-twin	
-Lib/pickletools.py	815	822	read_floatnl	read_floatnl(f)	todo		
+Lib/pickletools.py	815	822	read_floatnl	read_floatnl(f)	modelled	bytecode-wp-w12i-Lib-pickletools-py-read-floatnl	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pickletools.py	837	850	read_float8	read_float8(f)	modelled	pickletools-read-float8-exact	
 Lib/pickletools.py	875	894	read_long1	read_long1(f)	modelled	pickletools-read-long-exact	
 Lib/pickletools.py	907	928	read_long4	read_long4(f)	modelled	pickletools-read-long-exact	

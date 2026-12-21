@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
-Lib/asyncio/coroutines.py	10	13	_is_debug_mode	_is_debug_mode()	todo		
-Lib/asyncio/coroutines.py	20	27	iscoroutinefunction	iscoroutinefunction(func)	todo		
-Lib/asyncio/coroutines.py	30	32	_iscoroutinefunction	_iscoroutinefunction(func)	todo		
-Lib/asyncio/coroutines.py	41	54	iscoroutine	iscoroutine(obj)	todo		
+Lib/asyncio/coroutines.py	10	13	_is_debug_mode	_is_debug_mode()	modelled	bytecode-wp-w9j-Lib-asyncio-coroutines-py--is-debug-mode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/coroutines.py	20	27	iscoroutinefunction	iscoroutinefunction(func)	modelled	bytecode-wp-w9j-Lib-asyncio-coroutines-py-iscoroutinefunction	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/coroutines.py	30	32	_iscoroutinefunction	_iscoroutinefunction(func)	modelled	bytecode-wp-w9j-Lib-asyncio-coroutines-py--iscoroutinefunction	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/coroutines.py	41	54	iscoroutine	iscoroutine(obj)	modelled	bytecode-wp-w9j-Lib-asyncio-coroutines-py-iscoroutine	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/coroutines.py	57	118	_format_coroutine	_format_coroutine(coro)	todo		

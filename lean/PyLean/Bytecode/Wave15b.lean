@@ -53,7 +53,6 @@ theorem w15b_Lib__pyrepl_historical_reader_py_isearch_add_character_do_wp : w15b
   intros
   bytecode_wp
 
-
 def w15b_Lib__pyrepl_historical_reader_py_isearch_backspace_do_code : Code :=
 {
   name := "do"
@@ -89,7 +88,6 @@ theorem w15b_Lib__pyrepl_historical_reader_py_isearch_backspace_do_wp : w15b_Lib
   unfold w15b_Lib__pyrepl_historical_reader_py_isearch_backspace_do_spec
   intros
   bytecode_wp
-
 
 def w15b_Lib__pyrepl_historical_reader_py_HistoricalReader_select_item_code : Code :=
 {
@@ -228,7 +226,6 @@ theorem w15b_Lib__pyrepl_historical_reader_py_HistoricalReader_select_item_wp : 
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15b_Lib__pyrepl_historical_reader_py_HistoricalReader_get_item_code : Code :=
 {
   name := "get_item"
@@ -264,7 +261,6 @@ theorem w15b_Lib__pyrepl_historical_reader_py_HistoricalReader_get_item_wp : w15
   unfold w15b_Lib__pyrepl_historical_reader_py_HistoricalReader_get_item_spec
   intros
   bytecode_wp
-
 
 def w15b_Lib__pyrepl_historical_reader_py_HistoricalReader_search_next_code (k_3 : Val) : Code :=
 {
@@ -302,7 +298,6 @@ theorem w15b_Lib__pyrepl_historical_reader_py_HistoricalReader_search_next_wp : 
   intros
   bytecode_wp
 
-
 def w15b_Lib__pyrepl_historical_reader_py_HistoricalReader_isearch_next_code : Code :=
 {
   name := "isearch_next"
@@ -338,7 +333,6 @@ theorem w15b_Lib__pyrepl_historical_reader_py_HistoricalReader_isearch_next_wp :
   unfold w15b_Lib__pyrepl_historical_reader_py_HistoricalReader_isearch_next_spec
   intros
   bytecode_wp
-
 
 def w15b_Lib__pyrepl_input_py_KeymapTranslator_get_code : Code :=
 {
@@ -407,7 +401,6 @@ theorem w15b_Lib__pyrepl_input_py_KeymapTranslator_get_wp : w15b_Lib__pyrepl_inp
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15b_Lib__pyrepl_keymap_py_parse_keys_code : Code :=
 {
   name := "parse_keys"
@@ -444,7 +437,6 @@ theorem w15b_Lib__pyrepl_keymap_py_parse_keys_wp : w15b_Lib__pyrepl_keymap_py_pa
   unfold w15b_Lib__pyrepl_keymap_py_parse_keys_spec
   intros
   bytecode_wp
-
 
 def w15b_Lib__pyrepl_layout_py_LayoutRow_width_code : Code :=
 {
@@ -501,7 +493,6 @@ theorem w15b_Lib__pyrepl_layout_py_LayoutRow_width_wp : w15b_Lib__pyrepl_layout_
   unfold w15b_Lib__pyrepl_layout_py_LayoutRow_width_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15b_Lib__pyrepl_layout_py_LayoutRow_screeninfo_code : Code :=
 {
@@ -585,7 +576,6 @@ theorem w15b_Lib__pyrepl_layout_py_LayoutRow_screeninfo_wp : w15b_Lib__pyrepl_la
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15b_Lib__pyrepl_layout_py_LayoutMap_empty_code (k_1 : Val) : Code :=
 {
   name := "empty"
@@ -641,7 +631,6 @@ theorem w15b_Lib__pyrepl_layout_py_LayoutMap_empty_wp : w15b_Lib__pyrepl_layout_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15b_Lib__pyrepl_layout_py_LayoutMap_max_row_code : Code :=
 {
   name := "max_row"
@@ -694,7 +683,6 @@ theorem w15b_Lib__pyrepl_layout_py_LayoutMap_max_row_wp : w15b_Lib__pyrepl_layou
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15b_Lib__pyrepl_layout_py_layout_content_lines_code (k_1 : Val) (k_2 : Val) (k_3 : Val) (k_4 : Val) (k_6 : Val) (k_7 : Val) (k_8 : Val) : Code :=
 {
   name := "layout_content_lines"
@@ -730,7 +718,6 @@ theorem w15b_Lib__pyrepl_layout_py_layout_content_lines_wp : w15b_Lib__pyrepl_la
   unfold w15b_Lib__pyrepl_layout_py_layout_content_lines_spec
   intros
   bytecode_wp
-
 
 def w15b_Lib__pyrepl_pager_py_escape_stdout_code : Code :=
 {
@@ -826,7 +813,6 @@ theorem w15b_Lib__pyrepl_pager_py_escape_stdout_wp : w15b_Lib__pyrepl_pager_py_e
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15b_Lib__pyrepl_pager_py_escape_less_code : Code :=
 {
   name := "escape_less"
@@ -877,7 +863,6 @@ theorem w15b_Lib__pyrepl_pager_py_escape_less_wp : w15b_Lib__pyrepl_pager_py_esc
   unfold w15b_Lib__pyrepl_pager_py_escape_less_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15b_Lib__pyrepl_pager_py_plain_code : Code :=
 {
@@ -930,7 +915,6 @@ theorem w15b_Lib__pyrepl_pager_py_plain_wp : w15b_Lib__pyrepl_pager_py_plain_spe
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15b_Lib__pyrepl_pager_py_tempfile_pager_code (k_5 : Val) : Code :=
 {
   name := "tempfile_pager"
@@ -947,6 +931,7 @@ def w15b_Lib__pyrepl_pager_py_tempfile_pager_code (k_5 : Val) : Code :=
   names := #["tempfile", "TemporaryDirectory", "os", "path", "join", "open", "sys", "platform", "device_encoding", "write", "system"]
   localsplusnames := #["text", "cmd", "title", "tempfile", "tempdir", "filename", "file"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .IMPORT_NAME, arg := 2 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_GLOBAL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 5 }, { op := .LOAD_GLOBAL, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 5 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_CONST, arg := 3 }, { op := .LOAD_GLOBAL, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 4 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 23 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 16 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .JUMP_FORWARD, arg := 1 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_CONST, arg := 5 }, { op := .CALL_KW, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 6 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .LOAD_ATTR, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 20 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_CONST, arg := 6 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 7 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .JUMP_BACKWARD_NO_INTERRUPT, arg := 69 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[158, 65, 35, 67, 35, 5, 194, 1, 18, 67, 16, 9, 194, 19, 51, 67, 35, 5, 195, 16, 11, 67, 32, 13, 195, 27, 8, 67, 35, 5, 195, 35, 11, 67, 52, 9]
 }
 
 def w15b_Lib__pyrepl_pager_py_tempfile_pager_spec : Prop :=
@@ -967,7 +952,6 @@ theorem w15b_Lib__pyrepl_pager_py_tempfile_pager_wp : w15b_Lib__pyrepl_pager_py_
   unfold w15b_Lib__pyrepl_pager_py_tempfile_pager_spec
   intros
   bytecode_wp
-
 
 def w15b_Lib__pyrepl_reader_py_RefreshInvalidation_needs_screen_refresh_code : Code :=
 {
@@ -1025,7 +1009,6 @@ theorem w15b_Lib__pyrepl_reader_py_RefreshInvalidation_needs_screen_refresh_wp :
   unfold w15b_Lib__pyrepl_reader_py_RefreshInvalidation_needs_screen_refresh_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15b_Lib__pyrepl_reader_py_RefreshInvalidation_buffer_rebuild_from_pos_code : Code :=
 {
@@ -1146,7 +1129,6 @@ theorem w15b_Lib__pyrepl_reader_py_RefreshInvalidation_buffer_rebuild_from_pos_w
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15b_Lib__pyrepl_reader_py_RefreshInvalidation_with_prompt_code (k_1 : Val) : Code :=
 {
   name := "with_prompt"
@@ -1197,7 +1179,6 @@ theorem w15b_Lib__pyrepl_reader_py_RefreshInvalidation_with_prompt_wp : w15b_Lib
   unfold w15b_Lib__pyrepl_reader_py_RefreshInvalidation_with_prompt_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15b_Lib__pyrepl_reader_py_RefreshInvalidation_with_layout_code (k_1 : Val) : Code :=
 {
@@ -1250,7 +1231,6 @@ theorem w15b_Lib__pyrepl_reader_py_RefreshInvalidation_with_layout_wp : w15b_Lib
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15b_Lib__pyrepl_reader_py_RefreshInvalidation_with_theme_code (k_1 : Val) : Code :=
 {
   name := "with_theme"
@@ -1301,7 +1281,6 @@ theorem w15b_Lib__pyrepl_reader_py_RefreshInvalidation_with_theme_wp : w15b_Lib_
   unfold w15b_Lib__pyrepl_reader_py_RefreshInvalidation_with_theme_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15b_Lib__pyrepl_reader_py_RefreshInvalidation_with_message_code (k_1 : Val) : Code :=
 {
@@ -1354,7 +1333,6 @@ theorem w15b_Lib__pyrepl_reader_py_RefreshInvalidation_with_message_wp : w15b_Li
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15b_Lib__pyrepl_reader_py_RefreshInvalidation_with_overlay_code (k_1 : Val) : Code :=
 {
   name := "with_overlay"
@@ -1406,7 +1384,6 @@ theorem w15b_Lib__pyrepl_reader_py_RefreshInvalidation_with_overlay_wp : w15b_Li
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15b_Lib__pyrepl_reader_py_RefreshInvalidation_with_full_code (k_1 : Val) : Code :=
 {
   name := "with_full"
@@ -1457,7 +1434,6 @@ theorem w15b_Lib__pyrepl_reader_py_RefreshInvalidation_with_full_wp : w15b_Lib__
   unfold w15b_Lib__pyrepl_reader_py_RefreshInvalidation_with_full_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15b_Lib__pyrepl_reader_py_Reader_RefreshCache_valid_code : Code :=
 {
@@ -1514,7 +1490,6 @@ theorem w15b_Lib__pyrepl_reader_py_Reader_RefreshCache_valid_wp : w15b_Lib__pyre
   unfold w15b_Lib__pyrepl_reader_py_Reader_RefreshCache_valid_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15b_Lib__pyrepl_reader_py_Reader__buffer_refresh_from_pos_code : Code :=
 {
@@ -1581,7 +1556,6 @@ theorem w15b_Lib__pyrepl_reader_py_Reader__buffer_refresh_from_pos_wp : w15b_Lib
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15b_Lib__pyrepl_reader_py_Reader__build_source_lines_code (k_2 : Val) (k_3 : Val) : Code :=
 {
   name := "_build_source_lines"
@@ -1617,7 +1591,6 @@ theorem w15b_Lib__pyrepl_reader_py_Reader__build_source_lines_wp : w15b_Lib__pyr
   unfold w15b_Lib__pyrepl_reader_py_Reader__build_source_lines_spec
   intros
   bytecode_wp
-
 
 def w15b_Lib__pyrepl_reader_py_Reader_bow_code : Code :=
 {
@@ -1670,7 +1643,6 @@ theorem w15b_Lib__pyrepl_reader_py_Reader_bow_wp : w15b_Lib__pyrepl_reader_py_Re
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15b_Lib__pyrepl_reader_py_Reader_eow_code : Code :=
 {
   name := "eow"
@@ -1721,7 +1693,6 @@ theorem w15b_Lib__pyrepl_reader_py_Reader_eow_wp : w15b_Lib__pyrepl_reader_py_Re
   unfold w15b_Lib__pyrepl_reader_py_Reader_eow_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w15b-Lib--pyrepl-historical-reader-py-isearch-add-character-do"

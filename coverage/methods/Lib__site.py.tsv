@@ -1,45 +1,45 @@
 file	line	endline	name	signature	status	entry	note
-Lib/site.py	69	71	_trace	_trace(message, exc=None)	todo		changed-in-3.15:
-Lib/site.py	74	80	_print_error	_print_error(message, exc=None)	todo		changed-in-3.15: new function
+Lib/site.py	69	71	_trace	_trace(message, exc=None)	modelled	bytecode-wp-w13c-Lib-site-py--trace	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	74	80	_print_error	_print_error(message, exc=None)	modelled	bytecode-wp-w17an-Lib-site-py--print-error	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/site.py	83	84	_warn	_warn(*args, **kwargs)	todo		changed-in-3.15:
-Lib/site.py	87	94	_warn_future_us	_warn_future_us(message, remove)	todo		changed-in-3.15: new function
-Lib/site.py	97	103	makepath	makepath(*paths)	todo		
-Lib/site.py	106	122	abs_paths	abs_paths()	todo		changed-in-3.15:
+Lib/site.py	87	94	_warn_future_us	_warn_future_us(message, remove)	modelled	bytecode-wp-w13c-Lib-site-py--warn-future-us	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	97	103	makepath	makepath(*paths)	modelled	bytecode-wp-w18p-Lib-site-py-makepath	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	106	122	abs_paths	abs_paths()	modelled	bytecode-wp-w17an-Lib-site-py-abs-paths	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/site.py	125	141	removeduppaths	removeduppaths()	todo		
-Lib/site.py	144	154	_init_pathinfo	_init_pathinfo()	todo		
+Lib/site.py	144	154	_init_pathinfo	_init_pathinfo()	modelled	bytecode-wp-w17an-Lib-site-py--init-pathinfo	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/site.py	180	228	_read_pthstart_file	_read_pthstart_file(sitedir, name, suffix)	todo		changed-in-3.15: new function
-Lib/site.py	259	288	StartupState.__init__	__init__(self, known_paths=None)	todo		changed-in-3.15: new function
-Lib/site.py	290	305	StartupState.addsitedir	addsitedir(self, sitedir)	todo		changed-in-3.15: new function
-Lib/site.py	307	317	StartupState.addusersitepackages	addusersitepackages(self)	todo		changed-in-3.15: new function
-Lib/site.py	319	329	StartupState.addsitepackages	addsitepackages(self, prefixes=None)	todo		changed-in-3.15: new function
+Lib/site.py	259	288	StartupState.__init__	__init__(self, known_paths=None)	modelled	bytecode-wp-w17an-Lib-site-py-StartupState---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	290	305	StartupState.addsitedir	addsitedir(self, sitedir)	modelled	bytecode-wp-w13c-Lib-site-py-StartupState-addsitedir	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	307	317	StartupState.addusersitepackages	addusersitepackages(self)	modelled	bytecode-wp-w17an-Lib-site-py-StartupState-addusersitepackages	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	319	329	StartupState.addsitepackages	addsitepackages(self, prefixes=None)	modelled	bytecode-wp-w17an-Lib-site-py-StartupState-addsitepackages	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/site.py	331	365	StartupState._addsitedir	_addsitedir(self, sitedir, *, process_known_sitedirs)	todo		changed-in-3.15: new function
-Lib/site.py	367	389	StartupState._record_sitedir	_record_sitedir(self, sitedir, *, process_known_sitedirs=True)	todo		changed-in-3.15: new function
+Lib/site.py	367	389	StartupState._record_sitedir	_record_sitedir(self, sitedir, *, process_known_sitedirs=True)	modelled	bytecode-wp-w13c-Lib-site-py-StartupState--record-sitedir	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/site.py	391	440	StartupState._read_pth_file	_read_pth_file(self, sitedir, name)	todo		changed-in-3.15: new function
 Lib/site.py	442	461	StartupState._read_start_file	_read_start_file(self, sitedir, name)	todo		changed-in-3.15: new function
 Lib/site.py	463	473	StartupState.process	process(self)	todo		changed-in-3.15: new function
-Lib/site.py	475	500	StartupState._extend_syspath	_extend_syspath(self)	todo		changed-in-3.15: new function
-Lib/site.py	502	544	StartupState._exec_imports	_exec_imports(self)	todo		changed-in-3.15: new function
-Lib/site.py	546	577	StartupState._execute_start_entrypoints	_execute_start_entrypoints(self)	todo		changed-in-3.15: new function
-Lib/site.py	580	592	addpackage	addpackage(sitedir, name, known_paths)	todo		changed-in-3.15:
-Lib/site.py	595	612	addsitedir	addsitedir(sitedir, known_paths=None)	todo		changed-in-3.15:
-Lib/site.py	615	637	check_enableusersite	check_enableusersite()	todo		
-Lib/site.py	647	648	_get_implementation	_get_implementation()	todo		
-Lib/site.py	651	671	_getuserbase	_getuserbase()	todo		
-Lib/site.py	675	691	_get_path	_get_path(userbase)	todo		changed-in-3.15:
-Lib/site.py	694	704	getuserbase	getuserbase()	todo		
-Lib/site.py	707	722	getusersitepackages	getusersitepackages()	todo		
-Lib/site.py	725	735	addusersitepackages	addusersitepackages(known_paths)	todo		changed-in-3.15:
+Lib/site.py	475	500	StartupState._extend_syspath	_extend_syspath(self)	modelled	bytecode-wp-w17an-Lib-site-py-StartupState--extend-syspath	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	502	544	StartupState._exec_imports	_exec_imports(self)	modelled	bytecode-wp-w17ao-Lib-site-py-StartupState--exec-imports	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	546	577	StartupState._execute_start_entrypoints	_execute_start_entrypoints(self)	modelled	bytecode-wp-w17ao-Lib-site-py-StartupState--execute-start-entrypoints	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	580	592	addpackage	addpackage(sitedir, name, known_paths)	modelled	bytecode-wp-w13c-Lib-site-py-addpackage	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	595	612	addsitedir	addsitedir(sitedir, known_paths=None)	modelled	bytecode-wp-w17ao-Lib-site-py-addsitedir	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	615	637	check_enableusersite	check_enableusersite()	modelled	bytecode-wp-w17ao-Lib-site-py-check-enableusersite	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	647	648	_get_implementation	_get_implementation()	modelled	bytecode-wp-w13c-Lib-site-py--get-implementation	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	651	671	_getuserbase	_getuserbase()	modelled	bytecode-wp-w17ao-Lib-site-py--getuserbase	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	675	691	_get_path	_get_path(userbase)	modelled	bytecode-wp-w13c-Lib-site-py--get-path	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	694	704	getuserbase	getuserbase()	modelled	bytecode-wp-w13c-Lib-site-py-getuserbase	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	707	722	getusersitepackages	getusersitepackages()	modelled	bytecode-wp-w13c-Lib-site-py-getusersitepackages	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	725	735	addusersitepackages	addusersitepackages(known_paths)	modelled	bytecode-wp-w18p-Lib-site-py-addusersitepackages	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/site.py	738	775	getsitepackages	getsitepackages(prefixes=None)	todo		
-Lib/site.py	778	788	addsitepackages	addsitepackages(known_paths, prefixes=None)	todo		changed-in-3.15:
-Lib/site.py	791	804	setquit	setquit()	todo		
+Lib/site.py	778	788	addsitepackages	addsitepackages(known_paths, prefixes=None)	modelled	bytecode-wp-w18p-Lib-site-py-addsitepackages	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	791	804	setquit	setquit()	modelled	bytecode-wp-w13c-Lib-site-py-setquit	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/site.py	807	826	setcopyright	setcopyright()	todo		
-Lib/site.py	829	830	sethelper	sethelper()	todo		
-Lib/site.py	833	843	gethistoryfile	gethistoryfile()	todo		
-Lib/site.py	846	850	enablerlcompleter	enablerlcompleter()	todo		
+Lib/site.py	829	830	sethelper	sethelper()	modelled	bytecode-wp-w18p-Lib-site-py-sethelper	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	833	843	gethistoryfile	gethistoryfile()	modelled	bytecode-wp-w13c-Lib-site-py-gethistoryfile	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	846	850	enablerlcompleter	enablerlcompleter()	modelled	bytecode-wp-w18p-Lib-site-py-enablerlcompleter	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/site.py	853	953	register_readline	register_readline()	todo		changed-in-3.15:
 Lib/site.py	956	961	venv	venv(known_paths)	todo		changed-in-3.15:
-Lib/site.py	964	1019	_venv	_venv(state)	todo		changed-in-3.15: new function
-Lib/site.py	1022	1039	execsitecustomize	execsitecustomize()	todo		
-Lib/site.py	1042	1059	execusercustomize	execusercustomize()	todo		
-Lib/site.py	1062	1097	main	main()	todo		changed-in-3.15: candidates:calstat-calendar-main-checks,calstat-calendar-main-month-output
+Lib/site.py	964	1019	_venv	_venv(state)	modelled	bytecode-wp-w13c-Lib-site-py--venv	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	1022	1039	execsitecustomize	execsitecustomize()	modelled	bytecode-wp-w13c-Lib-site-py-execsitecustomize	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	1042	1059	execusercustomize	execusercustomize()	modelled	bytecode-wp-w13c-Lib-site-py-execusercustomize	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/site.py	1062	1097	main	main()	modelled	bytecode-wp-w13d-Lib-site-py-main	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/site.py	1104	1156	_script	_script()	todo		

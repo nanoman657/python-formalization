@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Lib/concurrent/futures/__init__.py	50	51	__dir__	__dir__()	todo		
+Lib/concurrent/futures/__init__.py	50	51	__dir__	__dir__()	modelled	bytecode-wp-w10g-Lib-concurrent-futures---init---py---dir--	bytecode-wp (CPython 3.15.2, E37 external spec)

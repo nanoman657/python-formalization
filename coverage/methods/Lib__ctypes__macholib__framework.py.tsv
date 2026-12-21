@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Lib/ctypes/macholib/framework.py	19	42	framework_info	framework_info(filename)	todo		
+Lib/ctypes/macholib/framework.py	19	42	framework_info	framework_info(filename)	modelled	bytecode-wp-w10j-Lib-ctypes-macholib-framework-py-framework-info	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
 Lib/asyncio/exceptions.py	36	41	IncompleteReadError.__init__	__init__(self, partial, expected)	todo		
-Lib/asyncio/exceptions.py	43	44	IncompleteReadError.__reduce__	__reduce__(self)	todo		
-Lib/asyncio/exceptions.py	53	55	LimitOverrunError.__init__	__init__(self, message, consumed)	todo		
-Lib/asyncio/exceptions.py	57	58	LimitOverrunError.__reduce__	__reduce__(self)	todo		
+Lib/asyncio/exceptions.py	43	44	IncompleteReadError.__reduce__	__reduce__(self)	modelled	bytecode-wp-w18a-Lib-asyncio-exceptions-py-IncompleteReadError---reduce--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/exceptions.py	53	55	LimitOverrunError.__init__	__init__(self, message, consumed)	modelled	bytecode-wp-w18a-Lib-asyncio-exceptions-py-LimitOverrunError---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/exceptions.py	57	58	LimitOverrunError.__reduce__	__reduce__(self)	modelled	bytecode-wp-w10a-Lib-asyncio-exceptions-py-LimitOverrunError---reduce--	bytecode-wp (CPython 3.15.2, E37 external spec)

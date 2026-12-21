@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/difflib.py	40	43	_calculate_ratio	_calculate_ratio(matches, length)	todo		
+Lib/difflib.py	40	43	_calculate_ratio	_calculate_ratio(matches, length)	modelled	bytecode-wp-w1a-Lib-difflib-py--calculate-ratio	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/difflib.py	121	183	SequenceMatcher.__init__	__init__(self, isjunk=None, a='', b='', autojunk=True)	modelled	textlibs-difflib-set-seqs	
 Lib/difflib.py	185	195	SequenceMatcher.set_seqs	set_seqs(self, a, b)	modelled	textlibs-difflib-set-seqs	
 Lib/difflib.py	197	221	SequenceMatcher.set_seq1	set_seq1(self, a)	modelled	textlibs-difflib-set-seqs	
@@ -12,7 +12,7 @@ Lib/difflib.py	548	596	SequenceMatcher.get_grouped_opcodes	get_grouped_opcodes(s
 Lib/difflib.py	598	621	SequenceMatcher.ratio	ratio(self)	modelled	textlibs-difflib-ratio-bound	
 Lib/difflib.py	623	650	SequenceMatcher.quick_ratio	quick_ratio(self)	modelled	textlibs-difflib-quick-bound	
 Lib/difflib.py	652	662	SequenceMatcher.real_quick_ratio	real_quick_ratio(self)	modelled	textlibs-difflib-ratio-bound	
-Lib/difflib.py	667	715	get_close_matches	get_close_matches(word, possibilities, n=3, cutoff=0.6)	todo		
+Lib/difflib.py	667	715	get_close_matches	get_close_matches(word, possibilities, n=3, cutoff=0.6)	modelled	bytecode-wp-w4a-Lib-difflib-py-get-close-matches	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/difflib.py	718	723	_keep_original_ws	_keep_original_ws(s, tag_s)	todo		
 Lib/difflib.py	813	834	Differ.__init__	__init__(self, linejunk=None, charjunk=None)	excluded		no-behaviour: stores its two arguments
 Lib/difflib.py	836	875	Differ.compare	compare(self, a, b)	modelled	textlibs-difflib-restore	
@@ -31,7 +31,7 @@ Lib/difflib.py	1271	1292	_check_types	_check_types(a, b, *args)	modelled	textlib
 Lib/difflib.py	1294	1322	diff_bytes	diff_bytes(dfunc, a, b, fromfile=b'', tofile=b'', fromfiledate=b'', tofiledate=b'', n=3, lineterm=b'\\n')	todo		
 Lib/difflib.py	1324	1359	ndiff	ndiff(a, b, linejunk=None, charjunk=IS_CHARACTER_JUNK)	modelled	textlibs-difflib-restore	
 Lib/difflib.py	1361	1628	_mdiff	_mdiff(fromlines, tolines, context=None, linejunk=None, charjunk=IS_CHARACTER_JUNK)	todo		
-Lib/difflib.py	1740	1755	HtmlDiff.__init__	__init__(self, tabsize=8, wrapcolumn=None, linejunk=None, charjunk=IS_CHARACTER_JUNK)	todo		
+Lib/difflib.py	1740	1755	HtmlDiff.__init__	__init__(self, tabsize=8, wrapcolumn=None, linejunk=None, charjunk=IS_CHARACTER_JUNK)	modelled	bytecode-wp-w17a-Lib-difflib-py-HtmlDiff---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/difflib.py	1757	1782	HtmlDiff.make_file	make_file(self, fromlines, tolines, fromdesc='', todesc='', context=False, numlines=5, *, charset='utf-8')	todo		
 Lib/difflib.py	1784	1805	HtmlDiff._tab_newline_replace	_tab_newline_replace(self, fromlines, tolines)	todo		
 Lib/difflib.py	1807	1860	HtmlDiff._split_line	_split_line(self, data_list, line_num, text)	todo		

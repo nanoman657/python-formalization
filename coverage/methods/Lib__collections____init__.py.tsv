@@ -32,7 +32,7 @@ Lib/collections/__init__.py	619	622	Counter.__missing__	__missing__(self, key)	e
 Lib/collections/__init__.py	624	626	Counter.total	total(self)	modelled	coll-counter-total-sum	
 Lib/collections/__init__.py	628	640	Counter.most_common	most_common(self, n=None)	modelled	coll-counter-most-common,coll-counter-most-common-neg	
 Lib/collections/__init__.py	642	661	Counter.elements	elements(self)	modelled	coll-counter-elements	
-Lib/collections/__init__.py	666	675	Counter.fromkeys	fromkeys(cls, iterable, v=None)	todo		withdrawn: constant raise, rfl
+Lib/collections/__init__.py	666	675	Counter.fromkeys	fromkeys(cls, iterable, v=None)	modelled	bytecode-wp-w2a-Lib-collections---init---py-Counter-fromkeys	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/collections/__init__.py	677	709	Counter.update	update(self, iterable=None, /, **kwds)	modelled	coll-counter-count-iter-int,coll-counter-update-fast-slow,coll-counter-update-mapping-kw	
 Lib/collections/__init__.py	711	736	Counter.subtract	subtract(self, iterable=None, /, **kwds)	modelled	coll-counter-count-iter-int,coll-counter-update-mapping-kw	
 Lib/collections/__init__.py	738	740	Counter.copy	copy(self)	modelled	coll-counter-copy-reduce	

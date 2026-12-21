@@ -1,37 +1,37 @@
 file	line	endline	name	signature	status	entry	note
 Lib/gettext.py	71	96	_tokenize	_tokenize(plural)	todo		
-Lib/gettext.py	99	103	_error	_error(value)	todo		
-Lib/gettext.py	119	169	_parse	_parse(tokens, priority=-1)	todo		changed-in-3.15:
+Lib/gettext.py	99	103	_error	_error(value)	modelled	bytecode-wp-w11b-Lib-gettext-py--error	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	119	169	_parse	_parse(tokens, priority=-1)	modelled	bytecode-wp-w11b-Lib-gettext-py--parse	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gettext.py	172	178	_as_int	_as_int(n)	todo		
-Lib/gettext.py	180	196	_as_int2	_as_int2(n)	todo		
-Lib/gettext.py	199	232	c2py	c2py(plural)	todo		
-Lib/gettext.py	235	274	_expand_lang	_expand_lang(loc)	todo		
-Lib/gettext.py	278	283	NullTranslations.__init__	__init__(self, fp=None)	todo		
+Lib/gettext.py	180	196	_as_int2	_as_int2(n)	modelled	bytecode-wp-w17z-Lib-gettext-py--as-int2	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	199	232	c2py	c2py(plural)	modelled	bytecode-wp-w11b-Lib-gettext-py-c2py	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	235	274	_expand_lang	_expand_lang(loc)	modelled	bytecode-wp-w11b-Lib-gettext-py--expand-lang	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	278	283	NullTranslations.__init__	__init__(self, fp=None)	modelled	bytecode-wp-w17z-Lib-gettext-py-NullTranslations---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gettext.py	285	286	NullTranslations._parse	_parse(self, fp)	todo		
-Lib/gettext.py	288	292	NullTranslations.add_fallback	add_fallback(self, fallback)	todo		
-Lib/gettext.py	294	297	NullTranslations.gettext	gettext(self, message)	todo		
-Lib/gettext.py	299	306	NullTranslations.ngettext	ngettext(self, msgid1, msgid2, n)	todo		
-Lib/gettext.py	308	311	NullTranslations.pgettext	pgettext(self, context, message)	todo		
-Lib/gettext.py	313	320	NullTranslations.npgettext	npgettext(self, context, msgid1, msgid2, n)	todo		
+Lib/gettext.py	288	292	NullTranslations.add_fallback	add_fallback(self, fallback)	modelled	bytecode-wp-w11b-Lib-gettext-py-NullTranslations-add-fallback	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	294	297	NullTranslations.gettext	gettext(self, message)	modelled	bytecode-wp-w11b-Lib-gettext-py-NullTranslations-gettext	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	299	306	NullTranslations.ngettext	ngettext(self, msgid1, msgid2, n)	modelled	bytecode-wp-w11b-Lib-gettext-py-NullTranslations-ngettext	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	308	311	NullTranslations.pgettext	pgettext(self, context, message)	modelled	bytecode-wp-w11b-Lib-gettext-py-NullTranslations-pgettext	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	313	320	NullTranslations.npgettext	npgettext(self, context, msgid1, msgid2, n)	modelled	bytecode-wp-w11b-Lib-gettext-py-NullTranslations-npgettext	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gettext.py	322	323	NullTranslations.info	info(self)	excluded		trivial: returns self._info (:323), one field with no branch.
 Lib/gettext.py	325	326	NullTranslations.charset	charset(self)	excluded		trivial: returns self._charset (:326), one field with no branch.
 Lib/gettext.py	328	334	NullTranslations.install	install(self, names=None)	todo		
-Lib/gettext.py	349	351	GNUTranslations._get_versions	_get_versions(self, version)	todo		
-Lib/gettext.py	353	440	GNUTranslations._parse	_parse(self, fp)	todo		
-Lib/gettext.py	442	451	GNUTranslations.gettext	gettext(self, message)	todo		
-Lib/gettext.py	453	463	GNUTranslations.ngettext	ngettext(self, msgid1, msgid2, n)	todo		
+Lib/gettext.py	349	351	GNUTranslations._get_versions	_get_versions(self, version)	modelled	bytecode-wp-w11b-Lib-gettext-py-GNUTranslations--get-versions	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	353	440	GNUTranslations._parse	_parse(self, fp)	modelled	bytecode-wp-w11b-Lib-gettext-py-GNUTranslations--parse	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	442	451	GNUTranslations.gettext	gettext(self, message)	modelled	bytecode-wp-w17z-Lib-gettext-py-GNUTranslations-gettext	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	453	463	GNUTranslations.ngettext	ngettext(self, msgid1, msgid2, n)	modelled	bytecode-wp-w17z-Lib-gettext-py-GNUTranslations-ngettext	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gettext.py	465	475	GNUTranslations.pgettext	pgettext(self, context, message)	todo		
-Lib/gettext.py	477	488	GNUTranslations.npgettext	npgettext(self, context, msgid1, msgid2, n)	todo		
+Lib/gettext.py	477	488	GNUTranslations.npgettext	npgettext(self, context, msgid1, msgid2, n)	modelled	bytecode-wp-w11b-Lib-gettext-py-GNUTranslations-npgettext	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gettext.py	492	525	find	find(domain, localedir=None, languages=None, all=False)	todo		candidates:strsearch-count-repeated-find,strsearch-find-extreme,strsearch-find-slice-literal,strsearch-find-str-bytes,strsearch-rfind-reverse
 Lib/gettext.py	532	563	translation	translation(domain, localedir=None, languages=None, class_=None, fallback=False)	todo		
-Lib/gettext.py	566	568	install	install(domain, localedir=None, *, names=None)	todo		
-Lib/gettext.py	577	581	textdomain	textdomain(domain=None)	todo		
-Lib/gettext.py	584	588	bindtextdomain	bindtextdomain(domain, localedir=None)	todo		
-Lib/gettext.py	591	596	dgettext	dgettext(domain, message)	todo		
-Lib/gettext.py	599	608	dngettext	dngettext(domain, msgid1, msgid2, n)	todo		
-Lib/gettext.py	611	616	dpgettext	dpgettext(domain, context, message)	todo		
-Lib/gettext.py	619	628	dnpgettext	dnpgettext(domain, context, msgid1, msgid2, n)	todo		
-Lib/gettext.py	631	632	gettext	gettext(message)	todo		
-Lib/gettext.py	635	636	ngettext	ngettext(msgid1, msgid2, n)	todo		
-Lib/gettext.py	639	640	pgettext	pgettext(context, message)	todo		
-Lib/gettext.py	643	644	npgettext	npgettext(context, msgid1, msgid2, n)	todo		
+Lib/gettext.py	566	568	install	install(domain, localedir=None, *, names=None)	modelled	bytecode-wp-w11c-Lib-gettext-py-install	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	577	581	textdomain	textdomain(domain=None)	modelled	bytecode-wp-w11c-Lib-gettext-py-textdomain	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	584	588	bindtextdomain	bindtextdomain(domain, localedir=None)	modelled	bytecode-wp-w11c-Lib-gettext-py-bindtextdomain	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	591	596	dgettext	dgettext(domain, message)	modelled	bytecode-wp-w18f-Lib-gettext-py-dgettext	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	599	608	dngettext	dngettext(domain, msgid1, msgid2, n)	modelled	bytecode-wp-w17z-Lib-gettext-py-dngettext	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	611	616	dpgettext	dpgettext(domain, context, message)	modelled	bytecode-wp-w18f-Lib-gettext-py-dpgettext	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	619	628	dnpgettext	dnpgettext(domain, context, msgid1, msgid2, n)	modelled	bytecode-wp-w17z-Lib-gettext-py-dnpgettext	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	631	632	gettext	gettext(message)	modelled	bytecode-wp-w18f-Lib-gettext-py-gettext	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	635	636	ngettext	ngettext(msgid1, msgid2, n)	modelled	bytecode-wp-w18f-Lib-gettext-py-ngettext	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	639	640	pgettext	pgettext(context, message)	modelled	bytecode-wp-w18f-Lib-gettext-py-pgettext	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gettext.py	643	644	npgettext	npgettext(context, msgid1, msgid2, n)	modelled	bytecode-wp-w18f-Lib-gettext-py-npgettext	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -1,24 +1,24 @@
 file	line	endline	name	signature	status	entry	note
-Lib/asyncio/events.py	41	54	Handle.__init__	__init__(self, callback, args, loop, context=None)	todo		
-Lib/asyncio/events.py	56	67	Handle._repr_info	_repr_info(self)	todo		
-Lib/asyncio/events.py	69	73	Handle.__repr__	__repr__(self)	todo		
+Lib/asyncio/events.py	41	54	Handle.__init__	__init__(self, callback, args, loop, context=None)	modelled	bytecode-wp-w17p-Lib-asyncio-events-py-Handle---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	56	67	Handle._repr_info	_repr_info(self)	modelled	bytecode-wp-w17p-Lib-asyncio-events-py-Handle--repr-info	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	69	73	Handle.__repr__	__repr__(self)	modelled	bytecode-wp-w9j-Lib-asyncio-events-py-Handle---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	75	76	Handle.get_context	get_context(self)	excluded		trivial: returns self._context (:76), one field with no branch.
-Lib/asyncio/events.py	78	87	Handle.cancel	cancel(self)	todo		
+Lib/asyncio/events.py	78	87	Handle.cancel	cancel(self)	modelled	bytecode-wp-w9j-Lib-asyncio-events-py-Handle-cancel	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	89	90	Handle.cancelled	cancelled(self)	excluded		trivial: returns self._cancelled (:90), one field with no branch.
 Lib/asyncio/events.py	92	110	Handle._run	_run(self)	todo		
 Lib/asyncio/events.py	118	120	_ThreadSafeHandle.__init__	__init__(self, callback, args, loop, context=None)	todo		
 Lib/asyncio/events.py	122	124	_ThreadSafeHandle.cancel	cancel(self)	todo		
 Lib/asyncio/events.py	126	128	_ThreadSafeHandle.cancelled	cancelled(self)	todo		
-Lib/asyncio/events.py	130	138	_ThreadSafeHandle._run	_run(self)	todo		
-Lib/asyncio/events.py	146	151	TimerHandle.__init__	__init__(self, when, callback, args, loop, context=None)	todo		
-Lib/asyncio/events.py	153	157	TimerHandle._repr_info	_repr_info(self)	todo		
+Lib/asyncio/events.py	130	138	_ThreadSafeHandle._run	_run(self)	modelled	bytecode-wp-w17p-Lib-asyncio-events-py--ThreadSafeHandle--run	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	146	151	TimerHandle.__init__	__init__(self, when, callback, args, loop, context=None)	modelled	bytecode-wp-w17p-Lib-asyncio-events-py-TimerHandle---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	153	157	TimerHandle._repr_info	_repr_info(self)	modelled	bytecode-wp-w17p-Lib-asyncio-events-py-TimerHandle--repr-info	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	159	160	TimerHandle.__hash__	__hash__(self)	todo		
-Lib/asyncio/events.py	162	165	TimerHandle.__lt__	__lt__(self, other)	todo		
-Lib/asyncio/events.py	167	170	TimerHandle.__le__	__le__(self, other)	todo		
-Lib/asyncio/events.py	172	175	TimerHandle.__gt__	__gt__(self, other)	todo		
-Lib/asyncio/events.py	177	180	TimerHandle.__ge__	__ge__(self, other)	todo		
-Lib/asyncio/events.py	182	188	TimerHandle.__eq__	__eq__(self, other)	todo		
-Lib/asyncio/events.py	190	193	TimerHandle.cancel	cancel(self)	todo		
+Lib/asyncio/events.py	162	165	TimerHandle.__lt__	__lt__(self, other)	modelled	bytecode-wp-w9j-Lib-asyncio-events-py-TimerHandle---lt--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	167	170	TimerHandle.__le__	__le__(self, other)	modelled	bytecode-wp-w9j-Lib-asyncio-events-py-TimerHandle---le--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	172	175	TimerHandle.__gt__	__gt__(self, other)	modelled	bytecode-wp-w9j-Lib-asyncio-events-py-TimerHandle---gt--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	177	180	TimerHandle.__ge__	__ge__(self, other)	modelled	bytecode-wp-w9j-Lib-asyncio-events-py-TimerHandle---ge--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	182	188	TimerHandle.__eq__	__eq__(self, other)	modelled	bytecode-wp-w9j-Lib-asyncio-events-py-TimerHandle---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	190	193	TimerHandle.cancel	cancel(self)	modelled	bytecode-wp-w17p-Lib-asyncio-events-py-TimerHandle-cancel	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	195	201	TimerHandle.when	when(self)	excluded		trivial: returns self._when (:201), one field with no branch.
 Lib/asyncio/events.py	207	209	AbstractServer.close	close(self)	todo		
 Lib/asyncio/events.py	211	213	AbstractServer.close_clients	close_clients(self)	todo		
@@ -89,18 +89,18 @@ Lib/asyncio/events.py	671	679	_AbstractEventLoopPolicy.get_event_loop	get_event_
 Lib/asyncio/events.py	681	683	_AbstractEventLoopPolicy.set_event_loop	set_event_loop(self, loop)	todo		
 Lib/asyncio/events.py	685	689	_AbstractEventLoopPolicy.new_event_loop	new_event_loop(self)	todo		
 Lib/asyncio/events.py	709	710	_BaseDefaultEventLoopPolicy.__init__	__init__(self)	todo		
-Lib/asyncio/events.py	712	721	_BaseDefaultEventLoopPolicy.get_event_loop	get_event_loop(self)	todo		
-Lib/asyncio/events.py	723	727	_BaseDefaultEventLoopPolicy.set_event_loop	set_event_loop(self, loop)	todo		
+Lib/asyncio/events.py	712	721	_BaseDefaultEventLoopPolicy.get_event_loop	get_event_loop(self)	modelled	bytecode-wp-w10a-Lib-asyncio-events-py--BaseDefaultEventLoopPolicy-get-event-loop	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	723	727	_BaseDefaultEventLoopPolicy.set_event_loop	set_event_loop(self, loop)	modelled	bytecode-wp-w17p-Lib-asyncio-events-py--BaseDefaultEventLoopPolicy-set-event-loop	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	729	735	_BaseDefaultEventLoopPolicy.new_event_loop	new_event_loop(self)	todo		
 Lib/asyncio/events.py	756	765	get_running_loop	get_running_loop()	todo		
 Lib/asyncio/events.py	768	777	_get_running_loop	_get_running_loop()	todo		
 Lib/asyncio/events.py	780	787	_set_running_loop	_set_running_loop(loop)	todo		
-Lib/asyncio/events.py	790	798	_init_event_loop_policy	_init_event_loop_policy()	todo		
-Lib/asyncio/events.py	801	805	_get_event_loop_policy	_get_event_loop_policy()	todo		
-Lib/asyncio/events.py	807	809	get_event_loop_policy	get_event_loop_policy()	todo		
-Lib/asyncio/events.py	811	818	_set_event_loop_policy	_set_event_loop_policy(policy)	todo		
-Lib/asyncio/events.py	820	822	set_event_loop_policy	set_event_loop_policy(policy)	todo		
+Lib/asyncio/events.py	790	798	_init_event_loop_policy	_init_event_loop_policy()	modelled	bytecode-wp-w17p-Lib-asyncio-events-py--init-event-loop-policy	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	801	805	_get_event_loop_policy	_get_event_loop_policy()	modelled	bytecode-wp-w10a-Lib-asyncio-events-py--get-event-loop-policy	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	807	809	get_event_loop_policy	get_event_loop_policy()	modelled	bytecode-wp-w10a-Lib-asyncio-events-py-get-event-loop-policy	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	811	818	_set_event_loop_policy	_set_event_loop_policy(policy)	modelled	bytecode-wp-w17p-Lib-asyncio-events-py--set-event-loop-policy	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	820	822	set_event_loop_policy	set_event_loop_policy(policy)	modelled	bytecode-wp-w10a-Lib-asyncio-events-py-set-event-loop-policy	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	824	837	get_event_loop	get_event_loop()	todo		
-Lib/asyncio/events.py	840	842	set_event_loop	set_event_loop(loop)	todo		
-Lib/asyncio/events.py	845	847	new_event_loop	new_event_loop()	todo		
-Lib/asyncio/events.py	874	879	on_fork	on_fork()	todo		
+Lib/asyncio/events.py	840	842	set_event_loop	set_event_loop(loop)	modelled	bytecode-wp-w18a-Lib-asyncio-events-py-set-event-loop	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	845	847	new_event_loop	new_event_loop()	modelled	bytecode-wp-w18a-Lib-asyncio-events-py-new-event-loop	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	874	879	on_fork	on_fork()	modelled	bytecode-wp-w17p-Lib-asyncio-events-py-on-fork	bytecode-wp (CPython 3.15.2, E37 external spec)

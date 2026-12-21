@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/xml/etree/ElementTree.py	121	123	iselement	iselement(element)	todo		
+Lib/xml/etree/ElementTree.py	121	123	iselement	iselement(element)	modelled	bytecode-wp-w14l-Lib-xml-etree-ElementTree-py-iselement	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	167	173	Element.__init__	__init__(self, tag, /, attrib={}, **extra)	todo		changed-in-3.15:
 Lib/xml/etree/ElementTree.py	175	176	Element.__repr__	__repr__(self)	todo		
 Lib/xml/etree/ElementTree.py	178	187	Element.makeelement	makeelement(self, tag, attrib)	todo		review: CopyIndependentPy only says the original's attributes are unchanged after setting one on the copy, so a makeelement that returns an element with no attributes satisfies it; that the copy has the original's attributes is not stated.
@@ -26,58 +26,58 @@ Lib/xml/etree/ElementTree.py	369	375	Element.items	items(self)	todo
 Lib/xml/etree/ElementTree.py	377	397	Element.iter	iter(self, tag=None)	todo		
 Lib/xml/etree/ElementTree.py	399	416	Element.itertext	itertext(self)	todo		
 Lib/xml/etree/ElementTree.py	419	434	SubElement	SubElement(parent, tag, /, attrib={}, **extra)	todo		changed-in-3.15:
-Lib/xml/etree/ElementTree.py	437	448	Comment	Comment(text=None)	todo		
-Lib/xml/etree/ElementTree.py	451	465	ProcessingInstruction	ProcessingInstruction(target, text=None)	todo		
-Lib/xml/etree/ElementTree.py	484	487	QName.__init__	__init__(self, text_or_uri, tag=None)	todo		
+Lib/xml/etree/ElementTree.py	437	448	Comment	Comment(text=None)	modelled	bytecode-wp-w18z-Lib-xml-etree-ElementTree-py-Comment	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	451	465	ProcessingInstruction	ProcessingInstruction(target, text=None)	modelled	bytecode-wp-w14l-Lib-xml-etree-ElementTree-py-ProcessingInstruction	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	484	487	QName.__init__	__init__(self, text_or_uri, tag=None)	modelled	bytecode-wp-w14l-Lib-xml-etree-ElementTree-py-QName---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	488	489	QName.__str__	__str__(self)	excluded		trivial: returns self.text (:489), one field with no branch.
-Lib/xml/etree/ElementTree.py	490	491	QName.__repr__	__repr__(self)	todo		
-Lib/xml/etree/ElementTree.py	492	493	QName.__hash__	__hash__(self)	todo		
-Lib/xml/etree/ElementTree.py	494	497	QName.__le__	__le__(self, other)	todo		
-Lib/xml/etree/ElementTree.py	498	501	QName.__lt__	__lt__(self, other)	todo		
-Lib/xml/etree/ElementTree.py	502	505	QName.__ge__	__ge__(self, other)	todo		
-Lib/xml/etree/ElementTree.py	506	509	QName.__gt__	__gt__(self, other)	todo		
-Lib/xml/etree/ElementTree.py	510	513	QName.__eq__	__eq__(self, other)	todo		
-Lib/xml/etree/ElementTree.py	529	535	ElementTree.__init__	__init__(self, element=None, file=None)	todo		
+Lib/xml/etree/ElementTree.py	490	491	QName.__repr__	__repr__(self)	modelled	bytecode-wp-w14l-Lib-xml-etree-ElementTree-py-QName---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	492	493	QName.__hash__	__hash__(self)	modelled	bytecode-wp-w18z-Lib-xml-etree-ElementTree-py-QName---hash--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	494	497	QName.__le__	__le__(self, other)	modelled	bytecode-wp-w14l-Lib-xml-etree-ElementTree-py-QName---le--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	498	501	QName.__lt__	__lt__(self, other)	modelled	bytecode-wp-w14l-Lib-xml-etree-ElementTree-py-QName---lt--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	502	505	QName.__ge__	__ge__(self, other)	modelled	bytecode-wp-w14l-Lib-xml-etree-ElementTree-py-QName---ge--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	506	509	QName.__gt__	__gt__(self, other)	modelled	bytecode-wp-w14l-Lib-xml-etree-ElementTree-py-QName---gt--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	510	513	QName.__eq__	__eq__(self, other)	modelled	bytecode-wp-w14l-Lib-xml-etree-ElementTree-py-QName---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	529	535	ElementTree.__init__	__init__(self, element=None, file=None)	modelled	bytecode-wp-w17ba-Lib-xml-etree-ElementTree-py-ElementTree---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	537	539	ElementTree.getroot	getroot(self)	excluded		trivial: returns self._root (:539), one field with no branch.
-Lib/xml/etree/ElementTree.py	541	551	ElementTree._setroot	_setroot(self, element)	todo		
+Lib/xml/etree/ElementTree.py	541	551	ElementTree._setroot	_setroot(self, element)	modelled	bytecode-wp-w14l-Lib-xml-etree-ElementTree-py-ElementTree--setroot	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	553	585	ElementTree.parse	parse(self, source, parser=None)	todo		
-Lib/xml/etree/ElementTree.py	587	598	ElementTree.iter	iter(self, tag=None)	todo		
-Lib/xml/etree/ElementTree.py	600	621	ElementTree.find	find(self, path, namespaces=None)	todo		candidates:strsearch-count-repeated-find,strsearch-find-extreme,strsearch-find-slice-literal,strsearch-find-str-bytes,strsearch-rfind-reverse
-Lib/xml/etree/ElementTree.py	623	644	ElementTree.findtext	findtext(self, path, default=None, namespaces=None)	todo		
-Lib/xml/etree/ElementTree.py	646	667	ElementTree.findall	findall(self, path, namespaces=None)	todo		
-Lib/xml/etree/ElementTree.py	669	689	ElementTree.iterfind	iterfind(self, path, namespaces=None)	todo		
-Lib/xml/etree/ElementTree.py	691	746	ElementTree.write	write(self, file_or_filename, encoding=None, xml_declaration=None, default_namespace=None, method=None, *, short_empty_elements=True)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
-Lib/xml/etree/ElementTree.py	748	750	ElementTree.write_c14n	write_c14n(self, file)	todo		
-Lib/xml/etree/ElementTree.py	756	803	_get_writer	_get_writer(file_or_filename, encoding)	todo		
+Lib/xml/etree/ElementTree.py	587	598	ElementTree.iter	iter(self, tag=None)	modelled	bytecode-wp-w18z-Lib-xml-etree-ElementTree-py-ElementTree-iter	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	600	621	ElementTree.find	find(self, path, namespaces=None)	modelled	bytecode-wp-w14l-Lib-xml-etree-ElementTree-py-ElementTree-find	candidates:strsearch-count-repeated-find,strsearch-find-extreme,strsearch-find-slice-literal,strsearch-find-str-bytes,strsearch-rfind-reverse; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	623	644	ElementTree.findtext	findtext(self, path, default=None, namespaces=None)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-ElementTree-findtext	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	646	667	ElementTree.findall	findall(self, path, namespaces=None)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-ElementTree-findall	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	669	689	ElementTree.iterfind	iterfind(self, path, namespaces=None)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-ElementTree-iterfind	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	691	746	ElementTree.write	write(self, file_or_filename, encoding=None, xml_declaration=None, default_namespace=None, method=None, *, short_empty_elements=True)	modelled	bytecode-wp-w17ba-Lib-xml-etree-ElementTree-py-ElementTree-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	748	750	ElementTree.write_c14n	write_c14n(self, file)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-ElementTree-write-c14n	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	756	803	_get_writer	_get_writer(file_or_filename, encoding)	modelled	bytecode-wp-w17ba-Lib-xml-etree-ElementTree-py--get-writer	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	805	864	_namespaces	_namespaces(elem, default_namespace=None)	todo		
 Lib/xml/etree/ElementTree.py	866	914	_serialize_xml	_serialize_xml(write, elem, qnames, namespaces, short_empty_elements, **kwargs)	todo		
 Lib/xml/etree/ElementTree.py	923	974	_serialize_html	_serialize_html(write, elem, qnames, namespaces, **kwargs)	todo		changed-in-3.15:
-Lib/xml/etree/ElementTree.py	976	980	_serialize_text	_serialize_text(write, elem)	todo		
-Lib/xml/etree/ElementTree.py	991	1008	register_namespace	register_namespace(prefix, uri)	todo		
-Lib/xml/etree/ElementTree.py	1025	1028	_raise_serialization_error	_raise_serialization_error(text)	todo		
+Lib/xml/etree/ElementTree.py	976	980	_serialize_text	_serialize_text(write, elem)	modelled	bytecode-wp-w17ba-Lib-xml-etree-ElementTree-py--serialize-text	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	991	1008	register_namespace	register_namespace(prefix, uri)	modelled	bytecode-wp-w17ba-Lib-xml-etree-ElementTree-py-register-namespace	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	1025	1028	_raise_serialization_error	_raise_serialization_error(text)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py--raise-serialization-error	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	1030	1044	_escape_cdata	_escape_cdata(text)	todo		
 Lib/xml/etree/ElementTree.py	1046	1072	_escape_attrib	_escape_attrib(text)	todo		
 Lib/xml/etree/ElementTree.py	1074	1085	_escape_attrib_html	_escape_attrib_html(text)	todo		
-Lib/xml/etree/ElementTree.py	1089	1111	tostring	tostring(element, encoding=None, method=None, *, xml_declaration=None, default_namespace=None, short_empty_elements=True)	todo		
+Lib/xml/etree/ElementTree.py	1089	1111	tostring	tostring(element, encoding=None, method=None, *, xml_declaration=None, default_namespace=None, short_empty_elements=True)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-tostring	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	1115	1116	_ListDataStream.__init__	__init__(self, lst)	todo		
-Lib/xml/etree/ElementTree.py	1118	1119	_ListDataStream.writable	writable(self)	todo		
-Lib/xml/etree/ElementTree.py	1121	1122	_ListDataStream.seekable	seekable(self)	todo		
+Lib/xml/etree/ElementTree.py	1118	1119	_ListDataStream.writable	writable(self)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py--ListDataStream-writable	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	1121	1122	_ListDataStream.seekable	seekable(self)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py--ListDataStream-seekable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	1124	1125	_ListDataStream.write	write(self, b)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
 Lib/xml/etree/ElementTree.py	1127	1128	_ListDataStream.tell	tell(self)	todo		
-Lib/xml/etree/ElementTree.py	1130	1140	tostringlist	tostringlist(element, encoding=None, method=None, *, xml_declaration=None, default_namespace=None, short_empty_elements=True)	todo		
-Lib/xml/etree/ElementTree.py	1143	1159	dump	dump(elem)	todo		
-Lib/xml/etree/ElementTree.py	1162	1209	indent	indent(tree, space=' ', level=0)	todo		changed-in-3.15:
-Lib/xml/etree/ElementTree.py	1216	1227	parse	parse(source, parser=None)	todo		
+Lib/xml/etree/ElementTree.py	1130	1140	tostringlist	tostringlist(element, encoding=None, method=None, *, xml_declaration=None, default_namespace=None, short_empty_elements=True)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-tostringlist	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	1143	1159	dump	dump(elem)	modelled	bytecode-wp-w17ba-Lib-xml-etree-ElementTree-py-dump	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	1162	1209	indent	indent(tree, space=' ', level=0)	modelled	bytecode-wp-w17ba-Lib-xml-etree-ElementTree-py-indent	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	1216	1227	parse	parse(source, parser=None)	modelled	bytecode-wp-w18z-Lib-xml-etree-ElementTree-py-parse	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	1230	1295	iterparse	iterparse(source, events=None, parser=None)	todo		changed-in-3.15:
-Lib/xml/etree/ElementTree.py	1300	1310	XMLPullParser.__init__	__init__(self, events=None, *, _parser=None)	todo		
-Lib/xml/etree/ElementTree.py	1312	1320	XMLPullParser.feed	feed(self, data)	todo		
+Lib/xml/etree/ElementTree.py	1300	1310	XMLPullParser.__init__	__init__(self, events=None, *, _parser=None)	modelled	bytecode-wp-w17ba-Lib-xml-etree-ElementTree-py-XMLPullParser---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	1312	1320	XMLPullParser.feed	feed(self, data)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-XMLPullParser-feed	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	1322	1326	XMLPullParser._close_and_return_root	_close_and_return_root(self)	todo		
-Lib/xml/etree/ElementTree.py	1328	1334	XMLPullParser.close	close(self)	todo		
+Lib/xml/etree/ElementTree.py	1328	1334	XMLPullParser.close	close(self)	modelled	bytecode-wp-w18z-Lib-xml-etree-ElementTree-py-XMLPullParser-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	1336	1348	XMLPullParser.read_events	read_events(self)	todo		
-Lib/xml/etree/ElementTree.py	1350	1353	XMLPullParser.flush	flush(self)	todo		
-Lib/xml/etree/ElementTree.py	1356	1370	XML	XML(text, parser=None)	todo		
+Lib/xml/etree/ElementTree.py	1350	1353	XMLPullParser.flush	flush(self)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-XMLPullParser-flush	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	1356	1370	XML	XML(text, parser=None)	modelled	bytecode-wp-w17ba-Lib-xml-etree-ElementTree-py-XML	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	1373	1392	XMLID	XMLID(text, parser=None)	todo		
-Lib/xml/etree/ElementTree.py	1397	1410	fromstringlist	fromstringlist(sequence, parser=None)	todo		
+Lib/xml/etree/ElementTree.py	1397	1410	fromstringlist	fromstringlist(sequence, parser=None)	modelled	bytecode-wp-w17ba-Lib-xml-etree-ElementTree-py-fromstringlist	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	1435	1453	TreeBuilder.__init__	__init__(self, element_factory=None, *, comment_factory=None, pi_factory=None, insert_comments=False, insert_pis=False)	todo		
 Lib/xml/etree/ElementTree.py	1455	1459	TreeBuilder.close	close(self)	todo		
 Lib/xml/etree/ElementTree.py	1461	1471	TreeBuilder._flush	_flush(self)	todo		
@@ -103,16 +103,16 @@ Lib/xml/etree/ElementTree.py	1738	1746	XMLParser.flush	flush(self)	todo
 Lib/xml/etree/ElementTree.py	1751	1779	canonicalize	canonicalize(xml_data=None, *, out=None, from_file=None, **options)	todo		
 Lib/xml/etree/ElementTree.py	1810	1845	C14NWriterTarget.__init__	__init__(self, write, *, with_comments=False, strip_text=False, rewrite_prefixes=False, qname_aware_tags=None, qname_aware_attrs=None, exclude_attrs=None, exclude_tags=None)	todo		
 Lib/xml/etree/ElementTree.py	1847	1850	C14NWriterTarget._iter_namespaces	_iter_namespaces(self, ns_stack, _reversed=reversed)	todo		
-Lib/xml/etree/ElementTree.py	1852	1857	C14NWriterTarget._resolve_prefix_name	_resolve_prefix_name(self, prefixed_name)	todo		
+Lib/xml/etree/ElementTree.py	1852	1857	C14NWriterTarget._resolve_prefix_name	_resolve_prefix_name(self, prefixed_name)	modelled	bytecode-wp-w17ba-Lib-xml-etree-ElementTree-py-C14NWriterTarget--resolve-prefix-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	1859	1894	C14NWriterTarget._qname	_qname(self, qname, uri=None)	todo		
-Lib/xml/etree/ElementTree.py	1896	1898	C14NWriterTarget.data	data(self, data)	todo		
+Lib/xml/etree/ElementTree.py	1896	1898	C14NWriterTarget.data	data(self, data)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-C14NWriterTarget-data	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	1900	1912	C14NWriterTarget._flush	_flush(self, _join_text=''.join)	todo		changed-in-3.15:
-Lib/xml/etree/ElementTree.py	1914	1920	C14NWriterTarget.start_ns	start_ns(self, prefix, uri)	todo		
-Lib/xml/etree/ElementTree.py	1922	1937	C14NWriterTarget.start	start(self, tag, attrs)	todo		
+Lib/xml/etree/ElementTree.py	1914	1920	C14NWriterTarget.start_ns	start_ns(self, prefix, uri)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-C14NWriterTarget-start-ns	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	1922	1937	C14NWriterTarget.start	start(self, tag, attrs)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-C14NWriterTarget-start	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	1939	2006	C14NWriterTarget._start	_start(self, tag, attrs, new_namespaces, qname_text=None)	todo		
-Lib/xml/etree/ElementTree.py	2008	2018	C14NWriterTarget.end	end(self, tag)	todo		
-Lib/xml/etree/ElementTree.py	2020	2031	C14NWriterTarget.comment	comment(self, text)	todo		
-Lib/xml/etree/ElementTree.py	2033	2043	C14NWriterTarget.pi	pi(self, target, data)	todo		
+Lib/xml/etree/ElementTree.py	2008	2018	C14NWriterTarget.end	end(self, tag)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-C14NWriterTarget-end	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	2020	2031	C14NWriterTarget.comment	comment(self, text)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-C14NWriterTarget-comment	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/etree/ElementTree.py	2033	2043	C14NWriterTarget.pi	pi(self, target, data)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-C14NWriterTarget-pi	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	2046	2062	_escape_cdata_c14n	_escape_cdata_c14n(text)	todo		
 Lib/xml/etree/ElementTree.py	2065	2082	_escape_attrib_c14n	_escape_attrib_c14n(text)	todo		
-Lib/xml/etree/ElementTree.py	2105	2111	__getattr__	__getattr__(name)	todo		changed-in-3.15: new function
+Lib/xml/etree/ElementTree.py	2105	2111	__getattr__	__getattr__(name)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py---getattr--	bytecode-wp (CPython 3.15.2, E37 external spec)

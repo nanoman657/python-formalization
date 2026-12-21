@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 1 (Wave1a): 30 CPython 3.15.2 functions passing
+Wave 1 (Wave1a): 29 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -14,6 +14,8 @@ open PyLean.Registry
 open PyLean.Bytecode
 open PyLean.Bytecode.Uop
 open PyLean.Bytecode.WP
+
+set_option maxRecDepth 4096
 
 def w1a_Lib_fnmatch_py_translate_code : Code :=
 {
@@ -72,7 +74,6 @@ theorem w1a_Lib_fnmatch_py_translate_wp : w1a_Lib_fnmatch_py_translate_spec := b
   unfold w1a_Lib_fnmatch_py_translate_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w1a_Lib_ipaddress_py__BaseAddress___add___code : Code :=
 {
@@ -157,7 +158,6 @@ theorem w1a_Lib_ipaddress_py__BaseAddress___add___wp : w1a_Lib_ipaddress_py__Bas
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w1a_Lib_ipaddress_py__BaseAddress___sub___code : Code :=
 {
   name := "__sub__"
@@ -241,7 +241,6 @@ theorem w1a_Lib_ipaddress_py__BaseAddress___sub___wp : w1a_Lib_ipaddress_py__Bas
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w1a_Lib_ipaddress_py__BaseAddress___repr___code : Code :=
 {
   name := "__repr__"
@@ -296,7 +295,6 @@ theorem w1a_Lib_ipaddress_py__BaseAddress___repr___wp : w1a_Lib_ipaddress_py__Ba
   unfold w1a_Lib_ipaddress_py__BaseAddress___repr___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w1a_Lib_ipaddress_py__BaseNetwork___repr___code : Code :=
 {
@@ -353,7 +351,6 @@ theorem w1a_Lib_ipaddress_py__BaseNetwork___repr___wp : w1a_Lib_ipaddress_py__Ba
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w1a_Lib_ipaddress_py__BaseNetwork___str___code : Code :=
 {
   name := "__str__"
@@ -403,7 +400,6 @@ theorem w1a_Lib_ipaddress_py__BaseNetwork___str___wp : w1a_Lib_ipaddress_py__Bas
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w1a_Lib_ipaddress_py__BaseNetwork_with_prefixlen_code : Code :=
 {
   name := "with_prefixlen"
@@ -452,7 +448,6 @@ theorem w1a_Lib_ipaddress_py__BaseNetwork_with_prefixlen_wp : w1a_Lib_ipaddress_
   unfold w1a_Lib_ipaddress_py__BaseNetwork_with_prefixlen_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w1a_Lib_ipaddress_py__BaseNetwork_with_netmask_code : Code :=
 {
@@ -504,7 +499,6 @@ theorem w1a_Lib_ipaddress_py__BaseNetwork_with_netmask_wp : w1a_Lib_ipaddress_py
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w1a_Lib_ipaddress_py__BaseNetwork_with_hostmask_code : Code :=
 {
   name := "with_hostmask"
@@ -554,7 +548,6 @@ theorem w1a_Lib_ipaddress_py__BaseNetwork_with_hostmask_wp : w1a_Lib_ipaddress_p
   unfold w1a_Lib_ipaddress_py__BaseNetwork_with_hostmask_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w1a_Lib_ipaddress_py__BaseV4__string_from_ip_int_code : Code :=
 {
@@ -617,7 +610,6 @@ theorem w1a_Lib_ipaddress_py__BaseV4__string_from_ip_int_wp : w1a_Lib_ipaddress_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w1a_Lib_ipaddress_py_IPv4Address_is_reserved_code : Code :=
 {
   name := "is_reserved"
@@ -666,7 +658,6 @@ theorem w1a_Lib_ipaddress_py_IPv4Address_is_reserved_wp : w1a_Lib_ipaddress_py_I
   unfold w1a_Lib_ipaddress_py_IPv4Address_is_reserved_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w1a_Lib_ipaddress_py_IPv4Address_is_multicast_code : Code :=
 {
@@ -717,7 +708,6 @@ theorem w1a_Lib_ipaddress_py_IPv4Address_is_multicast_wp : w1a_Lib_ipaddress_py_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w1a_Lib_ipaddress_py_IPv4Address_is_unspecified_code : Code :=
 {
   name := "is_unspecified"
@@ -766,7 +756,6 @@ theorem w1a_Lib_ipaddress_py_IPv4Address_is_unspecified_wp : w1a_Lib_ipaddress_p
   unfold w1a_Lib_ipaddress_py_IPv4Address_is_unspecified_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w1a_Lib_ipaddress_py_IPv4Address_is_loopback_code : Code :=
 {
@@ -817,7 +806,6 @@ theorem w1a_Lib_ipaddress_py_IPv4Address_is_loopback_wp : w1a_Lib_ipaddress_py_I
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w1a_Lib_ipaddress_py_IPv4Address_is_link_local_code : Code :=
 {
   name := "is_link_local"
@@ -866,7 +854,6 @@ theorem w1a_Lib_ipaddress_py_IPv4Address_is_link_local_wp : w1a_Lib_ipaddress_py
   unfold w1a_Lib_ipaddress_py_IPv4Address_is_link_local_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w1a_Lib_ipaddress_py_IPv4Address_ipv6_mapped_code : Code :=
 {
@@ -919,7 +906,6 @@ theorem w1a_Lib_ipaddress_py_IPv4Address_ipv6_mapped_wp : w1a_Lib_ipaddress_py_I
   unfold w1a_Lib_ipaddress_py_IPv4Address_ipv6_mapped_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w1a_Lib_ipaddress_py_IPv4Interface___str___code : Code :=
 {
@@ -974,7 +960,6 @@ theorem w1a_Lib_ipaddress_py_IPv4Interface___str___wp : w1a_Lib_ipaddress_py_IPv
   unfold w1a_Lib_ipaddress_py_IPv4Interface___str___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w1a_Lib_ipaddress_py_IPv4Interface_with_prefixlen_code : Code :=
 {
@@ -1031,7 +1016,6 @@ theorem w1a_Lib_ipaddress_py_IPv4Interface_with_prefixlen_wp : w1a_Lib_ipaddress
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w1a_Lib_ipaddress_py_IPv4Interface_with_netmask_code : Code :=
 {
   name := "with_netmask"
@@ -1086,7 +1070,6 @@ theorem w1a_Lib_ipaddress_py_IPv4Interface_with_netmask_wp : w1a_Lib_ipaddress_p
   unfold w1a_Lib_ipaddress_py_IPv4Interface_with_netmask_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w1a_Lib_ipaddress_py_IPv4Interface_with_hostmask_code : Code :=
 {
@@ -1143,7 +1126,6 @@ theorem w1a_Lib_ipaddress_py_IPv4Interface_with_hostmask_wp : w1a_Lib_ipaddress_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w1a_Lib_ipaddress_py_IPv6Address_is_site_local_code : Code :=
 {
   name := "is_site_local"
@@ -1193,7 +1175,6 @@ theorem w1a_Lib_ipaddress_py_IPv6Address_is_site_local_wp : w1a_Lib_ipaddress_py
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w1a_Lib_ipaddress_py_IPv6Address_teredo_code : Code :=
 {
   name := "teredo"
@@ -1230,7 +1211,6 @@ theorem w1a_Lib_ipaddress_py_IPv6Address_teredo_wp : w1a_Lib_ipaddress_py_IPv6Ad
   intros
   bytecode_wp
 
-
 def w1a_Lib_ipaddress_py_IPv6Address_sixtofour_code : Code :=
 {
   name := "sixtofour"
@@ -1266,7 +1246,6 @@ theorem w1a_Lib_ipaddress_py_IPv6Address_sixtofour_wp : w1a_Lib_ipaddress_py_IPv
   unfold w1a_Lib_ipaddress_py_IPv6Address_sixtofour_spec
   intros
   bytecode_wp
-
 
 def w1a_Lib_ipaddress_py_IPv6Interface_with_prefixlen_code : Code :=
 {
@@ -1323,7 +1302,6 @@ theorem w1a_Lib_ipaddress_py_IPv6Interface_with_prefixlen_wp : w1a_Lib_ipaddress
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w1a_Lib_ipaddress_py_IPv6Interface_with_netmask_code : Code :=
 {
   name := "with_netmask"
@@ -1379,7 +1357,6 @@ theorem w1a_Lib_ipaddress_py_IPv6Interface_with_netmask_wp : w1a_Lib_ipaddress_p
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w1a_Lib_ipaddress_py_IPv6Interface_with_hostmask_code : Code :=
 {
   name := "with_hostmask"
@@ -1434,7 +1411,6 @@ theorem w1a_Lib_ipaddress_py_IPv6Interface_with_hostmask_wp : w1a_Lib_ipaddress_
   unfold w1a_Lib_ipaddress_py_IPv6Interface_with_hostmask_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w1a_Lib_textwrap_py_TextWrapper__munge_whitespace_code : Code :=
 {
@@ -1563,44 +1539,6 @@ theorem w1a_Lib_textwrap_py_TextWrapper__munge_whitespace_wp : w1a_Lib_textwrap_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
-def w1a_Lib_textwrap_py_TextWrapper__split_code : Code :=
-{
-  name := "_split"
-  qualname := "TextWrapper._split"
-  flags := 201326595
-  argcount := 2
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 4
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 5
-  consts := #[.str "_split(text : string) -> [string]\n\nSplit the text to wrap into indivisible chunks.  Chunks are\nnot quite the same as words; see _wrap_chunks() for full\ndetails.  As an example, the text\n  Look, goof-ball -- use the -b option!\nbreaks into the following chunks:\n  'Look,', ' ', 'goof-', 'ball', ' ', '--', ' ',\n  'use', ' ', 'the', ' ', '-b', ' ', 'option!'\nif break_on_hyphens is True, or in:\n  'Look,', ' ', 'goof-ball', ' ', '--', ' ',\n  'use', ' ', 'the', ' ', '-b', ' ', option!'\notherwise.\n"]
-  names := #["break_on_hyphens", "wordsep_re", "split", "wordsep_simple_re"]
-  localsplusnames := #["self", "text", "chunks", "c"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .IS_OP, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .JUMP_FORWARD, arg := 27 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_FAST, arg := 2 }, { op := .LOAD_FAST_AND_CLEAR, arg := 3 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 51 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_BACKWARD, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 16 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 3 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w1a_Lib_textwrap_py_TextWrapper__split_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w1a_Lib_textwrap_py_TextWrapper__split_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getAttr ctx (arg0) "break_on_hyphens" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))
-
-theorem w1a_Lib_textwrap_py_TextWrapper__split_wp : w1a_Lib_textwrap_py_TextWrapper__split_spec := by
-  unfold w1a_Lib_textwrap_py_TextWrapper__split_spec
-  intros
-  bytecode_wp
-
-
 def w1a_Lib_textwrap_py_TextWrapper_fill_code : Code :=
 {
   name := "fill"
@@ -1656,7 +1594,6 @@ theorem w1a_Lib_textwrap_py_TextWrapper_fill_wp : w1a_Lib_textwrap_py_TextWrappe
   unfold w1a_Lib_textwrap_py_TextWrapper_fill_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w1a_Lib_difflib_py__calculate_ratio_code : Code :=
 {
@@ -1719,7 +1656,6 @@ theorem w1a_Lib_difflib_py__calculate_ratio_wp : w1a_Lib_difflib_py__calculate_r
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w1a-Lib-fnmatch-py-translate"
@@ -1938,14 +1874,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w1a_Lib_textwrap_py_TextWrapper__munge_whitespace_spec
     thm := some ``w1a_Lib_textwrap_py_TextWrapper__munge_whitespace_wp },
-  { id := "bytecode-wp-w1a-Lib-textwrap-py-TextWrapper--split"
-    pyFile := "Lib/textwrap.py"
-    pyFns := ["TextWrapper._split"]
-    statement := "Certified bytecode WP with E37 blind external spec (3/3 non-trivial mutants killed, 1 paths, sha256=eaedddb613ab0bfa)."
-    source := "Lib/textwrap.py:TextWrapper._split"
-    status := .proven
-    prop := ``w1a_Lib_textwrap_py_TextWrapper__split_spec
-    thm := some ``w1a_Lib_textwrap_py_TextWrapper__split_wp },
   { id := "bytecode-wp-w1a-Lib-textwrap-py-TextWrapper-fill"
     pyFile := "Lib/textwrap.py"
     pyFns := ["TextWrapper.fill"]

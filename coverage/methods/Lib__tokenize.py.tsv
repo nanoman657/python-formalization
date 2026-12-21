@@ -1,23 +1,23 @@
 file	line	endline	name	signature	status	entry	note
-Lib/tokenize.py	49	52	TokenInfo.__repr__	__repr__(self)	todo		
-Lib/tokenize.py	55	59	TokenInfo.exact_type	exact_type(self)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
-Lib/tokenize.py	61	61	group	group(*choices)	todo		
-Lib/tokenize.py	62	62	any	any(*choices)	todo		
-Lib/tokenize.py	63	63	maybe	maybe(*choices)	todo		
+Lib/tokenize.py	49	52	TokenInfo.__repr__	__repr__(self)	modelled	bytecode-wp-w7c-Lib-tokenize-py-TokenInfo---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/tokenize.py	55	59	TokenInfo.exact_type	exact_type(self)	modelled	bytecode-wp-w7c-Lib-tokenize-py-TokenInfo-exact-type	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/tokenize.py	61	61	group	group(*choices)	modelled	bytecode-wp-w7c-Lib-tokenize-py-group	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/tokenize.py	62	62	any	any(*choices)	modelled	bytecode-wp-w7c-Lib-tokenize-py-any	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/tokenize.py	63	63	maybe	maybe(*choices)	modelled	bytecode-wp-w7c-Lib-tokenize-py-maybe	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tokenize.py	86	99	_all_string_prefixes	_all_string_prefixes()	todo		
 Lib/tokenize.py	102	103	_compile	_compile(expr)	todo		
-Lib/tokenize.py	168	174	Untokenizer.__init__	__init__(self)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
+Lib/tokenize.py	168	174	Untokenizer.__init__	__init__(self)	modelled	bytecode-wp-w17f-Lib-tokenize-py-Untokenizer---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tokenize.py	176	184	Untokenizer.add_whitespace	add_whitespace(self, start)	modelled	pygrammar-lex-untokenize-lossless	
 Lib/tokenize.py	186	201	Untokenizer.add_backslash_continuation	add_backslash_continuation(self, start)	modelled	pygrammar-lex-untokenize-lossless	
-Lib/tokenize.py	203	224	Untokenizer.escape_brackets	escape_brackets(self, token)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
+Lib/tokenize.py	203	224	Untokenizer.escape_brackets	escape_brackets(self, token)	modelled	bytecode-wp-w17f-Lib-tokenize-py-Untokenizer-escape-brackets	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tokenize.py	226	271	Untokenizer.untokenize	untokenize(self, iterable)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
 Lib/tokenize.py	273	324	Untokenizer.compat	compat(self, token, iterable)	todo		
-Lib/tokenize.py	327	345	untokenize	untokenize(iterable)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
-Lib/tokenize.py	348	357	_get_normal_name	_get_normal_name(orig_enc)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
+Lib/tokenize.py	327	345	untokenize	untokenize(iterable)	modelled	bytecode-wp-w7c-Lib-tokenize-py-untokenize	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/tokenize.py	348	357	_get_normal_name	_get_normal_name(orig_enc)	modelled	bytecode-wp-w7c-Lib-tokenize-py--get-normal-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tokenize.py	359	455	detect_encoding	detect_encoding(readline)	todo		changed-in-3.15: withdrawn: the model and difftest exist, but no theorem yet depends on this body
-Lib/tokenize.py	458	471	open	open(filename)	todo		
+Lib/tokenize.py	458	471	open	open(filename)	modelled	bytecode-wp-w17f-Lib-tokenize-py-open	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tokenize.py	473	499	tokenize	tokenize(readline)	todo		
-Lib/tokenize.py	501	507	generate_tokens	generate_tokens(readline)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
+Lib/tokenize.py	501	507	generate_tokens	generate_tokens(readline)	modelled	bytecode-wp-w7c-Lib-tokenize-py-generate-tokens	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tokenize.py	510	532	_get_token_colors	_get_token_colors(syntax, tokenize)	todo		changed-in-3.15: new function
 Lib/tokenize.py	535	556	_format_tokens	_format_tokens(tokens, *, color=False, exact=False)	todo		changed-in-3.15: new function
 Lib/tokenize.py	559	615	_main	_main(args=None)	todo		changed-in-3.15:

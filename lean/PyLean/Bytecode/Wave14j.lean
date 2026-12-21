@@ -51,7 +51,6 @@ theorem w14j_Lib_xml_dom_minidom_py_Childless_hasChildNodes_wp : w14j_Lib_xml_do
   intros
   bytecode_wp
 
-
 def w14j_Lib_xml_dom_minidom_py_Childless_insertBefore_code : Code :=
 {
   name := "insertBefore"
@@ -106,7 +105,6 @@ theorem w14j_Lib_xml_dom_minidom_py_Childless_insertBefore_wp : w14j_Lib_xml_dom
   unfold w14j_Lib_xml_dom_minidom_py_Childless_insertBefore_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14j_Lib_xml_dom_minidom_py_Childless_removeChild_code : Code :=
 {
@@ -163,7 +161,6 @@ theorem w14j_Lib_xml_dom_minidom_py_Childless_removeChild_wp : w14j_Lib_xml_dom_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14j_Lib_xml_dom_minidom_py_Childless_replaceChild_code : Code :=
 {
   name := "replaceChild"
@@ -218,7 +215,6 @@ theorem w14j_Lib_xml_dom_minidom_py_Childless_replaceChild_wp : w14j_Lib_xml_dom
   unfold w14j_Lib_xml_dom_minidom_py_Childless_replaceChild_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14j_Lib_xml_dom_minidom_py_ProcessingInstruction_writexml_code : Code :=
 {
@@ -280,7 +276,6 @@ theorem w14j_Lib_xml_dom_minidom_py_ProcessingInstruction_writexml_wp : w14j_Lib
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14j_Lib_xml_dom_minidom_py_CharacterData___repr___code (k_4 : Val) : Code :=
 {
   name := "__repr__"
@@ -317,7 +312,6 @@ theorem w14j_Lib_xml_dom_minidom_py_CharacterData___repr___wp : w14j_Lib_xml_dom
   intros
   bytecode_wp
 
-
 def w14j_Lib_xml_dom_minidom_py_CharacterData_substringData_code : Code :=
 {
   name := "substringData"
@@ -353,7 +347,6 @@ theorem w14j_Lib_xml_dom_minidom_py_CharacterData_substringData_wp : w14j_Lib_xm
   unfold w14j_Lib_xml_dom_minidom_py_CharacterData_substringData_spec
   intros
   bytecode_wp
-
 
 def w14j_Lib_xml_dom_minidom_py_CharacterData_appendData_code : Code :=
 {
@@ -405,7 +398,6 @@ theorem w14j_Lib_xml_dom_minidom_py_CharacterData_appendData_wp : w14j_Lib_xml_d
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14j_Lib_xml_dom_minidom_py_CharacterData_insertData_code : Code :=
 {
   name := "insertData"
@@ -441,7 +433,6 @@ theorem w14j_Lib_xml_dom_minidom_py_CharacterData_insertData_wp : w14j_Lib_xml_d
   unfold w14j_Lib_xml_dom_minidom_py_CharacterData_insertData_spec
   intros
   bytecode_wp
-
 
 def w14j_Lib_xml_dom_minidom_py_CharacterData_deleteData_code : Code :=
 {
@@ -479,7 +470,6 @@ theorem w14j_Lib_xml_dom_minidom_py_CharacterData_deleteData_wp : w14j_Lib_xml_d
   intros
   bytecode_wp
 
-
 def w14j_Lib_xml_dom_minidom_py_CharacterData_replaceData_code : Code :=
 {
   name := "replaceData"
@@ -516,7 +506,6 @@ theorem w14j_Lib_xml_dom_minidom_py_CharacterData_replaceData_wp : w14j_Lib_xml_
   intros
   bytecode_wp
 
-
 def w14j_Lib_xml_dom_minidom_py_Text_splitText_code : Code :=
 {
   name := "splitText"
@@ -552,7 +541,6 @@ theorem w14j_Lib_xml_dom_minidom_py_Text_splitText_wp : w14j_Lib_xml_dom_minidom
   unfold w14j_Lib_xml_dom_minidom_py_Text_splitText_spec
   intros
   bytecode_wp
-
 
 def w14j_Lib_xml_dom_minidom_py_Text_writexml_code : Code :=
 {
@@ -610,7 +598,6 @@ theorem w14j_Lib_xml_dom_minidom_py_Text_writexml_wp : w14j_Lib_xml_dom_minidom_
   unfold w14j_Lib_xml_dom_minidom_py_Text_writexml_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14j_Lib_xml_dom_minidom_py_Text__get_isWhitespaceInElementContent_code : Code :=
 {
@@ -765,7 +752,6 @@ theorem w14j_Lib_xml_dom_minidom_py_Text__get_isWhitespaceInElementContent_wp : 
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14j_Lib_xml_dom_minidom_py__get_containing_element_code : Code :=
 {
   name := "_get_containing_element"
@@ -815,7 +801,6 @@ theorem w14j_Lib_xml_dom_minidom_py__get_containing_element_wp : w14j_Lib_xml_do
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14j_Lib_xml_dom_minidom_py__get_containing_entref_code : Code :=
 {
   name := "_get_containing_entref"
@@ -864,7 +849,6 @@ theorem w14j_Lib_xml_dom_minidom_py__get_containing_entref_wp : w14j_Lib_xml_dom
   unfold w14j_Lib_xml_dom_minidom_py__get_containing_entref_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14j_Lib_xml_dom_minidom_py_Comment_writexml_code : Code :=
 {
@@ -945,7 +929,6 @@ theorem w14j_Lib_xml_dom_minidom_py_Comment_writexml_wp : w14j_Lib_xml_dom_minid
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14j_Lib_xml_dom_minidom_py_CDATASection_writexml_code : Code :=
 {
   name := "writexml"
@@ -981,7 +964,6 @@ theorem w14j_Lib_xml_dom_minidom_py_CDATASection_writexml_wp : w14j_Lib_xml_dom_
   unfold w14j_Lib_xml_dom_minidom_py_CDATASection_writexml_spec
   intros
   bytecode_wp
-
 
 def w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap___getitem___code : Code :=
 {
@@ -1133,7 +1115,6 @@ theorem w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap___getitem___w
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap_item_code : Code :=
 {
   name := "item"
@@ -1150,6 +1131,7 @@ def w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap_item_code : Code 
   names := #["_seq", "IndexError"]
   localsplusnames := #["self", "index"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .COMPARE_OP, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[140, 18, 31, 0, 159, 11, 46, 3, 173, 1, 46, 3]
 }
 
 def w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap_item_spec : Prop :=
@@ -1169,7 +1151,6 @@ theorem w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap_item_wp : w14
   unfold w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap_item_spec
   intros
   bytecode_wp
-
 
 def w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap_removeNamedItem_code : Code :=
 {
@@ -1223,7 +1204,6 @@ theorem w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap_removeNamedIt
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap_removeNamedItemNS_code : Code :=
 {
   name := "removeNamedItemNS"
@@ -1275,7 +1255,6 @@ theorem w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap_removeNamedIt
   unfold w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap_removeNamedItemNS_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap_setNamedItem_code : Code :=
 {
@@ -1329,7 +1308,6 @@ theorem w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap_setNamedItem_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap_setNamedItemNS_code : Code :=
 {
   name := "setNamedItemNS"
@@ -1382,7 +1360,6 @@ theorem w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap_setNamedItemN
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap___setstate___code : Code :=
 {
   name := "__setstate__"
@@ -1431,7 +1408,6 @@ theorem w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap___setstate___
   unfold w14j_Lib_xml_dom_minidom_py_ReadOnlySequentialNamedNodeMap___setstate___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14j_Lib_xml_dom_minidom_py_DocumentType___init___code : Code :=
 {
@@ -1529,7 +1505,6 @@ theorem w14j_Lib_xml_dom_minidom_py_DocumentType___init___wp : w14j_Lib_xml_dom_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14j_Lib_xml_dom_minidom_py_DocumentType_writexml_code : Code :=
 {
@@ -1864,7 +1839,6 @@ theorem w14j_Lib_xml_dom_minidom_py_DocumentType_writexml_wp : w14j_Lib_xml_dom_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14j_Lib_xml_dom_minidom_py_Entity_appendChild_code : Code :=
 {
   name := "appendChild"
@@ -1916,7 +1890,6 @@ theorem w14j_Lib_xml_dom_minidom_py_Entity_appendChild_wp : w14j_Lib_xml_dom_min
   unfold w14j_Lib_xml_dom_minidom_py_Entity_appendChild_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14j_Lib_xml_dom_minidom_py_Entity_insertBefore_code : Code :=
 {
@@ -1970,7 +1943,6 @@ theorem w14j_Lib_xml_dom_minidom_py_Entity_insertBefore_wp : w14j_Lib_xml_dom_mi
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14j_Lib_xml_dom_minidom_py_Entity_removeChild_code : Code :=
 {
   name := "removeChild"
@@ -2022,7 +1994,6 @@ theorem w14j_Lib_xml_dom_minidom_py_Entity_removeChild_wp : w14j_Lib_xml_dom_min
   unfold w14j_Lib_xml_dom_minidom_py_Entity_removeChild_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w14j-Lib-xml-dom-minidom-py-Childless-hasChildNodes"

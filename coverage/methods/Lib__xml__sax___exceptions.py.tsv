@@ -1,12 +1,12 @@
 file	line	endline	name	signature	status	entry	note
-Lib/xml/sax/_exceptions.py	15	20	SAXException.__init__	__init__(self, msg, exception=None)	todo		
+Lib/xml/sax/_exceptions.py	15	20	SAXException.__init__	__init__(self, msg, exception=None)	modelled	bytecode-wp-w18z-Lib-xml-sax--exceptions-py-SAXException---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/_exceptions.py	22	24	SAXException.getMessage	getMessage(self)	excluded		trivial: returns self._msg (:24), one field with no branch.
 Lib/xml/sax/_exceptions.py	26	28	SAXException.getException	getException(self)	excluded		trivial: returns self._exception (:28), one field with no branch.
 Lib/xml/sax/_exceptions.py	30	32	SAXException.__str__	__str__(self)	excluded		trivial: returns self._msg (:32), one field with no branch.
-Lib/xml/sax/_exceptions.py	34	37	SAXException.__getitem__	__getitem__(self, ix)	todo		
-Lib/xml/sax/_exceptions.py	55	66	SAXParseException.__init__	__init__(self, msg, exception, locator)	todo		
+Lib/xml/sax/_exceptions.py	34	37	SAXException.__getitem__	__getitem__(self, ix)	modelled	bytecode-wp-w14m-Lib-xml-sax--exceptions-py-SAXException---getitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/_exceptions.py	55	66	SAXParseException.__init__	__init__(self, msg, exception, locator)	modelled	bytecode-wp-w18z-Lib-xml-sax--exceptions-py-SAXParseException---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/_exceptions.py	68	71	SAXParseException.getColumnNumber	getColumnNumber(self)	excluded		trivial: returns self._colnum (:71), one field with no branch.
 Lib/xml/sax/_exceptions.py	73	75	SAXParseException.getLineNumber	getLineNumber(self)	excluded		trivial: returns self._linenum (:75), one field with no branch.
-Lib/xml/sax/_exceptions.py	77	79	SAXParseException.getPublicId	getPublicId(self)	todo		
+Lib/xml/sax/_exceptions.py	77	79	SAXParseException.getPublicId	getPublicId(self)	modelled	bytecode-wp-w18z-Lib-xml-sax--exceptions-py-SAXParseException-getPublicId	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/_exceptions.py	81	83	SAXParseException.getSystemId	getSystemId(self)	excluded		trivial: returns self._systemId (:83), one field with no branch.
 Lib/xml/sax/_exceptions.py	85	96	SAXParseException.__str__	__str__(self)	todo		

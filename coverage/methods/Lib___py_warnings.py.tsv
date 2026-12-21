@@ -30,17 +30,17 @@ Lib/_py_warnings.py	445	446	_is_filename_to_skip	_is_filename_to_skip(filename, 
 Lib/_py_warnings.py	449	451	_is_internal_frame	_is_internal_frame(frame)	modelled	warn-call-twins-narrow-py	
 Lib/_py_warnings.py	454	461	_next_external_frame	_next_external_frame(frame, skip_file_prefixes)	modelled	warn-call-twins-narrow-py,warn-next-external-py	
 Lib/_py_warnings.py	465	520	warn	warn(message, category=None, stacklevel=1, source=None, *, skip_file_prefixes=())	modelled	warn-call-twins-narrow-py,warn-category-errors-py,warn-category-errors-any-cls,warn-call-twins-cls,warn-call-twins-py	
-Lib/_py_warnings.py	523	553	_match_filename	_match_filename(pattern, filename, *, MS_WINDOWS=sys.platform == 'win32')	todo		changed-in-3.15: new function
+Lib/_py_warnings.py	523	553	_match_filename	_match_filename(pattern, filename, *, MS_WINDOWS=sys.platform == 'win32')	modelled	bytecode-wp-w17m-Lib--py-warnings-py--match-filename	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_py_warnings.py	556	625	warn_explicit	warn_explicit(message, category, filename, lineno, module=None, registry=None, module_globals=None, source=None)	modelled	warn-twins-py,warn-twins-module,warn-lookup-raises-py,warn-twins-class-read,warn-twins-module-state-py,warn-py-unknown-action	
 Lib/_py_warnings.py	633	643	WarningMessage.__init__	__init__(self, message, category, filename, lineno, file=None, line=None, source=None, module=None)	todo		changed-in-3.15:
-Lib/_py_warnings.py	645	649	WarningMessage.__str__	__str__(self)	todo		changed-in-3.15:
-Lib/_py_warnings.py	651	652	WarningMessage.__repr__	__repr__(self)	todo		
+Lib/_py_warnings.py	645	649	WarningMessage.__str__	__str__(self)	modelled	bytecode-wp-w9d-Lib--py-warnings-py-WarningMessage---str--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_py_warnings.py	651	652	WarningMessage.__repr__	__repr__(self)	modelled	bytecode-wp-w9d-Lib--py-warnings-py-WarningMessage---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_py_warnings.py	675	687	catch_warnings.__init__	__init__(self, *, record=False, module=None, action=None, category=Warning, lineno=0, append=False)	modelled	warn-catch-restores	
 Lib/_py_warnings.py	689	696	catch_warnings.__repr__	__repr__(self)	modelled	warn-repr-spec	
 Lib/_py_warnings.py	698	725	catch_warnings.__enter__	__enter__(self)	modelled	warn-filters-lookup-raises-py,warn-nested-record,warn-catch-restores,warn-catch-enter-atomic,warn-record-captures	
 Lib/_py_warnings.py	727	737	catch_warnings.__exit__	__exit__(self, *exc_info)	modelled	warn-exit-not-entered,warn-catch-restores	
-Lib/_py_warnings.py	782	796	deprecated.__init__	__init__(self, message: str, /, *, category: type[Warning] | None=DeprecationWarning, stacklevel: int=1)	todo		
+Lib/_py_warnings.py	782	796	deprecated.__init__	__init__(self, message: str, /, *, category: type[Warning] | None=DeprecationWarning, stacklevel: int=1)	modelled	bytecode-wp-w9d-Lib--py-warnings-py-deprecated---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_py_warnings.py	798	870	deprecated.__call__	__call__(self, arg, /)	todo		
-Lib/_py_warnings.py	876	892	_deprecated	_deprecated(name, message=_DEPRECATED_MSG, *, remove, _version=sys.version_info)	todo		
+Lib/_py_warnings.py	876	892	_deprecated	_deprecated(name, message=_DEPRECATED_MSG, *, remove, _version=sys.version_info)	modelled	bytecode-wp-w9d-Lib--py-warnings-py--deprecated	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_py_warnings.py	896	917	_warn_unawaited_coroutine	_warn_unawaited_coroutine(coro)	todo		
 Lib/_py_warnings.py	920	928	_setup_defaults	_setup_defaults()	modelled	warn-defaults-twin-py	

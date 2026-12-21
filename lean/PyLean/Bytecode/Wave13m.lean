@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 13 (Wave13m): 30 CPython 3.15.2 functions passing
+Wave 13 (Wave13m): 29 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -100,7 +100,6 @@ theorem w13m_Lib_tracemalloc_py_Traceback___repr___wp : w13m_Lib_tracemalloc_py_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13m_Lib_tracemalloc_py_get_object_traceback_code : Code :=
 {
   name := "get_object_traceback"
@@ -176,7 +175,6 @@ theorem w13m_Lib_tracemalloc_py_get_object_traceback_wp : w13m_Lib_tracemalloc_p
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13m_Lib_tracemalloc_py_Trace_domain_code : Code :=
 {
   name := "domain"
@@ -225,7 +223,6 @@ theorem w13m_Lib_tracemalloc_py_Trace_domain_wp : w13m_Lib_tracemalloc_py_Trace_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13m_Lib_tracemalloc_py_Trace_size_code : Code :=
 {
   name := "size"
@@ -273,7 +270,6 @@ theorem w13m_Lib_tracemalloc_py_Trace_size_wp : w13m_Lib_tracemalloc_py_Trace_si
   unfold w13m_Lib_tracemalloc_py_Trace_size_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13m_Lib_tracemalloc_py_Trace_traceback_code (k_0 : Val) : Code :=
 {
@@ -326,7 +322,6 @@ theorem w13m_Lib_tracemalloc_py_Trace_traceback_wp : w13m_Lib_tracemalloc_py_Tra
   unfold w13m_Lib_tracemalloc_py_Trace_traceback_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13m_Lib_tracemalloc_py_Trace___eq___code : Code :=
 {
@@ -403,7 +398,6 @@ theorem w13m_Lib_tracemalloc_py_Trace___eq___wp : w13m_Lib_tracemalloc_py_Trace_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13m_Lib_tracemalloc_py_Trace___str___code : Code :=
 {
   name := "__str__"
@@ -458,7 +452,6 @@ theorem w13m_Lib_tracemalloc_py_Trace___str___wp : w13m_Lib_tracemalloc_py_Trace
   unfold w13m_Lib_tracemalloc_py_Trace___str___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13m_Lib_tracemalloc_py_Trace___repr___code : Code :=
 {
@@ -517,7 +510,6 @@ theorem w13m_Lib_tracemalloc_py_Trace___repr___wp : w13m_Lib_tracemalloc_py_Trac
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13m_Lib_tracemalloc_py__Traces___contains___code : Code :=
 {
   name := "__contains__"
@@ -567,7 +559,6 @@ theorem w13m_Lib_tracemalloc_py__Traces___contains___wp : w13m_Lib_tracemalloc_p
   unfold w13m_Lib_tracemalloc_py__Traces___contains___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13m_Lib_tracemalloc_py__Traces___eq___code : Code :=
 {
@@ -644,7 +635,6 @@ theorem w13m_Lib_tracemalloc_py__Traces___eq___wp : w13m_Lib_tracemalloc_py__Tra
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13m_Lib_tracemalloc_py__Traces___repr___code : Code :=
 {
   name := "__repr__"
@@ -696,7 +686,6 @@ theorem w13m_Lib_tracemalloc_py__Traces___repr___wp : w13m_Lib_tracemalloc_py__T
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13m_Lib_tracemalloc_py_BaseFilter__match_code : Code :=
 {
   name := "_match"
@@ -742,7 +731,6 @@ theorem w13m_Lib_tracemalloc_py_BaseFilter__match_wp : w13m_Lib_tracemalloc_py_B
   unfold w13m_Lib_tracemalloc_py_BaseFilter__match_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13m_Lib_tracemalloc_py_Filter__match_frame_impl_code : Code :=
 {
@@ -863,7 +851,6 @@ theorem w13m_Lib_tracemalloc_py_Filter__match_frame_impl_wp : w13m_Lib_tracemall
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13m_Lib_tracemalloc_py_Filter__match_frame_code : Code :=
 {
   name := "_match_frame"
@@ -920,7 +907,6 @@ theorem w13m_Lib_tracemalloc_py_Filter__match_frame_wp : w13m_Lib_tracemalloc_py
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13m_Lib_tracemalloc_py_Snapshot_dump_code : Code :=
 {
   name := "dump"
@@ -937,6 +923,7 @@ def w13m_Lib_tracemalloc_py_Snapshot_dump_code : Code :=
   names := #["open", "pickle", "dump", "HIGHEST_PROTOCOL"]
   localsplusnames := #["self", "filename", "fp"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_GLOBAL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_GLOBAL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[150, 38, 65, 6, 5, 193, 6, 11, 65, 23, 9]
 }
 
 def w13m_Lib_tracemalloc_py_Snapshot_dump_spec : Prop :=
@@ -991,7 +978,6 @@ theorem w13m_Lib_tracemalloc_py_Snapshot_dump_wp : w13m_Lib_tracemalloc_py_Snaps
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13m_Lib_tracemalloc_py_Snapshot_load_code : Code :=
 {
   name := "load"
@@ -1008,6 +994,7 @@ def w13m_Lib_tracemalloc_py_Snapshot_load_code : Code :=
   names := #["open", "pickle", "load"]
   localsplusnames := #["filename", "fp"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_GLOBAL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .SWAP, arg := 2 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[150, 22, 55, 5, 183, 11, 65, 8, 9]
 }
 
 def w13m_Lib_tracemalloc_py_Snapshot_load_spec : Prop :=
@@ -1058,107 +1045,6 @@ theorem w13m_Lib_tracemalloc_py_Snapshot_load_wp : w13m_Lib_tracemalloc_py_Snaps
   unfold w13m_Lib_tracemalloc_py_Snapshot_load_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
-
-def w13m_Lib_tracemalloc_py_Snapshot_filter_traces_code : Code :=
-{
-  name := "filter_traces"
-  qualname := "Snapshot.filter_traces"
-  flags := 201326595
-  argcount := 2
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 7
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 9
-  consts := #[.str "\nCreate a new Snapshot instance with a filtered traces sequence, filters\nis a list of Filter or DomainFilter instances.  If filters is an empty\nlist, return a new Snapshot instance with a copy of the traces.\n", .str "filters must be a list of filters, not %s"]
-  names := #["isinstance", "Iterable", "TypeError", "type", "__name__", "inclusive", "append", "traces", "_traces", "_filter_trace", "copy", "Snapshot", "traceback_limit"]
-  localsplusnames := #["self", "filters", "include_filters", "exclude_filters", "trace_filter", "trace", "new_traces"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_GLOBAL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 38 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_GLOBAL, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BINARY_OP, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 135 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .BUILD_LIST, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST, arg := 1 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 57 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .LOAD_ATTR, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 20 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_ATTR, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .JUMP_BACKWARD, arg := 40 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_ATTR, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .JUMP_BACKWARD, arg := 59 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 16 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 5 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 32 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 5 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_BACKWARD, arg := 30 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 34 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .STORE_FAST, arg := 6 }, { op := .STORE_FAST, arg := 5 }, { op := .JUMP_FORWARD, arg := 36 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 16 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 21 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 6 }, { op := .LOAD_GLOBAL, arg := 23 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 96 }, { op := .LOAD_ATTR, arg := 24 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 5 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w13m_Lib_tracemalloc_py_Snapshot_filter_traces_spec : Prop :=
-  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w13m_Lib_tracemalloc_py_Snapshot_filter_traces_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } → loadGlobal e "isinstance" r = .error (.exc ev1) { r with rt := rt2 }) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 2) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 2 } (ev1) (rt2))) ∧
-  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 rt4 rt6 rt8 rt10 rt12 rt14 rt15 rt18 rt20 rt22 : Rt) (g1 arg1 g3 call5 g9 g11 call13 a16 res17 call19 ev21 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w13m_Lib_tracemalloc_py_Snapshot_filter_traces_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[1]? = some arg1 →
-    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } → loadGlobal e "isinstance" r = .ok g1 { r with rt := rt2 }) →
-    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = rt2 → loadGlobal e "Iterable" r = .ok g3 { r with rt := rt4 }) →
-    (methodParts (g1) (rt4) = .ok none (rt4)) →
-    (isFunction (g1) (rt4) = .ok false (rt4)) →
-    (∀ ctx, om.call ctx (g1) (withSelf (.null) [arg1, g3]) [] (rt4) = .ok call5 rt6) →
-    (rt6.pendingExc = .null) →
-    (∀ ctx, om.isTrue ctx (call5) (rt6) = .ok false rt8) →
-    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = rt8 → loadGlobal e "TypeError" r = .ok g9 { r with rt := rt10 }) →
-    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = rt10 → loadGlobal e "type" r = .ok g11 { r with rt := rt12 }) →
-    (methodParts (g11) (rt12) = .ok none (rt12)) →
-    (isFunction (g11) (rt12) = .ok false (rt12)) →
-    (∀ ctx, om.call ctx (g11) (withSelf (.null) [arg1]) [] (rt12) = .ok call13 rt14) →
-    (rt14.pendingExc = .null) →
-    (∀ ctx, om.getAttr ctx (call13) "__name__" (rt14) = .ok a16 rt15) →
-    (∀ ctx, om.binaryOp ctx 6 (.str "filters must be a list of filters, not %s") (a16) (rt15) = .ok res17 rt18) →
-    (methodParts (g9) (rt18) = .ok none (rt18)) →
-    (isFunction (g9) (rt18) = .ok false (rt18)) →
-    (∀ ctx, om.call ctx (g9) (withSelf (.null) [res17]) [] (rt18) = .ok call19 rt20) →
-    (rt20.pendingExc = .null) →
-    (∀ ctx, doRaise om ctx (call19) (Val.null) (rt20) = .error (.exc ev21) rt22) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 17) f none rt = .error (.exc (ev21)) (excFinalRt P { f with instrPtr := 60 } (ev21) (rt22))) ∧
-  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 rt4 rt6 rt8 rt10 rt11 rt13 rt15 rt19 rt21 rt22 rt25 : Rt) (g1 arg1 g3 call5 arg0 a12 a14 m16 self17 call18 g20 a23 call24 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w13m_Lib_tracemalloc_py_Snapshot_filter_traces_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    f.fast[1]? = some arg1 →
-    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } → loadGlobal e "isinstance" r = .ok g1 { r with rt := rt2 }) →
-    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = rt2 → loadGlobal e "Iterable" r = .ok g3 { r with rt := rt4 }) →
-    (methodParts (g1) (rt4) = .ok none (rt4)) →
-    (isFunction (g1) (rt4) = .ok false (rt4)) →
-    (∀ ctx, om.call ctx (g1) (withSelf (.null) [arg1, g3]) [] (rt4) = .ok call5 rt6) →
-    (rt6.pendingExc = .null) →
-    (∀ ctx, om.isTrue ctx (call5) (rt6) = .ok true rt8) →
-    (∀ ctx, om.isTrue ctx (arg1) (rt8) = .ok false rt10) →
-    (∀ ctx, om.getAttr ctx (arg0) "traces" (rt10) = .ok a12 rt11) →
-    (∀ ctx, om.getAttr ctx (a12) "_traces" (rt11) = .ok a14 rt13) →
-    (∀ ctx, om.getMethod ctx (a14) "copy" (rt13) = .ok (m16, self17) rt15) →
-    (methodParts (m16) (rt15) = .ok none (rt15)) →
-    (isFunction (m16) (rt15) = .ok false (rt15)) →
-    (∀ ctx, om.call ctx (m16) (withSelf (self17) []) [] (rt15) = .ok call18 rt19) →
-    (rt19.pendingExc = .null) →
-    (6 < f.fast.size) →
-    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = rt19 → loadGlobal e "Snapshot" r = .ok g20 { r with rt := rt21 }) →
-    (∀ ctx, om.getAttr ctx (arg0) "traceback_limit" (rt21) = .ok a23 rt22) →
-    (methodParts (g20) (rt22) = .ok none (rt22)) →
-    (isFunction (g20) (rt22) = .ok false (rt22)) →
-    (∀ ctx, om.call ctx (g20) (withSelf (.null) [call18, a23]) [] (rt22) = .ok call24 rt25) →
-    (rt25.pendingExc = .null) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 22) f none rt = .ok (call24) { rt25 with pyRecursionRemaining := (rt25).pyRecursionRemaining + 1 })
-
-theorem w13m_Lib_tracemalloc_py_Snapshot_filter_traces_wp : w13m_Lib_tracemalloc_py_Snapshot_filter_traces_spec := by
-  unfold w13m_Lib_tracemalloc_py_Snapshot_filter_traces_spec
-  exact ⟨by intros; bytecode_wp,
-   by intros; bytecode_wp,
-   by intros; bytecode_wp⟩
-
 
 def w13m_Lib_tracemalloc_py_Snapshot_statistics_code (k_1 : Val) : Code :=
 {
@@ -1232,7 +1118,6 @@ theorem w13m_Lib_tracemalloc_py_Snapshot_statistics_wp : w13m_Lib_tracemalloc_py
   unfold w13m_Lib_tracemalloc_py_Snapshot_statistics_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13m_Lib_tracemalloc_py_Snapshot_compare_to_code (k_1 : Val) : Code :=
 {
@@ -1308,7 +1193,6 @@ theorem w13m_Lib_tracemalloc_py_Snapshot_compare_to_wp : w13m_Lib_tracemalloc_py
   unfold w13m_Lib_tracemalloc_py_Snapshot_compare_to_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13m_Lib_tracemalloc_py_take_snapshot_code : Code :=
 {
@@ -1398,7 +1282,6 @@ theorem w13m_Lib_tracemalloc_py_take_snapshot_wp : w13m_Lib_tracemalloc_py_take_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13m_Lib_typing_py__should_unflatten_callable_args_code : Code :=
 {
@@ -1507,7 +1390,6 @@ theorem w13m_Lib_typing_py__should_unflatten_callable_args_wp : w13m_Lib_typing_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13m_Lib_typing_py__SpecialForm___mro_entries___code : Code :=
 {
   name := "__mro_entries__"
@@ -1560,7 +1442,6 @@ theorem w13m_Lib_typing_py__SpecialForm___mro_entries___wp : w13m_Lib_typing_py_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13m_Lib_typing_py__SpecialForm___repr___code : Code :=
 {
   name := "__repr__"
@@ -1608,7 +1489,6 @@ theorem w13m_Lib_typing_py__SpecialForm___repr___wp : w13m_Lib_typing_py__Specia
   unfold w13m_Lib_typing_py__SpecialForm___repr___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13m_Lib_typing_py__SpecialForm___call___code : Code :=
 {
@@ -1661,7 +1541,6 @@ theorem w13m_Lib_typing_py__SpecialForm___call___wp : w13m_Lib_typing_py__Specia
   unfold w13m_Lib_typing_py__SpecialForm___call___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13m_Lib_typing_py__SpecialForm___instancecheck___code : Code :=
 {
@@ -1716,7 +1595,6 @@ theorem w13m_Lib_typing_py__SpecialForm___instancecheck___wp : w13m_Lib_typing_p
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13m_Lib_typing_py__SpecialForm___subclasscheck___code : Code :=
 {
   name := "__subclasscheck__"
@@ -1770,7 +1648,6 @@ theorem w13m_Lib_typing_py__SpecialForm___subclasscheck___wp : w13m_Lib_typing_p
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13m_Lib_typing_py_evaluate_forward_ref_code (k_1 : Val) (k_2 : Val) (k_3 : Val) : Code :=
 {
   name := "evaluate_forward_ref"
@@ -1806,7 +1683,6 @@ theorem w13m_Lib_typing_py_evaluate_forward_ref_wp : w13m_Lib_typing_py_evaluate
   unfold w13m_Lib_typing_py_evaluate_forward_ref_spec
   intros
   bytecode_wp
-
 
 def w13m_Lib_typing_py__is_unpacked_typevartuple_code : Code :=
 {
@@ -1885,7 +1761,6 @@ theorem w13m_Lib_typing_py__is_unpacked_typevartuple_wp : w13m_Lib_typing_py__is
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13m_Lib_typing_py__paramspec_prepare_subst_code : Code :=
 {
   name := "_paramspec_prepare_subst"
@@ -1921,7 +1796,6 @@ theorem w13m_Lib_typing_py__paramspec_prepare_subst_wp : w13m_Lib_typing_py__par
   unfold w13m_Lib_typing_py__paramspec_prepare_subst_spec
   intros
   bytecode_wp
-
 
 def w13m_Lib_typing_py__is_dunder_code : Code :=
 {
@@ -1996,7 +1870,6 @@ theorem w13m_Lib_typing_py__is_dunder_wp : w13m_Lib_typing_py__is_dunder_spec :=
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w13m-Lib-tracemalloc-py-Traceback---repr--"
@@ -2127,14 +2000,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w13m_Lib_tracemalloc_py_Snapshot_load_spec
     thm := some ``w13m_Lib_tracemalloc_py_Snapshot_load_wp },
-  { id := "bytecode-wp-w13m-Lib-tracemalloc-py-Snapshot-filter-traces"
-    pyFile := "Lib/tracemalloc.py"
-    pyFns := ["Snapshot.filter_traces"]
-    statement := "Certified bytecode WP with E37 blind external spec (6/6 non-trivial mutants killed, 3 paths, sha256=7c017cfcef44c667)."
-    source := "Lib/tracemalloc.py:Snapshot.filter_traces"
-    status := .proven
-    prop := ``w13m_Lib_tracemalloc_py_Snapshot_filter_traces_spec
-    thm := some ``w13m_Lib_tracemalloc_py_Snapshot_filter_traces_wp },
   { id := "bytecode-wp-w13m-Lib-tracemalloc-py-Snapshot-statistics"
     pyFile := "Lib/tracemalloc.py"
     pyFns := ["Snapshot.statistics"]

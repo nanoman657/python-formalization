@@ -53,7 +53,6 @@ theorem w12e_Lib_optparse_py_Option__check_choice_wp : w12e_Lib_optparse_py_Opti
   intros
   bytecode_wp
 
-
 def w12e_Lib_optparse_py_Option__check_const_code : Code :=
 {
   name := "_check_const"
@@ -142,7 +141,6 @@ theorem w12e_Lib_optparse_py_Option__check_const_wp : w12e_Lib_optparse_py_Optio
    by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12e_Lib_optparse_py_Option__check_nargs_code : Code :=
 {
@@ -252,7 +250,6 @@ theorem w12e_Lib_optparse_py_Option__check_nargs_wp : w12e_Lib_optparse_py_Optio
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12e_Lib_optparse_py_Option__check_callback_code : Code :=
 {
   name := "_check_callback"
@@ -288,7 +285,6 @@ theorem w12e_Lib_optparse_py_Option__check_callback_wp : w12e_Lib_optparse_py_Op
   unfold w12e_Lib_optparse_py_Option__check_callback_spec
   intros
   bytecode_wp
-
 
 def w12e_Lib_optparse_py_Option___str___code : Code :=
 {
@@ -343,7 +339,6 @@ theorem w12e_Lib_optparse_py_Option___str___wp : w12e_Lib_optparse_py_Option___s
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12e_Lib_optparse_py_Option_takes_value_code : Code :=
 {
   name := "takes_value"
@@ -390,7 +385,6 @@ theorem w12e_Lib_optparse_py_Option_takes_value_wp : w12e_Lib_optparse_py_Option
   unfold w12e_Lib_optparse_py_Option_takes_value_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12e_Lib_optparse_py_Option_get_opt_string_code : Code :=
 {
@@ -456,7 +450,6 @@ theorem w12e_Lib_optparse_py_Option_get_opt_string_wp : w12e_Lib_optparse_py_Opt
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12e_Lib_optparse_py_Option_check_value_code : Code :=
 {
@@ -540,7 +533,6 @@ theorem w12e_Lib_optparse_py_Option_check_value_wp : w12e_Lib_optparse_py_Option
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12e_Lib_optparse_py_Option_convert_value_code : Code :=
 {
   name := "convert_value"
@@ -557,6 +549,7 @@ def w12e_Lib_optparse_py_Option_convert_value_code : Code :=
   names := #["nargs", "check_value", "tuple"]
   localsplusnames := #["self", "opt", "value", "v"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .POP_JUMP_IF_NONE, arg := 77 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 1 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 18 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 2 }, { op := .LOAD_FAST_AND_CLEAR, arg := 3 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 48 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 19 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 21 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 3 }, { op := .RERAISE, arg := 0 }]
+  exceptiontable := #[176, 27, 65, 20, 8]
 }
 
 def w12e_Lib_optparse_py_Option_convert_value_spec : Prop :=
@@ -589,7 +582,6 @@ theorem w12e_Lib_optparse_py_Option_convert_value_wp : w12e_Lib_optparse_py_Opti
   unfold w12e_Lib_optparse_py_Option_convert_value_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12e_Lib_optparse_py_Option_take_action_code (k_11 : Val) : Code :=
 {
@@ -627,7 +619,6 @@ theorem w12e_Lib_optparse_py_Option_take_action_wp : w12e_Lib_optparse_py_Option
   intros
   bytecode_wp
 
-
 def w12e_Lib_optparse_py_Values__update_code : Code :=
 {
   name := "_update"
@@ -663,7 +654,6 @@ theorem w12e_Lib_optparse_py_Values__update_wp : w12e_Lib_optparse_py_Values__up
   unfold w12e_Lib_optparse_py_Values__update_spec
   intros
   bytecode_wp
-
 
 def w12e_Lib_optparse_py_Values_read_module_code : Code :=
 {
@@ -730,7 +720,6 @@ theorem w12e_Lib_optparse_py_Values_read_module_wp : w12e_Lib_optparse_py_Values
   unfold w12e_Lib_optparse_py_Values_read_module_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12e_Lib_optparse_py_Values_ensure_value_code : Code :=
 {
@@ -859,7 +848,6 @@ theorem w12e_Lib_optparse_py_Values_ensure_value_wp : w12e_Lib_optparse_py_Value
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12e_Lib_optparse_py_OptionContainer_has_option_code : Code :=
 {
   name := "has_option"
@@ -927,7 +915,6 @@ theorem w12e_Lib_optparse_py_OptionContainer_has_option_wp : w12e_Lib_optparse_p
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12e_Lib_optparse_py_OptionContainer_format_help_code : Code :=
 {
@@ -1092,7 +1079,6 @@ theorem w12e_Lib_optparse_py_OptionContainer_format_help_wp : w12e_Lib_optparse_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12e_Lib_optparse_py_OptionParser__add_help_option_code (k_4 : Val) : Code :=
 {
   name := "_add_help_option"
@@ -1150,7 +1136,6 @@ theorem w12e_Lib_optparse_py_OptionParser__add_help_option_wp : w12e_Lib_optpars
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12e_Lib_optparse_py_OptionParser__add_version_option_code (k_3 : Val) : Code :=
 {
   name := "_add_version_option"
@@ -1207,7 +1192,6 @@ theorem w12e_Lib_optparse_py_OptionParser__add_version_option_wp : w12e_Lib_optp
   unfold w12e_Lib_optparse_py_OptionParser__add_version_option_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12e_Lib_optparse_py_OptionParser__populate_option_list_code : Code :=
 {
@@ -1673,7 +1657,6 @@ theorem w12e_Lib_optparse_py_OptionParser__populate_option_list_wp : w12e_Lib_op
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12e_Lib_optparse_py_OptionParser_get_option_group_code : Code :=
 {
   name := "get_option_group"
@@ -1863,7 +1846,6 @@ theorem w12e_Lib_optparse_py_OptionParser_get_option_group_wp : w12e_Lib_optpars
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12e_Lib_optparse_py_OptionParser_parse_args_code : Code :=
 {
   name := "parse_args"
@@ -1880,6 +1862,7 @@ def w12e_Lib_optparse_py_OptionParser_parse_args_code : Code :=
   names := #["_get_args", "get_default_values", "rargs", "largs", "values", "_process_args", "BadOptionError", "OptionValueError", "error", "str", "check_values"]
   localsplusnames := #["self", "args", "values", "rargs", "largs", "err"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .POP_JUMP_IF_NOT_NONE, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 48 }, { op := .STORE_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BUILD_LIST, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .STORE_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 32 }, { op := .STORE_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 67 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 67 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 21 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 33 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BUILD_TUPLE, arg := 2 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 37 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .STORE_FAST, arg := 5 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 5 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .STORE_FAST, arg := 5 }, { op := .DELETE_FAST, arg := 5 }, { op := .JUMP_BACKWARD_NO_INTERRUPT, arg := 73 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .STORE_FAST, arg := 5 }, { op := .DELETE_FAST, arg := 5 }, { op := .RERAISE, arg := 1 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[189, 18, 65, 40, 0, 193, 40, 17, 66, 29, 3, 193, 57, 26, 66, 24, 3, 194, 24, 5, 66, 29, 3]
 }
 
 def w12e_Lib_optparse_py_OptionParser_parse_args_spec : Prop :=
@@ -1919,7 +1902,7 @@ def w12e_Lib_optparse_py_OptionParser_parse_args_spec : Prop :=
     (rt10.pendingExc = .null) →
     (2 < f.fast.size) →
     (∀ ctx, om.setAttr ctx (arg0) "rargs" (call4) (rt10) = .ok () rt11) →
-    (∀ ctx, om.setAttr ctx (arg0) "largs" (.ref (rt11).heap.size) ({ rt11 with heap := (rt11).heap.push (.list [].toArray) }) = .ok () rt12) →
+    (∀ ctx, om.setAttr ctx (arg0) "largs" (.ref (rt11).heap.size) ({ rt11 with heap := (rt11).heap.push (.list ([] : List Val).toArray) }) = .ok () rt12) →
     (4 < f.fast.size) →
     (∀ ctx, om.setAttr ctx (arg0) "values" (call9) (rt12) = .ok () rt13) →
     (∀ ctx, om.getMethod ctx (arg0) "_process_args" (rt13) = .ok (m15, self16) rt14) →
@@ -1954,7 +1937,7 @@ def w12e_Lib_optparse_py_OptionParser_parse_args_spec : Prop :=
     (3 < f.fast.size) →
     (arg2 ≠ .none) →
     (∀ ctx, om.setAttr ctx (arg0) "rargs" (call4) (rt5) = .ok () rt6) →
-    (∀ ctx, om.setAttr ctx (arg0) "largs" (.ref (rt6).heap.size) ({ rt6 with heap := (rt6).heap.push (.list [].toArray) }) = .ok () rt7) →
+    (∀ ctx, om.setAttr ctx (arg0) "largs" (.ref (rt6).heap.size) ({ rt6 with heap := (rt6).heap.push (.list ([] : List Val).toArray) }) = .ok () rt7) →
     (4 < f.fast.size) →
     (∀ ctx, om.setAttr ctx (arg0) "values" (arg2) (rt7) = .ok () rt8) →
     (∀ ctx, om.getMethod ctx (arg0) "_process_args" (rt8) = .ok (m10, self11) rt9) →
@@ -1976,7 +1959,6 @@ theorem w12e_Lib_optparse_py_OptionParser_parse_args_wp : w12e_Lib_optparse_py_O
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12e_Lib_optparse_py_OptionParser_get_prog_name_code : Code :=
 {
@@ -2050,7 +2032,6 @@ theorem w12e_Lib_optparse_py_OptionParser_get_prog_name_wp : w12e_Lib_optparse_p
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12e_Lib_optparse_py_OptionParser_expand_prog_name_code : Code :=
 {
   name := "expand_prog_name"
@@ -2107,7 +2088,6 @@ theorem w12e_Lib_optparse_py_OptionParser_expand_prog_name_wp : w12e_Lib_optpars
   unfold w12e_Lib_optparse_py_OptionParser_expand_prog_name_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12e_Lib_optparse_py_OptionParser_exit_code : Code :=
 {
@@ -2189,7 +2169,6 @@ theorem w12e_Lib_optparse_py_OptionParser_exit_wp : w12e_Lib_optparse_py_OptionP
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12e_Lib_optparse_py_OptionParser_error_code : Code :=
 {
   name := "error"
@@ -2255,7 +2234,6 @@ theorem w12e_Lib_optparse_py_OptionParser_error_wp : w12e_Lib_optparse_py_Option
   unfold w12e_Lib_optparse_py_OptionParser_error_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12e_Lib_optparse_py_OptionParser_get_usage_code : Code :=
 {
@@ -2330,7 +2308,6 @@ theorem w12e_Lib_optparse_py_OptionParser_get_usage_wp : w12e_Lib_optparse_py_Op
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12e_Lib_optparse_py_OptionParser_get_version_code : Code :=
 {
   name := "get_version"
@@ -2397,7 +2374,6 @@ theorem w12e_Lib_optparse_py_OptionParser_get_version_wp : w12e_Lib_optparse_py_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12e_Lib_optparse_py_OptionParser_print_help_code : Code :=
 {
@@ -2497,7 +2473,6 @@ theorem w12e_Lib_optparse_py_OptionParser_print_help_wp : w12e_Lib_optparse_py_O
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12e_Lib_optparse_py___getattr___code (k_1 : Val) (k_2 : Val) (k_6 : Val) : Code :=
 {
   name := "__getattr__"
@@ -2533,7 +2508,6 @@ theorem w12e_Lib_optparse_py___getattr___wp : w12e_Lib_optparse_py___getattr___s
   unfold w12e_Lib_optparse_py___getattr___spec
   intros
   bytecode_wp
-
 
 def w12e_Lib_os_py__exists_code : Code :=
 {
@@ -2586,7 +2560,6 @@ theorem w12e_Lib_os_py__exists_wp : w12e_Lib_os_py__exists_spec := by
   unfold w12e_Lib_os_py__exists_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12e_Lib_os_py__Environ___or___code : Code :=
 {
@@ -2670,7 +2643,6 @@ theorem w12e_Lib_os_py__Environ___or___wp : w12e_Lib_os_py__Environ___or___spec 
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w12e-Lib-optparse-py-Option--check-choice"

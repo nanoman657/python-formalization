@@ -4,18 +4,18 @@ Lib/genericpath.py	27	33	lexists	lexists(path)	modelled	bcwp-genericpath-lexists
 Lib/genericpath.py	37	43	isfile	isfile(path)	modelled	bcwp-genericpath-isfile	
 Lib/genericpath.py	49	55	isdir	isdir(s)	modelled	bcwp-genericpath-isdir	
 Lib/genericpath.py	61	67	islink	islink(path)	modelled	bcwp-genericpath-islink	
-Lib/genericpath.py	71	75	isjunction	isjunction(path)	todo		
-Lib/genericpath.py	78	82	isdevdrive	isdevdrive(path)	todo		
+Lib/genericpath.py	71	75	isjunction	isjunction(path)	modelled	bytecode-wp-w1b-Lib-genericpath-py-isjunction	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/genericpath.py	78	82	isdevdrive	isdevdrive(path)	modelled	bytecode-wp-w1b-Lib-genericpath-py-isdevdrive	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/genericpath.py	85	87	getsize	getsize(filename, /)	todo		changed-in-3.15:
 Lib/genericpath.py	90	92	getmtime	getmtime(filename, /)	todo		changed-in-3.15:
 Lib/genericpath.py	95	97	getatime	getatime(filename, /)	todo		changed-in-3.15:
 Lib/genericpath.py	100	102	getctime	getctime(filename, /)	todo		changed-in-3.15:
 Lib/genericpath.py	106	113	commonprefix	commonprefix(m, /)	todo		changed-in-3.15:
 Lib/genericpath.py	115	129	_commonprefix	_commonprefix(m, /)	todo		changed-in-3.15: new function
-Lib/genericpath.py	133	136	samestat	samestat(s1, s2, /)	todo		changed-in-3.15:
+Lib/genericpath.py	133	136	samestat	samestat(s1, s2, /)	modelled	bytecode-wp-w1b-Lib-genericpath-py-samestat	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/genericpath.py	140	148	samefile	samefile(f1, f2, /)	todo		changed-in-3.15:
 Lib/genericpath.py	153	157	sameopenfile	sameopenfile(fp1, fp2)	todo		
-Lib/genericpath.py	167	188	_splitext	_splitext(p, sep, altsep, extsep)	todo		
+Lib/genericpath.py	167	188	_splitext	_splitext(p, sep, altsep, extsep)	modelled	bytecode-wp-w4a-Lib-genericpath-py--splitext	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/genericpath.py	190	201	_check_arg_types	_check_arg_types(funcname, *args)	todo		
 Lib/genericpath.py	209	210	ALL_BUT_LAST.__repr__	__repr__(self)	todo		changed-in-3.15: new function
 Lib/genericpath.py	211	212	ALL_BUT_LAST.__reduce__	__reduce__(self)	todo		changed-in-3.15: new function

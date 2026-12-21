@@ -13,4 +13,4 @@ Lib/asyncio/protocols.py	170	174	DatagramProtocol.error_received	error_received(
 Lib/asyncio/protocols.py	182	187	SubprocessProtocol.pipe_data_received	pipe_data_received(self, fd, data)	todo		
 Lib/asyncio/protocols.py	189	194	SubprocessProtocol.pipe_connection_lost	pipe_connection_lost(self, fd, exc)	todo		
 Lib/asyncio/protocols.py	196	197	SubprocessProtocol.process_exited	process_exited(self)	todo		
-Lib/asyncio/protocols.py	200	216	_feed_data_to_buffered_proto	_feed_data_to_buffered_proto(proto, data)	todo		
+Lib/asyncio/protocols.py	200	216	_feed_data_to_buffered_proto	_feed_data_to_buffered_proto(proto, data)	modelled	bytecode-wp-w10a-Lib-asyncio-protocols-py--feed-data-to-buffered-proto	bytecode-wp (CPython 3.15.2, E37 external spec)

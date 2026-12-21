@@ -1,14 +1,14 @@
 file	line	endline	name	signature	status	entry	note
-Lib/_pyio.py	41	65	text_encoding	text_encoding(encoding, stacklevel=2)	todo		
+Lib/_pyio.py	41	65	text_encoding	text_encoding(encoding, stacklevel=2)	modelled	bytecode-wp-w9e-Lib--pyio-py-text-encoding	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	75	272	open	open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)	todo		
-Lib/_pyio.py	276	290	_open_code_with_warning	_open_code_with_warning(path)	todo		
+Lib/_pyio.py	276	290	_open_code_with_warning	_open_code_with_warning(path)	modelled	bytecode-wp-w9f-Lib--pyio-py--open-code-with-warning	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	341	344	IOBase._unsupported	_unsupported(self, name)	modelled	pyio-base-unsupported-ops	
 Lib/_pyio.py	348	364	IOBase.seek	seek(self, pos, whence=0)	modelled	pyio-base-unsupported-ops	
 Lib/_pyio.py	366	368	IOBase.tell	tell(self)	modelled	pyio-base-tell-dispatch	
 Lib/_pyio.py	370	376	IOBase.truncate	truncate(self, pos=None)	modelled	pyio-base-unsupported-ops	
 Lib/_pyio.py	380	385	IOBase.flush	flush(self)	modelled	pyio-bytesio-inquiries	
-Lib/_pyio.py	390	399	IOBase.close	close(self)	todo		
-Lib/_pyio.py	401	418	IOBase.__del__	__del__(self)	todo		
+Lib/_pyio.py	390	399	IOBase.close	close(self)	modelled	bytecode-wp-w9f-Lib--pyio-py-IOBase-close	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	401	418	IOBase.__del__	__del__(self)	modelled	bytecode-wp-w17n-Lib--pyio-py-IOBase---del--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	422	428	IOBase.seekable	seekable(self)	excluded		trivial: the body is `return False` (:428), one constant with no branch; a subclass's override is what pyio-base-checks dispatches to.
 Lib/_pyio.py	430	435	IOBase._checkSeekable	_checkSeekable(self, msg=None)	modelled	pyio-base-checks,pyio-base-checks-twins,pyio-buffered-py-init-success	
 Lib/_pyio.py	437	442	IOBase.readable	readable(self)	excluded		trivial: the body is `return False` (:442), one constant with no branch; a subclass's override is what pyio-base-checks dispatches to.
@@ -26,32 +26,32 @@ Lib/_pyio.py	555	557	IOBase.__iter__	__iter__(self)	modelled	pyio-base-closed-pr
 Lib/_pyio.py	559	563	IOBase.__next__	__next__(self)	modelled	pyio-bytesio-readlines-hint-doc,pyio-bytesio-twins-same-class-core	
 Lib/_pyio.py	565	581	IOBase.readlines	readlines(self, hint=None)	modelled	pyio-bytesio-readlines-float-twins,pyio-bytesio-twins-same-class-core,pyio-stringio-tell-after-reads	
 Lib/_pyio.py	583	591	IOBase.writelines	writelines(self, lines)	modelled	pyio-base-writelines,pyio-bytesio-writelines	
-Lib/_pyio.py	610	627	RawIOBase.read	read(self, size=-1)	todo		changed-in-3.15: candidates:pyio-bytesio-read-after-seek
-Lib/_pyio.py	629	638	RawIOBase.readall	readall(self)	todo		changed-in-3.15:
-Lib/_pyio.py	640	646	RawIOBase.readinto	readinto(self, b)	todo		
-Lib/_pyio.py	648	654	RawIOBase.write	write(self, b)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
-Lib/_pyio.py	676	694	BufferedIOBase.read	read(self, size=-1)	todo		candidates:pyio-bytesio-read-after-seek
-Lib/_pyio.py	696	700	BufferedIOBase.read1	read1(self, size=-1)	todo		
+Lib/_pyio.py	610	627	RawIOBase.read	read(self, size=-1)	modelled	bytecode-wp-w9f-Lib--pyio-py-RawIOBase-read	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	629	638	RawIOBase.readall	readall(self)	modelled	bytecode-wp-w17n-Lib--pyio-py-RawIOBase-readall	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	640	646	RawIOBase.readinto	readinto(self, b)	modelled	bytecode-wp-w9f-Lib--pyio-py-RawIOBase-readinto	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	648	654	RawIOBase.write	write(self, b)	modelled	bytecode-wp-w9f-Lib--pyio-py-RawIOBase-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	676	694	BufferedIOBase.read	read(self, size=-1)	modelled	bytecode-wp-w9f-Lib--pyio-py-BufferedIOBase-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	696	700	BufferedIOBase.read1	read1(self, size=-1)	modelled	bytecode-wp-w9f-Lib--pyio-py-BufferedIOBase-read1	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	702	714	BufferedIOBase.readinto	readinto(self, b)	modelled	pyio-bufferedreader-readinto-twins,pyio-bytesio-twins-same-class-core	
-Lib/_pyio.py	716	725	BufferedIOBase.readinto1	readinto1(self, b)	todo		
+Lib/_pyio.py	716	725	BufferedIOBase.readinto1	readinto1(self, b)	modelled	bytecode-wp-w9f-Lib--pyio-py-BufferedIOBase-readinto1	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	727	740	BufferedIOBase._readinto	_readinto(self, b, read1)	todo		review: The BytesIO model (BytesIO.lean:315-319) covers only the read branch: BytesIO has no readinto1 operation, so the `if read1: data = self.read1(len(b))` branch (:733-734) is never mirrored, and the memoryview cast is only exercised on bytearray.
-Lib/_pyio.py	742	751	BufferedIOBase.write	write(self, b)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
-Lib/_pyio.py	753	760	BufferedIOBase.detach	detach(self)	todo		
+Lib/_pyio.py	742	751	BufferedIOBase.write	write(self, b)	modelled	bytecode-wp-w9f-Lib--pyio-py-BufferedIOBase-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	753	760	BufferedIOBase.detach	detach(self)	modelled	bytecode-wp-w9f-Lib--pyio-py-BufferedIOBase-detach	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	774	775	_BufferedIOMixin.__init__	__init__(self, raw)	todo		
-Lib/_pyio.py	779	783	_BufferedIOMixin.seek	seek(self, pos, whence=0)	todo		candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class
-Lib/_pyio.py	785	789	_BufferedIOMixin.tell	tell(self)	todo		review: mixTell mirrors :786-789, but the failed-seek refutation only needs _pyio's final tell to differ from C's 2; a mixin tell that skipped the pos < 0 check, or answered anything else, still refutes it.
-Lib/_pyio.py	791	804	_BufferedIOMixin.truncate	truncate(self, pos=None)	todo		candidates:pyio-truncate-keeps-position
-Lib/_pyio.py	808	811	_BufferedIOMixin.flush	flush(self)	todo		
-Lib/_pyio.py	813	819	_BufferedIOMixin.close	close(self)	todo		
-Lib/_pyio.py	821	827	_BufferedIOMixin.detach	detach(self)	todo		
+Lib/_pyio.py	779	783	_BufferedIOMixin.seek	seek(self, pos, whence=0)	modelled	bytecode-wp-w9f-Lib--pyio-py--BufferedIOMixin-seek	candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	785	789	_BufferedIOMixin.tell	tell(self)	modelled	bytecode-wp-w9f-Lib--pyio-py--BufferedIOMixin-tell	review: mixTell mirrors :786-789, but the failed-seek refutation only needs _pyio's final tell to differ from C's 2; a mixin tell that skipped the pos < 0 check, or answered anything else, still refutes it.; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	791	804	_BufferedIOMixin.truncate	truncate(self, pos=None)	modelled	bytecode-wp-w9f-Lib--pyio-py--BufferedIOMixin-truncate	candidates:pyio-truncate-keeps-position; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	808	811	_BufferedIOMixin.flush	flush(self)	modelled	bytecode-wp-w9f-Lib--pyio-py--BufferedIOMixin-flush	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	813	819	_BufferedIOMixin.close	close(self)	modelled	bytecode-wp-w9f-Lib--pyio-py--BufferedIOMixin-close	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	821	827	_BufferedIOMixin.detach	detach(self)	modelled	bytecode-wp-w9f-Lib--pyio-py--BufferedIOMixin-detach	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	831	832	_BufferedIOMixin.seekable	seekable(self)	todo		
 Lib/_pyio.py	835	836	_BufferedIOMixin.raw	raw(self)	excluded		trivial: returns self._raw (:836), one field with no branch.
 Lib/_pyio.py	839	840	_BufferedIOMixin.closed	closed(self)	todo		review: BP2.closed is self.raw.closed forced to Bool (the property returns the raw's object unchanged); in the failed-seek case it is only the closed test inside an empty flush, so a closed that always answered False still refutes.
 Lib/_pyio.py	843	844	_BufferedIOMixin.name	name(self)	todo		
 Lib/_pyio.py	847	848	_BufferedIOMixin.mode	mode(self)	todo		candidates:calstat-statistics-mode-spec
-Lib/_pyio.py	850	851	_BufferedIOMixin.__getstate__	__getstate__(self)	todo		
-Lib/_pyio.py	853	861	_BufferedIOMixin.__repr__	__repr__(self)	todo		
-Lib/_pyio.py	863	865	_BufferedIOMixin._dealloc_warn	_dealloc_warn(self, source)	todo		
+Lib/_pyio.py	850	851	_BufferedIOMixin.__getstate__	__getstate__(self)	modelled	bytecode-wp-w9f-Lib--pyio-py--BufferedIOMixin---getstate--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	853	861	_BufferedIOMixin.__repr__	__repr__(self)	modelled	bytecode-wp-w9f-Lib--pyio-py--BufferedIOMixin---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	863	865	_BufferedIOMixin._dealloc_warn	_dealloc_warn(self, source)	modelled	bytecode-wp-w9f-Lib--pyio-py--BufferedIOMixin--dealloc-warn	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	869	870	_BufferedIOMixin.fileno	fileno(self)	todo		
 Lib/_pyio.py	872	873	_BufferedIOMixin.isatty	isatty(self)	todo		
 Lib/_pyio.py	884	894	BytesIO.__init__	__init__(self, initial_bytes=None)	modelled	pyio-bytesio-init-twins,pyio-bytesio-reinit,pyio-bytesio-twins-same-class-core	
@@ -71,26 +71,26 @@ Lib/_pyio.py	1027	1030	BytesIO.writable	writable(self)	modelled	pyio-bytesio-inq
 Lib/_pyio.py	1032	1035	BytesIO.seekable	seekable(self)	modelled	pyio-bytesio-inquiries	
 Lib/_pyio.py	1049	1060	BufferedReader.__init__	__init__(self, raw, buffer_size=DEFAULT_BUFFER_SIZE)	modelled	pyio-buffered-py-init-success,pyio-bufferedreader-init-inquiry-twins	
 Lib/_pyio.py	1062	1063	BufferedReader.readable	readable(self)	todo		
-Lib/_pyio.py	1065	1067	BufferedReader._reset_read_buf	_reset_read_buf(self)	todo		review: Two assignments; in the failed-seek case it runs only in __init__ (the defect is that seek never reaches it), so the refutation holds for any reset.
+Lib/_pyio.py	1065	1067	BufferedReader._reset_read_buf	_reset_read_buf(self)	modelled	bytecode-wp-w17n-Lib--pyio-py-BufferedReader--reset-read-buf	review: Two assignments; in the failed-seek case it runs only in __init__ (the defect is that seek never reaches it), so the refutation holds for any reset.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	1069	1080	BufferedReader.read	read(self, size=None)	modelled	pyio-buffered-pyio-no-hang	candidates:pyio-bytesio-read-after-seek
 Lib/_pyio.py	1082	1132	BufferedReader._read_unlocked	_read_unlocked(self, n=None)	todo		review: readUnlocked/readMore mirror :1083-1132 (readall branch, fast path, wanted = max(buffer_size, n), nodata_val), but no property states what it returns: in the hang case it only calls raw.read under the lock, in the failed-seek and readinto cases it only leaves read-ahead behind, and each refutation holds for other read-ahead amounts.
-Lib/_pyio.py	1134	1143	BufferedReader.peek	peek(self, size=0)	todo		
-Lib/_pyio.py	1145	1154	BufferedReader._peek_unlocked	_peek_unlocked(self, n=0)	todo		review: peekUnlocked mirrors :1146-1154, but readinto-twins only needs it to refill at least two bytes; nothing states what peek returns or how much it reads.
-Lib/_pyio.py	1156	1168	BufferedReader.read1	read1(self, size=-1)	todo		
+Lib/_pyio.py	1134	1143	BufferedReader.peek	peek(self, size=0)	modelled	bytecode-wp-w9f-Lib--pyio-py-BufferedReader-peek	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1145	1154	BufferedReader._peek_unlocked	_peek_unlocked(self, n=0)	modelled	bytecode-wp-w9f-Lib--pyio-py-BufferedReader--peek-unlocked	review: peekUnlocked mirrors :1146-1154, but readinto-twins only needs it to refill at least two bytes; nothing states what peek returns or how much it reads.; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1156	1168	BufferedReader.read1	read1(self, size=-1)	modelled	bytecode-wp-w9f-Lib--pyio-py-BufferedReader-read1	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	1175	1221	BufferedReader._readinto	_readinto(self, buf, read1)	modelled	pyio-bufferedreader-readinto-twins	
-Lib/_pyio.py	1223	1225	BufferedReader.tell	tell(self)	todo		review: tellR mirrors :1225, but the failed-seek refutation only needs a value other than C's 2; a tell without the max(..., 0) clamp (-4 here) still refutes, so nothing pins its formula.
-Lib/_pyio.py	1227	1236	BufferedReader.seek	seek(self, pos, whence=0)	todo		candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class
+Lib/_pyio.py	1223	1225	BufferedReader.tell	tell(self)	modelled	bytecode-wp-w9f-Lib--pyio-py-BufferedReader-tell	review: tellR mirrors :1225, but the failed-seek refutation only needs a value other than C's 2; a tell without the max(..., 0) clamp (-4 here) still refutes, so nothing pins its formula.; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1227	1236	BufferedReader.seek	seek(self, pos, whence=0)	modelled	bytecode-wp-w9f-Lib--pyio-py-BufferedReader-seek	candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	1247	1256	BufferedWriter.__init__	__init__(self, raw, buffer_size=DEFAULT_BUFFER_SIZE)	modelled	pyio-buffered-py-init-success,pyio-bufferedwriter-init-inquiry-twins	
 Lib/_pyio.py	1258	1259	BufferedWriter.writable	writable(self)	todo		
 Lib/_pyio.py	1261	1287	BufferedWriter.write	write(self, b)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
-Lib/_pyio.py	1289	1294	BufferedWriter.truncate	truncate(self, pos=None)	todo		candidates:pyio-truncate-keeps-position
+Lib/_pyio.py	1289	1294	BufferedWriter.truncate	truncate(self, pos=None)	modelled	bytecode-wp-w9f-Lib--pyio-py-BufferedWriter-truncate	candidates:pyio-truncate-keeps-position; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	1296	1298	BufferedWriter.flush	flush(self)	todo		review: withLock true flushUnlocked mirrors :1297-1298, but the failed-seek case flushes an empty buffer only; any flush that does nothing on an empty buffer still refutes.
-Lib/_pyio.py	1300	1315	BufferedWriter._flush_unlocked	_flush_unlocked(self)	todo		review: flushUnlocked/flushLoop mirror :1301-1315, but only its closed test with an empty write buffer runs in the counterexample; the write loop, None, BlockingIOError-to-RuntimeError and bad-count paths are not stated by any property.
-Lib/_pyio.py	1317	1318	BufferedWriter.tell	tell(self)	todo		
-Lib/_pyio.py	1320	1325	BufferedWriter.seek	seek(self, pos, whence=0)	todo		candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class
-Lib/_pyio.py	1327	1340	BufferedWriter.close	close(self)	todo		
-Lib/_pyio.py	1359	1371	BufferedRWPair.__init__	__init__(self, reader, writer, buffer_size=DEFAULT_BUFFER_SIZE)	todo		
-Lib/_pyio.py	1373	1376	BufferedRWPair.read	read(self, size=-1)	todo		candidates:pyio-bytesio-read-after-seek
+Lib/_pyio.py	1300	1315	BufferedWriter._flush_unlocked	_flush_unlocked(self)	modelled	bytecode-wp-w9f-Lib--pyio-py-BufferedWriter--flush-unlocked	review: flushUnlocked/flushLoop mirror :1301-1315, but only its closed test with an empty write buffer runs in the counterexample; the write loop, None, BlockingIOError-to-RuntimeError and bad-count paths are not stated by any property.; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1317	1318	BufferedWriter.tell	tell(self)	modelled	bytecode-wp-w9f-Lib--pyio-py-BufferedWriter-tell	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1320	1325	BufferedWriter.seek	seek(self, pos, whence=0)	modelled	bytecode-wp-w9f-Lib--pyio-py-BufferedWriter-seek	candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1327	1340	BufferedWriter.close	close(self)	modelled	bytecode-wp-w9f-Lib--pyio-py-BufferedWriter-close	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1359	1371	BufferedRWPair.__init__	__init__(self, reader, writer, buffer_size=DEFAULT_BUFFER_SIZE)	modelled	bytecode-wp-w9f-Lib--pyio-py-BufferedRWPair---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1373	1376	BufferedRWPair.read	read(self, size=-1)	modelled	bytecode-wp-w9g-Lib--pyio-py-BufferedRWPair-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	1378	1379	BufferedRWPair.readinto	readinto(self, b)	todo		
 Lib/_pyio.py	1381	1382	BufferedRWPair.write	write(self, b)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
 Lib/_pyio.py	1384	1385	BufferedRWPair.peek	peek(self, size=0)	todo		
@@ -104,43 +104,43 @@ Lib/_pyio.py	1408	1409	BufferedRWPair.isatty	isatty(self)	todo
 Lib/_pyio.py	1412	1413	BufferedRWPair.closed	closed(self)	todo		
 Lib/_pyio.py	1425	1428	BufferedRandom.__init__	__init__(self, raw, buffer_size=DEFAULT_BUFFER_SIZE)	modelled	pyio-buffered-py-init-success,pyio-bufferedrandom-init-inquiry-twins	
 Lib/_pyio.py	1430	1445	BufferedRandom.seek	seek(self, pos, whence=0)	modelled	pyio-bufferedrandom-failed-seek-twins	candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class
-Lib/_pyio.py	1447	1451	BufferedRandom.tell	tell(self)	todo		review: The kind-2 branch of BP2.tell mirrors :1448-1451, but the refutation only needs a value other than 2 on an empty write buffer; nothing states its result or the write-buffer branch.
-Lib/_pyio.py	1453	1457	BufferedRandom.truncate	truncate(self, pos=None)	todo		candidates:pyio-truncate-keeps-position
-Lib/_pyio.py	1459	1463	BufferedRandom.read	read(self, size=None)	todo		review: flushIfRandom then BufferedReader.read mirrors :1460-1463, but in the failed-seek case the flush is empty and the read only sets up read-ahead; any read that leaves some read-ahead still refutes.
+Lib/_pyio.py	1447	1451	BufferedRandom.tell	tell(self)	modelled	bytecode-wp-w9g-Lib--pyio-py-BufferedRandom-tell	review: The kind-2 branch of BP2.tell mirrors :1448-1451, but the refutation only needs a value other than 2 on an empty write buffer; nothing states its result or the write-buffer branch.; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1453	1457	BufferedRandom.truncate	truncate(self, pos=None)	modelled	bytecode-wp-w9g-Lib--pyio-py-BufferedRandom-truncate	candidates:pyio-truncate-keeps-position; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1459	1463	BufferedRandom.read	read(self, size=None)	modelled	bytecode-wp-w9g-Lib--pyio-py-BufferedRandom-read	review: flushIfRandom then BufferedReader.read mirrors :1460-1463, but in the failed-seek case the flush is empty and the read only sets up read-ahead; any read that leaves some read-ahead still refutes.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	1465	1467	BufferedRandom.readinto	readinto(self, b)	todo		
 Lib/_pyio.py	1469	1471	BufferedRandom.peek	peek(self, size=0)	todo		
 Lib/_pyio.py	1473	1475	BufferedRandom.read1	read1(self, size=-1)	todo		
 Lib/_pyio.py	1477	1479	BufferedRandom.readinto1	readinto1(self, b)	todo		
-Lib/_pyio.py	1481	1487	BufferedRandom.write	write(self, b)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
-Lib/_pyio.py	1490	1498	_new_buffersize	_new_buffersize(bytes_read)	todo		
+Lib/_pyio.py	1481	1487	BufferedRandom.write	write(self, b)	modelled	bytecode-wp-w9g-Lib--pyio-py-BufferedRandom-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1490	1498	_new_buffersize	_new_buffersize(bytes_read)	modelled	bytecode-wp-w9g-Lib--pyio-py--new-buffersize	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	1511	1641	FileIO.__init__	__init__(self, file, mode='r', closefd=True, opener=None)	todo		changed-in-3.15:
-Lib/_pyio.py	1643	1647	FileIO._dealloc_warn	_dealloc_warn(self, source)	todo		
-Lib/_pyio.py	1649	1650	FileIO.__getstate__	__getstate__(self)	todo		
-Lib/_pyio.py	1652	1664	FileIO.__repr__	__repr__(self)	todo		
-Lib/_pyio.py	1667	1675	FileIO._blksize	_blksize(self)	todo		
+Lib/_pyio.py	1643	1647	FileIO._dealloc_warn	_dealloc_warn(self, source)	modelled	bytecode-wp-w9g-Lib--pyio-py-FileIO--dealloc-warn	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1649	1650	FileIO.__getstate__	__getstate__(self)	modelled	bytecode-wp-w9g-Lib--pyio-py-FileIO---getstate--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1652	1664	FileIO.__repr__	__repr__(self)	modelled	bytecode-wp-w9g-Lib--pyio-py-FileIO---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1667	1675	FileIO._blksize	_blksize(self)	modelled	bytecode-wp-w9g-Lib--pyio-py-FileIO--blksize	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	1677	1679	FileIO._checkReadable	_checkReadable(self)	modelled	bcwp-pyio-fileio-check-readable	
 Lib/_pyio.py	1681	1683	FileIO._checkWritable	_checkWritable(self, msg=None)	modelled	bcwp-pyio-fileio-check-writable	
-Lib/_pyio.py	1685	1705	FileIO.read	read(self, size=None)	todo		candidates:pyio-bytesio-read-after-seek
+Lib/_pyio.py	1685	1705	FileIO.read	read(self, size=None)	modelled	bytecode-wp-w9g-Lib--pyio-py-FileIO-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	1707	1751	FileIO.readall	readall(self)	todo		changed-in-3.15:
 Lib/_pyio.py	1753	1760	FileIO.readinto	readinto(self, buffer)	todo		
 Lib/_pyio.py	1762	1774	FileIO.write	write(self, b)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
-Lib/_pyio.py	1776	1791	FileIO.seek	seek(self, pos, whence=SEEK_SET)	todo		candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class
-Lib/_pyio.py	1793	1798	FileIO.tell	tell(self)	todo		
-Lib/_pyio.py	1800	1812	FileIO.truncate	truncate(self, size=None)	todo		candidates:pyio-truncate-keeps-position
-Lib/_pyio.py	1814	1826	FileIO.close	close(self)	todo		
-Lib/_pyio.py	1828	1838	FileIO.seekable	seekable(self)	todo		
+Lib/_pyio.py	1776	1791	FileIO.seek	seek(self, pos, whence=SEEK_SET)	modelled	bytecode-wp-w9g-Lib--pyio-py-FileIO-seek	candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1793	1798	FileIO.tell	tell(self)	modelled	bytecode-wp-w9g-Lib--pyio-py-FileIO-tell	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1800	1812	FileIO.truncate	truncate(self, size=None)	modelled	bytecode-wp-w9g-Lib--pyio-py-FileIO-truncate	candidates:pyio-truncate-keeps-position; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1814	1826	FileIO.close	close(self)	modelled	bytecode-wp-w17n-Lib--pyio-py-FileIO-close	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1828	1838	FileIO.seekable	seekable(self)	modelled	bytecode-wp-w9g-Lib--pyio-py-FileIO-seekable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	1840	1843	FileIO.readable	readable(self)	todo		
 Lib/_pyio.py	1845	1848	FileIO.writable	writable(self)	todo		
 Lib/_pyio.py	1850	1853	FileIO.fileno	fileno(self)	todo		
 Lib/_pyio.py	1855	1858	FileIO.isatty	isatty(self)	todo		
-Lib/_pyio.py	1860	1873	FileIO._isatty_open_only	_isatty_open_only(self)	todo		
+Lib/_pyio.py	1860	1873	FileIO._isatty_open_only	_isatty_open_only(self)	modelled	bytecode-wp-w9g-Lib--pyio-py-FileIO--isatty-open-only	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	1876	1878	FileIO.closefd	closefd(self)	excluded		trivial: returns self._closefd (:1878), one field with no branch.
-Lib/_pyio.py	1881	1902	FileIO.mode	mode(self)	todo		changed-in-3.15: candidates:calstat-statistics-mode-spec
-Lib/_pyio.py	1913	1921	TextIOBase.read	read(self, size=-1)	todo		candidates:pyio-bytesio-read-after-seek
-Lib/_pyio.py	1923	1925	TextIOBase.write	write(self, s)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
-Lib/_pyio.py	1927	1929	TextIOBase.truncate	truncate(self, pos=None)	todo		candidates:pyio-truncate-keeps-position
-Lib/_pyio.py	1931	1936	TextIOBase.readline	readline(self, size=-1, /)	todo		
-Lib/_pyio.py	1938	1945	TextIOBase.detach	detach(self)	todo		
+Lib/_pyio.py	1881	1902	FileIO.mode	mode(self)	modelled	bytecode-wp-w9g-Lib--pyio-py-FileIO-mode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1913	1921	TextIOBase.read	read(self, size=-1)	modelled	bytecode-wp-w9g-Lib--pyio-py-TextIOBase-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1923	1925	TextIOBase.write	write(self, s)	modelled	bytecode-wp-w9g-Lib--pyio-py-TextIOBase-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1927	1929	TextIOBase.truncate	truncate(self, pos=None)	modelled	bytecode-wp-w9g-Lib--pyio-py-TextIOBase-truncate	candidates:pyio-truncate-keeps-position; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1931	1936	TextIOBase.readline	readline(self, size=-1, /)	modelled	bytecode-wp-w9g-Lib--pyio-py-TextIOBase-readline	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	1938	1945	TextIOBase.detach	detach(self)	modelled	bytecode-wp-w9g-Lib--pyio-py-TextIOBase-detach	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	1948	1950	TextIOBase.encoding	encoding(self)	todo		
 Lib/_pyio.py	1953	1960	TextIOBase.newlines	newlines(self)	todo		
 Lib/_pyio.py	1963	1967	TextIOBase.errors	errors(self)	todo		
@@ -149,10 +149,10 @@ Lib/_pyio.py	1986	2015	IncrementalNewlineDecoder.decode	decode(self, input, fina
 Lib/_pyio.py	2017	2026	IncrementalNewlineDecoder.getstate	getstate(self)	modelled	pyio-nldec-state,pyio-stringio-writes-twins-not-none	
 Lib/_pyio.py	2028	2032	IncrementalNewlineDecoder.setstate	setstate(self, state)	modelled	pyio-nldec-state,pyio-stringio-writes-twins-not-none	
 Lib/_pyio.py	2034	2038	IncrementalNewlineDecoder.reset	reset(self)	modelled	pyio-nldec-state,pyio-stringio-writes-twins-not-none	
-Lib/_pyio.py	2045	2054	IncrementalNewlineDecoder.newlines	newlines(self)	todo		
-Lib/_pyio.py	2090	2120	TextIOWrapper.__init__	__init__(self, buffer, encoding=None, errors=None, newline=None, line_buffering=False, write_through=False)	todo		review: TP.init models only StringIO's fixed call: text_encoding, 'locale', the isinstance and codecs.lookup checks of encoding and errors (:2093-2111), buffer.seekable() and _has_read1 (:2117-2118) are not mirrored, and PyStringIONewlineLegal states only which newline values succeed.
+Lib/_pyio.py	2045	2054	IncrementalNewlineDecoder.newlines	newlines(self)	modelled	bytecode-wp-w9g-Lib--pyio-py-IncrementalNewlineDecoder-newlines	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	2090	2120	TextIOWrapper.__init__	__init__(self, buffer, encoding=None, errors=None, newline=None, line_buffering=False, write_through=False)	modelled	bytecode-wp-w9g-Lib--pyio-py-TextIOWrapper---init--	review: TP.init models only StringIO's fixed call: text_encoding, 'locale', the isinstance and codecs.lookup checks of encoding and errors (:2093-2111), buffer.seekable() and _has_read1 (:2117-2118) are not mirrored, and PyStringIONewlineLegal states only which newline values succeed.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	2122	2126	TextIOWrapper._check_newline	_check_newline(self, newline)	modelled	pyio-stringio-newline-check,pyio-stringio-py-newline-legal	
-Lib/_pyio.py	2128	2153	TextIOWrapper._configure	_configure(self, encoding=None, errors=None, newline=None, line_buffering=False, write_through=False)	todo		review: pyio-stringio-init-read (proven) has no _configure of its own (the fields are inlined in TP.init.build, _writetranslate merged with StringIO's override) and the BOM branch (:2145-2153, reachable through reconfigure at a nonzero position) is not modelled; and read()/newlines never read _readnl (:2138) or _b2cratio (:2134), so a _configure that set _readnl = 'n' for every mode also satisfies StringIOInitRead (only readline in the 'r' and 'rn' modes would see it).
+Lib/_pyio.py	2128	2153	TextIOWrapper._configure	_configure(self, encoding=None, errors=None, newline=None, line_buffering=False, write_through=False)	modelled	bytecode-wp-w17n-Lib--pyio-py-TextIOWrapper--configure	review: pyio-stringio-init-read (proven) has no _configure of its own (the fields are inlined in TP.init.build, _writetranslate merged with StringIO's override) and the BOM branch (:2145-2153, reachable through reconfigure at a nonzero position) is not modelled; and read()/newlines never read _readnl (:2138) or _b2cratio (:2134), so a _configure that set _readnl = 'n' for every mode also satisfies StringIOInitRead (only readline in the 'r' and 'rn' modes would see it).; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	2164	2179	TextIOWrapper.__repr__	__repr__(self)	todo		
 Lib/_pyio.py	2182	2183	TextIOWrapper.encoding	encoding(self)	excluded		trivial: returns self._encoding (:2183), one field with no branch.
 Lib/_pyio.py	2186	2187	TextIOWrapper.errors	errors(self)	excluded		trivial: returns self._errors (:2187), one field with no branch.
@@ -164,7 +164,7 @@ Lib/_pyio.py	2244	2247	TextIOWrapper.seekable	seekable(self)	modelled	pyio-strin
 Lib/_pyio.py	2249	2250	TextIOWrapper.readable	readable(self)	modelled	pyio-stringio-inquiries	
 Lib/_pyio.py	2252	2253	TextIOWrapper.writable	writable(self)	modelled	pyio-stringio-inquiries	
 Lib/_pyio.py	2255	2257	TextIOWrapper.flush	flush(self)	modelled	pyio-stringio-next-flush	
-Lib/_pyio.py	2259	2264	TextIOWrapper.close	close(self)	todo		
+Lib/_pyio.py	2259	2264	TextIOWrapper.close	close(self)	modelled	bytecode-wp-w9g-Lib--pyio-py-TextIOWrapper-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	2267	2268	TextIOWrapper.closed	closed(self)	todo		
 Lib/_pyio.py	2271	2272	TextIOWrapper.name	name(self)	todo		
 Lib/_pyio.py	2274	2275	TextIOWrapper.fileno	fileno(self)	modelled	pyio-stringio-unsupported	
@@ -172,22 +172,22 @@ Lib/_pyio.py	2277	2278	TextIOWrapper.isatty	isatty(self)	modelled	pyio-stringio-
 Lib/_pyio.py	2280	2302	TextIOWrapper.write	write(self, s)	modelled	pyio-stringio-init-write-twins,pyio-stringio-read-write-twins,pyio-stringio-write-check-order-twins,pyio-stringio-write-refusals,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none	
 Lib/_pyio.py	2304	2307	TextIOWrapper._get_encoder	_get_encoder(self)	todo		
 Lib/_pyio.py	2309	2315	TextIOWrapper._get_decoder	_get_decoder(self)	modelled	pyio-stringio-init-read	
-Lib/_pyio.py	2320	2323	TextIOWrapper._set_decoded_chars	_set_decoded_chars(self, chars)	todo		review: read-write-twins is refuted by getvalue alone ('aXcdef' vs a write after the read-ahead), whatever _set_decoded_chars stores.
+Lib/_pyio.py	2320	2323	TextIOWrapper._set_decoded_chars	_set_decoded_chars(self, chars)	modelled	bytecode-wp-w17n-Lib--pyio-py-TextIOWrapper--set-decoded-chars	review: read-write-twins is refuted by getvalue alone ('aXcdef' vs a write after the read-ahead), whatever _set_decoded_chars stores.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	2325	2333	TextIOWrapper._get_decoded_chars	_get_decoded_chars(self, n=None)	todo		review: read-write-twins is refuted whatever read(1) returns (getvalue differs anyway), so the slice and the _decoded_chars_used update (:2327-2333) are unpinned.
 Lib/_pyio.py	2335	2342	TextIOWrapper._get_locale_encoding	_get_locale_encoding(self)	todo		
-Lib/_pyio.py	2344	2348	TextIOWrapper._rewind_decoded_chars	_rewind_decoded_chars(self, n)	todo		review: tell-after-reads is refuted by _telling being False after readlines(1); any rewind that does not raise gives the same counterexample, and the AssertionError branch (:2346-2347) is in no theorem.
+Lib/_pyio.py	2344	2348	TextIOWrapper._rewind_decoded_chars	_rewind_decoded_chars(self, n)	modelled	bytecode-wp-w9g-Lib--pyio-py-TextIOWrapper--rewind-decoded-chars	review: tell-after-reads is refuted by _telling being False after readlines(1); any rewind that does not raise gives the same counterexample, and the AssertionError branch (:2346-2347) is in no theorem.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	2350	2390	TextIOWrapper._read_chunk	_read_chunk(self)	todo		review: read-write-twins only needs the BytesIO to have moved past the read position, so any read-ahead passes; the snapshot (:2364-2368, :2385-2388), the eof flag, _b2cratio and the decode call are unpinned.
-Lib/_pyio.py	2392	2400	TextIOWrapper._pack_cookie	_pack_cookie(self, position, dec_flags=0, bytes_to_feed=0, need_eof=False, chars_to_skip=0)	todo		
+Lib/_pyio.py	2392	2400	TextIOWrapper._pack_cookie	_pack_cookie(self, position, dec_flags=0, bytes_to_feed=0, need_eof=False, chars_to_skip=0)	modelled	bytecode-wp-w9g-Lib--pyio-py-TextIOWrapper--pack-cookie	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	2402	2407	TextIOWrapper._unpack_cookie	_unpack_cookie(self, bigint)	todo		
-Lib/_pyio.py	2409	2506	TextIOWrapper.tell	tell(self)	todo		review: tell-after-reads is refuted at `if not self._telling: raise OSError` (:2412-2413); the cookie reconstruction (:2414-2506, the bulk of the body, mirrored by TP.tellBody/tellSkip/tellFeed) is in no theorem, so a tell with that check and any position passes; seek(tell()) round trip (SOp.seekTell exists) would pin it.
-Lib/_pyio.py	2508	2512	TextIOWrapper.truncate	truncate(self, pos=None)	todo		candidates:pyio-truncate-keeps-position
-Lib/_pyio.py	2514	2520	TextIOWrapper.detach	detach(self)	todo		
+Lib/_pyio.py	2409	2506	TextIOWrapper.tell	tell(self)	modelled	bytecode-wp-w17n-Lib--pyio-py-TextIOWrapper-tell	review: tell-after-reads is refuted at `if not self._telling: raise OSError` (:2412-2413); the cookie reconstruction (:2414-2506, the bulk of the body, mirrored by TP.tellBody/tellSkip/tellFeed) is in no theorem, so a tell with that check and any position passes; seek(tell()) round trip (SOp.seekTell exists) would pin it.; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	2508	2512	TextIOWrapper.truncate	truncate(self, pos=None)	modelled	bytecode-wp-w9g-Lib--pyio-py-TextIOWrapper-truncate	candidates:pyio-truncate-keeps-position; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyio.py	2514	2520	TextIOWrapper.detach	detach(self)	modelled	bytecode-wp-w9g-Lib--pyio-py-TextIOWrapper-detach	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	2522	2595	TextIOWrapper.seek	seek(self, cookie, whence=0)	todo		review: The only entry, init-write-twins, runs seek(0) inside StringIO.__init__ and is refuted ('é' then write('x')) even if that seek did nothing (the write then appends), so no branch of :2536-2595 is pinned.
-Lib/_pyio.py	2597	2627	TextIOWrapper.read	read(self, size=None)	todo		review: read-write-twins is refuted whatever read(1) does (with no read the write lands at 0 and getvalue still differs), and size is an Option Int, so the __index__ path (:2602-2607) is not modelled.
+Lib/_pyio.py	2597	2627	TextIOWrapper.read	read(self, size=None)	modelled	bytecode-wp-w9g-Lib--pyio-py-TextIOWrapper-read	review: read-write-twins is refuted whatever read(1) does (with no read the write lands at 0 and getvalue still differs), and size is an Option Int, so the __index__ path (:2602-2607) is not modelled.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	2629	2636	TextIOWrapper.__next__	__next__(self)	modelled	pyio-stringio-next-flush	
-Lib/_pyio.py	2638	2729	TextIOWrapper.readline	readline(self, size=None)	todo		review: tell-after-reads only needs readline to return a non-empty line, so the newline search for each mode (:2660-2722), the size limit and the rewind are in no theorem; size is an Option Int (no __index__ path).
+Lib/_pyio.py	2638	2729	TextIOWrapper.readline	readline(self, size=None)	modelled	bytecode-wp-w9h-Lib--pyio-py-TextIOWrapper-readline	review: tell-after-reads only needs readline to return a non-empty line, so the newline search for each mode (:2660-2722), the size limit and the rewind are in no theorem; size is an Option Int (no __index__ path).; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	2732	2733	TextIOWrapper.newlines	newlines(self)	modelled	pyio-stringio-init-read,pyio-stringio-newlines-twins	
-Lib/_pyio.py	2735	2737	TextIOWrapper._dealloc_warn	_dealloc_warn(self, source)	todo		
+Lib/_pyio.py	2735	2737	TextIOWrapper._dealloc_warn	_dealloc_warn(self, source)	modelled	bytecode-wp-w9h-Lib--pyio-py-TextIOWrapper--dealloc-warn	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyio.py	2747	2761	StringIO.__init__	__init__(self, initial_value='', newline='\\n')	modelled	pyio-stringio-init-read	
 Lib/_pyio.py	2763	2771	StringIO.getvalue	getvalue(self)	modelled	pyio-stringio-init-write-twins,pyio-stringio-read-write-twins,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
 Lib/_pyio.py	2773	2776	StringIO.__repr__	__repr__(self)	todo		

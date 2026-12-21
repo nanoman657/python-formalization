@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 16 (Wave16g): 30 CPython 3.15.2 functions passing
+Wave 16 (Wave16g): 29 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -70,7 +70,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_parent_wp : w16g_Lib_tkinter___i
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16g_Lib_tkinter___init___py_Misc_winfo_pixels_code : Code :=
 {
   name := "winfo_pixels"
@@ -131,7 +130,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_pixels_wp : w16g_Lib_tkinter___i
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16g_Lib_tkinter___init___py_Misc_winfo_pointerx_code : Code :=
 {
   name := "winfo_pointerx"
@@ -191,7 +189,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_pointerx_wp : w16g_Lib_tkinter__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16g_Lib_tkinter___init___py_Misc_winfo_pointerxy_code : Code :=
 {
   name := "winfo_pointerxy"
@@ -249,7 +246,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_pointerxy_wp : w16g_Lib_tkinter_
   unfold w16g_Lib_tkinter___init___py_Misc_winfo_pointerxy_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16g_Lib_tkinter___init___py_Misc_winfo_pointery_code : Code :=
 {
@@ -310,7 +306,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_pointery_wp : w16g_Lib_tkinter__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16g_Lib_tkinter___init___py_Misc_winfo_reqheight_code : Code :=
 {
   name := "winfo_reqheight"
@@ -369,7 +364,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_reqheight_wp : w16g_Lib_tkinter_
   unfold w16g_Lib_tkinter___init___py_Misc_winfo_reqheight_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16g_Lib_tkinter___init___py_Misc_winfo_reqwidth_code : Code :=
 {
@@ -430,7 +424,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_reqwidth_wp : w16g_Lib_tkinter__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16g_Lib_tkinter___init___py_Misc_winfo_rgb_code : Code :=
 {
   name := "winfo_rgb"
@@ -489,7 +482,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_rgb_wp : w16g_Lib_tkinter___init
   unfold w16g_Lib_tkinter___init___py_Misc_winfo_rgb_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16g_Lib_tkinter___init___py_Misc_winfo_rootx_code : Code :=
 {
@@ -550,7 +542,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_rootx_wp : w16g_Lib_tkinter___in
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16g_Lib_tkinter___init___py_Misc_winfo_rooty_code : Code :=
 {
   name := "winfo_rooty"
@@ -610,7 +601,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_rooty_wp : w16g_Lib_tkinter___in
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16g_Lib_tkinter___init___py_Misc_winfo_screen_code : Code :=
 {
   name := "winfo_screen"
@@ -663,7 +653,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_screen_wp : w16g_Lib_tkinter___i
   unfold w16g_Lib_tkinter___init___py_Misc_winfo_screen_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16g_Lib_tkinter___init___py_Misc_winfo_screencells_code : Code :=
 {
@@ -724,7 +713,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_screencells_wp : w16g_Lib_tkinte
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16g_Lib_tkinter___init___py_Misc_winfo_screendepth_code : Code :=
 {
   name := "winfo_screendepth"
@@ -783,7 +771,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_screendepth_wp : w16g_Lib_tkinte
   unfold w16g_Lib_tkinter___init___py_Misc_winfo_screendepth_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16g_Lib_tkinter___init___py_Misc_winfo_screenheight_code : Code :=
 {
@@ -844,7 +831,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_screenheight_wp : w16g_Lib_tkint
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16g_Lib_tkinter___init___py_Misc_winfo_screenmmheight_code : Code :=
 {
   name := "winfo_screenmmheight"
@@ -903,7 +889,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_screenmmheight_wp : w16g_Lib_tki
   unfold w16g_Lib_tkinter___init___py_Misc_winfo_screenmmheight_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16g_Lib_tkinter___init___py_Misc_winfo_screenmmwidth_code : Code :=
 {
@@ -964,7 +949,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_screenmmwidth_wp : w16g_Lib_tkin
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16g_Lib_tkinter___init___py_Misc_winfo_screenvisual_code : Code :=
 {
   name := "winfo_screenvisual"
@@ -1017,7 +1001,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_screenvisual_wp : w16g_Lib_tkint
   unfold w16g_Lib_tkinter___init___py_Misc_winfo_screenvisual_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16g_Lib_tkinter___init___py_Misc_winfo_screenwidth_code : Code :=
 {
@@ -1078,7 +1061,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_screenwidth_wp : w16g_Lib_tkinte
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16g_Lib_tkinter___init___py_Misc_winfo_server_code : Code :=
 {
   name := "winfo_server"
@@ -1131,7 +1113,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_server_wp : w16g_Lib_tkinter___i
   unfold w16g_Lib_tkinter___init___py_Misc_winfo_server_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16g_Lib_tkinter___init___py_Misc_winfo_toplevel_code : Code :=
 {
@@ -1190,7 +1171,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_toplevel_wp : w16g_Lib_tkinter__
   unfold w16g_Lib_tkinter___init___py_Misc_winfo_toplevel_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16g_Lib_tkinter___init___py_Misc_winfo_viewable_code : Code :=
 {
@@ -1251,7 +1231,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_viewable_wp : w16g_Lib_tkinter__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16g_Lib_tkinter___init___py_Misc_winfo_visual_code : Code :=
 {
   name := "winfo_visual"
@@ -1305,7 +1284,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_visual_wp : w16g_Lib_tkinter___i
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16g_Lib_tkinter___init___py_Misc_winfo_visualid_code : Code :=
 {
   name := "winfo_visualid"
@@ -1358,44 +1336,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_visualid_wp : w16g_Lib_tkinter__
   unfold w16g_Lib_tkinter___init___py_Misc_winfo_visualid_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
-
-def w16g_Lib_tkinter___init___py_Misc_winfo_visualsavailable_code : Code :=
-{
-  name := "winfo_visualsavailable"
-  qualname := "Misc.winfo_visualsavailable"
-  flags := 201326595
-  argcount := 2
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 4
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 7
-  consts := #[.str "Return a list of all visuals available for the screen\nof this widget.\n\nEach item in the list consists of a visual name (see winfo_visual), a\ndepth and if includeids is true is given also the X identifier.", .str "winfo", .str "visualsavailable", .str "includeids"]
-  names := #["tk", "call", "_w", "splitlist", "_Misc__winfo_parseitem"]
-  localsplusnames := #["self", "includeids", "data", "x"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_CONST, arg := 3 }, { op := .JUMP_FORWARD, arg := 1 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 3 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 48 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 31 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST, arg := 2 }, { op := .LOAD_FAST_AND_CLEAR, arg := 3 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 48 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 21 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 3 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 3 }, { op := .RERAISE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 3 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w16g_Lib_tkinter___init___py_Misc_winfo_visualsavailable_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w16g_Lib_tkinter___init___py_Misc_winfo_visualsavailable_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getAttr ctx (arg0) "tk" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))
-
-theorem w16g_Lib_tkinter___init___py_Misc_winfo_visualsavailable_wp : w16g_Lib_tkinter___init___py_Misc_winfo_visualsavailable_spec := by
-  unfold w16g_Lib_tkinter___init___py_Misc_winfo_visualsavailable_spec
-  intros
-  bytecode_wp
-
 
 def w16g_Lib_tkinter___init___py_Misc_winfo_vrootheight_code : Code :=
 {
@@ -1456,7 +1396,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_vrootheight_wp : w16g_Lib_tkinte
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16g_Lib_tkinter___init___py_Misc_winfo_vrootwidth_code : Code :=
 {
   name := "winfo_vrootwidth"
@@ -1515,7 +1454,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_vrootwidth_wp : w16g_Lib_tkinter
   unfold w16g_Lib_tkinter___init___py_Misc_winfo_vrootwidth_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16g_Lib_tkinter___init___py_Misc_winfo_vrootx_code : Code :=
 {
@@ -1576,7 +1514,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_vrootx_wp : w16g_Lib_tkinter___i
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16g_Lib_tkinter___init___py_Misc_winfo_vrooty_code : Code :=
 {
   name := "winfo_vrooty"
@@ -1635,7 +1572,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_vrooty_wp : w16g_Lib_tkinter___i
   unfold w16g_Lib_tkinter___init___py_Misc_winfo_vrooty_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16g_Lib_tkinter___init___py_Misc_winfo_width_code : Code :=
 {
@@ -1696,7 +1632,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_width_wp : w16g_Lib_tkinter___in
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16g_Lib_tkinter___init___py_Misc_winfo_x_code : Code :=
 {
   name := "winfo_x"
@@ -1755,7 +1690,6 @@ theorem w16g_Lib_tkinter___init___py_Misc_winfo_x_wp : w16g_Lib_tkinter___init__
   unfold w16g_Lib_tkinter___init___py_Misc_winfo_x_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w16g-Lib-tkinter---init---py-Misc-winfo-parent"
@@ -1942,14 +1876,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w16g_Lib_tkinter___init___py_Misc_winfo_visualid_spec
     thm := some ``w16g_Lib_tkinter___init___py_Misc_winfo_visualid_wp },
-  { id := "bytecode-wp-w16g-Lib-tkinter---init---py-Misc-winfo-visualsavailable"
-    pyFile := "Lib/tkinter/__init__.py"
-    pyFns := ["Misc.winfo_visualsavailable"]
-    statement := "Certified bytecode WP with E37 blind external spec (4/4 non-trivial mutants killed, 1 paths, sha256=394fdf73f942f639)."
-    source := "Lib/tkinter/__init__.py:Misc.winfo_visualsavailable"
-    status := .proven
-    prop := ``w16g_Lib_tkinter___init___py_Misc_winfo_visualsavailable_spec
-    thm := some ``w16g_Lib_tkinter___init___py_Misc_winfo_visualsavailable_wp },
   { id := "bytecode-wp-w16g-Lib-tkinter---init---py-Misc-winfo-vrootheight"
     pyFile := "Lib/tkinter/__init__.py"
     pyFns := ["Misc.winfo_vrootheight"]

@@ -1,21 +1,21 @@
 file	line	endline	name	signature	status	entry	note
-Lib/concurrent/interpreters/_queues.py	52	55	_serialize_unbound	_serialize_unbound(unbound)	todo		
-Lib/concurrent/interpreters/_queues.py	58	62	_resolve_unbound	_resolve_unbound(flag)	todo		
-Lib/concurrent/interpreters/_queues.py	65	79	create	create(maxsize=0, *, unbounditems=UNBOUND)	todo		
+Lib/concurrent/interpreters/_queues.py	52	55	_serialize_unbound	_serialize_unbound(unbound)	modelled	bytecode-wp-w10h-Lib-concurrent-interpreters--queues-py--serialize-unbound	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/interpreters/_queues.py	58	62	_resolve_unbound	_resolve_unbound(flag)	modelled	bytecode-wp-w10i-Lib-concurrent-interpreters--queues-py--resolve-unbound	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/interpreters/_queues.py	65	79	create	create(maxsize=0, *, unbounditems=UNBOUND)	modelled	bytecode-wp-w17u-Lib-concurrent-interpreters--queues-py-create	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/interpreters/_queues.py	82	92	list_all	list_all()	todo		
-Lib/concurrent/interpreters/_queues.py	100	113	Queue.__new__	__new__(cls, id, /)	todo		
+Lib/concurrent/interpreters/_queues.py	100	113	Queue.__new__	__new__(cls, id, /)	modelled	bytecode-wp-w17u-Lib-concurrent-interpreters--queues-py-Queue---new--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/interpreters/_queues.py	115	123	Queue.__del__	__del__(self)	todo		
-Lib/concurrent/interpreters/_queues.py	125	126	Queue.__repr__	__repr__(self)	todo		
+Lib/concurrent/interpreters/_queues.py	125	126	Queue.__repr__	__repr__(self)	modelled	bytecode-wp-w10i-Lib-concurrent-interpreters--queues-py-Queue---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/interpreters/_queues.py	128	129	Queue.__hash__	__hash__(self)	todo		
-Lib/concurrent/interpreters/_queues.py	132	133	Queue.__reduce__	__reduce__(self)	todo		
-Lib/concurrent/interpreters/_queues.py	135	141	Queue._set_unbound	_set_unbound(self, op, items=None)	todo		
+Lib/concurrent/interpreters/_queues.py	132	133	Queue.__reduce__	__reduce__(self)	modelled	bytecode-wp-w18c-Lib-concurrent-interpreters--queues-py-Queue---reduce--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/interpreters/_queues.py	135	141	Queue._set_unbound	_set_unbound(self, op, items=None)	modelled	bytecode-wp-w10i-Lib-concurrent-interpreters--queues-py-Queue--set-unbound	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/interpreters/_queues.py	144	145	Queue.id	id(self)	excluded		trivial: returns self._id (:145), one field with no branch.
 Lib/concurrent/interpreters/_queues.py	148	154	Queue.unbounditems	unbounditems(self)	todo		
-Lib/concurrent/interpreters/_queues.py	157	162	Queue.maxsize	maxsize(self)	todo		
-Lib/concurrent/interpreters/_queues.py	164	165	Queue.empty	empty(self)	todo		
-Lib/concurrent/interpreters/_queues.py	167	168	Queue.full	full(self)	todo		
-Lib/concurrent/interpreters/_queues.py	170	171	Queue.qsize	qsize(self)	todo		
-Lib/concurrent/interpreters/_queues.py	173	232	Queue.put	put(self, obj, block=True, timeout=None, *, unbounditems=None, _delay=10 / 1000)	todo		changed-in-3.15:
-Lib/concurrent/interpreters/_queues.py	234	239	Queue.put_nowait	put_nowait(self, obj, *, unbounditems=None)	todo		
-Lib/concurrent/interpreters/_queues.py	241	271	Queue.get	get(self, block=True, timeout=None, *, _delay=10 / 1000)	todo		changed-in-3.15:
+Lib/concurrent/interpreters/_queues.py	157	162	Queue.maxsize	maxsize(self)	modelled	bytecode-wp-w18c-Lib-concurrent-interpreters--queues-py-Queue-maxsize	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/interpreters/_queues.py	164	165	Queue.empty	empty(self)	modelled	bytecode-wp-w10i-Lib-concurrent-interpreters--queues-py-Queue-empty	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/interpreters/_queues.py	167	168	Queue.full	full(self)	modelled	bytecode-wp-w18c-Lib-concurrent-interpreters--queues-py-Queue-full	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/interpreters/_queues.py	170	171	Queue.qsize	qsize(self)	modelled	bytecode-wp-w18d-Lib-concurrent-interpreters--queues-py-Queue-qsize	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/interpreters/_queues.py	173	232	Queue.put	put(self, obj, block=True, timeout=None, *, unbounditems=None, _delay=10 / 1000)	modelled	bytecode-wp-w17u-Lib-concurrent-interpreters--queues-py-Queue-put	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/interpreters/_queues.py	234	239	Queue.put_nowait	put_nowait(self, obj, *, unbounditems=None)	modelled	bytecode-wp-w10i-Lib-concurrent-interpreters--queues-py-Queue-put-nowait	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/interpreters/_queues.py	241	271	Queue.get	get(self, block=True, timeout=None, *, _delay=10 / 1000)	modelled	bytecode-wp-w10i-Lib-concurrent-interpreters--queues-py-Queue-get	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/interpreters/_queues.py	273	286	Queue.get_nowait	get_nowait(self)	todo		changed-in-3.15:

@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 16 (Wave16j): 30 CPython 3.15.2 functions passing
+Wave 16 (Wave16j): 29 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -71,7 +71,6 @@ theorem w16j_Lib_tkinter___init___py_Wm_wm_transient_wp : w16j_Lib_tkinter___ini
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16j_Lib_tkinter___init___py_Wm_wm_withdraw_code : Code :=
 {
   name := "wm_withdraw"
@@ -124,7 +123,6 @@ theorem w16j_Lib_tkinter___init___py_Wm_wm_withdraw_wp : w16j_Lib_tkinter___init
   unfold w16j_Lib_tkinter___init___py_Wm_wm_withdraw_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16j_Lib_tkinter___init___py_Tk_loadtk_code : Code :=
 {
@@ -198,7 +196,6 @@ theorem w16j_Lib_tkinter___init___py_Tk_loadtk_wp : w16j_Lib_tkinter___init___py
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16j_Lib_tkinter___init___py_Tk_report_callback_exception_code (k_2 : Val) : Code :=
 {
   name := "report_callback_exception"
@@ -271,7 +268,6 @@ theorem w16j_Lib_tkinter___init___py_Tk_report_callback_exception_wp : w16j_Lib_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16j_Lib_tkinter___init___py_Pack_pack_configure_code : Code :=
 {
   name := "pack_configure"
@@ -333,7 +329,6 @@ theorem w16j_Lib_tkinter___init___py_Pack_pack_configure_wp : w16j_Lib_tkinter__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16j_Lib_tkinter___init___py_Pack_pack_forget_code : Code :=
 {
   name := "pack_forget"
@@ -386,7 +381,6 @@ theorem w16j_Lib_tkinter___init___py_Pack_pack_forget_wp : w16j_Lib_tkinter___in
   unfold w16j_Lib_tkinter___init___py_Pack_pack_forget_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16j_Lib_tkinter___init___py_Pack_pack_info_code : Code :=
 {
@@ -481,7 +475,6 @@ theorem w16j_Lib_tkinter___init___py_Pack_pack_info_wp : w16j_Lib_tkinter___init
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16j_Lib_tkinter___init___py_Place_place_configure_code : Code :=
 {
   name := "place_configure"
@@ -543,7 +536,6 @@ theorem w16j_Lib_tkinter___init___py_Place_place_configure_wp : w16j_Lib_tkinter
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16j_Lib_tkinter___init___py_Place_place_forget_code : Code :=
 {
   name := "place_forget"
@@ -596,7 +588,6 @@ theorem w16j_Lib_tkinter___init___py_Place_place_forget_wp : w16j_Lib_tkinter___
   unfold w16j_Lib_tkinter___init___py_Place_place_forget_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16j_Lib_tkinter___init___py_Place_place_info_code : Code :=
 {
@@ -691,7 +682,6 @@ theorem w16j_Lib_tkinter___init___py_Place_place_info_wp : w16j_Lib_tkinter___in
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16j_Lib_tkinter___init___py_Grid_grid_configure_code : Code :=
 {
   name := "grid_configure"
@@ -753,7 +743,6 @@ theorem w16j_Lib_tkinter___init___py_Grid_grid_configure_wp : w16j_Lib_tkinter__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16j_Lib_tkinter___init___py_Grid_grid_forget_code : Code :=
 {
   name := "grid_forget"
@@ -807,7 +796,6 @@ theorem w16j_Lib_tkinter___init___py_Grid_grid_forget_wp : w16j_Lib_tkinter___in
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16j_Lib_tkinter___init___py_Grid_grid_remove_code : Code :=
 {
   name := "grid_remove"
@@ -860,7 +848,6 @@ theorem w16j_Lib_tkinter___init___py_Grid_grid_remove_wp : w16j_Lib_tkinter___in
   unfold w16j_Lib_tkinter___init___py_Grid_grid_remove_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16j_Lib_tkinter___init___py_Grid_grid_info_code : Code :=
 {
@@ -955,44 +942,6 @@ theorem w16j_Lib_tkinter___init___py_Grid_grid_info_wp : w16j_Lib_tkinter___init
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
-def w16j_Lib_tkinter___init___py_BaseWidget___init___code : Code :=
-{
-  name := "__init__"
-  qualname := "BaseWidget.__init__"
-  flags := 201326595
-  argcount := 6
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 9
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 9
-  consts := #[.str "Construct a widget with the parent widget MASTER, a name WIDGETNAME\nand appropriate options."]
-  names := #["_cnfmerge", "widgetName", "_setup", "_tclCommands", "items", "isinstance", "type", "tk", "call", "_w", "_options", "configure"]
-  localsplusnames := #["self", "master", "widgetName", "cnf", "kw", "extra", "k", "v", "classes"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 52 }, { op := .BUILD_TUPLE, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 32 }, { op := .STORE_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 19 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_NOT_NONE, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .BUILD_LIST, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .STORE_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 6 }, { op := .LOAD_FAST_AND_CLEAR, arg := 7 }, { op := .SWAP, arg := 3 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 32 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 103 }, { op := .LOAD_GLOBAL, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .LOAD_GLOBAL, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_BACKWARD, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 103 }, { op := .BUILD_TUPLE, arg := 2 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 34 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .STORE_FAST, arg := 8 }, { op := .STORE_FAST, arg := 6 }, { op := .STORE_FAST, arg := 7 }, { op := .LOAD_FAST, arg := 8 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 103 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 54 }, { op := .DELETE_SUBSCR, arg := 0 }, { op := .JUMP_BACKWARD, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 32 }, { op := .LOAD_ATTR, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BUILD_TUPLE, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 21 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST, arg := 8 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 22 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 103 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .LOAD_ATTR, arg := 23 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 7 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .JUMP_BACKWARD, arg := 24 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .STORE_FAST, arg := 7 }, { op := .STORE_FAST, arg := 6 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w16j_Lib_tkinter___init___py_BaseWidget___init___spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (arg4 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w16j_Lib_tkinter___init___py_BaseWidget___init___code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[4]? = some arg4 →
-    (∀ ctx, om.isTrue ctx (arg4) ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))
-
-theorem w16j_Lib_tkinter___init___py_BaseWidget___init___wp : w16j_Lib_tkinter___init___py_BaseWidget___init___spec := by
-  unfold w16j_Lib_tkinter___init___py_BaseWidget___init___spec
-  intros
-  bytecode_wp
-
-
 def w16j_Lib_tkinter___init___py_BaseWidget__do_code : Code :=
 {
   name := "_do"
@@ -1049,7 +998,6 @@ theorem w16j_Lib_tkinter___init___py_BaseWidget__do_wp : w16j_Lib_tkinter___init
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16j_Lib_tkinter___init___py_Button___init___code : Code :=
 {
   name := "__init__"
@@ -1104,7 +1052,6 @@ theorem w16j_Lib_tkinter___init___py_Button___init___wp : w16j_Lib_tkinter___ini
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16j_Lib_tkinter___init___py_Button_flash_code : Code :=
 {
   name := "flash"
@@ -1157,7 +1104,6 @@ theorem w16j_Lib_tkinter___init___py_Button_flash_wp : w16j_Lib_tkinter___init__
   unfold w16j_Lib_tkinter___init___py_Button_flash_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16j_Lib_tkinter___init___py_Button_invoke_code : Code :=
 {
@@ -1212,7 +1158,6 @@ theorem w16j_Lib_tkinter___init___py_Button_invoke_wp : w16j_Lib_tkinter___init_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16j_Lib_tkinter___init___py_Canvas___init___code : Code :=
 {
   name := "__init__"
@@ -1266,7 +1211,6 @@ theorem w16j_Lib_tkinter___init___py_Canvas___init___wp : w16j_Lib_tkinter___ini
   unfold w16j_Lib_tkinter___init___py_Canvas___init___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16j_Lib_tkinter___init___py_Canvas_addtag_code : Code :=
 {
@@ -1323,7 +1267,6 @@ theorem w16j_Lib_tkinter___init___py_Canvas_addtag_wp : w16j_Lib_tkinter___init_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16j_Lib_tkinter___init___py_Canvas_addtag_above_code : Code :=
 {
   name := "addtag_above"
@@ -1377,7 +1320,6 @@ theorem w16j_Lib_tkinter___init___py_Canvas_addtag_above_wp : w16j_Lib_tkinter__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16j_Lib_tkinter___init___py_Canvas_addtag_all_code : Code :=
 {
   name := "addtag_all"
@@ -1429,7 +1371,6 @@ theorem w16j_Lib_tkinter___init___py_Canvas_addtag_all_wp : w16j_Lib_tkinter___i
   unfold w16j_Lib_tkinter___init___py_Canvas_addtag_all_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16j_Lib_tkinter___init___py_Canvas_addtag_below_code : Code :=
 {
@@ -1483,7 +1424,6 @@ theorem w16j_Lib_tkinter___init___py_Canvas_addtag_below_wp : w16j_Lib_tkinter__
   unfold w16j_Lib_tkinter___init___py_Canvas_addtag_below_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16j_Lib_tkinter___init___py_Canvas_addtag_closest_code : Code :=
 {
@@ -1541,7 +1481,6 @@ theorem w16j_Lib_tkinter___init___py_Canvas_addtag_closest_wp : w16j_Lib_tkinter
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16j_Lib_tkinter___init___py_Canvas_addtag_enclosed_code : Code :=
 {
   name := "addtag_enclosed"
@@ -1597,7 +1536,6 @@ theorem w16j_Lib_tkinter___init___py_Canvas_addtag_enclosed_wp : w16j_Lib_tkinte
   unfold w16j_Lib_tkinter___init___py_Canvas_addtag_enclosed_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16j_Lib_tkinter___init___py_Canvas_addtag_overlapping_code : Code :=
 {
@@ -1655,7 +1593,6 @@ theorem w16j_Lib_tkinter___init___py_Canvas_addtag_overlapping_wp : w16j_Lib_tki
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16j_Lib_tkinter___init___py_Canvas_addtag_withtag_code : Code :=
 {
   name := "addtag_withtag"
@@ -1708,7 +1645,6 @@ theorem w16j_Lib_tkinter___init___py_Canvas_addtag_withtag_wp : w16j_Lib_tkinter
   unfold w16j_Lib_tkinter___init___py_Canvas_addtag_withtag_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16j_Lib_tkinter___init___py_Canvas_bbox_code : Code :=
 {
@@ -1797,7 +1733,6 @@ theorem w16j_Lib_tkinter___init___py_Canvas_bbox_wp : w16j_Lib_tkinter___init___
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16j_Lib_tkinter___init___py_Canvas_tag_unbind_code : Code :=
 {
   name := "tag_unbind"
@@ -1852,7 +1787,6 @@ theorem w16j_Lib_tkinter___init___py_Canvas_tag_unbind_wp : w16j_Lib_tkinter___i
   unfold w16j_Lib_tkinter___init___py_Canvas_tag_unbind_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w16j-Lib-tkinter---init---py-Wm-wm-transient"
@@ -1967,14 +1901,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w16j_Lib_tkinter___init___py_Grid_grid_info_spec
     thm := some ``w16j_Lib_tkinter___init___py_Grid_grid_info_wp },
-  { id := "bytecode-wp-w16j-Lib-tkinter---init---py-BaseWidget---init--"
-    pyFile := "Lib/tkinter/__init__.py"
-    pyFns := ["BaseWidget.__init__"]
-    statement := "Certified bytecode WP with E37 blind external spec (3/5 non-trivial mutants killed, 1 paths, sha256=ddb2132d6a29dbff)."
-    source := "Lib/tkinter/__init__.py:BaseWidget.__init__"
-    status := .proven
-    prop := ``w16j_Lib_tkinter___init___py_BaseWidget___init___spec
-    thm := some ``w16j_Lib_tkinter___init___py_BaseWidget___init___wp },
   { id := "bytecode-wp-w16j-Lib-tkinter---init---py-BaseWidget--do"
     pyFile := "Lib/tkinter/__init__.py"
     pyFns := ["BaseWidget._do"]

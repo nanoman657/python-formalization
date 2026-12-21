@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 10 (Wave10l): 30 CPython 3.15.2 functions passing
+Wave 10 (Wave10l): 29 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -52,7 +52,6 @@ theorem w10l_Lib_doctest_py_OutputChecker_check_output_wp : w10l_Lib_doctest_py_
   unfold w10l_Lib_doctest_py_OutputChecker_check_output_spec
   intros
   bytecode_wp
-
 
 def w10l_Lib_doctest_py_DebugRunner_run_code : Code :=
 {
@@ -140,7 +139,6 @@ theorem w10l_Lib_doctest_py_DebugRunner_run_wp : w10l_Lib_doctest_py_DebugRunner
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10l_Lib_doctest_py_DebugRunner_report_unexpected_exception_code : Code :=
 {
   name := "report_unexpected_exception"
@@ -193,7 +191,6 @@ theorem w10l_Lib_doctest_py_DebugRunner_report_unexpected_exception_wp : w10l_Li
   unfold w10l_Lib_doctest_py_DebugRunner_report_unexpected_exception_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w10l_Lib_doctest_py_DebugRunner_report_failure_code : Code :=
 {
@@ -248,7 +245,6 @@ theorem w10l_Lib_doctest_py_DebugRunner_report_failure_wp : w10l_Lib_doctest_py_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10l_Lib_doctest_py_set_unittest_reportflags_code : Code :=
 {
   name := "set_unittest_reportflags"
@@ -284,7 +280,6 @@ theorem w10l_Lib_doctest_py_set_unittest_reportflags_wp : w10l_Lib_doctest_py_se
   unfold w10l_Lib_doctest_py_set_unittest_reportflags_spec
   intros
   bytecode_wp
-
 
 def w10l_Lib_doctest_py__DocTestCaseRunner_report_skip_code : Code :=
 {
@@ -343,7 +338,6 @@ theorem w10l_Lib_doctest_py__DocTestCaseRunner_report_skip_wp : w10l_Lib_doctest
   unfold w10l_Lib_doctest_py__DocTestCaseRunner_report_skip_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w10l_Lib_doctest_py_DocTestCase_setUp_code : Code :=
 {
@@ -428,7 +422,6 @@ theorem w10l_Lib_doctest_py_DocTestCase_setUp_wp : w10l_Lib_doctest_py_DocTestCa
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w10l_Lib_doctest_py_DocTestCase_tearDown_code : Code :=
 {
@@ -526,7 +519,6 @@ theorem w10l_Lib_doctest_py_DocTestCase_tearDown_wp : w10l_Lib_doctest_py_DocTes
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10l_Lib_doctest_py_DocTestCase_runTest_code (k_1 : Val) (k_2 : Val) : Code :=
 {
   name := "runTest"
@@ -562,7 +554,6 @@ theorem w10l_Lib_doctest_py_DocTestCase_runTest_wp : w10l_Lib_doctest_py_DocTest
   unfold w10l_Lib_doctest_py_DocTestCase_runTest_spec
   intros
   bytecode_wp
-
 
 def w10l_Lib_doctest_py_DocTestCase_shortDescription_code : Code :=
 {
@@ -612,7 +603,6 @@ theorem w10l_Lib_doctest_py_DocTestCase_shortDescription_wp : w10l_Lib_doctest_p
   unfold w10l_Lib_doctest_py_DocTestCase_shortDescription_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w10l_Lib_doctest_py_SkipDocTestCase_setUp_code : Code :=
 {
@@ -665,7 +655,6 @@ theorem w10l_Lib_doctest_py_SkipDocTestCase_setUp_wp : w10l_Lib_doctest_py_SkipD
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10l_Lib_doctest_py_SkipDocTestCase_shortDescription_code : Code :=
 {
   name := "shortDescription"
@@ -714,7 +703,6 @@ theorem w10l_Lib_doctest_py_SkipDocTestCase_shortDescription_wp : w10l_Lib_docte
   unfold w10l_Lib_doctest_py_SkipDocTestCase_shortDescription_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w10l_Lib_doctest_py_DocFileCase_id_code : Code :=
 {
@@ -773,7 +761,6 @@ theorem w10l_Lib_doctest_py_DocFileCase_id_wp : w10l_Lib_doctest_py_DocFileCase_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10l_Lib_doctest_py_DocFileCase_format_failure_code : Code :=
 {
   name := "format_failure"
@@ -827,43 +814,6 @@ theorem w10l_Lib_doctest_py_DocFileCase_format_failure_wp : w10l_Lib_doctest_py_
   unfold w10l_Lib_doctest_py_DocFileCase_format_failure_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
-
-def w10l_Lib_doctest_py_testsource_code : Code :=
-{
-  name := "testsource"
-  qualname := "testsource"
-  flags := 67108867
-  argcount := 2
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 6
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 6
-  consts := #[.str "Extract the test sources from a doctest docstring as a script.\n\nProvide the module (or dotted name of the module) containing the\ntest to be debugged and the name (within the module) of the object\nwith the doc string with tests to be debugged.\n", .str "not found in tests"]
-  names := #["_normalize_module", "DocTestFinder", "find", "name", "ValueError", "script_from_examples", "docstring"]
-  localsplusnames := #["module", "name", "tests", "t", "test", "testsrc"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 0 }, { op := .LOAD_GLOBAL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_FAST, arg := 2 }, { op := .LOAD_FAST_AND_CLEAR, arg := 3 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 23 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 51 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_BACKWARD, arg := 21 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 25 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_GLOBAL, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .LOAD_ATTR, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 5 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 3 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w10l_Lib_doctest_py_testsource_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w10l_Lib_doctest_py_testsource_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } → loadGlobal e "_normalize_module" r = .error (.exc ev1) { r with rt := rt2 }) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 2) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 2 } (ev1) (rt2))
-
-theorem w10l_Lib_doctest_py_testsource_wp : w10l_Lib_doctest_py_testsource_spec := by
-  unfold w10l_Lib_doctest_py_testsource_spec
-  intros
-  bytecode_wp
-
 
 def w10l_Lib_doctest_py_debug_src_code : Code :=
 {
@@ -922,7 +872,6 @@ theorem w10l_Lib_doctest_py_debug_src_wp : w10l_Lib_doctest_py_debug_src_spec :=
   unfold w10l_Lib_doctest_py_debug_src_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w10l_Lib_doctest_py_debug_code : Code :=
 {
@@ -989,7 +938,6 @@ theorem w10l_Lib_doctest_py_debug_wp : w10l_Lib_doctest_py_debug_spec := by
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10l_Lib_doctest_py__TestClass_square_code : Code :=
 {
   name := "square"
@@ -1038,7 +986,6 @@ theorem w10l_Lib_doctest_py__TestClass_square_wp : w10l_Lib_doctest_py__TestClas
   unfold w10l_Lib_doctest_py__TestClass_square_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w10l_Lib_encodings_ascii_py_IncrementalEncoder_encode_code : Code :=
 {
@@ -1094,7 +1041,6 @@ theorem w10l_Lib_encodings_ascii_py_IncrementalEncoder_encode_wp : w10l_Lib_enco
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10l_Lib_encodings_ascii_py_IncrementalDecoder_decode_code : Code :=
 {
   name := "decode"
@@ -1149,7 +1095,6 @@ theorem w10l_Lib_encodings_ascii_py_IncrementalDecoder_decode_wp : w10l_Lib_enco
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10l_Lib_encodings_base64_codec_py_base64_encode_code : Code :=
 {
   name := "base64_encode"
@@ -1186,7 +1131,6 @@ theorem w10l_Lib_encodings_base64_codec_py_base64_encode_wp : w10l_Lib_encodings
   intros
   bytecode_wp
 
-
 def w10l_Lib_encodings_base64_codec_py_base64_decode_code : Code :=
 {
   name := "base64_decode"
@@ -1222,7 +1166,6 @@ theorem w10l_Lib_encodings_base64_codec_py_base64_decode_wp : w10l_Lib_encodings
   unfold w10l_Lib_encodings_base64_codec_py_base64_decode_spec
   intros
   bytecode_wp
-
 
 def w10l_Lib_encodings_base64_codec_py_Codec_encode_code : Code :=
 {
@@ -1275,7 +1218,6 @@ theorem w10l_Lib_encodings_base64_codec_py_Codec_encode_wp : w10l_Lib_encodings_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10l_Lib_encodings_base64_codec_py_Codec_decode_code : Code :=
 {
   name := "decode"
@@ -1327,7 +1269,6 @@ theorem w10l_Lib_encodings_base64_codec_py_Codec_decode_wp : w10l_Lib_encodings_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10l_Lib_encodings_base64_codec_py_IncrementalEncoder_encode_code : Code :=
 {
   name := "encode"
@@ -1363,7 +1304,6 @@ theorem w10l_Lib_encodings_base64_codec_py_IncrementalEncoder_encode_wp : w10l_L
   unfold w10l_Lib_encodings_base64_codec_py_IncrementalEncoder_encode_spec
   intros
   bytecode_wp
-
 
 def w10l_Lib_encodings_base64_codec_py_IncrementalDecoder_decode_code : Code :=
 {
@@ -1401,7 +1341,6 @@ theorem w10l_Lib_encodings_base64_codec_py_IncrementalDecoder_decode_wp : w10l_L
   intros
   bytecode_wp
 
-
 def w10l_Lib_encodings_bz2_codec_py_bz2_encode_code : Code :=
 {
   name := "bz2_encode"
@@ -1438,7 +1377,6 @@ theorem w10l_Lib_encodings_bz2_codec_py_bz2_encode_wp : w10l_Lib_encodings_bz2_c
   intros
   bytecode_wp
 
-
 def w10l_Lib_encodings_bz2_codec_py_bz2_decode_code : Code :=
 {
   name := "bz2_decode"
@@ -1474,7 +1412,6 @@ theorem w10l_Lib_encodings_bz2_codec_py_bz2_decode_wp : w10l_Lib_encodings_bz2_c
   unfold w10l_Lib_encodings_bz2_codec_py_bz2_decode_spec
   intros
   bytecode_wp
-
 
 def w10l_Lib_encodings_bz2_codec_py_Codec_encode_code : Code :=
 {
@@ -1527,7 +1464,6 @@ theorem w10l_Lib_encodings_bz2_codec_py_Codec_encode_wp : w10l_Lib_encodings_bz2
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10l_Lib_encodings_bz2_codec_py_Codec_decode_code : Code :=
 {
   name := "decode"
@@ -1578,7 +1514,6 @@ theorem w10l_Lib_encodings_bz2_codec_py_Codec_decode_wp : w10l_Lib_encodings_bz2
   unfold w10l_Lib_encodings_bz2_codec_py_Codec_decode_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w10l-Lib-doctest-py-OutputChecker-check-output"
@@ -1693,14 +1628,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w10l_Lib_doctest_py_DocFileCase_format_failure_spec
     thm := some ``w10l_Lib_doctest_py_DocFileCase_format_failure_wp },
-  { id := "bytecode-wp-w10l-Lib-doctest-py-testsource"
-    pyFile := "Lib/doctest.py"
-    pyFns := ["testsource"]
-    statement := "Certified bytecode WP with E37 blind external spec (5/5 non-trivial mutants killed, 1 paths, sha256=a189ce215de3a1e2)."
-    source := "Lib/doctest.py:testsource"
-    status := .proven
-    prop := ``w10l_Lib_doctest_py_testsource_spec
-    thm := some ``w10l_Lib_doctest_py_testsource_wp },
   { id := "bytecode-wp-w10l-Lib-doctest-py-debug-src"
     pyFile := "Lib/doctest.py"
     pyFns := ["debug_src"]

@@ -33,6 +33,7 @@ def w7a_Lib_email_parser_py_BytesParser_parse_code (k_3 : Val) : Code :=
   names := #["TextIOWrapper", "parser", "parse", "detach"]
   localsplusnames := #["self", "fp", "headersonly"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_CONST, arg := 3 }, { op := .CALL_KW, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 18 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_FAST, arg := 1 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[145, 26, 60, 0, 188, 18, 65, 14, 3]
 }
 
 def w7a_Lib_email_parser_py_BytesParser_parse_spec : Prop :=
@@ -81,7 +82,6 @@ theorem w7a_Lib_email_parser_py_BytesParser_parse_wp : w7a_Lib_email_parser_py_B
   unfold w7a_Lib_email_parser_py_BytesParser_parse_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w7a_Lib_email_parser_py_BytesParser_parsebytes_code (k_3 : Val) : Code :=
 {
@@ -144,7 +144,6 @@ theorem w7a_Lib_email_parser_py_BytesParser_parsebytes_wp : w7a_Lib_email_parser
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w7a_Lib_email_parser_py_BytesHeaderParser_parse_code (k_1 : Val) : Code :=
 {
   name := "parse"
@@ -198,7 +197,6 @@ theorem w7a_Lib_email_parser_py_BytesHeaderParser_parse_wp : w7a_Lib_email_parse
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w7a_Lib_email_parser_py_BytesHeaderParser_parsebytes_code (k_1 : Val) : Code :=
 {
   name := "parsebytes"
@@ -251,7 +249,6 @@ theorem w7a_Lib_email_parser_py_BytesHeaderParser_parsebytes_wp : w7a_Lib_email_
   unfold w7a_Lib_email_parser_py_BytesHeaderParser_parsebytes_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w7a_Lib_email_policy_py_EmailPolicy_header_store_parse_code : Code :=
 {
@@ -322,7 +319,6 @@ theorem w7a_Lib_email_policy_py_EmailPolicy_header_store_parse_wp : w7a_Lib_emai
   unfold w7a_Lib_email_policy_py_EmailPolicy_header_store_parse_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w7a_Lib_email_policy_py_EmailPolicy_header_fetch_parse_code : Code :=
 {
@@ -411,7 +407,6 @@ theorem w7a_Lib_email_policy_py_EmailPolicy_header_fetch_parse_wp : w7a_Lib_emai
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w7a_Lib_email_policy_py_EmailPolicy_fold_code (k_1 : Val) : Code :=
 {
   name := "fold"
@@ -466,7 +461,6 @@ theorem w7a_Lib_email_policy_py_EmailPolicy_fold_wp : w7a_Lib_email_policy_py_Em
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w7a_Lib_email_quoprimime_py_header_check_code : Code :=
 {
   name := "header_check"
@@ -520,7 +514,6 @@ theorem w7a_Lib_email_quoprimime_py_header_check_wp : w7a_Lib_email_quoprimime_p
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w7a_Lib_email_quoprimime_py_body_check_code : Code :=
 {
   name := "body_check"
@@ -573,7 +566,6 @@ theorem w7a_Lib_email_quoprimime_py_body_check_wp : w7a_Lib_email_quoprimime_py_
   unfold w7a_Lib_email_quoprimime_py_body_check_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w7a_Lib_email_quoprimime_py_unquote_code (k_1 : Val) : Code :=
 {
@@ -630,7 +622,6 @@ theorem w7a_Lib_email_quoprimime_py_unquote_wp : w7a_Lib_email_quoprimime_py_unq
   unfold w7a_Lib_email_quoprimime_py_unquote_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w7a_Lib_email_quoprimime_py_header_encode_code : Code :=
 {
@@ -706,7 +697,6 @@ theorem w7a_Lib_email_quoprimime_py_header_encode_wp : w7a_Lib_email_quoprimime_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w7a_Lib_email_quoprimime_py_body_encode_code : Code :=
 {
   name := "body_encode"
@@ -742,7 +732,6 @@ theorem w7a_Lib_email_quoprimime_py_body_encode_wp : w7a_Lib_email_quoprimime_py
   unfold w7a_Lib_email_quoprimime_py_body_encode_spec
   intros
   bytecode_wp
-
 
 def w7a_Lib_email_quoprimime_py__unquote_match_code : Code :=
 {
@@ -800,7 +789,6 @@ theorem w7a_Lib_email_quoprimime_py__unquote_match_wp : w7a_Lib_email_quoprimime
   unfold w7a_Lib_email_quoprimime_py__unquote_match_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w7a_Lib_email_quoprimime_py_header_decode_code (k_4 : Val) : Code :=
 {
@@ -863,7 +851,6 @@ theorem w7a_Lib_email_quoprimime_py_header_decode_wp : w7a_Lib_email_quoprimime_
   unfold w7a_Lib_email_quoprimime_py_header_decode_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w7a_Lib_email_utils_py_format_datetime_code : Code :=
 {
@@ -986,7 +973,6 @@ theorem w7a_Lib_email_utils_py_format_datetime_wp : w7a_Lib_email_utils_py_forma
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w7a_Lib_email_utils_py_unquote_code : Code :=
 {
   name := "unquote"
@@ -1021,7 +1007,6 @@ theorem w7a_Lib_email_utils_py_unquote_wp : w7a_Lib_email_utils_py_unquote_spec 
   unfold w7a_Lib_email_utils_py_unquote_spec
   intros
   bytecode_wp
-
 
 def w7a_Lib_email_utils_py_decode_rfc2231_code : Code :=
 {
@@ -1059,7 +1044,6 @@ theorem w7a_Lib_email_utils_py_decode_rfc2231_wp : w7a_Lib_email_utils_py_decode
   intros
   bytecode_wp
 
-
 def w7a_Lib_email_utils_py_collapse_rfc2231_value_code : Code :=
 {
   name := "collapse_rfc2231_value"
@@ -1076,6 +1060,7 @@ def w7a_Lib_email_utils_py_collapse_rfc2231_value_code : Code :=
   names := #["isinstance", "tuple", "len", "unquote", "bytes", "codecs", "lookup", "str", "LookupError"]
   localsplusnames := #["value", "errors", "fallback_charset", "charset", "language", "text", "rawbytes", "codecs"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_GLOBAL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 3 }, { op := .COMPARE_OP, arg := 119 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 52 }, { op := .STORE_FAST, arg := 5 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .POP_JUMP_IF_NOT_NONE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST, arg := 2 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_GLOBAL, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 6 }, { op := .NOP, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .IMPORT_NAME, arg := 22 }, { op := .STORE_FAST, arg := 7 }, { op := .LOAD_FAST_BORROW, arg := 7 }, { op := .LOAD_ATTR, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 15 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 99 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 16 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 15 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 5 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[193, 11, 32, 65, 44, 0, 193, 44, 22, 66, 5, 3, 194, 4, 1, 66, 5, 3]
 }
 
 def w7a_Lib_email_utils_py_collapse_rfc2231_value_spec : Prop :=
@@ -1116,7 +1101,6 @@ theorem w7a_Lib_email_utils_py_collapse_rfc2231_value_wp : w7a_Lib_email_utils_p
   unfold w7a_Lib_email_utils_py_collapse_rfc2231_value_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w7a_Lib_email_utils_py_localtime_code : Code :=
 {
@@ -1209,7 +1193,6 @@ theorem w7a_Lib_email_utils_py_localtime_wp : w7a_Lib_email_utils_py_localtime_s
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w7a_Lib__pydatetime_py_timedelta_total_seconds_code : Code :=
 {
   name := "total_seconds"
@@ -1263,7 +1246,6 @@ theorem w7a_Lib__pydatetime_py_timedelta_total_seconds_wp : w7a_Lib__pydatetime_
   unfold w7a_Lib__pydatetime_py_timedelta_total_seconds_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w7a_Lib__pydatetime_py_time_strftime_code : Code :=
 {
@@ -1321,7 +1303,6 @@ theorem w7a_Lib__pydatetime_py_time_strftime_wp : w7a_Lib__pydatetime_py_time_st
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w7a_Lib__pydatetime_py_datetime__fromtimestamp_code (k_4 : Val) : Code :=
 {
   name := "_fromtimestamp"
@@ -1356,7 +1337,6 @@ theorem w7a_Lib__pydatetime_py_datetime__fromtimestamp_wp : w7a_Lib__pydatetime_
   unfold w7a_Lib__pydatetime_py_datetime__fromtimestamp_spec
   intros
   bytecode_wp
-
 
 def w7a_Lib__pydatetime_py_datetime_fromtimestamp_code : Code :=
 {
@@ -1414,7 +1394,6 @@ theorem w7a_Lib__pydatetime_py_datetime_fromtimestamp_wp : w7a_Lib__pydatetime_p
   unfold w7a_Lib__pydatetime_py_datetime_fromtimestamp_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w7a_Lib__pydatetime_py_datetime_utcfromtimestamp_code (k_2 : Val) : Code :=
 {
@@ -1477,7 +1456,6 @@ theorem w7a_Lib__pydatetime_py_datetime_utcfromtimestamp_wp : w7a_Lib__pydatetim
   unfold w7a_Lib__pydatetime_py_datetime_utcfromtimestamp_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w7a_Lib__pydatetime_py_datetime_timestamp_code : Code :=
 {
@@ -1556,7 +1534,6 @@ theorem w7a_Lib__pydatetime_py_datetime_timestamp_wp : w7a_Lib__pydatetime_py_da
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w7a_Lib__pydatetime_py_timezone___init_subclass___code : Code :=
 {
   name := "__init_subclass__"
@@ -1606,7 +1583,6 @@ theorem w7a_Lib__pydatetime_py_timezone___init_subclass___wp : w7a_Lib__pydateti
   unfold w7a_Lib__pydatetime_py_timezone___init_subclass___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w7a_Lib__pydatetime_py_timezone___repr___code : Code :=
 {
@@ -1710,7 +1686,6 @@ theorem w7a_Lib__pydatetime_py_timezone___repr___wp : w7a_Lib__pydatetime_py_tim
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w7a_Lib__strptime_py_LocaleTime___init___code : Code :=
 {
   name := "__init__"
@@ -1745,7 +1720,6 @@ theorem w7a_Lib__strptime_py_LocaleTime___init___wp : w7a_Lib__strptime_py_Local
   unfold w7a_Lib__strptime_py_LocaleTime___init___spec
   intros
   bytecode_wp
-
 
 def w7a_Lib_enum_py__is_descriptor_code : Code :=
 {
@@ -1849,7 +1823,6 @@ theorem w7a_Lib_enum_py__is_descriptor_wp : w7a_Lib_enum_py__is_descriptor_spec 
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w7a_Lib_enum_py_bin_code (k_3 : Val) (k_4 : Val) : Code :=
 {
   name := "bin"
@@ -1885,7 +1858,6 @@ theorem w7a_Lib_enum_py_bin_wp : w7a_Lib_enum_py_bin_spec := by
   unfold w7a_Lib_enum_py_bin_spec
   intros
   bytecode_wp
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w7a-Lib-email-parser-py-BytesParser-parse"

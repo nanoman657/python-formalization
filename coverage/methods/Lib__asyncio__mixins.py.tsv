@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Lib/asyncio/mixins.py	12	21	_LoopBoundMixin._get_loop	_get_loop(self)	todo		
+Lib/asyncio/mixins.py	12	21	_LoopBoundMixin._get_loop	_get_loop(self)	modelled	bytecode-wp-w17p-Lib-asyncio-mixins-py--LoopBoundMixin--get-loop	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -2,7 +2,7 @@ file	line	endline	name	signature	status	entry	note
 Lib/_strptime.py	29	31	_getlang	_getlang()	excluded		platform: reads the current LC_TIME locale
 Lib/_strptime.py	33	43	_findall	_findall(haystack, needle)	todo		
 Lib/_strptime.py	45	52	_fixmonths	_fixmonths(months)	todo		
-Lib/_strptime.py	87	117	LocaleTime.__init__	__init__(self)	todo		
+Lib/_strptime.py	87	117	LocaleTime.__init__	__init__(self)	modelled	bytecode-wp-w7a-Lib--strptime-py-LocaleTime---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_strptime.py	119	125	LocaleTime.__calc_weekday	__calc_weekday(self)	todo		
 Lib/_strptime.py	127	132	LocaleTime.__calc_month	__calc_month(self)	todo		
 Lib/_strptime.py	134	145	LocaleTime.__calc_am_pm	__calc_am_pm(self)	todo		

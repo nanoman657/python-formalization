@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 9 (Wave9e): 30 CPython 3.15.2 functions passing
+Wave 9 (Wave9e): 29 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -53,7 +53,6 @@ theorem w9e_Lib__pydecimal_py_Decimal__round_wp : w9e_Lib__pydecimal_py_Decimal_
   intros
   bytecode_wp
 
-
 def w9e_Lib__pydecimal_py_Decimal__isinteger_code : Code :=
 {
   name := "_isinteger"
@@ -102,7 +101,6 @@ theorem w9e_Lib__pydecimal_py_Decimal__isinteger_wp : w9e_Lib__pydecimal_py_Deci
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w9e_Lib__pydecimal_py_Decimal__iseven_code : Code :=
 {
   name := "_iseven"
@@ -150,7 +148,6 @@ theorem w9e_Lib__pydecimal_py_Decimal__iseven_wp : w9e_Lib__pydecimal_py_Decimal
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w9e_Lib__pydecimal_py_Decimal__ln_exp_bound_code : Code :=
 {
   name := "_ln_exp_bound"
@@ -187,7 +184,6 @@ theorem w9e_Lib__pydecimal_py_Decimal__ln_exp_bound_wp : w9e_Lib__pydecimal_py_D
   intros
   bytecode_wp
 
-
 def w9e_Lib__pydecimal_py_Decimal__log10_exp_bound_code : Code :=
 {
   name := "_log10_exp_bound"
@@ -223,7 +219,6 @@ theorem w9e_Lib__pydecimal_py_Decimal__log10_exp_bound_wp : w9e_Lib__pydecimal_p
   unfold w9e_Lib__pydecimal_py_Decimal__log10_exp_bound_spec
   intros
   bytecode_wp
-
 
 def w9e_Lib__pydecimal_py_Decimal___copy___code : Code :=
 {
@@ -305,7 +300,6 @@ theorem w9e_Lib__pydecimal_py_Decimal___copy___wp : w9e_Lib__pydecimal_py_Decima
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w9e_Lib__pydecimal_py_Decimal___deepcopy___code : Code :=
 {
   name := "__deepcopy__"
@@ -386,7 +380,6 @@ theorem w9e_Lib__pydecimal_py_Decimal___deepcopy___wp : w9e_Lib__pydecimal_py_De
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w9e_Lib__pydecimal_py__dec_from_triple_code : Code :=
 {
   name := "_dec_from_triple"
@@ -447,7 +440,6 @@ theorem w9e_Lib__pydecimal_py__dec_from_triple_wp : w9e_Lib__pydecimal_py__dec_f
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w9e_Lib__pydecimal_py_Context___delattr___code : Code :=
 {
   name := "__delattr__"
@@ -499,44 +491,6 @@ theorem w9e_Lib__pydecimal_py_Context___delattr___wp : w9e_Lib__pydecimal_py_Con
   unfold w9e_Lib__pydecimal_py_Context___delattr___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
-
-def w9e_Lib__pydecimal_py_Context___repr___code : Code :=
-{
-  name := "__repr__"
-  qualname := "Context.__repr__"
-  flags := 201326595
-  argcount := 1
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 6
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 7
-  consts := #[.str "Show the current context.", .str "Context(prec=%(prec)d, rounding=%(rounding)s, Emin=%(Emin)d, Emax=%(Emax)d, capitals=%(capitals)d, clamp=%(clamp)d", .str "flags=[", .str ", ", .str "]", .str "traps=[", .str ")"]
-  names := #["append", "vars", "flags", "items", "__name__", "join", "traps"]
-  localsplusnames := #["self", "s", "f", "v", "names", "t"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BUILD_LIST, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_GLOBAL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BINARY_OP, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 2 }, { op := .LOAD_FAST_AND_CLEAR, arg := 3 }, { op := .SWAP, arg := 3 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 27 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 35 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_BACKWARD, arg := 15 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .STORE_FAST, arg := 2 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_CONST, arg := 3 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 4 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 5 }, { op := .LOAD_FAST_AND_CLEAR, arg := 3 }, { op := .SWAP, arg := 3 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 27 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 83 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_BACKWARD, arg := 15 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .STORE_FAST, arg := 5 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 5 }, { op := .LOAD_CONST, arg := 3 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 4 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_CONST, arg := 3 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 6 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .STORE_FAST, arg := 3 }, { op := .STORE_FAST, arg := 2 }, { op := .RERAISE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .STORE_FAST, arg := 3 }, { op := .STORE_FAST, arg := 5 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w9e_Lib__pydecimal_py_Context___repr___spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w9e_Lib__pydecimal_py_Context___repr___code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    (1 < f.fast.size) →
-    (∀ ctx, om.getMethod ctx (.ref ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }).heap.size) "append" ({ { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } with heap := ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }).heap.push (.list [].toArray) }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 5) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 5 } (ev1) (rt2))
-
-theorem w9e_Lib__pydecimal_py_Context___repr___wp : w9e_Lib__pydecimal_py_Context___repr___spec := by
-  unfold w9e_Lib__pydecimal_py_Context___repr___spec
-  intros
-  bytecode_wp
-
 
 def w9e_Lib__pydecimal_py_Context__ignore_flags_code : Code :=
 {
@@ -598,7 +552,6 @@ theorem w9e_Lib__pydecimal_py_Context__ignore_flags_wp : w9e_Lib__pydecimal_py_C
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w9e_Lib__pydecimal_py_Context_exp_code (k_1 : Val) (k_2 : Val) : Code :=
 {
   name := "exp"
@@ -657,7 +610,6 @@ theorem w9e_Lib__pydecimal_py_Context_exp_wp : w9e_Lib__pydecimal_py_Context_exp
   unfold w9e_Lib__pydecimal_py_Context_exp_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w9e_Lib__pydecimal_py_Context_ln_code (k_1 : Val) (k_2 : Val) : Code :=
 {
@@ -718,7 +670,6 @@ theorem w9e_Lib__pydecimal_py_Context_ln_wp : w9e_Lib__pydecimal_py_Context_ln_s
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w9e_Lib__pydecimal_py_Context_log10_code (k_1 : Val) (k_2 : Val) : Code :=
 {
   name := "log10"
@@ -777,7 +728,6 @@ theorem w9e_Lib__pydecimal_py_Context_log10_wp : w9e_Lib__pydecimal_py_Context_l
   unfold w9e_Lib__pydecimal_py_Context_log10_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w9e_Lib__pydecimal_py_Context_sqrt_code (k_1 : Val) (k_2 : Val) : Code :=
 {
@@ -838,7 +788,6 @@ theorem w9e_Lib__pydecimal_py_Context_sqrt_wp : w9e_Lib__pydecimal_py_Context_sq
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w9e_Lib__pydecimal_py__WorkRep___repr___code : Code :=
 {
   name := "__repr__"
@@ -891,7 +840,6 @@ theorem w9e_Lib__pydecimal_py__WorkRep___repr___wp : w9e_Lib__pydecimal_py__Work
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w9e_Lib__pydecimal_py__decimal_lshift_exact_code : Code :=
 {
   name := "_decimal_lshift_exact"
@@ -928,7 +876,6 @@ theorem w9e_Lib__pydecimal_py__decimal_lshift_exact_wp : w9e_Lib__pydecimal_py__
   intros
   bytecode_wp
 
-
 def w9e_Lib__pydecimal_py__sqrt_nearest_code : Code :=
 {
   name := "_sqrt_nearest"
@@ -964,7 +911,6 @@ theorem w9e_Lib__pydecimal_py__sqrt_nearest_wp : w9e_Lib__pydecimal_py__sqrt_nea
   unfold w9e_Lib__pydecimal_py__sqrt_nearest_spec
   intros
   bytecode_wp
-
 
 def w9e_Lib__pydecimal_py__rshift_nearest_code : Code :=
 {
@@ -1023,7 +969,6 @@ theorem w9e_Lib__pydecimal_py__rshift_nearest_wp : w9e_Lib__pydecimal_py__rshift
   unfold w9e_Lib__pydecimal_py__rshift_nearest_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w9e_Lib__pydecimal_py__div_nearest_code : Code :=
 {
@@ -1084,7 +1029,6 @@ theorem w9e_Lib__pydecimal_py__div_nearest_wp : w9e_Lib__pydecimal_py__div_neare
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w9e_Lib__pydecimal_py__ilog_code : Code :=
 {
   name := "_ilog"
@@ -1122,7 +1066,6 @@ theorem w9e_Lib__pydecimal_py__ilog_wp : w9e_Lib__pydecimal_py__ilog_spec := by
   intros
   bytecode_wp
 
-
 def w9e_Lib__pydecimal_py__dlog10_code : Code :=
 {
   name := "_dlog10"
@@ -1158,7 +1101,6 @@ theorem w9e_Lib__pydecimal_py__dlog10_wp : w9e_Lib__pydecimal_py__dlog10_spec :=
   unfold w9e_Lib__pydecimal_py__dlog10_spec
   intros
   bytecode_wp
-
 
 def w9e_Lib__pydecimal_py__dlog_code : Code :=
 {
@@ -1196,7 +1138,6 @@ theorem w9e_Lib__pydecimal_py__dlog_wp : w9e_Lib__pydecimal_py__dlog_spec := by
   intros
   bytecode_wp
 
-
 def w9e_Lib__pydecimal_py__Log10Memoize_getdigits_code : Code :=
 {
   name := "getdigits"
@@ -1232,7 +1173,6 @@ theorem w9e_Lib__pydecimal_py__Log10Memoize_getdigits_wp : w9e_Lib__pydecimal_py
   unfold w9e_Lib__pydecimal_py__Log10Memoize_getdigits_spec
   intros
   bytecode_wp
-
 
 def w9e_Lib__pydecimal_py__dexp_code : Code :=
 {
@@ -1270,7 +1210,6 @@ theorem w9e_Lib__pydecimal_py__dexp_wp : w9e_Lib__pydecimal_py__dexp_spec := by
   intros
   bytecode_wp
 
-
 def w9e_Lib__pydecimal_py__log10_lb_code : Code :=
 {
   name := "_log10_lb"
@@ -1307,7 +1246,6 @@ theorem w9e_Lib__pydecimal_py__log10_lb_wp : w9e_Lib__pydecimal_py__log10_lb_spe
   intros
   bytecode_wp
 
-
 def w9e_Lib__pydecimal_py__format_align_code : Code :=
 {
   name := "_format_align"
@@ -1343,7 +1281,6 @@ theorem w9e_Lib__pydecimal_py__format_align_wp : w9e_Lib__pydecimal_py__format_a
   unfold w9e_Lib__pydecimal_py__format_align_spec
   intros
   bytecode_wp
-
 
 def w9e_Lib__pydecimal_py__format_sign_code : Code :=
 {
@@ -1423,7 +1360,6 @@ theorem w9e_Lib__pydecimal_py__format_sign_wp : w9e_Lib__pydecimal_py__format_si
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w9e_Lib__pydecimal_py___getattr___code (k_1 : Val) (k_2 : Val) (k_5 : Val) : Code :=
 {
   name := "__getattr__"
@@ -1459,7 +1395,6 @@ theorem w9e_Lib__pydecimal_py___getattr___wp : w9e_Lib__pydecimal_py___getattr__
   unfold w9e_Lib__pydecimal_py___getattr___spec
   intros
   bytecode_wp
-
 
 def w9e_Lib__pyio_py_text_encoding_code : Code :=
 {
@@ -1613,7 +1548,6 @@ theorem w9e_Lib__pyio_py_text_encoding_wp : w9e_Lib__pyio_py_text_encoding_spec 
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def entries : List Entry := [
   { id := "bytecode-wp-w9e-Lib--pydecimal-py-Decimal--round"
     pyFile := "Lib/_pydecimal.py"
@@ -1687,14 +1621,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w9e_Lib__pydecimal_py_Context___delattr___spec
     thm := some ``w9e_Lib__pydecimal_py_Context___delattr___wp },
-  { id := "bytecode-wp-w9e-Lib--pydecimal-py-Context---repr--"
-    pyFile := "Lib/_pydecimal.py"
-    pyFns := ["Context.__repr__"]
-    statement := "Certified bytecode WP with E37 blind external spec (9/15 non-trivial mutants killed, 1 paths, sha256=454954c73969aea6)."
-    source := "Lib/_pydecimal.py:Context.__repr__"
-    status := .proven
-    prop := ``w9e_Lib__pydecimal_py_Context___repr___spec
-    thm := some ``w9e_Lib__pydecimal_py_Context___repr___wp },
   { id := "bytecode-wp-w9e-Lib--pydecimal-py-Context--ignore-flags"
     pyFile := "Lib/_pydecimal.py"
     pyFns := ["Context._ignore_flags"]

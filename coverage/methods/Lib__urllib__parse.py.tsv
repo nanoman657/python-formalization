@@ -9,7 +9,7 @@ Lib/urllib/parse.py	163	171	_ResultMixinBytes.decode	decode(self, encoding='asci
 Lib/urllib/parse.py	179	180	_NetlocResultMixinBase.username	username(self)	modelled	textlibs-urllib-netloc-attrs,textlibs-urllib-netloc-twin	
 Lib/urllib/parse.py	183	184	_NetlocResultMixinBase.password	password(self)	modelled	textlibs-urllib-netloc-attrs,textlibs-urllib-netloc-twin	
 Lib/urllib/parse.py	187	195	_NetlocResultMixinBase.hostname	hostname(self)	modelled	textlibs-urllib-netloc-attrs,textlibs-urllib-netloc-twin	
-Lib/urllib/parse.py	198	207	_NetlocResultMixinBase.port	port(self)	todo		review: PortSpec only fixes host:digits netlocs without '@', '[' or ':' in the host and netlocs without ':'; for 'h:abc', 'h:' or a bracketed or userinfo netloc only 'errors are ValueError' applies, so a port returning None for a non-digit port (CPython raises 'Port could not be cast') passes.
+Lib/urllib/parse.py	198	207	_NetlocResultMixinBase.port	port(self)	modelled	bytecode-wp-w6a-Lib-urllib-parse-py--NetlocResultMixinBase-port	review: PortSpec only fixes host:digits netlocs without '@', '[' or ':' in the host and netlocs without ':'; for 'h:abc', 'h:' or a bracketed or userinfo netloc only 'errors are ValueError' applies, so a port returning None for a non-digit port (CPython raises 'Port could not be cast') passes.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/parse.py	216	227	_NetlocResultMixinStr._userinfo	_userinfo(self)	modelled	textlibs-urllib-netloc-attrs,textlibs-urllib-netloc-twin	
 Lib/urllib/parse.py	230	243	_NetlocResultMixinStr._hostinfo	_hostinfo(self)	modelled	textlibs-urllib-bracketed-host,textlibs-urllib-netloc-attrs,textlibs-urllib-netloc-twin	
 Lib/urllib/parse.py	250	261	_NetlocResultMixinBytes._userinfo	_userinfo(self)	modelled	textlibs-urllib-netloc-twin	
@@ -35,7 +35,7 @@ Lib/urllib/parse.py	593	625	_urlsplit	_urlsplit(url, scheme=None, allow_fragment
 Lib/urllib/parse.py	627	654	urlunparse	urlunparse(components, *, keep_empty=_UNSPECIFIED)	modelled	textlibs-urllib-parse-round-trip,textlibs-urllib-unsplit-spec	
 Lib/urllib/parse.py	656	681	urlunsplit	urlunsplit(components, *, keep_empty=_UNSPECIFIED)	modelled	textlibs-urllib-split-round-trip,textlibs-urllib-split-round-trip-all,textlibs-urllib-unsplit-spec	
 Lib/urllib/parse.py	683	695	_urlunsplit	_urlunsplit(scheme, netloc, url, query, fragment)	modelled	textlibs-urllib-split-round-trip,textlibs-urllib-split-round-trip-all,textlibs-urllib-unsplit-spec	
-Lib/urllib/parse.py	697	766	urljoin	urljoin(base, url, allow_fragments=True)	todo		
+Lib/urllib/parse.py	697	766	urljoin	urljoin(base, url, allow_fragments=True)	modelled	bytecode-wp-w17a-Lib-urllib-parse-py-urljoin	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/parse.py	769	786	urldefrag	urldefrag(url, *, missing_as_none=_MISSING_AS_NONE_DEFAULT)	modelled	textlibs-urllib-defrag-round-trip,textlibs-urllib-parse-bytes-twin,textlibs-urllib-split-spec	
 Lib/urllib/parse.py	791	793	unquote_to_bytes	unquote_to_bytes(string)	modelled	textlibs-urllib-quote-bytes-round-trip,textlibs-urllib-unquote-spec	
 Lib/urllib/parse.py	795	822	_unquote_impl	_unquote_impl(string: bytes | bytearray | str)	modelled	textlibs-urllib-quote-bytes-round-trip,textlibs-urllib-quote-round-trip,textlibs-urllib-unquote-spec	
@@ -43,7 +43,7 @@ Lib/urllib/parse.py	826	834	_generate_unquoted_parts	_generate_unquoted_parts(st
 Lib/urllib/parse.py	836	856	unquote	unquote(string, encoding='utf-8', errors='replace')	modelled	textlibs-urllib-quote-round-trip,textlibs-urllib-unquote-spec	
 Lib/urllib/parse.py	859	899	parse_qs	parse_qs(qs, keep_blank_values=False, strict_parsing=False, encoding='utf-8', errors='replace', max_num_fields=None, separator='&')	todo		
 Lib/urllib/parse.py	902	981	parse_qsl	parse_qsl(qs, keep_blank_values=False, strict_parsing=False, encoding='utf-8', errors='replace', max_num_fields=None, separator='&', *, _stacklevel=1)	todo		review: QslRoundTrip only uses keep_blank_values=True and defaults otherwise, so the separator check, strict_parsing errors, max_num_fields, blank dropping and None input are never exercised.
-Lib/urllib/parse.py	983	990	unquote_plus	unquote_plus(string, encoding='utf-8', errors='replace')	todo		review: Only QuotePlusRoundTrip names it, and it only unquotes quote_plus output (ASCII, valid escapes, decodable), so the errors argument, non-ASCII input and the bytes/None failures never run; a version ignoring errors passes.
+Lib/urllib/parse.py	983	990	unquote_plus	unquote_plus(string, encoding='utf-8', errors='replace')	modelled	bytecode-wp-w1b-Lib-urllib-parse-py-unquote-plus	review: Only QuotePlusRoundTrip names it, and it only unquotes quote_plus output (ASCII, valid escapes, decodable), so the errors argument, non-ASCII input and the bytes/None failures never run; a version ignoring errors passes.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/parse.py	1007	1009	_Quoter.__init__	__init__(self, safe)	modelled	textlibs-urllib-quote-from-bytes-paths,textlibs-urllib-quote-spec	
 Lib/urllib/parse.py	1011	1012	_Quoter.__repr__	__repr__(self)	todo		
 Lib/urllib/parse.py	1014	1018	_Quoter.__missing__	__missing__(self, b)	modelled	textlibs-urllib-quote-from-bytes-paths,textlibs-urllib-quote-spec	

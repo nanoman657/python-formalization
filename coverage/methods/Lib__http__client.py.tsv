@@ -1,71 +1,71 @@
 file	line	endline	name	signature	status	entry	note
 Lib/http/client.py	173	185	_encode	_encode(data, name='data')	todo		
-Lib/http/client.py	187	193	_strip_ipv6_iface	_strip_ipv6_iface(enc_name: bytes)	todo		
-Lib/http/client.py	201	222	HTTPMessage.getallmatchingheaders	getallmatchingheaders(self, name)	todo		
-Lib/http/client.py	224	242	_read_headers	_read_headers(fp, max_headers)	todo		changed-in-3.15:
-Lib/http/client.py	244	256	_parse_header_lines	_parse_header_lines(header_lines, _class=HTTPMessage)	todo		
-Lib/http/client.py	258	262	parse_headers	parse_headers(fp, _class=HTTPMessage, *, _max_headers=None)	todo		changed-in-3.15:
-Lib/http/client.py	274	303	HTTPResponse.__init__	__init__(self, sock, debuglevel=0, method=None, url=None)	todo		changed-in-3.15:
-Lib/http/client.py	305	336	HTTPResponse._read_status	_read_status(self)	todo		
-Lib/http/client.py	338	418	HTTPResponse.begin	begin(self, *, _max_headers=None)	todo		changed-in-3.15:
-Lib/http/client.py	420	447	HTTPResponse._check_close	_check_close(self)	todo		
+Lib/http/client.py	187	193	_strip_ipv6_iface	_strip_ipv6_iface(enc_name: bytes)	modelled	bytecode-wp-w17z-Lib-http-client-py--strip-ipv6-iface	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	201	222	HTTPMessage.getallmatchingheaders	getallmatchingheaders(self, name)	modelled	bytecode-wp-w17z-Lib-http-client-py-HTTPMessage-getallmatchingheaders	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	224	242	_read_headers	_read_headers(fp, max_headers)	modelled	bytecode-wp-w17z-Lib-http-client-py--read-headers	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	244	256	_parse_header_lines	_parse_header_lines(header_lines, _class=HTTPMessage)	modelled	bytecode-wp-w11c-Lib-http-client-py--parse-header-lines	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	258	262	parse_headers	parse_headers(fp, _class=HTTPMessage, *, _max_headers=None)	modelled	bytecode-wp-w18f-Lib-http-client-py-parse-headers	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	274	303	HTTPResponse.__init__	__init__(self, sock, debuglevel=0, method=None, url=None)	modelled	bytecode-wp-w11c-Lib-http-client-py-HTTPResponse---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	305	336	HTTPResponse._read_status	_read_status(self)	modelled	bytecode-wp-w11c-Lib-http-client-py-HTTPResponse--read-status	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	338	418	HTTPResponse.begin	begin(self, *, _max_headers=None)	modelled	bytecode-wp-w17z-Lib-http-client-py-HTTPResponse-begin	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	420	447	HTTPResponse._check_close	_check_close(self)	modelled	bytecode-wp-w11c-Lib-http-client-py-HTTPResponse--check-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	449	452	HTTPResponse._close_conn	_close_conn(self)	todo		
-Lib/http/client.py	454	459	HTTPResponse.close	close(self)	todo		
-Lib/http/client.py	466	469	HTTPResponse.flush	flush(self)	todo		
+Lib/http/client.py	454	459	HTTPResponse.close	close(self)	modelled	bytecode-wp-w17z-Lib-http-client-py-HTTPResponse-close	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	466	469	HTTPResponse.flush	flush(self)	modelled	bytecode-wp-w17z-Lib-http-client-py-HTTPResponse-flush	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	471	473	HTTPResponse.readable	readable(self)	todo		
-Lib/http/client.py	477	485	HTTPResponse.isclosed	isclosed(self)	todo		
-Lib/http/client.py	487	525	HTTPResponse.read	read(self, amt=None)	todo		candidates:pyio-bytesio-read-after-seek
-Lib/http/client.py	527	559	HTTPResponse.readinto	readinto(self, b)	todo		
-Lib/http/client.py	561	575	HTTPResponse._read_next_chunk_size	_read_next_chunk_size(self)	todo		
-Lib/http/client.py	577	600	HTTPResponse._read_and_discard_trailer	_read_and_discard_trailer(self)	todo		changed-in-3.15:
-Lib/http/client.py	602	624	HTTPResponse._get_chunk_left	_get_chunk_left(self)	todo		
-Lib/http/client.py	626	644	HTTPResponse._read_chunked	_read_chunked(self, amt=None)	todo		
-Lib/http/client.py	646	668	HTTPResponse._readinto_chunked	_readinto_chunked(self, b)	todo		
-Lib/http/client.py	670	695	HTTPResponse._safe_read	_safe_read(self, amt)	todo		
-Lib/http/client.py	697	703	HTTPResponse._safe_readinto	_safe_readinto(self, b)	todo		
-Lib/http/client.py	705	722	HTTPResponse.read1	read1(self, n=-1)	todo		
-Lib/http/client.py	724	731	HTTPResponse.peek	peek(self, n=-1)	todo		
-Lib/http/client.py	733	748	HTTPResponse.readline	readline(self, limit=-1)	todo		
-Lib/http/client.py	750	762	HTTPResponse._read1_chunked	_read1_chunked(self, n)	todo		
+Lib/http/client.py	477	485	HTTPResponse.isclosed	isclosed(self)	modelled	bytecode-wp-w11c-Lib-http-client-py-HTTPResponse-isclosed	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	487	525	HTTPResponse.read	read(self, amt=None)	modelled	bytecode-wp-w11c-Lib-http-client-py-HTTPResponse-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	527	559	HTTPResponse.readinto	readinto(self, b)	modelled	bytecode-wp-w11c-Lib-http-client-py-HTTPResponse-readinto	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	561	575	HTTPResponse._read_next_chunk_size	_read_next_chunk_size(self)	modelled	bytecode-wp-w11c-Lib-http-client-py-HTTPResponse--read-next-chunk-size	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	577	600	HTTPResponse._read_and_discard_trailer	_read_and_discard_trailer(self)	modelled	bytecode-wp-w11c-Lib-http-client-py-HTTPResponse--read-and-discard-trailer	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	602	624	HTTPResponse._get_chunk_left	_get_chunk_left(self)	modelled	bytecode-wp-w11c-Lib-http-client-py-HTTPResponse--get-chunk-left	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	626	644	HTTPResponse._read_chunked	_read_chunked(self, amt=None)	modelled	bytecode-wp-w11c-Lib-http-client-py-HTTPResponse--read-chunked	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	646	668	HTTPResponse._readinto_chunked	_readinto_chunked(self, b)	modelled	bytecode-wp-w11c-Lib-http-client-py-HTTPResponse--readinto-chunked	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	670	695	HTTPResponse._safe_read	_safe_read(self, amt)	modelled	bytecode-wp-w11c-Lib-http-client-py-HTTPResponse--safe-read	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	697	703	HTTPResponse._safe_readinto	_safe_readinto(self, b)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPResponse--safe-readinto	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	705	722	HTTPResponse.read1	read1(self, n=-1)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPResponse-read1	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	724	731	HTTPResponse.peek	peek(self, n=-1)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPResponse-peek	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	733	748	HTTPResponse.readline	readline(self, limit=-1)	modelled	bytecode-wp-w17z-Lib-http-client-py-HTTPResponse-readline	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	750	762	HTTPResponse._read1_chunked	_read1_chunked(self, n)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPResponse--read1-chunked	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	764	775	HTTPResponse._peek_chunked	_peek_chunked(self, n)	todo		
-Lib/http/client.py	777	778	HTTPResponse.fileno	fileno(self)	todo		
-Lib/http/client.py	780	798	HTTPResponse.getheader	getheader(self, name, default=None)	todo		
-Lib/http/client.py	800	804	HTTPResponse.getheaders	getheaders(self)	todo		
+Lib/http/client.py	777	778	HTTPResponse.fileno	fileno(self)	modelled	bytecode-wp-w18f-Lib-http-client-py-HTTPResponse-fileno	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	780	798	HTTPResponse.getheader	getheader(self, name, default=None)	modelled	bytecode-wp-w17z-Lib-http-client-py-HTTPResponse-getheader	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	800	804	HTTPResponse.getheaders	getheaders(self)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPResponse-getheaders	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	808	809	HTTPResponse.__iter__	__iter__(self)	todo		
 Lib/http/client.py	813	834	HTTPResponse.info	info(self)	excluded		trivial: returns self.headers (:834), one field with no branch.
 Lib/http/client.py	836	846	HTTPResponse.geturl	geturl(self)	excluded		trivial: returns self.url (:846), one field with no branch.
 Lib/http/client.py	848	853	HTTPResponse.getcode	getcode(self)	excluded		trivial: returns self.status (:853), one field with no branch.
-Lib/http/client.py	856	866	_create_https_context	_create_https_context(http_version)	todo		
-Lib/http/client.py	880	883	HTTPConnection._is_textIO	_is_textIO(stream)	todo		
-Lib/http/client.py	886	915	HTTPConnection._get_content_length	_get_content_length(body, method)	todo		
-Lib/http/client.py	917	939	HTTPConnection.__init__	__init__(self, host, port=None, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, source_address=None, blocksize=8192, *, max_response_headers=None)	todo		changed-in-3.15:
+Lib/http/client.py	856	866	_create_https_context	_create_https_context(http_version)	modelled	bytecode-wp-w11d-Lib-http-client-py--create-https-context	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	880	883	HTTPConnection._is_textIO	_is_textIO(stream)	modelled	bytecode-wp-w18f-Lib-http-client-py-HTTPConnection--is-textIO	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	886	915	HTTPConnection._get_content_length	_get_content_length(body, method)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPConnection--get-content-length	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	917	939	HTTPConnection.__init__	__init__(self, host, port=None, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, source_address=None, blocksize=8192, *, max_response_headers=None)	modelled	bytecode-wp-w17z-Lib-http-client-py-HTTPConnection---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	941	975	HTTPConnection.set_tunnel	set_tunnel(self, host, port=None, headers=None)	todo		
-Lib/http/client.py	977	995	HTTPConnection._get_hostport	_get_hostport(self, host, port)	todo		
-Lib/http/client.py	997	998	HTTPConnection.set_debuglevel	set_debuglevel(self, level)	todo		
+Lib/http/client.py	977	995	HTTPConnection._get_hostport	_get_hostport(self, host, port)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPConnection--get-hostport	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	997	998	HTTPConnection.set_debuglevel	set_debuglevel(self, level)	modelled	bytecode-wp-w18f-Lib-http-client-py-HTTPConnection-set-debuglevel	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	1000	1003	HTTPConnection._wrap_ipv6	_wrap_ipv6(self, ip)	todo		
 Lib/http/client.py	1005	1044	HTTPConnection._tunnel	_tunnel(self)	todo		changed-in-3.15:
-Lib/http/client.py	1046	1058	HTTPConnection.get_proxy_response_headers	get_proxy_response_headers(self)	todo		
-Lib/http/client.py	1060	1073	HTTPConnection.connect	connect(self)	todo		
-Lib/http/client.py	1075	1087	HTTPConnection.close	close(self)	todo		
-Lib/http/client.py	1089	1124	HTTPConnection.send	send(self, data)	todo		
-Lib/http/client.py	1126	1131	HTTPConnection._output	_output(self, s)	todo		
+Lib/http/client.py	1046	1058	HTTPConnection.get_proxy_response_headers	get_proxy_response_headers(self)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPConnection-get-proxy-response-headers	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	1060	1073	HTTPConnection.connect	connect(self)	modelled	bytecode-wp-w17z-Lib-http-client-py-HTTPConnection-connect	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	1075	1087	HTTPConnection.close	close(self)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPConnection-close	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	1089	1124	HTTPConnection.send	send(self, data)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPConnection-send	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	1126	1131	HTTPConnection._output	_output(self, s)	modelled	bytecode-wp-w18f-Lib-http-client-py-HTTPConnection--output	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	1133	1142	HTTPConnection._read_readable	_read_readable(self, readable)	todo		
-Lib/http/client.py	1144	1196	HTTPConnection._send_output	_send_output(self, message_body=None, encode_chunked=False)	todo		
-Lib/http/client.py	1198	1323	HTTPConnection.putrequest	putrequest(self, method, url, skip_host=False, skip_accept_encoding=False)	todo		
-Lib/http/client.py	1325	1327	HTTPConnection._encode_request	_encode_request(self, request)	todo		
-Lib/http/client.py	1329	1336	HTTPConnection._validate_method	_validate_method(self, method)	todo		
-Lib/http/client.py	1338	1344	HTTPConnection._validate_path	_validate_path(self, url)	todo		
-Lib/http/client.py	1346	1352	HTTPConnection._validate_host	_validate_host(self, host)	todo		
-Lib/http/client.py	1354	1380	HTTPConnection.putheader	putheader(self, header, *values)	todo		
-Lib/http/client.py	1382	1393	HTTPConnection.endheaders	endheaders(self, message_body=None, *, encode_chunked=False)	todo		
+Lib/http/client.py	1144	1196	HTTPConnection._send_output	_send_output(self, message_body=None, encode_chunked=False)	modelled	bytecode-wp-w17z-Lib-http-client-py-HTTPConnection--send-output	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	1198	1323	HTTPConnection.putrequest	putrequest(self, method, url, skip_host=False, skip_accept_encoding=False)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPConnection-putrequest	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	1325	1327	HTTPConnection._encode_request	_encode_request(self, request)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPConnection--encode-request	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	1329	1336	HTTPConnection._validate_method	_validate_method(self, method)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPConnection--validate-method	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	1338	1344	HTTPConnection._validate_path	_validate_path(self, url)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPConnection--validate-path	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	1346	1352	HTTPConnection._validate_host	_validate_host(self, host)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPConnection--validate-host	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	1354	1380	HTTPConnection.putheader	putheader(self, header, *values)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPConnection-putheader	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	1382	1393	HTTPConnection.endheaders	endheaders(self, message_body=None, *, encode_chunked=False)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPConnection-endheaders	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	1395	1398	HTTPConnection.request	request(self, method, url, body=None, headers={}, *, encode_chunked=False)	todo		
 Lib/http/client.py	1400	1444	HTTPConnection._send_request	_send_request(self, method, url, body, headers, encode_chunked)	todo		
-Lib/http/client.py	1446	1509	HTTPConnection.getresponse	getresponse(self)	todo		changed-in-3.15:
+Lib/http/client.py	1446	1509	HTTPConnection.getresponse	getresponse(self)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPConnection-getresponse	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	1521	1531	HTTPSConnection.__init__	__init__(self, host, port=None, *, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, source_address=None, context=None, blocksize=8192, max_response_headers=None)	todo		changed-in-3.15:
 Lib/http/client.py	1533	1544	HTTPSConnection.connect	connect(self)	todo		
-Lib/http/client.py	1560	1562	UnknownProtocol.__init__	__init__(self, version)	todo		
-Lib/http/client.py	1571	1574	IncompleteRead.__init__	__init__(self, partial, expected=None)	todo		
-Lib/http/client.py	1575	1581	IncompleteRead.__repr__	__repr__(self)	todo		
-Lib/http/client.py	1597	1601	BadStatusLine.__init__	__init__(self, line)	todo		
-Lib/http/client.py	1604	1606	LineTooLong.__init__	__init__(self, line_type)	todo		
+Lib/http/client.py	1560	1562	UnknownProtocol.__init__	__init__(self, version)	modelled	bytecode-wp-w18f-Lib-http-client-py-UnknownProtocol---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	1571	1574	IncompleteRead.__init__	__init__(self, partial, expected=None)	modelled	bytecode-wp-w18f-Lib-http-client-py-IncompleteRead---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	1575	1581	IncompleteRead.__repr__	__repr__(self)	modelled	bytecode-wp-w11d-Lib-http-client-py-IncompleteRead---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	1597	1601	BadStatusLine.__init__	__init__(self, line)	modelled	bytecode-wp-w11d-Lib-http-client-py-BadStatusLine---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/client.py	1604	1606	LineTooLong.__init__	__init__(self, line_type)	modelled	bytecode-wp-w11d-Lib-http-client-py-LineTooLong---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	1609	1611	RemoteDisconnected.__init__	__init__(self, *pos, **kw)	todo		

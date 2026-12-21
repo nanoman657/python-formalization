@@ -2,20 +2,20 @@ file	line	endline	name	signature	status	entry	note
 Lib/multiprocessing/heap.py	38	51	Arena.__init__	__init__(self, size)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/heap.py; never defined on the Linux build this project models
 Lib/multiprocessing/heap.py	53	55	Arena.__getstate__	__getstate__(self)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/heap.py; never defined on the Linux build this project models
 Lib/multiprocessing/heap.py	57	60	Arena.__setstate__	__setstate__(self, state)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/heap.py; never defined on the Linux build this project models
-Lib/multiprocessing/heap.py	77	89	Arena.__init__	__init__(self, size, fd=-1)	todo		
-Lib/multiprocessing/heap.py	91	98	Arena._choose_dir	_choose_dir(self, size)	todo		
-Lib/multiprocessing/heap.py	100	104	reduce_arena	reduce_arena(a)	todo		
+Lib/multiprocessing/heap.py	77	89	Arena.__init__	__init__(self, size, fd=-1)	modelled	bytecode-wp-w17ad-Lib-multiprocessing-heap-py-Arena---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/heap.py	91	98	Arena._choose_dir	_choose_dir(self, size)	modelled	bytecode-wp-w17ad-Lib-multiprocessing-heap-py-Arena--choose-dir	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/heap.py	100	104	reduce_arena	reduce_arena(a)	modelled	bytecode-wp-w11o-Lib-multiprocessing-heap-py-reduce-arena	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/heap.py	106	107	rebuild_arena	rebuild_arena(size, dupfd)	todo		
-Lib/multiprocessing/heap.py	123	150	Heap.__init__	__init__(self, size=mmap.PAGESIZE)	todo		
-Lib/multiprocessing/heap.py	153	156	Heap._roundup	_roundup(n, alignment)	todo		
-Lib/multiprocessing/heap.py	158	168	Heap._new_arena	_new_arena(self, size)	todo		
-Lib/multiprocessing/heap.py	170	186	Heap._discard_arena	_discard_arena(self, arena)	todo		
-Lib/multiprocessing/heap.py	188	203	Heap._malloc	_malloc(self, size)	todo		
+Lib/multiprocessing/heap.py	123	150	Heap.__init__	__init__(self, size=mmap.PAGESIZE)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-heap-py-Heap---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/heap.py	153	156	Heap._roundup	_roundup(n, alignment)	modelled	bytecode-wp-w11o-Lib-multiprocessing-heap-py-Heap--roundup	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/heap.py	158	168	Heap._new_arena	_new_arena(self, size)	modelled	bytecode-wp-w11o-Lib-multiprocessing-heap-py-Heap--new-arena	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/heap.py	170	186	Heap._discard_arena	_discard_arena(self, arena)	modelled	bytecode-wp-w11o-Lib-multiprocessing-heap-py-Heap--discard-arena	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/heap.py	188	203	Heap._malloc	_malloc(self, size)	modelled	bytecode-wp-w11o-Lib-multiprocessing-heap-py-Heap--malloc	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/heap.py	205	233	Heap._add_free_block	_add_free_block(self, block)	todo		
 Lib/multiprocessing/heap.py	235	248	Heap._absorb	_absorb(self, block)	todo		
 Lib/multiprocessing/heap.py	250	256	Heap._remove_allocated_block	_remove_allocated_block(self, block)	todo		
-Lib/multiprocessing/heap.py	258	266	Heap._free_pending_blocks	_free_pending_blocks(self)	todo		
-Lib/multiprocessing/heap.py	268	294	Heap.free	free(self, block)	todo		
-Lib/multiprocessing/heap.py	296	316	Heap.malloc	malloc(self, size)	todo		
-Lib/multiprocessing/heap.py	326	329	BufferWrapper.__init__	__init__(self, size)	todo		changed-in-3.15:
+Lib/multiprocessing/heap.py	258	266	Heap._free_pending_blocks	_free_pending_blocks(self)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-heap-py-Heap--free-pending-blocks	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/heap.py	268	294	Heap.free	free(self, block)	modelled	bytecode-wp-w11o-Lib-multiprocessing-heap-py-Heap-free	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/heap.py	296	316	Heap.malloc	malloc(self, size)	modelled	bytecode-wp-w11o-Lib-multiprocessing-heap-py-Heap-malloc	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/heap.py	326	329	BufferWrapper.__init__	__init__(self, size)	modelled	bytecode-wp-w18i-Lib-multiprocessing-heap-py-BufferWrapper---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/heap.py	331	333	BufferWrapper.create_memoryview	create_memoryview(self)	todo		

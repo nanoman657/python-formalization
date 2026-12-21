@@ -1,18 +1,18 @@
 file	line	endline	name	signature	status	entry	note
-Lib/pprint.py	46	54	pprint	pprint(object, stream=None, indent=1, width=80, depth=None, *, compact=False, expand=False, sort_dicts=True, underscore_numbers=False)	todo		changed-in-3.15:
-Lib/pprint.py	57	63	pformat	pformat(object, indent=1, width=80, depth=None, *, compact=False, expand=False, sort_dicts=True, underscore_numbers=False)	todo		changed-in-3.15:
+Lib/pprint.py	46	54	pprint	pprint(object, stream=None, indent=1, width=80, depth=None, *, compact=False, expand=False, sort_dicts=True, underscore_numbers=False)	modelled	bytecode-wp-w7b-Lib-pprint-py-pprint	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pprint.py	57	63	pformat	pformat(object, indent=1, width=80, depth=None, *, compact=False, expand=False, sort_dicts=True, underscore_numbers=False)	modelled	bytecode-wp-w7b-Lib-pprint-py-pformat	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pprint.py	66	68	pp	pp(object, *args, sort_dicts=False, **kwargs)	todo		
-Lib/pprint.py	71	73	saferepr	saferepr(object)	todo		
-Lib/pprint.py	76	78	isreadable	isreadable(object)	todo		
-Lib/pprint.py	81	83	isrecursive	isrecursive(object)	todo		
+Lib/pprint.py	71	73	saferepr	saferepr(object)	modelled	bytecode-wp-w17e-Lib-pprint-py-saferepr	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pprint.py	76	78	isreadable	isreadable(object)	modelled	bytecode-wp-w17e-Lib-pprint-py-isreadable	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pprint.py	81	83	isrecursive	isrecursive(object)	modelled	bytecode-wp-w17e-Lib-pprint-py-isrecursive	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pprint.py	98	99	_safe_key.__init__	__init__(self, obj)	todo		
-Lib/pprint.py	101	106	_safe_key.__lt__	__lt__(self, other)	todo		
-Lib/pprint.py	109	111	_safe_tuple	_safe_tuple(t)	todo		
-Lib/pprint.py	115	170	PrettyPrinter.__init__	__init__(self, indent=1, width=80, depth=None, stream=None, *, compact=False, expand=False, sort_dicts=True, underscore_numbers=False)	todo		changed-in-3.15:
-Lib/pprint.py	172	175	PrettyPrinter.pprint	pprint(self, object)	todo		
-Lib/pprint.py	177	180	PrettyPrinter.pformat	pformat(self, object)	todo		
-Lib/pprint.py	182	183	PrettyPrinter.isrecursive	isrecursive(self, object)	todo		
-Lib/pprint.py	185	187	PrettyPrinter.isreadable	isreadable(self, object)	todo		
+Lib/pprint.py	101	106	_safe_key.__lt__	__lt__(self, other)	modelled	bytecode-wp-w17e-Lib-pprint-py--safe-key---lt--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pprint.py	109	111	_safe_tuple	_safe_tuple(t)	modelled	bytecode-wp-w7c-Lib-pprint-py--safe-tuple	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pprint.py	115	170	PrettyPrinter.__init__	__init__(self, indent=1, width=80, depth=None, stream=None, *, compact=False, expand=False, sort_dicts=True, underscore_numbers=False)	modelled	bytecode-wp-w7c-Lib-pprint-py-PrettyPrinter---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pprint.py	172	175	PrettyPrinter.pprint	pprint(self, object)	modelled	bytecode-wp-w17e-Lib-pprint-py-PrettyPrinter-pprint	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pprint.py	177	180	PrettyPrinter.pformat	pformat(self, object)	modelled	bytecode-wp-w17e-Lib-pprint-py-PrettyPrinter-pformat	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pprint.py	182	183	PrettyPrinter.isrecursive	isrecursive(self, object)	modelled	bytecode-wp-w17e-Lib-pprint-py-PrettyPrinter-isrecursive	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pprint.py	185	187	PrettyPrinter.isreadable	isreadable(self, object)	modelled	bytecode-wp-w17e-Lib-pprint-py-PrettyPrinter-isreadable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pprint.py	189	223	PrettyPrinter._format	_format(self, object, stream, indent, allowance, context, level)	todo		changed-in-3.15:
 Lib/pprint.py	225	228	PrettyPrinter._format_block_start	_format_block_start(self, start_str, indent)	todo		changed-in-3.15: new function
 Lib/pprint.py	230	233	PrettyPrinter._format_block_end	_format_block_end(self, end_str, indent)	todo		changed-in-3.15: new function
@@ -24,7 +24,7 @@ Lib/pprint.py	279	291	PrettyPrinter._pprint_dict	_pprint_dict(self, object, stre
 Lib/pprint.py	295	317	PrettyPrinter._pprint_frozendict	_pprint_frozendict(self, object, stream, indent, allowance, context, level)	todo		changed-in-3.15: new function
 Lib/pprint.py	321	336	PrettyPrinter._pprint_ordered_dict	_pprint_ordered_dict(self, object, stream, indent, allowance, context, level)	todo		changed-in-3.15:
 Lib/pprint.py	340	360	PrettyPrinter._pprint_dict_view	_pprint_dict_view(self, object, stream, indent, allowance, context, level)	todo		changed-in-3.15: new function
-Lib/pprint.py	362	368	PrettyPrinter._pprint_mapping_abc_view	_pprint_mapping_abc_view(self, object, stream, indent, allowance, context, level)	todo		changed-in-3.15: new function
+Lib/pprint.py	362	368	PrettyPrinter._pprint_mapping_abc_view	_pprint_mapping_abc_view(self, object, stream, indent, allowance, context, level)	modelled	bytecode-wp-w7c-Lib-pprint-py-PrettyPrinter--pprint-mapping-abc-view	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pprint.py	385	389	PrettyPrinter._pprint_list	_pprint_list(self, object, stream, indent, allowance, context, level)	todo		changed-in-3.15:
 Lib/pprint.py	393	401	PrettyPrinter._pprint_tuple	_pprint_tuple(self, object, stream, indent, allowance, context, level)	todo		changed-in-3.15:
 Lib/pprint.py	405	421	PrettyPrinter._pprint_set	_pprint_set(self, object, stream, indent, allowance, context, level)	todo		changed-in-3.15:

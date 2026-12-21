@@ -1,49 +1,49 @@
 file	line	endline	name	signature	status	entry	note
-Lib/xml/sax/saxutils.py	12	16	__dict_replace	__dict_replace(s, d)	todo		
-Lib/xml/sax/saxutils.py	18	32	escape	escape(data, entities={})	todo		
-Lib/xml/sax/saxutils.py	34	46	unescape	unescape(data, entities={})	todo		
+Lib/xml/sax/saxutils.py	12	16	__dict_replace	__dict_replace(s, d)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py---dict-replace	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	18	32	escape	escape(data, entities={})	modelled	bytecode-wp-w14n-Lib-xml-sax-saxutils-py-escape	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	34	46	unescape	unescape(data, entities={})	modelled	bytecode-wp-w14n-Lib-xml-sax-saxutils-py-unescape	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/saxutils.py	48	68	quoteattr	quoteattr(data, entities={})	todo		
 Lib/xml/sax/saxutils.py	71	110	_gettextwriter	_gettextwriter(out, encoding)	todo		
-Lib/xml/sax/saxutils.py	115	125	XMLGenerator.__init__	__init__(self, out=None, encoding='iso-8859-1', short_empty_elements=False)	todo		
-Lib/xml/sax/saxutils.py	127	142	XMLGenerator._qname	_qname(self, name)	todo		
-Lib/xml/sax/saxutils.py	144	147	XMLGenerator._finish_pending_start_element	_finish_pending_start_element(self, endElement=False)	todo		
-Lib/xml/sax/saxutils.py	151	153	XMLGenerator.startDocument	startDocument(self)	todo		
-Lib/xml/sax/saxutils.py	155	156	XMLGenerator.endDocument	endDocument(self)	todo		
-Lib/xml/sax/saxutils.py	158	161	XMLGenerator.startPrefixMapping	startPrefixMapping(self, prefix, uri)	todo		
-Lib/xml/sax/saxutils.py	163	165	XMLGenerator.endPrefixMapping	endPrefixMapping(self, prefix)	todo		
-Lib/xml/sax/saxutils.py	167	175	XMLGenerator.startElement	startElement(self, name, attrs)	todo		
-Lib/xml/sax/saxutils.py	177	182	XMLGenerator.endElement	endElement(self, name)	todo		
+Lib/xml/sax/saxutils.py	115	125	XMLGenerator.__init__	__init__(self, out=None, encoding='iso-8859-1', short_empty_elements=False)	modelled	bytecode-wp-w17ba-Lib-xml-sax-saxutils-py-XMLGenerator---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	127	142	XMLGenerator._qname	_qname(self, name)	modelled	bytecode-wp-w14n-Lib-xml-sax-saxutils-py-XMLGenerator--qname	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	144	147	XMLGenerator._finish_pending_start_element	_finish_pending_start_element(self, endElement=False)	modelled	bytecode-wp-w14n-Lib-xml-sax-saxutils-py-XMLGenerator--finish-pending-start-element	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	151	153	XMLGenerator.startDocument	startDocument(self)	modelled	bytecode-wp-w14n-Lib-xml-sax-saxutils-py-XMLGenerator-startDocument	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	155	156	XMLGenerator.endDocument	endDocument(self)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLGenerator-endDocument	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	158	161	XMLGenerator.startPrefixMapping	startPrefixMapping(self, prefix, uri)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLGenerator-startPrefixMapping	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	163	165	XMLGenerator.endPrefixMapping	endPrefixMapping(self, prefix)	modelled	bytecode-wp-w17ba-Lib-xml-sax-saxutils-py-XMLGenerator-endPrefixMapping	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	167	175	XMLGenerator.startElement	startElement(self, name, attrs)	modelled	bytecode-wp-w17ba-Lib-xml-sax-saxutils-py-XMLGenerator-startElement	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	177	182	XMLGenerator.endElement	endElement(self, name)	modelled	bytecode-wp-w14n-Lib-xml-sax-saxutils-py-XMLGenerator-endElement	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/saxutils.py	184	200	XMLGenerator.startElementNS	startElementNS(self, name, qname, attrs)	todo		changed-in-3.15:
-Lib/xml/sax/saxutils.py	202	207	XMLGenerator.endElementNS	endElementNS(self, name, qname)	todo		
-Lib/xml/sax/saxutils.py	209	214	XMLGenerator.characters	characters(self, content)	todo		
-Lib/xml/sax/saxutils.py	216	221	XMLGenerator.ignorableWhitespace	ignorableWhitespace(self, content)	todo		
-Lib/xml/sax/saxutils.py	223	225	XMLGenerator.processingInstruction	processingInstruction(self, target, data)	todo		
-Lib/xml/sax/saxutils.py	236	238	XMLFilterBase.__init__	__init__(self, parent=None)	todo		
-Lib/xml/sax/saxutils.py	242	243	XMLFilterBase.error	error(self, exception)	todo		
-Lib/xml/sax/saxutils.py	245	246	XMLFilterBase.fatalError	fatalError(self, exception)	todo		
-Lib/xml/sax/saxutils.py	248	249	XMLFilterBase.warning	warning(self, exception)	todo		
-Lib/xml/sax/saxutils.py	253	254	XMLFilterBase.setDocumentLocator	setDocumentLocator(self, locator)	todo		
-Lib/xml/sax/saxutils.py	256	257	XMLFilterBase.startDocument	startDocument(self)	todo		
-Lib/xml/sax/saxutils.py	259	260	XMLFilterBase.endDocument	endDocument(self)	todo		
-Lib/xml/sax/saxutils.py	262	263	XMLFilterBase.startPrefixMapping	startPrefixMapping(self, prefix, uri)	todo		
-Lib/xml/sax/saxutils.py	265	266	XMLFilterBase.endPrefixMapping	endPrefixMapping(self, prefix)	todo		
-Lib/xml/sax/saxutils.py	268	269	XMLFilterBase.startElement	startElement(self, name, attrs)	todo		
-Lib/xml/sax/saxutils.py	271	272	XMLFilterBase.endElement	endElement(self, name)	todo		
-Lib/xml/sax/saxutils.py	274	275	XMLFilterBase.startElementNS	startElementNS(self, name, qname, attrs)	todo		
-Lib/xml/sax/saxutils.py	277	278	XMLFilterBase.endElementNS	endElementNS(self, name, qname)	todo		
-Lib/xml/sax/saxutils.py	280	281	XMLFilterBase.characters	characters(self, content)	todo		
-Lib/xml/sax/saxutils.py	283	284	XMLFilterBase.ignorableWhitespace	ignorableWhitespace(self, chars)	todo		
-Lib/xml/sax/saxutils.py	286	287	XMLFilterBase.processingInstruction	processingInstruction(self, target, data)	todo		
-Lib/xml/sax/saxutils.py	289	290	XMLFilterBase.skippedEntity	skippedEntity(self, name)	todo		
-Lib/xml/sax/saxutils.py	294	295	XMLFilterBase.notationDecl	notationDecl(self, name, publicId, systemId)	todo		
-Lib/xml/sax/saxutils.py	297	298	XMLFilterBase.unparsedEntityDecl	unparsedEntityDecl(self, name, publicId, systemId, ndata)	todo		
-Lib/xml/sax/saxutils.py	302	303	XMLFilterBase.resolveEntity	resolveEntity(self, publicId, systemId)	todo		
-Lib/xml/sax/saxutils.py	307	312	XMLFilterBase.parse	parse(self, source)	todo		
-Lib/xml/sax/saxutils.py	314	315	XMLFilterBase.setLocale	setLocale(self, locale)	todo		
-Lib/xml/sax/saxutils.py	317	318	XMLFilterBase.getFeature	getFeature(self, name)	todo		
-Lib/xml/sax/saxutils.py	320	321	XMLFilterBase.setFeature	setFeature(self, name, state)	todo		
-Lib/xml/sax/saxutils.py	323	324	XMLFilterBase.getProperty	getProperty(self, name)	todo		
-Lib/xml/sax/saxutils.py	326	327	XMLFilterBase.setProperty	setProperty(self, name, value)	todo		
+Lib/xml/sax/saxutils.py	202	207	XMLGenerator.endElementNS	endElementNS(self, name, qname)	modelled	bytecode-wp-w14n-Lib-xml-sax-saxutils-py-XMLGenerator-endElementNS	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	209	214	XMLGenerator.characters	characters(self, content)	modelled	bytecode-wp-w14n-Lib-xml-sax-saxutils-py-XMLGenerator-characters	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	216	221	XMLGenerator.ignorableWhitespace	ignorableWhitespace(self, content)	modelled	bytecode-wp-w14n-Lib-xml-sax-saxutils-py-XMLGenerator-ignorableWhitespace	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	223	225	XMLGenerator.processingInstruction	processingInstruction(self, target, data)	modelled	bytecode-wp-w14n-Lib-xml-sax-saxutils-py-XMLGenerator-processingInstruction	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	236	238	XMLFilterBase.__init__	__init__(self, parent=None)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLFilterBase---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	242	243	XMLFilterBase.error	error(self, exception)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLFilterBase-error	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	245	246	XMLFilterBase.fatalError	fatalError(self, exception)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLFilterBase-fatalError	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	248	249	XMLFilterBase.warning	warning(self, exception)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLFilterBase-warning	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	253	254	XMLFilterBase.setDocumentLocator	setDocumentLocator(self, locator)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLFilterBase-setDocumentLocator	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	256	257	XMLFilterBase.startDocument	startDocument(self)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLFilterBase-startDocument	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	259	260	XMLFilterBase.endDocument	endDocument(self)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLFilterBase-endDocument	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	262	263	XMLFilterBase.startPrefixMapping	startPrefixMapping(self, prefix, uri)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLFilterBase-startPrefixMapping	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	265	266	XMLFilterBase.endPrefixMapping	endPrefixMapping(self, prefix)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLFilterBase-endPrefixMapping	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	268	269	XMLFilterBase.startElement	startElement(self, name, attrs)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLFilterBase-startElement	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	271	272	XMLFilterBase.endElement	endElement(self, name)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLFilterBase-endElement	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	274	275	XMLFilterBase.startElementNS	startElementNS(self, name, qname, attrs)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLFilterBase-startElementNS	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	277	278	XMLFilterBase.endElementNS	endElementNS(self, name, qname)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLFilterBase-endElementNS	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	280	281	XMLFilterBase.characters	characters(self, content)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLFilterBase-characters	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	283	284	XMLFilterBase.ignorableWhitespace	ignorableWhitespace(self, chars)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLFilterBase-ignorableWhitespace	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	286	287	XMLFilterBase.processingInstruction	processingInstruction(self, target, data)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLFilterBase-processingInstruction	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	289	290	XMLFilterBase.skippedEntity	skippedEntity(self, name)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLFilterBase-skippedEntity	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	294	295	XMLFilterBase.notationDecl	notationDecl(self, name, publicId, systemId)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py-XMLFilterBase-notationDecl	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	297	298	XMLFilterBase.unparsedEntityDecl	unparsedEntityDecl(self, name, publicId, systemId, ndata)	modelled	bytecode-wp-w18ab-Lib-xml-sax-saxutils-py-XMLFilterBase-unparsedEntityDecl	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	302	303	XMLFilterBase.resolveEntity	resolveEntity(self, publicId, systemId)	modelled	bytecode-wp-w18ab-Lib-xml-sax-saxutils-py-XMLFilterBase-resolveEntity	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	307	312	XMLFilterBase.parse	parse(self, source)	modelled	bytecode-wp-w18ab-Lib-xml-sax-saxutils-py-XMLFilterBase-parse	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	314	315	XMLFilterBase.setLocale	setLocale(self, locale)	modelled	bytecode-wp-w18ab-Lib-xml-sax-saxutils-py-XMLFilterBase-setLocale	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	317	318	XMLFilterBase.getFeature	getFeature(self, name)	modelled	bytecode-wp-w18ab-Lib-xml-sax-saxutils-py-XMLFilterBase-getFeature	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	320	321	XMLFilterBase.setFeature	setFeature(self, name, state)	modelled	bytecode-wp-w18ab-Lib-xml-sax-saxutils-py-XMLFilterBase-setFeature	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	323	324	XMLFilterBase.getProperty	getProperty(self, name)	modelled	bytecode-wp-w18ab-Lib-xml-sax-saxutils-py-XMLFilterBase-getProperty	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/saxutils.py	326	327	XMLFilterBase.setProperty	setProperty(self, name, value)	modelled	bytecode-wp-w18ab-Lib-xml-sax-saxutils-py-XMLFilterBase-setProperty	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/saxutils.py	331	332	XMLFilterBase.getParent	getParent(self)	excluded		trivial: returns self._parent (:332), one field with no branch.
-Lib/xml/sax/saxutils.py	334	335	XMLFilterBase.setParent	setParent(self, parent)	todo		
+Lib/xml/sax/saxutils.py	334	335	XMLFilterBase.setParent	setParent(self, parent)	modelled	bytecode-wp-w18ab-Lib-xml-sax-saxutils-py-XMLFilterBase-setParent	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/saxutils.py	339	370	prepare_input_source	prepare_input_source(source, base='')	todo		

@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/profiling/tracing/_utils.py	7	8	_Utils.__init__	__init__(self, profiler)	todo		changed-in-3.15: new function
-Lib/profiling/tracing/_utils.py	10	17	_Utils.run	run(self, statement, filename, sort)	todo		changed-in-3.15: new function
-Lib/profiling/tracing/_utils.py	19	26	_Utils.runctx	runctx(self, statement, globals, locals, filename, sort)	todo		changed-in-3.15: new function
-Lib/profiling/tracing/_utils.py	28	32	_Utils._show	_show(self, prof, filename, sort)	todo		changed-in-3.15: new function
+Lib/profiling/tracing/_utils.py	7	8	_Utils.__init__	__init__(self, profiler)	modelled	bytecode-wp-w18n-Lib-profiling-tracing--utils-py--Utils---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/profiling/tracing/_utils.py	10	17	_Utils.run	run(self, statement, filename, sort)	modelled	bytecode-wp-w18n-Lib-profiling-tracing--utils-py--Utils-run	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/profiling/tracing/_utils.py	19	26	_Utils.runctx	runctx(self, statement, globals, locals, filename, sort)	modelled	bytecode-wp-w18n-Lib-profiling-tracing--utils-py--Utils-runctx	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/profiling/tracing/_utils.py	28	32	_Utils._show	_show(self, prof, filename, sort)	modelled	bytecode-wp-w12p-Lib-profiling-tracing--utils-py--Utils--show	bytecode-wp (CPython 3.15.2, E37 external spec)

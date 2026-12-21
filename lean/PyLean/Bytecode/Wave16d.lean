@@ -66,7 +66,6 @@ theorem w16d_Lib_idlelib_undo_py_UndoDelegator_get_saved_wp : w16d_Lib_idlelib_u
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16d_Lib_idlelib_undo_py_UndoDelegator_check_saved_code : Code :=
 {
   name := "check_saved"
@@ -102,7 +101,6 @@ theorem w16d_Lib_idlelib_undo_py_UndoDelegator_check_saved_wp : w16d_Lib_idlelib
   unfold w16d_Lib_idlelib_undo_py_UndoDelegator_check_saved_spec
   intros
   bytecode_wp
-
 
 def w16d_Lib_idlelib_undo_py_UndoDelegator_undo_block_start_code : Code :=
 {
@@ -140,7 +138,6 @@ theorem w16d_Lib_idlelib_undo_py_UndoDelegator_undo_block_start_wp : w16d_Lib_id
   intros
   bytecode_wp
 
-
 def w16d_Lib_idlelib_undo_py_UndoDelegator_undo_block_stop_code : Code :=
 {
   name := "undo_block_stop"
@@ -176,7 +173,6 @@ theorem w16d_Lib_idlelib_undo_py_UndoDelegator_undo_block_stop_wp : w16d_Lib_idl
   unfold w16d_Lib_idlelib_undo_py_UndoDelegator_undo_block_stop_spec
   intros
   bytecode_wp
-
 
 def w16d_Lib_idlelib_undo_py_UndoDelegator_addcmd_code : Code :=
 {
@@ -214,7 +210,6 @@ theorem w16d_Lib_idlelib_undo_py_UndoDelegator_addcmd_wp : w16d_Lib_idlelib_undo
   intros
   bytecode_wp
 
-
 def w16d_Lib_idlelib_undo_py_UndoDelegator_undo_event_code : Code :=
 {
   name := "undo_event"
@@ -251,7 +246,6 @@ theorem w16d_Lib_idlelib_undo_py_UndoDelegator_undo_event_wp : w16d_Lib_idlelib_
   intros
   bytecode_wp
 
-
 def w16d_Lib_idlelib_undo_py_UndoDelegator_redo_event_code : Code :=
 {
   name := "redo_event"
@@ -287,7 +281,6 @@ theorem w16d_Lib_idlelib_undo_py_UndoDelegator_redo_event_wp : w16d_Lib_idlelib_
   unfold w16d_Lib_idlelib_undo_py_UndoDelegator_redo_event_spec
   intros
   bytecode_wp
-
 
 def w16d_Lib_idlelib_undo_py_InsertCommand_do_code : Code :=
 {
@@ -450,7 +443,6 @@ theorem w16d_Lib_idlelib_undo_py_InsertCommand_do_wp : w16d_Lib_idlelib_undo_py_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16d_Lib_idlelib_undo_py_InsertCommand_redo_code : Code :=
 {
   name := "redo"
@@ -523,7 +515,6 @@ theorem w16d_Lib_idlelib_undo_py_InsertCommand_redo_wp : w16d_Lib_idlelib_undo_p
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16d_Lib_idlelib_undo_py_InsertCommand_undo_code : Code :=
 {
   name := "undo"
@@ -595,7 +586,6 @@ theorem w16d_Lib_idlelib_undo_py_InsertCommand_undo_wp : w16d_Lib_idlelib_undo_p
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16d_Lib_idlelib_undo_py_InsertCommand_merge_code : Code :=
 {
   name := "merge"
@@ -646,7 +636,6 @@ theorem w16d_Lib_idlelib_undo_py_InsertCommand_merge_wp : w16d_Lib_idlelib_undo_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16d_Lib_idlelib_undo_py_InsertCommand_classify_code : Code :=
 {
   name := "classify"
@@ -696,7 +685,6 @@ theorem w16d_Lib_idlelib_undo_py_InsertCommand_classify_wp : w16d_Lib_idlelib_un
   unfold w16d_Lib_idlelib_undo_py_InsertCommand_classify_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16d_Lib_idlelib_undo_py_DeleteCommand_do_code : Code :=
 {
@@ -995,7 +983,6 @@ theorem w16d_Lib_idlelib_undo_py_DeleteCommand_do_wp : w16d_Lib_idlelib_undo_py_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16d_Lib_idlelib_undo_py_DeleteCommand_redo_code : Code :=
 {
   name := "redo"
@@ -1066,7 +1053,6 @@ theorem w16d_Lib_idlelib_undo_py_DeleteCommand_redo_wp : w16d_Lib_idlelib_undo_p
   unfold w16d_Lib_idlelib_undo_py_DeleteCommand_redo_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16d_Lib_idlelib_undo_py_DeleteCommand_undo_code : Code :=
 {
@@ -1139,7 +1125,6 @@ theorem w16d_Lib_idlelib_undo_py_DeleteCommand_undo_wp : w16d_Lib_idlelib_undo_p
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16d_Lib_idlelib_undo_py_CommandSequence_bump_depth_code : Code :=
 {
   name := "bump_depth"
@@ -1191,7 +1176,6 @@ theorem w16d_Lib_idlelib_undo_py_CommandSequence_bump_depth_wp : w16d_Lib_idleli
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16d_Lib_idlelib_util_py_fix_scaling_code (k_4 : Val) : Code :=
 {
   name := "fix_scaling"
@@ -1228,7 +1212,6 @@ theorem w16d_Lib_idlelib_util_py_fix_scaling_wp : w16d_Lib_idlelib_util_py_fix_s
   unfold w16d_Lib_idlelib_util_py_fix_scaling_spec
   intros
   bytecode_wp
-
 
 def w16d_Lib_idlelib_util_py_fix_word_breaks_code : Code :=
 {
@@ -1293,7 +1276,6 @@ theorem w16d_Lib_idlelib_util_py_fix_word_breaks_wp : w16d_Lib_idlelib_util_py_f
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16d_Lib_idlelib_util_py_fix_x11_paste_code (k_4 : Val) : Code :=
 {
   name := "fix_x11_paste"
@@ -1329,7 +1311,6 @@ theorem w16d_Lib_idlelib_util_py_fix_x11_paste_wp : w16d_Lib_idlelib_util_py_fix
   unfold w16d_Lib_idlelib_util_py_fix_x11_paste_spec
   intros
   bytecode_wp
-
 
 def w16d_Lib_idlelib_util_py_bind_wheel_code : Code :=
 {
@@ -1416,7 +1397,6 @@ theorem w16d_Lib_idlelib_util_py_bind_wheel_wp : w16d_Lib_idlelib_util_py_bind_w
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16d_Lib_idlelib_util_py_split_cli_args_code : Code :=
 {
   name := "split_cli_args"
@@ -1452,7 +1432,6 @@ theorem w16d_Lib_idlelib_util_py_split_cli_args_wp : w16d_Lib_idlelib_util_py_sp
   intros
   bytecode_wp
 
-
 def w16d_Lib_idlelib_util_py_join_cli_args_code : Code :=
 {
   name := "join_cli_args"
@@ -1487,7 +1466,6 @@ theorem w16d_Lib_idlelib_util_py_join_cli_args_wp : w16d_Lib_idlelib_util_py_joi
   unfold w16d_Lib_idlelib_util_py_join_cli_args_spec
   intros
   bytecode_wp
-
 
 def w16d_Lib_idlelib_window_py_ListedToplevel_destroy_code : Code :=
 {
@@ -1580,7 +1558,6 @@ theorem w16d_Lib_idlelib_window_py_ListedToplevel_destroy_wp : w16d_Lib_idlelib_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16d_Lib_idlelib_zoomheight_py_ZoomHeight_zoom_height_code : Code :=
 {
   name := "zoom_height"
@@ -1597,6 +1574,7 @@ def w16d_Lib_idlelib_zoomheight_py_ZoomHeight_zoom_height_code : Code :=
   names := #["top", "get_window_geometry", "wm_state", "get_max_height_and_y_coord", "WmInfoGatheringError", "set_window_geometry", "wm_geometry"]
   localsplusnames := #["self", "top", "width", "height", "x", "y", "maxheight", "maxy"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_GLOBAL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 35 }, { op := .STORE_FAST_STORE_FAST, arg := 69 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 0 }, { op := .COMPARE_OP, arg := 119 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 103 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 54 }, { op := .COMPARE_OP, arg := 119 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 18 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 100 }, { op := .LOAD_FAST_BORROW, arg := 7 }, { op := .BUILD_TUPLE, arg := 4 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 8 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[180, 18, 65, 47, 0, 193, 47, 11, 65, 62, 3, 193, 61, 1, 65, 62, 3]
 }
 
 def w16d_Lib_idlelib_zoomheight_py_ZoomHeight_zoom_height_spec : Prop :=
@@ -1616,7 +1594,6 @@ theorem w16d_Lib_idlelib_zoomheight_py_ZoomHeight_zoom_height_wp : w16d_Lib_idle
   unfold w16d_Lib_idlelib_zoomheight_py_ZoomHeight_zoom_height_spec
   intros
   bytecode_wp
-
 
 def w16d_Lib_idlelib_zoomheight_py_get_window_geometry_code : Code :=
 {
@@ -1693,7 +1670,6 @@ theorem w16d_Lib_idlelib_zoomheight_py_get_window_geometry_wp : w16d_Lib_idlelib
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16d_Lib_idlelib_zoomheight_py_set_window_geometry_code : Code :=
 {
   name := "set_window_geometry"
@@ -1751,7 +1727,6 @@ theorem w16d_Lib_idlelib_zoomheight_py_set_window_geometry_wp : w16d_Lib_idlelib
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16d_Lib_idlelib_zzdummy_py_ZzDummy_reload_code : Code :=
 {
   name := "reload"
@@ -1803,7 +1778,6 @@ theorem w16d_Lib_idlelib_zzdummy_py_ZzDummy_reload_wp : w16d_Lib_idlelib_zzdummy
   unfold w16d_Lib_idlelib_zzdummy_py_ZzDummy_reload_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16d_Lib_tkinter___init___py__join_code : Code :=
 {
@@ -1861,7 +1835,6 @@ theorem w16d_Lib_tkinter___init___py__join_wp : w16d_Lib_tkinter___init___py__jo
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16d_Lib_tkinter___init___py__VersionInfoType___str___code : Code :=
 {
   name := "__str__"
@@ -1897,7 +1870,6 @@ theorem w16d_Lib_tkinter___init___py__VersionInfoType___str___wp : w16d_Lib_tkin
   unfold w16d_Lib_tkinter___init___py__VersionInfoType___str___spec
   intros
   bytecode_wp
-
 
 def w16d_Lib_tkinter___init___py__parse_version_code : Code :=
 {
@@ -1935,7 +1907,6 @@ theorem w16d_Lib_tkinter___init___py__parse_version_wp : w16d_Lib_tkinter___init
   unfold w16d_Lib_tkinter___init___py__parse_version_spec
   intros
   bytecode_wp
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w16d-Lib-idlelib-undo-py-UndoDelegator-get-saved"

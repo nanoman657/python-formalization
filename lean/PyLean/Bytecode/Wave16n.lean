@@ -89,7 +89,6 @@ theorem w16n_Lib_tkinter___init___py_Menu_add_radiobutton_wp : w16n_Lib_tkinter_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16n_Lib_tkinter___init___py_Menu_add_separator_code : Code :=
 {
   name := "add_separator"
@@ -162,7 +161,6 @@ theorem w16n_Lib_tkinter___init___py_Menu_add_separator_wp : w16n_Lib_tkinter___
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16n_Lib_tkinter___init___py_Menu_insert_code : Code :=
 {
   name := "insert"
@@ -225,7 +223,6 @@ theorem w16n_Lib_tkinter___init___py_Menu_insert_wp : w16n_Lib_tkinter___init___
   unfold w16n_Lib_tkinter___init___py_Menu_insert_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16n_Lib_tkinter___init___py_Menu_insert_cascade_code : Code :=
 {
@@ -301,7 +298,6 @@ theorem w16n_Lib_tkinter___init___py_Menu_insert_cascade_wp : w16n_Lib_tkinter__
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16n_Lib_tkinter___init___py_Menu_insert_checkbutton_code : Code :=
 {
   name := "insert_checkbutton"
@@ -375,7 +371,6 @@ theorem w16n_Lib_tkinter___init___py_Menu_insert_checkbutton_wp : w16n_Lib_tkint
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16n_Lib_tkinter___init___py_Menu_insert_command_code : Code :=
 {
@@ -451,7 +446,6 @@ theorem w16n_Lib_tkinter___init___py_Menu_insert_command_wp : w16n_Lib_tkinter__
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16n_Lib_tkinter___init___py_Menu_insert_radiobutton_code : Code :=
 {
   name := "insert_radiobutton"
@@ -525,7 +519,6 @@ theorem w16n_Lib_tkinter___init___py_Menu_insert_radiobutton_wp : w16n_Lib_tkint
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16n_Lib_tkinter___init___py_Menu_insert_separator_code : Code :=
 {
@@ -601,7 +594,6 @@ theorem w16n_Lib_tkinter___init___py_Menu_insert_separator_wp : w16n_Lib_tkinter
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16n_Lib_tkinter___init___py_Menu_entrycget_code : Code :=
 {
   name := "entrycget"
@@ -658,7 +650,6 @@ theorem w16n_Lib_tkinter___init___py_Menu_entrycget_wp : w16n_Lib_tkinter___init
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16n_Lib_tkinter___init___py_Menu_entryconfigure_code : Code :=
 {
   name := "entryconfigure"
@@ -713,7 +704,6 @@ theorem w16n_Lib_tkinter___init___py_Menu_entryconfigure_wp : w16n_Lib_tkinter__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16n_Lib_tkinter___init___py_Menu_invoke_code : Code :=
 {
   name := "invoke"
@@ -767,7 +757,6 @@ theorem w16n_Lib_tkinter___init___py_Menu_invoke_wp : w16n_Lib_tkinter___init___
   unfold w16n_Lib_tkinter___init___py_Menu_invoke_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16n_Lib_tkinter___init___py_Menu_post_code : Code :=
 {
@@ -824,7 +813,6 @@ theorem w16n_Lib_tkinter___init___py_Menu_post_wp : w16n_Lib_tkinter___init___py
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16n_Lib_tkinter___init___py_Menu_type_code : Code :=
 {
   name := "type"
@@ -879,7 +867,6 @@ theorem w16n_Lib_tkinter___init___py_Menu_type_wp : w16n_Lib_tkinter___init___py
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16n_Lib_tkinter___init___py_Menu_unpost_code : Code :=
 {
   name := "unpost"
@@ -932,7 +919,6 @@ theorem w16n_Lib_tkinter___init___py_Menu_unpost_wp : w16n_Lib_tkinter___init___
   unfold w16n_Lib_tkinter___init___py_Menu_unpost_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16n_Lib_tkinter___init___py_Menu_xposition_code : Code :=
 {
@@ -994,7 +980,6 @@ theorem w16n_Lib_tkinter___init___py_Menu_xposition_wp : w16n_Lib_tkinter___init
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16n_Lib_tkinter___init___py_Menu_yposition_code : Code :=
 {
   name := "yposition"
@@ -1055,7 +1040,6 @@ theorem w16n_Lib_tkinter___init___py_Menu_yposition_wp : w16n_Lib_tkinter___init
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16n_Lib_tkinter___init___py_Menubutton___init___code : Code :=
 {
   name := "__init__"
@@ -1109,7 +1093,6 @@ theorem w16n_Lib_tkinter___init___py_Menubutton___init___wp : w16n_Lib_tkinter__
   unfold w16n_Lib_tkinter___init___py_Menubutton___init___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16n_Lib_tkinter___init___py_Message___init___code : Code :=
 {
@@ -1165,7 +1148,6 @@ theorem w16n_Lib_tkinter___init___py_Message___init___wp : w16n_Lib_tkinter___in
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16n_Lib_tkinter___init___py_Radiobutton___init___code : Code :=
 {
   name := "__init__"
@@ -1220,7 +1202,6 @@ theorem w16n_Lib_tkinter___init___py_Radiobutton___init___wp : w16n_Lib_tkinter_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16n_Lib_tkinter___init___py_Radiobutton_deselect_code : Code :=
 {
   name := "deselect"
@@ -1273,7 +1254,6 @@ theorem w16n_Lib_tkinter___init___py_Radiobutton_deselect_wp : w16n_Lib_tkinter_
   unfold w16n_Lib_tkinter___init___py_Radiobutton_deselect_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16n_Lib_tkinter___init___py_Radiobutton_flash_code : Code :=
 {
@@ -1328,7 +1308,6 @@ theorem w16n_Lib_tkinter___init___py_Radiobutton_flash_wp : w16n_Lib_tkinter___i
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16n_Lib_tkinter___init___py_Radiobutton_invoke_code : Code :=
 {
   name := "invoke"
@@ -1382,7 +1361,6 @@ theorem w16n_Lib_tkinter___init___py_Radiobutton_invoke_wp : w16n_Lib_tkinter___
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16n_Lib_tkinter___init___py_Radiobutton_select_code : Code :=
 {
   name := "select"
@@ -1435,7 +1413,6 @@ theorem w16n_Lib_tkinter___init___py_Radiobutton_select_wp : w16n_Lib_tkinter___
   unfold w16n_Lib_tkinter___init___py_Radiobutton_select_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16n_Lib_tkinter___init___py_Scale___init___code : Code :=
 {
@@ -1491,7 +1468,6 @@ theorem w16n_Lib_tkinter___init___py_Scale___init___wp : w16n_Lib_tkinter___init
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16n_Lib_tkinter___init___py_Scale_get_code : Code :=
 {
   name := "get"
@@ -1508,6 +1484,7 @@ def w16n_Lib_tkinter___init___py_Scale_get_code : Code :=
   names := #["tk", "call", "_w", "getint", "ValueError", "TypeError", "TclError", "getdouble"]
   localsplusnames := #["self", "value"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BUILD_TUPLE, arg := 3 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 31 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 15 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[169, 26, 65, 4, 0, 193, 4, 49, 65, 56, 3, 193, 55, 1, 65, 56, 3]
 }
 
 def w16n_Lib_tkinter___init___py_Scale_get_spec : Prop :=
@@ -1551,7 +1528,6 @@ theorem w16n_Lib_tkinter___init___py_Scale_get_wp : w16n_Lib_tkinter___init___py
   unfold w16n_Lib_tkinter___init___py_Scale_get_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16n_Lib_tkinter___init___py_Scale_set_code : Code :=
 {
@@ -1606,7 +1582,6 @@ theorem w16n_Lib_tkinter___init___py_Scale_set_wp : w16n_Lib_tkinter___init___py
   unfold w16n_Lib_tkinter___init___py_Scale_set_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16n_Lib_tkinter___init___py_Scale_coords_code : Code :=
 {
@@ -1667,7 +1642,6 @@ theorem w16n_Lib_tkinter___init___py_Scale_coords_wp : w16n_Lib_tkinter___init__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16n_Lib_tkinter___init___py_Scale_identify_code : Code :=
 {
   name := "identify"
@@ -1723,7 +1697,6 @@ theorem w16n_Lib_tkinter___init___py_Scale_identify_wp : w16n_Lib_tkinter___init
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16n_Lib_tkinter___init___py_Scrollbar___init___code : Code :=
 {
   name := "__init__"
@@ -1777,7 +1750,6 @@ theorem w16n_Lib_tkinter___init___py_Scrollbar___init___wp : w16n_Lib_tkinter___
   unfold w16n_Lib_tkinter___init___py_Scrollbar___init___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16n_Lib_tkinter___init___py_Scrollbar_activate_code : Code :=
 {
@@ -1853,7 +1825,6 @@ theorem w16n_Lib_tkinter___init___py_Scrollbar_activate_wp : w16n_Lib_tkinter___
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w16n-Lib-tkinter---init---py-Menu-add-radiobutton"

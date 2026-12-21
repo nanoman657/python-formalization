@@ -92,7 +92,6 @@ theorem w14g_Lib_wsgiref_validate_py_InputWrapper_read_wp : w14g_Lib_wsgiref_val
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14g_Lib_wsgiref_validate_py_InputWrapper_readline_code : Code :=
 {
   name := "readline"
@@ -168,7 +167,6 @@ theorem w14g_Lib_wsgiref_validate_py_InputWrapper_readline_wp : w14g_Lib_wsgiref
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14g_Lib_wsgiref_validate_py_InputWrapper_close_code : Code :=
 {
   name := "close"
@@ -217,7 +215,6 @@ theorem w14g_Lib_wsgiref_validate_py_InputWrapper_close_wp : w14g_Lib_wsgiref_va
   unfold w14g_Lib_wsgiref_validate_py_InputWrapper_close_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14g_Lib_wsgiref_validate_py_ErrorWrapper_write_code : Code :=
 {
@@ -282,7 +279,6 @@ theorem w14g_Lib_wsgiref_validate_py_ErrorWrapper_write_wp : w14g_Lib_wsgiref_va
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14g_Lib_wsgiref_validate_py_ErrorWrapper_close_code : Code :=
 {
   name := "close"
@@ -331,7 +327,6 @@ theorem w14g_Lib_wsgiref_validate_py_ErrorWrapper_close_wp : w14g_Lib_wsgiref_va
   unfold w14g_Lib_wsgiref_validate_py_ErrorWrapper_close_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14g_Lib_wsgiref_validate_py_WriteWrapper___call___code : Code :=
 {
@@ -394,7 +389,6 @@ theorem w14g_Lib_wsgiref_validate_py_WriteWrapper___call___wp : w14g_Lib_wsgiref
   unfold w14g_Lib_wsgiref_validate_py_WriteWrapper___call___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14g_Lib_wsgiref_validate_py_IteratorWrapper___del___code : Code :=
 {
@@ -476,7 +470,6 @@ theorem w14g_Lib_wsgiref_validate_py_IteratorWrapper___del___wp : w14g_Lib_wsgir
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14g_Lib_wsgiref_validate_py_check_status_code : Code :=
 {
   name := "check_status"
@@ -511,7 +504,6 @@ theorem w14g_Lib_wsgiref_validate_py_check_status_wp : w14g_Lib_wsgiref_validate
   unfold w14g_Lib_wsgiref_validate_py_check_status_spec
   intros
   bytecode_wp
-
 
 def w14g_Lib_wsgiref_validate_py_check_exc_info_code : Code :=
 {
@@ -601,7 +593,6 @@ theorem w14g_Lib_wsgiref_validate_py_check_exc_info_wp : w14g_Lib_wsgiref_valida
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14g_Lib_wsgiref_validate_py_check_iterator_code : Code :=
 {
   name := "check_iterator"
@@ -660,7 +651,6 @@ theorem w14g_Lib_wsgiref_validate_py_check_iterator_wp : w14g_Lib_wsgiref_valida
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14g_Lib_xml_dom_NodeFilter_py_NodeFilter_acceptNode_code : Code :=
 {
   name := "acceptNode"
@@ -707,7 +697,6 @@ theorem w14g_Lib_xml_dom_NodeFilter_py_NodeFilter_acceptNode_wp : w14g_Lib_xml_d
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14g_Lib_xml_dom_domreg_py__parse_feature_string_code : Code :=
 {
   name := "_parse_feature_string"
@@ -744,7 +733,6 @@ theorem w14g_Lib_xml_dom_domreg_py__parse_feature_string_wp : w14g_Lib_xml_dom_d
   unfold w14g_Lib_xml_dom_domreg_py__parse_feature_string_spec
   intros
   bytecode_wp
-
 
 def w14g_Lib_xml_dom_expatbuilder_py_ElementInfo_isElementContent_code : Code :=
 {
@@ -817,7 +805,6 @@ theorem w14g_Lib_xml_dom_expatbuilder_py_ElementInfo_isElementContent_wp : w14g_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14g_Lib_xml_dom_expatbuilder_py_ElementInfo_isEmpty_code : Code :=
 {
   name := "isEmpty"
@@ -884,7 +871,6 @@ theorem w14g_Lib_xml_dom_expatbuilder_py_ElementInfo_isEmpty_wp : w14g_Lib_xml_d
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_getParser_code : Code :=
 {
@@ -971,7 +957,6 @@ theorem w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_getParser_wp : w14g_Lib_xm
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_reset_code : Code :=
 {
   name := "reset"
@@ -1030,7 +1015,6 @@ theorem w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_reset_wp : w14g_Lib_xml_do
   unfold w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_reset_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_install_code : Code :=
 {
@@ -1427,7 +1411,6 @@ theorem w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_install_wp : w14g_Lib_xml_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_parseString_code : Code :=
 {
   name := "parseString"
@@ -1444,6 +1427,7 @@ def w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_parseString_code : Code :=
   names := #["getParser", "Parse", "_setup_subset", "ParseEscape", "document", "reset", "_parser"]
   localsplusnames := #["self", "string", "parser", "doc"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .STORE_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .JUMP_BACKWARD_NO_INTERRUPT, arg := 50 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[147, 35, 65, 27, 0, 193, 27, 11, 65, 41, 3, 193, 40, 1, 65, 41, 3]
 }
 
 def w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_parseString_spec : Prop :=
@@ -1498,7 +1482,6 @@ theorem w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_parseString_wp : w14g_Lib_
   unfold w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_parseString_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder__setup_subset_code : Code :=
 {
@@ -1583,7 +1566,6 @@ theorem w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder__setup_subset_wp : w14g_Li
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_start_doctype_decl_handler_code : Code :=
 {
@@ -1747,7 +1729,6 @@ theorem w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_start_doctype_decl_handler
    by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_end_doctype_decl_handler_code : Code :=
 {
@@ -1919,7 +1900,6 @@ theorem w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_end_doctype_decl_handler_w
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_pi_handler_code : Code :=
 {
   name := "pi_handler"
@@ -1982,7 +1962,6 @@ theorem w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_pi_handler_wp : w14g_Lib_x
   unfold w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_pi_handler_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_character_data_handler_cdata_code : Code :=
 {
@@ -2086,7 +2065,6 @@ theorem w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_character_data_handler_cda
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_character_data_handler_code : Code :=
 {
   name := "character_data_handler"
@@ -2155,7 +2133,6 @@ theorem w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_character_data_handler_wp 
   unfold w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_character_data_handler_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_entity_decl_handler_code : Code :=
 {
@@ -2313,7 +2290,6 @@ theorem w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_entity_decl_handler_wp : w
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_notation_decl_handler_code : Code :=
 {
   name := "notation_decl_handler"
@@ -2381,7 +2357,6 @@ theorem w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_notation_decl_handler_wp :
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_comment_handler_code : Code :=
 {
   name := "comment_handler"
@@ -2444,7 +2419,6 @@ theorem w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_comment_handler_wp : w14g_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_external_entity_ref_handler_code : Code :=
 {
   name := "external_entity_ref_handler"
@@ -2478,7 +2452,6 @@ theorem w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_external_entity_ref_handle
   unfold w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_external_entity_ref_handler_spec
   intros
   bytecode_wp
-
 
 def w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_first_element_handler_code : Code :=
 {
@@ -2602,7 +2575,6 @@ theorem w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder_first_element_handler_wp :
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder__finish_start_element_code : Code :=
 {
   name := "_finish_start_element"
@@ -2667,7 +2639,6 @@ theorem w14g_Lib_xml_dom_expatbuilder_py_ExpatBuilder__finish_start_element_wp :
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w14g-Lib-wsgiref-validate-py-InputWrapper-read"

@@ -1,20 +1,20 @@
 file	line	endline	name	signature	status	entry	note
-Lib/multiprocessing/reduction.py	38	41	ForkingPickler.__init__	__init__(self, *args)	todo		
-Lib/multiprocessing/reduction.py	44	46	ForkingPickler.register	register(cls, type, reduce)	todo		candidates:calstat-statistics-kernels-centred
-Lib/multiprocessing/reduction.py	49	52	ForkingPickler.dumps	dumps(cls, obj, protocol=None)	todo		candidates:pickle-dumps-twins,pickle-dumps-twins-batch-ok,pickle-dumps-twins-batch-ok-long,pickle-dumps-twins-narrow
-Lib/multiprocessing/reduction.py	58	60	dump	dump(obj, file, protocol=None)	todo		
+Lib/multiprocessing/reduction.py	38	41	ForkingPickler.__init__	__init__(self, *args)	modelled	bytecode-wp-w18k-Lib-multiprocessing-reduction-py-ForkingPickler---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/reduction.py	44	46	ForkingPickler.register	register(cls, type, reduce)	modelled	bytecode-wp-w18k-Lib-multiprocessing-reduction-py-ForkingPickler-register	candidates:calstat-statistics-kernels-centred; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/reduction.py	49	52	ForkingPickler.dumps	dumps(cls, obj, protocol=None)	modelled	bytecode-wp-w18k-Lib-multiprocessing-reduction-py-ForkingPickler-dumps	candidates:pickle-dumps-twins,pickle-dumps-twins-batch-ok,pickle-dumps-twins-batch-ok-long,pickle-dumps-twins-narrow; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/reduction.py	58	60	dump	dump(obj, file, protocol=None)	modelled	bytecode-wp-w18k-Lib-multiprocessing-reduction-py-dump	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/reduction.py	71	81	duplicate	duplicate(handle, target_process=None, inheritable=False, *, source_process=None)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/reduction.py; never defined on the Linux build this project models
 Lib/multiprocessing/reduction.py	83	93	steal_handle	steal_handle(source_pid, handle)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/reduction.py; never defined on the Linux build this project models
 Lib/multiprocessing/reduction.py	95	98	send_handle	send_handle(conn, handle, destination_pid)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/reduction.py; never defined on the Linux build this project models
 Lib/multiprocessing/reduction.py	100	102	recv_handle	recv_handle(conn)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/reduction.py; never defined on the Linux build this project models
 Lib/multiprocessing/reduction.py	106	119	DupHandle.__init__	__init__(self, handle, access, pid=None)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/reduction.py; never defined on the Linux build this project models
 Lib/multiprocessing/reduction.py	121	135	DupHandle.detach	detach(self)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/reduction.py; never defined on the Linux build this project models
-Lib/multiprocessing/reduction.py	142	148	sendfds	sendfds(sock, fds)	todo		
+Lib/multiprocessing/reduction.py	142	148	sendfds	sendfds(sock, fds)	modelled	bytecode-wp-w12b-Lib-multiprocessing-reduction-py-sendfds	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/reduction.py	150	179	recvfds	recvfds(sock, size)	todo		
 Lib/multiprocessing/reduction.py	181	184	send_handle	send_handle(conn, handle, destination_pid)	todo		
-Lib/multiprocessing/reduction.py	186	189	recv_handle	recv_handle(conn)	todo		
-Lib/multiprocessing/reduction.py	191	200	DupFd	DupFd(fd)	todo		
-Lib/multiprocessing/reduction.py	206	210	_reduce_method	_reduce_method(m)	todo		
+Lib/multiprocessing/reduction.py	186	189	recv_handle	recv_handle(conn)	modelled	bytecode-wp-w12b-Lib-multiprocessing-reduction-py-recv-handle	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/reduction.py	191	200	DupFd	DupFd(fd)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-reduction-py-DupFd	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/reduction.py	206	210	_reduce_method	_reduce_method(m)	modelled	bytecode-wp-w12b-Lib-multiprocessing-reduction-py--reduce-method	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/reduction.py	212	213	_C.f	f(self)	todo		
 Lib/multiprocessing/reduction.py	217	218	_reduce_method_descriptor	_reduce_method_descriptor(m)	todo		
 Lib/multiprocessing/reduction.py	223	224	_reduce_partial	_reduce_partial(p)	todo		

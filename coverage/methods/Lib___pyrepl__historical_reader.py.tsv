@@ -1,30 +1,30 @@
 file	line	endline	name	signature	status	entry	note
-Lib/_pyrepl/historical_reader.py	57	62	next_history.do	do(self)	todo		
-Lib/_pyrepl/historical_reader.py	66	71	previous_history.do	do(self)	todo		
-Lib/_pyrepl/historical_reader.py	75	77	history_search_backward.do	do(self)	todo		
-Lib/_pyrepl/historical_reader.py	81	83	history_search_forward.do	do(self)	todo		
-Lib/_pyrepl/historical_reader.py	87	93	restore_history.do	do(self)	todo		changed-in-3.15:
-Lib/_pyrepl/historical_reader.py	97	98	first_history.do	do(self)	todo		
+Lib/_pyrepl/historical_reader.py	57	62	next_history.do	do(self)	modelled	bytecode-wp-w15a-Lib--pyrepl-historical-reader-py-next-history-do	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyrepl/historical_reader.py	66	71	previous_history.do	do(self)	modelled	bytecode-wp-w15a-Lib--pyrepl-historical-reader-py-previous-history-do	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyrepl/historical_reader.py	75	77	history_search_backward.do	do(self)	modelled	bytecode-wp-w15a-Lib--pyrepl-historical-reader-py-history-search-backward-do	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyrepl/historical_reader.py	81	83	history_search_forward.do	do(self)	modelled	bytecode-wp-w15a-Lib--pyrepl-historical-reader-py-history-search-forward-do	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyrepl/historical_reader.py	87	93	restore_history.do	do(self)	modelled	bytecode-wp-w15a-Lib--pyrepl-historical-reader-py-restore-history-do	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyrepl/historical_reader.py	97	98	first_history.do	do(self)	modelled	bytecode-wp-w15a-Lib--pyrepl-historical-reader-py-first-history-do	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/historical_reader.py	102	103	last_history.do	do(self)	todo		
-Lib/_pyrepl/historical_reader.py	107	108	operate_and_get_next.do	do(self)	todo		
-Lib/_pyrepl/historical_reader.py	112	137	yank_arg.do	do(self)	todo		changed-in-3.15:
-Lib/_pyrepl/historical_reader.py	141	147	forward_history_isearch.do	do(self)	todo		changed-in-3.15:
-Lib/_pyrepl/historical_reader.py	151	157	reverse_history_isearch.do	do(self)	todo		changed-in-3.15:
-Lib/_pyrepl/historical_reader.py	161	167	isearch_cancel.do	do(self)	todo		changed-in-3.15:
-Lib/_pyrepl/historical_reader.py	171	178	isearch_add_character.do	do(self)	todo		changed-in-3.15:
-Lib/_pyrepl/historical_reader.py	182	188	isearch_backspace.do	do(self)	todo		changed-in-3.15:
+Lib/_pyrepl/historical_reader.py	107	108	operate_and_get_next.do	do(self)	modelled	bytecode-wp-w15a-Lib--pyrepl-historical-reader-py-operate-and-get-next-do	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyrepl/historical_reader.py	112	137	yank_arg.do	do(self)	modelled	bytecode-wp-w15a-Lib--pyrepl-historical-reader-py-yank-arg-do	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyrepl/historical_reader.py	141	147	forward_history_isearch.do	do(self)	modelled	bytecode-wp-w15a-Lib--pyrepl-historical-reader-py-forward-history-isearch-do	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyrepl/historical_reader.py	151	157	reverse_history_isearch.do	do(self)	modelled	bytecode-wp-w15a-Lib--pyrepl-historical-reader-py-reverse-history-isearch-do	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyrepl/historical_reader.py	161	167	isearch_cancel.do	do(self)	modelled	bytecode-wp-w15a-Lib--pyrepl-historical-reader-py-isearch-cancel-do	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyrepl/historical_reader.py	171	178	isearch_add_character.do	do(self)	modelled	bytecode-wp-w15b-Lib--pyrepl-historical-reader-py-isearch-add-character-do	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyrepl/historical_reader.py	182	188	isearch_backspace.do	do(self)	modelled	bytecode-wp-w15b-Lib--pyrepl-historical-reader-py-isearch-backspace-do	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/historical_reader.py	192	195	isearch_forwards.do	do(self)	todo		
 Lib/_pyrepl/historical_reader.py	199	202	isearch_backwards.do	do(self)	todo		
 Lib/_pyrepl/historical_reader.py	206	211	isearch_end.do	do(self)	todo		changed-in-3.15:
 Lib/_pyrepl/historical_reader.py	231	257	HistoricalReader.__post_init__	__post_init__(self)	todo		changed-in-3.15:
 Lib/_pyrepl/historical_reader.py	259	272	HistoricalReader.collect_keymap	collect_keymap(self)	todo		
-Lib/_pyrepl/historical_reader.py	274	282	HistoricalReader.select_item	select_item(self, i: int)	todo		changed-in-3.15:
-Lib/_pyrepl/historical_reader.py	284	288	HistoricalReader.get_item	get_item(self, i: int)	todo		
+Lib/_pyrepl/historical_reader.py	274	282	HistoricalReader.select_item	select_item(self, i: int)	modelled	bytecode-wp-w15b-Lib--pyrepl-historical-reader-py-HistoricalReader-select-item	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyrepl/historical_reader.py	284	288	HistoricalReader.get_item	get_item(self, i: int)	modelled	bytecode-wp-w15b-Lib--pyrepl-historical-reader-py-HistoricalReader-get-item	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/historical_reader.py	291	293	HistoricalReader.suspend	suspend(self)	todo		
 Lib/_pyrepl/historical_reader.py	296	299	HistoricalReader.suspend_history	suspend_history(self)	todo		changed-in-3.15:
 Lib/_pyrepl/historical_reader.py	302	307	HistoricalReader.suspend_history_writes	suspend_history_writes(self)	todo		changed-in-3.15: new function
 Lib/_pyrepl/historical_reader.py	309	323	HistoricalReader.prepare	prepare(self)	todo		
-Lib/_pyrepl/historical_reader.py	325	330	HistoricalReader.get_prompt	get_prompt(self, lineno: int, cursor_on_line: bool)	todo		
-Lib/_pyrepl/historical_reader.py	332	383	HistoricalReader.search_next	search_next(self, *, forwards: bool)	todo		changed-in-3.15:
-Lib/_pyrepl/historical_reader.py	385	411	HistoricalReader.isearch_next	isearch_next(self)	todo		
-Lib/_pyrepl/historical_reader.py	413	420	HistoricalReader.finish	finish(self)	todo		
+Lib/_pyrepl/historical_reader.py	325	330	HistoricalReader.get_prompt	get_prompt(self, lineno: int, cursor_on_line: bool)	modelled	bytecode-wp-w17bc-Lib--pyrepl-historical-reader-py-HistoricalReader-get-prompt	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyrepl/historical_reader.py	332	383	HistoricalReader.search_next	search_next(self, *, forwards: bool)	modelled	bytecode-wp-w15b-Lib--pyrepl-historical-reader-py-HistoricalReader-search-next	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyrepl/historical_reader.py	385	411	HistoricalReader.isearch_next	isearch_next(self)	modelled	bytecode-wp-w15b-Lib--pyrepl-historical-reader-py-HistoricalReader-isearch-next	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pyrepl/historical_reader.py	413	420	HistoricalReader.finish	finish(self)	modelled	bytecode-wp-w17bc-Lib--pyrepl-historical-reader-py-HistoricalReader-finish	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -52,7 +52,6 @@ theorem w13d_Lib_site_py_main_wp : w13d_Lib_site_py_main_spec := by
   intros
   bytecode_wp
 
-
 def w13d_Lib_smtplib_py_quoteaddr_code (k_3 : Val) : Code :=
 {
   name := "quoteaddr"
@@ -88,7 +87,6 @@ theorem w13d_Lib_smtplib_py_quoteaddr_wp : w13d_Lib_smtplib_py_quoteaddr_spec :=
   intros
   bytecode_wp
 
-
 def w13d_Lib_smtplib_py__addr_only_code (k_1 : Val) : Code :=
 {
   name := "_addr_only"
@@ -123,7 +121,6 @@ theorem w13d_Lib_smtplib_py__addr_only_wp : w13d_Lib_smtplib_py__addr_only_spec 
   unfold w13d_Lib_smtplib_py__addr_only_spec
   intros
   bytecode_wp
-
 
 def w13d_Lib_smtplib_py_quotedata_code : Code :=
 {
@@ -183,7 +180,6 @@ theorem w13d_Lib_smtplib_py_quotedata_wp : w13d_Lib_smtplib_py_quotedata_spec :=
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13d_Lib_smtplib_py__quote_periods_code : Code :=
 {
   name := "_quote_periods"
@@ -234,7 +230,6 @@ theorem w13d_Lib_smtplib_py__quote_periods_wp : w13d_Lib_smtplib_py__quote_perio
   unfold w13d_Lib_smtplib_py__quote_periods_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13d_Lib_smtplib_py__fix_eols_code : Code :=
 {
@@ -288,7 +283,6 @@ theorem w13d_Lib_smtplib_py__fix_eols_wp : w13d_Lib_smtplib_py__fix_eols_spec :=
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13d_Lib_smtplib_py_SMTP__print_debug_code : Code :=
 {
   name := "_print_debug"
@@ -324,7 +318,6 @@ theorem w13d_Lib_smtplib_py_SMTP__print_debug_wp : w13d_Lib_smtplib_py_SMTP__pri
   unfold w13d_Lib_smtplib_py_SMTP__print_debug_spec
   intros
   bytecode_wp
-
 
 def w13d_Lib_smtplib_py_SMTP__get_socket_code : Code :=
 {
@@ -395,7 +388,6 @@ theorem w13d_Lib_smtplib_py_SMTP__get_socket_wp : w13d_Lib_smtplib_py_SMTP__get_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13d_Lib_smtplib_py_SMTP_connect_code : Code :=
 {
   name := "connect"
@@ -412,6 +404,7 @@ def w13d_Lib_smtplib_py_SMTP_connect_code : Code :=
   names := #["source_address", "find", "rfind", "int", "ValueError", "OSError", "_host", "default_port", "sys", "audit", "_get_socket", "timeout", "sock", "file", "getreply", "debuglevel", "_print_debug", "repr"]
   localsplusnames := #["self", "host", "port", "source_address", "i", "code", "msg"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 48 }, { op := .STORE_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 89 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 52 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .COMPARE_OP, arg := 188 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 28 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .BINARY_SLICE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 20 }, { op := .LOAD_SMALL_INT, arg := 1 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .BINARY_SLICE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 33 }, { op := .NOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 16 }, { op := .STORE_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_GLOBAL, arg := 16 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_CONST, arg := 3 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 21 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 18 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 22 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .STORE_ATTR, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .STORE_ATTR, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 86 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 30 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .COMPARE_OP, arg := 148 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 28 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 33 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 4 }, { op := .LOAD_GLOBAL, arg := 35 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 86 }, { op := .BUILD_TUPLE, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[193, 37, 11, 68, 11, 0, 196, 11, 23, 68, 34, 3]
 }
 
 def w13d_Lib_smtplib_py_SMTP_connect_spec : Prop :=
@@ -432,7 +425,6 @@ theorem w13d_Lib_smtplib_py_SMTP_connect_wp : w13d_Lib_smtplib_py_SMTP_connect_s
   intros
   bytecode_wp
 
-
 def w13d_Lib_smtplib_py_SMTP_send_code : Code :=
 {
   name := "send"
@@ -449,6 +441,7 @@ def w13d_Lib_smtplib_py_SMTP_send_code : Code :=
   names := #["debuglevel", "_print_debug", "repr", "sock", "isinstance", "str", "encode", "command_encoding", "sys", "audit", "sendall", "OSError", "close", "SMTPServerDisconnected"]
   localsplusnames := #["self", "s"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .COMPARE_OP, arg := 148 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 28 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_GLOBAL, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 103 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_GLOBAL, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 28 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_GLOBAL, arg := 16 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 21 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 27 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 4 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 22 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 25 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 27 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[194, 9, 27, 66, 49, 0, 194, 49, 39, 67, 24, 3]
 }
 
 def w13d_Lib_smtplib_py_SMTP_send_spec : Prop :=
@@ -468,7 +461,6 @@ theorem w13d_Lib_smtplib_py_SMTP_send_wp : w13d_Lib_smtplib_py_SMTP_send_spec :=
   unfold w13d_Lib_smtplib_py_SMTP_send_spec
   intros
   bytecode_wp
-
 
 def w13d_Lib_smtplib_py_SMTP_putcmd_code : Code :=
 {
@@ -505,7 +497,6 @@ theorem w13d_Lib_smtplib_py_SMTP_putcmd_wp : w13d_Lib_smtplib_py_SMTP_putcmd_spe
   unfold w13d_Lib_smtplib_py_SMTP_putcmd_spec
   intros
   bytecode_wp
-
 
 def w13d_Lib_smtplib_py_SMTP_docmd_code : Code :=
 {
@@ -564,7 +555,6 @@ theorem w13d_Lib_smtplib_py_SMTP_docmd_wp : w13d_Lib_smtplib_py_SMTP_docmd_spec 
   unfold w13d_Lib_smtplib_py_SMTP_docmd_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13d_Lib_smtplib_py_SMTP_helo_code : Code :=
 {
@@ -656,7 +646,6 @@ theorem w13d_Lib_smtplib_py_SMTP_helo_wp : w13d_Lib_smtplib_py_SMTP_helo_spec :=
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13d_Lib_smtplib_py_SMTP_has_extn_code : Code :=
 {
   name := "has_extn"
@@ -710,7 +699,6 @@ theorem w13d_Lib_smtplib_py_SMTP_has_extn_wp : w13d_Lib_smtplib_py_SMTP_has_extn
   unfold w13d_Lib_smtplib_py_SMTP_has_extn_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13d_Lib_smtplib_py_SMTP_help_code : Code :=
 {
@@ -770,7 +758,6 @@ theorem w13d_Lib_smtplib_py_SMTP_help_wp : w13d_Lib_smtplib_py_SMTP_help_spec :=
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13d_Lib_smtplib_py_SMTP_noop_code : Code :=
 {
   name := "noop"
@@ -821,7 +808,6 @@ theorem w13d_Lib_smtplib_py_SMTP_noop_wp : w13d_Lib_smtplib_py_SMTP_noop_spec :=
   unfold w13d_Lib_smtplib_py_SMTP_noop_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13d_Lib_smtplib_py_SMTP_rcpt_code : Code :=
 {
@@ -966,7 +952,6 @@ theorem w13d_Lib_smtplib_py_SMTP_rcpt_wp : w13d_Lib_smtplib_py_SMTP_rcpt_spec :=
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13d_Lib_smtplib_py_SMTP_data_code : Code :=
 {
   name := "data"
@@ -1002,7 +987,6 @@ theorem w13d_Lib_smtplib_py_SMTP_data_wp : w13d_Lib_smtplib_py_SMTP_data_spec :=
   unfold w13d_Lib_smtplib_py_SMTP_data_spec
   intros
   bytecode_wp
-
 
 def w13d_Lib_smtplib_py_SMTP_verify_code : Code :=
 {
@@ -1066,7 +1050,6 @@ theorem w13d_Lib_smtplib_py_SMTP_verify_wp : w13d_Lib_smtplib_py_SMTP_verify_spe
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13d_Lib_smtplib_py_SMTP_expn_code : Code :=
 {
   name := "expn"
@@ -1128,7 +1111,6 @@ theorem w13d_Lib_smtplib_py_SMTP_expn_wp : w13d_Lib_smtplib_py_SMTP_expn_spec :=
   unfold w13d_Lib_smtplib_py_SMTP_expn_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13d_Lib_smtplib_py_SMTP_ehlo_or_helo_if_needed_code : Code :=
 {
@@ -1193,7 +1175,6 @@ theorem w13d_Lib_smtplib_py_SMTP_ehlo_or_helo_if_needed_wp : w13d_Lib_smtplib_py
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13d_Lib_smtplib_py_SMTP_auth_code (k_2 : Val) (k_7 : Val) : Code :=
 {
   name := "auth"
@@ -1229,7 +1210,6 @@ theorem w13d_Lib_smtplib_py_SMTP_auth_wp : w13d_Lib_smtplib_py_SMTP_auth_spec :=
   unfold w13d_Lib_smtplib_py_SMTP_auth_spec
   intros
   bytecode_wp
-
 
 def w13d_Lib_smtplib_py_SMTP_auth_cram_md5_code : Code :=
 {
@@ -1338,7 +1318,6 @@ theorem w13d_Lib_smtplib_py_SMTP_auth_cram_md5_wp : w13d_Lib_smtplib_py_SMTP_aut
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13d_Lib_smtplib_py_SMTP_auth_plain_code : Code :=
 {
   name := "auth_plain"
@@ -1388,7 +1367,6 @@ theorem w13d_Lib_smtplib_py_SMTP_auth_plain_wp : w13d_Lib_smtplib_py_SMTP_auth_p
   unfold w13d_Lib_smtplib_py_SMTP_auth_plain_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13d_Lib_smtplib_py_SMTP_auth_login_code : Code :=
 {
@@ -1455,7 +1433,6 @@ theorem w13d_Lib_smtplib_py_SMTP_auth_login_wp : w13d_Lib_smtplib_py_SMTP_auth_l
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13d_Lib_smtplib_py_SMTP_sendmail_code : Code :=
 {
   name := "sendmail"
@@ -1491,7 +1468,6 @@ theorem w13d_Lib_smtplib_py_SMTP_sendmail_wp : w13d_Lib_smtplib_py_SMTP_sendmail
   unfold w13d_Lib_smtplib_py_SMTP_sendmail_spec
   intros
   bytecode_wp
-
 
 def w13d_Lib_socket_py_socket___init___code : Code :=
 {
@@ -1568,7 +1544,6 @@ theorem w13d_Lib_socket_py_socket___init___wp : w13d_Lib_socket_py_socket___init
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13d_Lib_socket_py_socket___exit___code : Code :=
 {
   name := "__exit__"
@@ -1635,7 +1610,6 @@ theorem w13d_Lib_socket_py_socket___exit___wp : w13d_Lib_socket_py_socket___exit
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13d_Lib_socket_py_socket___getstate___code : Code :=
 {
   name := "__getstate__"
@@ -1690,7 +1664,6 @@ theorem w13d_Lib_socket_py_socket___getstate___wp : w13d_Lib_socket_py_socket___
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13d_Lib_socket_py_socket_makefile_code (k_7 : Val) : Code :=
 {
   name := "makefile"
@@ -1725,7 +1698,6 @@ theorem w13d_Lib_socket_py_socket_makefile_wp : w13d_Lib_socket_py_socket_makefi
   unfold w13d_Lib_socket_py_socket_makefile_spec
   intros
   bytecode_wp
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w13d-Lib-site-py-main"

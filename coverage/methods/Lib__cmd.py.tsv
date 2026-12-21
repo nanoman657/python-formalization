@@ -1,19 +1,19 @@
 file	line	endline	name	signature	status	entry	note
-Lib/cmd.py	79	99	Cmd.__init__	__init__(self, completekey='tab', stdin=None, stdout=None)	todo		
+Lib/cmd.py	79	99	Cmd.__init__	__init__(self, completekey='tab', stdin=None, stdout=None)	modelled	bytecode-wp-w17t-Lib-cmd-py-Cmd---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/cmd.py	101	158	Cmd.cmdloop	cmdloop(self, intro=None)	todo		
 Lib/cmd.py	161	166	Cmd.precmd	precmd(self, line)	todo		
 Lib/cmd.py	168	170	Cmd.postcmd	postcmd(self, stop, line)	todo		
 Lib/cmd.py	172	174	Cmd.preloop	preloop(self)	todo		
 Lib/cmd.py	176	181	Cmd.postloop	postloop(self)	todo		
-Lib/cmd.py	183	201	Cmd.parseline	parseline(self, line)	todo		
-Lib/cmd.py	203	227	Cmd.onecmd	onecmd(self, line)	todo		
-Lib/cmd.py	229	237	Cmd.emptyline	emptyline(self)	todo		
-Lib/cmd.py	239	246	Cmd.default	default(self, line)	todo		
-Lib/cmd.py	248	255	Cmd.completedefault	completedefault(self, *ignored)	todo		
+Lib/cmd.py	183	201	Cmd.parseline	parseline(self, line)	modelled	bytecode-wp-w17t-Lib-cmd-py-Cmd-parseline	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/cmd.py	203	227	Cmd.onecmd	onecmd(self, line)	modelled	bytecode-wp-w10f-Lib-cmd-py-Cmd-onecmd	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/cmd.py	229	237	Cmd.emptyline	emptyline(self)	modelled	bytecode-wp-w10f-Lib-cmd-py-Cmd-emptyline	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/cmd.py	239	246	Cmd.default	default(self, line)	modelled	bytecode-wp-w10g-Lib-cmd-py-Cmd-default	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/cmd.py	248	255	Cmd.completedefault	completedefault(self, *ignored)	modelled	bytecode-wp-w18c-Lib-cmd-py-Cmd-completedefault	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/cmd.py	257	259	Cmd.completenames	completenames(self, text, *ignored)	todo		
-Lib/cmd.py	261	289	Cmd.complete	complete(self, text, state)	todo		
-Lib/cmd.py	291	294	Cmd.get_names	get_names(self)	todo		
+Lib/cmd.py	261	289	Cmd.complete	complete(self, text, state)	modelled	bytecode-wp-w10g-Lib-cmd-py-Cmd-complete	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/cmd.py	291	294	Cmd.get_names	get_names(self)	modelled	bytecode-wp-w18c-Lib-cmd-py-Cmd-get-names	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/cmd.py	296	300	Cmd.complete_help	complete_help(self, *args)	todo		
 Lib/cmd.py	302	349	Cmd.do_help	do_help(self, arg)	todo		
-Lib/cmd.py	351	357	Cmd.print_topics	print_topics(self, header, cmds, cmdlen, maxcol)	todo		
+Lib/cmd.py	351	357	Cmd.print_topics	print_topics(self, header, cmds, cmdlen, maxcol)	modelled	bytecode-wp-w10g-Lib-cmd-py-Cmd-print-topics	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/cmd.py	359	414	Cmd.columnize	columnize(self, list, displaywidth=80)	todo		

@@ -1,8 +1,8 @@
 file	line	endline	name	signature	status	entry	note
-Lib/encodings/quopri_codec.py	10	15	quopri_encode	quopri_encode(input, errors='strict')	todo		
-Lib/encodings/quopri_codec.py	17	22	quopri_decode	quopri_decode(input, errors='strict')	todo		
-Lib/encodings/quopri_codec.py	25	26	Codec.encode	encode(self, input, errors='strict')	todo		
-Lib/encodings/quopri_codec.py	27	28	Codec.decode	decode(self, input, errors='strict')	todo		
-Lib/encodings/quopri_codec.py	31	32	IncrementalEncoder.encode	encode(self, input, final=False)	todo		
-Lib/encodings/quopri_codec.py	35	36	IncrementalDecoder.decode	decode(self, input, final=False)	todo		
-Lib/encodings/quopri_codec.py	46	56	getregentry	getregentry()	todo		
+Lib/encodings/quopri_codec.py	10	15	quopri_encode	quopri_encode(input, errors='strict')	modelled	bytecode-wp-w10n-Lib-encodings-quopri-codec-py-quopri-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/quopri_codec.py	17	22	quopri_decode	quopri_decode(input, errors='strict')	modelled	bytecode-wp-w10n-Lib-encodings-quopri-codec-py-quopri-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/quopri_codec.py	25	26	Codec.encode	encode(self, input, errors='strict')	modelled	bytecode-wp-w10n-Lib-encodings-quopri-codec-py-Codec-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/quopri_codec.py	27	28	Codec.decode	decode(self, input, errors='strict')	modelled	bytecode-wp-w10n-Lib-encodings-quopri-codec-py-Codec-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/quopri_codec.py	31	32	IncrementalEncoder.encode	encode(self, input, final=False)	modelled	bytecode-wp-w10n-Lib-encodings-quopri-codec-py-IncrementalEncoder-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/quopri_codec.py	35	36	IncrementalDecoder.decode	decode(self, input, final=False)	modelled	bytecode-wp-w10n-Lib-encodings-quopri-codec-py-IncrementalDecoder-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/quopri_codec.py	46	56	getregentry	getregentry()	modelled	bytecode-wp-w17x-Lib-encodings-quopri-codec-py-getregentry	bytecode-wp (CPython 3.15.2, E37 external spec)

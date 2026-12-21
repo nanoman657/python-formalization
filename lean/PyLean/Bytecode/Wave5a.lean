@@ -133,7 +133,6 @@ theorem w5a_Lib_pathlib___init___py_Path_move_into_wp : w5a_Lib_pathlib___init__
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5a_Lib_pathlib___init___py_Path_home_code : Code :=
 {
   name := "home"
@@ -168,7 +167,6 @@ theorem w5a_Lib_pathlib___init___py_Path_home_wp : w5a_Lib_pathlib___init___py_P
   unfold w5a_Lib_pathlib___init___py_Path_home_spec
   intros
   bytecode_wp
-
 
 def w5a_Lib_pathlib___init___py_WindowsPath___new___code : Code :=
 {
@@ -223,7 +221,6 @@ theorem w5a_Lib_pathlib___init___py_WindowsPath___new___wp : w5a_Lib_pathlib___i
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5a_Lib_pathlib__os_py_vfsopen_code (k_6 : Val) (k_9 : Val) (k_10 : Val) : Code :=
 {
   name := "vfsopen"
@@ -240,6 +237,7 @@ def w5a_Lib_pathlib__os_py_vfsopen_code (k_6 : Val) (k_9 : Val) (k_10 : Val) : C
   names := #["ValueError", "text_encoding", "open", "TypeError", "join", "sorted", "_open_reader", "_open_writer", "_open_updater", "TextIOWrapper"]
   localsplusnames := #["obj", "mode", "buffering", "encoding", "errors", "newline", "text", "stream"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_COMMON_CONSTANT, arg := 11 }, { op := .COMPARE_OP, arg := 119 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CONTAINS_OP, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 6 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .NOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 35 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 69 }, { op := .CALL, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .JUMP_FORWARD, arg := 4 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }, { op := .LOAD_FAST, arg := 6 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 46 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST, arg := 3 }, { op := .POP_JUMP_IF_NONE, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .LOAD_FAST, arg := 4 }, { op := .POP_JUMP_IF_NONE, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 4 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .LOAD_FAST, arg := 5 }, { op := .POP_JUMP_IF_NONE, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 5 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .LOAD_COMMON_CONSTANT, arg := 8 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 6 }, { op := .MAKE_FUNCTION, arg := 0 }, { op := .LOAD_FAST, arg := 1 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST, arg := 1 }, { op := .LOAD_CONST, arg := 7 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 7 }, { op := .JUMP_FORWARD, arg := 59 }, { op := .LOAD_FAST, arg := 1 }, { op := .LOAD_CONST, arg := 9 }, { op := .CONTAINS_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 15 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_LOAD_FAST, arg := 1 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 7 }, { op := .JUMP_FORWARD, arg := 40 }, { op := .LOAD_FAST, arg := 1 }, { op := .LOAD_CONST, arg := 10 }, { op := .CONTAINS_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 20 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_LOAD_FAST, arg := 1 }, { op := .LOAD_SMALL_INT, arg := 1 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 7 }, { op := .JUMP_FORWARD, arg := 14 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 8 }, { op := .LOAD_FAST, arg := 1 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .BUILD_STRING, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .LOAD_FAST, arg := 6 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_LOAD_FAST, arg := 115 }, { op := .LOAD_FAST_LOAD_FAST, arg := 69 }, { op := .CALL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 7 }, { op := .LOAD_FAST, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }]
+  exceptiontable := #[173, 12, 58, 0, 186, 11, 65, 8, 3, 193, 7, 1, 65, 8, 3]
 }
 
 def w5a_Lib_pathlib__os_py_vfsopen_spec : Prop :=
@@ -260,7 +258,6 @@ theorem w5a_Lib_pathlib__os_py_vfsopen_wp : w5a_Lib_pathlib__os_py_vfsopen_spec 
   intros
   bytecode_wp
 
-
 def w5a_Lib_pathlib__os_py_vfspath_code : Code :=
 {
   name := "vfspath"
@@ -277,6 +274,7 @@ def w5a_Lib_pathlib__os_py_vfspath_code : Code :=
   names := #["type", "__vfspath__", "AttributeError", "__name__", "TypeError"]
   localsplusnames := #["obj", "cls", "vfspath_method", "cls_name"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST, arg := 1 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_GLOBAL, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_FAST, arg := 3 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .BUILD_STRING, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RAISE_VARARGS, arg := 2 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[142, 12, 34, 0, 162, 39, 65, 9, 3]
 }
 
 def w5a_Lib_pathlib__os_py_vfspath_spec : Prop :=
@@ -318,7 +316,6 @@ theorem w5a_Lib_pathlib__os_py_vfspath_wp : w5a_Lib_pathlib__os_py_vfspath_spec 
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5a_Lib_pathlib__os_py_ensure_distinct_paths_code : Code :=
 {
   name := "ensure_distinct_paths"
@@ -355,7 +352,6 @@ theorem w5a_Lib_pathlib__os_py_ensure_distinct_paths_wp : w5a_Lib_pathlib__os_py
   unfold w5a_Lib_pathlib__os_py_ensure_distinct_paths_spec
   intros
   bytecode_wp
-
 
 def w5a_Lib_pathlib_types_py__PathGlobber_lexists_code (k_1 : Val) : Code :=
 {
@@ -409,7 +405,6 @@ theorem w5a_Lib_pathlib_types_py__PathGlobber_lexists_wp : w5a_Lib_pathlib_types
   unfold w5a_Lib_pathlib_types_py__PathGlobber_lexists_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5a_Lib_pathlib_types_py__PathGlobber_concat_path_code : Code :=
 {
@@ -469,7 +464,6 @@ theorem w5a_Lib_pathlib_types_py__PathGlobber_concat_path_wp : w5a_Lib_pathlib_t
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5a_Lib_pathlib_types_py__JoinablePath_anchor_code : Code :=
 {
   name := "anchor"
@@ -527,7 +521,6 @@ theorem w5a_Lib_pathlib_types_py__JoinablePath_anchor_wp : w5a_Lib_pathlib_types
   unfold w5a_Lib_pathlib_types_py__JoinablePath_anchor_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5a_Lib_pathlib_types_py__JoinablePath_name_code : Code :=
 {
@@ -587,7 +580,6 @@ theorem w5a_Lib_pathlib_types_py__JoinablePath_name_wp : w5a_Lib_pathlib_types_p
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5a_Lib_pathlib_types_py__JoinablePath_suffix_code : Code :=
 {
   name := "suffix"
@@ -642,7 +634,6 @@ theorem w5a_Lib_pathlib_types_py__JoinablePath_suffix_wp : w5a_Lib_pathlib_types
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5a_Lib_pathlib_types_py__JoinablePath_stem_code : Code :=
 {
   name := "stem"
@@ -696,7 +687,6 @@ theorem w5a_Lib_pathlib_types_py__JoinablePath_stem_wp : w5a_Lib_pathlib_types_p
   unfold w5a_Lib_pathlib_types_py__JoinablePath_stem_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5a_Lib_pathlib_types_py__JoinablePath_with_name_code : Code :=
 {
@@ -805,7 +795,6 @@ theorem w5a_Lib_pathlib_types_py__JoinablePath_with_name_wp : w5a_Lib_pathlib_ty
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5a_Lib_pathlib_types_py__JoinablePath_with_stem_code : Code :=
 {
   name := "with_stem"
@@ -905,7 +894,6 @@ theorem w5a_Lib_pathlib_types_py__JoinablePath_with_stem_wp : w5a_Lib_pathlib_ty
    by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5a_Lib_pathlib_types_py__JoinablePath_with_suffix_code : Code :=
 {
@@ -1042,7 +1030,6 @@ theorem w5a_Lib_pathlib_types_py__JoinablePath_with_suffix_wp : w5a_Lib_pathlib_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5a_Lib_pathlib_types_py__JoinablePath_parent_code : Code :=
 {
   name := "parent"
@@ -1077,7 +1064,6 @@ theorem w5a_Lib_pathlib_types_py__JoinablePath_parent_wp : w5a_Lib_pathlib_types
   unfold w5a_Lib_pathlib_types_py__JoinablePath_parent_spec
   intros
   bytecode_wp
-
 
 def w5a_Lib_pathlib_types_py__JoinablePath_parents_code : Code :=
 {
@@ -1114,7 +1100,6 @@ theorem w5a_Lib_pathlib_types_py__JoinablePath_parents_wp : w5a_Lib_pathlib_type
   unfold w5a_Lib_pathlib_types_py__JoinablePath_parents_spec
   intros
   bytecode_wp
-
 
 def w5a_Lib_pathlib_types_py__JoinablePath_is_relative_to_code : Code :=
 {
@@ -1181,7 +1166,6 @@ theorem w5a_Lib_pathlib_types_py__JoinablePath_is_relative_to_wp : w5a_Lib_pathl
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5a_Lib_pathlib_types_py__JoinablePath_full_match_code (k_2 : Val) (k_3 : Val) : Code :=
 {
@@ -1265,7 +1249,6 @@ theorem w5a_Lib_pathlib_types_py__JoinablePath_full_match_wp : w5a_Lib_pathlib_t
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5a_Lib_email__encoded_words_py_encode_code : Code :=
 {
   name := "encode"
@@ -1302,7 +1285,6 @@ theorem w5a_Lib_email__encoded_words_py_encode_wp : w5a_Lib_email__encoded_words
   intros
   bytecode_wp
 
-
 def w5a_Lib_email__header_value_parser_py_get_address_code : Code :=
 {
   name := "get_address"
@@ -1319,6 +1301,7 @@ def w5a_Lib_email__header_value_parser_py_get_address_code : Code :=
   names := #["Address", "get_group", "errors", "HeaderParseError", "get_mailbox", "format", "append"]
   localsplusnames := #["value", "address", "token"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .NOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 32 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 16 }, { op := .BUILD_TUPLE, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 80 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 32 }, { op := .POP_EXCEPT, arg := 0 }, { op := .JUMP_BACKWARD_NO_INTERRUPT, arg := 57 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 39 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[141, 13, 46, 0, 174, 21, 66, 18, 3, 193, 4, 13, 65, 19, 2, 193, 19, 59, 66, 14, 5, 194, 14, 4, 66, 18, 3]
 }
 
 def w5a_Lib_email__header_value_parser_py_get_address_spec : Prop :=
@@ -1360,13 +1343,12 @@ def w5a_Lib_email__header_value_parser_py_get_address_spec : Prop :=
     (isFunction (m13) (rt12) = .ok false (rt12)) →
     (∀ ctx, om.call ctx (m13) (withSelf (self14) [u9]) [] (rt12) = .ok call15 rt16) →
     (rt16.pendingExc = .null) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 19) f none rt = .ok (.ref (rt16).heap.size) { { rt16 with heap := (rt16).heap.push (.tuple [call3, u10].toArray) } with pyRecursionRemaining := ({ rt16 with heap := (rt16).heap.push (.tuple [call3, u10].toArray) }).pyRecursionRemaining + 1 })
+    ∀ fuel : Nat, evalFrame P om (fuel + 19) f none rt = .ok (.ref (rt16).heap.size) { { rt16 with heap := (rt16).heap.push (.tuple ([call3, u10] : List Val).toArray) } with pyRecursionRemaining := ({ rt16 with heap := (rt16).heap.push (.tuple ([call3, u10] : List Val).toArray) }).pyRecursionRemaining + 1 })
 
 theorem w5a_Lib_email__header_value_parser_py_get_address_wp : w5a_Lib_email__header_value_parser_py_get_address_spec := by
   unfold w5a_Lib_email__header_value_parser_py_get_address_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5a_Lib_email__parseaddr_py_quote_code : Code :=
 {
@@ -1424,7 +1406,6 @@ theorem w5a_Lib_email__parseaddr_py_quote_wp : w5a_Lib_email__parseaddr_py_quote
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5a_Lib_email__parseaddr_py_AddrlistClass_gotonext_code : Code :=
 {
   name := "gotonext"
@@ -1461,7 +1442,6 @@ theorem w5a_Lib_email__parseaddr_py_AddrlistClass_gotonext_wp : w5a_Lib_email__p
   unfold w5a_Lib_email__parseaddr_py_AddrlistClass_gotonext_spec
   intros
   bytecode_wp
-
 
 def w5a_Lib_email__parseaddr_py_AddrlistClass_getaddrlist_code (k_1 : Val) : Code :=
 {
@@ -1500,7 +1480,6 @@ theorem w5a_Lib_email__parseaddr_py_AddrlistClass_getaddrlist_wp : w5a_Lib_email
   intros
   bytecode_wp
 
-
 def w5a_Lib_email__parseaddr_py_AddrlistClass_getrouteaddr_code : Code :=
 {
   name := "getrouteaddr"
@@ -1536,7 +1515,6 @@ theorem w5a_Lib_email__parseaddr_py_AddrlistClass_getrouteaddr_wp : w5a_Lib_emai
   unfold w5a_Lib_email__parseaddr_py_AddrlistClass_getrouteaddr_spec
   intros
   bytecode_wp
-
 
 def w5a_Lib_email__parseaddr_py_AddrlistClass_getaddrspec_code : Code :=
 {
@@ -1575,7 +1553,6 @@ theorem w5a_Lib_email__parseaddr_py_AddrlistClass_getaddrspec_wp : w5a_Lib_email
   intros
   bytecode_wp
 
-
 def w5a_Lib_email__parseaddr_py_AddrlistClass_getdomain_code : Code :=
 {
   name := "getdomain"
@@ -1613,7 +1590,6 @@ theorem w5a_Lib_email__parseaddr_py_AddrlistClass_getdomain_wp : w5a_Lib_email__
   intros
   bytecode_wp
 
-
 def w5a_Lib_email__parseaddr_py_AddrlistClass_getdelimited_code : Code :=
 {
   name := "getdelimited"
@@ -1649,7 +1625,6 @@ theorem w5a_Lib_email__parseaddr_py_AddrlistClass_getdelimited_wp : w5a_Lib_emai
   unfold w5a_Lib_email__parseaddr_py_AddrlistClass_getdelimited_spec
   intros
   bytecode_wp
-
 
 def w5a_Lib_email__parseaddr_py_AddrlistClass_getquote_code : Code :=
 {
@@ -1702,7 +1677,6 @@ theorem w5a_Lib_email__parseaddr_py_AddrlistClass_getquote_wp : w5a_Lib_email__p
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5a_Lib_email__parseaddr_py_AddrlistClass_getcomment_code : Code :=
 {
   name := "getcomment"
@@ -1753,7 +1727,6 @@ theorem w5a_Lib_email__parseaddr_py_AddrlistClass_getcomment_wp : w5a_Lib_email_
   unfold w5a_Lib_email__parseaddr_py_AddrlistClass_getcomment_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w5a-Lib-pathlib---init---py-Path-move-into"

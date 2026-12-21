@@ -94,7 +94,6 @@ theorem w13g_Lib_ssl_py_SSLSocket_client_sigalg_wp : w13g_Lib_ssl_py_SSLSocket_c
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13g_Lib_ssl_py_SSLSocket_server_sigalg_code : Code :=
 {
   name := "server_sigalg"
@@ -171,7 +170,6 @@ theorem w13g_Lib_ssl_py_SSLSocket_server_sigalg_wp : w13g_Lib_ssl_py_SSLSocket_s
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13g_Lib_ssl_py_SSLSocket_shared_ciphers_code : Code :=
 {
@@ -250,7 +248,6 @@ theorem w13g_Lib_ssl_py_SSLSocket_shared_ciphers_wp : w13g_Lib_ssl_py_SSLSocket_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13g_Lib_ssl_py_SSLSocket_compression_code : Code :=
 {
   name := "compression"
@@ -328,7 +325,6 @@ theorem w13g_Lib_ssl_py_SSLSocket_compression_wp : w13g_Lib_ssl_py_SSLSocket_com
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13g_Lib_ssl_py_SSLSocket_sendmsg_code : Code :=
 {
   name := "sendmsg"
@@ -381,7 +377,6 @@ theorem w13g_Lib_ssl_py_SSLSocket_sendmsg_wp : w13g_Lib_ssl_py_SSLSocket_sendmsg
   unfold w13g_Lib_ssl_py_SSLSocket_sendmsg_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13g_Lib_ssl_py_SSLSocket_recvmsg_code : Code :=
 {
@@ -436,7 +431,6 @@ theorem w13g_Lib_ssl_py_SSLSocket_recvmsg_wp : w13g_Lib_ssl_py_SSLSocket_recvmsg
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13g_Lib_ssl_py_SSLSocket_recvmsg_into_code : Code :=
 {
   name := "recvmsg_into"
@@ -489,7 +483,6 @@ theorem w13g_Lib_ssl_py_SSLSocket_recvmsg_into_wp : w13g_Lib_ssl_py_SSLSocket_re
   unfold w13g_Lib_ssl_py_SSLSocket_recvmsg_into_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13g_Lib_ssl_py_SSLSocket_pending_code : Code :=
 {
@@ -567,7 +560,6 @@ theorem w13g_Lib_ssl_py_SSLSocket_pending_wp : w13g_Lib_ssl_py_SSLSocket_pending
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13g_Lib_ssl_py_SSLSocket_unwrap_code : Code :=
 {
@@ -650,7 +642,6 @@ theorem w13g_Lib_ssl_py_SSLSocket_unwrap_wp : w13g_Lib_ssl_py_SSLSocket_unwrap_s
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13g_Lib_ssl_py_SSLSocket_verify_client_post_handshake_code : Code :=
 {
   name := "verify_client_post_handshake"
@@ -730,7 +721,6 @@ theorem w13g_Lib_ssl_py_SSLSocket_verify_client_post_handshake_wp : w13g_Lib_ssl
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13g_Lib_ssl_py_SSLSocket_do_handshake_code : Code :=
 {
   name := "do_handshake"
@@ -747,6 +737,7 @@ def w13g_Lib_ssl_py_SSLSocket_do_handshake_code : Code :=
   names := #["_check_connected", "gettimeout", "settimeout", "_sslobj", "do_handshake"]
   localsplusnames := #["self", "block", "timeout"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_CONST, arg := 0 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[163, 58, 65, 48, 0, 193, 48, 19, 66, 3, 3]
 }
 
 def w13g_Lib_ssl_py_SSLSocket_do_handshake_spec : Prop :=
@@ -766,7 +757,6 @@ theorem w13g_Lib_ssl_py_SSLSocket_do_handshake_wp : w13g_Lib_ssl_py_SSLSocket_do
   unfold w13g_Lib_ssl_py_SSLSocket_do_handshake_spec
   intros
   bytecode_wp
-
 
 def w13g_Lib_ssl_py_SSLSocket_connect_code : Code :=
 {
@@ -820,7 +810,6 @@ theorem w13g_Lib_ssl_py_SSLSocket_connect_wp : w13g_Lib_ssl_py_SSLSocket_connect
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13g_Lib_ssl_py_SSLSocket_connect_ex_code : Code :=
 {
   name := "connect_ex"
@@ -872,7 +861,6 @@ theorem w13g_Lib_ssl_py_SSLSocket_connect_ex_wp : w13g_Lib_ssl_py_SSLSocket_conn
   unfold w13g_Lib_ssl_py_SSLSocket_connect_ex_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13g_Lib_ssl_py_SSLSocket_get_channel_binding_code : Code :=
 {
@@ -972,7 +960,6 @@ theorem w13g_Lib_ssl_py_SSLSocket_get_channel_binding_wp : w13g_Lib_ssl_py_SSLSo
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13g_Lib_ssl_py_SSLSocket_version_code : Code :=
 {
   name := "version"
@@ -1040,7 +1027,6 @@ theorem w13g_Lib_ssl_py_SSLSocket_version_wp : w13g_Lib_ssl_py_SSLSocket_version
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13g_Lib_ssl_py_DER_cert_to_PEM_cert_code (k_1 : Val) : Code :=
 {
   name := "DER_cert_to_PEM_cert"
@@ -1107,7 +1093,6 @@ theorem w13g_Lib_ssl_py_DER_cert_to_PEM_cert_wp : w13g_Lib_ssl_py_DER_cert_to_PE
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13g_Lib_ssl_py_get_protocol_name_code : Code :=
 {
   name := "get_protocol_name"
@@ -1159,7 +1144,6 @@ theorem w13g_Lib_ssl_py_get_protocol_name_wp : w13g_Lib_ssl_py_get_protocol_name
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13g_Lib_stringprep_py_in_table_a1_code (k_4 : Val) : Code :=
 {
   name := "in_table_a1"
@@ -1194,7 +1178,6 @@ theorem w13g_Lib_stringprep_py_in_table_a1_wp : w13g_Lib_stringprep_py_in_table_
   unfold w13g_Lib_stringprep_py_in_table_a1_spec
   intros
   bytecode_wp
-
 
 def w13g_Lib_stringprep_py_in_table_b1_code : Code :=
 {
@@ -1247,7 +1230,6 @@ theorem w13g_Lib_stringprep_py_in_table_b1_wp : w13g_Lib_stringprep_py_in_table_
   unfold w13g_Lib_stringprep_py_in_table_b1_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13g_Lib_stringprep_py_map_table_b3_code : Code :=
 {
@@ -1336,7 +1318,6 @@ theorem w13g_Lib_stringprep_py_map_table_b3_wp : w13g_Lib_stringprep_py_map_tabl
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13g_Lib_stringprep_py_map_table_b2_code : Code :=
 {
   name := "map_table_b2"
@@ -1353,6 +1334,7 @@ def w13g_Lib_stringprep_py_map_table_b2_code : Code :=
   names := #["map_table_b3", "unicodedata_320", "normalize", "join"]
   localsplusnames := #["a", "al", "b", "ch", "bl", "c"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_GLOBAL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_CONST, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_COMMON_CONSTANT, arg := 8 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 2 }, { op := .LOAD_FAST_AND_CLEAR, arg := 3 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 16 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_GLOBAL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_CONST, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 5 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 37 }, { op := .COMPARE_OP, arg := 119 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 3 }, { op := .RERAISE, arg := 0 }]
+  exceptiontable := #[178, 22, 65, 48, 8]
 }
 
 def w13g_Lib_stringprep_py_map_table_b2_spec : Prop :=
@@ -1371,7 +1353,6 @@ theorem w13g_Lib_stringprep_py_map_table_b2_wp : w13g_Lib_stringprep_py_map_tabl
   unfold w13g_Lib_stringprep_py_map_table_b2_spec
   intros
   bytecode_wp
-
 
 def w13g_Lib_stringprep_py_in_table_c11_code : Code :=
 {
@@ -1419,7 +1400,6 @@ theorem w13g_Lib_stringprep_py_in_table_c11_wp : w13g_Lib_stringprep_py_in_table
   unfold w13g_Lib_stringprep_py_in_table_c11_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13g_Lib_stringprep_py_in_table_c12_code : Code :=
 {
@@ -1494,7 +1474,6 @@ theorem w13g_Lib_stringprep_py_in_table_c12_wp : w13g_Lib_stringprep_py_in_table
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13g_Lib_stringprep_py_in_table_c11_c12_code : Code :=
 {
   name := "in_table_c11_c12"
@@ -1546,7 +1525,6 @@ theorem w13g_Lib_stringprep_py_in_table_c11_c12_wp : w13g_Lib_stringprep_py_in_t
   unfold w13g_Lib_stringprep_py_in_table_c11_c12_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w13g_Lib_stringprep_py_in_table_c21_code : Code :=
 {
@@ -1625,7 +1603,6 @@ theorem w13g_Lib_stringprep_py_in_table_c21_wp : w13g_Lib_stringprep_py_in_table
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13g_Lib_stringprep_py_in_table_c22_code : Code :=
 {
   name := "in_table_c22"
@@ -1660,7 +1637,6 @@ theorem w13g_Lib_stringprep_py_in_table_c22_wp : w13g_Lib_stringprep_py_in_table
   unfold w13g_Lib_stringprep_py_in_table_c22_spec
   intros
   bytecode_wp
-
 
 def w13g_Lib_stringprep_py_in_table_c21_c22_code : Code :=
 {
@@ -1741,7 +1717,6 @@ theorem w13g_Lib_stringprep_py_in_table_c21_c22_wp : w13g_Lib_stringprep_py_in_t
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13g_Lib_stringprep_py_in_table_c3_code : Code :=
 {
   name := "in_table_c3"
@@ -1794,7 +1769,6 @@ theorem w13g_Lib_stringprep_py_in_table_c3_wp : w13g_Lib_stringprep_py_in_table_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w13g_Lib_stringprep_py_in_table_c4_code (k_3 : Val) : Code :=
 {
   name := "in_table_c4"
@@ -1829,7 +1803,6 @@ theorem w13g_Lib_stringprep_py_in_table_c4_wp : w13g_Lib_stringprep_py_in_table_
   unfold w13g_Lib_stringprep_py_in_table_c4_spec
   intros
   bytecode_wp
-
 
 def w13g_Lib_stringprep_py_in_table_c5_code : Code :=
 {
@@ -1882,7 +1855,6 @@ theorem w13g_Lib_stringprep_py_in_table_c5_wp : w13g_Lib_stringprep_py_in_table_
   unfold w13g_Lib_stringprep_py_in_table_c5_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w13g-Lib-ssl-py-SSLSocket-client-sigalg"

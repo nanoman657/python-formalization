@@ -63,7 +63,6 @@ theorem w9j_Lib_asyncio_base_subprocess_py_BaseSubprocessTransport__start_wp : w
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w9j_Lib_asyncio_base_subprocess_py_BaseSubprocessTransport_get_pipe_transport_code : Code :=
 {
   name := "get_pipe_transport"
@@ -130,7 +129,6 @@ theorem w9j_Lib_asyncio_base_subprocess_py_BaseSubprocessTransport_get_pipe_tran
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w9j_Lib_asyncio_base_subprocess_py_BaseSubprocessTransport__check_proc_code : Code :=
 {
@@ -199,7 +197,6 @@ theorem w9j_Lib_asyncio_base_subprocess_py_BaseSubprocessTransport__check_proc_w
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w9j_Lib_asyncio_base_subprocess_py_BaseSubprocessTransport_send_signal_code : Code :=
 {
   name := "send_signal"
@@ -216,6 +213,7 @@ def w9j_Lib_asyncio_base_subprocess_py_BaseSubprocessTransport_send_signal_code 
   names := #["_check_proc", "_returncode", "os", "kill", "_proc", "pid", "ProcessLookupError"]
   localsplusnames := #["self", "signal"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_NONE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[163, 43, 65, 16, 0, 193, 16, 11, 65, 31, 3, 193, 30, 1, 65, 31, 3]
 }
 
 def w9j_Lib_asyncio_base_subprocess_py_BaseSubprocessTransport_send_signal_spec : Prop :=
@@ -280,7 +278,6 @@ theorem w9j_Lib_asyncio_base_subprocess_py_BaseSubprocessTransport_send_signal_w
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w9j_Lib_asyncio_base_subprocess_py_WriteSubprocessPipeProto___repr___code : Code :=
 {
   name := "__repr__"
@@ -335,7 +332,6 @@ theorem w9j_Lib_asyncio_base_subprocess_py_WriteSubprocessPipeProto___repr___wp 
   unfold w9j_Lib_asyncio_base_subprocess_py_WriteSubprocessPipeProto___repr___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w9j_Lib_asyncio_coroutines_py__is_debug_mode_code : Code :=
 {
@@ -435,7 +431,6 @@ theorem w9j_Lib_asyncio_coroutines_py__is_debug_mode_wp : w9j_Lib_asyncio_corout
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w9j_Lib_asyncio_coroutines_py_iscoroutinefunction_code (k_3 : Val) (k_4 : Val) : Code :=
 {
   name := "iscoroutinefunction"
@@ -498,7 +493,6 @@ theorem w9j_Lib_asyncio_coroutines_py_iscoroutinefunction_wp : w9j_Lib_asyncio_c
   unfold w9j_Lib_asyncio_coroutines_py_iscoroutinefunction_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w9j_Lib_asyncio_coroutines_py__iscoroutinefunction_code : Code :=
 {
@@ -575,7 +569,6 @@ theorem w9j_Lib_asyncio_coroutines_py__iscoroutinefunction_wp : w9j_Lib_asyncio_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w9j_Lib_asyncio_coroutines_py_iscoroutine_code : Code :=
 {
@@ -654,7 +647,6 @@ theorem w9j_Lib_asyncio_coroutines_py_iscoroutine_wp : w9j_Lib_asyncio_coroutine
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w9j_Lib_asyncio_events_py_Handle___repr___code : Code :=
 {
   name := "__repr__"
@@ -732,7 +724,6 @@ theorem w9j_Lib_asyncio_events_py_Handle___repr___wp : w9j_Lib_asyncio_events_py
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w9j_Lib_asyncio_events_py_Handle_cancel_code : Code :=
 {
@@ -834,7 +825,6 @@ theorem w9j_Lib_asyncio_events_py_Handle_cancel_wp : w9j_Lib_asyncio_events_py_H
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w9j_Lib_asyncio_events_py_TimerHandle___lt___code : Code :=
 {
   name := "__lt__"
@@ -909,7 +899,6 @@ theorem w9j_Lib_asyncio_events_py_TimerHandle___lt___wp : w9j_Lib_asyncio_events
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w9j_Lib_asyncio_events_py_TimerHandle___le___code : Code :=
 {
@@ -1015,7 +1004,6 @@ theorem w9j_Lib_asyncio_events_py_TimerHandle___le___wp : w9j_Lib_asyncio_events
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w9j_Lib_asyncio_events_py_TimerHandle___gt___code : Code :=
 {
   name := "__gt__"
@@ -1090,7 +1078,6 @@ theorem w9j_Lib_asyncio_events_py_TimerHandle___gt___wp : w9j_Lib_asyncio_events
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w9j_Lib_asyncio_events_py_TimerHandle___ge___code : Code :=
 {
@@ -1195,7 +1182,6 @@ theorem w9j_Lib_asyncio_events_py_TimerHandle___ge___wp : w9j_Lib_asyncio_events
    by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w9j_Lib_asyncio_events_py_TimerHandle___eq___code : Code :=
 {
@@ -1364,7 +1350,6 @@ theorem w9j_Lib_asyncio_events_py_TimerHandle___eq___wp : w9j_Lib_asyncio_events
    by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w9j-Lib-asyncio-base-subprocess-py-BaseSubprocessTransport--start"

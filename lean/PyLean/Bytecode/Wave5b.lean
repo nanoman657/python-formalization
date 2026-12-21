@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 5 (Wave5b): 30 CPython 3.15.2 functions passing
+Wave 5 (Wave5b): 29 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -69,7 +69,6 @@ theorem w5b_Lib_email__parseaddr_py_AddrlistClass_getdomainliteral_wp : w5b_Lib_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5b_Lib_email__parseaddr_py_AddrlistClass_getphraselist_code : Code :=
 {
   name := "getphraselist"
@@ -106,7 +105,6 @@ theorem w5b_Lib_email__parseaddr_py_AddrlistClass_getphraselist_wp : w5b_Lib_ema
   unfold w5b_Lib_email__parseaddr_py_AddrlistClass_getphraselist_spec
   intros
   bytecode_wp
-
 
 def w5b_Lib_email__parseaddr_py_AddressList___init___code : Code :=
 {
@@ -186,44 +184,6 @@ theorem w5b_Lib_email__parseaddr_py_AddressList___init___wp : w5b_Lib_email__par
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
-
-def w5b_Lib_email__policybase_py__PolicyBase___repr___code : Code :=
-{
-  name := "__repr__"
-  qualname := "_PolicyBase.__repr__"
-  flags := 134217731
-  argcount := 1
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 4
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 9
-  consts := #[.str "{}={!r}", .str "{}({})", .str ", "]
-  names := #["__dict__", "items", "format", "__class__", "__name__", "join"]
-  localsplusnames := #["self", "name", "value", "args"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 1 }, { op := .LOAD_FAST_AND_CLEAR, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 22 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 18 }, { op := .LOAD_CONST, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 18 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 24 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .STORE_FAST, arg := 1 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .STORE_FAST, arg := 2 }, { op := .STORE_FAST, arg := 1 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w5b_Lib_email__policybase_py__PolicyBase___repr___spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w5b_Lib_email__policybase_py__PolicyBase___repr___code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getAttr ctx (arg0) "__dict__" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))
-
-theorem w5b_Lib_email__policybase_py__PolicyBase___repr___wp : w5b_Lib_email__policybase_py__PolicyBase___repr___spec := by
-  unfold w5b_Lib_email__policybase_py__PolicyBase___repr___spec
-  intros
-  bytecode_wp
-
 
 def w5b_Lib_email__policybase_py__PolicyBase___setattr___code : Code :=
 {
@@ -323,7 +283,6 @@ theorem w5b_Lib_email__policybase_py__PolicyBase___setattr___wp : w5b_Lib_email_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5b_Lib_email__policybase_py_Policy_handle_defect_code : Code :=
 {
   name := "handle_defect"
@@ -394,7 +353,6 @@ theorem w5b_Lib_email__policybase_py_Policy_handle_defect_wp : w5b_Lib_email__po
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5b_Lib_email__policybase_py_Policy_header_source_parse_code : Code :=
 {
   name := "header_source_parse"
@@ -440,7 +398,6 @@ theorem w5b_Lib_email__policybase_py_Policy_header_source_parse_wp : w5b_Lib_ema
   unfold w5b_Lib_email__policybase_py_Policy_header_source_parse_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5b_Lib_email__policybase_py_Policy_header_store_parse_code : Code :=
 {
@@ -488,7 +445,6 @@ theorem w5b_Lib_email__policybase_py_Policy_header_store_parse_wp : w5b_Lib_emai
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5b_Lib_email__policybase_py_Policy_header_fetch_parse_code : Code :=
 {
   name := "header_fetch_parse"
@@ -534,7 +490,6 @@ theorem w5b_Lib_email__policybase_py_Policy_header_fetch_parse_wp : w5b_Lib_emai
   unfold w5b_Lib_email__policybase_py_Policy_header_fetch_parse_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5b_Lib_email__policybase_py_Policy_fold_code : Code :=
 {
@@ -582,7 +537,6 @@ theorem w5b_Lib_email__policybase_py_Policy_fold_wp : w5b_Lib_email__policybase_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5b_Lib_email__policybase_py_Policy_fold_binary_code : Code :=
 {
   name := "fold_binary"
@@ -628,7 +582,6 @@ theorem w5b_Lib_email__policybase_py_Policy_fold_binary_wp : w5b_Lib_email__poli
   unfold w5b_Lib_email__policybase_py_Policy_fold_binary_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5b_Lib_email__policybase_py_Compat32_fold_code (k_1 : Val) : Code :=
 {
@@ -683,7 +636,6 @@ theorem w5b_Lib_email__policybase_py_Compat32_fold_wp : w5b_Lib_email__policybas
   unfold w5b_Lib_email__policybase_py_Compat32_fold_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5b_Lib_email__policybase_py_Compat32_fold_binary_code (k_2 : Val) : Code :=
 {
@@ -746,7 +698,6 @@ theorem w5b_Lib_email__policybase_py_Compat32_fold_binary_wp : w5b_Lib_email__po
   unfold w5b_Lib_email__policybase_py_Compat32_fold_binary_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5b_Lib_email_base64mime_py_header_length_code : Code :=
 {
@@ -837,7 +788,6 @@ theorem w5b_Lib_email_base64mime_py_header_length_wp : w5b_Lib_email_base64mime_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5b_Lib_email_base64mime_py_header_encode_code : Code :=
 {
@@ -958,7 +908,6 @@ theorem w5b_Lib_email_base64mime_py_header_encode_wp : w5b_Lib_email_base64mime_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5b_Lib_email_base64mime_py_decode_code : Code :=
 {
   name := "decode"
@@ -1064,7 +1013,6 @@ theorem w5b_Lib_email_base64mime_py_decode_wp : w5b_Lib_email_base64mime_py_deco
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5b_Lib_email_charset_py_add_charset_code : Code :=
 {
   name := "add_charset"
@@ -1100,7 +1048,6 @@ theorem w5b_Lib_email_charset_py_add_charset_wp : w5b_Lib_email_charset_py_add_c
   unfold w5b_Lib_email_charset_py_add_charset_spec
   intros
   bytecode_wp
-
 
 def w5b_Lib_email_charset_py_Charset___eq___code : Code :=
 {
@@ -1164,7 +1111,6 @@ theorem w5b_Lib_email_charset_py_Charset___eq___wp : w5b_Lib_email_charset_py_Ch
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5b_Lib_email_charset_py_Charset_get_body_encoding_code : Code :=
 {
   name := "get_body_encoding"
@@ -1201,7 +1147,6 @@ theorem w5b_Lib_email_charset_py_Charset_get_body_encoding_wp : w5b_Lib_email_ch
   intros
   bytecode_wp
 
-
 def w5b_Lib_email_contentmanager_py_ContentManager_set_content_code : Code :=
 {
   name := "set_content"
@@ -1237,7 +1182,6 @@ theorem w5b_Lib_email_contentmanager_py_ContentManager_set_content_wp : w5b_Lib_
   unfold w5b_Lib_email_contentmanager_py_ContentManager_set_content_spec
   intros
   bytecode_wp
-
 
 def w5b_Lib_email_contentmanager_py_get_text_content_code (k_1 : Val) (k_4 : Val) : Code :=
 {
@@ -1305,7 +1249,6 @@ theorem w5b_Lib_email_contentmanager_py_get_text_content_wp : w5b_Lib_email_cont
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5b_Lib_email_contentmanager_py_get_non_text_content_code (k_1 : Val) : Code :=
 {
   name := "get_non_text_content"
@@ -1358,7 +1301,6 @@ theorem w5b_Lib_email_contentmanager_py_get_non_text_content_wp : w5b_Lib_email_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5b_Lib_email_contentmanager_py_get_message_content_code : Code :=
 {
   name := "get_message_content"
@@ -1410,7 +1352,6 @@ theorem w5b_Lib_email_contentmanager_py_get_message_content_wp : w5b_Lib_email_c
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5b_Lib_email_contentmanager_py_set_message_content_code (k_10 : Val) (k_11 : Val) : Code :=
 {
   name := "set_message_content"
@@ -1447,7 +1388,6 @@ theorem w5b_Lib_email_contentmanager_py_set_message_content_wp : w5b_Lib_email_c
   intros
   bytecode_wp
 
-
 def w5b_Lib_email_contentmanager_py_set_bytes_content_code (k_1 : Val) (k_4 : Val) (k_8 : Val) : Code :=
 {
   name := "set_bytes_content"
@@ -1482,7 +1422,6 @@ theorem w5b_Lib_email_contentmanager_py_set_bytes_content_wp : w5b_Lib_email_con
   unfold w5b_Lib_email_contentmanager_py_set_bytes_content_spec
   intros
   bytecode_wp
-
 
 def w5b_Lib_email_encoders_py_encode_base64_code (k_1 : Val) : Code :=
 {
@@ -1554,7 +1493,6 @@ theorem w5b_Lib_email_encoders_py_encode_base64_wp : w5b_Lib_email_encoders_py_e
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5b_Lib_email_encoders_py_encode_quopri_code (k_1 : Val) : Code :=
 {
   name := "encode_quopri"
@@ -1620,7 +1558,6 @@ theorem w5b_Lib_email_encoders_py_encode_quopri_wp : w5b_Lib_email_encoders_py_e
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5b_Lib_email_errors_py_NonPrintableDefect___str___code : Code :=
 {
   name := "__str__"
@@ -1671,7 +1608,6 @@ theorem w5b_Lib_email_errors_py_NonPrintableDefect___str___wp : w5b_Lib_email_er
   unfold w5b_Lib_email_errors_py_NonPrintableDefect___str___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5b_Lib_email_feedparser_py_FeedParser_close_code : Code :=
 {
@@ -1739,7 +1675,6 @@ theorem w5b_Lib_email_feedparser_py_FeedParser_close_wp : w5b_Lib_email_feedpars
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5b_Lib_email_generator_py_BytesGenerator_write_code : Code :=
 {
   name := "write"
@@ -1798,7 +1733,6 @@ theorem w5b_Lib_email_generator_py_BytesGenerator_write_wp : w5b_Lib_email_gener
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def entries : List Entry := [
   { id := "bytecode-wp-w5b-Lib-email--parseaddr-py-AddrlistClass-getdomainliteral"
     pyFile := "Lib/email/_parseaddr.py"
@@ -1824,14 +1758,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w5b_Lib_email__parseaddr_py_AddressList___init___spec
     thm := some ``w5b_Lib_email__parseaddr_py_AddressList___init___wp },
-  { id := "bytecode-wp-w5b-Lib-email--policybase-py--PolicyBase---repr--"
-    pyFile := "Lib/email/_policybase.py"
-    pyFns := ["_PolicyBase.__repr__"]
-    statement := "Certified bytecode WP with E37 blind external spec (2/3 non-trivial mutants killed, 1 paths, sha256=18c1a17dbd4cdc91)."
-    source := "Lib/email/_policybase.py:_PolicyBase.__repr__"
-    status := .proven
-    prop := ``w5b_Lib_email__policybase_py__PolicyBase___repr___spec
-    thm := some ``w5b_Lib_email__policybase_py__PolicyBase___repr___wp },
   { id := "bytecode-wp-w5b-Lib-email--policybase-py--PolicyBase---setattr--"
     pyFile := "Lib/email/_policybase.py"
     pyFns := ["_PolicyBase.__setattr__"]

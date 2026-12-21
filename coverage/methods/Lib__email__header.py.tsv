@@ -1,12 +1,12 @@
 file	line	endline	name	signature	status	entry	note
 Lib/email/header.py	59	156	decode_header	decode_header(header)	todo		
-Lib/email/header.py	159	181	make_header	make_header(decoded_seq, maxlinelen=None, header_name=None, continuation_ws=' ')	todo		
-Lib/email/header.py	185	230	Header.__init__	__init__(self, s=None, charset=None, maxlinelen=None, header_name=None, continuation_ws=' ', errors='strict')	todo		
-Lib/email/header.py	232	260	Header.__str__	__str__(self)	todo		
-Lib/email/header.py	264	268	Header.__eq__	__eq__(self, other)	todo		
-Lib/email/header.py	270	311	Header.append	append(self, s, charset=None, errors='strict')	todo		
-Lib/email/header.py	313	316	Header._nonctext	_nonctext(self, s)	todo		
-Lib/email/header.py	318	396	Header.encode	encode(self, splitchars=';, \\t', maxlinelen=None, linesep='\\n')	todo		
+Lib/email/header.py	159	181	make_header	make_header(decoded_seq, maxlinelen=None, header_name=None, continuation_ws=' ')	modelled	bytecode-wp-w17d-Lib-email-header-py-make-header	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/header.py	185	230	Header.__init__	__init__(self, s=None, charset=None, maxlinelen=None, header_name=None, continuation_ws=' ', errors='strict')	modelled	bytecode-wp-w17d-Lib-email-header-py-Header---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/header.py	232	260	Header.__str__	__str__(self)	modelled	bytecode-wp-w17d-Lib-email-header-py-Header---str--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/header.py	264	268	Header.__eq__	__eq__(self, other)	modelled	bytecode-wp-w5c-Lib-email-header-py-Header---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/header.py	270	311	Header.append	append(self, s, charset=None, errors='strict')	modelled	bytecode-wp-w6b-Lib-email-header-py-Header-append	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/header.py	313	316	Header._nonctext	_nonctext(self, s)	modelled	bytecode-wp-w17d-Lib-email-header-py-Header--nonctext	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/header.py	318	396	Header.encode	encode(self, splitchars=';, \\t', maxlinelen=None, linesep='\\n')	modelled	bytecode-wp-w5c-Lib-email-header-py-Header-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/header.py	398	414	Header._normalize	_normalize(self)	todo		
 Lib/email/header.py	418	424	_ValueFormatter.__init__	__init__(self, headerlen, maxlen, continuation_ws, splitchars)	todo		
 Lib/email/header.py	426	428	_ValueFormatter._str	_str(self, linesep)	todo		

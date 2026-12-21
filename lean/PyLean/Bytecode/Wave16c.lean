@@ -93,7 +93,6 @@ theorem w16c_Lib_idlelib_textview_py_ViewWindow_ok_wp : w16c_Lib_idlelib_textvie
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16c_Lib_idlelib_textview_py_view_text_code (k_1 : Val) : Code :=
 {
   name := "view_text"
@@ -150,7 +149,6 @@ theorem w16c_Lib_idlelib_textview_py_view_text_wp : w16c_Lib_idlelib_textview_py
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16c_Lib_idlelib_tooltip_py_TooltipBase_get_position_code : Code :=
 {
   name := "get_position"
@@ -204,7 +202,6 @@ theorem w16c_Lib_idlelib_tooltip_py_TooltipBase_get_position_wp : w16c_Lib_idlel
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16c_Lib_idlelib_tooltip_py_TooltipBase_showcontents_code : Code :=
 {
   name := "showcontents"
@@ -251,7 +248,6 @@ theorem w16c_Lib_idlelib_tooltip_py_TooltipBase_showcontents_wp : w16c_Lib_idlel
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16c_Lib_idlelib_tooltip_py_TooltipBase_hidetip_code : Code :=
 {
   name := "hidetip"
@@ -268,6 +264,7 @@ def w16c_Lib_idlelib_tooltip_py_TooltipBase_hidetip_code : Code :=
   names := #["tipwindow", "destroy", "TclError"]
   localsplusnames := #["self", "tw"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .STORE_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 20 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[158, 16, 50, 0, 178, 11, 65, 1, 3, 193, 0, 1, 65, 1, 3]
 }
 
 def w16c_Lib_idlelib_tooltip_py_TooltipBase_hidetip_spec : Prop :=
@@ -321,7 +318,6 @@ theorem w16c_Lib_idlelib_tooltip_py_TooltipBase_hidetip_wp : w16c_Lib_idlelib_to
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16c_Lib_idlelib_tooltip_py_OnHoverTooltipBase__show_event_code : Code :=
 {
@@ -394,7 +390,6 @@ theorem w16c_Lib_idlelib_tooltip_py_OnHoverTooltipBase__show_event_wp : w16c_Lib
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16c_Lib_idlelib_tooltip_py_OnHoverTooltipBase_unschedule_code : Code :=
 {
   name := "unschedule"
@@ -466,7 +461,6 @@ theorem w16c_Lib_idlelib_tooltip_py_OnHoverTooltipBase_unschedule_wp : w16c_Lib_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16c_Lib_idlelib_tooltip_py_Hovertip_showcontents_code (k_1 : Val) : Code :=
 {
   name := "showcontents"
@@ -529,7 +523,6 @@ theorem w16c_Lib_idlelib_tooltip_py_Hovertip_showcontents_wp : w16c_Lib_idlelib_
   unfold w16c_Lib_idlelib_tooltip_py_Hovertip_showcontents_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16c_Lib_idlelib_tree_py_TreeNode_select_code : Code :=
 {
@@ -615,7 +608,6 @@ theorem w16c_Lib_idlelib_tree_py_TreeNode_select_wp : w16c_Lib_idlelib_tree_py_T
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16c_Lib_idlelib_tree_py_TreeNode_deselect_code : Code :=
 {
   name := "deselect"
@@ -695,7 +687,6 @@ theorem w16c_Lib_idlelib_tree_py_TreeNode_deselect_wp : w16c_Lib_idlelib_tree_py
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16c_Lib_idlelib_tree_py_TreeNode_deselectall_code : Code :=
 {
   name := "deselectall"
@@ -768,7 +759,6 @@ theorem w16c_Lib_idlelib_tree_py_TreeNode_deselectall_wp : w16c_Lib_idlelib_tree
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16c_Lib_idlelib_tree_py_TreeNode_flip_code : Code :=
 {
   name := "flip"
@@ -804,7 +794,6 @@ theorem w16c_Lib_idlelib_tree_py_TreeNode_flip_wp : w16c_Lib_idlelib_tree_py_Tre
   unfold w16c_Lib_idlelib_tree_py_TreeNode_flip_spec
   intros
   bytecode_wp
-
 
 def w16c_Lib_idlelib_tree_py_TreeNode_expand_code : Code :=
 {
@@ -859,7 +848,6 @@ theorem w16c_Lib_idlelib_tree_py_TreeNode_expand_wp : w16c_Lib_idlelib_tree_py_T
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16c_Lib_idlelib_tree_py_TreeNode_collapse_code : Code :=
 {
   name := "collapse"
@@ -896,7 +884,6 @@ theorem w16c_Lib_idlelib_tree_py_TreeNode_collapse_wp : w16c_Lib_idlelib_tree_py
   intros
   bytecode_wp
 
-
 def w16c_Lib_idlelib_tree_py_TreeNode_view_code : Code :=
 {
   name := "view"
@@ -932,7 +919,6 @@ theorem w16c_Lib_idlelib_tree_py_TreeNode_view_wp : w16c_Lib_idlelib_tree_py_Tre
   unfold w16c_Lib_idlelib_tree_py_TreeNode_view_spec
   intros
   bytecode_wp
-
 
 def w16c_Lib_idlelib_tree_py_TreeNode_lastvisiblechild_code : Code :=
 {
@@ -981,7 +967,6 @@ theorem w16c_Lib_idlelib_tree_py_TreeNode_lastvisiblechild_wp : w16c_Lib_idlelib
   unfold w16c_Lib_idlelib_tree_py_TreeNode_lastvisiblechild_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16c_Lib_idlelib_tree_py_TreeNode_select_or_edit_code : Code :=
 {
@@ -1089,7 +1074,6 @@ theorem w16c_Lib_idlelib_tree_py_TreeNode_select_or_edit_wp : w16c_Lib_idlelib_t
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16c_Lib_idlelib_tree_py_TreeNode_edit_code (k_1 : Val) (k_3 : Val) : Code :=
 {
   name := "edit"
@@ -1185,7 +1169,6 @@ theorem w16c_Lib_idlelib_tree_py_TreeNode_edit_wp : w16c_Lib_idlelib_tree_py_Tre
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16c_Lib_idlelib_tree_py_TreeItem__IsExpandable_code : Code :=
 {
   name := "_IsExpandable"
@@ -1255,7 +1238,6 @@ theorem w16c_Lib_idlelib_tree_py_TreeItem__IsExpandable_wp : w16c_Lib_idlelib_tr
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16c_Lib_idlelib_tree_py_TreeItem_IsExpandable_code : Code :=
 {
   name := "IsExpandable"
@@ -1289,7 +1271,6 @@ theorem w16c_Lib_idlelib_tree_py_TreeItem_IsExpandable_wp : w16c_Lib_idlelib_tre
   unfold w16c_Lib_idlelib_tree_py_TreeItem_IsExpandable_spec
   intros
   bytecode_wp
-
 
 def w16c_Lib_idlelib_tree_py_TreeItem__GetSubList_code : Code :=
 {
@@ -1392,7 +1373,6 @@ theorem w16c_Lib_idlelib_tree_py_TreeItem__GetSubList_wp : w16c_Lib_idlelib_tree
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16c_Lib_idlelib_tree_py_FileTreeItem_SetText_code : Code :=
 {
   name := "SetText"
@@ -1409,6 +1389,7 @@ def w16c_Lib_idlelib_tree_py_FileTreeItem_SetText_code : Code :=
   names := #["os", "path", "dirname", "join", "rename", "OSError"]
   localsplusnames := #["self", "text", "newpath"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_GLOBAL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 33 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_GLOBAL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COMPARE_OP, arg := 119 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 32 }, { op := .STORE_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[194, 24, 39, 67, 1, 0, 195, 1, 11, 67, 16, 3, 195, 15, 1, 67, 16, 3]
 }
 
 def w16c_Lib_idlelib_tree_py_FileTreeItem_SetText_spec : Prop :=
@@ -1427,7 +1408,6 @@ theorem w16c_Lib_idlelib_tree_py_FileTreeItem_SetText_wp : w16c_Lib_idlelib_tree
   unfold w16c_Lib_idlelib_tree_py_FileTreeItem_SetText_spec
   intros
   bytecode_wp
-
 
 def w16c_Lib_idlelib_tree_py_FileTreeItem_GetIconName_code : Code :=
 {
@@ -1498,7 +1478,6 @@ theorem w16c_Lib_idlelib_tree_py_FileTreeItem_GetIconName_wp : w16c_Lib_idlelib_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16c_Lib_idlelib_tree_py_ScrolledCanvas_page_up_code : Code :=
 {
   name := "page_up"
@@ -1550,7 +1529,6 @@ theorem w16c_Lib_idlelib_tree_py_ScrolledCanvas_page_up_wp : w16c_Lib_idlelib_tr
   unfold w16c_Lib_idlelib_tree_py_ScrolledCanvas_page_up_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16c_Lib_idlelib_tree_py_ScrolledCanvas_page_down_code : Code :=
 {
@@ -1604,7 +1582,6 @@ theorem w16c_Lib_idlelib_tree_py_ScrolledCanvas_page_down_wp : w16c_Lib_idlelib_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16c_Lib_idlelib_tree_py_ScrolledCanvas_unit_up_code : Code :=
 {
   name := "unit_up"
@@ -1656,7 +1633,6 @@ theorem w16c_Lib_idlelib_tree_py_ScrolledCanvas_unit_up_wp : w16c_Lib_idlelib_tr
   unfold w16c_Lib_idlelib_tree_py_ScrolledCanvas_unit_up_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16c_Lib_idlelib_tree_py_ScrolledCanvas_unit_down_code : Code :=
 {
@@ -1710,7 +1686,6 @@ theorem w16c_Lib_idlelib_tree_py_ScrolledCanvas_unit_down_wp : w16c_Lib_idlelib_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16c_Lib_idlelib_tree_py_ScrolledCanvas_zoom_height_code : Code :=
 {
   name := "zoom_height"
@@ -1762,7 +1737,6 @@ theorem w16c_Lib_idlelib_tree_py_ScrolledCanvas_zoom_height_wp : w16c_Lib_idleli
   unfold w16c_Lib_idlelib_tree_py_ScrolledCanvas_zoom_height_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16c_Lib_idlelib_undo_py_UndoDelegator_setdelegate_code : Code :=
 {
@@ -1949,7 +1923,6 @@ theorem w16c_Lib_idlelib_undo_py_UndoDelegator_setdelegate_wp : w16c_Lib_idlelib
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16c_Lib_idlelib_undo_py_UndoDelegator_set_saved_code : Code :=
 {
   name := "set_saved"
@@ -2025,7 +1998,6 @@ theorem w16c_Lib_idlelib_undo_py_UndoDelegator_set_saved_wp : w16c_Lib_idlelib_u
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w16c-Lib-idlelib-textview-py-ViewWindow-ok"

@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Lib/xml/dom/NodeFilter.py	26	27	NodeFilter.acceptNode	acceptNode(self, node)	todo		
+Lib/xml/dom/NodeFilter.py	26	27	NodeFilter.acceptNode	acceptNode(self, node)	modelled	bytecode-wp-w14g-Lib-xml-dom-NodeFilter-py-NodeFilter-acceptNode	bytecode-wp (CPython 3.15.2, E37 external spec)

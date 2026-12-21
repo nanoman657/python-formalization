@@ -81,7 +81,6 @@ theorem w14l_Lib_xml_dom_pulldom_py_SAX2DOM_ignorableWhitespace_wp : w14l_Lib_xm
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14l_Lib_xml_dom_pulldom_py_SAX2DOM_characters_code : Code :=
 {
   name := "characters"
@@ -145,7 +144,6 @@ theorem w14l_Lib_xml_dom_pulldom_py_SAX2DOM_characters_wp : w14l_Lib_xml_dom_pul
   unfold w14l_Lib_xml_dom_pulldom_py_SAX2DOM_characters_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14l_Lib_xml_dom_xmlbuilder_py_DOMBuilder_canSetFeature_code : Code :=
 {
@@ -249,7 +247,6 @@ theorem w14l_Lib_xml_dom_xmlbuilder_py_DOMBuilder_canSetFeature_wp : w14l_Lib_xm
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14l_Lib_xml_dom_xmlbuilder_py_DOMBuilder_getFeature_code : Code :=
 {
   name := "getFeature"
@@ -266,6 +263,7 @@ def w14l_Lib_xml_dom_xmlbuilder_py_DOMBuilder_getFeature_code : Code :=
   names := #["_name_xform", "getattr", "_options", "AttributeError", "datatype_normalization", "whitespace_in_element_content", "comments", "charset_overrides_xml_encoding", "namespace_declarations", "validate_if_schema", "create_entity_ref_nodes", "entities", "cdata_sections", "xml", "dom", "NotFoundErr", "repr"]
   localsplusnames := #["self", "name", "xname", "options"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .NOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 247 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST, arg := 1 }, { op := .LOAD_CONST, arg := 0 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 192 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST, arg := 3 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 158 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST, arg := 3 }, { op := .LOAD_ATTR, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 138 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST, arg := 3 }, { op := .LOAD_ATTR, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 118 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST, arg := 3 }, { op := .LOAD_ATTR, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 98 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST, arg := 3 }, { op := .LOAD_ATTR, arg := 16 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 73 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST, arg := 3 }, { op := .LOAD_ATTR, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 53 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST, arg := 3 }, { op := .LOAD_ATTR, arg := 20 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 33 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST, arg := 3 }, { op := .LOAD_ATTR, arg := 22 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST, arg := 3 }, { op := .LOAD_ATTR, arg := 24 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .UNARY_NOT, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 28 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 31 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_GLOBAL, arg := 33 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BINARY_OP, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[142, 21, 36, 0, 164, 67, 15, 68, 37, 3, 195, 53, 48, 68, 37, 3]
 }
 
 def w14l_Lib_xml_dom_xmlbuilder_py_DOMBuilder_getFeature_spec : Prop :=
@@ -307,7 +305,6 @@ theorem w14l_Lib_xml_dom_xmlbuilder_py_DOMBuilder_getFeature_wp : w14l_Lib_xml_d
   unfold w14l_Lib_xml_dom_xmlbuilder_py_DOMBuilder_getFeature_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14l_Lib_xml_dom_xmlbuilder_py_DOMBuilder_parseURI_code : Code :=
 {
@@ -399,7 +396,6 @@ theorem w14l_Lib_xml_dom_xmlbuilder_py_DOMBuilder_parseURI_wp : w14l_Lib_xml_dom
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14l_Lib_xml_dom_xmlbuilder_py_DOMBuilder_parse_code : Code :=
 {
@@ -545,7 +541,6 @@ theorem w14l_Lib_xml_dom_xmlbuilder_py_DOMBuilder_parse_wp : w14l_Lib_xml_dom_xm
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14l_Lib_xml_dom_xmlbuilder_py_DOMBuilder_parseWithContext_code : Code :=
 {
   name := "parseWithContext"
@@ -622,7 +617,6 @@ theorem w14l_Lib_xml_dom_xmlbuilder_py_DOMBuilder_parseWithContext_wp : w14l_Lib
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14l_Lib_xml_dom_xmlbuilder_py__name_xform_code : Code :=
 {
   name := "_name_xform"
@@ -678,7 +672,6 @@ theorem w14l_Lib_xml_dom_xmlbuilder_py__name_xform_wp : w14l_Lib_xml_dom_xmlbuil
   unfold w14l_Lib_xml_dom_xmlbuilder_py__name_xform_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14l_Lib_xml_dom_xmlbuilder_py_DOMEntityResolver__guess_media_encoding_code : Code :=
 {
@@ -770,7 +763,6 @@ theorem w14l_Lib_xml_dom_xmlbuilder_py_DOMEntityResolver__guess_media_encoding_w
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14l_Lib_xml_dom_xmlbuilder_py_DocumentLS__get_async_code : Code :=
 {
   name := "_get_async"
@@ -804,7 +796,6 @@ theorem w14l_Lib_xml_dom_xmlbuilder_py_DocumentLS__get_async_wp : w14l_Lib_xml_d
   unfold w14l_Lib_xml_dom_xmlbuilder_py_DocumentLS__get_async_spec
   intros
   bytecode_wp
-
 
 def w14l_Lib_xml_dom_xmlbuilder_py_DocumentLS__set_async_code : Code :=
 {
@@ -873,7 +864,6 @@ theorem w14l_Lib_xml_dom_xmlbuilder_py_DocumentLS__set_async_wp : w14l_Lib_xml_d
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14l_Lib_xml_dom_xmlbuilder_py_DocumentLS_abort_code : Code :=
 {
   name := "abort"
@@ -923,7 +913,6 @@ theorem w14l_Lib_xml_dom_xmlbuilder_py_DocumentLS_abort_wp : w14l_Lib_xml_dom_xm
   unfold w14l_Lib_xml_dom_xmlbuilder_py_DocumentLS_abort_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14l_Lib_xml_dom_xmlbuilder_py_DocumentLS_load_code : Code :=
 {
@@ -975,7 +964,6 @@ theorem w14l_Lib_xml_dom_xmlbuilder_py_DocumentLS_load_wp : w14l_Lib_xml_dom_xml
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14l_Lib_xml_dom_xmlbuilder_py_DocumentLS_loadXML_code : Code :=
 {
   name := "loadXML"
@@ -1025,7 +1013,6 @@ theorem w14l_Lib_xml_dom_xmlbuilder_py_DocumentLS_loadXML_wp : w14l_Lib_xml_dom_
   unfold w14l_Lib_xml_dom_xmlbuilder_py_DocumentLS_loadXML_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14l_Lib_xml_dom_xmlbuilder_py_DocumentLS_saveXML_code : Code :=
 {
@@ -1140,7 +1127,6 @@ theorem w14l_Lib_xml_dom_xmlbuilder_py_DocumentLS_saveXML_wp : w14l_Lib_xml_dom_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14l_Lib_xml_dom_xmlbuilder_py_DOMImplementationLS_createDOMBuilder_code : Code :=
 {
   name := "createDOMBuilder"
@@ -1212,7 +1198,6 @@ theorem w14l_Lib_xml_dom_xmlbuilder_py_DOMImplementationLS_createDOMBuilder_wp :
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14l_Lib_xml_dom_xmlbuilder_py_DOMImplementationLS_createDOMWriter_code : Code :=
 {
   name := "createDOMWriter"
@@ -1263,7 +1248,6 @@ theorem w14l_Lib_xml_dom_xmlbuilder_py_DOMImplementationLS_createDOMWriter_wp : 
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14l_Lib_xml_etree_ElementInclude_py_default_loader_code (k_4 : Val) : Code :=
 {
   name := "default_loader"
@@ -1280,6 +1264,7 @@ def w14l_Lib_xml_etree_ElementInclude_py_default_loader_code (k_4 : Val) : Code 
   names := #["open", "ElementTree", "parse", "getroot", "read"]
   localsplusnames := #["href", "parse", "encoding", "file", "data"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_CONST, arg := 0 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 68 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_GLOBAL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_CONST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_CONST, arg := 4 }, { op := .CALL_KW, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_CHECK, arg := 4 }, { op := .RETURN_VALUE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_CHECK, arg := 4 }, { op := .RETURN_VALUE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[157, 37, 66, 7, 5, 193, 44, 17, 66, 27, 5, 194, 7, 11, 66, 24, 9, 194, 27, 11, 66, 44, 9]
 }
 
 def w14l_Lib_xml_etree_ElementInclude_py_default_loader_spec : Prop :=
@@ -1299,7 +1284,6 @@ theorem w14l_Lib_xml_etree_ElementInclude_py_default_loader_wp : w14l_Lib_xml_et
   unfold w14l_Lib_xml_etree_ElementInclude_py_default_loader_spec
   intros
   bytecode_wp
-
 
 def w14l_Lib_xml_etree_ElementInclude_py__include_code : Code :=
 {
@@ -1336,7 +1320,6 @@ theorem w14l_Lib_xml_etree_ElementInclude_py__include_wp : w14l_Lib_xml_etree_El
   unfold w14l_Lib_xml_etree_ElementInclude_py__include_spec
   intros
   bytecode_wp
-
 
 def w14l_Lib_xml_etree_ElementTree_py_iselement_code : Code :=
 {
@@ -1387,7 +1370,6 @@ theorem w14l_Lib_xml_etree_ElementTree_py_iselement_wp : w14l_Lib_xml_etree_Elem
   unfold w14l_Lib_xml_etree_ElementTree_py_iselement_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14l_Lib_xml_etree_ElementTree_py_ProcessingInstruction_code : Code :=
 {
@@ -1469,7 +1451,6 @@ theorem w14l_Lib_xml_etree_ElementTree_py_ProcessingInstruction_wp : w14l_Lib_xm
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14l_Lib_xml_etree_ElementTree_py_QName___init___code : Code :=
 {
   name := "__init__"
@@ -1538,7 +1519,6 @@ theorem w14l_Lib_xml_etree_ElementTree_py_QName___init___wp : w14l_Lib_xml_etree
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14l_Lib_xml_etree_ElementTree_py_QName___repr___code : Code :=
 {
   name := "__repr__"
@@ -1589,7 +1569,6 @@ theorem w14l_Lib_xml_etree_ElementTree_py_QName___repr___wp : w14l_Lib_xml_etree
   unfold w14l_Lib_xml_etree_ElementTree_py_QName___repr___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14l_Lib_xml_etree_ElementTree_py_QName___le___code : Code :=
 {
@@ -1668,7 +1647,6 @@ theorem w14l_Lib_xml_etree_ElementTree_py_QName___le___wp : w14l_Lib_xml_etree_E
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14l_Lib_xml_etree_ElementTree_py_QName___lt___code : Code :=
 {
   name := "__lt__"
@@ -1745,7 +1723,6 @@ theorem w14l_Lib_xml_etree_ElementTree_py_QName___lt___wp : w14l_Lib_xml_etree_E
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14l_Lib_xml_etree_ElementTree_py_QName___ge___code : Code :=
 {
@@ -1824,7 +1801,6 @@ theorem w14l_Lib_xml_etree_ElementTree_py_QName___ge___wp : w14l_Lib_xml_etree_E
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14l_Lib_xml_etree_ElementTree_py_QName___gt___code : Code :=
 {
   name := "__gt__"
@@ -1902,7 +1878,6 @@ theorem w14l_Lib_xml_etree_ElementTree_py_QName___gt___wp : w14l_Lib_xml_etree_E
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14l_Lib_xml_etree_ElementTree_py_QName___eq___code : Code :=
 {
   name := "__eq__"
@@ -1979,7 +1954,6 @@ theorem w14l_Lib_xml_etree_ElementTree_py_QName___eq___wp : w14l_Lib_xml_etree_E
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14l_Lib_xml_etree_ElementTree_py_ElementTree__setroot_code : Code :=
 {
@@ -2064,7 +2038,6 @@ theorem w14l_Lib_xml_etree_ElementTree_py_ElementTree__setroot_wp : w14l_Lib_xml
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14l_Lib_xml_etree_ElementTree_py_ElementTree_find_code (k_1 : Val) (k_5 : Val) : Code :=
 {
   name := "find"
@@ -2100,7 +2073,6 @@ theorem w14l_Lib_xml_etree_ElementTree_py_ElementTree_find_wp : w14l_Lib_xml_etr
   unfold w14l_Lib_xml_etree_ElementTree_py_ElementTree_find_spec
   intros
   bytecode_wp
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w14l-Lib-xml-dom-pulldom-py-SAX2DOM-ignorableWhitespace"

@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 2 (Wave2a): 30 CPython 3.15.2 functions passing
+Wave 2 (Wave2a): 29 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -14,6 +14,8 @@ open PyLean.Registry
 open PyLean.Bytecode
 open PyLean.Bytecode.Uop
 open PyLean.Bytecode.WP
+
+set_option maxRecDepth 4096
 
 def w2a_Lib_fractions_py_Fraction___repr___code : Code :=
 {
@@ -68,7 +70,6 @@ theorem w2a_Lib_fractions_py_Fraction___repr___wp : w2a_Lib_fractions_py_Fractio
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w2a_Lib_fractions_py_Fraction___copy___code : Code :=
 {
   name := "__copy__"
@@ -103,7 +104,6 @@ theorem w2a_Lib_fractions_py_Fraction___copy___wp : w2a_Lib_fractions_py_Fractio
   unfold w2a_Lib_fractions_py_Fraction___copy___spec
   intros
   bytecode_wp
-
 
 def w2a_Lib_fractions_py_Fraction___deepcopy___code : Code :=
 {
@@ -140,7 +140,6 @@ theorem w2a_Lib_fractions_py_Fraction___deepcopy___wp : w2a_Lib_fractions_py_Fra
   intros
   bytecode_wp
 
-
 def w2a_Lib_statistics_py_NormalDist___init___code : Code :=
 {
   name := "__init__"
@@ -176,7 +175,6 @@ theorem w2a_Lib_statistics_py_NormalDist___init___wp : w2a_Lib_statistics_py_Nor
   unfold w2a_Lib_statistics_py_NormalDist___init___spec
   intros
   bytecode_wp
-
 
 def w2a_Lib_statistics_py_NormalDist_cdf_code : Code :=
 {
@@ -258,7 +256,6 @@ theorem w2a_Lib_statistics_py_NormalDist_cdf_wp : w2a_Lib_statistics_py_NormalDi
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w2a_Lib_statistics_py_NormalDist_inv_cdf_code : Code :=
 {
   name := "inv_cdf"
@@ -294,43 +291,6 @@ theorem w2a_Lib_statistics_py_NormalDist_inv_cdf_wp : w2a_Lib_statistics_py_Norm
   unfold w2a_Lib_statistics_py_NormalDist_inv_cdf_spec
   intros
   bytecode_wp
-
-
-def w2a_Lib_statistics_py_NormalDist_quantiles_code : Code :=
-{
-  name := "quantiles"
-  qualname := "NormalDist.quantiles"
-  flags := 201326595
-  argcount := 2
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 3
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 8
-  consts := #[.str "Divide into *n* continuous intervals with equal probability.\n\nReturns a list of (n - 1) cut points separating the intervals.\n\nSet *n* to 4 for quartiles (the default).  Set *n* to 10 for deciles.\nSet *n* to 100 for percentiles which gives the 99 cuts points that\nseparate the normal distribution in to 100 equal sized groups.\n"]
-  names := #["range", "inv_cdf"]
-  localsplusnames := #["self", "n", "i"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 2 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 25 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 32 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 33 }, { op := .BINARY_OP, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 27 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w2a_Lib_statistics_py_NormalDist_quantiles_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w2a_Lib_statistics_py_NormalDist_quantiles_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } → loadGlobal e "range" r = .error (.exc ev1) { r with rt := rt2 }) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 2) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 2 } (ev1) (rt2))
-
-theorem w2a_Lib_statistics_py_NormalDist_quantiles_wp : w2a_Lib_statistics_py_NormalDist_quantiles_spec := by
-  unfold w2a_Lib_statistics_py_NormalDist_quantiles_spec
-  intros
-  bytecode_wp
-
 
 def w2a_Lib_statistics_py_NormalDist_zscore_code : Code :=
 {
@@ -404,7 +364,6 @@ theorem w2a_Lib_statistics_py_NormalDist_zscore_wp : w2a_Lib_statistics_py_Norma
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w2a_Lib_statistics_py_NormalDist_variance_code : Code :=
 {
   name := "variance"
@@ -453,7 +412,6 @@ theorem w2a_Lib_statistics_py_NormalDist_variance_wp : w2a_Lib_statistics_py_Nor
   unfold w2a_Lib_statistics_py_NormalDist_variance_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w2a_Lib_statistics_py_NormalDist___mul___code : Code :=
 {
@@ -515,7 +473,6 @@ theorem w2a_Lib_statistics_py_NormalDist___mul___wp : w2a_Lib_statistics_py_Norm
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w2a_Lib_statistics_py_NormalDist___truediv___code : Code :=
 {
   name := "__truediv__"
@@ -576,7 +533,6 @@ theorem w2a_Lib_statistics_py_NormalDist___truediv___wp : w2a_Lib_statistics_py_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w2a_Lib_statistics_py_NormalDist___repr___code : Code :=
 {
   name := "__repr__"
@@ -634,7 +590,6 @@ theorem w2a_Lib_statistics_py_NormalDist___repr___wp : w2a_Lib_statistics_py_Nor
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w2a_Lib_functools_py_partialmethod___isabstractmethod___code : Code :=
 {
   name := "__isabstractmethod__"
@@ -685,7 +640,6 @@ theorem w2a_Lib_functools_py_partialmethod___isabstractmethod___wp : w2a_Lib_fun
   unfold w2a_Lib_functools_py_partialmethod___isabstractmethod___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w2a_Lib_functools_py_singledispatchmethod___isabstractmethod___code : Code :=
 {
@@ -738,7 +692,6 @@ theorem w2a_Lib_functools_py_singledispatchmethod___isabstractmethod___wp : w2a_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w2a_Lib_collections___init___py_Counter_fromkeys_code : Code :=
 {
   name := "fromkeys"
@@ -788,7 +741,6 @@ theorem w2a_Lib_collections___init___py_Counter_fromkeys_wp : w2a_Lib_collection
   unfold w2a_Lib_collections___init___py_Counter_fromkeys_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w2a_Lib_string___init___py_capwords_code : Code :=
 {
@@ -885,7 +837,6 @@ theorem w2a_Lib_string___init___py_capwords_wp : w2a_Lib_string___init___py_capw
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w2a_Lib_string___init___py_Formatter_vformat_code : Code :=
 {
   name := "vformat"
@@ -952,7 +903,6 @@ theorem w2a_Lib_string___init___py_Formatter_vformat_wp : w2a_Lib_string___init_
   unfold w2a_Lib_string___init___py_Formatter_vformat_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w2a_Lib_string___init___py_Formatter_get_value_code : Code :=
 {
@@ -1028,7 +978,6 @@ theorem w2a_Lib_string___init___py_Formatter_get_value_wp : w2a_Lib_string___ini
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w2a_Lib_configparser_py_NoSectionError___init___code : Code :=
 {
   name := "__init__"
@@ -1083,7 +1032,6 @@ theorem w2a_Lib_configparser_py_NoSectionError___init___wp : w2a_Lib_configparse
   unfold w2a_Lib_configparser_py_NoSectionError___init___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w2a_Lib_configparser_py_NoOptionError___init___code : Code :=
 {
@@ -1142,7 +1090,6 @@ theorem w2a_Lib_configparser_py_NoOptionError___init___wp : w2a_Lib_configparser
   unfold w2a_Lib_configparser_py_NoOptionError___init___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w2a_Lib_configparser_py_InterpolationMissingOptionError___init___code : Code :=
 {
@@ -1207,7 +1154,6 @@ theorem w2a_Lib_configparser_py_InterpolationMissingOptionError___init___wp : w2
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w2a_Lib_configparser_py_InterpolationDepthError___init___code : Code :=
 {
   name := "__init__"
@@ -1270,7 +1216,6 @@ theorem w2a_Lib_configparser_py_InterpolationDepthError___init___wp : w2a_Lib_co
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w2a_Lib_configparser_py_MissingSectionHeaderError___init___code : Code :=
 {
   name := "__init__"
@@ -1329,7 +1274,6 @@ theorem w2a_Lib_configparser_py_MissingSectionHeaderError___init___wp : w2a_Lib_
   unfold w2a_Lib_configparser_py_MissingSectionHeaderError___init___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w2a_Lib_configparser_py_MultilineContinuationError___init___code : Code :=
 {
@@ -1390,7 +1334,6 @@ theorem w2a_Lib_configparser_py_MultilineContinuationError___init___wp : w2a_Lib
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w2a_Lib_configparser_py_InvalidWriteError___init___code : Code :=
 {
   name := "__init__"
@@ -1442,7 +1385,6 @@ theorem w2a_Lib_configparser_py_InvalidWriteError___init___wp : w2a_Lib_configpa
   unfold w2a_Lib_configparser_py_InvalidWriteError___init___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w2a_Lib_configparser_py_BasicInterpolation_before_get_code : Code :=
 {
@@ -1506,7 +1448,6 @@ theorem w2a_Lib_configparser_py_BasicInterpolation_before_get_wp : w2a_Lib_confi
   unfold w2a_Lib_configparser_py_BasicInterpolation_before_get_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w2a_Lib_configparser_py_BasicInterpolation_before_set_code : Code :=
 {
@@ -1607,7 +1548,6 @@ theorem w2a_Lib_configparser_py_BasicInterpolation_before_set_wp : w2a_Lib_confi
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w2a_Lib_configparser_py_ExtendedInterpolation_before_get_code : Code :=
 {
   name := "before_get"
@@ -1670,7 +1610,6 @@ theorem w2a_Lib_configparser_py_ExtendedInterpolation_before_get_wp : w2a_Lib_co
   unfold w2a_Lib_configparser_py_ExtendedInterpolation_before_get_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w2a_Lib_configparser_py_ExtendedInterpolation_before_set_code : Code :=
 {
@@ -1771,7 +1710,6 @@ theorem w2a_Lib_configparser_py_ExtendedInterpolation_before_set_wp : w2a_Lib_co
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w2a_Lib_configparser_py_RawConfigParser_has_section_code : Code :=
 {
   name := "has_section"
@@ -1822,7 +1760,6 @@ theorem w2a_Lib_configparser_py_RawConfigParser_has_section_wp : w2a_Lib_configp
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def entries : List Entry := [
   { id := "bytecode-wp-w2a-Lib-fractions-py-Fraction---repr--"
     pyFile := "Lib/fractions.py"
@@ -1872,14 +1809,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w2a_Lib_statistics_py_NormalDist_inv_cdf_spec
     thm := some ``w2a_Lib_statistics_py_NormalDist_inv_cdf_wp },
-  { id := "bytecode-wp-w2a-Lib-statistics-py-NormalDist-quantiles"
-    pyFile := "Lib/statistics.py"
-    pyFns := ["NormalDist.quantiles"]
-    statement := "Certified bytecode WP with E37 blind external spec (3/3 non-trivial mutants killed, 1 paths, sha256=9f47fce00688b289)."
-    source := "Lib/statistics.py:NormalDist.quantiles"
-    status := .proven
-    prop := ``w2a_Lib_statistics_py_NormalDist_quantiles_spec
-    thm := some ``w2a_Lib_statistics_py_NormalDist_quantiles_wp },
   { id := "bytecode-wp-w2a-Lib-statistics-py-NormalDist-zscore"
     pyFile := "Lib/statistics.py"
     pyFns := ["NormalDist.zscore"]

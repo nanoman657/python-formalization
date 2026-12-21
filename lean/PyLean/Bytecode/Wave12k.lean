@@ -53,7 +53,6 @@ theorem w12k_Lib_plistlib_py__DumbXMLWriter_end_element_wp : w12k_Lib_plistlib_p
   intros
   bytecode_wp
 
-
 def w12k_Lib_plistlib_py__DumbXMLWriter_simple_element_code : Code :=
 {
   name := "simple_element"
@@ -151,7 +150,6 @@ theorem w12k_Lib_plistlib_py__DumbXMLWriter_simple_element_wp : w12k_Lib_plistli
    by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12k_Lib_plistlib_py__DumbXMLWriter_writeln_code : Code :=
 {
@@ -295,7 +293,6 @@ theorem w12k_Lib_plistlib_py__DumbXMLWriter_writeln_wp : w12k_Lib_plistlib_py__D
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12k_Lib_plistlib_py__PlistWriter___init___code : Code :=
 {
   name := "__init__"
@@ -393,7 +390,6 @@ theorem w12k_Lib_plistlib_py__PlistWriter___init___wp : w12k_Lib_plistlib_py__Pl
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12k_Lib_plistlib_py__PlistWriter_write_code : Code :=
 {
   name := "write"
@@ -456,7 +452,6 @@ theorem w12k_Lib_plistlib_py__PlistWriter_write_wp : w12k_Lib_plistlib_py__Plist
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12k_Lib_plistlib_py__is_fmt_binary_code (k_0 : Val) : Code :=
 {
   name := "_is_fmt_binary"
@@ -504,7 +499,6 @@ theorem w12k_Lib_plistlib_py__is_fmt_binary_wp : w12k_Lib_plistlib_py__is_fmt_bi
   unfold w12k_Lib_plistlib_py__is_fmt_binary_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12k_Lib_poplib_py_POP3__create_socket_code : Code :=
 {
@@ -617,7 +611,6 @@ theorem w12k_Lib_poplib_py_POP3__create_socket_wp : w12k_Lib_poplib_py_POP3__cre
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12k_Lib_poplib_py_POP3__putline_code : Code :=
 {
   name := "_putline"
@@ -653,7 +646,6 @@ theorem w12k_Lib_poplib_py_POP3__putline_wp : w12k_Lib_poplib_py_POP3__putline_s
   unfold w12k_Lib_poplib_py_POP3__putline_spec
   intros
   bytecode_wp
-
 
 def w12k_Lib_poplib_py_POP3__getline_code (k_4 : Val) : Code :=
 {
@@ -691,7 +683,6 @@ theorem w12k_Lib_poplib_py_POP3__getline_wp : w12k_Lib_poplib_py_POP3__getline_s
   intros
   bytecode_wp
 
-
 def w12k_Lib_poplib_py_POP3__getresp_code : Code :=
 {
   name := "_getresp"
@@ -728,7 +719,6 @@ theorem w12k_Lib_poplib_py_POP3__getresp_wp : w12k_Lib_poplib_py_POP3__getresp_s
   intros
   bytecode_wp
 
-
 def w12k_Lib_poplib_py_POP3__getlongresp_code (k_3 : Val) : Code :=
 {
   name := "_getlongresp"
@@ -764,7 +754,6 @@ theorem w12k_Lib_poplib_py_POP3__getlongresp_wp : w12k_Lib_poplib_py_POP3__getlo
   unfold w12k_Lib_poplib_py_POP3__getlongresp_spec
   intros
   bytecode_wp
-
 
 def w12k_Lib_poplib_py_POP3_user_code : Code :=
 {
@@ -819,7 +808,6 @@ theorem w12k_Lib_poplib_py_POP3_user_wp : w12k_Lib_poplib_py_POP3_user_spec := b
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12k_Lib_poplib_py_POP3_pass__code : Code :=
 {
   name := "pass_"
@@ -873,7 +861,6 @@ theorem w12k_Lib_poplib_py_POP3_pass__wp : w12k_Lib_poplib_py_POP3_pass__spec :=
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12k_Lib_poplib_py_POP3_stat_code : Code :=
 {
   name := "stat"
@@ -890,6 +877,7 @@ def w12k_Lib_poplib_py_POP3_stat_code : Code :=
   names := #["_shortcmd", "split", "_debugging", "print", "repr", "len", "error_proto", "int", "ValueError"]
   localsplusnames := #["self", "retval", "rets", "numMessages", "sizeMessages"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 22 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_GLOBAL, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 3 }, { op := .COMPARE_OP, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .NOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 15 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_SMALL_INT, arg := 1 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_GLOBAL, arg := 15 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_SMALL_INT, arg := 2 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 52 }, { op := .BUILD_TUPLE, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 16 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 4 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[193, 38, 36, 66, 13, 0, 194, 13, 23, 66, 36, 3]
 }
 
 def w12k_Lib_poplib_py_POP3_stat_spec : Prop :=
@@ -909,7 +897,6 @@ theorem w12k_Lib_poplib_py_POP3_stat_wp : w12k_Lib_poplib_py_POP3_stat_spec := b
   unfold w12k_Lib_poplib_py_POP3_stat_spec
   intros
   bytecode_wp
-
 
 def w12k_Lib_poplib_py_POP3_list_code : Code :=
 {
@@ -999,7 +986,6 @@ theorem w12k_Lib_poplib_py_POP3_list_wp : w12k_Lib_poplib_py_POP3_list_spec := b
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12k_Lib_poplib_py_POP3_retr_code : Code :=
 {
   name := "retr"
@@ -1052,7 +1038,6 @@ theorem w12k_Lib_poplib_py_POP3_retr_wp : w12k_Lib_poplib_py_POP3_retr_spec := b
   unfold w12k_Lib_poplib_py_POP3_retr_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12k_Lib_poplib_py_POP3_dele_code : Code :=
 {
@@ -1107,7 +1092,6 @@ theorem w12k_Lib_poplib_py_POP3_dele_wp : w12k_Lib_poplib_py_POP3_dele_spec := b
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12k_Lib_poplib_py_POP3_noop_code : Code :=
 {
   name := "noop"
@@ -1159,7 +1143,6 @@ theorem w12k_Lib_poplib_py_POP3_noop_wp : w12k_Lib_poplib_py_POP3_noop_spec := b
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12k_Lib_poplib_py_POP3_rset_code : Code :=
 {
   name := "rset"
@@ -1210,7 +1193,6 @@ theorem w12k_Lib_poplib_py_POP3_rset_wp : w12k_Lib_poplib_py_POP3_rset_spec := b
   unfold w12k_Lib_poplib_py_POP3_rset_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12k_Lib_poplib_py_POP3_quit_code : Code :=
 {
@@ -1269,7 +1251,6 @@ theorem w12k_Lib_poplib_py_POP3_quit_wp : w12k_Lib_poplib_py_POP3_quit_spec := b
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12k_Lib_poplib_py_POP3_rpop_code : Code :=
 {
   name := "rpop"
@@ -1322,7 +1303,6 @@ theorem w12k_Lib_poplib_py_POP3_rpop_wp : w12k_Lib_poplib_py_POP3_rpop_spec := b
   unfold w12k_Lib_poplib_py_POP3_rpop_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12k_Lib_poplib_py_POP3_top_code : Code :=
 {
@@ -1378,7 +1358,6 @@ theorem w12k_Lib_poplib_py_POP3_top_wp : w12k_Lib_poplib_py_POP3_top_spec := by
   unfold w12k_Lib_poplib_py_POP3_top_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12k_Lib_poplib_py_POP3_uidl_code : Code :=
 {
@@ -1468,7 +1447,6 @@ theorem w12k_Lib_poplib_py_POP3_uidl_wp : w12k_Lib_poplib_py_POP3_uidl_spec := b
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12k_Lib_poplib_py_POP3_utf8_code : Code :=
 {
   name := "utf8"
@@ -1520,7 +1498,6 @@ theorem w12k_Lib_poplib_py_POP3_utf8_wp : w12k_Lib_poplib_py_POP3_utf8_spec := b
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12k_Lib_poplib_py_POP3_SSL_stls_code : Code :=
 {
   name := "stls"
@@ -1570,7 +1547,6 @@ theorem w12k_Lib_poplib_py_POP3_SSL_stls_wp : w12k_Lib_poplib_py_POP3_SSL_stls_s
   unfold w12k_Lib_poplib_py_POP3_SSL_stls_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12k_Lib_profile_py__Utils__show_code : Code :=
 {
@@ -1660,7 +1636,6 @@ theorem w12k_Lib_profile_py__Utils__show_wp : w12k_Lib_profile_py__Utils__show_s
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12k_Lib_profile_py_run_code : Code :=
 {
   name := "run"
@@ -1718,7 +1693,6 @@ theorem w12k_Lib_profile_py_run_wp : w12k_Lib_profile_py_run_spec := by
   unfold w12k_Lib_profile_py_run_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12k_Lib_profile_py_runctx_code : Code :=
 {
@@ -1780,7 +1754,6 @@ theorem w12k_Lib_profile_py_runctx_wp : w12k_Lib_profile_py_runctx_spec := by
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12k_Lib_profile_py_Profile_trace_dispatch_code : Code :=
 {
   name := "trace_dispatch"
@@ -1817,7 +1790,6 @@ theorem w12k_Lib_profile_py_Profile_trace_dispatch_wp : w12k_Lib_profile_py_Prof
   intros
   bytecode_wp
 
-
 def w12k_Lib_profile_py_Profile_trace_dispatch_i_code : Code :=
 {
   name := "trace_dispatch_i"
@@ -1853,7 +1825,6 @@ theorem w12k_Lib_profile_py_Profile_trace_dispatch_i_wp : w12k_Lib_profile_py_Pr
   unfold w12k_Lib_profile_py_Profile_trace_dispatch_i_spec
   intros
   bytecode_wp
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w12k-Lib-plistlib-py--DumbXMLWriter-end-element"

@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Lib/curses/has_key.py	162	176	has_key	has_key(ch)	todo		
+Lib/curses/has_key.py	162	176	has_key	has_key(ch)	modelled	bytecode-wp-w17bd-Lib-curses-has-key-py-has-key	bytecode-wp (CPython 3.15.2, E37 external spec)

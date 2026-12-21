@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 15 (Wave15i): 30 CPython 3.15.2 functions passing
+Wave 15 (Wave15i): 28 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -93,7 +93,6 @@ theorem w15i_Lib_idlelib_debugger_r_py_FrameProxy__get_dict_proxy_wp : w15i_Lib_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15i_Lib_idlelib_debugger_r_py_CodeProxy___getattr___code : Code :=
 {
   name := "__getattr__"
@@ -129,7 +128,6 @@ theorem w15i_Lib_idlelib_debugger_r_py_CodeProxy___getattr___wp : w15i_Lib_idlel
   unfold w15i_Lib_idlelib_debugger_r_py_CodeProxy___getattr___spec
   intros
   bytecode_wp
-
 
 def w15i_Lib_idlelib_debugger_r_py_DictProxy___getattr___code : Code :=
 {
@@ -182,44 +180,6 @@ theorem w15i_Lib_idlelib_debugger_r_py_DictProxy___getattr___wp : w15i_Lib_idlel
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
-def w15i_Lib_idlelib_debugger_r_py_IdbProxy_get_stack_code : Code :=
-{
-  name := "get_stack"
-  qualname := "IdbProxy.get_stack"
-  flags := 134217731
-  argcount := 3
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 7
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 9
-  consts := #[.str "get_stack"]
-  names := #["call", "_fid", "FrameProxy", "conn"]
-  localsplusnames := #["self", "frame", "tbid", "stack", "i", "fid", "k"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 52 }, { op := .LOAD_FAST, arg := 3 }, { op := .LOAD_FAST_AND_CLEAR, arg := 5 }, { op := .LOAD_FAST_AND_CLEAR, arg := 6 }, { op := .SWAP, arg := 3 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 86 }, { op := .LOAD_GLOBAL, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .BUILD_TUPLE, arg := 2 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 31 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .STORE_FAST, arg := 5 }, { op := .STORE_FAST, arg := 6 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 52 }, { op := .BUILD_TUPLE, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .STORE_FAST, arg := 6 }, { op := .STORE_FAST, arg := 5 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w15i_Lib_idlelib_debugger_r_py_IdbProxy_get_stack_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w15i_Lib_idlelib_debugger_r_py_IdbProxy_get_stack_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getMethod ctx (arg0) "call" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))
-
-theorem w15i_Lib_idlelib_debugger_r_py_IdbProxy_get_stack_wp : w15i_Lib_idlelib_debugger_r_py_IdbProxy_get_stack_spec := by
-  unfold w15i_Lib_idlelib_debugger_r_py_IdbProxy_get_stack_spec
-  intros
-  bytecode_wp
-
-
 def w15i_Lib_idlelib_debugger_r_py_IdbProxy_set_continue_code : Code :=
 {
   name := "set_continue"
@@ -271,7 +231,6 @@ theorem w15i_Lib_idlelib_debugger_r_py_IdbProxy_set_continue_wp : w15i_Lib_idlel
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15i_Lib_idlelib_debugger_r_py_IdbProxy_set_step_code : Code :=
 {
   name := "set_step"
@@ -322,7 +281,6 @@ theorem w15i_Lib_idlelib_debugger_r_py_IdbProxy_set_step_wp : w15i_Lib_idlelib_d
   unfold w15i_Lib_idlelib_debugger_r_py_IdbProxy_set_step_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15i_Lib_idlelib_debugger_r_py_IdbProxy_set_next_code : Code :=
 {
@@ -377,7 +335,6 @@ theorem w15i_Lib_idlelib_debugger_r_py_IdbProxy_set_next_wp : w15i_Lib_idlelib_d
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15i_Lib_idlelib_debugger_r_py_IdbProxy_set_return_code : Code :=
 {
   name := "set_return"
@@ -431,7 +388,6 @@ theorem w15i_Lib_idlelib_debugger_r_py_IdbProxy_set_return_wp : w15i_Lib_idlelib
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15i_Lib_idlelib_debugger_r_py_IdbProxy_set_quit_code : Code :=
 {
   name := "set_quit"
@@ -482,7 +438,6 @@ theorem w15i_Lib_idlelib_debugger_r_py_IdbProxy_set_quit_wp : w15i_Lib_idlelib_d
   unfold w15i_Lib_idlelib_debugger_r_py_IdbProxy_set_quit_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15i_Lib_idlelib_debugger_r_py_IdbProxy_set_break_code : Code :=
 {
@@ -538,7 +493,6 @@ theorem w15i_Lib_idlelib_debugger_r_py_IdbProxy_set_break_wp : w15i_Lib_idlelib_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15i_Lib_idlelib_debugger_r_py_IdbProxy_clear_break_code : Code :=
 {
   name := "clear_break"
@@ -593,7 +547,6 @@ theorem w15i_Lib_idlelib_debugger_r_py_IdbProxy_clear_break_wp : w15i_Lib_idleli
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15i_Lib_idlelib_debugger_r_py_IdbProxy_clear_all_file_breaks_code : Code :=
 {
   name := "clear_all_file_breaks"
@@ -647,7 +600,6 @@ theorem w15i_Lib_idlelib_debugger_r_py_IdbProxy_clear_all_file_breaks_wp : w15i_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15i_Lib_idlelib_debugger_r_py_restart_subprocess_debugger_code : Code :=
 {
   name := "restart_subprocess_debugger"
@@ -683,7 +635,6 @@ theorem w15i_Lib_idlelib_debugger_r_py_restart_subprocess_debugger_wp : w15i_Lib
   unfold w15i_Lib_idlelib_debugger_r_py_restart_subprocess_debugger_spec
   intros
   bytecode_wp
-
 
 def w15i_Lib_idlelib_debugobj_py_ObjectTreeItem_GetIconName_code : Code :=
 {
@@ -754,7 +705,6 @@ theorem w15i_Lib_idlelib_debugobj_py_ObjectTreeItem_GetIconName_wp : w15i_Lib_id
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15i_Lib_idlelib_debugobj_py_ObjectTreeItem_IsEditable_code : Code :=
 {
   name := "IsEditable"
@@ -802,7 +752,6 @@ theorem w15i_Lib_idlelib_debugobj_py_ObjectTreeItem_IsEditable_wp : w15i_Lib_idl
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15i_Lib_idlelib_debugobj_py_ClassTreeItem_GetSubList_code : Code :=
 {
   name := "GetSubList"
@@ -837,7 +786,6 @@ theorem w15i_Lib_idlelib_debugobj_py_ClassTreeItem_GetSubList_wp : w15i_Lib_idle
   unfold w15i_Lib_idlelib_debugobj_py_ClassTreeItem_GetSubList_spec
   intros
   bytecode_wp
-
 
 def w15i_Lib_idlelib_debugobj_py_SequenceTreeItem_IsExpandable_code : Code :=
 {
@@ -890,7 +838,6 @@ theorem w15i_Lib_idlelib_debugobj_py_SequenceTreeItem_IsExpandable_wp : w15i_Lib
   unfold w15i_Lib_idlelib_debugobj_py_SequenceTreeItem_IsExpandable_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15i_Lib_idlelib_debugobj_py_make_objecttreeitem_code : Code :=
 {
@@ -981,44 +928,6 @@ theorem w15i_Lib_idlelib_debugobj_py_make_objecttreeitem_wp : w15i_Lib_idlelib_d
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
-def w15i_Lib_idlelib_debugobj_r_py_StubObjectTreeItem__GetSubList_code (k_1 : Val) : Code :=
-{
-  name := "_GetSubList"
-  qualname := "StubObjectTreeItem._GetSubList"
-  flags := 134217731
-  argcount := 1
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 3
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 8
-  consts := #[.str "_GetSubList", k_1]
-  names := #["sockio", "remotecall", "oid", "StubObjectTreeItem"]
-  localsplusnames := #["self", "sub_list", "oid"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .BUILD_MAP, arg := 0 }, { op := .CALL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST, arg := 1 }, { op := .LOAD_FAST_AND_CLEAR, arg := 2 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 25 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_GLOBAL, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 27 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w15i_Lib_idlelib_debugobj_r_py_StubObjectTreeItem__GetSubList_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (k_1 arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w15i_Lib_idlelib_debugobj_r_py_StubObjectTreeItem__GetSubList_code k_1) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getAttr ctx (arg0) "sockio" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))
-
-theorem w15i_Lib_idlelib_debugobj_r_py_StubObjectTreeItem__GetSubList_wp : w15i_Lib_idlelib_debugobj_r_py_StubObjectTreeItem__GetSubList_spec := by
-  unfold w15i_Lib_idlelib_debugobj_r_py_StubObjectTreeItem__GetSubList_spec
-  intros
-  bytecode_wp
-
-
 def w15i_Lib_idlelib_editor_py_EditorWindow_new_callback_code : Code :=
 {
   name := "new_callback"
@@ -1080,7 +989,6 @@ theorem w15i_Lib_idlelib_editor_py_EditorWindow_new_callback_wp : w15i_Lib_idlel
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15i_Lib_idlelib_editor_py_EditorWindow_home_callback_code (k_19 : Val) : Code :=
 {
   name := "home_callback"
@@ -1116,7 +1024,6 @@ theorem w15i_Lib_idlelib_editor_py_EditorWindow_home_callback_wp : w15i_Lib_idle
   unfold w15i_Lib_idlelib_editor_py_EditorWindow_home_callback_spec
   intros
   bytecode_wp
-
 
 def w15i_Lib_idlelib_editor_py_EditorWindow_set_line_and_column_code : Code :=
 {
@@ -1193,7 +1100,6 @@ theorem w15i_Lib_idlelib_editor_py_EditorWindow_set_line_and_column_wp : w15i_Li
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15i_Lib_idlelib_editor_py_EditorWindow_postwindowsmenu_code : Code :=
 {
   name := "postwindowsmenu"
@@ -1230,7 +1136,6 @@ theorem w15i_Lib_idlelib_editor_py_EditorWindow_postwindowsmenu_wp : w15i_Lib_id
   intros
   bytecode_wp
 
-
 def w15i_Lib_idlelib_editor_py_EditorWindow_handle_yview_code : Code :=
 {
   name := "handle_yview"
@@ -1266,7 +1171,6 @@ theorem w15i_Lib_idlelib_editor_py_EditorWindow_handle_yview_wp : w15i_Lib_idlel
   unfold w15i_Lib_idlelib_editor_py_EditorWindow_handle_yview_spec
   intros
   bytecode_wp
-
 
 def w15i_Lib_idlelib_editor_py_EditorWindow_about_dialog_code : Code :=
 {
@@ -1320,7 +1224,6 @@ theorem w15i_Lib_idlelib_editor_py_EditorWindow_about_dialog_wp : w15i_Lib_idlel
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15i_Lib_idlelib_editor_py_EditorWindow_config_dialog_code : Code :=
 {
   name := "config_dialog"
@@ -1372,7 +1275,6 @@ theorem w15i_Lib_idlelib_editor_py_EditorWindow_config_dialog_wp : w15i_Lib_idle
   unfold w15i_Lib_idlelib_editor_py_EditorWindow_config_dialog_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15i_Lib_idlelib_editor_py_EditorWindow_help_dialog_code : Code :=
 {
@@ -1451,7 +1353,6 @@ theorem w15i_Lib_idlelib_editor_py_EditorWindow_help_dialog_wp : w15i_Lib_idleli
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w15i_Lib_idlelib_editor_py_EditorWindow_python_docs_code (k_0 : Val) (k_3 : Val) : Code :=
 {
   name := "python_docs"
@@ -1468,6 +1369,7 @@ def w15i_Lib_idlelib_editor_py_EditorWindow_python_docs_code (k_0 : Val) (k_3 : 
   names := #["sys", "platform", "os", "startfile", "help_url", "OSError", "messagebox", "showerror", "str", "text", "webbrowser", "open"]
   localsplusnames := #["self", "event", "why"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 0 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 36 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_CONST, arg := 4 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 20 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 22 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_CONST, arg := 4 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 56 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_GLOBAL, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_GLOBAL, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 3 }, { op := .CALL_KW, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .STORE_FAST, arg := 2 }, { op := .DELETE_FAST, arg := 2 }, { op := .LOAD_CONST, arg := 4 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .STORE_FAST, arg := 2 }, { op := .DELETE_FAST, arg := 2 }, { op := .RERAISE, arg := 1 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[159, 32, 65, 35, 0, 193, 35, 11, 66, 37, 3, 193, 46, 44, 66, 32, 3, 194, 32, 5, 66, 37, 3]
 }
 
 def w15i_Lib_idlelib_editor_py_EditorWindow_python_docs_spec : Prop :=
@@ -1486,7 +1388,6 @@ theorem w15i_Lib_idlelib_editor_py_EditorWindow_python_docs_wp : w15i_Lib_idleli
   unfold w15i_Lib_idlelib_editor_py_EditorWindow_python_docs_spec
   intros
   bytecode_wp
-
 
 def w15i_Lib_idlelib_editor_py_EditorWindow_cut_code : Code :=
 {
@@ -1539,7 +1440,6 @@ theorem w15i_Lib_idlelib_editor_py_EditorWindow_cut_wp : w15i_Lib_idlelib_editor
   unfold w15i_Lib_idlelib_editor_py_EditorWindow_cut_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w15i_Lib_idlelib_editor_py_EditorWindow_copy_code : Code :=
 {
@@ -1618,7 +1518,6 @@ theorem w15i_Lib_idlelib_editor_py_EditorWindow_copy_wp : w15i_Lib_idlelib_edito
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def entries : List Entry := [
   { id := "bytecode-wp-w15i-Lib-idlelib-debugger-r-py-FrameProxy--get-dict-proxy"
     pyFile := "Lib/idlelib/debugger_r.py"
@@ -1644,14 +1543,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w15i_Lib_idlelib_debugger_r_py_DictProxy___getattr___spec
     thm := some ``w15i_Lib_idlelib_debugger_r_py_DictProxy___getattr___wp },
-  { id := "bytecode-wp-w15i-Lib-idlelib-debugger-r-py-IdbProxy-get-stack"
-    pyFile := "Lib/idlelib/debugger_r.py"
-    pyFns := ["IdbProxy.get_stack"]
-    statement := "Certified bytecode WP with E37 blind external spec (1/1 non-trivial mutants killed, 1 paths, sha256=1092c8377adf13b5)."
-    source := "Lib/idlelib/debugger_r.py:IdbProxy.get_stack"
-    status := .proven
-    prop := ``w15i_Lib_idlelib_debugger_r_py_IdbProxy_get_stack_spec
-    thm := some ``w15i_Lib_idlelib_debugger_r_py_IdbProxy_get_stack_wp },
   { id := "bytecode-wp-w15i-Lib-idlelib-debugger-r-py-IdbProxy-set-continue"
     pyFile := "Lib/idlelib/debugger_r.py"
     pyFns := ["IdbProxy.set_continue"]
@@ -1764,14 +1655,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w15i_Lib_idlelib_debugobj_py_make_objecttreeitem_spec
     thm := some ``w15i_Lib_idlelib_debugobj_py_make_objecttreeitem_wp },
-  { id := "bytecode-wp-w15i-Lib-idlelib-debugobj-r-py-StubObjectTreeItem--GetSubList"
-    pyFile := "Lib/idlelib/debugobj_r.py"
-    pyFns := ["StubObjectTreeItem._GetSubList"]
-    statement := "Certified bytecode WP with E37 blind external spec (1/1 non-trivial mutants killed, 1 paths, sha256=6b6970228da53c9b)."
-    source := "Lib/idlelib/debugobj_r.py:StubObjectTreeItem._GetSubList"
-    status := .proven
-    prop := ``w15i_Lib_idlelib_debugobj_r_py_StubObjectTreeItem__GetSubList_spec
-    thm := some ``w15i_Lib_idlelib_debugobj_r_py_StubObjectTreeItem__GetSubList_wp },
   { id := "bytecode-wp-w15i-Lib-idlelib-editor-py-EditorWindow-new-callback"
     pyFile := "Lib/idlelib/editor.py"
     pyFns := ["EditorWindow.new_callback"]

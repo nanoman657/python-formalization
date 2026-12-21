@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Lib/encodings/iso2022_kr.py	30	39	getregentry	getregentry()	todo		
+Lib/encodings/iso2022_kr.py	30	39	getregentry	getregentry()	modelled	bytecode-wp-w17x-Lib-encodings-iso2022-kr-py-getregentry	bytecode-wp (CPython 3.15.2, E37 external spec)

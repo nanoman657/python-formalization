@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 16 (Wave16k): 30 CPython 3.15.2 functions passing
+Wave 16 (Wave16k): 29 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -73,7 +73,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_tag_bind_wp : w16k_Lib_tkinter___ini
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16k_Lib_tkinter___init___py_Canvas_canvasx_code : Code :=
 {
   name := "canvasx"
@@ -134,7 +133,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_canvasx_wp : w16k_Lib_tkinter___init
   unfold w16k_Lib_tkinter___init___py_Canvas_canvasx_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16k_Lib_tkinter___init___py_Canvas_canvasy_code : Code :=
 {
@@ -197,43 +195,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_canvasy_wp : w16k_Lib_tkinter___init
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
-def w16k_Lib_tkinter___init___py_Canvas_coords_code : Code :=
-{
-  name := "coords"
-  qualname := "Canvas.coords"
-  flags := 201326599
-  argcount := 1
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 3
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 7
-  consts := #[.str "Return a list of coordinates for the item given in ARGS.", .str "coords"]
-  names := #["_flatten", "tk", "splitlist", "call", "_w", "getdouble"]
-  localsplusnames := #["self", "args", "x"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .BUILD_TUPLE, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 2 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 32 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 31 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w16k_Lib_tkinter___init___py_Canvas_coords_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w16k_Lib_tkinter___init___py_Canvas_coords_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } → loadGlobal e "_flatten" r = .error (.exc ev1) { r with rt := rt2 }) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 2) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 2 } (ev1) (rt2))
-
-theorem w16k_Lib_tkinter___init___py_Canvas_coords_wp : w16k_Lib_tkinter___init___py_Canvas_coords_spec := by
-  unfold w16k_Lib_tkinter___init___py_Canvas_coords_spec
-  intros
-  bytecode_wp
-
-
 def w16k_Lib_tkinter___init___py_Canvas_create_arc_code : Code :=
 {
   name := "create_arc"
@@ -286,7 +247,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_create_arc_wp : w16k_Lib_tkinter___i
   unfold w16k_Lib_tkinter___init___py_Canvas_create_arc_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16k_Lib_tkinter___init___py_Canvas_create_bitmap_code : Code :=
 {
@@ -341,7 +301,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_create_bitmap_wp : w16k_Lib_tkinter_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16k_Lib_tkinter___init___py_Canvas_create_image_code : Code :=
 {
   name := "create_image"
@@ -394,7 +353,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_create_image_wp : w16k_Lib_tkinter__
   unfold w16k_Lib_tkinter___init___py_Canvas_create_image_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16k_Lib_tkinter___init___py_Canvas_create_line_code : Code :=
 {
@@ -449,7 +407,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_create_line_wp : w16k_Lib_tkinter___
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16k_Lib_tkinter___init___py_Canvas_create_oval_code : Code :=
 {
   name := "create_oval"
@@ -502,7 +459,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_create_oval_wp : w16k_Lib_tkinter___
   unfold w16k_Lib_tkinter___init___py_Canvas_create_oval_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16k_Lib_tkinter___init___py_Canvas_create_polygon_code : Code :=
 {
@@ -557,7 +513,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_create_polygon_wp : w16k_Lib_tkinter
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16k_Lib_tkinter___init___py_Canvas_create_rectangle_code : Code :=
 {
   name := "create_rectangle"
@@ -610,7 +565,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_create_rectangle_wp : w16k_Lib_tkint
   unfold w16k_Lib_tkinter___init___py_Canvas_create_rectangle_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16k_Lib_tkinter___init___py_Canvas_create_text_code : Code :=
 {
@@ -665,7 +619,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_create_text_wp : w16k_Lib_tkinter___
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16k_Lib_tkinter___init___py_Canvas_create_window_code : Code :=
 {
   name := "create_window"
@@ -718,7 +671,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_create_window_wp : w16k_Lib_tkinter_
   unfold w16k_Lib_tkinter___init___py_Canvas_create_window_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16k_Lib_tkinter___init___py_Canvas_dchars_code : Code :=
 {
@@ -775,7 +727,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_dchars_wp : w16k_Lib_tkinter___init_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16k_Lib_tkinter___init___py_Canvas_delete_code : Code :=
 {
   name := "delete"
@@ -830,7 +781,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_delete_wp : w16k_Lib_tkinter___init_
   unfold w16k_Lib_tkinter___init___py_Canvas_delete_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16k_Lib_tkinter___init___py_Canvas_dtag_code : Code :=
 {
@@ -887,7 +837,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_dtag_wp : w16k_Lib_tkinter___init___
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16k_Lib_tkinter___init___py_Canvas_find_above_code : Code :=
 {
   name := "find_above"
@@ -940,7 +889,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_find_above_wp : w16k_Lib_tkinter___i
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16k_Lib_tkinter___init___py_Canvas_find_all_code : Code :=
 {
   name := "find_all"
@@ -991,7 +939,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_find_all_wp : w16k_Lib_tkinter___ini
   unfold w16k_Lib_tkinter___init___py_Canvas_find_all_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16k_Lib_tkinter___init___py_Canvas_find_below_code : Code :=
 {
@@ -1044,7 +991,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_find_below_wp : w16k_Lib_tkinter___i
   unfold w16k_Lib_tkinter___init___py_Canvas_find_below_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16k_Lib_tkinter___init___py_Canvas_find_closest_code : Code :=
 {
@@ -1101,7 +1047,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_find_closest_wp : w16k_Lib_tkinter__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16k_Lib_tkinter___init___py_Canvas_find_enclosed_code : Code :=
 {
   name := "find_enclosed"
@@ -1156,7 +1101,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_find_enclosed_wp : w16k_Lib_tkinter_
   unfold w16k_Lib_tkinter___init___py_Canvas_find_enclosed_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16k_Lib_tkinter___init___py_Canvas_find_overlapping_code : Code :=
 {
@@ -1213,7 +1157,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_find_overlapping_wp : w16k_Lib_tkint
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16k_Lib_tkinter___init___py_Canvas_find_withtag_code : Code :=
 {
   name := "find_withtag"
@@ -1265,7 +1208,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_find_withtag_wp : w16k_Lib_tkinter__
   unfold w16k_Lib_tkinter___init___py_Canvas_find_withtag_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16k_Lib_tkinter___init___py_Canvas_focus_code : Code :=
 {
@@ -1321,7 +1263,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_focus_wp : w16k_Lib_tkinter___init__
   unfold w16k_Lib_tkinter___init___py_Canvas_focus_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16k_Lib_tkinter___init___py_Canvas_gettags_code : Code :=
 {
@@ -1384,7 +1325,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_gettags_wp : w16k_Lib_tkinter___init
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16k_Lib_tkinter___init___py_Canvas_icursor_code : Code :=
 {
   name := "icursor"
@@ -1439,7 +1379,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_icursor_wp : w16k_Lib_tkinter___init
   unfold w16k_Lib_tkinter___init___py_Canvas_icursor_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16k_Lib_tkinter___init___py_Canvas_index_code : Code :=
 {
@@ -1502,7 +1441,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_index_wp : w16k_Lib_tkinter___init__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16k_Lib_tkinter___init___py_Canvas_insert_code : Code :=
 {
   name := "insert"
@@ -1557,7 +1495,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_insert_wp : w16k_Lib_tkinter___init_
   unfold w16k_Lib_tkinter___init___py_Canvas_insert_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16k_Lib_tkinter___init___py_Canvas_itemcget_code : Code :=
 {
@@ -1616,7 +1553,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_itemcget_wp : w16k_Lib_tkinter___ini
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16k_Lib_tkinter___init___py_Canvas_itemconfigure_code : Code :=
 {
   name := "itemconfigure"
@@ -1671,7 +1607,6 @@ theorem w16k_Lib_tkinter___init___py_Canvas_itemconfigure_wp : w16k_Lib_tkinter_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def entries : List Entry := [
   { id := "bytecode-wp-w16k-Lib-tkinter---init---py-Canvas-tag-bind"
     pyFile := "Lib/tkinter/__init__.py"
@@ -1697,14 +1632,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w16k_Lib_tkinter___init___py_Canvas_canvasy_spec
     thm := some ``w16k_Lib_tkinter___init___py_Canvas_canvasy_wp },
-  { id := "bytecode-wp-w16k-Lib-tkinter---init---py-Canvas-coords"
-    pyFile := "Lib/tkinter/__init__.py"
-    pyFns := ["Canvas.coords"]
-    statement := "Certified bytecode WP with E37 blind external spec (2/2 non-trivial mutants killed, 1 paths, sha256=5fcfbac154212c49)."
-    source := "Lib/tkinter/__init__.py:Canvas.coords"
-    status := .proven
-    prop := ``w16k_Lib_tkinter___init___py_Canvas_coords_spec
-    thm := some ``w16k_Lib_tkinter___init___py_Canvas_coords_wp },
   { id := "bytecode-wp-w16k-Lib-tkinter---init---py-Canvas-create-arc"
     pyFile := "Lib/tkinter/__init__.py"
     pyFns := ["Canvas.create_arc"]

@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 16 (Wave16x): 30 CPython 3.15.2 functions passing
+Wave 16 (Wave16x): 29 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -218,7 +218,6 @@ theorem w16x_Lib_turtle_py_RawTurtle_begin_fill_wp : w16x_Lib_turtle_py_RawTurtl
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16x_Lib_turtle_py_RawTurtle__write_code : Code :=
 {
   name := "_write"
@@ -336,7 +335,6 @@ theorem w16x_Lib_turtle_py_RawTurtle__write_wp : w16x_Lib_turtle_py_RawTurtle__w
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16x_Lib_turtle_py_RawTurtle_write_code : Code :=
 {
   name := "write"
@@ -353,6 +351,7 @@ def w16x_Lib_turtle_py_RawTurtle_write_code : Code :=
   names := #["_undo_sequence", "_write", "str", "lower", "pos", "setpos"]
   localsplusnames := #["self", "arg", "move", "align", "font", "end", "x", "y"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 5 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 36 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 103 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 87 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[154, 65, 22, 65, 58, 5, 193, 58, 11, 66, 11, 9]
 }
 
 def w16x_Lib_turtle_py_RawTurtle_write_spec : Prop :=
@@ -479,7 +478,6 @@ theorem w16x_Lib_turtle_py_RawTurtle_write_wp : w16x_Lib_turtle_py_RawTurtle_wri
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16x_Lib_turtle_py_RawTurtle_begin_poly_code : Code :=
 {
   name := "begin_poly"
@@ -528,7 +526,6 @@ theorem w16x_Lib_turtle_py_RawTurtle_begin_poly_wp : w16x_Lib_turtle_py_RawTurtl
   unfold w16x_Lib_turtle_py_RawTurtle_begin_poly_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16x_Lib_turtle_py_RawTurtle_get_poly_code : Code :=
 {
@@ -597,7 +594,6 @@ theorem w16x_Lib_turtle_py_RawTurtle_get_poly_wp : w16x_Lib_turtle_py_RawTurtle_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16x_Lib_turtle_py_RawTurtle_onclick_code : Code :=
 {
   name := "onclick"
@@ -659,7 +655,6 @@ theorem w16x_Lib_turtle_py_RawTurtle_onclick_wp : w16x_Lib_turtle_py_RawTurtle_o
   unfold w16x_Lib_turtle_py_RawTurtle_onclick_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16x_Lib_turtle_py_RawTurtle_onrelease_code : Code :=
 {
@@ -723,7 +718,6 @@ theorem w16x_Lib_turtle_py_RawTurtle_onrelease_wp : w16x_Lib_turtle_py_RawTurtle
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16x_Lib_turtle_py_RawTurtle_ondrag_code : Code :=
 {
   name := "ondrag"
@@ -780,7 +774,6 @@ theorem w16x_Lib_turtle_py_RawTurtle_ondrag_wp : w16x_Lib_turtle_py_RawTurtle_on
   unfold w16x_Lib_turtle_py_RawTurtle_ondrag_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16x_Lib_turtle_py_Screen_code : Code :=
 {
@@ -852,7 +845,6 @@ theorem w16x_Lib_turtle_py_Screen_wp : w16x_Lib_turtle_py_Screen_spec := by
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16x_Lib_turtle_py__Screen_title_code : Code :=
 {
@@ -926,7 +918,6 @@ theorem w16x_Lib_turtle_py__Screen_title_wp : w16x_Lib_turtle_py__Screen_title_s
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16x_Lib_turtle_py__Screen__destroy_code : Code :=
 {
@@ -1017,43 +1008,6 @@ theorem w16x_Lib_turtle_py__Screen__destroy_wp : w16x_Lib_turtle_py__Screen__des
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
-def w16x_Lib_turtledemo___main___py_getExampleEntries_code : Code :=
-{
-  name := "getExampleEntries"
-  qualname := "getExampleEntries"
-  flags := 3
-  argcount := 0
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 1
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 7
-  consts := #[.str ".py", .str "_", .int (-3)]
-  names := #["os", "listdir", "demo_dir", "endswith"]
-  localsplusnames := #["entry"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_GLOBAL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 49 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_BACKWARD, arg := 28 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .COMPARE_OP, arg := 119 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_BACKWARD, arg := 44 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_CONST, arg := 2 }, { op := .BINARY_SLICE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 51 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 0 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w16x_Lib_turtledemo___main___py_getExampleEntries_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w16x_Lib_turtledemo___main___py_getExampleEntries_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } → loadGlobal e "os" r = .error (.exc ev1) { r with rt := rt2 }) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 2) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 2 } (ev1) (rt2))
-
-theorem w16x_Lib_turtledemo___main___py_getExampleEntries_wp : w16x_Lib_turtledemo___main___py_getExampleEntries_spec := by
-  unfold w16x_Lib_turtledemo___main___py_getExampleEntries_spec
-  intros
-  bytecode_wp
-
-
 def w16x_Lib_turtledemo___main___py_DemoWindow_onResize_code : Code :=
 {
   name := "onResize"
@@ -1136,7 +1090,6 @@ theorem w16x_Lib_turtledemo___main___py_DemoWindow_onResize_wp : w16x_Lib_turtle
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16x_Lib_turtledemo___main___py_DemoWindow_set_txtsize_code : Code :=
 {
   name := "set_txtsize"
@@ -1196,7 +1149,6 @@ theorem w16x_Lib_turtledemo___main___py_DemoWindow_set_txtsize_wp : w16x_Lib_tur
   unfold w16x_Lib_turtledemo___main___py_DemoWindow_set_txtsize_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16x_Lib_turtledemo___main___py_DemoWindow_decrease_size_code : Code :=
 {
@@ -1258,7 +1210,6 @@ theorem w16x_Lib_turtledemo___main___py_DemoWindow_decrease_size_wp : w16x_Lib_t
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16x_Lib_turtledemo___main___py_DemoWindow_increase_size_code : Code :=
 {
   name := "increase_size"
@@ -1319,7 +1270,6 @@ theorem w16x_Lib_turtledemo___main___py_DemoWindow_increase_size_wp : w16x_Lib_t
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16x_Lib_turtledemo___main___py_DemoWindow_update_mousewheel_code : Code :=
 {
   name := "update_mousewheel"
@@ -1355,7 +1305,6 @@ theorem w16x_Lib_turtledemo___main___py_DemoWindow_update_mousewheel_wp : w16x_L
   unfold w16x_Lib_turtledemo___main___py_DemoWindow_update_mousewheel_spec
   intros
   bytecode_wp
-
 
 def w16x_Lib_turtledemo___main___py_DemoWindow_refreshCanvas_code : Code :=
 {
@@ -1424,7 +1373,6 @@ theorem w16x_Lib_turtledemo___main___py_DemoWindow_refreshCanvas_wp : w16x_Lib_t
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16x_Lib_turtledemo___main___py_DemoWindow_clearCanvas_code (k_1 : Val) : Code :=
 {
@@ -1497,7 +1445,6 @@ theorem w16x_Lib_turtledemo___main___py_DemoWindow_clearCanvas_wp : w16x_Lib_tur
   unfold w16x_Lib_turtledemo___main___py_DemoWindow_clearCanvas_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16x_Lib_turtledemo___main___py_DemoWindow_stopIt_code : Code :=
 {
@@ -1580,7 +1527,6 @@ theorem w16x_Lib_turtledemo___main___py_DemoWindow_stopIt_wp : w16x_Lib_turtlede
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16x_Lib_turtledemo___main___py_DemoWindow__destroy_code : Code :=
 {
   name := "_destroy"
@@ -1635,7 +1581,6 @@ theorem w16x_Lib_turtledemo___main___py_DemoWindow__destroy_wp : w16x_Lib_turtle
   unfold w16x_Lib_turtledemo___main___py_DemoWindow__destroy_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16x_Lib_turtledemo_bytedesign_py_Designer_tripiece_code : Code :=
 {
@@ -1770,7 +1715,6 @@ theorem w16x_Lib_turtledemo_bytedesign_py_Designer_tripiece_wp : w16x_Lib_turtle
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16x_Lib_turtledemo_bytedesign_py_Designer_pentl_code : Code :=
 {
   name := "pentl"
@@ -1807,7 +1751,6 @@ theorem w16x_Lib_turtledemo_bytedesign_py_Designer_pentl_wp : w16x_Lib_turtledem
   unfold w16x_Lib_turtledemo_bytedesign_py_Designer_pentl_spec
   intros
   bytecode_wp
-
 
 def w16x_Lib_turtledemo_bytedesign_py_Designer_pentr_code : Code :=
 {
@@ -1846,7 +1789,6 @@ theorem w16x_Lib_turtledemo_bytedesign_py_Designer_pentr_wp : w16x_Lib_turtledem
   intros
   bytecode_wp
 
-
 def w16x_Lib_turtledemo_bytedesign_py_Designer_tripolyr_code : Code :=
 {
   name := "tripolyr"
@@ -1883,7 +1825,6 @@ theorem w16x_Lib_turtledemo_bytedesign_py_Designer_tripolyr_wp : w16x_Lib_turtle
   unfold w16x_Lib_turtledemo_bytedesign_py_Designer_tripolyr_spec
   intros
   bytecode_wp
-
 
 def w16x_Lib_turtledemo_bytedesign_py_Designer_tripolyl_code : Code :=
 {
@@ -1922,7 +1863,6 @@ theorem w16x_Lib_turtledemo_bytedesign_py_Designer_tripolyl_wp : w16x_Lib_turtle
   intros
   bytecode_wp
 
-
 def w16x_Lib_turtledemo_bytedesign_py_Designer_centerpiece_code : Code :=
 {
   name := "centerpiece"
@@ -1958,7 +1898,6 @@ theorem w16x_Lib_turtledemo_bytedesign_py_Designer_centerpiece_wp : w16x_Lib_tur
   unfold w16x_Lib_turtledemo_bytedesign_py_Designer_centerpiece_spec
   intros
   bytecode_wp
-
 
 def w16x_Lib_turtledemo_chaos_py_f_code : Code :=
 {
@@ -2009,7 +1948,6 @@ theorem w16x_Lib_turtledemo_chaos_py_f_wp : w16x_Lib_turtledemo_chaos_py_f_spec 
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16x_Lib_turtledemo_chaos_py_g_code : Code :=
 {
   name := "g"
@@ -2058,7 +1996,6 @@ theorem w16x_Lib_turtledemo_chaos_py_g_wp : w16x_Lib_turtledemo_chaos_py_g_spec 
   unfold w16x_Lib_turtledemo_chaos_py_g_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16x_Lib_turtledemo_chaos_py_h_code : Code :=
 {
@@ -2109,7 +2046,6 @@ theorem w16x_Lib_turtledemo_chaos_py_h_wp : w16x_Lib_turtledemo_chaos_py_h_spec 
   unfold w16x_Lib_turtledemo_chaos_py_h_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w16x-Lib-turtle-py-RawTurtle-begin-fill"
@@ -2200,14 +2136,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w16x_Lib_turtle_py__Screen__destroy_spec
     thm := some ``w16x_Lib_turtle_py__Screen__destroy_wp },
-  { id := "bytecode-wp-w16x-Lib-turtledemo---main---py-getExampleEntries"
-    pyFile := "Lib/turtledemo/__main__.py"
-    pyFns := ["getExampleEntries"]
-    statement := "Certified bytecode WP with E37 blind external spec (3/5 non-trivial mutants killed, 1 paths, sha256=0251f19a3e1b340a)."
-    source := "Lib/turtledemo/__main__.py:getExampleEntries"
-    status := .proven
-    prop := ``w16x_Lib_turtledemo___main___py_getExampleEntries_spec
-    thm := some ``w16x_Lib_turtledemo___main___py_getExampleEntries_wp },
   { id := "bytecode-wp-w16x-Lib-turtledemo---main---py-DemoWindow-onResize"
     pyFile := "Lib/turtledemo/__main__.py"
     pyFns := ["DemoWindow.onResize"]

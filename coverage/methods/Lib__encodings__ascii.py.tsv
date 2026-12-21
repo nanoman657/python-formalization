@@ -1,4 +1,4 @@
 file	line	endline	name	signature	status	entry	note
-Lib/encodings/ascii.py	21	22	IncrementalEncoder.encode	encode(self, input, final=False)	todo		
-Lib/encodings/ascii.py	25	26	IncrementalDecoder.decode	decode(self, input, final=False)	todo		
-Lib/encodings/ascii.py	41	50	getregentry	getregentry()	todo		
+Lib/encodings/ascii.py	21	22	IncrementalEncoder.encode	encode(self, input, final=False)	modelled	bytecode-wp-w10l-Lib-encodings-ascii-py-IncrementalEncoder-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/ascii.py	25	26	IncrementalDecoder.decode	decode(self, input, final=False)	modelled	bytecode-wp-w10l-Lib-encodings-ascii-py-IncrementalDecoder-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/ascii.py	41	50	getregentry	getregentry()	modelled	bytecode-wp-w17w-Lib-encodings-ascii-py-getregentry	bytecode-wp (CPython 3.15.2, E37 external spec)

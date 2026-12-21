@@ -73,7 +73,6 @@ theorem w16y_Lib_turtledemo_chaos_py_coosys_wp : w16y_Lib_turtledemo_chaos_py_co
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16y_Lib_turtledemo_clock_py_jump_code : Code :=
 {
   name := "jump"
@@ -145,7 +144,6 @@ theorem w16y_Lib_turtledemo_clock_py_jump_wp : w16y_Lib_turtledemo_clock_py_jump
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16y_Lib_turtledemo_clock_py_tick_code : Code :=
 {
   name := "tick"
@@ -162,6 +160,7 @@ def w16y_Lib_turtledemo_clock_py_tick_code : Code :=
   names := #["datetime", "today", "second", "microsecond", "minute", "hour", "tracer", "second_hand", "setheading", "minute_hand", "hour_hand", "day", "current_day", "display_date_time", "ontimer", "tick", "Terminator"]
   localsplusnames := #["t", "sekunde", "minute", "stunde"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 0 }, { op := .BINARY_OP, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_CONST, arg := 1 }, { op := .BINARY_OP, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_CONST, arg := 1 }, { op := .BINARY_OP, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .NOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 6 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .BINARY_OP, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 6 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .BINARY_OP, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 20 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 30 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .BINARY_OP, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 22 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 24 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COMPARE_OP, arg := 119 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 27 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 30 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 100 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 32 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[193, 48, 66, 25, 68, 11, 0, 196, 11, 11, 68, 26, 3, 196, 25, 1, 68, 26, 3]
 }
 
 def w16y_Lib_turtledemo_clock_py_tick_spec : Prop :=
@@ -180,7 +179,6 @@ theorem w16y_Lib_turtledemo_clock_py_tick_wp : w16y_Lib_turtledemo_clock_py_tick
   unfold w16y_Lib_turtledemo_clock_py_tick_spec
   intros
   bytecode_wp
-
 
 def w16y_Lib_turtledemo_colormixer_py_ColorTurtle_shift_code : Code :=
 {
@@ -263,7 +261,6 @@ theorem w16y_Lib_turtledemo_colormixer_py_ColorTurtle_shift_wp : w16y_Lib_turtle
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16y_Lib_turtledemo_forest_py_symRandom_code : Code :=
 {
   name := "symRandom"
@@ -315,7 +312,6 @@ theorem w16y_Lib_turtledemo_forest_py_symRandom_wp : w16y_Lib_turtledemo_forest_
   unfold w16y_Lib_turtledemo_forest_py_symRandom_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16y_Lib_turtledemo_forest_py_start_code : Code :=
 {
@@ -404,7 +400,6 @@ theorem w16y_Lib_turtledemo_forest_py_start_wp : w16y_Lib_turtledemo_forest_py_s
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16y_Lib_turtledemo_fractalcurves_py_CurvesTurtle_hilbert_code : Code :=
 {
   name := "hilbert"
@@ -441,7 +436,6 @@ theorem w16y_Lib_turtledemo_fractalcurves_py_CurvesTurtle_hilbert_wp : w16y_Lib_
   intros
   bytecode_wp
 
-
 def w16y_Lib_turtledemo_fractalcurves_py_CurvesTurtle_fractal_code : Code :=
 {
   name := "fractal"
@@ -477,7 +471,6 @@ theorem w16y_Lib_turtledemo_fractalcurves_py_CurvesTurtle_fractal_wp : w16y_Lib_
   unfold w16y_Lib_turtledemo_fractalcurves_py_CurvesTurtle_fractal_spec
   intros
   bytecode_wp
-
 
 def w16y_Lib_turtledemo_minimal_hanoi_py_Disc___init___code (k_1 : Val) : Code :=
 {
@@ -556,7 +549,6 @@ theorem w16y_Lib_turtledemo_minimal_hanoi_py_Disc___init___wp : w16y_Lib_turtled
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16y_Lib_turtledemo_minimal_hanoi_py_Tower_push_code : Code :=
 {
   name := "push"
@@ -627,7 +619,6 @@ theorem w16y_Lib_turtledemo_minimal_hanoi_py_Tower_push_wp : w16y_Lib_turtledemo
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16y_Lib_turtledemo_minimal_hanoi_py_Tower_pop_code : Code :=
 {
   name := "pop"
@@ -685,7 +676,6 @@ theorem w16y_Lib_turtledemo_minimal_hanoi_py_Tower_pop_wp : w16y_Lib_turtledemo_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16y_Lib_turtledemo_minimal_hanoi_py_hanoi_code : Code :=
 {
   name := "hanoi"
@@ -721,7 +711,6 @@ theorem w16y_Lib_turtledemo_minimal_hanoi_py_hanoi_wp : w16y_Lib_turtledemo_mini
   unfold w16y_Lib_turtledemo_minimal_hanoi_py_hanoi_spec
   intros
   bytecode_wp
-
 
 def w16y_Lib_turtledemo_nim_py_computerzug_code : Code :=
 {
@@ -759,7 +748,6 @@ theorem w16y_Lib_turtledemo_nim_py_computerzug_wp : w16y_Lib_turtledemo_nim_py_c
   intros
   bytecode_wp
 
-
 def w16y_Lib_turtledemo_nim_py_randommove_code : Code :=
 {
   name := "randommove"
@@ -794,7 +782,6 @@ theorem w16y_Lib_turtledemo_nim_py_randommove_wp : w16y_Lib_turtledemo_nim_py_ra
   unfold w16y_Lib_turtledemo_nim_py_randommove_spec
   intros
   bytecode_wp
-
 
 def w16y_Lib_turtledemo_nim_py_NimModel_setup_code : Code :=
 {
@@ -896,7 +883,6 @@ theorem w16y_Lib_turtledemo_nim_py_NimModel_setup_wp : w16y_Lib_turtledemo_nim_p
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16y_Lib_turtledemo_nim_py_NimModel_move_code : Code :=
 {
   name := "move"
@@ -977,7 +963,6 @@ theorem w16y_Lib_turtledemo_nim_py_NimModel_move_wp : w16y_Lib_turtledemo_nim_py
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16y_Lib_turtledemo_nim_py_NimModel_notify_move_code : Code :=
 {
   name := "notify_move"
@@ -1013,7 +998,6 @@ theorem w16y_Lib_turtledemo_nim_py_NimModel_notify_move_wp : w16y_Lib_turtledemo
   unfold w16y_Lib_turtledemo_nim_py_NimModel_notify_move_spec
   intros
   bytecode_wp
-
 
 def w16y_Lib_turtledemo_nim_py_Stick_makemove_code : Code :=
 {
@@ -1051,7 +1035,6 @@ theorem w16y_Lib_turtledemo_nim_py_Stick_makemove_wp : w16y_Lib_turtledemo_nim_p
   intros
   bytecode_wp
 
-
 def w16y_Lib_turtledemo_nim_py_NimView_notify_move_code : Code :=
 {
   name := "notify_move"
@@ -1087,7 +1070,6 @@ theorem w16y_Lib_turtledemo_nim_py_NimView_notify_move_wp : w16y_Lib_turtledemo_
   unfold w16y_Lib_turtledemo_nim_py_NimView_notify_move_spec
   intros
   bytecode_wp
-
 
 def w16y_Lib_turtledemo_nim_py_NimView_notify_over_code : Code :=
 {
@@ -1125,7 +1107,6 @@ theorem w16y_Lib_turtledemo_nim_py_NimView_notify_over_wp : w16y_Lib_turtledemo_
   intros
   bytecode_wp
 
-
 def w16y_Lib_turtledemo_nim_py_NimView_clear_code : Code :=
 {
   name := "clear"
@@ -1161,7 +1142,6 @@ theorem w16y_Lib_turtledemo_nim_py_NimView_clear_wp : w16y_Lib_turtledemo_nim_py
   unfold w16y_Lib_turtledemo_nim_py_NimView_clear_spec
   intros
   bytecode_wp
-
 
 def w16y_Lib_turtledemo_nim_py_NimController_notify_move_code : Code :=
 {
@@ -1234,7 +1214,6 @@ theorem w16y_Lib_turtledemo_nim_py_NimController_notify_move_wp : w16y_Lib_turtl
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16y_Lib_turtledemo_paint_py_switchupdown_code : Code :=
 {
@@ -1324,7 +1303,6 @@ theorem w16y_Lib_turtledemo_paint_py_switchupdown_wp : w16y_Lib_turtledemo_paint
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16y_Lib_turtledemo_paint_py_changecolor_code (k_0 : Val) (k_1 : Val) : Code :=
 {
   name := "changecolor"
@@ -1382,7 +1360,6 @@ theorem w16y_Lib_turtledemo_paint_py_changecolor_wp : w16y_Lib_turtledemo_paint_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16y_Lib_turtledemo_penrose_py_inflatekite_code : Code :=
 {
   name := "inflatekite"
@@ -1419,7 +1396,6 @@ theorem w16y_Lib_turtledemo_penrose_py_inflatekite_wp : w16y_Lib_turtledemo_penr
   intros
   bytecode_wp
 
-
 def w16y_Lib_turtledemo_penrose_py_inflatedart_code : Code :=
 {
   name := "inflatedart"
@@ -1455,7 +1431,6 @@ theorem w16y_Lib_turtledemo_penrose_py_inflatedart_wp : w16y_Lib_turtledemo_penr
   unfold w16y_Lib_turtledemo_penrose_py_inflatedart_spec
   intros
   bytecode_wp
-
 
 def w16y_Lib_turtledemo_penrose_py_start_code : Code :=
 {
@@ -1525,7 +1500,6 @@ theorem w16y_Lib_turtledemo_penrose_py_start_wp : w16y_Lib_turtledemo_penrose_py
   unfold w16y_Lib_turtledemo_penrose_py_start_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16y_Lib_turtledemo_planet_and_moon_py_Star___init___code (k_0 : Val) : Code :=
 {
@@ -1613,7 +1587,6 @@ theorem w16y_Lib_turtledemo_planet_and_moon_py_Star___init___wp : w16y_Lib_turtl
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16y_Lib_turtledemo_planet_and_moon_py_Star_init_code : Code :=
 {
   name := "init"
@@ -1675,7 +1648,6 @@ theorem w16y_Lib_turtledemo_planet_and_moon_py_Star_init_wp : w16y_Lib_turtledem
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16y_Lib_turtledemo_planet_and_moon_py_Star_step_code : Code :=
 {
   name := "step"
@@ -1711,7 +1683,6 @@ theorem w16y_Lib_turtledemo_planet_and_moon_py_Star_step_wp : w16y_Lib_turtledem
   unfold w16y_Lib_turtledemo_planet_and_moon_py_Star_step_spec
   intros
   bytecode_wp
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w16y-Lib-turtledemo-chaos-py-coosys"

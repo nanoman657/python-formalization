@@ -1,115 +1,115 @@
 file	line	endline	name	signature	status	entry	note
-Lib/imaplib.py	140	143	_paren_depth	_paren_depth(data, depth=0)	todo		
-Lib/imaplib.py	200	226	IMAP4.__init__	__init__(self, host='', port=IMAP4_PORT, timeout=None)	todo		
-Lib/imaplib.py	228	232	IMAP4._mode_ascii	_mode_ascii(self)	todo		
-Lib/imaplib.py	235	239	IMAP4._mode_utf8	_mode_utf8(self)	todo		
-Lib/imaplib.py	242	285	IMAP4._connect	_connect(self)	todo		changed-in-3.15:
-Lib/imaplib.py	288	292	IMAP4.__getattr__	__getattr__(self, attr)	todo		candidates:calstat-calendar-module-getattr
+Lib/imaplib.py	140	143	_paren_depth	_paren_depth(data, depth=0)	modelled	bytecode-wp-w11f-Lib-imaplib-py--paren-depth	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	200	226	IMAP4.__init__	__init__(self, host='', port=IMAP4_PORT, timeout=None)	modelled	bytecode-wp-w17ab-Lib-imaplib-py-IMAP4---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	228	232	IMAP4._mode_ascii	_mode_ascii(self)	modelled	bytecode-wp-w17ab-Lib-imaplib-py-IMAP4--mode-ascii	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	235	239	IMAP4._mode_utf8	_mode_utf8(self)	modelled	bytecode-wp-w17ab-Lib-imaplib-py-IMAP4--mode-utf8	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	242	285	IMAP4._connect	_connect(self)	modelled	bytecode-wp-w11f-Lib-imaplib-py-IMAP4--connect	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	288	292	IMAP4.__getattr__	__getattr__(self, attr)	modelled	bytecode-wp-w11f-Lib-imaplib-py-IMAP4---getattr--	candidates:calstat-calendar-module-getattr; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	294	295	IMAP4.__enter__	__enter__(self)	todo		
-Lib/imaplib.py	297	304	IMAP4.__exit__	__exit__(self, *args)	todo		
-Lib/imaplib.py	310	321	IMAP4._create_socket	_create_socket(self, timeout)	todo		
-Lib/imaplib.py	323	335	IMAP4.open	open(self, host='', port=IMAP4_PORT, timeout=None)	todo		changed-in-3.15:
-Lib/imaplib.py	338	341	IMAP4.file	file(self)	todo		changed-in-3.15:
+Lib/imaplib.py	297	304	IMAP4.__exit__	__exit__(self, *args)	modelled	bytecode-wp-w11f-Lib-imaplib-py-IMAP4---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	310	321	IMAP4._create_socket	_create_socket(self, timeout)	modelled	bytecode-wp-w17ab-Lib-imaplib-py-IMAP4--create-socket	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	323	335	IMAP4.open	open(self, host='', port=IMAP4_PORT, timeout=None)	modelled	bytecode-wp-w17ab-Lib-imaplib-py-IMAP4-open	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	338	341	IMAP4.file	file(self)	modelled	bytecode-wp-w11f-Lib-imaplib-py-IMAP4-file	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	344	351	IMAP4.file	file(self, value)	todo		changed-in-3.15: new function
-Lib/imaplib.py	353	359	IMAP4._close_imaplib_file	_close_imaplib_file(self)	todo		changed-in-3.15: new function
-Lib/imaplib.py	361	398	IMAP4.read	read(self, size)	todo		candidates:pyio-bytesio-read-after-seek
-Lib/imaplib.py	401	434	IMAP4.readline	readline(self)	todo		
-Lib/imaplib.py	437	440	IMAP4.send	send(self, data)	todo		
-Lib/imaplib.py	443	456	IMAP4.shutdown	shutdown(self)	todo		changed-in-3.15:
+Lib/imaplib.py	353	359	IMAP4._close_imaplib_file	_close_imaplib_file(self)	modelled	bytecode-wp-w11f-Lib-imaplib-py-IMAP4--close-imaplib-file	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	361	398	IMAP4.read	read(self, size)	modelled	bytecode-wp-w11f-Lib-imaplib-py-IMAP4-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	401	434	IMAP4.readline	readline(self)	modelled	bytecode-wp-w11f-Lib-imaplib-py-IMAP4-readline	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	437	440	IMAP4.send	send(self, data)	modelled	bytecode-wp-w11f-Lib-imaplib-py-IMAP4-send	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	443	456	IMAP4.shutdown	shutdown(self)	modelled	bytecode-wp-w11f-Lib-imaplib-py-IMAP4-shutdown	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	459	464	IMAP4.socket	socket(self)	excluded		trivial: returns self.sock (:464), one field with no branch.
 Lib/imaplib.py	471	485	IMAP4.recent	recent(self)	todo		
-Lib/imaplib.py	488	495	IMAP4.response	response(self, code)	todo		
+Lib/imaplib.py	488	495	IMAP4.response	response(self, code)	modelled	bytecode-wp-w18g-Lib-imaplib-py-IMAP4-response	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	502	522	IMAP4.append	append(self, mailbox, flags, date_time, message)	todo		
-Lib/imaplib.py	525	552	IMAP4.authenticate	authenticate(self, mechanism, authobject)	todo		
-Lib/imaplib.py	555	561	IMAP4.capability	capability(self)	todo		
-Lib/imaplib.py	564	569	IMAP4.check	check(self)	todo		
-Lib/imaplib.py	572	584	IMAP4.close	close(self)	todo		
-Lib/imaplib.py	587	593	IMAP4.copy	copy(self, message_set, new_mailbox)	todo		
-Lib/imaplib.py	596	601	IMAP4.create	create(self, mailbox)	todo		
-Lib/imaplib.py	604	609	IMAP4.delete	delete(self, mailbox)	todo		
-Lib/imaplib.py	611	617	IMAP4.deleteacl	deleteacl(self, mailbox, who)	todo		
-Lib/imaplib.py	619	629	IMAP4.enable	enable(self, capability)	todo		
-Lib/imaplib.py	631	642	IMAP4.expunge	expunge(self)	todo		
-Lib/imaplib.py	645	658	IMAP4.fetch	fetch(self, message_set, message_parts)	todo		
-Lib/imaplib.py	661	667	IMAP4.getacl	getacl(self, mailbox)	todo		
-Lib/imaplib.py	670	676	IMAP4.getannotation	getannotation(self, mailbox, entry, attribute)	todo		
-Lib/imaplib.py	679	687	IMAP4.getquota	getquota(self, root)	todo		
+Lib/imaplib.py	525	552	IMAP4.authenticate	authenticate(self, mechanism, authobject)	modelled	bytecode-wp-w11f-Lib-imaplib-py-IMAP4-authenticate	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	555	561	IMAP4.capability	capability(self)	modelled	bytecode-wp-w11f-Lib-imaplib-py-IMAP4-capability	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	564	569	IMAP4.check	check(self)	modelled	bytecode-wp-w11f-Lib-imaplib-py-IMAP4-check	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	572	584	IMAP4.close	close(self)	modelled	bytecode-wp-w17ab-Lib-imaplib-py-IMAP4-close	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	587	593	IMAP4.copy	copy(self, message_set, new_mailbox)	modelled	bytecode-wp-w11f-Lib-imaplib-py-IMAP4-copy	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	596	601	IMAP4.create	create(self, mailbox)	modelled	bytecode-wp-w11f-Lib-imaplib-py-IMAP4-create	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	604	609	IMAP4.delete	delete(self, mailbox)	modelled	bytecode-wp-w11f-Lib-imaplib-py-IMAP4-delete	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	611	617	IMAP4.deleteacl	deleteacl(self, mailbox, who)	modelled	bytecode-wp-w11f-Lib-imaplib-py-IMAP4-deleteacl	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	619	629	IMAP4.enable	enable(self, capability)	modelled	bytecode-wp-w11f-Lib-imaplib-py-IMAP4-enable	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	631	642	IMAP4.expunge	expunge(self)	modelled	bytecode-wp-w11f-Lib-imaplib-py-IMAP4-expunge	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	645	658	IMAP4.fetch	fetch(self, message_set, message_parts)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-fetch	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	661	667	IMAP4.getacl	getacl(self, mailbox)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-getacl	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	670	676	IMAP4.getannotation	getannotation(self, mailbox, entry, attribute)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-getannotation	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	679	687	IMAP4.getquota	getquota(self, root)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-getquota	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	690	698	IMAP4.getquotaroot	getquotaroot(self, mailbox)	todo		
 Lib/imaplib.py	701	711	IMAP4.idle	idle(self, duration=None)	todo		
-Lib/imaplib.py	714	724	IMAP4.list	list(self, directory='', pattern='*')	todo		
-Lib/imaplib.py	727	740	IMAP4.login	login(self, user, password)	todo		
-Lib/imaplib.py	743	749	IMAP4.login_cram_md5	login_cram_md5(self, user, password)	todo		
-Lib/imaplib.py	752	765	IMAP4._CRAM_MD5_AUTH	_CRAM_MD5_AUTH(self, challenge)	todo		
-Lib/imaplib.py	768	778	IMAP4.logout	logout(self)	todo		
-Lib/imaplib.py	781	791	IMAP4.lsub	lsub(self, directory='', pattern='*')	todo		
-Lib/imaplib.py	793	799	IMAP4.myrights	myrights(self, mailbox)	todo		
-Lib/imaplib.py	801	808	IMAP4.namespace	namespace(self)	todo		
-Lib/imaplib.py	811	819	IMAP4.noop	noop(self)	todo		
-Lib/imaplib.py	822	831	IMAP4.partial	partial(self, message_num, message_part, start, length)	todo		
-Lib/imaplib.py	834	844	IMAP4.proxyauth	proxyauth(self, user)	todo		
-Lib/imaplib.py	847	853	IMAP4.rename	rename(self, oldmailbox, newmailbox)	todo		
+Lib/imaplib.py	714	724	IMAP4.list	list(self, directory='', pattern='*')	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-list	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	727	740	IMAP4.login	login(self, user, password)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-login	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	743	749	IMAP4.login_cram_md5	login_cram_md5(self, user, password)	modelled	bytecode-wp-w17ab-Lib-imaplib-py-IMAP4-login-cram-md5	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	752	765	IMAP4._CRAM_MD5_AUTH	_CRAM_MD5_AUTH(self, challenge)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4--CRAM-MD5-AUTH	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	768	778	IMAP4.logout	logout(self)	modelled	bytecode-wp-w17ab-Lib-imaplib-py-IMAP4-logout	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	781	791	IMAP4.lsub	lsub(self, directory='', pattern='*')	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-lsub	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	793	799	IMAP4.myrights	myrights(self, mailbox)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-myrights	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	801	808	IMAP4.namespace	namespace(self)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-namespace	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	811	819	IMAP4.noop	noop(self)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-noop	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	822	831	IMAP4.partial	partial(self, message_num, message_part, start, length)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-partial	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	834	844	IMAP4.proxyauth	proxyauth(self, user)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-proxyauth	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	847	853	IMAP4.rename	rename(self, oldmailbox, newmailbox)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-rename	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	856	872	IMAP4.search	search(self, charset, *criteria)	todo		
-Lib/imaplib.py	875	904	IMAP4.select	select(self, mailbox='INBOX', readonly=False)	todo		
-Lib/imaplib.py	907	913	IMAP4.setacl	setacl(self, mailbox, who, what)	todo		
+Lib/imaplib.py	875	904	IMAP4.select	select(self, mailbox='INBOX', readonly=False)	modelled	bytecode-wp-w17ab-Lib-imaplib-py-IMAP4-select	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	907	913	IMAP4.setacl	setacl(self, mailbox, who, what)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-setacl	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	916	921	IMAP4.setannotation	setannotation(self, mailbox, *args)	todo		
-Lib/imaplib.py	924	931	IMAP4.setquota	setquota(self, root, limits)	todo		
+Lib/imaplib.py	924	931	IMAP4.setquota	setquota(self, root, limits)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-setquota	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	934	946	IMAP4.sort	sort(self, sort_criteria, charset, *search_criteria)	todo		
-Lib/imaplib.py	949	970	IMAP4.starttls	starttls(self, ssl_context=None)	todo		changed-in-3.15:
-Lib/imaplib.py	973	983	IMAP4.status	status(self, mailbox, names)	todo		
-Lib/imaplib.py	986	994	IMAP4.store	store(self, message_set, command, flags)	todo		
-Lib/imaplib.py	997	1002	IMAP4.subscribe	subscribe(self, mailbox)	todo		
+Lib/imaplib.py	949	970	IMAP4.starttls	starttls(self, ssl_context=None)	modelled	bytecode-wp-w17ab-Lib-imaplib-py-IMAP4-starttls	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	973	983	IMAP4.status	status(self, mailbox, names)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-status	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	986	994	IMAP4.store	store(self, message_set, command, flags)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-store	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	997	1002	IMAP4.subscribe	subscribe(self, mailbox)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-subscribe	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	1005	1015	IMAP4.thread	thread(self, threading_algorithm, charset, *search_criteria)	todo		
-Lib/imaplib.py	1018	1064	IMAP4.uid	uid(self, command, *args)	todo		
-Lib/imaplib.py	1067	1072	IMAP4.unsubscribe	unsubscribe(self, mailbox)	todo		
-Lib/imaplib.py	1075	1088	IMAP4.unselect	unselect(self)	todo		
+Lib/imaplib.py	1018	1064	IMAP4.uid	uid(self, command, *args)	modelled	bytecode-wp-w17ab-Lib-imaplib-py-IMAP4-uid	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1067	1072	IMAP4.unsubscribe	unsubscribe(self, mailbox)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4-unsubscribe	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1075	1088	IMAP4.unselect	unselect(self)	modelled	bytecode-wp-w17ab-Lib-imaplib-py-IMAP4-unselect	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	1091	1106	IMAP4.xatom	xatom(self, name, *args)	todo		
-Lib/imaplib.py	1113	1142	IMAP4._append_untagged	_append_untagged(self, typ, dat)	todo		
-Lib/imaplib.py	1145	1148	IMAP4._check_bye	_check_bye(self)	todo		
+Lib/imaplib.py	1113	1142	IMAP4._append_untagged	_append_untagged(self, typ, dat)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4--append-untagged	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1145	1148	IMAP4._check_bye	_check_bye(self)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4--check-bye	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	1151	1231	IMAP4._command	_command(self, name, *args)	todo		
-Lib/imaplib.py	1234	1249	IMAP4._command_complete	_command_complete(self, name, tag)	todo		
-Lib/imaplib.py	1252	1258	IMAP4._get_capabilities	_get_capabilities(self)	todo		
-Lib/imaplib.py	1261	1271	IMAP4._refresh_capabilities	_refresh_capabilities(self, consume=False)	todo		changed-in-3.15:
+Lib/imaplib.py	1234	1249	IMAP4._command_complete	_command_complete(self, name, tag)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4--command-complete	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1252	1258	IMAP4._get_capabilities	_get_capabilities(self)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4--get-capabilities	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1261	1271	IMAP4._refresh_capabilities	_refresh_capabilities(self, consume=False)	modelled	bytecode-wp-w17ab-Lib-imaplib-py-IMAP4--refresh-capabilities	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	1274	1378	IMAP4._get_response	_get_response(self, start_timeout=False)	todo		
 Lib/imaplib.py	1381	1411	IMAP4._get_tagged_response	_get_tagged_response(self, tag, expect_bye=False)	todo		changed-in-3.15:
-Lib/imaplib.py	1414	1430	IMAP4._get_line	_get_line(self)	todo		
-Lib/imaplib.py	1433	1442	IMAP4._match	_match(self, cre, s)	todo		
-Lib/imaplib.py	1445	1450	IMAP4._new_tag	_new_tag(self)	todo		
+Lib/imaplib.py	1414	1430	IMAP4._get_line	_get_line(self)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4--get-line	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1433	1442	IMAP4._match	_match(self, cre, s)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4--match	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1445	1450	IMAP4._new_tag	_new_tag(self)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4--new-tag	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	1453	1454	IMAP4._atom	_atom(self, arg)	todo		
 Lib/imaplib.py	1456	1457	IMAP4._sequence_set	_sequence_set(self, arg)	todo		
-Lib/imaplib.py	1459	1462	IMAP4._set_quote	_set_quote(self, arg)	todo		
-Lib/imaplib.py	1464	1469	IMAP4._fetch_parts	_fetch_parts(self, arg)	todo		
-Lib/imaplib.py	1471	1476	IMAP4._quote	_quote(self, arg)	todo		
-Lib/imaplib.py	1483	1490	IMAP4._astring	_astring(self, arg)	todo		
-Lib/imaplib.py	1492	1499	IMAP4._list_mailbox	_list_mailbox(self, arg)	todo		
+Lib/imaplib.py	1459	1462	IMAP4._set_quote	_set_quote(self, arg)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4--set-quote	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1464	1469	IMAP4._fetch_parts	_fetch_parts(self, arg)	modelled	bytecode-wp-w17ab-Lib-imaplib-py-IMAP4--fetch-parts	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1471	1476	IMAP4._quote	_quote(self, arg)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4--quote	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1483	1490	IMAP4._astring	_astring(self, arg)	modelled	bytecode-wp-w17ab-Lib-imaplib-py-IMAP4--astring	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1492	1499	IMAP4._list_mailbox	_list_mailbox(self, arg)	modelled	bytecode-wp-w17ab-Lib-imaplib-py-IMAP4--list-mailbox	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	1501	1503	IMAP4._simple_command	_simple_command(self, name, *args)	todo		
-Lib/imaplib.py	1506	1515	IMAP4._untagged_response	_untagged_response(self, typ, dat, name)	todo		
-Lib/imaplib.py	1520	1525	IMAP4._mesg	_mesg(self, s, secs=None)	todo		
+Lib/imaplib.py	1506	1515	IMAP4._untagged_response	_untagged_response(self, typ, dat, name)	modelled	bytecode-wp-w11g-Lib-imaplib-py-IMAP4--untagged-response	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1520	1525	IMAP4._mesg	_mesg(self, s, secs=None)	modelled	bytecode-wp-w11h-Lib-imaplib-py-IMAP4--mesg	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	1527	1532	IMAP4._dump_ur	_dump_ur(self, untagged_resp_dict)	todo		
-Lib/imaplib.py	1534	1539	IMAP4._log	_log(self, line)	todo		
-Lib/imaplib.py	1541	1552	IMAP4.print_log	print_log(self)	todo		
-Lib/imaplib.py	1563	1573	Idler.__init__	__init__(self, imap, duration=None)	todo		
-Lib/imaplib.py	1575	1616	Idler.__enter__	__enter__(self)	todo		
+Lib/imaplib.py	1534	1539	IMAP4._log	_log(self, line)	modelled	bytecode-wp-w11h-Lib-imaplib-py-IMAP4--log	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1541	1552	IMAP4.print_log	print_log(self)	modelled	bytecode-wp-w11h-Lib-imaplib-py-IMAP4-print-log	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1563	1573	Idler.__init__	__init__(self, imap, duration=None)	modelled	bytecode-wp-w11h-Lib-imaplib-py-Idler---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1575	1616	Idler.__enter__	__enter__(self)	modelled	bytecode-wp-w11h-Lib-imaplib-py-Idler---enter--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	1618	1654	Idler.__exit__	__exit__(self, exc_type, exc_val, exc_tb)	todo		
 Lib/imaplib.py	1656	1657	Idler.__iter__	__iter__(self)	todo		
-Lib/imaplib.py	1659	1707	Idler._pop	_pop(self, timeout, default=('', None))	todo		
-Lib/imaplib.py	1709	1723	Idler.__next__	__next__(self)	todo		
+Lib/imaplib.py	1659	1707	Idler._pop	_pop(self, timeout, default=('', None))	modelled	bytecode-wp-w11h-Lib-imaplib-py-Idler--pop	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1709	1723	Idler.__next__	__next__(self)	modelled	bytecode-wp-w17ab-Lib-imaplib-py-Idler---next--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	1725	1745	Idler.burst	burst(self, interval=0.1)	todo		
-Lib/imaplib.py	1767	1772	IMAP4_SSL.__init__	__init__(self, host='', port=IMAP4_SSL_PORT, *, ssl_context=None, timeout=None)	todo		
+Lib/imaplib.py	1767	1772	IMAP4_SSL.__init__	__init__(self, host='', port=IMAP4_SSL_PORT, *, ssl_context=None, timeout=None)	modelled	bytecode-wp-w17ab-Lib-imaplib-py-IMAP4-SSL---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	1774	1777	IMAP4_SSL._create_socket	_create_socket(self, timeout)	todo		
-Lib/imaplib.py	1779	1785	IMAP4_SSL.open	open(self, host='', port=IMAP4_SSL_PORT, timeout=None)	todo		
+Lib/imaplib.py	1779	1785	IMAP4_SSL.open	open(self, host='', port=IMAP4_SSL_PORT, timeout=None)	modelled	bytecode-wp-w11h-Lib-imaplib-py-IMAP4-SSL-open	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	1802	1804	IMAP4_stream.__init__	__init__(self, command)	todo		
-Lib/imaplib.py	1807	1821	IMAP4_stream.open	open(self, host=None, port=None, timeout=None)	todo		changed-in-3.15:
-Lib/imaplib.py	1823	1825	IMAP4_stream.read	read(self, size)	todo		candidates:pyio-bytesio-read-after-seek
-Lib/imaplib.py	1828	1830	IMAP4_stream.readline	readline(self)	todo		
-Lib/imaplib.py	1833	1836	IMAP4_stream.send	send(self, data)	todo		
-Lib/imaplib.py	1839	1843	IMAP4_stream.shutdown	shutdown(self)	todo		
+Lib/imaplib.py	1807	1821	IMAP4_stream.open	open(self, host=None, port=None, timeout=None)	modelled	bytecode-wp-w17ac-Lib-imaplib-py-IMAP4-stream-open	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1823	1825	IMAP4_stream.read	read(self, size)	modelled	bytecode-wp-w18g-Lib-imaplib-py-IMAP4-stream-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1828	1830	IMAP4_stream.readline	readline(self)	modelled	bytecode-wp-w18g-Lib-imaplib-py-IMAP4-stream-readline	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1833	1836	IMAP4_stream.send	send(self, data)	modelled	bytecode-wp-w18g-Lib-imaplib-py-IMAP4-stream-send	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1839	1843	IMAP4_stream.shutdown	shutdown(self)	modelled	bytecode-wp-w18g-Lib-imaplib-py-IMAP4-stream-shutdown	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	1853	1854	_Authenticator.__init__	__init__(self, mechinst)	todo		
-Lib/imaplib.py	1856	1860	_Authenticator.process	process(self, data)	todo		
-Lib/imaplib.py	1862	1884	_Authenticator.encode	encode(self, inp)	todo		
-Lib/imaplib.py	1886	1889	_Authenticator.decode	decode(self, inp)	todo		
-Lib/imaplib.py	1894	1925	Internaldate2tuple	Internaldate2tuple(resp)	todo		
+Lib/imaplib.py	1856	1860	_Authenticator.process	process(self, data)	modelled	bytecode-wp-w11h-Lib-imaplib-py--Authenticator-process	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1862	1884	_Authenticator.encode	encode(self, inp)	modelled	bytecode-wp-w17ac-Lib-imaplib-py--Authenticator-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1886	1889	_Authenticator.decode	decode(self, inp)	modelled	bytecode-wp-w11h-Lib-imaplib-py--Authenticator-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/imaplib.py	1894	1925	Internaldate2tuple	Internaldate2tuple(resp)	modelled	bytecode-wp-w11h-Lib-imaplib-py-Internaldate2tuple	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	1929	1938	Int2AP	Int2AP(num)	todo		
-Lib/imaplib.py	1942	1950	ParseFlags	ParseFlags(resp)	todo		
+Lib/imaplib.py	1942	1950	ParseFlags	ParseFlags(resp)	modelled	bytecode-wp-w17ac-Lib-imaplib-py-ParseFlags	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/imaplib.py	1953	1989	Time2Internaldate	Time2Internaldate(date_time)	todo		
 Lib/imaplib.py	2049	2054	run	run(cmd, args)	todo		
-Lib/imaplib.py	2100	2106	__getattr__	__getattr__(name)	todo		changed-in-3.15: new function
+Lib/imaplib.py	2100	2106	__getattr__	__getattr__(name)	modelled	bytecode-wp-w11h-Lib-imaplib-py---getattr--	bytecode-wp (CPython 3.15.2, E37 external spec)

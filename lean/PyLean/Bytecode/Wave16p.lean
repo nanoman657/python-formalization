@@ -72,7 +72,6 @@ theorem w16p_Lib_tkinter___init___py_Text_scan_dragto_wp : w16p_Lib_tkinter___in
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16p_Lib_tkinter___init___py_Text_see_code : Code :=
 {
   name := "see"
@@ -126,7 +125,6 @@ theorem w16p_Lib_tkinter___init___py_Text_see_wp : w16p_Lib_tkinter___init___py_
   unfold w16p_Lib_tkinter___init___py_Text_see_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16p_Lib_tkinter___init___py_Text_tag_add_code : Code :=
 {
@@ -185,7 +183,6 @@ theorem w16p_Lib_tkinter___init___py_Text_tag_add_wp : w16p_Lib_tkinter___init__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16p_Lib_tkinter___init___py_Text_tag_unbind_code : Code :=
 {
   name := "tag_unbind"
@@ -240,7 +237,6 @@ theorem w16p_Lib_tkinter___init___py_Text_tag_unbind_wp : w16p_Lib_tkinter___ini
   unfold w16p_Lib_tkinter___init___py_Text_tag_unbind_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16p_Lib_tkinter___init___py_Text_tag_bind_code : Code :=
 {
@@ -298,7 +294,6 @@ theorem w16p_Lib_tkinter___init___py_Text_tag_bind_wp : w16p_Lib_tkinter___init_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16p_Lib_tkinter___init___py_Text__tag_bind_code : Code :=
 {
   name := "_tag_bind"
@@ -355,7 +350,6 @@ theorem w16p_Lib_tkinter___init___py_Text__tag_bind_wp : w16p_Lib_tkinter___init
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16p_Lib_tkinter___init___py_Text_tag_cget_code (k_1 : Val) : Code :=
 {
   name := "tag_cget"
@@ -391,7 +385,6 @@ theorem w16p_Lib_tkinter___init___py_Text_tag_cget_wp : w16p_Lib_tkinter___init_
   unfold w16p_Lib_tkinter___init___py_Text_tag_cget_spec
   intros
   bytecode_wp
-
 
 def w16p_Lib_tkinter___init___py_Text_tag_configure_code : Code :=
 {
@@ -446,7 +439,6 @@ theorem w16p_Lib_tkinter___init___py_Text_tag_configure_wp : w16p_Lib_tkinter___
   unfold w16p_Lib_tkinter___init___py_Text_tag_configure_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16p_Lib_tkinter___init___py_Text_tag_delete_code : Code :=
 {
@@ -503,7 +495,6 @@ theorem w16p_Lib_tkinter___init___py_Text_tag_delete_wp : w16p_Lib_tkinter___ini
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16p_Lib_tkinter___init___py_Text_tag_lower_code : Code :=
 {
   name := "tag_lower"
@@ -558,7 +549,6 @@ theorem w16p_Lib_tkinter___init___py_Text_tag_lower_wp : w16p_Lib_tkinter___init
   unfold w16p_Lib_tkinter___init___py_Text_tag_lower_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16p_Lib_tkinter___init___py_Text_tag_names_code : Code :=
 {
@@ -619,7 +609,6 @@ theorem w16p_Lib_tkinter___init___py_Text_tag_names_wp : w16p_Lib_tkinter___init
   unfold w16p_Lib_tkinter___init___py_Text_tag_names_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16p_Lib_tkinter___init___py_Text_tag_nextrange_code : Code :=
 {
@@ -683,7 +672,6 @@ theorem w16p_Lib_tkinter___init___py_Text_tag_nextrange_wp : w16p_Lib_tkinter___
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16p_Lib_tkinter___init___py_Text_tag_prevrange_code : Code :=
 {
   name := "tag_prevrange"
@@ -746,7 +734,6 @@ theorem w16p_Lib_tkinter___init___py_Text_tag_prevrange_wp : w16p_Lib_tkinter___
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16p_Lib_tkinter___init___py_Text_tag_raise_code : Code :=
 {
   name := "tag_raise"
@@ -801,7 +788,6 @@ theorem w16p_Lib_tkinter___init___py_Text_tag_raise_wp : w16p_Lib_tkinter___init
   unfold w16p_Lib_tkinter___init___py_Text_tag_raise_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16p_Lib_tkinter___init___py_Text_tag_ranges_code : Code :=
 {
@@ -863,7 +849,6 @@ theorem w16p_Lib_tkinter___init___py_Text_tag_ranges_wp : w16p_Lib_tkinter___ini
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16p_Lib_tkinter___init___py_Text_tag_remove_code : Code :=
 {
   name := "tag_remove"
@@ -920,7 +905,6 @@ theorem w16p_Lib_tkinter___init___py_Text_tag_remove_wp : w16p_Lib_tkinter___ini
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16p_Lib_tkinter___init___py_Text_window_cget_code (k_1 : Val) : Code :=
 {
   name := "window_cget"
@@ -956,7 +940,6 @@ theorem w16p_Lib_tkinter___init___py_Text_window_cget_wp : w16p_Lib_tkinter___in
   unfold w16p_Lib_tkinter___init___py_Text_window_cget_spec
   intros
   bytecode_wp
-
 
 def w16p_Lib_tkinter___init___py_Text_window_configure_code : Code :=
 {
@@ -1011,7 +994,6 @@ theorem w16p_Lib_tkinter___init___py_Text_window_configure_wp : w16p_Lib_tkinter
   unfold w16p_Lib_tkinter___init___py_Text_window_configure_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16p_Lib_tkinter___init___py_Text_window_create_code : Code :=
 {
@@ -1075,7 +1057,6 @@ theorem w16p_Lib_tkinter___init___py_Text_window_create_wp : w16p_Lib_tkinter___
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16p_Lib_tkinter___init___py_Text_window_names_code : Code :=
 {
   name := "window_names"
@@ -1135,7 +1116,6 @@ theorem w16p_Lib_tkinter___init___py_Text_window_names_wp : w16p_Lib_tkinter___i
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16p_Lib_tkinter___init___py_Text_yview_pickplace_code : Code :=
 {
   name := "yview_pickplace"
@@ -1191,7 +1171,6 @@ theorem w16p_Lib_tkinter___init___py_Text_yview_pickplace_wp : w16p_Lib_tkinter_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16p_Lib_tkinter___init___py_OptionMenu___getitem___code : Code :=
 {
   name := "__getitem__"
@@ -1228,7 +1207,6 @@ theorem w16p_Lib_tkinter___init___py_OptionMenu___getitem___wp : w16p_Lib_tkinte
   intros
   bytecode_wp
 
-
 def w16p_Lib_tkinter___init___py_Image___del___code : Code :=
 {
   name := "__del__"
@@ -1245,6 +1223,7 @@ def w16p_Lib_tkinter___init___py_Image___del___code : Code :=
   names := #["name", "tk", "call", "TclError"]
   localsplusnames := #["self"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 43 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[149, 39, 65, 0, 0, 193, 0, 11, 65, 15, 3, 193, 14, 1, 65, 15, 3]
 }
 
 def w16p_Lib_tkinter___init___py_Image___del___spec : Prop :=
@@ -1296,7 +1275,6 @@ theorem w16p_Lib_tkinter___init___py_Image___del___wp : w16p_Lib_tkinter___init_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16p_Lib_tkinter___init___py_Image___setitem___code : Code :=
 {
@@ -1354,7 +1332,6 @@ theorem w16p_Lib_tkinter___init___py_Image___setitem___wp : w16p_Lib_tkinter___i
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16p_Lib_tkinter___init___py_Image___getitem___code : Code :=
 {
   name := "__getitem__"
@@ -1409,7 +1386,6 @@ theorem w16p_Lib_tkinter___init___py_Image___getitem___wp : w16p_Lib_tkinter___i
   unfold w16p_Lib_tkinter___init___py_Image___getitem___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16p_Lib_tkinter___init___py_Image_height_code : Code :=
 {
@@ -1470,7 +1446,6 @@ theorem w16p_Lib_tkinter___init___py_Image_height_wp : w16p_Lib_tkinter___init__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16p_Lib_tkinter___init___py_Image_type_code : Code :=
 {
   name := "type"
@@ -1523,7 +1498,6 @@ theorem w16p_Lib_tkinter___init___py_Image_type_wp : w16p_Lib_tkinter___init___p
   unfold w16p_Lib_tkinter___init___py_Image_type_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16p_Lib_tkinter___init___py_Image_width_code : Code :=
 {
@@ -1584,7 +1558,6 @@ theorem w16p_Lib_tkinter___init___py_Image_width_wp : w16p_Lib_tkinter___init___
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16p_Lib_tkinter___init___py_PhotoImage_blank_code : Code :=
 {
   name := "blank"
@@ -1637,7 +1610,6 @@ theorem w16p_Lib_tkinter___init___py_PhotoImage_blank_wp : w16p_Lib_tkinter___in
   unfold w16p_Lib_tkinter___init___py_PhotoImage_blank_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16p_Lib_tkinter___init___py_PhotoImage_cget_code : Code :=
 {
@@ -1693,7 +1665,6 @@ theorem w16p_Lib_tkinter___init___py_PhotoImage_cget_wp : w16p_Lib_tkinter___ini
   unfold w16p_Lib_tkinter___init___py_PhotoImage_cget_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w16p-Lib-tkinter---init---py-Text-scan-dragto"

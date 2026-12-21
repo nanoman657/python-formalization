@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 5 (Wave5c): 21 CPython 3.15.2 functions passing
+Wave 5 (Wave5c): 20 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -70,7 +70,6 @@ theorem w5c_Lib_email_header_py_Header___eq___wp : w5c_Lib_email_header_py_Heade
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5c_Lib_email_header_py_Header_encode_code (k_2 : Val) (k_5 : Val) : Code :=
 {
   name := "encode"
@@ -106,7 +105,6 @@ theorem w5c_Lib_email_header_py_Header_encode_wp : w5c_Lib_email_header_py_Heade
   unfold w5c_Lib_email_header_py_Header_encode_spec
   intros
   bytecode_wp
-
 
 def w5c_Lib_email_headerregistry_py_Address_addr_spec_code : Code :=
 {
@@ -312,7 +310,6 @@ theorem w5c_Lib_email_headerregistry_py_Address_addr_spec_wp : w5c_Lib_email_hea
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5c_Lib_email_headerregistry_py_Address___repr___code : Code :=
 {
   name := "__repr__"
@@ -367,7 +364,6 @@ theorem w5c_Lib_email_headerregistry_py_Address___repr___wp : w5c_Lib_email_head
   unfold w5c_Lib_email_headerregistry_py_Address___repr___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5c_Lib_email_headerregistry_py_Address___str___code : Code :=
 {
@@ -456,7 +452,6 @@ theorem w5c_Lib_email_headerregistry_py_Address___str___wp : w5c_Lib_email_heade
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5c_Lib_email_headerregistry_py_Address___eq___code : Code :=
 {
@@ -591,7 +586,6 @@ theorem w5c_Lib_email_headerregistry_py_Address___eq___wp : w5c_Lib_email_header
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5c_Lib_email_headerregistry_py_Group___repr___code : Code :=
 {
   name := "__repr__"
@@ -645,7 +639,6 @@ theorem w5c_Lib_email_headerregistry_py_Group___repr___wp : w5c_Lib_email_header
   unfold w5c_Lib_email_headerregistry_py_Group___repr___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5c_Lib_email_headerregistry_py_Group___eq___code : Code :=
 {
@@ -749,7 +742,6 @@ theorem w5c_Lib_email_headerregistry_py_Group___eq___wp : w5c_Lib_email_headerre
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5c_Lib_email_headerregistry_py_SingleAddressHeader_address_code : Code :=
 {
   name := "address"
@@ -784,7 +776,6 @@ theorem w5c_Lib_email_headerregistry_py_SingleAddressHeader_address_wp : w5c_Lib
   unfold w5c_Lib_email_headerregistry_py_SingleAddressHeader_address_spec
   intros
   bytecode_wp
-
 
 def w5c_Lib_email_headerregistry_py_ContentTypeHeader_content_type_code : Code :=
 {
@@ -835,7 +826,6 @@ theorem w5c_Lib_email_headerregistry_py_ContentTypeHeader_content_type_wp : w5c_
   unfold w5c_Lib_email_headerregistry_py_ContentTypeHeader_content_type_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5c_Lib_email_message_py_Message_get_content_maintype_code : Code :=
 {
@@ -895,7 +885,6 @@ theorem w5c_Lib_email_message_py_Message_get_content_maintype_wp : w5c_Lib_email
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5c_Lib_email_message_py_Message_get_content_subtype_code : Code :=
 {
   name := "get_content_subtype"
@@ -954,7 +943,6 @@ theorem w5c_Lib_email_message_py_Message_get_content_subtype_wp : w5c_Lib_email_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5c_Lib_email_message_py_Message_set_param_code (k_3 : Val) (k_4 : Val) : Code :=
 {
   name := "set_param"
@@ -989,7 +977,6 @@ theorem w5c_Lib_email_message_py_Message_set_param_wp : w5c_Lib_email_message_py
   unfold w5c_Lib_email_message_py_Message_set_param_spec
   intros
   bytecode_wp
-
 
 def w5c_Lib_email_message_py_Message_set_type_code (k_6 : Val) (k_7 : Val) : Code :=
 {
@@ -1026,7 +1013,6 @@ theorem w5c_Lib_email_message_py_Message_set_type_wp : w5c_Lib_email_message_py_
   unfold w5c_Lib_email_message_py_Message_set_type_spec
   intros
   bytecode_wp
-
 
 def w5c_Lib_email_message_py_MIMEPart_make_related_code (k_1 : Val) : Code :=
 {
@@ -1080,7 +1066,6 @@ theorem w5c_Lib_email_message_py_MIMEPart_make_related_wp : w5c_Lib_email_messag
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5c_Lib_email_message_py_MIMEPart_make_alternative_code (k_1 : Val) : Code :=
 {
   name := "make_alternative"
@@ -1132,7 +1117,6 @@ theorem w5c_Lib_email_message_py_MIMEPart_make_alternative_wp : w5c_Lib_email_me
   unfold w5c_Lib_email_message_py_MIMEPart_make_alternative_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5c_Lib_email_message_py_MIMEPart_make_mixed_code (k_1 : Val) : Code :=
 {
@@ -1186,44 +1170,6 @@ theorem w5c_Lib_email_message_py_MIMEPart_make_mixed_wp : w5c_Lib_email_message_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
-def w5c_Lib_email_message_py_MIMEPart_clear_content_code : Code :=
-{
-  name := "clear_content"
-  qualname := "MIMEPart.clear_content"
-  flags := 134217731
-  argcount := 1
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 3
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 8
-  consts := #[.str "content-"]
-  names := #["_headers", "lower", "startswith", "_payload"]
-  localsplusnames := #["self", "n", "v"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 1 }, { op := .LOAD_FAST_AND_CLEAR, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 47 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 18 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_BACKWARD, arg := 44 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 18 }, { op := .BUILD_TUPLE, arg := 2 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 49 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .STORE_FAST, arg := 2 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .STORE_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .STORE_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .STORE_FAST, arg := 2 }, { op := .STORE_FAST, arg := 1 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w5c_Lib_email_message_py_MIMEPart_clear_content_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w5c_Lib_email_message_py_MIMEPart_clear_content_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getAttr ctx (arg0) "_headers" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))
-
-theorem w5c_Lib_email_message_py_MIMEPart_clear_content_wp : w5c_Lib_email_message_py_MIMEPart_clear_content_spec := by
-  unfold w5c_Lib_email_message_py_MIMEPart_clear_content_spec
-  intros
-  bytecode_wp
-
-
 def w5c_Lib_email_mime_nonmultipart_py_MIMENonMultipart_attach_code : Code :=
 {
   name := "attach"
@@ -1274,7 +1220,6 @@ theorem w5c_Lib_email_mime_nonmultipart_py_MIMENonMultipart_attach_wp : w5c_Lib_
   unfold w5c_Lib_email_mime_nonmultipart_py_MIMENonMultipart_attach_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w5c_Lib_email_parser_py_Parser_parsestr_code (k_1 : Val) : Code :=
 {
@@ -1335,7 +1280,6 @@ theorem w5c_Lib_email_parser_py_Parser_parsestr_wp : w5c_Lib_email_parser_py_Par
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w5c_Lib_email_parser_py_HeaderParser_parse_code : Code :=
 {
   name := "parse"
@@ -1387,7 +1331,6 @@ theorem w5c_Lib_email_parser_py_HeaderParser_parse_wp : w5c_Lib_email_parser_py_
   unfold w5c_Lib_email_parser_py_HeaderParser_parse_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w5c-Lib-email-header-py-Header---eq--"
@@ -1526,14 +1469,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w5c_Lib_email_message_py_MIMEPart_make_mixed_spec
     thm := some ``w5c_Lib_email_message_py_MIMEPart_make_mixed_wp },
-  { id := "bytecode-wp-w5c-Lib-email-message-py-MIMEPart-clear-content"
-    pyFile := "Lib/email/message.py"
-    pyFns := ["MIMEPart.clear_content"]
-    statement := "Certified bytecode WP with E37 blind external spec (1/1 non-trivial mutants killed, 1 paths, sha256=206c171c6d778086)."
-    source := "Lib/email/message.py:MIMEPart.clear_content"
-    status := .proven
-    prop := ``w5c_Lib_email_message_py_MIMEPart_clear_content_spec
-    thm := some ``w5c_Lib_email_message_py_MIMEPart_clear_content_wp },
   { id := "bytecode-wp-w5c-Lib-email-mime-nonmultipart-py-MIMENonMultipart-attach"
     pyFile := "Lib/email/mime/nonmultipart.py"
     pyFns := ["MIMENonMultipart.attach"]

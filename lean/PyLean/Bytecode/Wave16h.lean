@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 16 (Wave16h): 30 CPython 3.15.2 functions passing
+Wave 16 (Wave16h): 27 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -76,7 +76,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_winfo_y_wp : w16h_Lib_tkinter___init__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16h_Lib_tkinter___init___py_Misc_update_code : Code :=
 {
   name := "update"
@@ -129,7 +128,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_update_wp : w16h_Lib_tkinter___init___
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16h_Lib_tkinter___init___py_Misc_update_idletasks_code : Code :=
 {
   name := "update_idletasks"
@@ -181,7 +179,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_update_idletasks_wp : w16h_Lib_tkinter
   unfold w16h_Lib_tkinter___init___py_Misc_update_idletasks_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16h_Lib_tkinter___init___py_Misc_bindtags_code : Code :=
 {
@@ -280,7 +277,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_bindtags_wp : w16h_Lib_tkinter___init_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16h_Lib_tkinter___init___py_Misc_bind_code : Code :=
 {
   name := "bind"
@@ -336,7 +332,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_bind_wp : w16h_Lib_tkinter___init___py
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16h_Lib_tkinter___init___py_Misc_unbind_code : Code :=
 {
   name := "unbind"
@@ -390,7 +385,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_unbind_wp : w16h_Lib_tkinter___init___
   unfold w16h_Lib_tkinter___init___py_Misc_unbind_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16h_Lib_tkinter___init___py_Misc_bind_all_code (k_1 : Val) : Code :=
 {
@@ -451,7 +445,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_bind_all_wp : w16h_Lib_tkinter___init_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16h_Lib_tkinter___init___py_Misc_unbind_all_code : Code :=
 {
   name := "unbind_all"
@@ -508,7 +501,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_unbind_all_wp : w16h_Lib_tkinter___ini
   unfold w16h_Lib_tkinter___init___py_Misc_unbind_all_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16h_Lib_tkinter___init___py_Misc_bind_class_code : Code :=
 {
@@ -570,7 +562,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_bind_class_wp : w16h_Lib_tkinter___ini
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16h_Lib_tkinter___init___py_Misc_unbind_class_code : Code :=
 {
   name := "unbind_class"
@@ -629,7 +620,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_unbind_class_wp : w16h_Lib_tkinter___i
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16h_Lib_tkinter___init___py_Misc_mainloop_code : Code :=
 {
   name := "mainloop"
@@ -682,7 +672,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_mainloop_wp : w16h_Lib_tkinter___init_
   unfold w16h_Lib_tkinter___init___py_Misc_mainloop_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16h_Lib_tkinter___init___py_Misc__getints_code : Code :=
 {
@@ -762,7 +751,6 @@ theorem w16h_Lib_tkinter___init___py_Misc__getints_wp : w16h_Lib_tkinter___init_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16h_Lib_tkinter___init___py_Misc__getdoubles_code : Code :=
 {
   name := "_getdoubles"
@@ -841,7 +829,6 @@ theorem w16h_Lib_tkinter___init___py_Misc__getdoubles_wp : w16h_Lib_tkinter___in
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16h_Lib_tkinter___init___py_Misc__getboolean_code : Code :=
 {
   name := "_getboolean"
@@ -908,7 +895,6 @@ theorem w16h_Lib_tkinter___init___py_Misc__getboolean_wp : w16h_Lib_tkinter___in
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16h_Lib_tkinter___init___py_Misc__getconfigure1_code (k_1 : Val) : Code :=
 {
   name := "_getconfigure1"
@@ -973,7 +959,6 @@ theorem w16h_Lib_tkinter___init___py_Misc__getconfigure1_wp : w16h_Lib_tkinter__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16h_Lib_tkinter___init___py_Misc_configure_code : Code :=
 {
   name := "configure"
@@ -1026,7 +1011,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_configure_wp : w16h_Lib_tkinter___init
   unfold w16h_Lib_tkinter___init___py_Misc_configure_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16h_Lib_tkinter___init___py_Misc_cget_code : Code :=
 {
@@ -1083,44 +1067,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_cget_wp : w16h_Lib_tkinter___init___py
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
-def w16h_Lib_tkinter___init___py_Misc_keys_code (k_2 : Val) : Code :=
-{
-  name := "keys"
-  qualname := "Misc.keys"
-  flags := 201326595
-  argcount := 1
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 3
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 7
-  consts := #[.str "Return a list of all option names of this widget.", .str "configure", k_2]
-  names := #["tk", "splitlist", "call", "_w"]
-  localsplusnames := #["self", "splitlist", "x"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 2 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 24 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 33 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w16h_Lib_tkinter___init___py_Misc_keys_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (k_2 arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w16h_Lib_tkinter___init___py_Misc_keys_code k_2) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getAttr ctx (arg0) "tk" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))
-
-theorem w16h_Lib_tkinter___init___py_Misc_keys_wp : w16h_Lib_tkinter___init___py_Misc_keys_spec := by
-  unfold w16h_Lib_tkinter___init___py_Misc_keys_spec
-  intros
-  bytecode_wp
-
-
 def w16h_Lib_tkinter___init___py_Misc___repr___code : Code :=
 {
   name := "__repr__"
@@ -1174,81 +1120,6 @@ theorem w16h_Lib_tkinter___init___py_Misc___repr___wp : w16h_Lib_tkinter___init_
   unfold w16h_Lib_tkinter___init___py_Misc___repr___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
-
-def w16h_Lib_tkinter___init___py_Misc_pack_slaves_code : Code :=
-{
-  name := "pack_slaves"
-  qualname := "Misc.pack_slaves"
-  flags := 201326595
-  argcount := 1
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 2
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 7
-  consts := #[.str "Synonym for pack_content().", .str "pack", .str "slaves"]
-  names := #["tk", "splitlist", "call", "_w", "_nametowidget"]
-  localsplusnames := #["self", "x"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 16 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 21 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 1 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 1 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w16h_Lib_tkinter___init___py_Misc_pack_slaves_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w16h_Lib_tkinter___init___py_Misc_pack_slaves_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getAttr ctx (arg0) "tk" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))
-
-theorem w16h_Lib_tkinter___init___py_Misc_pack_slaves_wp : w16h_Lib_tkinter___init___py_Misc_pack_slaves_spec := by
-  unfold w16h_Lib_tkinter___init___py_Misc_pack_slaves_spec
-  intros
-  bytecode_wp
-
-
-def w16h_Lib_tkinter___init___py_Misc_place_slaves_code : Code :=
-{
-  name := "place_slaves"
-  qualname := "Misc.place_slaves"
-  flags := 201326595
-  argcount := 1
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 2
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 7
-  consts := #[.str "Synonym for place_content().", .str "place", .str "slaves"]
-  names := #["tk", "splitlist", "call", "_w", "_nametowidget"]
-  localsplusnames := #["self", "x"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 16 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 21 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 1 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 1 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w16h_Lib_tkinter___init___py_Misc_place_slaves_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w16h_Lib_tkinter___init___py_Misc_place_slaves_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getAttr ctx (arg0) "tk" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))
-
-theorem w16h_Lib_tkinter___init___py_Misc_place_slaves_wp : w16h_Lib_tkinter___init___py_Misc_place_slaves_spec := by
-  unfold w16h_Lib_tkinter___init___py_Misc_place_slaves_spec
-  intros
-  bytecode_wp
-
 
 def w16h_Lib_tkinter___init___py_Misc_grid_anchor_code : Code :=
 {
@@ -1304,7 +1175,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_grid_anchor_wp : w16h_Lib_tkinter___in
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16h_Lib_tkinter___init___py_Misc_grid_columnconfigure_code : Code :=
 {
   name := "grid_columnconfigure"
@@ -1358,7 +1228,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_grid_columnconfigure_wp : w16h_Lib_tki
   unfold w16h_Lib_tkinter___init___py_Misc_grid_columnconfigure_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16h_Lib_tkinter___init___py_Misc_grid_location_code : Code :=
 {
@@ -1447,7 +1316,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_grid_location_wp : w16h_Lib_tkinter___
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16h_Lib_tkinter___init___py_Misc_grid_rowconfigure_code : Code :=
 {
   name := "grid_rowconfigure"
@@ -1501,7 +1369,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_grid_rowconfigure_wp : w16h_Lib_tkinte
   unfold w16h_Lib_tkinter___init___py_Misc_grid_rowconfigure_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16h_Lib_tkinter___init___py_Misc_grid_size_code : Code :=
 {
@@ -1586,7 +1453,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_grid_size_wp : w16h_Lib_tkinter___init
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16h_Lib_tkinter___init___py_Misc_event_info_code : Code :=
 {
   name := "event_info"
@@ -1646,7 +1512,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_event_info_wp : w16h_Lib_tkinter___ini
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16h_Lib_tkinter___init___py_Misc_image_names_code : Code :=
 {
   name := "image_names"
@@ -1704,7 +1569,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_image_names_wp : w16h_Lib_tkinter___in
   unfold w16h_Lib_tkinter___init___py_Misc_image_names_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16h_Lib_tkinter___init___py_Misc_image_types_code : Code :=
 {
@@ -1764,7 +1628,6 @@ theorem w16h_Lib_tkinter___init___py_Misc_image_types_wp : w16h_Lib_tkinter___in
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16h_Lib_tkinter___init___py_XView_xview_moveto_code : Code :=
 {
   name := "xview_moveto"
@@ -1818,7 +1681,6 @@ theorem w16h_Lib_tkinter___init___py_XView_xview_moveto_wp : w16h_Lib_tkinter___
   unfold w16h_Lib_tkinter___init___py_XView_xview_moveto_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w16h-Lib-tkinter---init---py-Misc-winfo-y"
@@ -1957,14 +1819,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w16h_Lib_tkinter___init___py_Misc_cget_spec
     thm := some ``w16h_Lib_tkinter___init___py_Misc_cget_wp },
-  { id := "bytecode-wp-w16h-Lib-tkinter---init---py-Misc-keys"
-    pyFile := "Lib/tkinter/__init__.py"
-    pyFns := ["Misc.keys"]
-    statement := "Certified bytecode WP with E37 blind external spec (3/3 non-trivial mutants killed, 1 paths, sha256=7a42cadec2d0493b)."
-    source := "Lib/tkinter/__init__.py:Misc.keys"
-    status := .proven
-    prop := ``w16h_Lib_tkinter___init___py_Misc_keys_spec
-    thm := some ``w16h_Lib_tkinter___init___py_Misc_keys_wp },
   { id := "bytecode-wp-w16h-Lib-tkinter---init---py-Misc---repr--"
     pyFile := "Lib/tkinter/__init__.py"
     pyFns := ["Misc.__repr__"]
@@ -1973,22 +1827,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w16h_Lib_tkinter___init___py_Misc___repr___spec
     thm := some ``w16h_Lib_tkinter___init___py_Misc___repr___wp },
-  { id := "bytecode-wp-w16h-Lib-tkinter---init---py-Misc-pack-slaves"
-    pyFile := "Lib/tkinter/__init__.py"
-    pyFns := ["Misc.pack_slaves"]
-    statement := "Certified bytecode WP with E37 blind external spec (2/2 non-trivial mutants killed, 1 paths, sha256=ab09dcd5f27fe662)."
-    source := "Lib/tkinter/__init__.py:Misc.pack_slaves"
-    status := .proven
-    prop := ``w16h_Lib_tkinter___init___py_Misc_pack_slaves_spec
-    thm := some ``w16h_Lib_tkinter___init___py_Misc_pack_slaves_wp },
-  { id := "bytecode-wp-w16h-Lib-tkinter---init---py-Misc-place-slaves"
-    pyFile := "Lib/tkinter/__init__.py"
-    pyFns := ["Misc.place_slaves"]
-    statement := "Certified bytecode WP with E37 blind external spec (2/2 non-trivial mutants killed, 1 paths, sha256=ab09dcd5f27fe662)."
-    source := "Lib/tkinter/__init__.py:Misc.place_slaves"
-    status := .proven
-    prop := ``w16h_Lib_tkinter___init___py_Misc_place_slaves_spec
-    thm := some ``w16h_Lib_tkinter___init___py_Misc_place_slaves_wp },
   { id := "bytecode-wp-w16h-Lib-tkinter---init---py-Misc-grid-anchor"
     pyFile := "Lib/tkinter/__init__.py"
     pyFns := ["Misc.grid_anchor"]

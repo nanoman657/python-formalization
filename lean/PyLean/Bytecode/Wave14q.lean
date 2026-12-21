@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 14 (Wave14q): 29 CPython 3.15.2 functions passing
+Wave 14 (Wave14q): 27 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -217,7 +217,6 @@ theorem w14q_Lib_xmlrpc_server_py_DocXMLRPCRequestHandler_do_GET_wp : w14q_Lib_x
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14q_Lib_xmlrpc_server_py_DocXMLRPCServer___init___code : Code :=
 {
   name := "__init__"
@@ -281,7 +280,6 @@ theorem w14q_Lib_xmlrpc_server_py_DocXMLRPCServer___init___wp : w14q_Lib_xmlrpc_
   unfold w14q_Lib_xmlrpc_server_py_DocXMLRPCServer___init___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14q_Lib_zipapp_py__write_file_prefix_code : Code :=
 {
@@ -357,7 +355,6 @@ theorem w14q_Lib_zipapp_py__write_file_prefix_wp : w14q_Lib_zipapp_py__write_fil
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14q_Lib_zipapp_py__copy_archive_code : Code :=
 {
   name := "_copy_archive"
@@ -374,6 +371,7 @@ def w14q_Lib_zipapp_py__copy_archive_code : Code :=
   names := #["_maybe_open", "read", "readline", "_write_file_prefix", "write", "shutil", "copyfileobj", "isinstance", "str", "os", "PathLike", "chmod", "stat", "st_mode", "S_IEXEC"]
   localsplusnames := #["archive", "new_archive", "interpreter", "src", "first_2", "dst"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .LOAD_CONST, arg := 2 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_CONST, arg := 3 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_CONST, arg := 4 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 5 }, { op := .LOAD_GLOBAL, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 82 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 53 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 117 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 15 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_GLOBAL, arg := 16 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 20 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BUILD_TUPLE, arg := 2 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 77 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 22 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_GLOBAL, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 24 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 24 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 28 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BINARY_OP, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .JUMP_BACKWARD_NO_INTERRUPT, arg := 150 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .JUMP_BACKWARD_NO_INTERRUPT, arg := 161 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[150, 63, 68, 41, 5, 193, 21, 51, 68, 22, 9, 194, 8, 8, 68, 41, 5, 196, 22, 11, 68, 38, 13, 196, 33, 8, 68, 41, 5, 196, 41, 11, 68, 57, 9]
 }
 
 def w14q_Lib_zipapp_py__copy_archive_spec : Prop :=
@@ -393,7 +391,6 @@ theorem w14q_Lib_zipapp_py__copy_archive_wp : w14q_Lib_zipapp_py__copy_archive_s
   intros
   bytecode_wp
 
-
 def w14q_Lib_zipapp_py_get_interpreter_code : Code :=
 {
   name := "get_interpreter"
@@ -410,6 +407,7 @@ def w14q_Lib_zipapp_py_get_interpreter_code : Code :=
   names := #["_maybe_open", "read", "readline", "strip", "decode", "shebang_encoding"]
   localsplusnames := #["archive", "f"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_CONST, arg := 0 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 2 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 60 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .SWAP, arg := 2 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[150, 65, 7, 65, 51, 5, 193, 51, 11, 66, 4, 9]
 }
 
 def w14q_Lib_zipapp_py_get_interpreter_spec : Prop :=
@@ -428,65 +426,6 @@ theorem w14q_Lib_zipapp_py_get_interpreter_wp : w14q_Lib_zipapp_py_get_interpret
   unfold w14q_Lib_zipapp_py_get_interpreter_spec
   intros
   bytecode_wp
-
-
-def w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_get_completions_code : Code :=
-{
-  name := "get_completions"
-  qualname := "ModuleCompleter.get_completions"
-  flags := 218103811
-  argcount := 2
-  posonlyargcount := 0
-  kwonlyargcount := 1
-  nlocalsplus := 8
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 8
-  consts := #[.str "Return the next possible import completions for 'line'.\n\nFor attributes completion, if the module to complete from is not\nimported, also return an action (prompt + callback to run if the\nuser press TAB again) to import the module.\n\nIf *include_values* is false, the returned values list is empty and\nattribute values are not resolved.\n", .str "include_values"]
-  names := #["ImportParser", "parse", "complete", "_remove_separated_words", "Exception"]
-  localsplusnames := #["self", "line", "include_values", "result", "names", "values", "action", "c"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .BUILD_MAP, arg := 1 }, { op := .CALL_FUNCTION_EX, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 69 }, { op := .STORE_FAST, arg := 6 }, { op := .LOAD_FAST, arg := 4 }, { op := .LOAD_FAST_AND_CLEAR, arg := 7 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 112 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 23 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 21 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .STORE_FAST, arg := 7 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 69 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .BUILD_TUPLE, arg := 3 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 7 }, { op := .RERAISE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .BUILD_LIST, arg := 0 }, { op := .BUILD_LIST, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .BUILD_TUPLE, arg := 3 }, { op := .SWAP, arg := 2 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
-}
-
-def w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_get_completions_spec : Prop :=
-  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_get_completions_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } → loadGlobal e "ImportParser" r = .error (.exc ev1) { r with rt := rt2 }) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 2) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 2 } (ev1) (rt2))) ∧
-  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 rt4 rt5 rt9 rt11 : Rt) (g1 arg1 call3 m6 self7 call8 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_get_completions_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[1]? = some arg1 →
-    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } → loadGlobal e "ImportParser" r = .ok g1 { r with rt := rt2 }) →
-    (methodParts (g1) (rt2) = .ok none (rt2)) →
-    (isFunction (g1) (rt2) = .ok false (rt2)) →
-    (∀ ctx, om.call ctx (g1) (withSelf (.null) [arg1]) [] (rt2) = .ok call3 rt4) →
-    (rt4.pendingExc = .null) →
-    (∀ ctx, om.getMethod ctx (call3) "parse" (rt4) = .ok (m6, self7) rt5) →
-    (methodParts (m6) (rt5) = .ok none (rt5)) →
-    (isFunction (m6) (rt5) = .ok false (rt5)) →
-    (∀ ctx, om.call ctx (m6) (withSelf (self7) []) [] (rt5) = .ok call8 rt9) →
-    (rt9.pendingExc = .null) →
-    (3 < f.fast.size) →
-    (∀ ctx, om.isTrue ctx (call8) (rt9) = .ok false rt11) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 14) f none rt = .ok (.none) { rt11 with pyRecursionRemaining := (rt11).pyRecursionRemaining + 1 })
-
-theorem w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_get_completions_wp : w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_get_completions_spec := by
-  unfold w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_get_completions_spec
-  exact ⟨by intros; bytecode_wp,
-   by intros; bytecode_wp⟩
-
 
 def w14q_Lib__pyrepl__module_completer_py_ModuleCompleter__is_stdlib_module_code : Code :=
 {
@@ -565,67 +504,6 @@ theorem w14q_Lib__pyrepl__module_completer_py_ModuleCompleter__is_stdlib_module_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
-def w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_find_attributes_code : Code :=
-{
-  name := "find_attributes"
-  qualname := "ModuleCompleter.find_attributes"
-  flags := 218103811
-  argcount := 3
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 8
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 8
-  consts := #[.str "Find all attributes of module 'path' that start with 'prefix'."]
-  names := #["_find_attributes", "safe_getattr"]
-  localsplusnames := #["self", "path", "prefix", "attributes", "module", "action", "attr", "values"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 18 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 52 }, { op := .STORE_FAST, arg := 5 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .POP_JUMP_IF_NONE, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST, arg := 3 }, { op := .LOAD_FAST_AND_CLEAR, arg := 6 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 6 }, { op := .LOAD_GLOBAL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 70 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 16 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .STORE_FAST, arg := 7 }, { op := .STORE_FAST, arg := 6 }, { op := .JUMP_FORWARD, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .STORE_FAST, arg := 7 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 55 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .BUILD_TUPLE, arg := 3 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 6 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_find_attributes_spec : Prop :=
-  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_find_attributes_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getMethod ctx (arg0) "_find_attributes" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))) ∧
-  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt1 rt5 rt9 : Rt) (arg0 m2 self3 arg1 arg2 call4 u6 u7 u8 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_find_attributes_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    f.fast[1]? = some arg1 →
-    f.fast[2]? = some arg2 →
-    (∀ ctx, om.getMethod ctx (arg0) "_find_attributes" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .ok (m2, self3) rt1) →
-    (methodParts (m2) (rt1) = .ok none (rt1)) →
-    (isFunction (m2) (rt1) = .ok false (rt1)) →
-    (∀ ctx, om.call ctx (m2) (withSelf (self3) [arg1, arg2]) [] (rt1) = .ok call4 rt5) →
-    (rt5.pendingExc = .null) →
-    (∀ ctx, (unpackIterable om ctx (call4) 3 none : RM (List Val)) (rt5) = .ok [u6, u7, u8] rt9) →
-    (3 < f.fast.size) →
-    (4 < f.fast.size) →
-    (5 < f.fast.size) →
-    (u7 = .none) →
-    (7 < f.fast.size) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 17) f none rt = .ok (.ref ({ rt9 with heap := (rt9).heap.push (.list [].toArray) }).heap.size) { { { rt9 with heap := (rt9).heap.push (.list [].toArray) } with heap := ({ rt9 with heap := (rt9).heap.push (.list [].toArray) }).heap.push (.tuple [u6, .ref (rt9).heap.size, u8].toArray) } with pyRecursionRemaining := ({ { rt9 with heap := (rt9).heap.push (.list [].toArray) } with heap := ({ rt9 with heap := (rt9).heap.push (.list [].toArray) }).heap.push (.tuple [u6, .ref (rt9).heap.size, u8].toArray) }).pyRecursionRemaining + 1 })
-
-theorem w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_find_attributes_wp : w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_find_attributes_spec := by
-  unfold w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_find_attributes_spec
-  exact ⟨by intros; bytecode_wp,
-   by intros; bytecode_wp⟩
-
-
 def w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_is_suggestion_match_code : Code :=
 {
   name := "is_suggestion_match"
@@ -698,7 +576,6 @@ theorem w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_is_suggestion_matc
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_format_completion_code : Code :=
 {
   name := "format_completion"
@@ -734,7 +611,6 @@ theorem w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_format_completion_
   unfold w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_format_completion_spec
   intros
   bytecode_wp
-
 
 def w14q_Lib__pyrepl__module_completer_py_ModuleCompleter__resolve_relative_path_code : Code :=
 {
@@ -818,7 +694,6 @@ theorem w14q_Lib__pyrepl__module_completer_py_ModuleCompleter__resolve_relative_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14q_Lib__pyrepl__module_completer_py_ModuleCompleter__remove_separated_words_code : Code :=
 {
   name := "_remove_separated_words"
@@ -873,7 +748,6 @@ theorem w14q_Lib__pyrepl__module_completer_py_ModuleCompleter__remove_separated_
   unfold w14q_Lib__pyrepl__module_completer_py_ModuleCompleter__remove_separated_words_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14q_Lib__pyrepl__module_completer_py_ImportParser_parse_empty_from_import_code : Code :=
 {
@@ -1088,7 +962,6 @@ theorem w14q_Lib__pyrepl__module_completer_py_ImportParser_parse_empty_from_impo
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14q_Lib__pyrepl__module_completer_py_ImportParser_parse_from_code : Code :=
 {
   name := "parse_from"
@@ -1147,7 +1020,6 @@ theorem w14q_Lib__pyrepl__module_completer_py_ImportParser_parse_from_wp : w14q_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14q_Lib__pyrepl__module_completer_py_ImportParser_parse_dotted_as_name_code : Code :=
 {
   name := "parse_dotted_as_name"
@@ -1164,6 +1036,7 @@ def w14q_Lib__pyrepl__module_completer_py_ImportParser_parse_dotted_as_name_code
   names := #["tokens", "pop_name", "peek_string", "pop", "save_state", "parse_dotted_name"]
   localsplusnames := #["self"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 27 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .SWAP, arg := 2 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[193, 57, 16, 66, 20, 5, 194, 20, 11, 66, 37, 9]
 }
 
 def w14q_Lib__pyrepl__module_completer_py_ImportParser_parse_dotted_as_name_spec : Prop :=
@@ -1279,7 +1152,6 @@ theorem w14q_Lib__pyrepl__module_completer_py_ImportParser_parse_dotted_as_name_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14q_Lib__pyrepl__module_completer_py_ImportParser_parse_as_names_code : Code :=
 {
   name := "parse_as_names"
@@ -1379,7 +1251,6 @@ theorem w14q_Lib__pyrepl__module_completer_py_ImportParser_parse_as_names_wp : w
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14q_Lib__pyrepl__module_completer_py_ImportParser_parse_as_name_code : Code :=
 {
   name := "parse_as_name"
@@ -1475,7 +1346,6 @@ theorem w14q_Lib__pyrepl__module_completer_py_ImportParser_parse_as_name_wp : w1
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14q_Lib__pyrepl__module_completer_py_TokenQueue___bool___code : Code :=
 {
   name := "__bool__"
@@ -1529,7 +1399,6 @@ theorem w14q_Lib__pyrepl__module_completer_py_TokenQueue___bool___wp : w14q_Lib_
   unfold w14q_Lib__pyrepl__module_completer_py_TokenQueue___bool___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14q_Lib__pyrepl__module_completer_py_TokenQueue_peek_code : Code :=
 {
@@ -1592,7 +1461,6 @@ theorem w14q_Lib__pyrepl__module_completer_py_TokenQueue_peek_wp : w14q_Lib__pyr
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14q_Lib__pyrepl__module_completer_py_TokenQueue_peek_name_code : Code :=
 {
@@ -1669,7 +1537,6 @@ theorem w14q_Lib__pyrepl__module_completer_py_TokenQueue_peek_name_wp : w14q_Lib
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14q_Lib__pyrepl__module_completer_py_TokenQueue_pop_name_code : Code :=
 {
   name := "pop_name"
@@ -1705,7 +1572,6 @@ theorem w14q_Lib__pyrepl__module_completer_py_TokenQueue_pop_name_wp : w14q_Lib_
   unfold w14q_Lib__pyrepl__module_completer_py_TokenQueue_pop_name_spec
   intros
   bytecode_wp
-
 
 def w14q_Lib__pyrepl__module_completer_py_TokenQueue_peek_string_code : Code :=
 {
@@ -1781,7 +1647,6 @@ theorem w14q_Lib__pyrepl__module_completer_py_TokenQueue_peek_string_wp : w14q_L
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14q_Lib__pyrepl__module_completer_py_TokenQueue_pop_string_code : Code :=
 {
   name := "pop_string"
@@ -1817,7 +1682,6 @@ theorem w14q_Lib__pyrepl__module_completer_py_TokenQueue_pop_string_wp : w14q_Li
   unfold w14q_Lib__pyrepl__module_completer_py_TokenQueue_pop_string_spec
   intros
   bytecode_wp
-
 
 def w14q_Lib__pyrepl__module_completer_py_TokenQueue_pop_code : Code :=
 {
@@ -1891,7 +1755,6 @@ theorem w14q_Lib__pyrepl__module_completer_py_TokenQueue_pop_wp : w14q_Lib__pyre
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14q_Lib__pyrepl_base_eventqueue_py_BaseEventQueue_get_code : Code :=
 {
   name := "get"
@@ -1959,7 +1822,6 @@ theorem w14q_Lib__pyrepl_base_eventqueue_py_BaseEventQueue_get_wp : w14q_Lib__py
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14q_Lib__pyrepl_commands_py_KillCommand_kill_range_code : Code :=
 {
   name := "kill_range"
@@ -1996,7 +1858,6 @@ theorem w14q_Lib__pyrepl_commands_py_KillCommand_kill_range_wp : w14q_Lib__pyrep
   unfold w14q_Lib__pyrepl_commands_py_KillCommand_kill_range_spec
   intros
   bytecode_wp
-
 
 def w14q_Lib__pyrepl_commands_py_is_kill_code : Code :=
 {
@@ -2063,7 +1924,6 @@ theorem w14q_Lib__pyrepl_commands_py_is_kill_wp : w14q_Lib__pyrepl_commands_py_i
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14q_Lib__pyrepl_commands_py_is_yank_code : Code :=
 {
   name := "is_yank"
@@ -2129,7 +1989,6 @@ theorem w14q_Lib__pyrepl_commands_py_is_yank_wp : w14q_Lib__pyrepl_commands_py_i
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14q_Lib__pyrepl_commands_py_digit_arg_do_code : Code :=
 {
   name := "do"
@@ -2165,7 +2024,6 @@ theorem w14q_Lib__pyrepl_commands_py_digit_arg_do_wp : w14q_Lib__pyrepl_commands
   unfold w14q_Lib__pyrepl_commands_py_digit_arg_do_spec
   intros
   bytecode_wp
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w14q-Lib-xmlrpc-server-py-DocXMLRPCRequestHandler-do-GET"
@@ -2208,14 +2066,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w14q_Lib_zipapp_py_get_interpreter_spec
     thm := some ``w14q_Lib_zipapp_py_get_interpreter_wp },
-  { id := "bytecode-wp-w14q-Lib--pyrepl--module-completer-py-ModuleCompleter-get-completions"
-    pyFile := "Lib/_pyrepl/_module_completer.py"
-    pyFns := ["ModuleCompleter.get_completions"]
-    statement := "Certified bytecode WP with E37 blind external spec (2/4 non-trivial mutants killed, 2 paths, sha256=134e12c85d362ae8)."
-    source := "Lib/_pyrepl/_module_completer.py:ModuleCompleter.get_completions"
-    status := .proven
-    prop := ``w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_get_completions_spec
-    thm := some ``w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_get_completions_wp },
   { id := "bytecode-wp-w14q-Lib--pyrepl--module-completer-py-ModuleCompleter--is-stdlib-module"
     pyFile := "Lib/_pyrepl/_module_completer.py"
     pyFns := ["ModuleCompleter._is_stdlib_module"]
@@ -2224,14 +2074,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w14q_Lib__pyrepl__module_completer_py_ModuleCompleter__is_stdlib_module_spec
     thm := some ``w14q_Lib__pyrepl__module_completer_py_ModuleCompleter__is_stdlib_module_wp },
-  { id := "bytecode-wp-w14q-Lib--pyrepl--module-completer-py-ModuleCompleter-find-attributes"
-    pyFile := "Lib/_pyrepl/_module_completer.py"
-    pyFns := ["ModuleCompleter.find_attributes"]
-    statement := "Certified bytecode WP with E37 blind external spec (2/3 non-trivial mutants killed, 2 paths, sha256=87229a3b7ccf07cd)."
-    source := "Lib/_pyrepl/_module_completer.py:ModuleCompleter.find_attributes"
-    status := .proven
-    prop := ``w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_find_attributes_spec
-    thm := some ``w14q_Lib__pyrepl__module_completer_py_ModuleCompleter_find_attributes_wp },
   { id := "bytecode-wp-w14q-Lib--pyrepl--module-completer-py-ModuleCompleter-is-suggestion-match"
     pyFile := "Lib/_pyrepl/_module_completer.py"
     pyFns := ["ModuleCompleter.is_suggestion_match"]

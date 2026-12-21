@@ -1,4 +1,4 @@
 file	line	endline	name	signature	status	entry	note
 Lib/idlelib/idle_test/template.py	12	15	Test.setUpClass	setUpClass(cls)	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
 Lib/idlelib/idle_test/template.py	18	23	Test.tearDownClass	tearDownClass(cls)	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
-Lib/idlelib/idle_test/template.py	26	27	Test.test_init	test_init(self)	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
+Lib/idlelib/idle_test/template.py	26	27	Test.test_init	test_init(self)	modelled	bytecode-wp-w17bg-Lib-idlelib-idle-test-template-py-Test-test-init	unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification; bytecode-wp (CPython 3.15.2, E37 external spec)

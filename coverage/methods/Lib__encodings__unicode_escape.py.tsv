@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/encodings/unicode_escape.py	21	22	IncrementalEncoder.encode	encode(self, input, final=False)	todo		
-Lib/encodings/unicode_escape.py	25	26	IncrementalDecoder._buffer_decode	_buffer_decode(self, input, errors, final)	todo		
-Lib/encodings/unicode_escape.py	32	33	StreamReader.decode	decode(self, input, errors='strict')	todo		
-Lib/encodings/unicode_escape.py	37	46	getregentry	getregentry()	todo		
+Lib/encodings/unicode_escape.py	21	22	IncrementalEncoder.encode	encode(self, input, final=False)	modelled	bytecode-wp-w10n-Lib-encodings-unicode-escape-py-IncrementalEncoder-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/unicode_escape.py	25	26	IncrementalDecoder._buffer_decode	_buffer_decode(self, input, errors, final)	modelled	bytecode-wp-w18e-Lib-encodings-unicode-escape-py-IncrementalDecoder--buffer-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/unicode_escape.py	32	33	StreamReader.decode	decode(self, input, errors='strict')	modelled	bytecode-wp-w10n-Lib-encodings-unicode-escape-py-StreamReader-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/encodings/unicode_escape.py	37	46	getregentry	getregentry()	modelled	bytecode-wp-w17x-Lib-encodings-unicode-escape-py-getregentry	bytecode-wp (CPython 3.15.2, E37 external spec)

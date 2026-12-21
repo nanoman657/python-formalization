@@ -90,7 +90,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_fetch_wp : w11g_Lib_imaplib_py_IMAP4_fetch_spe
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11g_Lib_imaplib_py_IMAP4_getacl_code : Code :=
 {
   name := "getacl"
@@ -155,7 +154,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_getacl_wp : w11g_Lib_imaplib_py_IMAP4_getacl_s
   unfold w11g_Lib_imaplib_py_IMAP4_getacl_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11g_Lib_imaplib_py_IMAP4_getannotation_code : Code :=
 {
@@ -224,7 +222,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_getannotation_wp : w11g_Lib_imaplib_py_IMAP4_g
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11g_Lib_imaplib_py_IMAP4_getquota_code : Code :=
 {
   name := "getquota"
@@ -289,7 +286,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_getquota_wp : w11g_Lib_imaplib_py_IMAP4_getquo
   unfold w11g_Lib_imaplib_py_IMAP4_getquota_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11g_Lib_imaplib_py_IMAP4_list_code : Code :=
 {
@@ -364,7 +360,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_list_wp : w11g_Lib_imaplib_py_IMAP4_list_spec 
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11g_Lib_imaplib_py_IMAP4_login_code : Code :=
 {
   name := "login"
@@ -401,7 +396,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_login_wp : w11g_Lib_imaplib_py_IMAP4_login_spe
   intros
   bytecode_wp
 
-
 def w11g_Lib_imaplib_py_IMAP4__CRAM_MD5_AUTH_code : Code :=
 {
   name := "_CRAM_MD5_AUTH"
@@ -418,6 +412,7 @@ def w11g_Lib_imaplib_py_IMAP4__CRAM_MD5_AUTH_code : Code :=
   names := #["hmac", "isinstance", "password", "str", "encode", "HMAC", "ValueError", "error", "user", "hexdigest"]
   localsplusnames := #["self", "challenge", "hmac", "password", "authcode"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .IMPORT_NAME, arg := 2 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_GLOBAL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .JUMP_FORWARD, arg := 12 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 49 }, { op := .LOAD_CONST, arg := 2 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 16 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .LOAD_CONST, arg := 4 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .LOAD_ATTR, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .BUILD_STRING, arg := 3 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 15 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[193, 15, 18, 66, 0, 0, 194, 0, 29, 66, 29, 3]
 }
 
 def w11g_Lib_imaplib_py_IMAP4__CRAM_MD5_AUTH_spec : Prop :=
@@ -523,7 +518,6 @@ theorem w11g_Lib_imaplib_py_IMAP4__CRAM_MD5_AUTH_wp : w11g_Lib_imaplib_py_IMAP4_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11g_Lib_imaplib_py_IMAP4_lsub_code : Code :=
 {
   name := "lsub"
@@ -597,7 +591,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_lsub_wp : w11g_Lib_imaplib_py_IMAP4_lsub_spec 
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11g_Lib_imaplib_py_IMAP4_myrights_code : Code :=
 {
   name := "myrights"
@@ -663,7 +656,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_myrights_wp : w11g_Lib_imaplib_py_IMAP4_myrigh
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11g_Lib_imaplib_py_IMAP4_namespace_code : Code :=
 {
   name := "namespace"
@@ -725,7 +717,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_namespace_wp : w11g_Lib_imaplib_py_IMAP4_names
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11g_Lib_imaplib_py_IMAP4_noop_code : Code :=
 {
   name := "noop"
@@ -761,7 +752,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_noop_wp : w11g_Lib_imaplib_py_IMAP4_noop_spec 
   unfold w11g_Lib_imaplib_py_IMAP4_noop_spec
   intros
   bytecode_wp
-
 
 def w11g_Lib_imaplib_py_IMAP4_partial_code : Code :=
 {
@@ -828,7 +818,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_partial_wp : w11g_Lib_imaplib_py_IMAP4_partial
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11g_Lib_imaplib_py_IMAP4_proxyauth_code : Code :=
 {
   name := "proxyauth"
@@ -887,7 +876,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_proxyauth_wp : w11g_Lib_imaplib_py_IMAP4_proxy
   unfold w11g_Lib_imaplib_py_IMAP4_proxyauth_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11g_Lib_imaplib_py_IMAP4_rename_code : Code :=
 {
@@ -951,7 +939,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_rename_wp : w11g_Lib_imaplib_py_IMAP4_rename_s
   unfold w11g_Lib_imaplib_py_IMAP4_rename_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11g_Lib_imaplib_py_IMAP4_setacl_code : Code :=
 {
@@ -1021,7 +1008,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_setacl_wp : w11g_Lib_imaplib_py_IMAP4_setacl_s
   unfold w11g_Lib_imaplib_py_IMAP4_setacl_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11g_Lib_imaplib_py_IMAP4_setquota_code : Code :=
 {
@@ -1093,7 +1079,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_setquota_wp : w11g_Lib_imaplib_py_IMAP4_setquo
   unfold w11g_Lib_imaplib_py_IMAP4_setquota_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11g_Lib_imaplib_py_IMAP4_status_code : Code :=
 {
@@ -1168,7 +1153,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_status_wp : w11g_Lib_imaplib_py_IMAP4_status_s
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11g_Lib_imaplib_py_IMAP4_store_code : Code :=
 {
   name := "store"
@@ -1242,7 +1226,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_store_wp : w11g_Lib_imaplib_py_IMAP4_store_spe
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11g_Lib_imaplib_py_IMAP4_subscribe_code : Code :=
 {
   name := "subscribe"
@@ -1299,7 +1282,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_subscribe_wp : w11g_Lib_imaplib_py_IMAP4_subsc
   unfold w11g_Lib_imaplib_py_IMAP4_subscribe_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11g_Lib_imaplib_py_IMAP4_unsubscribe_code : Code :=
 {
@@ -1358,7 +1340,6 @@ theorem w11g_Lib_imaplib_py_IMAP4_unsubscribe_wp : w11g_Lib_imaplib_py_IMAP4_uns
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11g_Lib_imaplib_py_IMAP4__append_untagged_code : Code :=
 {
   name := "_append_untagged"
@@ -1410,7 +1391,6 @@ theorem w11g_Lib_imaplib_py_IMAP4__append_untagged_wp : w11g_Lib_imaplib_py_IMAP
   unfold w11g_Lib_imaplib_py_IMAP4__append_untagged_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11g_Lib_imaplib_py_IMAP4__check_bye_code : Code :=
 {
@@ -1498,7 +1478,6 @@ theorem w11g_Lib_imaplib_py_IMAP4__check_bye_wp : w11g_Lib_imaplib_py_IMAP4__che
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11g_Lib_imaplib_py_IMAP4__command_complete_code (k_1 : Val) : Code :=
 {
   name := "_command_complete"
@@ -1515,6 +1494,7 @@ def w11g_Lib_imaplib_py_IMAP4__command_complete_code (k_1 : Val) : Code :=
   names := #["_check_bye", "_get_tagged_response", "abort", "error"]
   localsplusnames := #["self", "name", "tag", "logout", "typ", "data", "val"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_CONST, arg := 0 }, { op := .COMPARE_OP, arg := 72 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 35 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL_KW, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 69 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .LOAD_CONST, arg := 4 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CONVERT_VALUE, arg := 1 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .LOAD_CONST, arg := 5 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .CONVERT_VALUE, arg := 1 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .LOAD_CONST, arg := 6 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .CONVERT_VALUE, arg := 1 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .BUILD_STRING, arg := 5 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 69 }, { op := .BUILD_TUPLE, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 31 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .STORE_FAST, arg := 6 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_FAST, arg := 1 }, { op := .CONVERT_VALUE, arg := 1 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .LOAD_CONST, arg := 3 }, { op := .LOAD_FAST, arg := 6 }, { op := .CONVERT_VALUE, arg := 1 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .BUILD_STRING, arg := 4 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .STORE_FAST, arg := 6 }, { op := .DELETE_FAST, arg := 6 }, { op := .RERAISE, arg := 1 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 31 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .STORE_FAST, arg := 6 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_FAST, arg := 1 }, { op := .CONVERT_VALUE, arg := 1 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .LOAD_CONST, arg := 3 }, { op := .LOAD_FAST, arg := 6 }, { op := .CONVERT_VALUE, arg := 1 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .BUILD_STRING, arg := 4 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .STORE_FAST, arg := 6 }, { op := .DELETE_FAST, arg := 6 }, { op := .RERAISE, arg := 1 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[160, 20, 65, 50, 0, 193, 50, 17, 67, 14, 3, 194, 3, 25, 66, 28, 3, 194, 28, 20, 67, 14, 3, 194, 48, 25, 67, 9, 3, 195, 9, 5, 67, 14, 3]
 }
 
 def w11g_Lib_imaplib_py_IMAP4__command_complete_spec : Prop :=
@@ -1534,7 +1514,6 @@ theorem w11g_Lib_imaplib_py_IMAP4__command_complete_wp : w11g_Lib_imaplib_py_IMA
   unfold w11g_Lib_imaplib_py_IMAP4__command_complete_spec
   intros
   bytecode_wp
-
 
 def w11g_Lib_imaplib_py_IMAP4__get_capabilities_code : Code :=
 {
@@ -1571,7 +1550,6 @@ theorem w11g_Lib_imaplib_py_IMAP4__get_capabilities_wp : w11g_Lib_imaplib_py_IMA
   unfold w11g_Lib_imaplib_py_IMAP4__get_capabilities_spec
   intros
   bytecode_wp
-
 
 def w11g_Lib_imaplib_py_IMAP4__get_line_code : Code :=
 {
@@ -1663,7 +1641,6 @@ theorem w11g_Lib_imaplib_py_IMAP4__get_line_wp : w11g_Lib_imaplib_py_IMAP4__get_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11g_Lib_imaplib_py_IMAP4__match_code : Code :=
 {
   name := "_match"
@@ -1720,7 +1697,6 @@ theorem w11g_Lib_imaplib_py_IMAP4__match_wp : w11g_Lib_imaplib_py_IMAP4__match_s
   unfold w11g_Lib_imaplib_py_IMAP4__match_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11g_Lib_imaplib_py_IMAP4__new_tag_code : Code :=
 {
@@ -1788,7 +1764,6 @@ theorem w11g_Lib_imaplib_py_IMAP4__new_tag_wp : w11g_Lib_imaplib_py_IMAP4__new_t
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11g_Lib_imaplib_py_IMAP4__set_quote_code : Code :=
 {
   name := "_set_quote"
@@ -1837,7 +1812,6 @@ theorem w11g_Lib_imaplib_py_IMAP4__set_quote_wp : w11g_Lib_imaplib_py_IMAP4__set
   unfold w11g_Lib_imaplib_py_IMAP4__set_quote_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11g_Lib_imaplib_py_IMAP4__quote_code : Code :=
 {
@@ -1945,7 +1919,6 @@ theorem w11g_Lib_imaplib_py_IMAP4__quote_wp : w11g_Lib_imaplib_py_IMAP4__quote_s
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11g_Lib_imaplib_py_IMAP4__untagged_response_code : Code :=
 {
   name := "_untagged_response"
@@ -1981,7 +1954,6 @@ theorem w11g_Lib_imaplib_py_IMAP4__untagged_response_wp : w11g_Lib_imaplib_py_IM
   unfold w11g_Lib_imaplib_py_IMAP4__untagged_response_spec
   intros
   bytecode_wp
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w11g-Lib-imaplib-py-IMAP4-fetch"

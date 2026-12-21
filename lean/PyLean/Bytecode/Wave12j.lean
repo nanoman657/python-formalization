@@ -33,6 +33,7 @@ def w12j_Lib_platform_py_system_alias_code (k_7 : Val) : Code :=
   names := #["split", "int", "str", "join", "ValueError"]
   localsplusnames := #["system", "release", "version", "l", "major"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 109 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_CONST, arg := 2 }, { op := .COMPARE_OP, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .BUILD_TUPLE, arg := 3 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 60 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .LOAD_SMALL_INT, arg := 3 }, { op := .BINARY_OP, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_GLOBAL, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .STORE_SUBSCR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 3 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_CONST, arg := 4 }, { op := .COMPARE_OP, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_CONST, arg := 5 }, { op := .STORE_FAST, arg := 0 }, { op := .JUMP_FORWARD, arg := 12 }, { op := .LOAD_CONST, arg := 5 }, { op := .STORE_FAST, arg := 0 }, { op := .JUMP_FORWARD, arg := 9 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_CONST, arg := 7 }, { op := .CONTAINS_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_CONST, arg := 6 }, { op := .STORE_FAST, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .BUILD_TUPLE, arg := 3 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .JUMP_BACKWARD_NO_INTERRUPT, arg := 39 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[174, 18, 66, 2, 0, 194, 2, 11, 66, 16, 3, 194, 15, 1, 66, 16, 3]
 }
 
 def w12j_Lib_platform_py_system_alias_spec : Prop :=
@@ -52,7 +53,6 @@ theorem w12j_Lib_platform_py_system_alias_wp : w12j_Lib_platform_py_system_alias
   unfold w12j_Lib_platform_py_system_alias_spec
   intros
   bytecode_wp
-
 
 def w12j_Lib_platform_py__Processor_get_code : Code :=
 {
@@ -142,7 +142,6 @@ theorem w12j_Lib_platform_py__Processor_get_wp : w12j_Lib_platform_py__Processor
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12j_Lib_platform_py__Processor_get_OpenVMS_code : Code :=
 {
   name := "get_OpenVMS"
@@ -159,6 +158,7 @@ def w12j_Lib_platform_py__Processor_get_OpenVMS_code : Code :=
   names := #["vms_lib", "getsyi", "ImportError"]
   localsplusnames := #["vms_lib", "csid", "cpu_number"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .IMPORT_NAME, arg := 2 }, { op := .STORE_FAST, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 18 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_SMALL_INT, arg := 128 }, { op := .COMPARE_OP, arg := 188 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_CONST, arg := 3 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[131, 4, 38, 0, 166, 11, 53, 3, 180, 1, 53, 3]
 }
 
 def w12j_Lib_platform_py__Processor_get_OpenVMS_spec : Prop :=
@@ -179,7 +179,6 @@ theorem w12j_Lib_platform_py__Processor_get_OpenVMS_wp : w12j_Lib_platform_py__P
   unfold w12j_Lib_platform_py__Processor_get_OpenVMS_spec
   intros
   bytecode_wp
-
 
 def w12j_Lib_platform_py__Processor_get_ios_code : Code :=
 {
@@ -260,7 +259,6 @@ theorem w12j_Lib_platform_py__Processor_get_ios_wp : w12j_Lib_platform_py__Proce
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12j_Lib_platform_py__unknown_as_blank_code : Code :=
 {
   name := "_unknown_as_blank"
@@ -297,7 +295,6 @@ theorem w12j_Lib_platform_py__unknown_as_blank_wp : w12j_Lib_platform_py__unknow
   intros
   bytecode_wp
 
-
 def w12j_Lib_platform_py_uname_result__make_code : Code :=
 {
   name := "_make"
@@ -332,7 +329,6 @@ theorem w12j_Lib_platform_py_uname_result__make_wp : w12j_Lib_platform_py_uname_
   unfold w12j_Lib_platform_py_uname_result__make_spec
   intros
   bytecode_wp
-
 
 def w12j_Lib_platform_py_python_implementation_code : Code :=
 {
@@ -384,7 +380,6 @@ theorem w12j_Lib_platform_py_python_implementation_wp : w12j_Lib_platform_py_pyt
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12j_Lib_platform_py_python_version_code : Code :=
 {
   name := "python_version"
@@ -434,7 +429,6 @@ theorem w12j_Lib_platform_py_python_version_wp : w12j_Lib_platform_py_python_ver
   unfold w12j_Lib_platform_py_python_version_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12j_Lib_platform_py_python_version_tuple_code : Code :=
 {
@@ -496,7 +490,6 @@ theorem w12j_Lib_platform_py_python_version_tuple_wp : w12j_Lib_platform_py_pyth
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12j_Lib_platform_py_python_branch_code : Code :=
 {
   name := "python_branch"
@@ -546,7 +539,6 @@ theorem w12j_Lib_platform_py_python_branch_wp : w12j_Lib_platform_py_python_bran
   unfold w12j_Lib_platform_py_python_branch_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12j_Lib_platform_py_python_revision_code : Code :=
 {
@@ -598,7 +590,6 @@ theorem w12j_Lib_platform_py_python_revision_wp : w12j_Lib_platform_py_python_re
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12j_Lib_platform_py_python_build_code (k_1 : Val) : Code :=
 {
   name := "python_build"
@@ -649,7 +640,6 @@ theorem w12j_Lib_platform_py_python_build_wp : w12j_Lib_platform_py_python_build
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12j_Lib_platform_py_python_compiler_code : Code :=
 {
   name := "python_compiler"
@@ -699,7 +689,6 @@ theorem w12j_Lib_platform_py_python_compiler_wp : w12j_Lib_platform_py_python_co
   unfold w12j_Lib_platform_py_python_compiler_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12j_Lib_platform_py_platform_code : Code :=
 {
@@ -754,7 +743,6 @@ theorem w12j_Lib_platform_py_platform_wp : w12j_Lib_platform_py_platform_spec :=
   unfold w12j_Lib_platform_py_platform_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12j_Lib_platform_py__parse_args_code (k_5 : Val) (k_9 : Val) (k_14 : Val) : Code :=
 {
@@ -834,7 +822,6 @@ theorem w12j_Lib_platform_py__parse_args_wp : w12j_Lib_platform_py__parse_args_s
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12j_Lib_platform_py___getattr___code (k_1 : Val) (k_2 : Val) (k_6 : Val) : Code :=
 {
   name := "__getattr__"
@@ -870,7 +857,6 @@ theorem w12j_Lib_platform_py___getattr___wp : w12j_Lib_platform_py___getattr___s
   unfold w12j_Lib_platform_py___getattr___spec
   intros
   bytecode_wp
-
 
 def w12j_Lib_plistlib_py_UID___init___code : Code :=
 {
@@ -930,7 +916,6 @@ theorem w12j_Lib_plistlib_py_UID___init___wp : w12j_Lib_plistlib_py_UID___init__
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12j_Lib_plistlib_py_UID___repr___code : Code :=
 {
   name := "__repr__"
@@ -986,7 +971,6 @@ theorem w12j_Lib_plistlib_py_UID___repr___wp : w12j_Lib_plistlib_py_UID___repr__
   unfold w12j_Lib_plistlib_py_UID___repr___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12j_Lib_plistlib_py_UID___eq___code : Code :=
 {
@@ -1063,7 +1047,6 @@ theorem w12j_Lib_plistlib_py_UID___eq___wp : w12j_Lib_plistlib_py_UID___eq___spe
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12j_Lib_plistlib_py__encode_base64_code (k_1 : Val) : Code :=
 {
   name := "_encode_base64"
@@ -1116,7 +1099,6 @@ theorem w12j_Lib_plistlib_py__encode_base64_wp : w12j_Lib_plistlib_py__encode_ba
   unfold w12j_Lib_plistlib_py__encode_base64_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12j_Lib_plistlib_py__decode_base64_code : Code :=
 {
@@ -1205,7 +1187,6 @@ theorem w12j_Lib_plistlib_py__decode_base64_wp : w12j_Lib_plistlib_py__decode_ba
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12j_Lib_plistlib_py__date_to_string_code : Code :=
 {
   name := "_date_to_string"
@@ -1289,7 +1270,6 @@ theorem w12j_Lib_plistlib_py__date_to_string_wp : w12j_Lib_plistlib_py__date_to_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12j_Lib_plistlib_py__PlistParser_handle_entity_decl_code : Code :=
 {
   name := "handle_entity_decl"
@@ -1339,7 +1319,6 @@ theorem w12j_Lib_plistlib_py__PlistParser_handle_entity_decl_wp : w12j_Lib_plist
   unfold w12j_Lib_plistlib_py__PlistParser_handle_entity_decl_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12j_Lib_plistlib_py__PlistParser_handle_end_element_code : Code :=
 {
@@ -1419,7 +1398,6 @@ theorem w12j_Lib_plistlib_py__PlistParser_handle_end_element_wp : w12j_Lib_plist
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12j_Lib_plistlib_py__PlistParser_get_data_code : Code :=
 {
   name := "get_data"
@@ -1472,7 +1450,6 @@ theorem w12j_Lib_plistlib_py__PlistParser_get_data_wp : w12j_Lib_plistlib_py__Pl
   unfold w12j_Lib_plistlib_py__PlistParser_get_data_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12j_Lib_plistlib_py__PlistParser_end_dict_code : Code :=
 {
@@ -1551,7 +1528,6 @@ theorem w12j_Lib_plistlib_py__PlistParser_end_dict_wp : w12j_Lib_plistlib_py__Pl
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12j_Lib_plistlib_py__PlistParser_end_true_code : Code :=
 {
   name := "end_true"
@@ -1603,7 +1579,6 @@ theorem w12j_Lib_plistlib_py__PlistParser_end_true_wp : w12j_Lib_plistlib_py__Pl
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12j_Lib_plistlib_py__PlistParser_end_false_code : Code :=
 {
   name := "end_false"
@@ -1654,7 +1629,6 @@ theorem w12j_Lib_plistlib_py__PlistParser_end_false_wp : w12j_Lib_plistlib_py__P
   unfold w12j_Lib_plistlib_py__PlistParser_end_false_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w12j_Lib_plistlib_py__PlistParser_end_integer_code : Code :=
 {
@@ -1802,7 +1776,6 @@ theorem w12j_Lib_plistlib_py__PlistParser_end_integer_wp : w12j_Lib_plistlib_py_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w12j_Lib_plistlib_py__DumbXMLWriter_begin_element_code : Code :=
 {
   name := "begin_element"
@@ -1864,7 +1837,6 @@ theorem w12j_Lib_plistlib_py__DumbXMLWriter_begin_element_wp : w12j_Lib_plistlib
   unfold w12j_Lib_plistlib_py__DumbXMLWriter_begin_element_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w12j-Lib-platform-py-system-alias"

@@ -1,122 +1,122 @@
 file	line	endline	name	signature	status	entry	note
-Lib/unittest/case.py	46	51	_Outcome.__init__	__init__(self, result=None)	todo		
-Lib/unittest/case.py	54	83	_Outcome.testPartExecutor	testPartExecutor(self, test_case, subTest=False)	todo		
-Lib/unittest/case.py	86	93	_addSkip	_addSkip(result, test_case, reason)	todo		
-Lib/unittest/case.py	95	100	_addError	_addError(result, test, exc_info)	todo		
+Lib/unittest/case.py	46	51	_Outcome.__init__	__init__(self, result=None)	modelled	bytecode-wp-w17as-Lib-unittest-case-py--Outcome---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	54	83	_Outcome.testPartExecutor	testPartExecutor(self, test_case, subTest=False)	modelled	bytecode-wp-w17as-Lib-unittest-case-py--Outcome-testPartExecutor	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	86	93	_addSkip	_addSkip(result, test_case, reason)	modelled	bytecode-wp-w13o-Lib-unittest-case-py--addSkip	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	95	100	_addError	_addError(result, test, exc_info)	modelled	bytecode-wp-w13o-Lib-unittest-case-py--addError	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	102	103	_id	_id(obj)	todo		
-Lib/unittest/case.py	106	127	_enter_context	_enter_context(cm, addcleanup)	todo		
-Lib/unittest/case.py	131	134	addModuleCleanup	addModuleCleanup(function, /, *args, **kwargs)	todo		
-Lib/unittest/case.py	136	138	enterModuleContext	enterModuleContext(cm)	todo		
+Lib/unittest/case.py	106	127	_enter_context	_enter_context(cm, addcleanup)	modelled	bytecode-wp-w17at-Lib-unittest-case-py--enter-context	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	131	134	addModuleCleanup	addModuleCleanup(function, /, *args, **kwargs)	modelled	bytecode-wp-w18t-Lib-unittest-case-py-addModuleCleanup	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	136	138	enterModuleContext	enterModuleContext(cm)	modelled	bytecode-wp-w18t-Lib-unittest-case-py-enterModuleContext	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	141	152	doModuleCleanups	doModuleCleanups()	todo		changed-in-3.15:
 Lib/unittest/case.py	155	173	skip	skip(reason)	todo		
-Lib/unittest/case.py	175	181	skipIf	skipIf(condition, reason)	todo		
-Lib/unittest/case.py	183	189	skipUnless	skipUnless(condition, reason)	todo		
-Lib/unittest/case.py	191	193	expectedFailure	expectedFailure(test_item)	todo		
+Lib/unittest/case.py	175	181	skipIf	skipIf(condition, reason)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-skipIf	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	183	189	skipUnless	skipUnless(condition, reason)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-skipUnless	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	191	193	expectedFailure	expectedFailure(test_item)	modelled	bytecode-wp-w17at-Lib-unittest-case-py-expectedFailure	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	195	198	_is_subtype	_is_subtype(expected, basetype)	todo		
-Lib/unittest/case.py	202	203	_BaseTestCaseContext.__init__	__init__(self, test_case)	todo		
-Lib/unittest/case.py	205	207	_BaseTestCaseContext._raiseFailure	_raiseFailure(self, standardMsg)	todo		
-Lib/unittest/case.py	211	219	_AssertRaisesBaseContext.__init__	__init__(self, expected, test_case, expected_regex=None)	todo		
+Lib/unittest/case.py	202	203	_BaseTestCaseContext.__init__	__init__(self, test_case)	modelled	bytecode-wp-w18t-Lib-unittest-case-py--BaseTestCaseContext---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	205	207	_BaseTestCaseContext._raiseFailure	_raiseFailure(self, standardMsg)	modelled	bytecode-wp-w13o-Lib-unittest-case-py--BaseTestCaseContext--raiseFailure	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	211	219	_AssertRaisesBaseContext.__init__	__init__(self, expected, test_case, expected_regex=None)	modelled	bytecode-wp-w13o-Lib-unittest-case-py--AssertRaisesBaseContext---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	221	248	_AssertRaisesBaseContext.handle	handle(self, name, args, kwargs)	todo		
 Lib/unittest/case.py	257	258	_AssertRaisesContext.__enter__	__enter__(self)	todo		
 Lib/unittest/case.py	260	285	_AssertRaisesContext.__exit__	__exit__(self, exc_type, exc_value, tb)	todo		
-Lib/unittest/case.py	296	305	_AssertWarnsContext.__enter__	__enter__(self)	todo		changed-in-3.15:
+Lib/unittest/case.py	296	305	_AssertWarnsContext.__enter__	__enter__(self)	modelled	bytecode-wp-w17at-Lib-unittest-case-py--AssertWarnsContext---enter--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	307	364	_AssertWarnsContext.__exit__	__exit__(self, exc_type, exc_value, tb)	todo		changed-in-3.15:
-Lib/unittest/case.py	368	380	_AssertNotWarnsContext.__exit__	__exit__(self, exc_type, exc_value, tb)	todo		
+Lib/unittest/case.py	368	380	_AssertNotWarnsContext.__exit__	__exit__(self, exc_type, exc_value, tb)	modelled	bytecode-wp-w17at-Lib-unittest-case-py--AssertNotWarnsContext---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	384	390	_OrderedChainMap.__iter__	__iter__(self)	todo		
 Lib/unittest/case.py	436	440	TestCase.__init_subclass__	__init_subclass__(cls, *args, **kwargs)	todo		
-Lib/unittest/case.py	442	472	TestCase.__init__	__init__(self, methodName='runTest')	todo		
-Lib/unittest/case.py	474	487	TestCase.addTypeEqualityFunc	addTypeEqualityFunc(self, typeobj, function)	todo		
-Lib/unittest/case.py	489	495	TestCase.addCleanup	addCleanup(self, function, /, *args, **kwargs)	todo		
-Lib/unittest/case.py	497	503	TestCase.enterContext	enterContext(self, cm)	todo		
-Lib/unittest/case.py	506	509	TestCase.addClassCleanup	addClassCleanup(cls, function, /, *args, **kwargs)	todo		
-Lib/unittest/case.py	512	514	TestCase.enterClassContext	enterClassContext(cls, cm)	todo		
+Lib/unittest/case.py	442	472	TestCase.__init__	__init__(self, methodName='runTest')	modelled	bytecode-wp-w17at-Lib-unittest-case-py-TestCase---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	474	487	TestCase.addTypeEqualityFunc	addTypeEqualityFunc(self, typeobj, function)	modelled	bytecode-wp-w18t-Lib-unittest-case-py-TestCase-addTypeEqualityFunc	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	489	495	TestCase.addCleanup	addCleanup(self, function, /, *args, **kwargs)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-TestCase-addCleanup	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	497	503	TestCase.enterContext	enterContext(self, cm)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-TestCase-enterContext	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	506	509	TestCase.addClassCleanup	addClassCleanup(cls, function, /, *args, **kwargs)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-TestCase-addClassCleanup	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	512	514	TestCase.enterClassContext	enterClassContext(cls, cm)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-TestCase-enterClassContext	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	516	518	TestCase.setUp	setUp(self)	todo		
 Lib/unittest/case.py	520	522	TestCase.tearDown	tearDown(self)	todo		
 Lib/unittest/case.py	525	526	TestCase.setUpClass	setUpClass(cls)	todo		
 Lib/unittest/case.py	529	530	TestCase.tearDownClass	tearDownClass(cls)	todo		
-Lib/unittest/case.py	532	533	TestCase.countTestCases	countTestCases(self)	todo		
-Lib/unittest/case.py	535	536	TestCase.defaultTestResult	defaultTestResult(self)	todo		
-Lib/unittest/case.py	538	546	TestCase.shortDescription	shortDescription(self)	todo		
-Lib/unittest/case.py	549	550	TestCase.id	id(self)	todo		
-Lib/unittest/case.py	552	556	TestCase.__eq__	__eq__(self, other)	todo		
-Lib/unittest/case.py	558	559	TestCase.__hash__	__hash__(self)	todo		
-Lib/unittest/case.py	561	562	TestCase.__str__	__str__(self)	todo		
-Lib/unittest/case.py	564	566	TestCase.__repr__	__repr__(self)	todo		
-Lib/unittest/case.py	569	597	TestCase.subTest	subTest(self, msg=_subtest_msg_sentinel, **params)	todo		
-Lib/unittest/case.py	599	607	TestCase._addExpectedFailure	_addExpectedFailure(self, result, exc_info)	todo		
+Lib/unittest/case.py	532	533	TestCase.countTestCases	countTestCases(self)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-TestCase-countTestCases	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	535	536	TestCase.defaultTestResult	defaultTestResult(self)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-TestCase-defaultTestResult	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	538	546	TestCase.shortDescription	shortDescription(self)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-TestCase-shortDescription	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	549	550	TestCase.id	id(self)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-TestCase-id	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	552	556	TestCase.__eq__	__eq__(self, other)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-TestCase---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	558	559	TestCase.__hash__	__hash__(self)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-TestCase---hash--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	561	562	TestCase.__str__	__str__(self)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-TestCase---str--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	564	566	TestCase.__repr__	__repr__(self)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-TestCase---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	569	597	TestCase.subTest	subTest(self, msg=_subtest_msg_sentinel, **params)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-TestCase-subTest	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	599	607	TestCase._addExpectedFailure	_addExpectedFailure(self, result, exc_info)	modelled	bytecode-wp-w17at-Lib-unittest-case-py-TestCase--addExpectedFailure	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	609	622	TestCase._addUnexpectedSuccess	_addUnexpectedSuccess(self, result)	todo		
-Lib/unittest/case.py	624	631	TestCase._addDuration	_addDuration(self, result, elapsed)	todo		
-Lib/unittest/case.py	633	634	TestCase._callSetUp	_callSetUp(self)	todo		
+Lib/unittest/case.py	624	631	TestCase._addDuration	_addDuration(self, result, elapsed)	modelled	bytecode-wp-w17at-Lib-unittest-case-py-TestCase--addDuration	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	633	634	TestCase._callSetUp	_callSetUp(self)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-TestCase--callSetUp	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	636	648	TestCase._callTestMethod	_callTestMethod(self, method)	todo		
-Lib/unittest/case.py	650	651	TestCase._callTearDown	_callTearDown(self)	todo		
+Lib/unittest/case.py	650	651	TestCase._callTearDown	_callTearDown(self)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-TestCase--callTearDown	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	653	654	TestCase._callCleanup	_callCleanup(self, function, /, *args, **kwargs)	todo		
 Lib/unittest/case.py	656	719	TestCase.run	run(self, result=None)	todo		
 Lib/unittest/case.py	721	732	TestCase.doCleanups	doCleanups(self)	todo		
 Lib/unittest/case.py	735	744	TestCase.doClassCleanups	doClassCleanups(cls)	todo		
 Lib/unittest/case.py	746	747	TestCase.__call__	__call__(self, *args, **kwds)	todo		
 Lib/unittest/case.py	749	764	TestCase.debug	debug(self)	todo		
-Lib/unittest/case.py	766	768	TestCase.skipTest	skipTest(self, reason)	todo		
-Lib/unittest/case.py	770	772	TestCase.fail	fail(self, msg=None)	todo		
-Lib/unittest/case.py	774	778	TestCase.assertFalse	assertFalse(self, expr, msg=None)	todo		
-Lib/unittest/case.py	780	784	TestCase.assertTrue	assertTrue(self, expr, msg=None)	todo		
-Lib/unittest/case.py	786	805	TestCase._formatMessage	_formatMessage(self, msg, standardMsg)	todo		
-Lib/unittest/case.py	807	838	TestCase.assertRaises	assertRaises(self, expected_exception, *args, **kwargs)	todo		
-Lib/unittest/case.py	840	869	TestCase.assertWarns	assertWarns(self, expected_warning, *args, **kwargs)	todo		
-Lib/unittest/case.py	871	874	TestCase._assertNotWarns	_assertNotWarns(self, expected_warning, *args, **kwargs)	todo		
-Lib/unittest/case.py	876	900	TestCase.assertLogs	assertLogs(self, logger=None, level=None, formatter=None)	todo		changed-in-3.15:
-Lib/unittest/case.py	902	909	TestCase.assertNoLogs	assertNoLogs(self, logger=None, level=None)	todo		
-Lib/unittest/case.py	911	935	TestCase._getAssertEqualityFunc	_getAssertEqualityFunc(self, first, second)	todo		
-Lib/unittest/case.py	937	942	TestCase._baseAssertEqual	_baseAssertEqual(self, first, second, msg=None)	todo		
-Lib/unittest/case.py	944	949	TestCase.assertEqual	assertEqual(self, first, second, msg=None)	todo		
-Lib/unittest/case.py	951	958	TestCase.assertNotEqual	assertNotEqual(self, first, second, msg=None)	todo		
-Lib/unittest/case.py	960	1003	TestCase.assertAlmostEqual	assertAlmostEqual(self, first, second, places=None, msg=None, delta=None)	todo		
-Lib/unittest/case.py	1005	1038	TestCase.assertNotAlmostEqual	assertNotAlmostEqual(self, first, second, places=None, msg=None, delta=None)	todo		
+Lib/unittest/case.py	766	768	TestCase.skipTest	skipTest(self, reason)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-TestCase-skipTest	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	770	772	TestCase.fail	fail(self, msg=None)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-TestCase-fail	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	774	778	TestCase.assertFalse	assertFalse(self, expr, msg=None)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-TestCase-assertFalse	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	780	784	TestCase.assertTrue	assertTrue(self, expr, msg=None)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-TestCase-assertTrue	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	786	805	TestCase._formatMessage	_formatMessage(self, msg, standardMsg)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-TestCase--formatMessage	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	807	838	TestCase.assertRaises	assertRaises(self, expected_exception, *args, **kwargs)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-TestCase-assertRaises	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	840	869	TestCase.assertWarns	assertWarns(self, expected_warning, *args, **kwargs)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-TestCase-assertWarns	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	871	874	TestCase._assertNotWarns	_assertNotWarns(self, expected_warning, *args, **kwargs)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-TestCase--assertNotWarns	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	876	900	TestCase.assertLogs	assertLogs(self, logger=None, level=None, formatter=None)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-TestCase-assertLogs	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	902	909	TestCase.assertNoLogs	assertNoLogs(self, logger=None, level=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertNoLogs	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	911	935	TestCase._getAssertEqualityFunc	_getAssertEqualityFunc(self, first, second)	modelled	bytecode-wp-w17at-Lib-unittest-case-py-TestCase--getAssertEqualityFunc	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	937	942	TestCase._baseAssertEqual	_baseAssertEqual(self, first, second, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase--baseAssertEqual	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	944	949	TestCase.assertEqual	assertEqual(self, first, second, msg=None)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-TestCase-assertEqual	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	951	958	TestCase.assertNotEqual	assertNotEqual(self, first, second, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertNotEqual	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	960	1003	TestCase.assertAlmostEqual	assertAlmostEqual(self, first, second, places=None, msg=None, delta=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertAlmostEqual	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1005	1038	TestCase.assertNotAlmostEqual	assertNotAlmostEqual(self, first, second, places=None, msg=None, delta=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertNotAlmostEqual	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1040	1137	TestCase.assertSequenceEqual	assertSequenceEqual(self, seq1, seq2, msg=None, seq_type=None)	todo		
-Lib/unittest/case.py	1139	1143	TestCase._truncateMessage	_truncateMessage(self, message, diff)	todo		
-Lib/unittest/case.py	1145	1155	TestCase.assertListEqual	assertListEqual(self, list1, list2, msg=None)	todo		
-Lib/unittest/case.py	1157	1166	TestCase.assertTupleEqual	assertTupleEqual(self, tuple1, tuple2, msg=None)	todo		
+Lib/unittest/case.py	1139	1143	TestCase._truncateMessage	_truncateMessage(self, message, diff)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase--truncateMessage	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1145	1155	TestCase.assertListEqual	assertListEqual(self, list1, list2, msg=None)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-TestCase-assertListEqual	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1157	1166	TestCase.assertTupleEqual	assertTupleEqual(self, tuple1, tuple2, msg=None)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-TestCase-assertTupleEqual	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1168	1209	TestCase.assertSetEqual	assertSetEqual(self, set1, set2, msg=None)	todo		
 Lib/unittest/case.py	1211	1216	TestCase.assertIn	assertIn(self, member, container, msg=None)	todo		
 Lib/unittest/case.py	1218	1223	TestCase.assertNotIn	assertNotIn(self, member, container, msg=None)	todo		
-Lib/unittest/case.py	1225	1230	TestCase.assertIs	assertIs(self, expr1, expr2, msg=None)	todo		
-Lib/unittest/case.py	1232	1236	TestCase.assertIsNot	assertIsNot(self, expr1, expr2, msg=None)	todo		
-Lib/unittest/case.py	1238	1248	TestCase.assertDictEqual	assertDictEqual(self, d1, d2, msg=None)	todo		
-Lib/unittest/case.py	1250	1280	TestCase.assertCountEqual	assertCountEqual(self, first, second, msg=None)	todo		
-Lib/unittest/case.py	1282	1315	TestCase.assertMultiLineEqual	assertMultiLineEqual(self, first, second, msg=None)	todo		
-Lib/unittest/case.py	1317	1321	TestCase.assertLess	assertLess(self, a, b, msg=None)	todo		
-Lib/unittest/case.py	1323	1327	TestCase.assertLessEqual	assertLessEqual(self, a, b, msg=None)	todo		
-Lib/unittest/case.py	1329	1333	TestCase.assertGreater	assertGreater(self, a, b, msg=None)	todo		
-Lib/unittest/case.py	1335	1339	TestCase.assertGreaterEqual	assertGreaterEqual(self, a, b, msg=None)	todo		
-Lib/unittest/case.py	1341	1345	TestCase.assertIsNone	assertIsNone(self, obj, msg=None)	todo		
-Lib/unittest/case.py	1347	1351	TestCase.assertIsNotNone	assertIsNotNone(self, obj, msg=None)	todo		
-Lib/unittest/case.py	1353	1361	TestCase.assertIsInstance	assertIsInstance(self, obj, cls, msg=None)	todo		
-Lib/unittest/case.py	1363	1372	TestCase.assertNotIsInstance	assertNotIsInstance(self, obj, cls, msg=None)	todo		
+Lib/unittest/case.py	1225	1230	TestCase.assertIs	assertIs(self, expr1, expr2, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertIs	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1232	1236	TestCase.assertIsNot	assertIsNot(self, expr1, expr2, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertIsNot	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1238	1248	TestCase.assertDictEqual	assertDictEqual(self, d1, d2, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertDictEqual	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1250	1280	TestCase.assertCountEqual	assertCountEqual(self, first, second, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertCountEqual	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1282	1315	TestCase.assertMultiLineEqual	assertMultiLineEqual(self, first, second, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertMultiLineEqual	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1317	1321	TestCase.assertLess	assertLess(self, a, b, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertLess	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1323	1327	TestCase.assertLessEqual	assertLessEqual(self, a, b, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertLessEqual	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1329	1333	TestCase.assertGreater	assertGreater(self, a, b, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertGreater	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1335	1339	TestCase.assertGreaterEqual	assertGreaterEqual(self, a, b, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertGreaterEqual	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1341	1345	TestCase.assertIsNone	assertIsNone(self, obj, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertIsNone	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1347	1351	TestCase.assertIsNotNone	assertIsNotNone(self, obj, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertIsNotNone	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1353	1361	TestCase.assertIsInstance	assertIsInstance(self, obj, cls, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertIsInstance	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1363	1372	TestCase.assertNotIsInstance	assertNotIsInstance(self, obj, cls, msg=None)	modelled	bytecode-wp-w17at-Lib-unittest-case-py-TestCase-assertNotIsInstance	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1374	1386	TestCase.assertIsSubclass	assertIsSubclass(self, cls, superclass, msg=None)	todo		
 Lib/unittest/case.py	1388	1402	TestCase.assertNotIsSubclass	assertNotIsSubclass(self, cls, superclass, msg=None)	todo		
-Lib/unittest/case.py	1404	1412	TestCase.assertHasAttr	assertHasAttr(self, obj, name, msg=None)	todo		
-Lib/unittest/case.py	1414	1422	TestCase.assertNotHasAttr	assertNotHasAttr(self, obj, name, msg=None)	todo		
-Lib/unittest/case.py	1424	1438	TestCase.assertRaisesRegex	assertRaisesRegex(self, expected_exception, expected_regex, *args, **kwargs)	todo		
-Lib/unittest/case.py	1440	1457	TestCase.assertWarnsRegex	assertWarnsRegex(self, expected_warning, expected_regex, *args, **kwargs)	todo		
-Lib/unittest/case.py	1459	1469	TestCase.assertRegex	assertRegex(self, text, expected_regex, msg=None)	todo		
+Lib/unittest/case.py	1404	1412	TestCase.assertHasAttr	assertHasAttr(self, obj, name, msg=None)	modelled	bytecode-wp-w17at-Lib-unittest-case-py-TestCase-assertHasAttr	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1414	1422	TestCase.assertNotHasAttr	assertNotHasAttr(self, obj, name, msg=None)	modelled	bytecode-wp-w17at-Lib-unittest-case-py-TestCase-assertNotHasAttr	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1424	1438	TestCase.assertRaisesRegex	assertRaisesRegex(self, expected_exception, expected_regex, *args, **kwargs)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertRaisesRegex	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1440	1457	TestCase.assertWarnsRegex	assertWarnsRegex(self, expected_warning, expected_regex, *args, **kwargs)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertWarnsRegex	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1459	1469	TestCase.assertRegex	assertRegex(self, text, expected_regex, msg=None)	modelled	bytecode-wp-w17at-Lib-unittest-case-py-TestCase-assertRegex	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1471	1483	TestCase.assertNotRegex	assertNotRegex(self, text, unexpected_regex, msg=None)	todo		
-Lib/unittest/case.py	1485	1496	TestCase._tail_type_check	_tail_type_check(self, s, tails, msg)	todo		
+Lib/unittest/case.py	1485	1496	TestCase._tail_type_check	_tail_type_check(self, s, tails, msg)	modelled	bytecode-wp-w17at-Lib-unittest-case-py-TestCase--tail-type-check	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1498	1511	TestCase.assertStartsWith	assertStartsWith(self, s, prefix, msg=None)	todo		
 Lib/unittest/case.py	1513	1527	TestCase.assertNotStartsWith	assertNotStartsWith(self, s, prefix, msg=None)	todo		
 Lib/unittest/case.py	1529	1542	TestCase.assertEndsWith	assertEndsWith(self, s, suffix, msg=None)	todo		
 Lib/unittest/case.py	1544	1558	TestCase.assertNotEndsWith	assertNotEndsWith(self, s, suffix, msg=None)	todo		
-Lib/unittest/case.py	1570	1575	FunctionTestCase.__init__	__init__(self, testFunc, setUp=None, tearDown=None, description=None)	todo		
-Lib/unittest/case.py	1577	1579	FunctionTestCase.setUp	setUp(self)	todo		
-Lib/unittest/case.py	1581	1583	FunctionTestCase.tearDown	tearDown(self)	todo		
-Lib/unittest/case.py	1585	1586	FunctionTestCase.runTest	runTest(self)	todo		
+Lib/unittest/case.py	1570	1575	FunctionTestCase.__init__	__init__(self, testFunc, setUp=None, tearDown=None, description=None)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-FunctionTestCase---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1577	1579	FunctionTestCase.setUp	setUp(self)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-FunctionTestCase-setUp	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1581	1583	FunctionTestCase.tearDown	tearDown(self)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-FunctionTestCase-tearDown	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1585	1586	FunctionTestCase.runTest	runTest(self)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-FunctionTestCase-runTest	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1588	1589	FunctionTestCase.id	id(self)	todo		
-Lib/unittest/case.py	1591	1598	FunctionTestCase.__eq__	__eq__(self, other)	todo		
-Lib/unittest/case.py	1600	1602	FunctionTestCase.__hash__	__hash__(self)	todo		
-Lib/unittest/case.py	1604	1606	FunctionTestCase.__str__	__str__(self)	todo		
-Lib/unittest/case.py	1608	1610	FunctionTestCase.__repr__	__repr__(self)	todo		
-Lib/unittest/case.py	1612	1616	FunctionTestCase.shortDescription	shortDescription(self)	todo		
-Lib/unittest/case.py	1621	1626	_SubTest.__init__	__init__(self, test_case, message, params)	todo		
-Lib/unittest/case.py	1628	1629	_SubTest.runTest	runTest(self)	todo		
+Lib/unittest/case.py	1591	1598	FunctionTestCase.__eq__	__eq__(self, other)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-FunctionTestCase---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1600	1602	FunctionTestCase.__hash__	__hash__(self)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-FunctionTestCase---hash--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1604	1606	FunctionTestCase.__str__	__str__(self)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-FunctionTestCase---str--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1608	1610	FunctionTestCase.__repr__	__repr__(self)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-FunctionTestCase---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1612	1616	FunctionTestCase.shortDescription	shortDescription(self)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-FunctionTestCase-shortDescription	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1621	1626	_SubTest.__init__	__init__(self, test_case, message, params)	modelled	bytecode-wp-w18u-Lib-unittest-case-py--SubTest---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1628	1629	_SubTest.runTest	runTest(self)	modelled	bytecode-wp-w13p-Lib-unittest-case-py--SubTest-runTest	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1631	1640	_SubTest._subDescription	_subDescription(self)	todo		
-Lib/unittest/case.py	1642	1643	_SubTest.id	id(self)	todo		
-Lib/unittest/case.py	1645	1649	_SubTest.shortDescription	shortDescription(self)	todo		
-Lib/unittest/case.py	1651	1652	_SubTest.__str__	__str__(self)	todo		
+Lib/unittest/case.py	1642	1643	_SubTest.id	id(self)	modelled	bytecode-wp-w13p-Lib-unittest-case-py--SubTest-id	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1645	1649	_SubTest.shortDescription	shortDescription(self)	modelled	bytecode-wp-w18u-Lib-unittest-case-py--SubTest-shortDescription	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/case.py	1651	1652	_SubTest.__str__	__str__(self)	modelled	bytecode-wp-w13p-Lib-unittest-case-py--SubTest---str--	bytecode-wp (CPython 3.15.2, E37 external spec)

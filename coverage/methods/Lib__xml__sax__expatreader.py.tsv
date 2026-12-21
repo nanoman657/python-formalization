@@ -1,40 +1,40 @@
 file	line	endline	name	signature	status	entry	note
-Lib/xml/sax/expatreader.py	49	50	ExpatLocator.__init__	__init__(self, parser)	todo		
-Lib/xml/sax/expatreader.py	52	56	ExpatLocator.getColumnNumber	getColumnNumber(self)	todo		
-Lib/xml/sax/expatreader.py	58	62	ExpatLocator.getLineNumber	getLineNumber(self)	todo		
-Lib/xml/sax/expatreader.py	64	68	ExpatLocator.getPublicId	getPublicId(self)	todo		
-Lib/xml/sax/expatreader.py	70	74	ExpatLocator.getSystemId	getSystemId(self)	todo		
-Lib/xml/sax/expatreader.py	82	91	ExpatParser.__init__	__init__(self, namespaceHandling=0, bufsize=2 ** 16 - 20)	todo		
-Lib/xml/sax/expatreader.py	95	109	ExpatParser.parse	parse(self, source)	todo		
-Lib/xml/sax/expatreader.py	111	113	ExpatParser.prepareParser	prepareParser(self, source)	todo		
-Lib/xml/sax/expatreader.py	117	120	ExpatParser.setContentHandler	setContentHandler(self, handler)	todo		
-Lib/xml/sax/expatreader.py	122	132	ExpatParser.getFeature	getFeature(self, name)	todo		
-Lib/xml/sax/expatreader.py	134	162	ExpatParser.setFeature	setFeature(self, name, state)	todo		
-Lib/xml/sax/expatreader.py	164	180	ExpatParser.getProperty	getProperty(self, name)	todo		
-Lib/xml/sax/expatreader.py	182	194	ExpatParser.setProperty	setProperty(self, name, value)	todo		
-Lib/xml/sax/expatreader.py	198	213	ExpatParser.feed	feed(self, data, isFinal=False)	todo		
-Lib/xml/sax/expatreader.py	215	227	ExpatParser.flush	flush(self)	todo		
-Lib/xml/sax/expatreader.py	229	238	ExpatParser._close_source	_close_source(self)	todo		
-Lib/xml/sax/expatreader.py	240	259	ExpatParser.close	close(self)	todo		
+Lib/xml/sax/expatreader.py	49	50	ExpatLocator.__init__	__init__(self, parser)	modelled	bytecode-wp-w18z-Lib-xml-sax-expatreader-py-ExpatLocator---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	52	56	ExpatLocator.getColumnNumber	getColumnNumber(self)	modelled	bytecode-wp-w14m-Lib-xml-sax-expatreader-py-ExpatLocator-getColumnNumber	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	58	62	ExpatLocator.getLineNumber	getLineNumber(self)	modelled	bytecode-wp-w14m-Lib-xml-sax-expatreader-py-ExpatLocator-getLineNumber	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	64	68	ExpatLocator.getPublicId	getPublicId(self)	modelled	bytecode-wp-w14m-Lib-xml-sax-expatreader-py-ExpatLocator-getPublicId	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	70	74	ExpatLocator.getSystemId	getSystemId(self)	modelled	bytecode-wp-w14m-Lib-xml-sax-expatreader-py-ExpatLocator-getSystemId	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	82	91	ExpatParser.__init__	__init__(self, namespaceHandling=0, bufsize=2 ** 16 - 20)	modelled	bytecode-wp-w14m-Lib-xml-sax-expatreader-py-ExpatParser---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	95	109	ExpatParser.parse	parse(self, source)	modelled	bytecode-wp-w14m-Lib-xml-sax-expatreader-py-ExpatParser-parse	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	111	113	ExpatParser.prepareParser	prepareParser(self, source)	modelled	bytecode-wp-w14m-Lib-xml-sax-expatreader-py-ExpatParser-prepareParser	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	117	120	ExpatParser.setContentHandler	setContentHandler(self, handler)	modelled	bytecode-wp-w14m-Lib-xml-sax-expatreader-py-ExpatParser-setContentHandler	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	122	132	ExpatParser.getFeature	getFeature(self, name)	modelled	bytecode-wp-w14m-Lib-xml-sax-expatreader-py-ExpatParser-getFeature	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	134	162	ExpatParser.setFeature	setFeature(self, name, state)	modelled	bytecode-wp-w14m-Lib-xml-sax-expatreader-py-ExpatParser-setFeature	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	164	180	ExpatParser.getProperty	getProperty(self, name)	modelled	bytecode-wp-w14n-Lib-xml-sax-expatreader-py-ExpatParser-getProperty	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	182	194	ExpatParser.setProperty	setProperty(self, name, value)	modelled	bytecode-wp-w14n-Lib-xml-sax-expatreader-py-ExpatParser-setProperty	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	198	213	ExpatParser.feed	feed(self, data, isFinal=False)	modelled	bytecode-wp-w14n-Lib-xml-sax-expatreader-py-ExpatParser-feed	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	215	227	ExpatParser.flush	flush(self)	modelled	bytecode-wp-w14n-Lib-xml-sax-expatreader-py-ExpatParser-flush	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	229	238	ExpatParser._close_source	_close_source(self)	modelled	bytecode-wp-w14n-Lib-xml-sax-expatreader-py-ExpatParser--close-source	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	240	259	ExpatParser.close	close(self)	modelled	bytecode-wp-w17ba-Lib-xml-sax-expatreader-py-ExpatParser-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/expatreader.py	261	264	ExpatParser._reset_cont_handler	_reset_cont_handler(self)	todo		
-Lib/xml/sax/expatreader.py	266	280	ExpatParser._reset_lex_handler_prop	_reset_lex_handler_prop(self)	todo		
+Lib/xml/sax/expatreader.py	266	280	ExpatParser._reset_lex_handler_prop	_reset_lex_handler_prop(self)	modelled	bytecode-wp-w14n-Lib-xml-sax-expatreader-py-ExpatParser--reset-lex-handler-prop	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/expatreader.py	282	317	ExpatParser.reset	reset(self)	todo		
-Lib/xml/sax/expatreader.py	321	324	ExpatParser.getColumnNumber	getColumnNumber(self)	todo		
-Lib/xml/sax/expatreader.py	326	329	ExpatParser.getLineNumber	getLineNumber(self)	todo		
-Lib/xml/sax/expatreader.py	331	332	ExpatParser.getPublicId	getPublicId(self)	todo		
-Lib/xml/sax/expatreader.py	334	335	ExpatParser.getSystemId	getSystemId(self)	todo		
-Lib/xml/sax/expatreader.py	338	339	ExpatParser.start_element	start_element(self, name, attrs)	todo		
-Lib/xml/sax/expatreader.py	341	342	ExpatParser.end_element	end_element(self, name)	todo		
-Lib/xml/sax/expatreader.py	344	376	ExpatParser.start_element_ns	start_element_ns(self, name, attrs)	todo		
-Lib/xml/sax/expatreader.py	378	387	ExpatParser.end_element_ns	end_element_ns(self, name)	todo		
-Lib/xml/sax/expatreader.py	390	391	ExpatParser.processing_instruction	processing_instruction(self, target, data)	todo		
-Lib/xml/sax/expatreader.py	394	395	ExpatParser.character_data	character_data(self, data)	todo		
-Lib/xml/sax/expatreader.py	397	398	ExpatParser.start_namespace_decl	start_namespace_decl(self, prefix, uri)	todo		
-Lib/xml/sax/expatreader.py	400	401	ExpatParser.end_namespace_decl	end_namespace_decl(self, prefix)	todo		
-Lib/xml/sax/expatreader.py	403	404	ExpatParser.start_doctype_decl	start_doctype_decl(self, name, sysid, pubid, has_internal_subset)	todo		
-Lib/xml/sax/expatreader.py	406	407	ExpatParser.unparsed_entity_decl	unparsed_entity_decl(self, name, base, sysid, pubid, notation_name)	todo		
-Lib/xml/sax/expatreader.py	409	410	ExpatParser.notation_decl	notation_decl(self, name, base, sysid, pubid)	todo		
-Lib/xml/sax/expatreader.py	412	432	ExpatParser.external_entity_ref	external_entity_ref(self, context, base, sysid, pubid)	todo		
-Lib/xml/sax/expatreader.py	434	438	ExpatParser.skipped_entity_handler	skipped_entity_handler(self, name, is_pe)	todo		
+Lib/xml/sax/expatreader.py	321	324	ExpatParser.getColumnNumber	getColumnNumber(self)	modelled	bytecode-wp-w14n-Lib-xml-sax-expatreader-py-ExpatParser-getColumnNumber	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	326	329	ExpatParser.getLineNumber	getLineNumber(self)	modelled	bytecode-wp-w14n-Lib-xml-sax-expatreader-py-ExpatParser-getLineNumber	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	331	332	ExpatParser.getPublicId	getPublicId(self)	modelled	bytecode-wp-w18z-Lib-xml-sax-expatreader-py-ExpatParser-getPublicId	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	334	335	ExpatParser.getSystemId	getSystemId(self)	modelled	bytecode-wp-w18z-Lib-xml-sax-expatreader-py-ExpatParser-getSystemId	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	338	339	ExpatParser.start_element	start_element(self, name, attrs)	modelled	bytecode-wp-w18aa-Lib-xml-sax-expatreader-py-ExpatParser-start-element	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	341	342	ExpatParser.end_element	end_element(self, name)	modelled	bytecode-wp-w18aa-Lib-xml-sax-expatreader-py-ExpatParser-end-element	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	344	376	ExpatParser.start_element_ns	start_element_ns(self, name, attrs)	modelled	bytecode-wp-w14n-Lib-xml-sax-expatreader-py-ExpatParser-start-element-ns	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	378	387	ExpatParser.end_element_ns	end_element_ns(self, name)	modelled	bytecode-wp-w14n-Lib-xml-sax-expatreader-py-ExpatParser-end-element-ns	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	390	391	ExpatParser.processing_instruction	processing_instruction(self, target, data)	modelled	bytecode-wp-w18aa-Lib-xml-sax-expatreader-py-ExpatParser-processing-instruction	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	394	395	ExpatParser.character_data	character_data(self, data)	modelled	bytecode-wp-w18aa-Lib-xml-sax-expatreader-py-ExpatParser-character-data	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	397	398	ExpatParser.start_namespace_decl	start_namespace_decl(self, prefix, uri)	modelled	bytecode-wp-w18aa-Lib-xml-sax-expatreader-py-ExpatParser-start-namespace-decl	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	400	401	ExpatParser.end_namespace_decl	end_namespace_decl(self, prefix)	modelled	bytecode-wp-w18aa-Lib-xml-sax-expatreader-py-ExpatParser-end-namespace-decl	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	403	404	ExpatParser.start_doctype_decl	start_doctype_decl(self, name, sysid, pubid, has_internal_subset)	modelled	bytecode-wp-w18aa-Lib-xml-sax-expatreader-py-ExpatParser-start-doctype-decl	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	406	407	ExpatParser.unparsed_entity_decl	unparsed_entity_decl(self, name, base, sysid, pubid, notation_name)	modelled	bytecode-wp-w18aa-Lib-xml-sax-expatreader-py-ExpatParser-unparsed-entity-decl	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	409	410	ExpatParser.notation_decl	notation_decl(self, name, base, sysid, pubid)	modelled	bytecode-wp-w18aa-Lib-xml-sax-expatreader-py-ExpatParser-notation-decl	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	412	432	ExpatParser.external_entity_ref	external_entity_ref(self, context, base, sysid, pubid)	modelled	bytecode-wp-w17ba-Lib-xml-sax-expatreader-py-ExpatParser-external-entity-ref	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/expatreader.py	434	438	ExpatParser.skipped_entity_handler	skipped_entity_handler(self, name, is_pe)	modelled	bytecode-wp-w14n-Lib-xml-sax-expatreader-py-ExpatParser-skipped-entity-handler	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/expatreader.py	442	443	create_parser	create_parser(*args, **kwargs)	todo		
-Lib/xml/sax/expatreader.py	447	453	__getattr__	__getattr__(name)	todo		changed-in-3.15: new function
+Lib/xml/sax/expatreader.py	447	453	__getattr__	__getattr__(name)	modelled	bytecode-wp-w14n-Lib-xml-sax-expatreader-py---getattr--	bytecode-wp (CPython 3.15.2, E37 external spec)

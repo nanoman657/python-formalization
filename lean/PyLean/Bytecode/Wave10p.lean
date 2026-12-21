@@ -70,7 +70,6 @@ theorem w10p_Lib_encodings_utf_8_sig_py_IncrementalEncoder_reset_wp : w10p_Lib_e
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10p_Lib_encodings_utf_8_sig_py_IncrementalDecoder___init___code : Code :=
 {
   name := "__init__"
@@ -125,7 +124,6 @@ theorem w10p_Lib_encodings_utf_8_sig_py_IncrementalDecoder___init___wp : w10p_Li
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10p_Lib_encodings_utf_8_sig_py_IncrementalDecoder_reset_code : Code :=
 {
   name := "reset"
@@ -178,7 +176,6 @@ theorem w10p_Lib_encodings_utf_8_sig_py_IncrementalDecoder_reset_wp : w10p_Lib_e
   unfold w10p_Lib_encodings_utf_8_sig_py_IncrementalDecoder_reset_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w10p_Lib_encodings_utf_8_sig_py_IncrementalDecoder_getstate_code : Code :=
 {
@@ -235,7 +232,6 @@ theorem w10p_Lib_encodings_utf_8_sig_py_IncrementalDecoder_getstate_wp : w10p_Li
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10p_Lib_encodings_utf_8_sig_py_IncrementalDecoder_setstate_code : Code :=
 {
   name := "setstate"
@@ -290,7 +286,6 @@ theorem w10p_Lib_encodings_utf_8_sig_py_IncrementalDecoder_setstate_wp : w10p_Li
   unfold w10p_Lib_encodings_utf_8_sig_py_IncrementalDecoder_setstate_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w10p_Lib_encodings_utf_8_sig_py_StreamWriter_encode_code : Code :=
 {
@@ -347,7 +342,6 @@ theorem w10p_Lib_encodings_utf_8_sig_py_StreamWriter_encode_wp : w10p_Lib_encodi
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10p_Lib_encodings_utf_8_sig_py_StreamReader_decode_code (k_1 : Val) (k_2 : Val) (k_3 : Val) : Code :=
 {
   name := "decode"
@@ -382,7 +376,6 @@ theorem w10p_Lib_encodings_utf_8_sig_py_StreamReader_decode_wp : w10p_Lib_encodi
   unfold w10p_Lib_encodings_utf_8_sig_py_StreamReader_decode_spec
   intros
   bytecode_wp
-
 
 def w10p_Lib_encodings_uu_codec_py_uu_encode_code : Code :=
 {
@@ -420,7 +413,6 @@ theorem w10p_Lib_encodings_uu_codec_py_uu_encode_wp : w10p_Lib_encodings_uu_code
   intros
   bytecode_wp
 
-
 def w10p_Lib_encodings_uu_codec_py_uu_decode_code (k_2 : Val) : Code :=
 {
   name := "uu_decode"
@@ -437,6 +429,7 @@ def w10p_Lib_encodings_uu_codec_py_uu_decode_code (k_2 : Val) : Code :=
   names := #["BytesIO", "readline", "write", "ValueError", "binascii", "a2b_uu", "Error", "getvalue", "len"]
   localsplusnames := #["input", "errors", "infile", "outfile", "readline", "write", "s", "data", "nbytes"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_CONST, arg := 0 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 5 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .PUSH_NULL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 6 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .LOAD_CONST, arg := 2 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 3 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_BACKWARD, arg := 43 }, { op := .CACHE, arg := 0 }, { op := .NOP, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .PUSH_NULL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 6 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .LOAD_CONST, arg := 4 }, { op := .COMPARE_OP, arg := 88 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_FORWARD, arg := 33 }, { op := .NOP, arg := 0 }, { op := .LOAD_GLOBAL, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 7 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 7 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .JUMP_BACKWARD, arg := 57 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 5 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RAISE_VARARGS, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_ATTR, arg := 15 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BUILD_TUPLE, arg := 2 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_GLOBAL, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 12 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CHECK_EXC_MATCH, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 73 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST, arg := 6 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .BINARY_OP, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 32 }, { op := .BINARY_OP, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 63 }, { op := .BINARY_OP, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 4 }, { op := .BINARY_OP, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 5 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 3 }, { op := .BINARY_OP, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 8 }, { op := .LOAD_GLOBAL, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST, arg := 6 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_FAST, arg := 8 }, { op := .BINARY_SLICE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 7 }, { op := .POP_EXCEPT, arg := 0 }, { op := .JUMP_BACKWARD_NO_INTERRUPT, arg := 148 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[193, 61, 22, 67, 11, 0, 195, 11, 65, 26, 68, 40, 3, 196, 39, 1, 68, 40, 3]
 }
 
 def w10p_Lib_encodings_uu_codec_py_uu_decode_spec : Prop :=
@@ -456,7 +449,6 @@ theorem w10p_Lib_encodings_uu_codec_py_uu_decode_wp : w10p_Lib_encodings_uu_code
   unfold w10p_Lib_encodings_uu_codec_py_uu_decode_spec
   intros
   bytecode_wp
-
 
 def w10p_Lib_encodings_uu_codec_py_Codec_encode_code : Code :=
 {
@@ -509,7 +501,6 @@ theorem w10p_Lib_encodings_uu_codec_py_Codec_encode_wp : w10p_Lib_encodings_uu_c
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10p_Lib_encodings_uu_codec_py_Codec_decode_code : Code :=
 {
   name := "decode"
@@ -560,7 +551,6 @@ theorem w10p_Lib_encodings_uu_codec_py_Codec_decode_wp : w10p_Lib_encodings_uu_c
   unfold w10p_Lib_encodings_uu_codec_py_Codec_decode_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w10p_Lib_encodings_uu_codec_py_IncrementalEncoder_encode_code : Code :=
 {
@@ -615,7 +605,6 @@ theorem w10p_Lib_encodings_uu_codec_py_IncrementalEncoder_encode_wp : w10p_Lib_e
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10p_Lib_encodings_uu_codec_py_IncrementalDecoder_decode_code : Code :=
 {
   name := "decode"
@@ -669,7 +658,6 @@ theorem w10p_Lib_encodings_uu_codec_py_IncrementalDecoder_decode_wp : w10p_Lib_e
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10p_Lib_encodings_zlib_codec_py_zlib_encode_code : Code :=
 {
   name := "zlib_encode"
@@ -706,7 +694,6 @@ theorem w10p_Lib_encodings_zlib_codec_py_zlib_encode_wp : w10p_Lib_encodings_zli
   intros
   bytecode_wp
 
-
 def w10p_Lib_encodings_zlib_codec_py_zlib_decode_code : Code :=
 {
   name := "zlib_decode"
@@ -742,7 +729,6 @@ theorem w10p_Lib_encodings_zlib_codec_py_zlib_decode_wp : w10p_Lib_encodings_zli
   unfold w10p_Lib_encodings_zlib_codec_py_zlib_decode_spec
   intros
   bytecode_wp
-
 
 def w10p_Lib_encodings_zlib_codec_py_Codec_encode_code : Code :=
 {
@@ -795,7 +781,6 @@ theorem w10p_Lib_encodings_zlib_codec_py_Codec_encode_wp : w10p_Lib_encodings_zl
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10p_Lib_encodings_zlib_codec_py_Codec_decode_code : Code :=
 {
   name := "decode"
@@ -847,7 +832,6 @@ theorem w10p_Lib_encodings_zlib_codec_py_Codec_decode_wp : w10p_Lib_encodings_zl
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10p_Lib_encodings_zlib_codec_py_IncrementalEncoder___init___code : Code :=
 {
   name := "__init__"
@@ -883,7 +867,6 @@ theorem w10p_Lib_encodings_zlib_codec_py_IncrementalEncoder___init___wp : w10p_L
   unfold w10p_Lib_encodings_zlib_codec_py_IncrementalEncoder___init___spec
   intros
   bytecode_wp
-
 
 def w10p_Lib_encodings_zlib_codec_py_IncrementalEncoder_encode_code : Code :=
 {
@@ -968,7 +951,6 @@ theorem w10p_Lib_encodings_zlib_codec_py_IncrementalEncoder_encode_wp : w10p_Lib
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w10p_Lib_encodings_zlib_codec_py_IncrementalDecoder___init___code : Code :=
 {
   name := "__init__"
@@ -1004,7 +986,6 @@ theorem w10p_Lib_encodings_zlib_codec_py_IncrementalDecoder___init___wp : w10p_L
   unfold w10p_Lib_encodings_zlib_codec_py_IncrementalDecoder___init___spec
   intros
   bytecode_wp
-
 
 def w10p_Lib_encodings_zlib_codec_py_IncrementalDecoder_decode_code : Code :=
 {
@@ -1088,7 +1069,6 @@ theorem w10p_Lib_encodings_zlib_codec_py_IncrementalDecoder_decode_wp : w10p_Lib
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w10p-Lib-encodings-utf-8-sig-py-IncrementalEncoder-reset"

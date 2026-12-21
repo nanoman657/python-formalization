@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 11 (Wave11n): 30 CPython 3.15.2 functions passing
+Wave 11 (Wave11n): 29 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -73,7 +73,6 @@ theorem w11n_Lib_multiprocessing_connection_py__xml_dumps_wp : w11n_Lib_multipro
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11n_Lib_multiprocessing_connection_py__xml_loads_code : Code :=
 {
   name := "_xml_loads"
@@ -133,43 +132,6 @@ theorem w11n_Lib_multiprocessing_connection_py__xml_loads_wp : w11n_Lib_multipro
   unfold w11n_Lib_multiprocessing_connection_py__xml_loads_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
-
-def w11n_Lib_multiprocessing_connection_py_wait_code : Code :=
-{
-  name := "wait"
-  qualname := "wait"
-  flags := 67108867
-  argcount := 2
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 8
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 9
-  consts := #[.str "\nWait till an object in object_list is ready/readable.\n\nReturns list of those objects in object_list which are ready/readable.\n"]
-  names := #["_WaitSelector", "register", "selectors", "EVENT_READ", "time", "monotonic", "select", "fileobj"]
-  localsplusnames := #["object_list", "timeout", "selector", "obj", "deadline", "ready", "key", "events"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 2 }, { op := .LOAD_FAST, arg := 0 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 35 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_GLOBAL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .JUMP_BACKWARD, arg := 37 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .POP_JUMP_IF_NONE, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_GLOBAL, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .BINARY_OP, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_ATTR, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 5 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 44 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST, arg := 5 }, { op := .LOAD_FAST_AND_CLEAR, arg := 6 }, { op := .LOAD_FAST_AND_CLEAR, arg := 7 }, { op := .SWAP, arg := 3 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 103 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .LOAD_ATTR, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .STORE_FAST, arg := 7 }, { op := .STORE_FAST, arg := 6 }, { op := .SWAP, arg := 3 }, { op := .SWAP, arg := 2 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .POP_JUMP_IF_NOT_NONE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_BACKWARD, arg := 75 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_CHECK, arg := 4 }, { op := .LOAD_GLOBAL, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .BINARY_OP, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .COMPARE_OP, arg := 18 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .JUMP_BACKWARD, arg := 112 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .SWAP, arg := 3 }, { op := .SWAP, arg := 2 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .STORE_FAST, arg := 7 }, { op := .STORE_FAST, arg := 6 }, { op := .RERAISE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
-}
-
-def w11n_Lib_multiprocessing_connection_py_wait_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w11n_Lib_multiprocessing_connection_py_wait_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = { rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 } → loadGlobal e "_WaitSelector" r = .error (.exc ev1) { r with rt := rt2 }) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 2) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 2 } (ev1) (rt2))
-
-theorem w11n_Lib_multiprocessing_connection_py_wait_wp : w11n_Lib_multiprocessing_connection_py_wait_spec := by
-  unfold w11n_Lib_multiprocessing_connection_py_wait_spec
-  intros
-  bytecode_wp
-
 
 def w11n_Lib_multiprocessing_context_py_BaseContext_cpu_count_code : Code :=
 {
@@ -247,7 +209,6 @@ theorem w11n_Lib_multiprocessing_context_py_BaseContext_cpu_count_wp : w11n_Lib_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11n_Lib_multiprocessing_context_py_BaseContext_Semaphore_code (k_1 : Val) (k_2 : Val) : Code :=
 {
   name := "Semaphore"
@@ -313,7 +274,6 @@ theorem w11n_Lib_multiprocessing_context_py_BaseContext_Semaphore_wp : w11n_Lib_
   unfold w11n_Lib_multiprocessing_context_py_BaseContext_Semaphore_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11n_Lib_multiprocessing_context_py_BaseContext_BoundedSemaphore_code (k_1 : Val) (k_2 : Val) : Code :=
 {
@@ -381,7 +341,6 @@ theorem w11n_Lib_multiprocessing_context_py_BaseContext_BoundedSemaphore_wp : w1
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11n_Lib_multiprocessing_context_py_BaseContext_Queue_code (k_1 : Val) (k_2 : Val) : Code :=
 {
   name := "Queue"
@@ -448,7 +407,6 @@ theorem w11n_Lib_multiprocessing_context_py_BaseContext_Queue_wp : w11n_Lib_mult
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11n_Lib_multiprocessing_context_py_BaseContext_JoinableQueue_code (k_1 : Val) (k_2 : Val) : Code :=
 {
   name := "JoinableQueue"
@@ -514,7 +472,6 @@ theorem w11n_Lib_multiprocessing_context_py_BaseContext_JoinableQueue_wp : w11n_
   unfold w11n_Lib_multiprocessing_context_py_BaseContext_JoinableQueue_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11n_Lib_multiprocessing_context_py_BaseContext_Array_code (k_1 : Val) (k_2 : Val) : Code :=
 {
@@ -586,7 +543,6 @@ theorem w11n_Lib_multiprocessing_context_py_BaseContext_Array_wp : w11n_Lib_mult
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11n_Lib_multiprocessing_context_py_BaseContext_set_forkserver_preload_code (k_1 : Val) (k_2 : Val) : Code :=
 {
   name := "set_forkserver_preload"
@@ -651,7 +607,6 @@ theorem w11n_Lib_multiprocessing_context_py_BaseContext_set_forkserver_preload_w
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11n_Lib_multiprocessing_context_py_BaseContext_get_start_method_code : Code :=
 {
   name := "get_start_method"
@@ -698,7 +653,6 @@ theorem w11n_Lib_multiprocessing_context_py_BaseContext_get_start_method_wp : w1
   unfold w11n_Lib_multiprocessing_context_py_BaseContext_get_start_method_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11n_Lib_multiprocessing_context_py_BaseContext_set_start_method_code : Code :=
 {
@@ -749,7 +703,6 @@ theorem w11n_Lib_multiprocessing_context_py_BaseContext_set_start_method_wp : w1
   unfold w11n_Lib_multiprocessing_context_py_BaseContext_set_start_method_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11n_Lib_multiprocessing_context_py_BaseContext_reducer_code : Code :=
 {
@@ -804,7 +757,6 @@ theorem w11n_Lib_multiprocessing_context_py_BaseContext_reducer_wp : w11n_Lib_mu
   unfold w11n_Lib_multiprocessing_context_py_BaseContext_reducer_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11n_Lib_multiprocessing_context_py_DefaultContext_set_start_method_code : Code :=
 {
@@ -990,7 +942,6 @@ theorem w11n_Lib_multiprocessing_context_py_DefaultContext_set_start_method_wp :
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11n_Lib_multiprocessing_context_py_DefaultContext_get_start_method_code : Code :=
 {
   name := "get_start_method"
@@ -1075,7 +1026,6 @@ theorem w11n_Lib_multiprocessing_context_py_DefaultContext_get_start_method_wp :
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11n_Lib_multiprocessing_context_py_ForkServerContext__check_available_code : Code :=
 {
   name := "_check_available"
@@ -1142,7 +1092,6 @@ theorem w11n_Lib_multiprocessing_context_py_ForkServerContext__check_available_w
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11n_Lib_multiprocessing_context_py_get_spawning_popen_code : Code :=
 {
   name := "get_spawning_popen"
@@ -1192,7 +1141,6 @@ theorem w11n_Lib_multiprocessing_context_py_get_spawning_popen_wp : w11n_Lib_mul
   unfold w11n_Lib_multiprocessing_context_py_get_spawning_popen_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11n_Lib_multiprocessing_context_py_assert_spawning_code : Code :=
 {
@@ -1274,7 +1222,6 @@ theorem w11n_Lib_multiprocessing_context_py_assert_spawning_wp : w11n_Lib_multip
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11n_Lib_multiprocessing_dummy___init___py_DummyProcess___init___code : Code :=
 {
   name := "__init__"
@@ -1346,7 +1293,6 @@ theorem w11n_Lib_multiprocessing_dummy___init___py_DummyProcess___init___wp : w1
   unfold w11n_Lib_multiprocessing_dummy___init___py_DummyProcess___init___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11n_Lib_multiprocessing_dummy___init___py_DummyProcess_start_code : Code :=
 {
@@ -1487,7 +1433,6 @@ theorem w11n_Lib_multiprocessing_dummy___init___py_DummyProcess_start_wp : w11n_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11n_Lib_multiprocessing_dummy___init___py_DummyProcess_exitcode_code : Code :=
 {
   name := "exitcode"
@@ -1574,7 +1519,6 @@ theorem w11n_Lib_multiprocessing_dummy___init___py_DummyProcess_exitcode_wp : w1
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11n_Lib_multiprocessing_dummy___init___py_Array_code : Code :=
 {
   name := "Array"
@@ -1626,7 +1570,6 @@ theorem w11n_Lib_multiprocessing_dummy___init___py_Array_wp : w11n_Lib_multiproc
   unfold w11n_Lib_multiprocessing_dummy___init___py_Array_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11n_Lib_multiprocessing_dummy___init___py_Value___repr___code : Code :=
 {
@@ -1684,7 +1627,6 @@ theorem w11n_Lib_multiprocessing_dummy___init___py_Value___repr___wp : w11n_Lib_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11n_Lib_multiprocessing_dummy_connection_py_Listener___init___code : Code :=
 {
   name := "__init__"
@@ -1736,7 +1678,6 @@ theorem w11n_Lib_multiprocessing_dummy_connection_py_Listener___init___wp : w11n
   unfold w11n_Lib_multiprocessing_dummy_connection_py_Listener___init___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w11n_Lib_multiprocessing_dummy_connection_py_Pipe_code : Code :=
 {
@@ -1804,7 +1745,6 @@ theorem w11n_Lib_multiprocessing_dummy_connection_py_Pipe_wp : w11n_Lib_multipro
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11n_Lib_multiprocessing_dummy_connection_py_Connection_poll_code : Code :=
 {
   name := "poll"
@@ -1821,6 +1761,7 @@ def w11n_Lib_multiprocessing_dummy_connection_py_Connection_poll_code : Code :=
   names := #["_in", "qsize", "not_empty", "wait"]
   localsplusnames := #["self", "timeout"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .COMPARE_OP, arg := 148 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_CONST, arg := 1 }, { op := .COMPARE_OP, arg := 58 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 10 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .COPY, arg := 1 }, { op := .LOAD_SPECIAL, arg := 1 }, { op := .SWAP, arg := 2 }, { op := .SWAP, arg := 3 }, { op := .LOAD_SPECIAL, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .CALL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_SMALL_INT, arg := 0 }, { op := .COMPARE_OP, arg := 132 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .WITH_EXCEPT_START, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .RERAISE, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .POP_EXCEPT, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .JUMP_BACKWARD_NO_INTERRUPT, arg := 45 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[193, 10, 38, 66, 21, 5, 194, 21, 11, 66, 37, 9]
 }
 
 def w11n_Lib_multiprocessing_dummy_connection_py_Connection_poll_spec : Prop :=
@@ -1840,7 +1781,6 @@ theorem w11n_Lib_multiprocessing_dummy_connection_py_Connection_poll_wp : w11n_L
   unfold w11n_Lib_multiprocessing_dummy_connection_py_Connection_poll_spec
   intros
   bytecode_wp
-
 
 def w11n_Lib_multiprocessing_forkserver_py_ForkServer__stop_unlocked_code : Code :=
 {
@@ -1975,7 +1915,6 @@ theorem w11n_Lib_multiprocessing_forkserver_py_ForkServer__stop_unlocked_wp : w1
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11n_Lib_multiprocessing_forkserver_py__handle_import_error_code (k_5 : Val) : Code :=
 {
   name := "_handle_import_error"
@@ -2011,7 +1950,6 @@ theorem w11n_Lib_multiprocessing_forkserver_py__handle_import_error_wp : w11n_Li
   unfold w11n_Lib_multiprocessing_forkserver_py__handle_import_error_spec
   intros
   bytecode_wp
-
 
 def w11n_Lib_multiprocessing_forkserver_py_read_signed_code : Code :=
 {
@@ -2079,7 +2017,6 @@ theorem w11n_Lib_multiprocessing_forkserver_py_read_signed_wp : w11n_Lib_multipr
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w11n_Lib_multiprocessing_forkserver_py_write_signed_code : Code :=
 {
   name := "write_signed"
@@ -2133,7 +2070,6 @@ theorem w11n_Lib_multiprocessing_forkserver_py_write_signed_wp : w11n_Lib_multip
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def entries : List Entry := [
   { id := "bytecode-wp-w11n-Lib-multiprocessing-connection-py--xml-dumps"
     pyFile := "Lib/multiprocessing/connection.py"
@@ -2151,14 +2087,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w11n_Lib_multiprocessing_connection_py__xml_loads_spec
     thm := some ``w11n_Lib_multiprocessing_connection_py__xml_loads_wp },
-  { id := "bytecode-wp-w11n-Lib-multiprocessing-connection-py-wait"
-    pyFile := "Lib/multiprocessing/connection.py"
-    pyFns := ["wait"]
-    statement := "Certified bytecode WP with E37 blind external spec (10/11 non-trivial mutants killed, 1 paths, sha256=ea3df611bf5de224)."
-    source := "Lib/multiprocessing/connection.py:wait"
-    status := .proven
-    prop := ``w11n_Lib_multiprocessing_connection_py_wait_spec
-    thm := some ``w11n_Lib_multiprocessing_connection_py_wait_wp },
   { id := "bytecode-wp-w11n-Lib-multiprocessing-context-py-BaseContext-cpu-count"
     pyFile := "Lib/multiprocessing/context.py"
     pyFns := ["BaseContext.cpu_count"]

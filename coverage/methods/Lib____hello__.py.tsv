@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Lib/__hello__.py	12	13	main	main()	todo		candidates:calstat-calendar-main-checks,calstat-calendar-main-month-output
+Lib/__hello__.py	12	13	main	main()	modelled	bytecode-wp-w9b-Lib---hello---py-main	candidates:calstat-calendar-main-checks,calstat-calendar-main-month-output; bytecode-wp (CPython 3.15.2, E37 external spec)

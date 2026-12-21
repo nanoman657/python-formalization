@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 14 (Wave14b): 30 CPython 3.15.2 functions passing
+Wave 14 (Wave14b): 28 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -137,7 +137,6 @@ theorem w14b_Lib_unittest_mock_py__patch___call___wp : w14b_Lib_unittest_mock_py
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14b_Lib_unittest_mock_py_patch_code (k_1 : Val) : Code :=
 {
   name := "patch"
@@ -204,7 +203,6 @@ theorem w14b_Lib_unittest_mock_py_patch_wp : w14b_Lib_unittest_mock_py_patch_spe
   unfold w14b_Lib_unittest_mock_py_patch_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14b_Lib_unittest_mock_py__patch_dict___call___code : Code :=
 {
@@ -326,7 +324,6 @@ theorem w14b_Lib_unittest_mock_py__patch_dict___call___wp : w14b_Lib_unittest_mo
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14b_Lib_unittest_mock_py__patch_dict___exit___code : Code :=
 {
   name := "__exit__"
@@ -393,7 +390,6 @@ theorem w14b_Lib_unittest_mock_py__patch_dict___exit___wp : w14b_Lib_unittest_mo
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14b_Lib_unittest_mock_py_NonCallableMagicMock_mock_add_spec_code : Code :=
 {
   name := "mock_add_spec"
@@ -451,7 +447,6 @@ theorem w14b_Lib_unittest_mock_py_NonCallableMagicMock_mock_add_spec_wp : w14b_L
   unfold w14b_Lib_unittest_mock_py_NonCallableMagicMock_mock_add_spec_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14b_Lib_unittest_mock_py_MagicMock_mock_add_spec_code : Code :=
 {
@@ -511,7 +506,6 @@ theorem w14b_Lib_unittest_mock_py_MagicMock_mock_add_spec_wp : w14b_Lib_unittest
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_awaited_code : Code :=
 {
   name := "assert_awaited"
@@ -547,7 +541,6 @@ theorem w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_awaited_wp : w14b_Lib_un
   unfold w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_awaited_spec
   intros
   bytecode_wp
-
 
 def w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_awaited_once_code : Code :=
 {
@@ -585,7 +578,6 @@ theorem w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_awaited_once_wp : w14b_L
   intros
   bytecode_wp
 
-
 def w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_awaited_once_with_code : Code :=
 {
   name := "assert_awaited_once_with"
@@ -621,44 +613,6 @@ theorem w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_awaited_once_with_wp : w
   unfold w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_awaited_once_with_spec
   intros
   bytecode_wp
-
-
-def w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_any_await_code (k_1 : Val) : Code :=
-{
-  name := "assert_any_await"
-  qualname := "AsyncMockMixin.assert_any_await"
-  flags := 201326607
-  argcount := 1
-  posonlyargcount := 1
-  kwonlyargcount := 0
-  nlocalsplus := 8
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 7
-  consts := #[.str "\nAssert the mock has ever been awaited with the specified arguments.\n", k_1, .str "%s await not found"]
-  names := #["_call_matcher", "_Call", "isinstance", "Exception", "await_args_list", "_AnyComparer", "_format_mock_call_signature", "AssertionError"]
-  localsplusnames := #["self", "args", "kwargs", "expected", "cause", "c", "actual", "expected_string"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_GLOBAL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 18 }, { op := .BUILD_TUPLE, arg := 2 }, { op := .LOAD_COMMON_CONSTANT, arg := 9 }, { op := .LOAD_CONST, arg := 1 }, { op := .CALL_KW, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_GLOBAL, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_GLOBAL, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST, arg := 3 }, { op := .JUMP_FORWARD, arg := 1 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 8 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 5 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 19 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_LOAD_FAST, arg := 80 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 21 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .STORE_FAST, arg := 6 }, { op := .STORE_FAST, arg := 5 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 17 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .LOAD_GLOBAL, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CONTAINS_OP, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 37 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 18 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 7 }, { op := .LOAD_GLOBAL, arg := 15 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 7 }, { op := .BINARY_OP, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .RAISE_VARARGS, arg := 2 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 5 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_any_await_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (k_1 arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_any_await_code k_1) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.getMethod ctx (arg0) "_call_matcher" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 3) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 3 } (ev1) (rt2))
-
-theorem w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_any_await_wp : w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_any_await_spec := by
-  unfold w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_any_await_spec
-  intros
-  bytecode_wp
-
 
 def w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_not_awaited_code : Code :=
 {
@@ -696,7 +650,6 @@ theorem w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_not_awaited_wp : w14b_Li
   intros
   bytecode_wp
 
-
 def w14b_Lib_unittest_mock_py__ANY___eq___code : Code :=
 {
   name := "__eq__"
@@ -730,7 +683,6 @@ theorem w14b_Lib_unittest_mock_py__ANY___eq___wp : w14b_Lib_unittest_mock_py__AN
   unfold w14b_Lib_unittest_mock_py__ANY___eq___spec
   intros
   bytecode_wp
-
 
 def w14b_Lib_unittest_mock_py__ANY___ne___code : Code :=
 {
@@ -766,7 +718,6 @@ theorem w14b_Lib_unittest_mock_py__ANY___ne___wp : w14b_Lib_unittest_mock_py__AN
   intros
   bytecode_wp
 
-
 def w14b_Lib_unittest_mock_py__ANY___repr___code : Code :=
 {
   name := "__repr__"
@@ -800,44 +751,6 @@ theorem w14b_Lib_unittest_mock_py__ANY___repr___wp : w14b_Lib_unittest_mock_py__
   unfold w14b_Lib_unittest_mock_py__ANY___repr___spec
   intros
   bytecode_wp
-
-
-def w14b_Lib_unittest_mock_py__format_call_signature_code : Code :=
-{
-  name := "_format_call_signature"
-  qualname := "_format_call_signature"
-  flags := 3
-  argcount := 3
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 10
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 10
-  consts := #[.str "%s(%%s)", .str ", ", .str "="]
-  names := #["join", "repr", "items"]
-  localsplusnames := #["name", "args", "kwargs", "message", "formatted_args", "arg", "args_string", "key", "value", "kwargs_string"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .BINARY_OP, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 3 }, { op := .LOAD_COMMON_CONSTANT, arg := 8 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST, arg := 1 }, { op := .LOAD_FAST_AND_CLEAR, arg := 5 }, { op := .SWAP, arg := 2 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 5 }, { op := .LOAD_GLOBAL, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 16 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 5 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 6 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 7 }, { op := .LOAD_FAST_AND_CLEAR, arg := 8 }, { op := .SWAP, arg := 3 }, { op := .BUILD_LIST, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 14 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 120 }, { op := .LOAD_FAST_BORROW, arg := 7 }, { op := .CONVERT_VALUE, arg := 1 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 8 }, { op := .CONVERT_VALUE, arg := 2 }, { op := .FORMAT_SIMPLE, arg := 0 }, { op := .BUILD_STRING, arg := 3 }, { op := .LIST_APPEND, arg := 3 }, { op := .JUMP_BACKWARD, arg := 16 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .STORE_FAST, arg := 8 }, { op := .STORE_FAST, arg := 7 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 9 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST, arg := 6 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_FAST_BORROW, arg := 9 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 26 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_FALSE, arg := 10 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .LOAD_CONST, arg := 1 }, { op := .BINARY_OP, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 73 }, { op := .BINARY_OP, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_FAST_BORROW_LOAD_FAST_BORROW, arg := 52 }, { op := .BINARY_OP, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .STORE_FAST, arg := 5 }, { op := .RERAISE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .STORE_FAST, arg := 8 }, { op := .STORE_FAST, arg := 7 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w14b_Lib_unittest_mock_py__format_call_signature_spec : Prop :=
-  ∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w14b_Lib_unittest_mock_py__format_call_signature_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    (∀ ctx, om.binaryOp ctx 6 (.str "%s(%%s)") (arg0) ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 4) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 4 } (ev1) (rt2))
-
-theorem w14b_Lib_unittest_mock_py__format_call_signature_wp : w14b_Lib_unittest_mock_py__format_call_signature_spec := by
-  unfold w14b_Lib_unittest_mock_py__format_call_signature_spec
-  intros
-  bytecode_wp
-
 
 def w14b_Lib_unittest_mock_py__Call___getattribute___code : Code :=
 {
@@ -911,7 +824,6 @@ theorem w14b_Lib_unittest_mock_py__Call___getattribute___wp : w14b_Lib_unittest_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14b_Lib_unittest_mock_py__Call__get_call_arguments_code : Code :=
 {
   name := "_get_call_arguments"
@@ -946,7 +858,6 @@ theorem w14b_Lib_unittest_mock_py__Call__get_call_arguments_wp : w14b_Lib_unitte
   unfold w14b_Lib_unittest_mock_py__Call__get_call_arguments_spec
   intros
   bytecode_wp
-
 
 def w14b_Lib_unittest_mock_py__Call_args_code : Code :=
 {
@@ -1000,7 +911,6 @@ theorem w14b_Lib_unittest_mock_py__Call_args_wp : w14b_Lib_unittest_mock_py__Cal
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14b_Lib_unittest_mock_py__Call_kwargs_code : Code :=
 {
   name := "kwargs"
@@ -1052,7 +962,6 @@ theorem w14b_Lib_unittest_mock_py__Call_kwargs_wp : w14b_Lib_unittest_mock_py__C
   unfold w14b_Lib_unittest_mock_py__Call_kwargs_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14b_Lib_unittest_mock_py__Call___repr___code : Code :=
 {
@@ -1181,7 +1090,6 @@ theorem w14b_Lib_unittest_mock_py__Call___repr___wp : w14b_Lib_unittest_mock_py_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14b_Lib_unittest_mock_py__to_stream_code : Code :=
 {
   name := "_to_stream"
@@ -1264,7 +1172,6 @@ theorem w14b_Lib_unittest_mock_py__to_stream_wp : w14b_Lib_unittest_mock_py__to_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14b_Lib_unittest_result_py_TestResult_startTest_code : Code :=
 {
   name := "startTest"
@@ -1319,7 +1226,6 @@ theorem w14b_Lib_unittest_result_py_TestResult_startTest_wp : w14b_Lib_unittest_
   unfold w14b_Lib_unittest_result_py_TestResult_startTest_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14b_Lib_unittest_result_py_TestResult__setupStdout_code : Code :=
 {
@@ -1425,7 +1331,6 @@ theorem w14b_Lib_unittest_result_py_TestResult__setupStdout_wp : w14b_Lib_unitte
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14b_Lib_unittest_result_py_TestResult_stopTest_code : Code :=
 {
   name := "stopTest"
@@ -1477,7 +1382,6 @@ theorem w14b_Lib_unittest_result_py_TestResult_stopTest_wp : w14b_Lib_unittest_r
   unfold w14b_Lib_unittest_result_py_TestResult_stopTest_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14b_Lib_unittest_result_py_TestResult_addSubTest_code : Code :=
 {
@@ -1705,7 +1609,6 @@ theorem w14b_Lib_unittest_result_py_TestResult_addSubTest_wp : w14b_Lib_unittest
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14b_Lib_unittest_result_py_TestResult_addDuration_code : Code :=
 {
   name := "addDuration"
@@ -1786,7 +1689,6 @@ theorem w14b_Lib_unittest_result_py_TestResult_addDuration_wp : w14b_Lib_unittes
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14b_Lib_unittest_result_py_TestResult_wasSuccessful_code : Code :=
 {
@@ -2023,7 +1925,6 @@ theorem w14b_Lib_unittest_result_py_TestResult_wasSuccessful_wp : w14b_Lib_unitt
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w14b_Lib_unittest_result_py_TestResult__is_relevant_tb_level_code : Code :=
 {
   name := "_is_relevant_tb_level"
@@ -2072,7 +1973,6 @@ theorem w14b_Lib_unittest_result_py_TestResult__is_relevant_tb_level_wp : w14b_L
   unfold w14b_Lib_unittest_result_py_TestResult__is_relevant_tb_level_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14b_Lib_unittest_result_py_TestResult___repr___code : Code :=
 {
@@ -2139,7 +2039,6 @@ theorem w14b_Lib_unittest_result_py_TestResult___repr___wp : w14b_Lib_unittest_r
   unfold w14b_Lib_unittest_result_py_TestResult___repr___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w14b_Lib_unittest_runner_py__WritelnDecorator_writeln_code : Code :=
 {
@@ -2217,7 +2116,6 @@ theorem w14b_Lib_unittest_runner_py__WritelnDecorator_writeln_wp : w14b_Lib_unit
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def entries : List Entry := [
   { id := "bytecode-wp-w14b-Lib-unittest-mock-py--patch---call--"
     pyFile := "Lib/unittest/mock.py"
@@ -2291,14 +2189,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_awaited_once_with_spec
     thm := some ``w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_awaited_once_with_wp },
-  { id := "bytecode-wp-w14b-Lib-unittest-mock-py-AsyncMockMixin-assert-any-await"
-    pyFile := "Lib/unittest/mock.py"
-    pyFns := ["AsyncMockMixin.assert_any_await"]
-    statement := "Certified bytecode WP with E37 blind external spec (5/6 non-trivial mutants killed, 1 paths, sha256=fd7c06fb814414a3)."
-    source := "Lib/unittest/mock.py:AsyncMockMixin.assert_any_await"
-    status := .proven
-    prop := ``w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_any_await_spec
-    thm := some ``w14b_Lib_unittest_mock_py_AsyncMockMixin_assert_any_await_wp },
   { id := "bytecode-wp-w14b-Lib-unittest-mock-py-AsyncMockMixin-assert-not-awaited"
     pyFile := "Lib/unittest/mock.py"
     pyFns := ["AsyncMockMixin.assert_not_awaited"]
@@ -2331,14 +2221,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w14b_Lib_unittest_mock_py__ANY___repr___spec
     thm := some ``w14b_Lib_unittest_mock_py__ANY___repr___wp },
-  { id := "bytecode-wp-w14b-Lib-unittest-mock-py--format-call-signature"
-    pyFile := "Lib/unittest/mock.py"
-    pyFns := ["_format_call_signature"]
-    statement := "Certified bytecode WP with E37 blind external spec (12/12 non-trivial mutants killed, 1 paths, sha256=454a07617a9192bd)."
-    source := "Lib/unittest/mock.py:_format_call_signature"
-    status := .proven
-    prop := ``w14b_Lib_unittest_mock_py__format_call_signature_spec
-    thm := some ``w14b_Lib_unittest_mock_py__format_call_signature_wp },
   { id := "bytecode-wp-w14b-Lib-unittest-mock-py--Call---getattribute--"
     pyFile := "Lib/unittest/mock.py"
     pyFns := ["_Call.__getattribute__"]

@@ -121,15 +121,15 @@ Lib/email/_header_value_parser.py	1842	1861	get_mailbox	get_mailbox(value)	model
 Lib/email/_header_value_parser.py	1863	1879	get_invalid_mailbox	get_invalid_mailbox(value, endchars)	modelled	textlibs-email-invalid-mailbox,textlibs-email-mailbox-list	
 Lib/email/_header_value_parser.py	1881	1935	get_mailbox_list	get_mailbox_list(value)	modelled	textlibs-email-mailbox-list,textlibs-email-mailbox-list-rest	
 Lib/email/_header_value_parser.py	1938	1973	get_group_list	get_group_list(value)	todo		review: getGroupList mirrors :1942-1973, but groupList_semi has no leader and a non-empty list, so it only forwards get_mailbox_list's rest; the end-of-header defects, the leader-then-';' return, the 'group-list with empty entries' branch and the leader splice are unpinned, and 'return GroupList([get_mailbox_list(value)])' satisfies the entry.
-Lib/email/_header_value_parser.py	1975	2003	get_group	get_group(value)	todo		
-Lib/email/_header_value_parser.py	2005	2032	get_address	get_address(value)	todo		review: getAddress mirrors :2026-2032, but address_gt only forwards get_mailbox's rest after get_group raises; the 'expected address' refusal and propagation of other exceptions are unpinned, and a get_address that tried get_mailbox alone satisfies the entry.
+Lib/email/_header_value_parser.py	1975	2003	get_group	get_group(value)	modelled	bytecode-wp-w17c-Lib-email--header-value-parser-py-get-group	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/_header_value_parser.py	2005	2032	get_address	get_address(value)	modelled	bytecode-wp-w5a-Lib-email--header-value-parser-py-get-address	review: getAddress mirrors :2026-2032, but address_gt only forwards get_mailbox's rest after get_group raises; the 'expected address' refusal and propagation of other exceptions are unpinned, and a get_address that tried get_mailbox alone satisfies the entry.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_header_value_parser.py	2034	2084	get_address_list	get_address_list(value)	todo		
 Lib/email/_header_value_parser.py	2087	2107	get_no_fold_literal	get_no_fold_literal(value)	modelled	textlibs-email-msgid-no-fold-literal-space	
 Lib/email/_header_value_parser.py	2109	2175	get_msg_id	get_msg_id(value)	modelled	textlibs-email-msgid-no-fold-literal-space	
 Lib/email/_header_value_parser.py	2178	2196	parse_message_id	parse_message_id(value)	modelled	textlibs-email-msgid-no-fold-literal-space	
 Lib/email/_header_value_parser.py	2198	2222	parse_message_ids	parse_message_ids(value)	modelled	textlibs-email-msgids-no-fold-literal-space	
 Lib/email/_header_value_parser.py	2232	2298	parse_mime_version	parse_mime_version(value)	modelled	textlibs-email-mime-version-nondecimal-digit	
-Lib/email/_header_value_parser.py	2300	2316	get_invalid_parameter	get_invalid_parameter(value)	todo		
+Lib/email/_header_value_parser.py	2300	2316	get_invalid_parameter	get_invalid_parameter(value)	modelled	bytecode-wp-w17c-Lib-email--header-value-parser-py-get-invalid-parameter	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_header_value_parser.py	2318	2335	get_ttext	get_ttext(value)	modelled	textlibs-email-run-ttext,textlibs-email-token	
 Lib/email/_header_value_parser.py	2337	2358	get_token	get_token(value)	modelled	textlibs-email-token	
 Lib/email/_header_value_parser.py	2360	2377	get_attrtext	get_attrtext(value)	modelled	textlibs-email-attribute,textlibs-email-run-attrtext	

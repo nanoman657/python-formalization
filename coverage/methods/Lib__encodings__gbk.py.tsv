@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Lib/encodings/gbk.py	30	39	getregentry	getregentry()	todo		
+Lib/encodings/gbk.py	30	39	getregentry	getregentry()	modelled	bytecode-wp-w17w-Lib-encodings-gbk-py-getregentry	bytecode-wp (CPython 3.15.2, E37 external spec)

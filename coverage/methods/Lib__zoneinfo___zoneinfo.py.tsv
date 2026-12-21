@@ -13,18 +13,18 @@ Lib/zoneinfo/_zoneinfo.py	115	116	ZoneInfo.tzname	tzname(self, dt)	modelled	date
 Lib/zoneinfo/_zoneinfo.py	118	160	ZoneInfo.fromutc	fromutc(self, dt)	modelled	datetime-zoneinfo-fromutc-twins,datetime-zoneinfo-fromutc-twins-instances,datetime-zoneinfo-fromutc-twins-notrans,datetime-zoneinfo-fromutc-twins-sorted,datetime-zoneinfo-fromutc-twins-static,datetime-zoneinfo-fromutc-twins-wide	
 Lib/zoneinfo/_zoneinfo.py	162	187	ZoneInfo._find_trans	_find_trans(self, dt)	modelled	datetime-zoneinfo-lookup-twins,datetime-zoneinfo-lookup-twins-instances	
 Lib/zoneinfo/_zoneinfo.py	189	195	ZoneInfo._get_local_timestamp	_get_local_timestamp(self, dt)	modelled	datetime-zoneinfo-fromutc-twins-instances,datetime-zoneinfo-fromutc-twins-sorted,datetime-zoneinfo-lookup-twins,datetime-zoneinfo-lookup-twins-instances	
-Lib/zoneinfo/_zoneinfo.py	197	201	ZoneInfo.__str__	__str__(self)	todo		candidates:datetime-str-isoformat-override-twins,datetime-str-via-isoformat
-Lib/zoneinfo/_zoneinfo.py	203	207	ZoneInfo.__repr__	__repr__(self)	todo		
+Lib/zoneinfo/_zoneinfo.py	197	201	ZoneInfo.__str__	__str__(self)	modelled	bytecode-wp-w8e-Lib-zoneinfo--zoneinfo-py-ZoneInfo---str--	candidates:datetime-str-isoformat-override-twins,datetime-str-via-isoformat; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zoneinfo/_zoneinfo.py	203	207	ZoneInfo.__repr__	__repr__(self)	modelled	bytecode-wp-w8e-Lib-zoneinfo--zoneinfo-py-ZoneInfo---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zoneinfo/_zoneinfo.py	209	210	ZoneInfo.__reduce__	__reduce__(self)	todo		
-Lib/zoneinfo/_zoneinfo.py	212	217	ZoneInfo._file_reduce	_file_reduce(self)	todo		
-Lib/zoneinfo/_zoneinfo.py	220	224	ZoneInfo._unpickle	_unpickle(cls, key, from_cache, /)	todo		
+Lib/zoneinfo/_zoneinfo.py	212	217	ZoneInfo._file_reduce	_file_reduce(self)	modelled	bytecode-wp-w8e-Lib-zoneinfo--zoneinfo-py-ZoneInfo--file-reduce	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zoneinfo/_zoneinfo.py	220	224	ZoneInfo._unpickle	_unpickle(cls, key, from_cache, /)	modelled	bytecode-wp-w8e-Lib-zoneinfo--zoneinfo-py-ZoneInfo--unpickle	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zoneinfo/_zoneinfo.py	226	227	ZoneInfo._find_tzfile	_find_tzfile(self, key)	todo		
 Lib/zoneinfo/_zoneinfo.py	229	300	ZoneInfo._load_file	_load_file(self, fobj)	modelled	datetime-zoneinfo-load-twins	
 Lib/zoneinfo/_zoneinfo.py	303	363	ZoneInfo._utcoff_to_dstoff	_utcoff_to_dstoff(trans_idx, utcoffsets, isdsts)	modelled	datetime-zoneinfo-dstoff-twins,datetime-zoneinfo-dstoff-twins-flags,datetime-zoneinfo-dstoff-twins-narrow	
 Lib/zoneinfo/_zoneinfo.py	366	397	ZoneInfo._ts_to_local	_ts_to_local(trans_idx, trans_list_utc, utcoffsets)	modelled	datetime-zoneinfo-ts-to-local-narrow,datetime-zoneinfo-ts-to-local-twins	
 Lib/zoneinfo/_zoneinfo.py	403	406	_ttinfo.__init__	__init__(self, utcoff, dstoff, tzname)	modelled	datetime-zoneinfo-load-twins	
 Lib/zoneinfo/_zoneinfo.py	408	413	_ttinfo.__eq__	__eq__(self, other)	modelled	datetime-zoneinfo-load-twins,datetime-zoneinfo-ttinfo-eq	
-Lib/zoneinfo/_zoneinfo.py	415	419	_ttinfo.__repr__	__repr__(self)	todo		
+Lib/zoneinfo/_zoneinfo.py	415	419	_ttinfo.__repr__	__repr__(self)	modelled	bytecode-wp-w8e-Lib-zoneinfo--zoneinfo-py--ttinfo---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zoneinfo/_zoneinfo.py	436	458	_TZStr.__init__	__init__(self, std_abbr, std_offset, dst_abbr, dst_offset, start=None, end=None)	modelled	datetime-zoneinfo-tzstr-twins-nonul	
 Lib/zoneinfo/_zoneinfo.py	460	463	_TZStr.transitions	transitions(self, year)	modelled	datetime-zoneinfo-lookup-twins	
 Lib/zoneinfo/_zoneinfo.py	465	487	_TZStr._get_trans_info	_get_trans_info(self, ts, year, fold)	modelled	datetime-zoneinfo-lookup-twins	

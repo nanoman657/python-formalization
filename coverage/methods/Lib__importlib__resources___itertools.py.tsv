@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Lib/importlib/resources/_itertools.py	2	38	only	only(iterable, default=None, too_long=None)	todo		
+Lib/importlib/resources/_itertools.py	2	38	only	only(iterable, default=None, too_long=None)	modelled	bytecode-wp-w17ad-Lib-importlib-resources--itertools-py-only	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -3,7 +3,7 @@ import PyLean.Bytecode.WPDemo
 import PyLean.Bytecode.WPTactic
 
 /-!
-Wave 16 (Wave16s): 30 CPython 3.15.2 functions passing
+Wave 16 (Wave16s): 29 CPython 3.15.2 functions passing
 blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.
 Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.
 -/
@@ -121,7 +121,6 @@ theorem w16s_Lib_tkinter_font_py_names_wp : w16s_Lib_tkinter_font_py_names_spec 
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16s_Lib_tkinter_font_py___getattr___code (k_1 : Val) (k_2 : Val) (k_6 : Val) : Code :=
 {
   name := "__getattr__"
@@ -158,7 +157,6 @@ theorem w16s_Lib_tkinter_font_py___getattr___wp : w16s_Lib_tkinter_font_py___get
   intros
   bytecode_wp
 
-
 def w16s_Lib_tkinter_messagebox_py_askyesnocancel_code : Code :=
 {
   name := "askyesnocancel"
@@ -193,7 +191,6 @@ theorem w16s_Lib_tkinter_messagebox_py_askyesnocancel_wp : w16s_Lib_tkinter_mess
   unfold w16s_Lib_tkinter_messagebox_py_askyesnocancel_spec
   intros
   bytecode_wp
-
 
 def w16s_Lib_tkinter_simpledialog_py_SimpleDialog_return_event_code : Code :=
 {
@@ -268,7 +265,6 @@ theorem w16s_Lib_tkinter_simpledialog_py_SimpleDialog_return_event_wp : w16s_Lib
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16s_Lib_tkinter_simpledialog_py_SimpleDialog_wm_delete_window_code : Code :=
 {
   name := "wm_delete_window"
@@ -342,7 +338,6 @@ theorem w16s_Lib_tkinter_simpledialog_py_SimpleDialog_wm_delete_window_wp : w16s
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16s_Lib_tkinter_simpledialog_py_Dialog_ok_code : Code :=
 {
   name := "ok"
@@ -359,6 +354,7 @@ def w16s_Lib_tkinter_simpledialog_py_Dialog_ok_code : Code :=
   names := #["validate", "initial_focus", "focus_set", "withdraw", "update_idletasks", "apply", "cancel"]
   localsplusnames := #["self", "event"]
   instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .TO_BOOL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_JUMP_IF_TRUE, arg := 29 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 5 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .NOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .LOAD_COMMON_CONSTANT, arg := 7 }, { op := .RETURN_VALUE, arg := 0 }, { op := .PUSH_EXC_INFO, arg := 0 }, { op := .LOAD_FAST, arg := 0 }, { op := .LOAD_ATTR, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .POP_TOP, arg := 0 }, { op := .RERAISE, arg := 0 }, { op := .COPY, arg := 3 }, { op := .POP_EXCEPT, arg := 0 }, { op := .RERAISE, arg := 1 }]
+  exceptiontable := #[193, 21, 16, 65, 55, 0, 193, 55, 18, 66, 9, 3]
 }
 
 def w16s_Lib_tkinter_simpledialog_py_Dialog_ok_spec : Prop :=
@@ -438,7 +434,6 @@ theorem w16s_Lib_tkinter_simpledialog_py_Dialog_ok_wp : w16s_Lib_tkinter_simpled
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16s_Lib_tkinter_simpledialog_py_Dialog_cancel_code : Code :=
 {
   name := "cancel"
@@ -516,7 +511,6 @@ theorem w16s_Lib_tkinter_simpledialog_py_Dialog_cancel_wp : w16s_Lib_tkinter_sim
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16s_Lib_tkinter_simpledialog_py_Dialog_validate_code : Code :=
 {
   name := "validate"
@@ -550,7 +544,6 @@ theorem w16s_Lib_tkinter_simpledialog_py_Dialog_validate_wp : w16s_Lib_tkinter_s
   unfold w16s_Lib_tkinter_simpledialog_py_Dialog_validate_spec
   intros
   bytecode_wp
-
 
 def w16s_Lib_tkinter_simpledialog_py__setup_dialog_code (k_2 : Val) (k_8 : Val) (k_9 : Val) : Code :=
 {
@@ -587,7 +580,6 @@ theorem w16s_Lib_tkinter_simpledialog_py__setup_dialog_wp : w16s_Lib_tkinter_sim
   unfold w16s_Lib_tkinter_simpledialog_py__setup_dialog_spec
   intros
   bytecode_wp
-
 
 def w16s_Lib_tkinter_ttk_py__format_optvalue_code : Code :=
 {
@@ -691,7 +683,6 @@ theorem w16s_Lib_tkinter_ttk_py__format_optvalue_wp : w16s_Lib_tkinter_ttk_py__f
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16s_Lib_tkinter_ttk_py__format_elemcreate_code (k_2 : Val) (k_6 : Val) (k_7 : Val) : Code :=
 {
   name := "_format_elemcreate"
@@ -730,7 +721,6 @@ theorem w16s_Lib_tkinter_ttk_py__format_elemcreate_wp : w16s_Lib_tkinter_ttk_py_
   intros
   bytecode_wp
 
-
 def w16s_Lib_tkinter_ttk_py__list_from_layouttuple_code (k_2 : Val) : Code :=
 {
   name := "_list_from_layouttuple"
@@ -766,7 +756,6 @@ theorem w16s_Lib_tkinter_ttk_py__list_from_layouttuple_wp : w16s_Lib_tkinter_ttk
   unfold w16s_Lib_tkinter_ttk_py__list_from_layouttuple_spec
   intros
   bytecode_wp
-
 
 def w16s_Lib_tkinter_ttk_py__to_number_code : Code :=
 {
@@ -870,7 +859,6 @@ theorem w16s_Lib_tkinter_ttk_py__to_number_wp : w16s_Lib_tkinter_ttk_py__to_numb
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16s_Lib_tkinter_ttk_py_setup_master_code : Code :=
 {
   name := "setup_master"
@@ -937,93 +925,6 @@ theorem w16s_Lib_tkinter_ttk_py_setup_master_wp : w16s_Lib_tkinter_ttk_py_setup_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
-
-def w16s_Lib_tkinter_ttk_py_Style_map_code : Code :=
-{
-  name := "map"
-  qualname := "Style.map"
-  flags := 201326603
-  argcount := 3
-  posonlyargcount := 0
-  kwonlyargcount := 0
-  nlocalsplus := 7
-  ncellvars := 0
-  nfreevars := 0
-  stacksize := 11
-  consts := #[.str "Query or sets dynamic values of the specified option(s) in\nstyle.\n\nEach key in kw is an option and each value should be a list or a\ntuple (usually) containing statespecs grouped in tuples, or list,\nor something else of your preference. A statespec is compound of\none or more states and then a value.", .str "map", .str "-%s"]
-  names := #["tk", "call", "_name", "_list_from_statespec", "splitlist", "_format_mapdict", "_splitdict", "items"]
-  localsplusnames := #["self", "style", "query_opt", "kw", "result", "k", "v"]
-  instrs := #[{ op := .RESUME, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .POP_JUMP_IF_NONE, arg := 84 }, { op := .CACHE, arg := 0 }, { op := .NOT_TAKEN, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 3 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .LOAD_CONST, arg := 2 }, { op := .LOAD_FAST_BORROW, arg := 2 }, { op := .BINARY_OP, arg := 6 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_GLOBAL, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .RETURN_VALUE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .PUSH_NULL, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 4 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_CONST, arg := 1 }, { op := .LOAD_FAST_BORROW, arg := 1 }, { op := .BUILD_LIST, arg := 3 }, { op := .LOAD_GLOBAL, arg := 11 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 3 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LIST_EXTEND, arg := 1 }, { op := .CALL_INTRINSIC_1, arg := 6 }, { op := .PUSH_NULL, arg := 0 }, { op := .CALL_FUNCTION_EX, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST, arg := 4 }, { op := .LOAD_GLOBAL, arg := 13 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 4 }, { op := .CALL, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 15 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_AND_CLEAR, arg := 5 }, { op := .LOAD_FAST_AND_CLEAR, arg := 6 }, { op := .SWAP, arg := 3 }, { op := .BUILD_MAP, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .GET_ITER, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .FOR_ITER, arg := 42 }, { op := .CACHE, arg := 0 }, { op := .UNPACK_SEQUENCE, arg := 2 }, { op := .CACHE, arg := 0 }, { op := .STORE_FAST_STORE_FAST, arg := 86 }, { op := .LOAD_FAST_BORROW, arg := 5 }, { op := .LOAD_GLOBAL, arg := 7 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 0 }, { op := .LOAD_ATTR, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_ATTR, arg := 9 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .LOAD_FAST_BORROW, arg := 6 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CALL, arg := 1 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .CACHE, arg := 0 }, { op := .MAP_ADD, arg := 3 }, { op := .JUMP_BACKWARD, arg := 44 }, { op := .CACHE, arg := 0 }, { op := .END_FOR, arg := 0 }, { op := .POP_ITER, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .STORE_FAST, arg := 6 }, { op := .STORE_FAST, arg := 5 }, { op := .RETURN_VALUE, arg := 0 }, { op := .SWAP, arg := 2 }, { op := .POP_TOP, arg := 0 }, { op := .SWAP, arg := 3 }, { op := .STORE_FAST, arg := 6 }, { op := .STORE_FAST, arg := 5 }, { op := .RERAISE, arg := 0 }]
-}
-
-def w16s_Lib_tkinter_ttk_py_Style_map_spec : Prop :=
-  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (arg2 arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w16s_Lib_tkinter_ttk_py_Style_map_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    f.fast[2]? = some arg2 →
-    (arg2 = .none) →
-    (∀ ctx, om.getAttr ctx (arg0) "tk" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 5) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 90 } (ev1) (rt2))) ∧
-  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt2 : Rt) (arg2 arg0 ev1 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w16s_Lib_tkinter_ttk_py_Style_map_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    f.fast[2]? = some arg2 →
-    (arg2 ≠ .none) →
-    (∀ ctx, om.getAttr ctx (arg0) "tk" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .error (.exc ev1) rt2) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 6) f none rt = .error (.exc (ev1)) (excFinalRt P { f with instrPtr := 7 } (ev1) (rt2))) ∧
-  (∀ (P : Program) (om : ObjModel) (f : Frame) (rt : Rt) (rt1 rt3 rt6 rt9 rt11 rt13 rt14 rt16 rt20 rt22 : Rt) (arg2 arg0 a2 m4 self5 a7 arg1 res8 call10 g12 a15 m17 self18 call19 call21 : Val),
-    P[0]? = some WPDemo.trampolineCode →
-    P[f.code]? = some (w16s_Lib_tkinter_ttk_py_Style_map_code) →
-    f.instrPtr = 0 →
-    f.stack = [] →
-    f.owner = .thread →
-    0 < rt.pyRecursionRemaining →
-    rt.pendingExc = .null →
-    f.fast[0]? = some arg0 →
-    f.fast[1]? = some arg1 →
-    f.fast[2]? = some arg2 →
-    (arg2 ≠ .none) →
-    (∀ ctx, om.getAttr ctx (arg0) "tk" ({ rt with pyRecursionRemaining := rt.pyRecursionRemaining - 1 }) = .ok a2 rt1) →
-    (∀ ctx, om.getMethod ctx (a2) "call" (rt1) = .ok (m4, self5) rt3) →
-    (∀ ctx, om.getAttr ctx (arg0) "_name" (rt3) = .ok a7 rt6) →
-    (∀ ctx, om.binaryOp ctx 6 (.str "-%s") (arg2) (rt6) = .ok res8 rt9) →
-    (methodParts (m4) (rt9) = .ok none (rt9)) →
-    (isFunction (m4) (rt9) = .ok false (rt9)) →
-    (∀ ctx, om.call ctx (m4) (withSelf (self5) [a7, .str "map", arg1, res8]) [] (rt9) = .ok call10 rt11) →
-    (rt11.pendingExc = .null) →
-    (4 < f.fast.size) →
-    (∀ e (r : Regs), r.frame.globals = f.globals → r.frame.builtins = f.builtins → r.rt = rt11 → loadGlobal e "_list_from_statespec" r = .ok g12 { r with rt := rt13 }) →
-    (∀ ctx, om.getAttr ctx (arg0) "tk" (rt13) = .ok a15 rt14) →
-    (∀ ctx, om.getMethod ctx (a15) "splitlist" (rt14) = .ok (m17, self18) rt16) →
-    (methodParts (m17) (rt16) = .ok none (rt16)) →
-    (isFunction (m17) (rt16) = .ok false (rt16)) →
-    (∀ ctx, om.call ctx (m17) (withSelf (self18) [call10]) [] (rt16) = .ok call19 rt20) →
-    (rt20.pendingExc = .null) →
-    (methodParts (g12) (rt20) = .ok none (rt20)) →
-    (isFunction (g12) (rt20) = .ok false (rt20)) →
-    (∀ ctx, om.call ctx (g12) (withSelf (.null) [call19]) [] (rt20) = .ok call21 rt22) →
-    (rt22.pendingExc = .null) →
-    ∀ fuel : Nat, evalFrame P om (fuel + 25) f none rt = .ok (call21) { rt22 with pyRecursionRemaining := (rt22).pyRecursionRemaining + 1 })
-
-theorem w16s_Lib_tkinter_ttk_py_Style_map_wp : w16s_Lib_tkinter_ttk_py_Style_map_spec := by
-  unfold w16s_Lib_tkinter_ttk_py_Style_map_spec
-  exact ⟨by intros; bytecode_wp,
-   by intros; bytecode_wp,
-   by intros; bytecode_wp⟩
-
 
 def w16s_Lib_tkinter_ttk_py_Style_lookup_code : Code :=
 {
@@ -1114,7 +1015,6 @@ theorem w16s_Lib_tkinter_ttk_py_Style_lookup_wp : w16s_Lib_tkinter_ttk_py_Style_
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16s_Lib_tkinter_ttk_py_Style_layout_code : Code :=
 {
@@ -1245,7 +1145,6 @@ theorem w16s_Lib_tkinter_ttk_py_Style_layout_wp : w16s_Lib_tkinter_ttk_py_Style_
    by intros; bytecode_wp,
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16s_Lib_tkinter_ttk_py_Style_theme_create_code : Code :=
 {
@@ -1388,7 +1287,6 @@ theorem w16s_Lib_tkinter_ttk_py_Style_theme_create_wp : w16s_Lib_tkinter_ttk_py_
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16s_Lib_tkinter_ttk_py_Style_theme_settings_code : Code :=
 {
   name := "theme_settings"
@@ -1449,7 +1347,6 @@ theorem w16s_Lib_tkinter_ttk_py_Style_theme_settings_wp : w16s_Lib_tkinter_ttk_p
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16s_Lib_tkinter_ttk_py_Style_theme_names_code : Code :=
 {
   name := "theme_names"
@@ -1508,7 +1405,6 @@ theorem w16s_Lib_tkinter_ttk_py_Style_theme_names_wp : w16s_Lib_tkinter_ttk_py_S
   unfold w16s_Lib_tkinter_ttk_py_Style_theme_names_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16s_Lib_tkinter_ttk_py_Style_theme_use_code : Code :=
 {
@@ -1599,7 +1495,6 @@ theorem w16s_Lib_tkinter_ttk_py_Style_theme_use_wp : w16s_Lib_tkinter_ttk_py_Sty
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16s_Lib_tkinter_ttk_py_Widget_identify_code : Code :=
 {
   name := "identify"
@@ -1654,7 +1549,6 @@ theorem w16s_Lib_tkinter_ttk_py_Widget_identify_wp : w16s_Lib_tkinter_ttk_py_Wid
   unfold w16s_Lib_tkinter_ttk_py_Widget_identify_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16s_Lib_tkinter_ttk_py_Widget_state_code : Code :=
 {
@@ -1774,7 +1668,6 @@ theorem w16s_Lib_tkinter_ttk_py_Widget_state_wp : w16s_Lib_tkinter_ttk_py_Widget
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16s_Lib_tkinter_ttk_py_Button___init___code : Code :=
 {
   name := "__init__"
@@ -1827,7 +1720,6 @@ theorem w16s_Lib_tkinter_ttk_py_Button___init___wp : w16s_Lib_tkinter_ttk_py_But
   unfold w16s_Lib_tkinter_ttk_py_Button___init___spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16s_Lib_tkinter_ttk_py_Button_invoke_code : Code :=
 {
@@ -1882,7 +1774,6 @@ theorem w16s_Lib_tkinter_ttk_py_Button_invoke_wp : w16s_Lib_tkinter_ttk_py_Butto
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16s_Lib_tkinter_ttk_py_Checkbutton___init___code : Code :=
 {
   name := "__init__"
@@ -1936,7 +1827,6 @@ theorem w16s_Lib_tkinter_ttk_py_Checkbutton___init___wp : w16s_Lib_tkinter_ttk_p
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16s_Lib_tkinter_ttk_py_Checkbutton_invoke_code : Code :=
 {
   name := "invoke"
@@ -1989,7 +1879,6 @@ theorem w16s_Lib_tkinter_ttk_py_Checkbutton_invoke_wp : w16s_Lib_tkinter_ttk_py_
   unfold w16s_Lib_tkinter_ttk_py_Checkbutton_invoke_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def w16s_Lib_tkinter_ttk_py_Entry___init___code : Code :=
 {
@@ -2067,7 +1956,6 @@ theorem w16s_Lib_tkinter_ttk_py_Entry___init___wp : w16s_Lib_tkinter_ttk_py_Entr
    by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16s_Lib_tkinter_ttk_py_Entry_bbox_code : Code :=
 {
   name := "bbox"
@@ -2127,7 +2015,6 @@ theorem w16s_Lib_tkinter_ttk_py_Entry_bbox_wp : w16s_Lib_tkinter_ttk_py_Entry_bb
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
 
-
 def w16s_Lib_tkinter_ttk_py_Entry_identify_code : Code :=
 {
   name := "identify"
@@ -2182,7 +2069,6 @@ theorem w16s_Lib_tkinter_ttk_py_Entry_identify_wp : w16s_Lib_tkinter_ttk_py_Entr
   unfold w16s_Lib_tkinter_ttk_py_Entry_identify_spec
   exact ⟨by intros; bytecode_wp,
    by intros; bytecode_wp⟩
-
 
 def entries : List Entry := [
   { id := "bytecode-wp-w16s-Lib-tkinter-font-py-names"
@@ -2297,14 +2183,6 @@ def entries : List Entry := [
     status := .proven
     prop := ``w16s_Lib_tkinter_ttk_py_setup_master_spec
     thm := some ``w16s_Lib_tkinter_ttk_py_setup_master_wp },
-  { id := "bytecode-wp-w16s-Lib-tkinter-ttk-py-Style-map"
-    pyFile := "Lib/tkinter/ttk.py"
-    pyFns := ["Style.map"]
-    statement := "Certified bytecode WP with E37 blind external spec (6/6 non-trivial mutants killed, 3 paths, sha256=def91dfca5663800)."
-    source := "Lib/tkinter/ttk.py:Style.map"
-    status := .proven
-    prop := ``w16s_Lib_tkinter_ttk_py_Style_map_spec
-    thm := some ``w16s_Lib_tkinter_ttk_py_Style_map_wp },
   { id := "bytecode-wp-w16s-Lib-tkinter-ttk-py-Style-lookup"
     pyFile := "Lib/tkinter/ttk.py"
     pyFns := ["Style.lookup"]

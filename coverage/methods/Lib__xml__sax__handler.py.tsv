@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
-Lib/xml/sax/handler.py	30	32	ErrorHandler.error	error(self, exception)	todo		
-Lib/xml/sax/handler.py	34	36	ErrorHandler.fatalError	fatalError(self, exception)	todo		
+Lib/xml/sax/handler.py	30	32	ErrorHandler.error	error(self, exception)	modelled	bytecode-wp-w14n-Lib-xml-sax-handler-py-ErrorHandler-error	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/handler.py	34	36	ErrorHandler.fatalError	fatalError(self, exception)	modelled	bytecode-wp-w14n-Lib-xml-sax-handler-py-ErrorHandler-fatalError	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/handler.py	38	40	ErrorHandler.warning	warning(self, exception)	todo		
 Lib/xml/sax/handler.py	52	53	ContentHandler.__init__	__init__(self)	todo		
 Lib/xml/sax/handler.py	55	76	ContentHandler.setDocumentLocator	setDocumentLocator(self, locator)	todo		
@@ -24,4 +24,4 @@ Lib/xml/sax/handler.py	362	373	LexicalHandler.startDTD	startDTD(self, name, publ
 Lib/xml/sax/handler.py	375	376	LexicalHandler.endDTD	endDTD(self)	todo		
 Lib/xml/sax/handler.py	378	382	LexicalHandler.startCDATA	startCDATA(self)	todo		
 Lib/xml/sax/handler.py	384	385	LexicalHandler.endCDATA	endCDATA(self)	todo		
-Lib/xml/sax/handler.py	388	394	__getattr__	__getattr__(name)	todo		changed-in-3.15: new function
+Lib/xml/sax/handler.py	388	394	__getattr__	__getattr__(name)	modelled	bytecode-wp-w14n-Lib-xml-sax-handler-py---getattr--	bytecode-wp (CPython 3.15.2, E37 external spec)

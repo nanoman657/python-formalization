@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
-Lib/getopt.py	39	42	GetoptError.__init__	__init__(self, msg, opt='')	todo		
+Lib/getopt.py	39	42	GetoptError.__init__	__init__(self, msg, opt='')	modelled	bytecode-wp-w17b-Lib-getopt-py-GetoptError---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/getopt.py	44	45	GetoptError.__str__	__str__(self)	modelled	bcwp-getopt-error-str	
-Lib/getopt.py	49	92	getopt	getopt(args, shortopts, longopts=[])	todo		
+Lib/getopt.py	49	92	getopt	getopt(args, shortopts, longopts=[])	modelled	bytecode-wp-w17b-Lib-getopt-py-getopt	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/getopt.py	94	153	gnu_getopt	gnu_getopt(args, shortopts, longopts=[])	todo		
 Lib/getopt.py	155	172	do_longs	do_longs(opts, opt, longopts, args)	todo		
 Lib/getopt.py	177	202	long_has_args	long_has_args(opt, longopts)	todo		
