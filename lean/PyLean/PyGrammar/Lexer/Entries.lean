@@ -2,6 +2,7 @@ import PyLean.Registry
 import PyLean.PyGrammar.RowNames
 import PyLean.PyGrammar.Lexer.Props
 import PyLean.PyGrammar.Lexer.Stacks
+import PyLean.PyGrammar.Lexer.OpenProofs
 
 /-! Registry entries for the `Lexer` part of `PyGrammar`. -/
 

@@ -1910,10 +1910,10 @@ bytesobj-memoryview-cmp-non-native	proven	Objects/memoryobject.c	memory_richcomp
 bytesobj-memoryview-equiv-rules	proven	Objects/memoryobject.c	equiv_format,equiv_shape,equiv_structure
 bytesobj-memoryview-copy-single-refuses	proven	Objects/memoryobject.c	copy_single
 bytesobj-memoryview-adjust-fmt	proven	Objects/memoryobject.c	adjust_fmt
-bytesobj-memoryview-float32-round-trip	open	Objects/memoryobject.c	pack_single,unpack_single
-bytesobj-memoryview-float16-round-trip	open	Objects/memoryobject.c	pack_single,unpack_single
+bytesobj-memoryview-float32-round-trip	proven	Objects/memoryobject.c	pack_single,unpack_single
+bytesobj-memoryview-float16-round-trip	proven	Objects/memoryobject.c	pack_single,unpack_single
 bytesobj-memoryview-tobytes-contig-nd	proven	Objects/memoryobject.c	PyBuffer_ToContiguous
-bytesobj-memoryview-tobytes-fortran	open	Objects/memoryobject.c	buffer_to_contiguous,init_fortran_strides_from_shape
+bytesobj-memoryview-tobytes-fortran	proven	Objects/memoryobject.c	buffer_to_contiguous,init_fortran_strides_from_shape
 unicodeobj-escape-warns	proven	Objects/unicodeobject.c	_PyUnicode_DecodeUnicodeEscapeInternal2,_PyUnicode_DecodeUnicodeEscapeStateful,PyUnicode_DecodeUnicodeEscape
 unicodeobj-escape-clean	proven	Objects/unicodeobject.c	_PyUnicode_DecodeUnicodeEscapeStateful,PyUnicode_AsUnicodeEscapeString
 unicodeobj-escape-fails-at	proven	Objects/unicodeobject.c	_PyUnicode_DecodeUnicodeEscapeInternal2
@@ -2908,8 +2908,8 @@ pygrammar-peg-missing-comma	proven	Parser/action_helpers.c	_PyPegen_raise_error_
 pygrammar-peg-warn-lazy	proven	Parser/action_helpers.c	_warn_relative_import_of_lazy
 pygrammar-peg-checked-from-import	proven	Parser/action_helpers.c	_PyPegen_checked_from_import
 pygrammar-peg-register-stmts	proven	Parser/action_helpers.c	_PyPegen_register_stmts
-pygrammar-peg-identifier-not-constant	open	Parser/pegen.c	
-pygrammar-peg-decimal-value	open	Parser/pegen.c	
+pygrammar-peg-identifier-not-constant	proven	Parser/pegen.c	
+pygrammar-peg-decimal-value	proven	Parser/pegen.c	
 pygrammar-peg-terminates	open	Parser/pegen.c	
 pygrammar-peg-parser-output-validates	open	Python/ast.c	
 pygrammar-peg-check-fstring-conversion	proven	Parser/action_helpers.c	result_token_with_metadata,_PyPegen_check_fstring_conversion
@@ -3785,7 +3785,7 @@ coll-counter-inplace-operands	proven	Lib/collections/__init__.py	Counter.__iadd_
 coll-counter-update-mapping-kw	proven	Lib/collections/__init__.py	Counter.update,Counter.subtract,Counter.__init__
 coll-counter-inplace-arith	proven	Lib/collections/__init__.py	Counter.__iadd__,Counter.__isub__,Counter.__ior__,Counter.__iand__
 coll-counter-total-sum	proven	Lib/collections/__init__.py	Counter.total
-coll-counter-total	open	Lib/collections/__init__.py	
+coll-counter-total	proven	Lib/collections/__init__.py	
 coll-counter-fromkeys	proven	Lib/collections/__init__.py	
 coll-odict-setitem	proven	Lib/collections/__init__.py	OrderedDict.__setitem__
 coll-odict-del-pop	proven	Lib/collections/__init__.py	OrderedDict.__delitem__,OrderedDict.pop
@@ -4455,7 +4455,7 @@ calstat-statistics-harmonic-exact	proven	statistics.py	harmonic_mean
 calstat-statistics-harmonic-early-out	proven	statistics.py	harmonic_mean
 calstat-statistics-integer-sqrt-rto	proven	statistics.py	_integer_sqrt_of_frac_rto
 calstat-statistics-float-sqrt-basic	proven	statistics.py	_float_sqrt_of_frac
-calstat-statistics-float-sqrt-rounded	open	statistics.py	_float_sqrt_of_frac
+calstat-statistics-float-sqrt-rounded	proven	statistics.py	_float_sqrt_of_frac
 calstat-statistics-decimal-sqrt-sign	proven	statistics.py	_decimal_sqrt_of_frac
 calstat-statistics-sqrtprod	proven	statistics.py	_sqrtprod
 calstat-statistics-rank	proven	statistics.py	_rank

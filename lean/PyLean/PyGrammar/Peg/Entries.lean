@@ -8,6 +8,7 @@ import PyLean.PyGrammar.Peg.ErrorArms
 import PyLean.PyGrammar.Peg.HelperProps
 import PyLean.PyGrammar.Peg.RuleFacts
 import PyLean.PyGrammar.Peg.Rules.Entries
+import PyLean.PyGrammar.Peg.OpenProofs
 
 /-! Registry entries for the `Peg` part of `PyGrammar`. -/
 
@@ -537,16 +538,18 @@ def entries : List Entry := [
     pyFns := []
     statement := "No identifier from _PyPegen_new_identifier is None, True or False, after NFKC."
     source := "invariant"
-    status := .open
+    status := .proven
     prop := ``IdentifierNeverConstant
+    thm := some ``identifierNeverConstant_proven
     notes := "Stated; needs List.find? reasoning over the forbidden table." },
   { id := "pygrammar-peg-decimal-value"
     pyFile := "Parser/pegen.c"
     pyFns := []
     statement := "A decimal literal of up to 19 digits, not starting with 0, reads as its value."
     source := "invariant"
-    status := .open
+    status := .proven
     prop := ``DecimalValue
+    thm := some ``decimalValue_proven
     notes := "Stated. roundToBits, the exact float conversion, has no correctness proof either." },
   { id := "pygrammar-peg-terminates"
     pyFile := "Parser/pegen.c"

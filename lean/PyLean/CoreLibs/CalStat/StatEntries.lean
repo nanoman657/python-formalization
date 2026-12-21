@@ -2,6 +2,7 @@ import PyLean.Registry
 import PyLean.CoreLibs.CalStat.StatSqrt
 import PyLean.CoreLibs.CalStat.StatExact
 import PyLean.CoreLibs.CalStat.StatFix
+import PyLean.CoreLibs.CalStat.OpenProofs
 
 /-! Registry entries for `Lib/statistics.py`. -/
 
@@ -74,10 +75,9 @@ def statisticsEntries : List Entry := [
   st "float-sqrt-basic" ["_float_sqrt_of_frac"]
     "_float_sqrt_of_frac(0, m) is 0.0 and _float_sqrt_of_frac(k*k, 1) is float(k) for 0 < k < 2**53."
     "docstring (narrowing of float-sqrt-rounded)" ``FloatSqrtBasic ``floatSqrtBasic_proven,
-  op "float-sqrt-rounded" ["_float_sqrt_of_frac"]
+  st "float-sqrt-rounded" ["_float_sqrt_of_frac"]
     "_float_sqrt_of_frac(n, m) is the correctly rounded square root of n/m."
-    "docstring"
-    "Stated in rationals. Needs the double-rounding argument for round-to-odd: a 109-bit odd result rounds to 53 bits as the exact root does. Not attempted." ``FloatSqrtCorrectlyRounded,
+    "docstring" ``FloatSqrtCorrectlyRounded ``floatSqrtCorrectlyRounded_proven,
   st "decimal-sqrt-sign" ["_decimal_sqrt_of_frac"]
     "_decimal_sqrt_of_frac(0, m) is 0, and (-n, -m) gives the same as (n, m)."
     "statistics.py:1736-1739" ``DecimalSqrtSign ``decimalSqrtSign_proven,

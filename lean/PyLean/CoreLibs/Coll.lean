@@ -12,6 +12,7 @@ import PyLean.CoreLibs.Coll.UserDictProps
 import PyLean.CoreLibs.Coll.UserListProps
 import PyLean.CoreLibs.Coll.UserStringProps
 import PyLean.CoreLibs.Coll.NamedtupleProps
+import PyLean.CoreLibs.Coll.CounterOpenProofs
 
 /-! Registry for the `Coll` area of CoreLibs: Lib/collections/__init__.py (everything except OrderedDict), CPython 3.15.2. -/
 
@@ -113,7 +114,7 @@ def counterEntries : List Entry := [
   { id := "coll-counter-total", pyFile := file, pyFns := []
     statement := "total() is sum(self.values()) for every count type."
     source := "docstring 'Sum of the counts', Lib/collections/__init__.py:625"
-    status := .open, prop := ``TotalTracksUpdate
+    status := .proven, prop := ``TotalTracksUpdate, thm := some ``totalTracksUpdate_proven
     notes := "Open: needs a model of builtin sum (Python/bltinmodule.c builtin_sum_impl, with its int and compensated float fast paths); the Int fold it had was withdrawn." },
   { id := "coll-counter-fromkeys", pyFile := file, pyFns := []
     statement := "Counter.fromkeys raises NotImplementedError for every input."

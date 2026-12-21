@@ -8,6 +8,7 @@ import PyLean.BytesObj.Mem.Contig
 import PyLean.BytesObj.Mem.Refuse
 import PyLean.BytesObj.Mem.Complex
 import PyLean.BytesObj.Mem.Spec
+import PyLean.BytesObj.Mem.OpenProofs
 
 /-! Registry entries for memoryview (Objects/memoryobject.c). -/
 
@@ -678,14 +679,14 @@ def entries : List Entry := [
   { id := "bytesobj-memoryview-float32-round-trip", pyFile := memFile
     pyFns := ["pack_single", "unpack_single"]
     statement := "Storing a double read from a float item stores the same float: narrow32 (widen32 x) = x for every non-NaN 32-bit pattern."
-    source := "invariant; IEEE 754", status := .open
-    prop := ``Float32RoundTrip
+    source := "invariant; IEEE 754", status := .proven
+    prop := ``Float32RoundTrip, thm := some ``float32RoundTrip_proven
     notes := "narrow32 and widen32 agree with hardware on the difftest. A proof needs reasoning about log2 and the rounding of exact values; no Mathlib here." },
   { id := "bytesobj-memoryview-float16-round-trip", pyFile := memFile
     pyFns := ["pack_single", "unpack_single"]
     statement := "pack2 (unpack2 x) = .ok x for every non-NaN 16-bit pattern."
-    source := "invariant; IEEE 754", status := .open
-    prop := ``Float16RoundTrip
+    source := "invariant; IEEE 754", status := .proven
+    prop := ``Float16RoundTrip, thm := some ``float16RoundTrip_proven
     notes := "Same as the 32-bit case. 65536 patterns, but `decide` cannot run through the log2 and pow here within limits." },
   { id := "bytesobj-memoryview-tobytes-contig-nd", pyFile := memFile
     pyFns := ["PyBuffer_ToContiguous"]
@@ -695,8 +696,8 @@ def entries : List Entry := [
   { id := "bytesobj-memoryview-tobytes-fortran", pyFile := memFile
     pyFns := ["buffer_to_contiguous", "init_fortran_strides_from_shape"]
     statement := "tobytes('F') of a 2-D view lists the items column by column."
-    source := "Doc/library/stdtypes.rst memoryview.tobytes", status := .open
-    prop := ``TobytesFortran2D
+    source := "Doc/library/stdtypes.rst memoryview.tobytes", status := .proven
+    prop := ``TobytesFortran2D, thm := some ``tobytesFortran2D_proven
     notes := "copy_rec into Fortran strides interleaves the writes, so the concatenation argument of TobytesC does not apply; agreement with CPython is on the difftest." }
 ]
 
