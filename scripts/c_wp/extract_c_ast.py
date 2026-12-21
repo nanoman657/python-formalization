@@ -78,7 +78,7 @@ def load_tsv_rows(rel_file: str, status_filter: Optional[str] = "todo") -> List[
         ]
 
 
-def build_clang_cmd(src_path: pathlib.Path, orig_path: pathlib.Path, cpy: pathlib.Path) -> List[str]:
+def build_clang_cmd(src_path: pathlib.Path, orig_path: pathlib.Path, cpy: pathlib.Path, extra_defines: Optional[List[str]] = None) -> List[str]:
     rel = str(orig_path.relative_to(cpy)) if str(orig_path).startswith(str(cpy)) else orig_path.name
     cmd = [
         "clang", "-fsyntax-only", "-Xclang", "-ast-dump=json",
@@ -115,6 +115,8 @@ def build_clang_cmd(src_path: pathlib.Path, orig_path: pathlib.Path, cpy: pathli
     else:
         cmd.append("-DPy_BUILD_CORE")
     cmd.append("-D_GNU_SOURCE")
+    if extra_defines:
+        cmd.extend(extra_defines)
     cmd.append(str(src_path))
     return cmd
 
@@ -150,7 +152,7 @@ def inject_stubs(src_text: str, orig_path: pathlib.Path) -> str:
     )
 
 
-def run_clang_ast(orig_path: pathlib.Path, cpy: pathlib.Path, use_stubs: bool = True) -> Tuple[Optional[Dict[str, Any]], str, str]:
+def run_clang_ast(orig_path: pathlib.Path, cpy: pathlib.Path, use_stubs: bool = True, extra_defines: Optional[List[str]] = None) -> Tuple[Optional[Dict[str, Any]], str, str]:
     """Return (ast_json, mode, error_msg). mode in {'stubbed', 'raw', 'failed'}."""
     src_text = orig_path.read_text(encoding="utf-8", errors="replace")
     if use_stubs:
@@ -160,7 +162,7 @@ def run_clang_ast(orig_path: pathlib.Path, cpy: pathlib.Path, use_stubs: bool = 
                 tf.write(injected)
                 tmp_path = pathlib.Path(tf.name)
             try:
-                cmd = build_clang_cmd(tmp_path, orig_path, cpy)
+                cmd = build_clang_cmd(tmp_path, orig_path, cpy, extra_defines=extra_defines)
                 proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
                 if proc.returncode == 0 and proc.stdout.strip():
                     return json.loads(proc.stdout), "stubbed", ""
@@ -179,7 +181,7 @@ def run_clang_ast(orig_path: pathlib.Path, cpy: pathlib.Path, use_stubs: bool = 
 
     # Fallback: raw clang AST
     try:
-        cmd = build_clang_cmd(orig_path, orig_path, cpy)
+        cmd = build_clang_cmd(orig_path, orig_path, cpy, extra_defines=extra_defines)
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
         if proc.stdout.strip():
             # clang may return non-zero on minor warnings/errors while still emitting valid AST JSON
@@ -248,9 +250,73 @@ def _unwrap_expr(node: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     return node
 
 
-def lower_expr(node: Optional[Dict[str, Any]], depth: int = 0) -> Dict[str, Any]:
+def _eval_enum_init(node: Optional[Dict[str, Any]]) -> Optional[int]:
+    if not node:
+        return None
+    if node.get("kind") == "ConstantExpr" and "value" in node:
+        sv = str(node["value"])
+        if re.fullmatch(r"-?\d+", sv):
+            return int(sv)
+    uw = _unwrap_expr(node)
+    if not uw:
+        return None
+    k = uw.get("kind", "")
+    if k in ("IntegerLiteral", "CharacterLiteral"):
+        try:
+            return int(uw.get("value", 0))
+        except (ValueError, TypeError):
+            return None
+    if k == "UnaryOperator" and uw.get("opcode") == "-":
+        inner = uw.get("inner") or []
+        sub = _eval_enum_init(inner[0]) if inner else None
+        return -sub if sub is not None else None
+    if k == "UnaryOperator" and uw.get("opcode") == "+":
+        inner = uw.get("inner") or []
+        return _eval_enum_init(inner[0]) if inner else None
+    return None
+
+
+def collect_enum_values(ast: Dict[str, Any]) -> Dict[str, int]:
+    """Walk EnumDecl nodes in clang JSON AST to map EnumConstantDecl names to ints."""
+    vals: Dict[str, int] = {}
+
+    def walk(node: Any) -> None:
+        if not isinstance(node, dict):
+            return
+        if node.get("kind") == "EnumDecl":
+            next_val: Optional[int] = 0
+            for ch in node.get("inner") or []:
+                if ch.get("kind") == "EnumConstantDecl":
+                    nm = ch.get("name", "")
+                    ci = ch.get("inner") or []
+                    explicit = _eval_enum_init(ci[0]) if ci else None
+                    if explicit is not None:
+                        cur = explicit
+                    elif next_val is not None:
+                        cur = next_val
+                    else:
+                        cur = None
+                    if cur is not None:
+                        if nm:
+                            vals[nm] = cur
+                        next_val = cur + 1
+                    else:
+                        next_val = None
+            return
+        for ch in node.get("inner") or []:
+            walk(ch)
+
+    walk(ast)
+    return vals
+
+
+def lower_expr(node: Optional[Dict[str, Any]], depth: int = 0, enum_vals: Optional[Dict[str, int]] = None) -> Dict[str, Any]:
     if node is None or depth > 28:
         return {"k": "opaque", "name": "depth_or_null", "args": []}
+    if node.get("kind") == "ConstantExpr" and "value" in node:
+        sv = str(node["value"])
+        if re.fullmatch(r"-?\d+", sv):
+            return {"k": "int", "v": int(sv)}
     node = _unwrap_expr(node)
     if node is None:
         return {"k": "null"}
@@ -277,6 +343,10 @@ def lower_expr(node: Optional[Dict[str, Any]], depth: int = 0) -> Dict[str, Any]
     if kind == "DeclRefExpr":
         rd = node.get("referencedDecl") or {}
         name = rd.get("name") or ""
+        if rd.get("kind") == "EnumConstantDecl":
+            if enum_vals and name in enum_vals:
+                return {"k": "int", "v": enum_vals[name]}
+            return {"k": "opaque", "name": f"enum:{name}", "args": []}
         if name == "NULL":
             return {"k": "null"}
         if name in ("Py_None", "_Py_NoneStruct"):
@@ -288,34 +358,34 @@ def lower_expr(node: Optional[Dict[str, Any]], depth: int = 0) -> Dict[str, Any]
         return {"k": "var", "name": name}
     if kind == "MemberExpr":
         name = node.get("name", "")
-        base = lower_expr(inner[0], depth + 1) if inner else {"k": "opaque", "name": "no_base", "args": []}
+        base = lower_expr(inner[0], depth + 1, enum_vals) if inner else {"k": "opaque", "name": "no_base", "args": []}
         return {"k": "field", "base": base, "field": name}
     if kind == "ArraySubscriptExpr":
         if len(inner) >= 2:
-            return {"k": "index", "base": lower_expr(inner[0], depth + 1), "idx": lower_expr(inner[1], depth + 1)}
+            return {"k": "index", "base": lower_expr(inner[0], depth + 1, enum_vals), "idx": lower_expr(inner[1], depth + 1, enum_vals)}
         return {"k": "opaque", "name": "bad_index", "args": []}
     if kind == "UnaryOperator":
         opc = node.get("opcode", "")
         if opc in UNOP_MAP and inner:
-            return {"k": "unop", "op": UNOP_MAP[opc], "arg": lower_expr(inner[0], depth + 1)}
+            return {"k": "unop", "op": UNOP_MAP[opc], "arg": lower_expr(inner[0], depth + 1, enum_vals)}
         if opc in ("++", "--") and inner:
             op = "add" if opc == "++" else "sub"
-            return {"k": "binop", "op": op, "l": lower_expr(inner[0], depth + 1), "r": {"k": "int", "v": 1}}
-        return {"k": "opaque", "name": f"unop_{opc}", "args": [lower_expr(inner[0], depth + 1)] if inner else []}
+            return {"k": "binop", "op": op, "l": lower_expr(inner[0], depth + 1, enum_vals), "r": {"k": "int", "v": 1}}
+        return {"k": "opaque", "name": f"unop_{opc}", "args": [lower_expr(inner[0], depth + 1, enum_vals)] if inner else []}
     if kind == "BinaryOperator":
         opc = node.get("opcode", "")
         if opc in BINOP_MAP and len(inner) >= 2:
-            return {"k": "binop", "op": BINOP_MAP[opc], "l": lower_expr(inner[0], depth + 1), "r": lower_expr(inner[1], depth + 1)}
+            return {"k": "binop", "op": BINOP_MAP[opc], "l": lower_expr(inner[0], depth + 1, enum_vals), "r": lower_expr(inner[1], depth + 1, enum_vals)}
         if opc == "," and inner:
-            return lower_expr(inner[-1], depth + 1)
+            return lower_expr(inner[-1], depth + 1, enum_vals)
         if opc == "=" and len(inner) >= 2:
-            return lower_expr(inner[1], depth + 1)
-        return {"k": "opaque", "name": f"binop_{opc}", "args": [lower_expr(x, depth + 1) for x in inner[:2]]}
+            return lower_expr(inner[1], depth + 1, enum_vals)
+        return {"k": "opaque", "name": f"binop_{opc}", "args": [lower_expr(x, depth + 1, enum_vals) for x in inner[:2]]}
     if kind == "ConditionalOperator" and len(inner) >= 3:
-        return {"k": "ite", "c": lower_expr(inner[0], depth + 1), "t": lower_expr(inner[1], depth + 1), "e": lower_expr(inner[2], depth + 1)}
+        return {"k": "ite", "c": lower_expr(inner[0], depth + 1, enum_vals), "t": lower_expr(inner[1], depth + 1, enum_vals), "e": lower_expr(inner[2], depth + 1, enum_vals)}
     if kind == "BinaryConditionalOperator" and len(inner) >= 2:
-        c = lower_expr(inner[0], depth + 1)
-        return {"k": "ite", "c": c, "t": c, "e": lower_expr(inner[1], depth + 1)}
+        c = lower_expr(inner[0], depth + 1, enum_vals)
+        return {"k": "ite", "c": c, "t": c, "e": lower_expr(inner[1], depth + 1, enum_vals)}
     if kind == "CallExpr" and inner:
         callee = _unwrap_expr(inner[0])
         cname = ""
@@ -325,7 +395,7 @@ def lower_expr(node: Optional[Dict[str, Any]], depth: int = 0) -> Dict[str, Any]
             cname = callee.get("name", "")
         if not cname:
             cname = "indirect_call"
-        args = [lower_expr(a, depth + 1) for a in inner[1:8]]
+        args = [lower_expr(a, depth + 1, enum_vals) for a in inner[1:8]]
         return {"k": "call", "fn": cname, "args": args}
     if kind == "UnaryExprOrTypeTraitExpr":
         arg_t = node.get("argType", {}).get("qualType", "")
@@ -333,7 +403,7 @@ def lower_expr(node: Optional[Dict[str, Any]], depth: int = 0) -> Dict[str, Any]
     if kind == "CompoundLiteralExpr":
         return {"k": "opaque", "name": "compound_lit", "args": []}
     if kind == "InitListExpr":
-        return {"k": "opaque", "name": "init_list", "args": [lower_expr(a, depth + 1) for a in inner[:4]]}
+        return {"k": "opaque", "name": "init_list", "args": [lower_expr(a, depth + 1, enum_vals) for a in inner[:4]]}
     if kind == "OpaqueValueExpr":
         return {"k": "opaque", "name": "opaque_val", "args": []}
     if kind == "StmtExpr":
@@ -343,7 +413,7 @@ def lower_expr(node: Optional[Dict[str, Any]], depth: int = 0) -> Dict[str, Any]
     return {"k": "opaque", "name": kind or "unknown", "args": []}
 
 
-def _extract_lvalue(node: Optional[Dict[str, Any]]) -> Tuple[str, Dict[str, Any]]:
+def _extract_lvalue(node: Optional[Dict[str, Any]], enum_vals: Optional[Dict[str, int]] = None) -> Tuple[str, Dict[str, Any]]:
     node = _unwrap_expr(node)
     if not node:
         return "none", {}
@@ -352,9 +422,9 @@ def _extract_lvalue(node: Optional[Dict[str, Any]]) -> Tuple[str, Dict[str, Any]
     if kind == "DeclRefExpr":
         return "var", {"name": (node.get("referencedDecl") or {}).get("name", "_")}
     if kind == "MemberExpr" and inner:
-        return "field", {"base": lower_expr(inner[0]), "field": node.get("name", "_")}
+        return "field", {"base": lower_expr(inner[0], enum_vals=enum_vals), "field": node.get("name", "_")}
     if kind == "ArraySubscriptExpr" and len(inner) >= 2:
-        return "index", {"base": lower_expr(inner[0]), "idx": lower_expr(inner[1])}
+        return "index", {"base": lower_expr(inner[0], enum_vals=enum_vals), "idx": lower_expr(inner[1], enum_vals=enum_vals)}
     return "other", {}
 
 
@@ -368,7 +438,7 @@ def _seq_stmts(stmts: List[Dict[str, Any]]) -> Dict[str, Any]:
     return acc
 
 
-def lower_stmt(node: Optional[Dict[str, Any]], depth: int = 0) -> Dict[str, Any]:
+def lower_stmt(node: Optional[Dict[str, Any]], depth: int = 0, enum_vals: Optional[Dict[str, int]] = None) -> Dict[str, Any]:
     if node is None or depth > 24:
         return {"k": "nop"}
     kind = node.get("kind", "")
@@ -377,7 +447,7 @@ def lower_stmt(node: Optional[Dict[str, Any]], depth: int = 0) -> Dict[str, Any]
     if kind in ("NullStmt", "EmptyDecl", "StaticAssertDecl"):
         return {"k": "nop"}
     if kind == "CompoundStmt":
-        return _seq_stmts([lower_stmt(c, depth + 1) for c in inner])
+        return _seq_stmts([lower_stmt(c, depth + 1, enum_vals) for c in inner])
     if kind == "DeclStmt":
         out = []
         for d in inner:
@@ -387,15 +457,15 @@ def lower_stmt(node: Optional[Dict[str, Any]], depth: int = 0) -> Dict[str, Any]
                 if d_inner:
                     rhs = _unwrap_expr(d_inner[-1])
                     if rhs and rhs.get("kind") == "CallExpr":
-                        ce = lower_expr(rhs, depth + 1)
+                        ce = lower_expr(rhs, depth + 1, enum_vals)
                         out.append({"k": "callAssign", "lhs": vname, "fn": ce["fn"], "args": ce["args"]})
                     else:
-                        out.append({"k": "assignLocal", "name": vname, "val": lower_expr(d_inner[-1], depth + 1)})
+                        out.append({"k": "assignLocal", "name": vname, "val": lower_expr(d_inner[-1], depth + 1, enum_vals)})
         return _seq_stmts(out)
     if kind == "ReturnStmt":
         if not inner:
             return {"k": "ret", "val": {"k": "void"}}
-        return {"k": "ret", "val": lower_expr(inner[0], depth + 1)}
+        return {"k": "ret", "val": lower_expr(inner[0], depth + 1, enum_vals)}
     if kind == "IfStmt":
         # Clang IfStmt inner: [cond, then, else?] (ignoring hasInit/hasVar by taking non-DeclStmt or last 2-3)
         cond_node = inner[0] if len(inner) >= 1 else None
@@ -406,29 +476,29 @@ def lower_stmt(node: Optional[Dict[str, Any]], depth: int = 0) -> Dict[str, Any]
             else_node = inner[3] if len(inner) >= 4 else None
         return {
             "k": "if",
-            "cond": lower_expr(cond_node, depth + 1),
-            "then": lower_stmt(then_node, depth + 1),
-            "else": lower_stmt(else_node, depth + 1) if else_node else {"k": "nop"},
+            "cond": lower_expr(cond_node, depth + 1, enum_vals),
+            "then": lower_stmt(then_node, depth + 1, enum_vals),
+            "else": lower_stmt(else_node, depth + 1, enum_vals) if else_node else {"k": "nop"},
         }
     if kind == "WhileStmt" and len(inner) >= 2:
         return {
             "k": "while",
-            "cond": lower_expr(inner[0], depth + 1),
-            "body": lower_stmt(inner[1], depth + 1),
+            "cond": lower_expr(inner[0], depth + 1, enum_vals),
+            "body": lower_stmt(inner[1], depth + 1, enum_vals),
         }
     if kind == "DoStmt" and len(inner) >= 2:
-        body = lower_stmt(inner[0], depth + 1)
-        cond = lower_expr(inner[1], depth + 1)
+        body = lower_stmt(inner[0], depth + 1, enum_vals)
+        cond = lower_expr(inner[1], depth + 1, enum_vals)
         return {"k": "seq", "a": body, "b": {"k": "while", "cond": cond, "body": body}}
     if kind == "ForStmt":
         # Clang ForStmt inner typically: [init, null, cond, inc, body] (len 5)
-        init_s = lower_stmt(inner[0], depth + 1) if len(inner) >= 1 else {"k": "nop"}
-        cond_e = lower_expr(inner[2], depth + 1) if len(inner) >= 3 and inner[2] else {"k": "bool", "v": True}
-        inc_s = lower_stmt(inner[3], depth + 1) if len(inner) >= 4 else {"k": "nop"}
-        body_s = lower_stmt(inner[4], depth + 1) if len(inner) >= 5 else (lower_stmt(inner[-1], depth + 1) if inner else {"k": "nop"})
+        init_s = lower_stmt(inner[0], depth + 1, enum_vals) if len(inner) >= 1 else {"k": "nop"}
+        cond_e = lower_expr(inner[2], depth + 1, enum_vals) if len(inner) >= 3 and inner[2] else {"k": "bool", "v": True}
+        inc_s = lower_stmt(inner[3], depth + 1, enum_vals) if len(inner) >= 4 else {"k": "nop"}
+        body_s = lower_stmt(inner[4], depth + 1, enum_vals) if len(inner) >= 5 else (lower_stmt(inner[-1], depth + 1, enum_vals) if inner else {"k": "nop"})
         return {"k": "seq", "a": init_s, "b": {"k": "while", "cond": cond_e, "body": _seq_stmts([body_s, inc_s])}}
     if kind == "SwitchStmt" and len(inner) >= 2:
-        cond = lower_expr(inner[0], depth + 1)
+        cond = lower_expr(inner[0], depth + 1, enum_vals)
         body_node = inner[1]
         cases = []
         default_s = {"k": "nop"}
@@ -451,31 +521,31 @@ def lower_stmt(node: Optional[Dict[str, Any]], depth: int = 0) -> Dict[str, Any]
                 if ch.get("kind") == "CaseStmt":
                     flush()
                     ci = ch.get("inner") or []
-                    ce = lower_expr(ci[0], depth + 1) if ci else {}
+                    ce = lower_expr(ci[0], depth + 1, enum_vals) if ci else {}
                     if ce.get("k") == "int":
                         cur_val = ce["v"]
                     if len(ci) >= 2:
-                        cur_stmts.append(lower_stmt(ci[-1], depth + 1))
+                        cur_stmts.append(lower_stmt(ci[-1], depth + 1, enum_vals))
                 elif ch.get("kind") == "DefaultStmt":
                     flush()
                     cur_is_def = True
                     di = ch.get("inner") or []
                     if di:
-                        cur_stmts.append(lower_stmt(di[-1], depth + 1))
+                        cur_stmts.append(lower_stmt(di[-1], depth + 1, enum_vals))
                 elif ch.get("kind") == "BreakStmt":
                     continue
                 else:
-                    cur_stmts.append(lower_stmt(ch, depth + 1))
+                    cur_stmts.append(lower_stmt(ch, depth + 1, enum_vals))
             flush()
         return {"k": "switch", "cond": cond, "cases": cases, "default": default_s}
     if kind == "LabelStmt" and inner:
-        return lower_stmt(inner[-1], depth + 1)
+        return lower_stmt(inner[-1], depth + 1, enum_vals)
     if kind in ("BreakStmt", "ContinueStmt"):
         return {"k": "nop"}
     if kind == "GotoStmt":
         return {"k": "nop"}
     if kind == "AttributedStmt" and inner:
-        return lower_stmt(inner[-1], depth + 1)
+        return lower_stmt(inner[-1], depth + 1, enum_vals)
 
     # Expression statements (assignments, compound assignments, ++/--, calls)
     unw = _unwrap_expr(node)
@@ -486,25 +556,25 @@ def lower_stmt(node: Optional[Dict[str, Any]], depth: int = 0) -> Dict[str, Any]
     if ek == "BinaryOperator" and len(ei) >= 2:
         opc = unw.get("opcode", "")
         if opc == "=":
-            lkind, linfo = _extract_lvalue(ei[0])
+            lkind, linfo = _extract_lvalue(ei[0], enum_vals=enum_vals)
             rhs_unw = _unwrap_expr(ei[1])
             if lkind == "var" and rhs_unw and rhs_unw.get("kind") == "CallExpr":
-                ce = lower_expr(rhs_unw, depth + 1)
+                ce = lower_expr(rhs_unw, depth + 1, enum_vals)
                 return {"k": "callAssign", "lhs": linfo["name"], "fn": ce["fn"], "args": ce["args"]}
-            rhs = lower_expr(ei[1], depth + 1)
+            rhs = lower_expr(ei[1], depth + 1, enum_vals)
             if lkind == "var":
                 return {"k": "assignLocal", "name": linfo["name"], "val": rhs}
             if lkind == "field":
                 return {"k": "assignField", "base": linfo["base"], "field": linfo["field"], "val": rhs}
             if lkind == "index":
                 return {"k": "assignIndex", "base": linfo["base"], "idx": linfo["idx"], "val": rhs}
-        return {"k": "exprStmt", "expr": lower_expr(unw, depth + 1)}
+        return {"k": "exprStmt", "expr": lower_expr(unw, depth + 1, enum_vals)}
     if ek == "CompoundAssignOperator" and len(ei) >= 2:
         opc = unw.get("opcode", "")
         bop = COMPOUND_MAP.get(opc)
-        lkind, linfo = _extract_lvalue(ei[0])
+        lkind, linfo = _extract_lvalue(ei[0], enum_vals=enum_vals)
         if bop:
-            new_val = {"k": "binop", "op": bop, "l": lower_expr(ei[0], depth + 1), "r": lower_expr(ei[1], depth + 1)}
+            new_val = {"k": "binop", "op": bop, "l": lower_expr(ei[0], depth + 1, enum_vals), "r": lower_expr(ei[1], depth + 1, enum_vals)}
             if lkind == "var":
                 return {"k": "assignLocal", "name": linfo["name"], "val": new_val}
             if lkind == "field":
@@ -513,8 +583,8 @@ def lower_stmt(node: Optional[Dict[str, Any]], depth: int = 0) -> Dict[str, Any]
                 return {"k": "assignIndex", "base": linfo["base"], "idx": linfo["idx"], "val": new_val}
     if ek == "UnaryOperator" and unw.get("opcode") in ("++", "--") and ei:
         op = "add" if unw.get("opcode") == "++" else "sub"
-        lkind, linfo = _extract_lvalue(ei[0])
-        new_val = {"k": "binop", "op": op, "l": lower_expr(ei[0], depth + 1), "r": {"k": "int", "v": 1}}
+        lkind, linfo = _extract_lvalue(ei[0], enum_vals=enum_vals)
+        new_val = {"k": "binop", "op": op, "l": lower_expr(ei[0], depth + 1, enum_vals), "r": {"k": "int", "v": 1}}
         if lkind == "var":
             return {"k": "assignLocal", "name": linfo["name"], "val": new_val}
         if lkind == "field":
@@ -522,7 +592,7 @@ def lower_stmt(node: Optional[Dict[str, Any]], depth: int = 0) -> Dict[str, Any]
         if lkind == "index":
             return {"k": "assignIndex", "base": linfo["base"], "idx": linfo["idx"], "val": new_val}
     if ek == "CallExpr":
-        return {"k": "exprStmt", "expr": lower_expr(unw, depth + 1)}
+        return {"k": "exprStmt", "expr": lower_expr(unw, depth + 1, enum_vals)}
     return {"k": "nop"}
 
 
@@ -569,21 +639,17 @@ def parse_clinic_file(c_path: pathlib.Path) -> Dict[str, Dict[str, Any]]:
     return info
 
 
-def extract_file(rel_file: str, cpy: pathlib.Path = DEFAULT_CPY, status_filter: Optional[str] = "todo") -> Dict[str, Any]:
-    orig_path = cpy / rel_file
-    rows = load_tsv_rows(rel_file, status_filter=status_filter)
-    if not orig_path.exists():
-        return {"file": rel_file, "mode": "missing", "error": "file not found", "total_rows": len(rows), "extracted": []}
-
-    ast, mode, err = run_clang_ast(orig_path, cpy, use_stubs=True)
-    if ast is None:
-        return {"file": rel_file, "mode": mode, "error": err, "total_rows": len(rows), "extracted": []}
-
+def _match_rows_from_ast(
+    rows: List[Dict[str, str]],
+    ast: Dict[str, Any],
+    orig_path: pathlib.Path,
+    rel_file: str,
+    clinic: Dict[str, Dict[str, Any]],
+    enum_vals: Dict[str, int],
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, str]]]:
     decls = collect_func_decls(ast, orig_path)
-    clinic = parse_clinic_file(orig_path)
     extracted: List[Dict[str, Any]] = []
-    unmatched: List[str] = []
-
+    still_unmatched: List[Dict[str, str]] = []
     for row in rows:
         name = row["name"]
         l1, l2 = int(row["line"]), int(row["endline"])
@@ -600,7 +666,7 @@ def extract_file(rel_file: str, cpy: pathlib.Path = DEFAULT_CPY, status_filter: 
             if chosen is None:
                 chosen = cands[0]
         if chosen is None:
-            unmatched.append(name)
+            still_unmatched.append(row)
             continue
 
         params = []
@@ -613,7 +679,7 @@ def extract_file(rel_file: str, cpy: pathlib.Path = DEFAULT_CPY, status_filter: 
             elif ch.get("kind") == "CompoundStmt":
                 body_node = ch
         ret_type = (chosen.get("type") or {}).get("qualType", "").split("(")[0].strip()
-        body_ir = lower_stmt(body_node)
+        body_ir = lower_stmt(body_node, enum_vals=enum_vals)
         has_loop = '"k": "while"' in json.dumps(body_ir)
         extracted.append({
             "file": rel_file,
@@ -630,6 +696,58 @@ def extract_file(rel_file: str, cpy: pathlib.Path = DEFAULT_CPY, status_filter: 
             "has_loop": has_loop,
             "body": body_ir,
         })
+    return extracted, still_unmatched
+
+
+def extract_file(rel_file: str, cpy: pathlib.Path = DEFAULT_CPY, status_filter: Optional[str] = "todo") -> Dict[str, Any]:
+    orig_path = cpy / rel_file
+    rows = load_tsv_rows(rel_file, status_filter=status_filter)
+    if not orig_path.exists():
+        return {"file": rel_file, "mode": "missing", "error": "file not found", "total_rows": len(rows), "extracted": []}
+
+    clinic = parse_clinic_file(orig_path)
+    ast, mode, err = run_clang_ast(orig_path, cpy, use_stubs=True)
+    extracted: List[Dict[str, Any]] = []
+    remaining_rows = list(rows)
+    enum_vals: Dict[str, int] = {}
+
+    if ast is not None:
+        enum_vals.update(collect_enum_values(ast))
+        got, remaining_rows = _match_rows_from_ast(remaining_rows, ast, orig_path, rel_file, clinic, enum_vals)
+        extracted.extend(got)
+
+    # Secondary #ifdef fallback passes ONLY when relevant macro guards appear
+    if remaining_rows and not rel_file.endswith("bytecodes.c"):
+        src_text = orig_path.read_text(encoding="utf-8", errors="replace")
+        fallback_specs = []
+        if not extracted or any(m in src_text for m in ("_Py_TIER2", "Py_STATS", "_Py_JIT")):
+            fallback_specs.append(["-D_Py_TIER2=1", "-DPy_STATS=1", "-D_Py_JIT=1"])
+        if "Py_GIL_DISABLED" in src_text:
+            fallback_specs.append(["-DPy_GIL_DISABLED=1", "-D_Py_TIER2=1"])
+        modes = [mode]
+        for defs in fallback_specs:
+            if not remaining_rows:
+                break
+            ast2, mode2, err2 = run_clang_ast(orig_path, cpy, use_stubs=True, extra_defines=defs)
+            if ast2 is not None:
+                ev2 = collect_enum_values(ast2)
+                for k, v in ev2.items():
+                    enum_vals.setdefault(k, v)
+                got2, remaining_rows = _match_rows_from_ast(remaining_rows, ast2, orig_path, rel_file, clinic, enum_vals)
+                if got2:
+                    extracted.extend(got2)
+                    modes.append(f"{mode2}({','.join(defs)})")
+            elif not err:
+                err = err2
+        mode = "+".join(modes)
+
+    if ast is None and not extracted:
+        return {"file": rel_file, "mode": mode, "error": err, "total_rows": len(rows), "extracted": []}
+
+    # Keep deterministic order matching input TSV rows
+    order = {(r["file"], int(r["line"]), r["name"]): i for i, r in enumerate(rows)}
+    extracted.sort(key=lambda x: order.get((x["file"], int(x["line"]), x["name"]), 10**9))
+    unmatched = [r["name"] for r in remaining_rows]
 
     return {
         "file": rel_file,

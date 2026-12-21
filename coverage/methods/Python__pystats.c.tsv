@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Python/pystats.c	18	25	_PyStats_GetLocal	_PyStats_GetLocal(void)	todo		changed-in-3.15: new function
+Python/pystats.c	18	25	_PyStats_GetLocal	_PyStats_GetLocal(void)	modelled	c-wp-Python-pystats-c-PyStats-GetLocal-L18	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystats.c	56	89	stats_to_dict	stats_to_dict(SpecializationStats *stats)	todo		
 Python/pystats.c	110	141	_Py_GetSpecializationStats	_Py_GetSpecializationStats(void) {	todo		changed-in-3.15: new function
 Python/pystats.c	150	192	print_spec_stats	print_spec_stats(FILE *out, OpcodeStats *stats)	excluded		no-behaviour: diagnostic/debug dumper (print_spec_stats) in Python/pystats.c
@@ -24,14 +24,14 @@ Python/pystats.c	535	541	stats_zero_thread	stats_zero_thread(_PyThreadStateImpl 
 Python/pystats.c	545	562	stats_merge_thread	stats_merge_thread(_PyThreadStateImpl *tstate)	todo		changed-in-3.15: new function
 Python/pystats.c	567	607	stats_toggle_on_off	stats_toggle_on_off(PyThreadState *tstate, int on)	todo		changed-in-3.15: new function
 Python/pystats.c	611	631	stats_zero_all	stats_zero_all(void)	todo		changed-in-3.15: new function
-Python/pystats.c	635	653	stats_merge_all	stats_merge_all(void)	todo		changed-in-3.15: new function
-Python/pystats.c	656	660	_Py_StatsOn	_Py_StatsOn(void)	todo		changed-in-3.15: new function
-Python/pystats.c	663	667	_Py_StatsOff	_Py_StatsOff(void)	todo		changed-in-3.15: new function
-Python/pystats.c	670	673	_Py_StatsClear	_Py_StatsClear(void)	todo		changed-in-3.15: new function
+Python/pystats.c	635	653	stats_merge_all	stats_merge_all(void)	modelled	c-wp-Python-pystats-c-stats-merge-all-L635	c-wp (CPython 3.15.2 source-AST mirror)
+Python/pystats.c	656	660	_Py_StatsOn	_Py_StatsOn(void)	modelled	c-wp-Python-pystats-c-Py-StatsOn-L656	c-wp (CPython 3.15.2 source-AST mirror)
+Python/pystats.c	663	667	_Py_StatsOff	_Py_StatsOff(void)	modelled	c-wp-Python-pystats-c-Py-StatsOff-L663	c-wp (CPython 3.15.2 source-AST mirror)
+Python/pystats.c	670	673	_Py_StatsClear	_Py_StatsClear(void)	modelled	c-wp-Python-pystats-c-Py-StatsClear-L670	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystats.c	676	685	mem_is_zero	mem_is_zero(unsigned char *ptr, size_t size)	todo		
 Python/pystats.c	688	752	_Py_PrintSpecializationStats	_Py_PrintSpecializationStats(int to_file)	todo		changed-in-3.15: new function
 Python/pystats.c	755	767	_PyStats_InterpInit	_PyStats_InterpInit(PyInterpreterState *interp)	todo		changed-in-3.15: new function
-Python/pystats.c	770	782	_PyStats_ThreadInit	_PyStats_ThreadInit(PyInterpreterState *interp, _PyThreadStateImpl *tstate)	todo		changed-in-3.15: new function
+Python/pystats.c	770	782	_PyStats_ThreadInit	_PyStats_ThreadInit(PyInterpreterState *interp, _PyThreadStateImpl *tstate)	modelled	c-wp-Python-pystats-c-PyStats-ThreadInit-L770	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystats.c	785	793	_PyStats_ThreadFini	_PyStats_ThreadFini(_PyThreadStateImpl *tstate)	todo		changed-in-3.15: new function
-Python/pystats.c	796	812	_PyStats_Attach	_PyStats_Attach(_PyThreadStateImpl *tstate_impl)	todo		changed-in-3.15: new function
-Python/pystats.c	815	818	_PyStats_Detach	_PyStats_Detach(_PyThreadStateImpl *tstate_impl)	todo		changed-in-3.15: new function
+Python/pystats.c	796	812	_PyStats_Attach	_PyStats_Attach(_PyThreadStateImpl *tstate_impl)	modelled	c-wp-Python-pystats-c-PyStats-Attach-L796	c-wp (CPython 3.15.2 source-AST mirror)
+Python/pystats.c	815	818	_PyStats_Detach	_PyStats_Detach(_PyThreadStateImpl *tstate_impl)	modelled	c-wp-Python-pystats-c-PyStats-Detach-L815	c-wp (CPython 3.15.2 source-AST mirror)

@@ -31,6 +31,7 @@ HEADER = (
     "import PyLean.CWP.Semantics\n"
     "import PyLean.CWP.WP\n"
     "import PyLean.CWP.WPTactic\n"
+    "import PyLean.CWP.WPExt\n"
     "open PyLean.Registry PyLean.CWP\n\n"
 )
 
