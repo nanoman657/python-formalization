@@ -26,6 +26,7 @@ import PyLean.Decimal.NextExact
 import PyLean.Decimal.EngExact
 import PyLean.Decimal.MiscExact
 import PyLean.Decimal.RatioExact
+import PyLean.Decimal.OpenProofs
 
 /-!
 `Lib/_pydecimal.py` vs `Modules/_decimal/` (libmpdec), CPython 3.15.2.
@@ -183,13 +184,13 @@ def entries : List Entry := [
     pyFns := ["Decimal.__mul__", "Decimal._fix", "Overflow.handle"]
     statement := "For every context with prec >= 1 and Emin <= 0 <= Emax and all finite non-zero operands, if the correctly rounded product has an adjusted exponent above Emax, a returning * gives the rounding mode's overflow value and sets Overflow, Inexact and Rounded."
     source := "decimal docs, signal Overflow; General Decimal Arithmetic, 'Overflow'"
-    status := .open, prop := ``MulOverflowCorrect
+    status := .proven, prop := ``MulOverflowCorrect, thm := some ``mulOverflowCorrect_proven
     notes := "Missing: the two overflow branches of _fix (before rounding, and after a carry) joined to roundPrec." },
   { id := "decimal-mul-subnormal-correct", pyFile := "Lib/_pydecimal.py"
     pyFns := ["Decimal.__mul__", "Decimal._fix"]
     statement := "For every context with prec >= 1 and Emin <= 0 <= Emax and all finite non-zero operands whose product is below the normal range and has digits below Etiny, a returning * rounds the product at exponent Etiny and sets Subnormal and Rounded, with Inexact and Underflow set exactly when non-zero digits were dropped."
     source := "decimal docs, signals Subnormal and Underflow; General Decimal Arithmetic, 'Subnormal numbers'"
-    status := .open, prop := ``MulSubnormalCorrect
+    status := .proven, prop := ``MulSubnormalCorrect, thm := some ``mulSubnormalCorrect_proven
     notes := "Missing: _fix's digits-below-zero substitution joined to quantSpec, as rescale_quantSpec does for _rescale, and the absence of a carry past prec digits." },
   { id := "decimal-parse-converse", pyFile := "Lib/_pydecimal.py"
     pyFns := ["Decimal.__new__", "PyDecType_FromUnicodeExactWS", "numeric_as_ascii"]
@@ -201,13 +202,13 @@ def entries : List Entry := [
     pyFns := ["Decimal.as_tuple", "_decimal_Decimal_as_tuple_impl", "dectuple_as_str"]
     statement := "For every decimal d within the C limits, Decimal(d.as_tuple()) returns d in _decimal: sign, coefficient, exponent, NaN kind and payload."
     source := "as_tuple docs and the Decimal constructor's tuple form (Doc/library/decimal.rst:387-389)"
-    status := .open, prop := ``AsTupleRoundTrip
+    status := .proven, prop := ``AsTupleRoundTrip, thm := some ``asTupleRoundTrip_proven
     notes := "Missing: joining toDigits_digs (TupleProps.lean) to asTuple's three cases." },
   { id := "decimal-normalize-correct", pyFile := "Lib/_pydecimal.py"
     pyFns := ["Decimal.normalize", "Decimal._fix"]
     statement := "For every context and non-NaN operand, a returning normalize gives the value of _fix with trailing zeros stripped: no trailing zero remains unless the exponent limit stopped it, and a zero becomes the zero with exponent 0."
     source := "normalize docs: 'Normalize the number by stripping the rightmost trailing zeros' (Doc/library/decimal.rst)"
-    status := .open, prop := ``NormalizeCorrect
+    status := .proven, prop := ``NormalizeCorrect, thm := some ``normalizeCorrect_proven
     notes := "Missing: an induction on the strip loop, whose fuel is numDigits co." },
   { id := "decimal-copy-ops-correct", pyFile := "Lib/_pydecimal.py"
     pyFns := ["Decimal.copy_abs", "Decimal.copy_negate", "Decimal.copy_sign", "Decimal.compare_total_mag"]
@@ -624,7 +625,7 @@ def entries : List Entry := [
     pyFns := ["Decimal.from_float", "Decimal.__new__", "Decimal.from_number"]
     statement := "Decimal.from_float(f) is exact: for finite f, the sign of f and co / 10**k = |f|; infinities map to signed infinities and NaNs to Decimal('NaN')."
     source := "from_float docstring, _pydecimal.py:720-735: 'Converts a float to a decimal number, exactly.'"
-    status := .open, prop := ``FromFloatExact
+    status := .proven, prop := ``FromFloatExact, thm := some ``fromFloatExact_proven
     notes := "Model: fromFloat and pyNew (Convert.lean). Missing: a bound on as_integer_ratio's numerator and denominator (n < 2**53, d <= 2**1074) to show str(n*5**k) stays under the 4300-digit limit; the value part (co/10**k = n/2**k) went through in a draft." },
   { id := "decimal-compare-total-order", pyFile := "Lib/_pydecimal.py"
     pyFns := ["Decimal.compare_total", "Decimal._cmp", "Decimal._isnan"]

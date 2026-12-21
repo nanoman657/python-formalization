@@ -57,6 +57,7 @@ import PyLean.Datetime.ReduceDispatchProps
 import PyLean.Datetime.FromtsClsProps
 import PyLean.Datetime.TdFloatProps
 import PyLean.Datetime.Hour24AstzProps
+import PyLean.Datetime.OpenProofs
 /-!
 `Lib/_pydatetime.py`, `Modules/_datetimemodule.c` and `Lib/_strptime.py`, CPython 3.15.2.
 
@@ -987,9 +988,8 @@ def entries : List Entry := [
   { id := "datetime-tzinfo-fromutc", pyFile := "Lib/_pydatetime.py"
     pyFns := ["tzinfo.fromutc", "C tzinfo_fromutc"]
     statement := "tzinfo.fromutc agrees between the twins for a subclass whose dst() is constant."
-    source := "tzinfo.fromutc docs; C/Python twins", status := .open
-    prop := ``TzinfoFromutcFixedDst
-    notes := "Both add dst in two steps; the intermediate overflow cases need care." },
+    source := "tzinfo.fromutc docs; C/Python twins", status := .proven
+    prop := ``TzinfoFromutcFixedDst, thm := some ``OpenProofs.tzinfoFromutcFixedDst_proven },
   { id := "datetime-timedelta-str-repr", pyFile := "Lib/_pydatetime.py"
     pyFns := ["timedelta.__str__", "timedelta.__repr__", "C delta_str", "C delta_repr"]
     statement := "For every timedelta, str(t) ('[D day[s], ]H:MM:SS[.ffffff]') and repr(t) of the base class are the same text in both twins."

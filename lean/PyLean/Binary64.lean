@@ -18,6 +18,7 @@ import PyLean.Binary64.DtoaProps
 import PyLean.Binary64.RatioProps
 import PyLean.Binary64.Pack4Props
 import PyLean.Binary64.OpenProps
+import PyLean.Binary64.OpenProofs
 import PyLean.Binary64.Complex
 import PyLean.Binary64.ComplexProps
 import PyLean.Binary64.FloatArith
@@ -207,8 +208,7 @@ def entries : List Entry := [
   { id := "float-pack2-roundtrip", pyFile := floatFile, pyFns := ["PyFloat_Pack2", "PyFloat_Unpack2"]
     statement := "PyFloat_Pack2 inverts PyFloat_Unpack2 on all 65536 half precision patterns, in both byte orders."
     source := "struct docs ('e' format); floatobject.c:1883-1892"
-    status := .open, prop := ``Pack2RoundTrip
-    notes := "An exhaustive decide +kernel took 57 minutes and 29 of 32 chunks failed to reduce; not yet explained. The pack and unpack sides each agree with CPython in the difftest." },
+    status := .proven, prop := ``Pack2RoundTrip, thm := some ``pack2RoundTrip_proven },
   { id := "dtoa-fixed-keeps-integer-part", pyFile := dtoaFile, pyFns := ["_Py_dg_dtoa"]
     statement := "In mode 3, for |x| >= 1 and any int ndigits >= 0, the returned decimal point lies after the first digit."
     source := "Comment at dtoa.c:2216: through ndigits past the decimal point"
@@ -368,13 +368,11 @@ def entries : List Entry := [
   { id := "float-hash-numeric-tower", pyFile := floatFile, pyFns := ["float_hash"]
     statement := "For a finite float with value m / n, hash(x) is m * n^-1 modulo 2**61 - 1, with the sign of x."
     source := "Doc/library/stdtypes.rst, hashing of numeric types"
-    status := .open, prop := ``FloatHashNumericTower
-    notes := "Needs a loop invariant for hashLoop over the F64 mantissa. Difftested." },
+    status := .proven, prop := ``FloatHashNumericTower, thm := some ``floatHashNumericTower_proven },
   { id := "float-hex-roundtrip", pyFile := floatFile, pyFns := ["float_hex_impl", "float_fromhex_impl"]
     statement := "float.fromhex(x.hex()) == x for every finite x."
     source := "float.hex docs"
-    status := .open, prop := ``HexRoundTrip
-    notes := "Needs the digits of hexDigits and the exact no-rounding path of hexValue related to mant. Difftested." },
+    status := .proven, prop := ``HexRoundTrip, thm := some ``hexRoundTrip_proven },
   { id := "float-repr-roundtrip", pyFile := floatFile, pyFns := ["float_repr"]
     statement := "float(repr(x)) == x for every finite x."
     source := "Doc/tutorial/floatingpoint.rst"
@@ -398,8 +396,7 @@ def entries : List Entry := [
   { id := "float-round-half-even", pyFile := floatFile, pyFns := ["float___round___impl"]
     statement := "round(x) is the nearest int, with ties to even."
     source := "float.__round__ docstring, floatobject.c:1018"
-    status := .open, prop := ``FloatRoundHalfEven
-    notes := "Needs exactness of x - round(x) and of x / 2.0 on halfway values. Difftested." },
+    status := .proven, prop := ``FloatRoundHalfEven, thm := some ``floatRoundHalfEven_proven },
   { id := "float-as-integer-ratio", pyFile := floatFile, pyFns := ["float_as_integer_ratio_impl"]
     statement := "x.as_integer_ratio() is exact, in lowest terms, with a positive denominator, and raises OverflowError for infinities and ValueError for NaNs."
     source := "float.as_integer_ratio docstring, floatobject.c:1469-1472"

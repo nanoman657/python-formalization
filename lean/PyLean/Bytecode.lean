@@ -35,6 +35,7 @@ import PyLean.Bytecode.KwDefaultsC
 import PyLean.Bytecode.SpecBinding
 import PyLean.Bytecode.SpecResume
 import PyLean.Bytecode.SpecCevalMsgs
+import PyLean.Bytecode.OpenProofs
 
 /-!
 The bytecode virtual machine: `Python/bytecodes.c`, `Python/ceval.c`, `Python/intrinsics.c`,
@@ -468,32 +469,28 @@ def entries : List Entry := GenObj.entries ++ [
     pyFns := ["iter_setstate"]
     statement := "iter(seq).__setstate__(i) never leaves a negative index and never revives an exhausted iterator, for every i."
     source := "iter_setstate, Objects/iterobject.c:127-140"
-    status := .open, prop := ``IterObj.IterSetstate
-    notes := "Proof did not survive; needs the arithmetic of the clamp at iterobject.c." },
+    status := .proven, prop := ``IterObj.IterSetstate, thm := some ``OpenProofs.iterSetstate_proven },
   { id := "bytecode-iter-len-reduce", pyFile := "Objects/iterobject.c"
     pyFns := ["iter_len", "iter_reduce"]
     statement := "iter(seq).__length_hint__() is never negative for a live iterator, and __reduce__/__setstate__ round-trips the index."
     source := "iter_len/iter_reduce, Objects/iterobject.c:85-140"
-    status := .open, prop := ``IterObj.IterLenReduce
-    notes := "Proof did not survive; the statement was also ill-typed and is fixed here." },
+    status := .proven, prop := ``IterObj.IterLenReduce, thm := some ``OpenProofs.iterLenReduce_proven },
   { id := "bytecode-anext-coroutine", pyFile := "Objects/iterobject.c"
     pyFns := ["anextawaitable_iternext", "anextawaitable_getiter"]
     statement := "For a coroutine from __anext__ (state kept in the object), await anext(a, default) drives it to completion like await a.__anext__(), when it does not raise StopAsyncIteration."
     source := "anextawaitable_iternext, Objects/iterobject.c:370-408"
-    status := .open, prop := ``IterObj.AnextCoroutine
-    notes := "Proof did not survive; needs induction over runAnext and runAwait. The refuted bytecode-anext-default-restarts-await is the non-coroutine case." },
+    status := .proven, prop := ``IterObj.AnextCoroutine, thm := some ``OpenProofs.anextCoroutine_proven
+    notes := "The refuted bytecode-anext-default-restarts-await is the non-coroutine case." },
   { id := "bytecode-enum-reduce", pyFile := "Objects/enumobject.c"
     pyFns := ["enum_reduce"]
     statement := "Pickling enumerate and rebuilding continues the count unbroken, in both the fast and the slow index state."
     source := "enum_reduce, Objects/enumobject.c:274-289"
-    status := .open, prop := ``IterObj.EnumReduce
-    notes := "Proof did not survive; needs an invariant over the enum_next fold across PY_SSIZE_T_MAX." },
+    status := .proven, prop := ``IterObj.EnumReduce, thm := some ``OpenProofs.enumReduce_proven },
   { id := "bytecode-reversed-setstate", pyFile := "Objects/enumobject.c"
     pyFns := ["reversed_setstate", "reversed_len"]
     statement := "reversed.__setstate__ clamps the index to [-1, n-1] and leaves an exhausted iterator alone; __length_hint__ is then in [0, n]."
     source := "reversed_setstate/reversed_len, Objects/enumobject.c:466-520"
-    status := .open, prop := ``IterObj.RevSetstate
-    notes := "Proof did not survive; needs the clamp arithmetic of reversed_setstate." },
+    status := .proven, prop := ``IterObj.RevSetstate, thm := some ``OpenProofs.revSetstate_proven },
   { id := "bytecode-yield-suspends", pyFile := "Python/bytecodes.c"
     pyFns := [op "YIELD_VALUE", op "_YIELD_VALUE"]
     statement := "For every object model and state in the frame of generator a called from caller, with the generator's handled-exception item on top of exc_info: YIELD_VALUE saves the frame in the generator with instr_ptr advanced and its stack below the value, sets gi_frame_state to FRAME_SUSPENDED + oparg, puts exc_info back to the previous item with the generator's exc_value kept in the generator, gives the recursion counter back, and resumes the caller at instr_ptr + 2 (after the SEND or FOR_ITER and its cache) with the value on top; nothing raises."
@@ -505,8 +502,7 @@ def entries : List Entry := GenObj.entries ++ [
     pyFns := ["push_value", "pop_value", "top_of_stack"]
     statement := "Below the overflow threshold, pop_value undoes push_value and top_of_stack reads the kind pushed."
     source := "push_value/pop_value/top_of_stack, Objects/frameobject.c:1207-1230"
-    status := .open, prop := ``FrameObj.PushPop
-    notes := "Proof did not survive: needs the shift arithmetic of push_value below the overflow threshold in core Lean." },
+    status := .proven, prop := ``FrameObj.PushPop, thm := some ``OpenProofs.pushPop_proven },
   { id := "bytecode-lawful-builtin", pyFile := "Python/bytecodes.c"
     pyFns := []
     statement := "The concrete object model satisfies Lawful, the laws every bytecode specialization theorem assumes, so those theorems hold of the model the difftest runs."

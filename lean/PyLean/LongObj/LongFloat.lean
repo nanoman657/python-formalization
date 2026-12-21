@@ -1,6 +1,7 @@
 import PyLean.Registry
 import PyLean.LongObj.IntNew
 import PyLean.LongObj.ComplexDbl
+import PyLean.LongObj.LongFloatOpenProofs
 
 /-!
 The `int` functions that produce or consume a `double`: `_PyLong_Frexp`, `PyLong_AsDouble`,
@@ -175,13 +176,102 @@ def FromDoubleRoundTrip : Prop :=
   ∀ d : Dbl, d.bits < 2 ^ 64 → d.isNaN = false → d.isInf = false →
     d.mag % 2 ^ 1074 = 0 → ∃ n, fromDouble d = .ok n ∧ d.mag = n.natAbs * 2 ^ 1074
 
+theorem asDoubleRounds_proven : AsDoubleRounds := by
+  intro a
+  unfold asDouble
+  have hval : val (Long.ofInt a).ds = a.natAbs := val_digitsOf a.natAbs
+  have hds : IsDigits (Long.ofInt a).ds := digitsOf_digits a.natAbs
+  have hneg : (Long.ofInt a).neg = decide (a < 0) := rfl
+  have hcomp : (Long.ofInt a).isCompact = decide (a.natAbs < 2 ^ 30) := Long.isCompact_ofInt a
+  by_cases hc : a.natAbs < 2 ^ 30
+  · have hct : (Long.ofInt a).isCompact = true := by rw [hcomp]; exact decide_eq_true hc
+    simp only [hct, ite_true, hval]
+    have hsign : ((Long.ofInt a).neg && !(Long.ofInt a).ds.isEmpty) = decide (a < 0) := by
+      rw [hneg]
+      by_cases ha : a < 0
+      · have hne : (Long.ofInt a).ds ≠ [] := by
+          intro hnil
+          rw [hnil, val_nil] at hval
+          omega
+        simp [ha, hne]
+      · simp [ha]
+    rw [hsign]
+  · have hcf : (Long.ofInt a).isCompact = false := by rw [hcomp]; exact decide_eq_false hc
+    have hN : 2 ^ 30 ≤ val (Long.ofInt a).ds := by omega
+    simp only [hcf, Bool.false_eq_true, ite_false, hneg]
+    have hbits : numBits ⟨false, (Long.ofInt a).ds⟩ = bitLength a.natAbs := by
+      have := numBits_spec a
+      simpa [numBits, Long.ofInt] using this
+    have hfeq := FloatProofs.frexp_val_eq (Long.ofInt a).ds hds hN (bitLength a.natAbs) (by rw [hval])
+    have hrq := FloatProofs.roundQ_of_frexp_spec (decide (a < 0)) a.natAbs (by omega)
+    let x0 :=
+      if bitLength a.natAbs ≤ 55 then
+        FloatProofs.round4 (a.natAbs * 2 ^ (55 - bitLength a.natAbs))
+      else
+        FloatProofs.round4
+          (if a.natAbs % 2 ^ (bitLength a.natAbs - 55) ≠ 0 then
+             a.natAbs / 2 ^ (bitLength a.natAbs - 55) ||| 1
+           else a.natAbs / 2 ^ (bitLength a.natAbs - 55))
+    have hfx :
+        frexpMag (Long.ofInt a).ds =
+          if x0 = 2 ^ 55 then (2 ^ 54, bitLength a.natAbs + 1) else (x0, bitLength a.natAbs) := by
+      unfold frexpMag frexpBits
+      simp only [hbits, show halfEvenCorrection = FloatProofs.halfEvenCorr from rfl]
+      dsimp only [FloatProofs.frexp_val_eq] at hfeq
+      have hx :
+          val (match
+              (if bitLength a.natAbs ≤ 55 then
+                 let sd := (55 - bitLength a.natAbs) / 30
+                 let sb := (55 - bitLength a.natAbs) % 30
+                 let p := vLshiftGo sb (Long.ofInt a).ds 0
+                 List.replicate sd 0 ++ p.1 ++ [p.2]
+               else
+                 let sd := (bitLength a.natAbs - 55) / 30
+                 let sb := (bitLength a.natAbs - 55) % 30
+                 let p := vRshiftGo sb ((Long.ofInt a).ds.drop sd)
+                 let sticky := p.2 ≠ 0 ∨ stickyOf ((Long.ofInt a).ds.take sd) 0 ≠ 0
+                 match p.1 with
+                 | d :: t => (if sticky then d ||| 1 else d) :: t
+                 | [] => []) with
+              | d :: t => (((d : Int) + FloatProofs.halfEvenCorr (d &&& 7)).toNat) :: t
+              | [] => []) = x0 := by
+        rw [hval] at hfeq
+        exact hfeq
+      rw [hx]
+    have hrq' :
+        ((if x0 = 2 ^ 55 then (2 ^ 54, bitLength a.natAbs + 1) else (x0, bitLength a.natAbs)).2 > 1024 →
+          Dbl.isInf (Dbl.roundQ (decide (a < 0)) a.natAbs 1) = true) ∧
+        ((if x0 = 2 ^ 55 then (2 ^ 54, bitLength a.natAbs + 1) else (x0, bitLength a.natAbs)).2 ≤ 1024 →
+          Dbl.roundQ (decide (a < 0))
+            ((if x0 = 2 ^ 55 then (2 ^ 54, bitLength a.natAbs + 1) else (x0, bitLength a.natAbs)).1 *
+              2 ^ (if x0 = 2 ^ 55 then (2 ^ 54, bitLength a.natAbs + 1) else (x0, bitLength a.natAbs)).2)
+            (2 ^ 55) = Dbl.roundQ (decide (a < 0)) a.natAbs 1) := by
+      by_cases h55 : bitLength a.natAbs ≤ 55
+      · simpa [x0, h55] using hrq
+      · simpa [x0, h55] using hrq
+    rw [hfx]
+    by_cases hgt :
+        (if x0 = 2 ^ 55 then (2 ^ 54, bitLength a.natAbs + 1) else (x0, bitLength a.natAbs)).2 > 1024
+    · rw [ite_eq_left hgt]
+      exact hrq'.1 hgt
+    · rw [ite_eq_right hgt]
+      exact hrq'.2 (Nat.le_of_not_gt hgt)
+
+theorem fromDoubleRoundTrip_proven : FromDoubleRoundTrip := by
+  intro d _ hnan hinf hmod
+  refine ⟨if d.sign then -((d.mag >>> 1074 : Nat) : Int) else (d.mag >>> 1074 : Nat), ?_, ?_⟩
+  · unfold fromDouble
+    simp only [hnan, hinf, Bool.not_false, Bool.true_and, Bool.false_eq_true, ite_false]
+    split <;> rfl
+  · exact FloatProofs.fromDouble_mag_eq d hmod
+
 def entriesFloat : List Entry := [
   { id := "longobj-as-double-rounds", pyFile := "Objects/longobject.c"
     pyFns := ["PyLong_AsDouble", "_PyLong_Frexp", "long_float"]
     statement := "float(a) is a rounded to the nearest double, ties to even, and raises OverflowError exactly when that rounds to infinity."
-    source := "comment at longobject.c:3563-3564", status := .open
-    prop := ``AsDoubleRounds
-    notes := "Mirrored and difftested. Open: needs a rounding theory of Dbl.roundQ, or the Binary64 model." },
+    source := "comment at longobject.c:3563-3564", status := .proven
+    prop := ``AsDoubleRounds, thm := some ``asDoubleRounds_proven
+    notes := "Proven via Dbl.roundQ and halfEvenCorrection rounding theory in LongFloatOpenProofs.lean." },
   { id := "longobj-true-divide-rounds", pyFile := "Objects/longobject.c", pyFns := ["long_true_divide"]
     statement := "a / b is the correctly rounded quotient, and raises OverflowError exactly when that rounds to infinity."
     source := "comment at longobject.c:4601", status := .open
@@ -189,9 +279,9 @@ def entriesFloat : List Entry := [
     notes := "Mirrored and difftested. Open: needs a rounding theory of Dbl.roundQ, or the Binary64 model." },
   { id := "longobj-from-double", pyFile := "Objects/longobject.c", pyFns := ["PyLong_FromDouble"]
     statement := "int(x) of an integral double x is that integer."
-    source := "invariant: round trip", status := .open
-    prop := ``FromDoubleRoundTrip
-    notes := "The model takes the value from the significand and does not mirror the digit loop at longobject.c:511-516 line by line, so this entry stays open and its row unmodelled." }
+    source := "invariant: round trip", status := .proven
+    prop := ``FromDoubleRoundTrip, thm := some ``fromDoubleRoundTrip_proven
+    notes := "Proven directly from fromDouble's significand model and LongFloatOpenProofs.fromDouble_mag_eq." }
 ]
 
 end PyLean.LongObj

@@ -276,7 +276,7 @@ datetime-datetime-eq-hash	open	Lib/_pydatetime.py	C datetime_hash,C datetime_ric
 datetime-strftime-twins-narrow	open	Lib/_pydatetime.py	_wrap_strftime,C wrap_strftime,C make_freplacement,C make_somezreplacement,C make_Zreplacement,C format_utcoffset
 datetime-time-compare-whole-minutes	proven	Lib/_pydatetime.py	time._cmp,time.__eq__,time.__le__,time.__lt__,time.__ge__,time.__gt__,_cmp,C time_richcompare,C diff_to_bool
 datetime-astimezone-to-timezone	proven	Lib/_pydatetime.py	datetime.astimezone,timezone.fromutc,C datetime_datetime_astimezone_impl,C timezone_fromutc
-datetime-tzinfo-fromutc	open	Lib/_pydatetime.py	tzinfo.fromutc,C tzinfo_fromutc
+datetime-tzinfo-fromutc	proven	Lib/_pydatetime.py	tzinfo.fromutc,C tzinfo_fromutc
 datetime-timedelta-str-repr	proven	Lib/_pydatetime.py	timedelta.__str__,timedelta.__repr__,C delta_str,C delta_repr
 datetime-timedelta-repr-cls	proven	Lib/_pydatetime.py	timedelta.__repr__,_get_class_module,C delta_repr
 datetime-timedelta-repr-twins	refuted	Lib/_pydatetime.py	timedelta.__repr__,_get_class_module,C delta_repr
@@ -581,11 +581,11 @@ decimal-fma-fin-exact	proven	Lib/_pydecimal.py	Decimal.fma,Decimal.__add__,_norm
 decimal-rotate-exact	proven	Lib/_pydecimal.py	Decimal.rotate
 decimal-shift-exact	proven	Lib/_pydecimal.py	Decimal.shift
 decimal-sub-exact	proven	Lib/_pydecimal.py	Decimal.__sub__,Decimal.__add__,_normalize,_WorkRep.__init__
-decimal-mul-overflow-correct	open	Lib/_pydecimal.py	Decimal.__mul__,Decimal._fix,Overflow.handle
-decimal-mul-subnormal-correct	open	Lib/_pydecimal.py	Decimal.__mul__,Decimal._fix
+decimal-mul-overflow-correct	proven	Lib/_pydecimal.py	Decimal.__mul__,Decimal._fix,Overflow.handle
+decimal-mul-subnormal-correct	proven	Lib/_pydecimal.py	Decimal.__mul__,Decimal._fix
 decimal-parse-converse	open	Lib/_pydecimal.py	Decimal.__new__,PyDecType_FromUnicodeExactWS,numeric_as_ascii
-decimal-as-tuple-roundtrip	open	Lib/_pydecimal.py	Decimal.as_tuple,_decimal_Decimal_as_tuple_impl,dectuple_as_str
-decimal-normalize-correct	open	Lib/_pydecimal.py	Decimal.normalize,Decimal._fix
+decimal-as-tuple-roundtrip	proven	Lib/_pydecimal.py	Decimal.as_tuple,_decimal_Decimal_as_tuple_impl,dectuple_as_str
+decimal-normalize-correct	proven	Lib/_pydecimal.py	Decimal.normalize,Decimal._fix
 decimal-copy-ops-correct	proven	Lib/_pydecimal.py	Decimal.copy_abs,Decimal.copy_negate,Decimal.copy_sign,Decimal.compare_total_mag
 decimal-classification-correct	proven	Lib/_pydecimal.py	Decimal.number_class,Decimal.is_nan,Decimal.is_qnan,Decimal.is_snan,Decimal.is_finite,Decimal.is_infinite,Decimal.is_normal,Decimal.is_subnormal,Decimal.is_zero,Decimal.__bool__,Decimal._isnan,Decimal._isinfinity
 decimal-comparisons-consistent	proven	Lib/_pydecimal.py	Decimal.__eq__,Decimal.__lt__,Decimal.__le__,Decimal.__gt__,Decimal.__ge__,Decimal.compare,Decimal.compare_signal,Decimal._cmp,Decimal._check_nans,Decimal._compare_check_nans,Decimal._fix_nan
@@ -653,7 +653,7 @@ decimal-copy-exact	proven	Lib/_pydecimal.py	Decimal.copy_abs,Decimal.copy_negate
 decimal-overflow-handle-table	proven	Lib/_pydecimal.py	Overflow.handle
 decimal-fix-nan-exact	proven	Lib/_pydecimal.py	Decimal._fix_nan,InvalidOperation.handle
 decimal-int-trunc-exact	proven	Lib/_pydecimal.py	Decimal.__int__
-decimal-from-float-exact	open	Lib/_pydecimal.py	Decimal.from_float,Decimal.__new__,Decimal.from_number
+decimal-from-float-exact	proven	Lib/_pydecimal.py	Decimal.from_float,Decimal.__new__,Decimal.from_number
 decimal-compare-total-order	proven	Lib/_pydecimal.py	Decimal.compare_total,Decimal._cmp,Decimal._isnan
 decimal-mul-nan-exact	proven	Lib/_pydecimal.py	Decimal.__mul__,Decimal._check_nans,_convert_other
 decimal-normalize-nan-exact	proven	Lib/_pydecimal.py	Decimal.normalize,Decimal._check_nans,Decimal._fix_nan
@@ -1134,7 +1134,7 @@ float-info	proven	Objects/floatobject.c	PyFloat_GetMax,PyFloat_GetMin,PyFloat_Ge
 float-hex-sign	proven	Objects/floatobject.c	
 float-fromhex-trailing-garbage	refuted	Objects/floatobject.c	float_fromhex_impl,hex_from_char
 float-pack8-roundtrip	proven	Objects/floatobject.c	PyFloat_Pack8,PyFloat_Unpack8
-float-pack2-roundtrip	open	Objects/floatobject.c	PyFloat_Pack2,PyFloat_Unpack2
+float-pack2-roundtrip	proven	Objects/floatobject.c	PyFloat_Pack2,PyFloat_Unpack2
 dtoa-fixed-keeps-integer-part	open	Python/dtoa.c	_Py_dg_dtoa
 dtoa-mode3-no-wrap	proven	Python/dtoa.c	_Py_dg_dtoa
 pystrtod-e-format-digit-count	open	Python/pystrtod.c	PyOS_double_to_string,format_float_short
@@ -1171,13 +1171,13 @@ dtoa-strtod-no-number	proven	Python/dtoa.c	_Py_dg_strtod
 dtoa-strtod-sign	proven	Python/dtoa.c	_Py_dg_strtod
 dtoa-strtod-fast-path	proven	Python/dtoa.c	_Py_dg_strtod
 dtoa-special-values	proven	Python/dtoa.c	_Py_dg_dtoa
-float-hash-numeric-tower	open	Objects/floatobject.c	float_hash
-float-hex-roundtrip	open	Objects/floatobject.c	float_hex_impl,float_fromhex_impl
+float-hash-numeric-tower	proven	Objects/floatobject.c	float_hash
+float-hex-roundtrip	proven	Objects/floatobject.c	float_hex_impl,float_fromhex_impl
 float-repr-roundtrip	open	Objects/floatobject.c	float_repr
 strtod-correctly-rounded	open	Python/dtoa.c	_Py_dg_strtod
 dtoa-fixed-correct	open	Python/dtoa.c	_Py_dg_dtoa
 dtoa-shortest-roundtrip	open	Python/dtoa.c	_Py_dg_dtoa
-float-round-half-even	open	Objects/floatobject.c	float___round___impl
+float-round-half-even	proven	Objects/floatobject.c	float___round___impl
 float-as-integer-ratio	proven	Objects/floatobject.c	float_as_integer_ratio_impl
 float-struct-f-orders-agree	refuted	Objects/floatobject.c	PyFloat_Unpack4
 float-pack4-roundtrip	proven	Objects/floatobject.c	PyFloat_Pack4,PyFloat_Unpack4
@@ -1465,9 +1465,9 @@ complex-new-impl-correction	proven	Objects/complexobject.c	complex_new_impl
 complex-from-number-cases	proven	Objects/complexobject.c	complex_from_number_impl
 complex-cabs-branches	proven	Objects/complexobject.c	_Py_c_abs
 complex-float-strings-are-complex-strings	proven	Objects/complexobject.c	complex_from_string_inner,complex_subtype_from_string
-longobj-as-double-rounds	open	Objects/longobject.c	PyLong_AsDouble,_PyLong_Frexp,long_float
+longobj-as-double-rounds	proven	Objects/longobject.c	PyLong_AsDouble,_PyLong_Frexp,long_float
 longobj-true-divide-rounds	open	Objects/longobject.c	long_true_divide
-longobj-from-double	open	Objects/longobject.c	PyLong_FromDouble
+longobj-from-double	proven	Objects/longobject.c	PyLong_FromDouble
 longobj-int-bytes-grammar	proven	Objects/longobject.c	_PyLong_FromBytes,PyLong_FromString,long_from_string_base,long_from_binary_base,long_from_non_binary_base,pylong_int_from_string
 longobj-int-str-grammar	proven	Objects/longobject.c	PyLong_FromUnicodeObject
 longobj-str-round-trip	proven	Objects/longobject.c	long_to_decimal_string_internal,long_to_decimal_string,pylong_int_to_decimal_string
@@ -2768,13 +2768,13 @@ bytecode-create-init-frame	proven	Python/bytecodes.c	opcode:_CREATE_INIT_FRAME
 bytecode-end-for	proven	Python/bytecodes.c	opcode:END_FOR
 bytecode-frame-swap-shallow	proven	Objects/frameobject.c	stack_swap,peek,push_value,top_of_stack
 bytecode-frame-first-line	proven	Objects/frameobject.c	first_line_not_before,marklines
-bytecode-iter-setstate	open	Objects/iterobject.c	iter_setstate
-bytecode-iter-len-reduce	open	Objects/iterobject.c	iter_len,iter_reduce
-bytecode-anext-coroutine	open	Objects/iterobject.c	anextawaitable_iternext,anextawaitable_getiter
-bytecode-enum-reduce	open	Objects/enumobject.c	enum_reduce
-bytecode-reversed-setstate	open	Objects/enumobject.c	reversed_setstate,reversed_len
+bytecode-iter-setstate	proven	Objects/iterobject.c	iter_setstate
+bytecode-iter-len-reduce	proven	Objects/iterobject.c	iter_len,iter_reduce
+bytecode-anext-coroutine	proven	Objects/iterobject.c	anextawaitable_iternext,anextawaitable_getiter
+bytecode-enum-reduce	proven	Objects/enumobject.c	enum_reduce
+bytecode-reversed-setstate	proven	Objects/enumobject.c	reversed_setstate,reversed_len
 bytecode-yield-suspends	proven	Python/bytecodes.c	opcode:YIELD_VALUE,opcode:_YIELD_VALUE
-bytecode-frame-push-pop	open	Objects/frameobject.c	push_value,pop_value,top_of_stack
+bytecode-frame-push-pop	proven	Objects/frameobject.c	push_value,pop_value,top_of_stack
 bytecode-lawful-builtin	proven	Python/bytecodes.c	
 bytecode-gap-str-percent	open	Objects/unicodeobject.c	
 bytecode-gap-float-pow-complex	open	Objects/floatobject.c	
@@ -3393,7 +3393,7 @@ textlibs-binascii-base64-lenient-refusals	proven	Modules/binascii.c	binascii_a2b
 textlibs-binascii-base64-strict-pad-shape	proven	Modules/binascii.c	binascii_a2b_base64_impl
 textlibs-binascii-base32-pad-shape	proven	Modules/binascii.c	binascii_a2b_base32_impl
 textlibs-binascii-base85-group-refusals	proven	Modules/binascii.c	binascii_a2b_base85_impl
-textlibs-base64-a85-wrap-round-trip	open	Lib/base64.py	
+textlibs-base64-a85-wrap-round-trip	proven	Lib/base64.py	
 textlibs-base64-b32-round-trip	proven	Lib/base64.py	b32encode,b32decode,b32hexencode,b32hexdecode
 textlibs-base64-b32-option-law	proven	Lib/base64.py	b32decode
 textlibs-base64-encodebytes-round-trip	proven	Lib/base64.py	encodebytes,decodebytes
@@ -3436,7 +3436,7 @@ textlibs-re-ascii-case	proven	Modules/_sre/sre.c	sre_lower_ascii,_sre_ascii_isca
 textlibs-re-char-loc-ignore	proven	Modules/_sre/sre.c	char_loc_ignore
 textlibs-re-category-negation	proven	Modules/_sre/sre.c	sre_category
 textlibs-re-compile-law	proven	Lib/re/__init__.py	_compile
-textlibs-re-escape-round-trip	open	Lib/re/__init__.py	
+textlibs-re-escape-round-trip	proven	Lib/re/__init__.py	
 textlibs-path-p-splitext	proven	Lib/posixpath.py	splitext
 textlibs-path-n-splitext	proven	Lib/ntpath.py	splitext
 textlibs-path-p-split	proven	Lib/posixpath.py	split
@@ -3444,8 +3444,8 @@ textlibs-path-p-join	proven	Lib/posixpath.py	join
 textlibs-path-p-join-mix	refuted	Lib/posixpath.py	join
 textlibs-path-p-join-fspath-error	refuted	Lib/posixpath.py	join
 textlibs-path-p-join-other-errors	proven	Lib/posixpath.py	join
-textlibs-path-p-normpath-twin	open	Lib/posixpath.py	
-textlibs-path-p-normpath-idempotent	open	Lib/posixpath.py	
+textlibs-path-p-normpath-twin	proven	Lib/posixpath.py	
+textlibs-path-p-normpath-idempotent	proven	Lib/posixpath.py	
 textlibs-path-n-splitroot	proven	Lib/ntpath.py	splitdrive
 textlibs-path-n-join-absolute	proven	Lib/ntpath.py	join
 textlibs-path-n-normpath-relative	refuted	Lib/ntpath.py	
@@ -3457,7 +3457,7 @@ textlibs-csv-round-trip	refuted	Modules/_csv.c	join_reset,join_append_data,join_
 textlibs-csv-round-trip-no-skip	proven	Modules/_csv.c	join_append_data,join_append,join_append_lineterminator,csv_writerow_lock_held,csv_writerow,parse_save_field,parse_add_char,parse_process_char,parse_reset,Reader_iternext_lock_held,Reader_iternext
 textlibs-csv-round-trip-any-terminator	refuted	Modules/_csv.c	parse_process_char,join_append_lineterminator
 textlibs-csv-round-trip-over-limit	refuted	Modules/_csv.c	parse_add_char
-textlibs-csv-round-trip-any-quoting	open	Modules/_csv.c	
+textlibs-csv-round-trip-any-quoting	proven	Modules/_csv.c	
 textlibs-csv-round-trip-not-code-points	open	Modules/_csv.c	
 textlibs-csv-writerow-resets	proven	Modules/_csv.c	join_reset
 textlibs-csv-set-char	proven	Modules/_csv.c	_set_char
@@ -3584,7 +3584,7 @@ textlibs-difflib-longest-hash-fail	proven	Lib/difflib.py	SequenceMatcher.find_lo
 textlibs-difflib-get-opcodes-empty-cache	refuted	Lib/difflib.py	SequenceMatcher.get_opcodes
 textlibs-difflib-restore	proven	Lib/difflib.py	restore,ndiff,Differ.compare,Differ._dump,Differ._plain_replace,Differ._fancy_replace,Differ._fancy_helper,Differ._qformat
 textlibs-difflib-detects	proven	Lib/difflib.py	unified_diff,context_diff
-textlibs-difflib-same-lines	open	Lib/difflib.py	
+textlibs-difflib-same-lines	proven	Lib/difflib.py	
 textlibs-difflib-twins-refuse	refuted	Lib/difflib.py	unified_diff,context_diff,_check_types
 textlibs-difflib-is-line-junk	proven	Lib/difflib.py	IS_LINE_JUNK
 textlibs-difflib-hunk-sides	proven	Lib/difflib.py	unified_diff

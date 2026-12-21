@@ -53,6 +53,8 @@ import PyLean.TextLibs.EmailMbList2
 import PyLean.TextLibs.EmailValue
 import PyLean.TextLibs.ReEngineFast
 import PyLean.TextLibs.PlistDate
+import PyLean.TextLibs.OpenProofs
+import PyLean.TextLibs.ReOpenProofs
 
 /-!
 Text and binary formats, CPython 3.15.2. `Modules/_struct.c` is modelled in
@@ -807,8 +809,8 @@ def entries : List Entry := [
     prop := ``B85GroupRefusals, thm := some ``b85GroupRefusals_proven },
   { id := "textlibs-base64-a85-wrap-round-trip", pyFile := "Lib/base64.py", pyFns := []
     statement := "The Ascii85 round trip holds with wrapcol and adobe."
-    source := "docs: a85encode, a85decode", status := .open
-    prop := ``A85WrapRoundTripC
+    source := "docs: a85encode, a85decode", status := .proven
+    prop := ``A85WrapRoundTripC, thm := some ``OpenProofs.a85WrapRoundTripC_proven
     notes := "Hard part: b2a_ascii85 does not round wrapcol, so newlines fall inside groups, and with adobe the last newline is moved before the trailing ~>. The first is done (a85_filter, TextLibs/BinasciiA85.lean: the loop result is unchanged when ignored characters are taken out). Still needed: the decoder on the encoder output with canonical and pad (generalizing dec85A_main), and the shape of the end of wraplines output for the ~> swap." },
   { id := "textlibs-base64-b32-round-trip", pyFile := "Lib/base64.py"
     pyFns := ["b32encode", "b32decode", "b32hexencode", "b32hexdecode"]
@@ -1014,8 +1016,8 @@ def entries : List Entry := [
     notes := "The caches are not modelled: they only return an earlier result. An unhashable pattern raises at the cache lookup first, which the model's `other` does not separate." },
   { id := "textlibs-re-escape-round-trip", pyFile := "Lib/re/__init__.py", pyFns := []
     statement := "re.escape(s) parses to the literal characters of s, with or without VERBOSE."
-    source := "docs: re.escape", status := .open
-    prop := ``EscapeRoundTrip
+    source := "docs: re.escape", status := .proven
+    prop := ``EscapeRoundTrip, thm := some ``PyLean.TextLibs.ReOpenProofs.escapeRoundTrip_proven
     notes := "100000 random strings and every code point below U+0300 agree on CPython. Needs parseSub walked over the escape branch of the tokenizer." },
   { id := "textlibs-path-p-splitext", pyFile := "Lib/posixpath.py", pyFns := ["splitext"]
     statement := "root + ext == p, an extension starts with a dot, and it holds no separator."
@@ -1050,13 +1052,13 @@ def entries : List Entry := [
     prop := ``JoinPassesOtherErrors, thm := some ``joinPassesOtherErrors_proven },
   { id := "textlibs-path-p-normpath-twin", pyFile := "Lib/posixpath.py", pyFns := []
     statement := "C _Py_normpath_and_size and the Python fallback of posixpath.normpath agree on every path."
-    source := "twin: C and Python", status := .open
-    prop := ``PosixNormpathTwin
+    source := "twin: C and Python", status := .proven
+    prop := ``PosixNormpathTwin, thm := some ``OpenProofs.posixNormpathTwin_proven
     notes := "Both are modelled and agree with CPython on every difftest case. Needs an invariant relating the C output buffer to the fallback's component list." },
   { id := "textlibs-path-p-normpath-idempotent", pyFile := "Lib/posixpath.py", pyFns := []
     statement := "posixpath.normpath is idempotent."
-    source := "invariant", status := .open
-    prop := ``PosixNormpathIdempotent
+    source := "invariant", status := .proven
+    prop := ``PosixNormpathIdempotent, thm := some ``OpenProofs.posixNormpathIdempotent_proven
     notes := "Needs splitOn and intercalate shown inverse on the normal form." },
   { id := "textlibs-path-n-splitroot", pyFile := "Lib/ntpath.py", pyFns := ["splitdrive"]
     statement := "The three parts of splitroot are the path, the root is at most one separator, and a drive letter, a lone separator and neither are told apart."
@@ -1122,8 +1124,8 @@ def entries : List Entry := [
     notes := "The writer has no limit and the reader raises csv.Error. Documented, so this records the assumption and is not for filing." },
   { id := "textlibs-csv-round-trip-any-quoting", pyFile := "Modules/_csv.c", pyFns := []
     statement := "The round trip holds for every quoting style."
-    source := "the assumption of textlibs-csv-round-trip-no-skip", status := .open
-    prop := ``CsvRoundTripAnyQuoting
+    source := "the assumption of textlibs-csv-round-trip-no-skip", status := .proven
+    prop := ``CsvRoundTripAnyQuoting, thm := some ``OpenProofs.csvRoundTripAnyQuoting_proven
     notes := "Held for all six styles in 300000 random dialects and rows on CPython. The proof covers QUOTE_MINIMAL and QUOTE_ALL; the others need the float and None paths of parse_save_field shown not to fire on what the writer quotes." },
   { id := "textlibs-csv-round-trip-not-code-points", pyFile := "Modules/_csv.c", pyFns := []
     statement := "The round trip holds for values that are not code points."
@@ -1672,8 +1674,8 @@ def entries : List Entry := [
     prop := ``DiffDetects, thm := some ``diffDetects_proven },
   { id := "textlibs-difflib-same-lines", pyFile := "Lib/difflib.py", pyFns := []
     statement := "unified_diff yields nothing for two equal lists of str, popular lines included."
-    source := "docstring of unified_diff", status := .open
-    prop := ``SameLinesNoDiff
+    source := "docstring of unified_diff", status := .proven
+    prop := ``SameLinesNoDiff, thm := some ``OpenProofs.sameLinesNoDiff_proven
     notes := "Holds on CPython. A proof has to show that every box on the diagonal keeps to it, which FindLongestDocO does not give when lines are popular." },
   { id := "textlibs-difflib-twins-refuse", pyFile := "Lib/difflib.py", pyFns := ["unified_diff", "context_diff", "_check_types"]
     statement := "unified_diff raises whenever context_diff raises."
