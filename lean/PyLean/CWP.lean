@@ -1,0 +1,25 @@
+import PyLean.Registry
+import PyLean.CWP.Syntax
+import PyLean.CWP.Semantics
+import PyLean.CWP.WP
+import PyLean.CWP.WPTactic
+import PyLean.CWP.CWave1a
+import PyLean.CWP.CWave1b
+import PyLean.CWP.CWave1c
+
+/-!
+PyLean.CWP — Aggregator module for C-level formalization entries emitted by
+`scripts/c_wp/emit_c_wave.py`, `gen_asdl_cwp.py`, and `gen_bytecodes_cwp.py`.
+-/
+
+namespace PyLean.CWP
+
+open PyLean.Registry
+
+/-- All C-WP registry entries (populated wave by wave). -/
+def entries : List Entry :=
+  PyLean.CWP.CWave1a.entries ++
+  PyLean.CWP.CWave1b.entries ++
+  PyLean.CWP.CWave1c.entries
+
+end PyLean.CWP

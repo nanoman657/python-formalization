@@ -7,7 +7,7 @@ Modules/_zstd/decompressor.c	215	281	decompress_lock_held	decompress_lock_held(Z
 Modules/_zstd/decompressor.c	284	300	decompressor_reset_session_lock_held	decompressor_reset_session_lock_held(ZstdDecompressor *self)	todo		
 Modules/_zstd/decompressor.c	303	468	stream_decompress_lock_held	stream_decompress_lock_held(ZstdDecompressor *self, Py_buffer *data, Py_ssize_t max_length)	todo		
 Modules/_zstd/decompressor.c	486	542	_zstd_ZstdDecompressor_new_impl	_zstd_ZstdDecompressor_new_impl(PyTypeObject *type, PyObject *zstd_dict, PyObject *options) /*[clinic end generated code: output=590ca65c1102ff4a input=73879de69bf89f59]*/	todo		
-Modules/_zstd/decompressor.c	545	570	ZstdDecompressor_dealloc	ZstdDecompressor_dealloc(PyObject *ob)	todo		
+Modules/_zstd/decompressor.c	545	570	ZstdDecompressor_dealloc	ZstdDecompressor_dealloc(PyObject *ob)	excluded		no-behaviour: GC/dealloc/free plumbing (ZstdDecompressor_dealloc)
 Modules/_zstd/decompressor.c	584	616	_zstd_ZstdDecompressor_unused_data_get_impl	_zstd_ZstdDecompressor_unused_data_get_impl(ZstdDecompressor *self) /*[clinic end generated code: output=f3a20940f11b6b09 input=0462065c5e60ba01]*/	todo		
 Modules/_zstd/decompressor.c	647	658	_zstd_ZstdDecompressor_decompress_impl	_zstd_ZstdDecompressor_decompress_impl(ZstdDecompressor *self, Py_buffer *data, Py_ssize_t max_length) /*[clinic end generated code: output=a4302b3c940dbec6 input=4ddda5a0bdd00673]*/	todo		
-Modules/_zstd/decompressor.c	689	695	ZstdDecompressor_traverse	ZstdDecompressor_traverse(PyObject *ob, visitproc visit, void *arg)	todo		changed-in-3.15:
+Modules/_zstd/decompressor.c	689	695	ZstdDecompressor_traverse	ZstdDecompressor_traverse(PyObject *ob, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (ZstdDecompressor_traverse)

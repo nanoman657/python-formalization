@@ -29,8 +29,8 @@ Modules/hmacmodule.c	970	975	_hmac_HMAC_name_get_impl	_hmac_HMAC_name_get_impl(H
 Modules/hmacmodule.c	983	987	_hmac_HMAC_block_size_get_impl	_hmac_HMAC_block_size_get_impl(HMACObject *self) /*[clinic end generated code: output=52cb11dee4e80cae input=9dda6b8d43e995b4]*/	todo		
 Modules/hmacmodule.c	995	999	_hmac_HMAC_digest_size_get_impl	_hmac_HMAC_digest_size_get_impl(HMACObject *self) /*[clinic end generated code: output=22eeca1010ac6255 input=5622bb2840025b5a]*/	todo		
 Modules/hmacmodule.c	1002	1007	HMACObject_repr	HMACObject_repr(PyObject *op)	todo		
-Modules/hmacmodule.c	1010	1017	HMACObject_clear	HMACObject_clear(PyObject *op)	todo		
-Modules/hmacmodule.c	1020	1026	HMACObject_dealloc	HMACObject_dealloc(PyObject *op)	todo		changed-in-3.15:
+Modules/hmacmodule.c	1010	1017	HMACObject_clear	HMACObject_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (HMACObject_clear)
+Modules/hmacmodule.c	1020	1026	HMACObject_dealloc	HMACObject_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (HMACObject_dealloc)
 Modules/hmacmodule.c	1073	1084	_hmac_compute_digest_impl	_hmac_compute_digest_impl(PyObject *module, PyObject *key, PyObject *msg, PyObject *digest) /*[clinic end generated code: output=c519b7c4c9f57333 input=1c2bfc2cd8598574]*/	todo		
 Modules/hmacmodule.c	1096	1118	hmac_get_buffer_views	hmac_get_buffer_views(PyObject *key, Py_buffer *keyview, PyObject *msg, Py_buffer *msgview)	todo		changed-in-3.15: new function
 Modules/hmacmodule.c	1153	1157	_hmac_compute_md5_impl	_hmac_compute_md5_impl(PyObject *module, PyObject *key, PyObject *msg) /*[clinic end generated code: output=7837a4ceccbbf636 input=77a4b774c7d61218]*/	todo		changed-in-3.15:
@@ -47,7 +47,7 @@ Modules/hmacmodule.c	1313	1317	_hmac_compute_blake2s_32_impl	_hmac_compute_blake
 Modules/hmacmodule.c	1329	1333	_hmac_compute_blake2b_32_impl	_hmac_compute_blake2b_32_impl(PyObject *module, PyObject *key, PyObject *msg) /*[clinic end generated code: output=765c5c4fb9124636 input=4a35ee058d172f4b]*/	todo		changed-in-3.15:
 Modules/hmacmodule.c	1362	1365	py_hmac_hinfo_ht_hash	py_hmac_hinfo_ht_hash(const void *name)	todo		
 Modules/hmacmodule.c	1368	1371	py_hmac_hinfo_ht_comp	py_hmac_hinfo_ht_comp(const void *a, const void *b)	todo		
-Modules/hmacmodule.c	1374	1381	py_hmac_hinfo_ht_free	py_hmac_hinfo_ht_free(void *hinfo)	todo		
+Modules/hmacmodule.c	1374	1381	py_hmac_hinfo_ht_free	py_hmac_hinfo_ht_free(void *hinfo)	excluded		no-behaviour: GC/dealloc/free plumbing (py_hmac_hinfo_ht_free)
 Modules/hmacmodule.c	1396	1407	py_hmac_hinfo_ht_add	py_hmac_hinfo_ht_add(_Py_hashtable_t *table, const void *key, void *info)	todo		
 Modules/hmacmodule.c	1414	1486	py_hmac_hinfo_ht_new	py_hmac_hinfo_ht_new(void)	todo		
 Modules/hmacmodule.c	1491	1496	hmacmodule_init_hash_info_table	hmacmodule_init_hash_info_table(hmacmodule_state *state)	todo		
@@ -56,8 +56,8 @@ Modules/hmacmodule.c	1517	1529	hmacmodule_init_hmac_type	hmacmodule_init_hmac_ty
 Modules/hmacmodule.c	1532	1544	hmacmodule_init_strings	hmacmodule_init_strings(hmacmodule_state *state)	todo		
 Modules/hmacmodule.c	1547	1558	hmacmodule_init_globals	hmacmodule_init_globals(PyObject *module, hmacmodule_state *state)	todo		
 Modules/hmacmodule.c	1561	1632	hmacmodule_init_cpu_features	hmacmodule_init_cpu_features(hmacmodule_state *state)	todo		changed-in-3.15:
-Modules/hmacmodule.c	1635	1655	hmacmodule_exec	hmacmodule_exec(PyObject *module)	todo		
-Modules/hmacmodule.c	1658	1666	hmacmodule_traverse	hmacmodule_traverse(PyObject *mod, visitproc visit, void *arg)	todo		
-Modules/hmacmodule.c	1669	1680	hmacmodule_clear	hmacmodule_clear(PyObject *mod)	todo		
+Modules/hmacmodule.c	1635	1655	hmacmodule_exec	hmacmodule_exec(PyObject *module)	excluded		no-behaviour: module init/registration hook (hmacmodule_exec)
+Modules/hmacmodule.c	1658	1666	hmacmodule_traverse	hmacmodule_traverse(PyObject *mod, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (hmacmodule_traverse)
+Modules/hmacmodule.c	1669	1680	hmacmodule_clear	hmacmodule_clear(PyObject *mod)	excluded		no-behaviour: GC/dealloc/free plumbing (hmacmodule_clear)
 Modules/hmacmodule.c	1683	1686	hmacmodule_free	hmacmodule_free(void *mod)	todo		
-Modules/hmacmodule.c	1708	1711	PyInit__hmac	PyInit__hmac(void)	todo		
+Modules/hmacmodule.c	1708	1711	PyInit__hmac	PyInit__hmac(void)	excluded		no-behaviour: module init/registration hook (PyInit__hmac)

@@ -12,4 +12,4 @@ Modules/atexitmodule.c	239	243	atexit_clear	atexit_clear(PyObject *module, PyObj
 Modules/atexitmodule.c	252	258	atexit_ncallbacks	atexit_ncallbacks(PyObject *module, PyObject *Py_UNUSED(dummy))	todo		
 Modules/atexitmodule.c	261	297	atexit_unregister_locked	atexit_unregister_locked(PyObject *callbacks, PyObject *func)	todo		
 Modules/atexitmodule.c	309	317	atexit_unregister	atexit_unregister(PyObject *module, PyObject *func)	todo		
-Modules/atexitmodule.c	360	363	PyInit_atexit	PyInit_atexit(void)	todo		
+Modules/atexitmodule.c	360	363	PyInit_atexit	PyInit_atexit(void)	excluded		no-behaviour: module init/registration hook (PyInit_atexit)

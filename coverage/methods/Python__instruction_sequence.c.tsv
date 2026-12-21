@@ -17,6 +17,6 @@ Python/instruction_sequence.c	308	313	InstructionSequenceType_new_label_impl	Ins
 Python/instruction_sequence.c	324	338	InstructionSequenceType_add_nested_impl	InstructionSequenceType_add_nested_impl(_PyInstructionSequence *self, PyObject *nested) /*[clinic end generated code: output=14540fad459f7971 input=f2c482568b3b3c0f]*/	todo		
 Python/instruction_sequence.c	347	354	InstructionSequenceType_get_nested_impl	InstructionSequenceType_get_nested_impl(_PyInstructionSequence *self) /*[clinic end generated code: output=f415112c292630cb input=e429e474c57b95b4]*/	todo		
 Python/instruction_sequence.c	363	404	InstructionSequenceType_get_instructions_impl	InstructionSequenceType_get_instructions_impl(_PyInstructionSequence *self) /*[clinic end generated code: output=23f4f3f894c301b3 input=fbadb5dadb611291]*/	todo		
-Python/instruction_sequence.c	425	431	inst_seq_dealloc	inst_seq_dealloc(PyObject *op)	todo		
-Python/instruction_sequence.c	434	440	inst_seq_traverse	inst_seq_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Python/instruction_sequence.c	443	449	inst_seq_clear	inst_seq_clear(PyObject *op)	todo		
+Python/instruction_sequence.c	425	431	inst_seq_dealloc	inst_seq_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (inst_seq_dealloc)
+Python/instruction_sequence.c	434	440	inst_seq_traverse	inst_seq_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (inst_seq_traverse)
+Python/instruction_sequence.c	443	449	inst_seq_clear	inst_seq_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (inst_seq_clear)

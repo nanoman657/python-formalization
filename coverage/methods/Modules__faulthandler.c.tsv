@@ -38,7 +38,7 @@ Modules/faulthandler.c	1290	1304	stack_overflow	stack_overflow(uintptr_t min_sp,
 Modules/faulthandler.c	1314	1348	faulthandler__stack_overflow_impl	faulthandler__stack_overflow_impl(PyObject *module) /*[clinic end generated code: output=efffba4be522d8fb input=4291594a790b6c35]*/	todo		changed-in-3.15: new function
 Modules/faulthandler.c	1364	1371	faulthandler__raise_exception_impl	faulthandler__raise_exception_impl(PyObject *module, unsigned int code, unsigned int flags) /*[clinic end generated code: output=2346cf318eab10dc input=43a5ba0eb7794504]*/	excluded		platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Modules/faulthandler.c); not in the Linux build this project models
 Modules/faulthandler.c	1403	1431	PyExec_faulthandler	PyExec_faulthandler(PyObject *module) {	todo		changed-in-3.15:
-Modules/faulthandler.c	1451	1454	PyInit_faulthandler	PyInit_faulthandler(void)	todo		
+Modules/faulthandler.c	1451	1454	PyInit_faulthandler	PyInit_faulthandler(void)	excluded		no-behaviour: module init/registration hook (PyInit_faulthandler)
 Modules/faulthandler.c	1457	1472	faulthandler_init_enable	faulthandler_init_enable(void)	todo		
 Modules/faulthandler.c	1475	1504	_PyFaulthandler_Init	_PyFaulthandler_Init(int enable)	todo		
 Modules/faulthandler.c	1506	1555	_PyFaulthandler_Fini	void _PyFaulthandler_Fini(void)	todo		

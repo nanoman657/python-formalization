@@ -4,9 +4,9 @@ Modules/_abc.c	36	43	get_invalidation_counter	get_invalidation_counter(_abcmodul
 Modules/_abc.c	46	53	increment_invalidation_counter	increment_invalidation_counter(_abcmodule_state *state)	todo		
 Modules/_abc.c	73	80	get_cache_version	get_cache_version(_abc_data *impl)	todo		
 Modules/_abc.c	83	90	set_cache_version	set_cache_version(_abc_data *impl, uint64_t version)	todo		
-Modules/_abc.c	93	101	abc_data_traverse	abc_data_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Modules/_abc.c	104	111	abc_data_clear	abc_data_clear(PyObject *op)	todo		
-Modules/_abc.c	114	121	abc_data_dealloc	abc_data_dealloc(PyObject *self)	todo		
+Modules/_abc.c	93	101	abc_data_traverse	abc_data_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (abc_data_traverse)
+Modules/_abc.c	104	111	abc_data_clear	abc_data_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (abc_data_clear)
+Modules/_abc.c	114	121	abc_data_dealloc	abc_data_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (abc_data_dealloc)
 Modules/_abc.c	124	143	abc_data_new	abc_data_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		
 Modules/_abc.c	165	178	_get_impl	_get_impl(PyObject *module, PyObject *self)	todo		
 Modules/_abc.c	181	201	_in_weak_set	_in_weak_set(_abc_data *impl, PyObject **pset, PyObject *obj)	todo		
@@ -22,8 +22,8 @@ Modules/_abc.c	622	696	_abc__abc_instancecheck_impl	_abc__abc_instancecheck_impl
 Modules/_abc.c	717	853	_abc__abc_subclasscheck_impl	_abc__abc_subclasscheck_impl(PyObject *module, PyObject *self, PyObject *subclass) /*[clinic end generated code: output=b56c9e4a530e3894 input=5bf1ef712f5d3610]*/	todo		
 Modules/_abc.c	857	919	subclasscheck_check_registry	subclasscheck_check_registry(_abc_data *impl, PyObject *subclass, PyObject **result)	todo		
 Modules/_abc.c	932	937	_abc_get_cache_token_impl	_abc_get_cache_token_impl(PyObject *module) /*[clinic end generated code: output=c7d87841e033dacc input=d87acc04492f6bf3]*/	todo		
-Modules/_abc.c	952	962	_abcmodule_exec	_abcmodule_exec(PyObject *module)	todo		
-Modules/_abc.c	965	970	_abcmodule_traverse	_abcmodule_traverse(PyObject *module, visitproc visit, void *arg)	todo		
-Modules/_abc.c	973	978	_abcmodule_clear	_abcmodule_clear(PyObject *module)	todo		
+Modules/_abc.c	952	962	_abcmodule_exec	_abcmodule_exec(PyObject *module)	excluded		no-behaviour: module init/registration hook (_abcmodule_exec)
+Modules/_abc.c	965	970	_abcmodule_traverse	_abcmodule_traverse(PyObject *module, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (_abcmodule_traverse)
+Modules/_abc.c	973	978	_abcmodule_clear	_abcmodule_clear(PyObject *module)	excluded		no-behaviour: GC/dealloc/free plumbing (_abcmodule_clear)
 Modules/_abc.c	981	984	_abcmodule_free	_abcmodule_free(void *module)	todo		
-Modules/_abc.c	1007	1010	PyInit__abc	PyInit__abc(void)	todo		
+Modules/_abc.c	1007	1010	PyInit__abc	PyInit__abc(void)	excluded		no-behaviour: module init/registration hook (PyInit__abc)

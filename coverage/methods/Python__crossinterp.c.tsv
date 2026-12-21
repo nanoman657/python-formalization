@@ -2,7 +2,7 @@ file	line	endline	name	signature	status	entry	note
 Python/crossinterp.c	21	34	_Py_GetMainfile	_Py_GetMainfile(char *buffer, size_t maxlen)	todo		
 Python/crossinterp.c	38	53	runpy_run_path	runpy_run_path(const char *filename, const char *modname)	todo		
 Python/crossinterp.c	57	64	set_exc_with_cause	set_exc_with_cause(PyObject *exctype, const char *msg)	todo		
-Python/crossinterp.c	84	90	sync_module_clear	sync_module_clear(struct sync_module *data)	todo		
+Python/crossinterp.c	84	90	sync_module_clear	sync_module_clear(struct sync_module *data)	excluded		no-behaviour: GC/dealloc/free plumbing (sync_module_clear)
 Python/crossinterp.c	93	103	sync_module_capture_exc	sync_module_capture_exc(PyThreadState *tstate, struct sync_module *data)	todo		
 Python/crossinterp.c	107	195	ensure_isolated_main	ensure_isolated_main(PyThreadState *tstate, struct sync_module *main)	todo		
 Python/crossinterp.c	199	204	main_mod_matches	main_mod_matches(PyObject *expected)	todo		
@@ -13,7 +13,7 @@ Python/crossinterp.c	273	284	_Py_CallInInterpreterAndRawFree	_Py_CallInInterpret
 Python/crossinterp.c	307	314	_PyXIData_New	_PyXIData_New(void)	todo		
 Python/crossinterp.c	317	322	_PyXIData_Free	_PyXIData_Free(_PyXIData_t *xid)	todo		
 Python/crossinterp.c	328	336	_xidata_init	_xidata_init(_PyXIData_t *xidata)	todo		
-Python/crossinterp.c	339	352	_xidata_clear	_xidata_clear(_PyXIData_t *xidata)	todo		
+Python/crossinterp.c	339	352	_xidata_clear	_xidata_clear(_PyXIData_t *xidata)	excluded		no-behaviour: GC/dealloc/free plumbing (_xidata_clear)
 Python/crossinterp.c	355	376	_PyXIData_Init	_PyXIData_Init(_PyXIData_t *xidata, PyInterpreterState *interp, void *shared, PyObject *obj, xid_newobjfunc new_object)	todo		
 Python/crossinterp.c	379	395	_PyXIData_InitWithSize	_PyXIData_InitWithSize(_PyXIData_t *xidata, PyInterpreterState *interp, const size_t size, PyObject *obj, xid_newobjfunc new_object)	todo		
 Python/crossinterp.c	398	406	_PyXIData_Clear	_PyXIData_Clear(PyInterpreterState *interp, _PyXIData_t *xidata)	todo		

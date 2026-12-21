@@ -42,11 +42,11 @@ Objects/codeobject.c	1256	1273	PyCode_Addr2Location	PyCode_Addr2Location(PyCodeO
 Objects/codeobject.c	1277	1279	at_end	at_end(PyCodeAddressRange *bounds) {	todo		
 Objects/codeobject.c	1282	1290	_PyLineTable_PreviousAddressRange	_PyLineTable_PreviousAddressRange(PyCodeAddressRange *range)	todo		
 Objects/codeobject.c	1293	1301	_PyLineTable_NextAddressRange	_PyLineTable_NextAddressRange(PyCodeAddressRange *range)	todo		
-Objects/codeobject.c	1312	1317	lineiter_dealloc	lineiter_dealloc(PyObject *self)	todo		
+Objects/codeobject.c	1312	1317	lineiter_dealloc	lineiter_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (lineiter_dealloc)
 Objects/codeobject.c	1320	1326	_source_offset_converter	_source_offset_converter(void *arg) {	todo		
 Objects/codeobject.c	1329	1347	lineiter_next	lineiter_next(PyObject *self)	todo		
 Objects/codeobject.c	1393	1402	new_linesiterator	new_linesiterator(PyCodeObject *code)	todo		
-Objects/codeobject.c	1416	1421	positionsiter_dealloc	positionsiter_dealloc(PyObject *self)	todo		
+Objects/codeobject.c	1416	1421	positionsiter_dealloc	positionsiter_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (positionsiter_dealloc)
 Objects/codeobject.c	1424	1440	positionsiter_next	positionsiter_next(PyObject *self)	todo		
 Objects/codeobject.c	1486	1497	code_positionsiterator	code_positionsiterator(PyObject *self, PyObject* Py_UNUSED(args))	todo		
 Objects/codeobject.c	1512	1515	code_extra_size	code_extra_size(Py_ssize_t n)	todo		
@@ -78,7 +78,7 @@ Objects/codeobject.c	2246	2249	PyCode_GetCode	PyCode_GetCode(PyCodeObject *co)	t
 Objects/codeobject.c	2288	2371	code_new_impl	code_new_impl(PyTypeObject *type, int argcount, int posonlyargcount, int kwonlyargcount, int nlocals, int stacksize, int flags, PyObject *code, PyObject *consts, PyObject *names, PyObject *varnames, PyObject *filename, PyObject *name, PyObject *qualname, int firstlineno, PyObject *linetable, PyObject *exceptiontable, PyObject *freevars, PyObject *cellvars) /*[clinic end generated code: output=069fa20d299f9dda input=e31da3c41ad8064a]*/	todo		
 Objects/codeobject.c	2374	2395	free_monitoring_data	free_monitoring_data(_PyCoMonitoringData *data)	todo		
 Objects/codeobject.c	2398	2469	code_dealloc	code_dealloc(PyObject *self)	todo		
-Objects/codeobject.c	2473	2478	code_traverse	code_traverse(PyObject *self, visitproc visit, void *arg)	todo		
+Objects/codeobject.c	2473	2478	code_traverse	code_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (code_traverse)
 Objects/codeobject.c	2482	2499	code_repr	code_repr(PyObject *self)	todo		
 Objects/codeobject.c	2502	2588	code_richcompare	code_richcompare(PyObject *self, PyObject *other, int op)	todo		changed-in-3.15:
 Objects/codeobject.c	2591	2629	code_hash	code_hash(PyObject *self)	todo		

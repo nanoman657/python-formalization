@@ -4,9 +4,9 @@ Objects/weakrefobject.c	62	75	init_weakref	init_weakref(PyWeakReference *self, P
 Objects/weakrefobject.c	79	103	clear_weakref_lock_held	clear_weakref_lock_held(PyWeakReference *self, PyObject **callback)	todo		
 Objects/weakrefobject.c	107	118	clear_weakref	clear_weakref(PyObject *op)	todo		
 Objects/weakrefobject.c	133	138	_PyWeakref_ClearRef	_PyWeakref_ClearRef(PyWeakReference *self)	todo		
-Objects/weakrefobject.c	141	146	weakref_dealloc	weakref_dealloc(PyObject *self)	todo		
-Objects/weakrefobject.c	150	155	gc_traverse	gc_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Objects/weakrefobject.c	159	168	gc_clear	gc_clear(PyObject *op)	todo		
+Objects/weakrefobject.c	141	146	weakref_dealloc	weakref_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (weakref_dealloc)
+Objects/weakrefobject.c	150	155	gc_traverse	gc_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (gc_traverse)
+Objects/weakrefobject.c	159	168	gc_clear	gc_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (gc_clear)
 Objects/weakrefobject.c	172	187	weakref_vectorcall	weakref_vectorcall(PyObject *self, PyObject *const *args, size_t nargsf, PyObject *kwnames)	todo		
 Objects/weakrefobject.c	190	202	weakref_hash_lock_held	weakref_hash_lock_held(PyWeakReference *self)	todo		
 Objects/weakrefobject.c	205	213	weakref_hash	weakref_hash(PyObject *op)	todo		
@@ -31,7 +31,7 @@ Objects/weakrefobject.c	629	645	proxy_repr	proxy_repr(PyObject *proxy)	todo
 Objects/weakrefobject.c	649	658	proxy_setattr	proxy_setattr(PyObject *proxy, PyObject *name, PyObject *value)	todo		
 Objects/weakrefobject.c	661	673	proxy_richcompare	proxy_richcompare(PyObject *proxy, PyObject *v, int op)	todo		changed-in-3.15:
 Objects/weakrefobject.c	712	721	proxy_bool	proxy_bool(PyObject *proxy)	todo		
-Objects/weakrefobject.c	724	729	proxy_dealloc	proxy_dealloc(PyObject *self)	todo		
+Objects/weakrefobject.c	724	729	proxy_dealloc	proxy_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (proxy_dealloc)
 Objects/weakrefobject.c	734	743	proxy_contains	proxy_contains(PyObject *proxy, PyObject *value)	todo		
 Objects/weakrefobject.c	748	757	proxy_length	proxy_length(PyObject *proxy)	todo		
 Objects/weakrefobject.c	762	776	proxy_setitem	proxy_setitem(PyObject *proxy, PyObject *key, PyObject *value)	todo		

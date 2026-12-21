@@ -9,4 +9,4 @@ Modules/_tracemalloc.c	134	138	_tracemalloc_get_traceback_limit_impl	_tracemallo
 Modules/_tracemalloc.c	149	153	_tracemalloc_get_tracemalloc_memory_impl	_tracemalloc_get_tracemalloc_memory_impl(PyObject *module) /*[clinic end generated code: output=e3f14e280a55f5aa input=5d919c0f4d5132ad]*/	todo		
 Modules/_tracemalloc.c	166	170	_tracemalloc_get_traced_memory_impl	_tracemalloc_get_traced_memory_impl(PyObject *module) /*[clinic end generated code: output=5b167189adb9e782 input=b06e7a1a4914fc21]*/	todo		
 Modules/_tracemalloc.c	183	188	_tracemalloc_reset_peak_impl	_tracemalloc_reset_peak_impl(PyObject *module) /*[clinic end generated code: output=140c2870f691dbb2 input=4103319210f46286]*/	todo		
-Modules/_tracemalloc.c	219	236	PyInit__tracemalloc	PyInit__tracemalloc(void)	todo		changed-in-3.15:
+Modules/_tracemalloc.c	219	236	PyInit__tracemalloc	PyInit__tracemalloc(void)	excluded		no-behaviour: module init/registration hook (PyInit__tracemalloc)

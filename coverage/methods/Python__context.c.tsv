@@ -25,9 +25,9 @@ Python/context.c	508	519	context_new_from_vars	context_new_from_vars(PyHamtObjec
 Python/context.c	523	536	context_get	context_get(void)	todo		
 Python/context.c	539	548	context_check_key_type	context_check_key_type(PyObject *key)	todo		
 Python/context.c	551	559	context_tp_new	context_tp_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		
-Python/context.c	562	568	context_tp_clear	context_tp_clear(PyObject *op)	todo		
-Python/context.c	571	577	context_tp_traverse	context_tp_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Python/context.c	580	590	context_tp_dealloc	context_tp_dealloc(PyObject *self)	todo		
+Python/context.c	562	568	context_tp_clear	context_tp_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (context_tp_clear)
+Python/context.c	571	577	context_tp_traverse	context_tp_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (context_tp_traverse)
+Python/context.c	580	590	context_tp_dealloc	context_tp_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (context_tp_dealloc)
 Python/context.c	593	600	context_tp_iter	context_tp_iter(PyObject *op)	todo		changed-in-3.15:
 Python/context.c	603	630	context_tp_richcompare	context_tp_richcompare(PyObject *v, PyObject *w, int op)	todo		changed-in-3.15:
 Python/context.c	633	640	context_tp_len	context_tp_len(PyObject *op)	todo		changed-in-3.15:
@@ -44,18 +44,18 @@ Python/context.c	886	911	contextvar_del	contextvar_del(PyContextVar *var)	todo		
 Python/context.c	914	939	contextvar_generate_hash	contextvar_generate_hash(void *addr, PyObject *name)	todo		
 Python/context.c	942	976	contextvar_new	contextvar_new(PyObject *name, PyObject *def)	todo		
 Python/context.c	989	1002	contextvar_tp_new	contextvar_tp_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		
-Python/context.c	1005	1016	contextvar_tp_clear	contextvar_tp_clear(PyObject *op)	todo		
-Python/context.c	1019	1025	contextvar_tp_traverse	contextvar_tp_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Python/context.c	1028	1033	contextvar_tp_dealloc	contextvar_tp_dealloc(PyObject *self)	todo		
+Python/context.c	1005	1016	contextvar_tp_clear	contextvar_tp_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (contextvar_tp_clear)
+Python/context.c	1019	1025	contextvar_tp_traverse	contextvar_tp_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (contextvar_tp_traverse)
+Python/context.c	1028	1033	contextvar_tp_dealloc	contextvar_tp_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (contextvar_tp_dealloc)
 Python/context.c	1036	1040	contextvar_tp_hash	contextvar_tp_hash(PyObject *op)	todo		
 Python/context.c	1043	1080	contextvar_tp_repr	contextvar_tp_repr(PyObject *op)	todo		
 Python/context.c	1100	1114	_contextvars_ContextVar_get_impl	_contextvars_ContextVar_get_impl(PyContextVar *self, PyObject *default_value) /*[clinic end generated code: output=0746bd0aa2ced7bf input=83814c6aef4a9fe3]*/	todo		
 Python/context.c	1132	1136	_contextvars_ContextVar_set_impl	_contextvars_ContextVar_set_impl(PyContextVar *self, PyObject *value) /*[clinic end generated code: output=1b562d35cc79c806 input=04ef8dcd810f5be6]*/	todo		
 Python/context.c	1150	1164	_contextvars_ContextVar_reset_impl	_contextvars_ContextVar_reset_impl(PyContextVar *self, PyObject *token) /*[clinic end generated code: output=3205d2bdff568521 input=dd33cfcb18c00e37]*/	todo		
 Python/context.c	1215	1220	token_tp_new	token_tp_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		
-Python/context.c	1223	1230	token_tp_clear	token_tp_clear(PyObject *op)	todo		
-Python/context.c	1233	1240	token_tp_traverse	token_tp_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Python/context.c	1243	1248	token_tp_dealloc	token_tp_dealloc(PyObject *self)	todo		
+Python/context.c	1223	1230	token_tp_clear	token_tp_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (token_tp_clear)
+Python/context.c	1233	1240	token_tp_traverse	token_tp_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (token_tp_traverse)
+Python/context.c	1243	1248	token_tp_dealloc	token_tp_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (token_tp_dealloc)
 Python/context.c	1251	1280	token_tp_repr	token_tp_repr(PyObject *op)	todo		
 Python/context.c	1283	1287	token_get_var	token_get_var(PyObject *op, void *Py_UNUSED(ignored))	todo		
 Python/context.c	1290	1298	token_get_old_value	token_get_old_value(PyObject *op, void *Py_UNUSED(ignored))	todo		

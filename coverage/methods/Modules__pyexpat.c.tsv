@@ -41,9 +41,9 @@ Modules/pyexpat.c	1425	1434	pyexpat_xmlparser_SetAllocTrackerActivationThreshold
 Modules/pyexpat.c	1465	1474	pyexpat_xmlparser_SetAllocTrackerMaximumAmplification_impl	pyexpat_xmlparser_SetAllocTrackerMaximumAmplification_impl(xmlparseobject *self, PyTypeObject *cls, float max_factor) /*[clinic end generated code: output=6e44bd48c9b112a0 input=dd23ea3ef2069b69]*/	todo		
 Modules/pyexpat.c	1523	1564	PyUnknownEncodingHandler	PyUnknownEncodingHandler(void *encodingHandlerData, const XML_Char *name, XML_Encoding *info)	todo		
 Modules/pyexpat.c	1568	1627	newxmlparseobject	newxmlparseobject(pyexpat_state *state, const char *encoding, const char *namespace_separator, PyObject *intern)	todo		
-Modules/pyexpat.c	1630	1639	xmlparse_traverse	xmlparse_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Modules/pyexpat.c	1642	1652	xmlparse_clear	xmlparse_clear(PyObject *op)	todo		
-Modules/pyexpat.c	1655	1677	xmlparse_dealloc	xmlparse_dealloc(PyObject *op)	todo		
+Modules/pyexpat.c	1630	1639	xmlparse_traverse	xmlparse_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (xmlparse_traverse)
+Modules/pyexpat.c	1642	1652	xmlparse_clear	xmlparse_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (xmlparse_clear)
+Modules/pyexpat.c	1655	1677	xmlparse_dealloc	xmlparse_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (xmlparse_dealloc)
 Modules/pyexpat.c	1681	1692	xmlparse_handler_getter	xmlparse_handler_getter(PyObject *op, void *closure)	todo		
 Modules/pyexpat.c	1695	1740	xmlparse_handler_setter	xmlparse_handler_setter(PyObject *op, PyObject *v, void *closure)	todo		changed-in-3.15:
 Modules/pyexpat.c	1760	1764	xmlparse_buffer_text_getter	xmlparse_buffer_text_getter(PyObject *op, void *Py_UNUSED(closure))	todo		
@@ -66,9 +66,9 @@ Modules/pyexpat.c	2251	2300	add_errors_module	add_errors_module(PyObject *mod)	t
 Modules/pyexpat.c	2303	2335	add_model_module	add_model_module(PyObject *mod)	todo		
 Modules/pyexpat.c	2339	2364	add_features	add_features(PyObject *mod)	todo		
 Modules/pyexpat.c	2368	2377	pyexpat_capsule_destructor	pyexpat_capsule_destructor(PyObject *capsule)	todo		
-Modules/pyexpat.c	2381	2544	pyexpat_exec	pyexpat_exec(PyObject *mod)	todo		changed-in-3.15:
-Modules/pyexpat.c	2547	2554	pyexpat_traverse	pyexpat_traverse(PyObject *module, visitproc visit, void *arg)	todo		
-Modules/pyexpat.c	2557	2564	pyexpat_clear	pyexpat_clear(PyObject *module)	todo		
+Modules/pyexpat.c	2381	2544	pyexpat_exec	pyexpat_exec(PyObject *mod)	excluded		no-behaviour: module init/registration hook (pyexpat_exec)
+Modules/pyexpat.c	2547	2554	pyexpat_traverse	pyexpat_traverse(PyObject *module, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (pyexpat_traverse)
+Modules/pyexpat.c	2557	2564	pyexpat_clear	pyexpat_clear(PyObject *module)	excluded		no-behaviour: GC/dealloc/free plumbing (pyexpat_clear)
 Modules/pyexpat.c	2567	2570	pyexpat_free	pyexpat_free(void *module)	todo		
-Modules/pyexpat.c	2593	2596	PyInit_pyexpat	PyInit_pyexpat(void)	todo		
+Modules/pyexpat.c	2593	2596	PyInit_pyexpat	PyInit_pyexpat(void)	excluded		no-behaviour: module init/registration hook (PyInit_pyexpat)
 Modules/pyexpat.c	2599	2613	clear_handlers	clear_handlers(xmlparseobject *self, int initial)	todo		

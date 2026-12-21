@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
-Python/optimizer_analysis.c	59	83	dump_abstract_stack	dump_abstract_stack(_Py_UOpsAbstractFrame *frame, JitOptRef *stack_pointer)	todo		changed-in-3.15: new function
-Python/optimizer_analysis.c	86	97	dump_uop	dump_uop(JitOptContext *ctx, const char *label, int index, const _PyUOpInstruction *instr, JitOptRef *stack_pointer)	todo		changed-in-3.15: new function
-Python/optimizer_analysis.c	100	108	dump_uops	dump_uops(JitOptContext *ctx, const char *label, _PyUOpInstruction *start, JitOptRef *stack_pointer)	todo		changed-in-3.15: new function
+Python/optimizer_analysis.c	59	83	dump_abstract_stack	dump_abstract_stack(_Py_UOpsAbstractFrame *frame, JitOptRef *stack_pointer)	excluded		no-behaviour: diagnostic/debug dumper (dump_abstract_stack) in Python/optimizer_analysis.c
+Python/optimizer_analysis.c	86	97	dump_uop	dump_uop(JitOptContext *ctx, const char *label, int index, const _PyUOpInstruction *instr, JitOptRef *stack_pointer)	excluded		no-behaviour: diagnostic/debug dumper (dump_uop) in Python/optimizer_analysis.c
+Python/optimizer_analysis.c	100	108	dump_uops	dump_uops(JitOptContext *ctx, const char *label, _PyUOpInstruction *start, JitOptRef *stack_pointer)	excluded		no-behaviour: diagnostic/debug dumper (dump_uops) in Python/optimizer_analysis.c
 Python/optimizer_analysis.c	120	125	get_mutations	get_mutations(PyObject* dict) {	todo		
 Python/optimizer_analysis.c	128	132	increment_mutations	increment_mutations(PyObject* dict) {	todo		
 Python/optimizer_analysis.c	141	150	globals_watcher_callback	globals_watcher_callback(PyDict_WatchEvent event, PyObject* dict, PyObject* key, PyObject* new_value)	todo		

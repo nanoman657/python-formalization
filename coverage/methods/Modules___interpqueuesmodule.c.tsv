@@ -79,7 +79,7 @@ Modules/_interpqueuesmodule.c	1761	1772	_interpqueues_get_queue_defaults_impl	_i
 Modules/_interpqueuesmodule.c	1782	1794	_interpqueues_is_full_impl	_interpqueues_is_full_impl(PyObject *module, int64_t qid) /*[clinic end generated code: output=47a6e18477cddfee input=25d86a327ed3a2e7]*/	todo		changed-in-3.15: new function
 Modules/_interpqueuesmodule.c	1804	1814	_interpqueues_get_count_impl	_interpqueues_get_count_impl(PyObject *module, int64_t qid) /*[clinic end generated code: output=fb9e66e829cdd964 input=ce47690e7598884b]*/	todo		changed-in-3.15: new function
 Modules/_interpqueuesmodule.c	1826	1853	_interpqueues__register_heap_types_impl	_interpqueues__register_heap_types_impl(PyObject *module, PyTypeObject *queuetype, PyObject *emptyerror, PyObject *fullerror) /*[clinic end generated code: output=f33f6e8b5af905cd input=57d24ae405eda521]*/	todo		changed-in-3.15: new function
-Modules/_interpqueuesmodule.c	1880	1901	module_exec	module_exec(PyObject *mod)	todo		
+Modules/_interpqueuesmodule.c	1880	1901	module_exec	module_exec(PyObject *mod)	excluded		no-behaviour: module init/registration hook (module_exec)
 Modules/_interpqueuesmodule.c	1912	1916	module_traverse	module_traverse(PyObject *mod, visitproc visit, void *arg)	todo		
 Modules/_interpqueuesmodule.c	1919	1925	module_clear	module_clear(PyObject *mod)	todo		
 Modules/_interpqueuesmodule.c	1928	1936	module_free	module_free(void *mod)	todo		

@@ -20,7 +20,7 @@ Modules/zlibmodule.c	561	616	zlib_compressobj_impl	zlib_compressobj_impl(PyObjec
 Modules/zlibmodule.c	619	640	set_inflate_zdict	set_inflate_zdict(zlibstate *state, compobject *self)	todo		
 Modules/zlibmodule.c	655	702	zlib_decompressobj_impl	zlib_decompressobj_impl(PyObject *module, int wbits, PyObject *zdict) /*[clinic end generated code: output=3069b99994f36906 input=d3832b8511fc977b]*/	todo		
 Modules/zlibmodule.c	705	719	compobject_dealloc_impl	compobject_dealloc_impl(PyObject *op, int (*dealloc)(z_streamp))	todo		changed-in-3.15:
-Modules/zlibmodule.c	722	728	compobject_traverse	compobject_traverse(PyObject *op, visitproc visit, void *arg)	todo		
+Modules/zlibmodule.c	722	728	compobject_traverse	compobject_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (compobject_traverse)
 Modules/zlibmodule.c	731	734	Comp_dealloc	Comp_dealloc(PyObject *op)	todo		
 Modules/zlibmodule.c	737	740	Decomp_dealloc	Decomp_dealloc(PyObject *op)	todo		
 Modules/zlibmodule.c	758	811	zlib_Compress_compress_impl	zlib_Compress_compress_impl(compobject *self, PyTypeObject *cls, Py_buffer *data) /*[clinic end generated code: output=6731b3f0ff357ca6 input=04d00f65ab01d260]*/	todo		changed-in-3.15:
@@ -34,8 +34,8 @@ Modules/zlibmodule.c	1160	1203	zlib_Decompress_copy_impl	zlib_Decompress_copy_im
 Modules/zlibmodule.c	1213	1217	zlib_Decompress___copy___impl	zlib_Decompress___copy___impl(compobject *self, PyTypeObject *cls) /*[clinic end generated code: output=cf1e6473744f53fa input=cc3143067b622bdf]*/	todo		
 Modules/zlibmodule.c	1229	1234	zlib_Decompress___deepcopy___impl	zlib_Decompress___deepcopy___impl(compobject *self, PyTypeObject *cls, PyObject *memo) /*[clinic end generated code: output=34f7b719a0c0d51b input=fc13b9c58622544e]*/	todo		
 Modules/zlibmodule.c	1250	1356	zlib_Decompress_flush_impl	zlib_Decompress_flush_impl(compobject *self, PyTypeObject *cls, Py_ssize_t length) /*[clinic end generated code: output=4532fc280bd0f8f2 input=42f1f4b75230e2cd]*/	todo		changed-in-3.15:
-Modules/zlibmodule.c	1384	1398	ZlibDecompressor_dealloc	ZlibDecompressor_dealloc(PyObject *op)	todo		changed-in-3.15:
-Modules/zlibmodule.c	1401	1407	ZlibDecompressor_traverse	ZlibDecompressor_traverse(PyObject *op, visitproc visit, void *arg)	todo		
+Modules/zlibmodule.c	1384	1398	ZlibDecompressor_dealloc	ZlibDecompressor_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (ZlibDecompressor_dealloc)
+Modules/zlibmodule.c	1401	1407	ZlibDecompressor_traverse	ZlibDecompressor_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (ZlibDecompressor_traverse)
 Modules/zlibmodule.c	1410	1431	set_inflate_zdict_ZlibDecompressor	set_inflate_zdict_ZlibDecompressor(zlibstate *state, ZlibDecompressor *self)	todo		
 Modules/zlibmodule.c	1434	1470	arrange_output_buffer_with_maximum	arrange_output_buffer_with_maximum(uint32_t *avail_out, uint8_t **next_out, PyObject **buffer, Py_ssize_t length, Py_ssize_t max_length)	todo		
 Modules/zlibmodule.c	1479	1573	decompress_buf	decompress_buf(ZlibDecompressor *self, Py_ssize_t max_length)	todo		changed-in-3.15:
@@ -49,8 +49,8 @@ Modules/zlibmodule.c	1954	1970	zlib_adler32_combine_impl	zlib_adler32_combine_im
 Modules/zlibmodule.c	1988	2019	zlib_crc32_impl	zlib_crc32_impl(PyObject *module, Py_buffer *data, unsigned int value) /*[clinic end generated code: output=b217562e4fe6d6a6 input=1229cb2fb5ea948a]*/	todo		
 Modules/zlibmodule.c	2042	2058	zlib_crc32_combine_impl	zlib_crc32_combine_impl(PyObject *module, unsigned int crc1, unsigned int crc2, PyObject *len2) /*[clinic end generated code: output=c4def907c602e6eb input=9c8a065d9040dc66]*/	todo		changed-in-3.15: new function
 Modules/zlibmodule.c	2061	2079	zlib_getattr	zlib_getattr(PyObject *self, PyObject *args)	todo		changed-in-3.15: new function
-Modules/zlibmodule.c	2179	2187	zlib_clear	zlib_clear(PyObject *mod)	todo		
-Modules/zlibmodule.c	2190	2198	zlib_traverse	zlib_traverse(PyObject *mod, visitproc visit, void *arg)	todo		
+Modules/zlibmodule.c	2179	2187	zlib_clear	zlib_clear(PyObject *mod)	excluded		no-behaviour: GC/dealloc/free plumbing (zlib_clear)
+Modules/zlibmodule.c	2190	2198	zlib_traverse	zlib_traverse(PyObject *mod, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (zlib_traverse)
 Modules/zlibmodule.c	2201	2204	zlib_free	zlib_free(void *mod)	todo		
-Modules/zlibmodule.c	2207	2291	zlib_exec	zlib_exec(PyObject *mod)	todo		changed-in-3.15:
-Modules/zlibmodule.c	2314	2317	PyInit_zlib	PyInit_zlib(void)	todo		
+Modules/zlibmodule.c	2207	2291	zlib_exec	zlib_exec(PyObject *mod)	excluded		no-behaviour: module init/registration hook (zlib_exec)
+Modules/zlibmodule.c	2314	2317	PyInit_zlib	PyInit_zlib(void)	excluded		no-behaviour: module init/registration hook (PyInit_zlib)

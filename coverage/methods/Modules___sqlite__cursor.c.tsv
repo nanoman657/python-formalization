@@ -5,9 +5,9 @@ Modules/_sqlite/cursor.c	71	86	cursor_sqlite3_internal_error	cursor_sqlite3_inte
 Modules/_sqlite/cursor.c	89	94	cursor_cannot_reset_stmt_error	cursor_cannot_reset_stmt_error(pysqlite_Cursor *cursor, int chain_exceptions)	todo		changed-in-3.15: new function
 Modules/_sqlite/cursor.c	111	144	pysqlite_cursor_init_impl	pysqlite_cursor_init_impl(pysqlite_Cursor *self, pysqlite_Connection *connection) /*[clinic end generated code: output=ac59dce49a809ca8 input=23d4265b534989fb]*/	todo		changed-in-3.15:
 Modules/_sqlite/cursor.c	147	158	stmt_reset	stmt_reset(pysqlite_Statement *self)	todo		
-Modules/_sqlite/cursor.c	161	172	cursor_traverse	cursor_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Modules/_sqlite/cursor.c	175	194	cursor_clear	cursor_clear(PyObject *op)	todo		changed-in-3.15:
-Modules/_sqlite/cursor.c	197	206	cursor_dealloc	cursor_dealloc(PyObject *op)	todo		
+Modules/_sqlite/cursor.c	161	172	cursor_traverse	cursor_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (cursor_traverse)
+Modules/_sqlite/cursor.c	175	194	cursor_clear	cursor_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (cursor_clear)
+Modules/_sqlite/cursor.c	197	206	cursor_dealloc	cursor_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (cursor_dealloc)
 Modules/_sqlite/cursor.c	209	233	_pysqlite_get_converter	_pysqlite_get_converter(pysqlite_state *state, const char *keystr, Py_ssize_t keylen)	todo		changed-in-3.15:
 Modules/_sqlite/cursor.c	236	312	pysqlite_build_row_cast_map	pysqlite_build_row_cast_map(pysqlite_Cursor* self)	todo		changed-in-3.15:
 Modules/_sqlite/cursor.c	315	335	_pysqlite_build_column_name	_pysqlite_build_column_name(pysqlite_Cursor *self, const char *colname)	todo		

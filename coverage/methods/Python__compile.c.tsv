@@ -1,8 +1,8 @@
 file	line	endline	name	signature	status	entry	note
 Python/compile.c	112	156	compiler_setup	compiler_setup(compiler *c, mod_ty mod, PyObject *filename, PyCompilerFlags *flags, int optimize, PyArena *arena, PyObject *module)	todo		changed-in-3.15:
-Python/compile.c	159	169	compiler_free	compiler_free(compiler *c)	todo		changed-in-3.15:
+Python/compile.c	159	169	compiler_free	compiler_free(compiler *c)	excluded		no-behaviour: GC/dealloc/free plumbing (compiler_free)
 Python/compile.c	172	185	new_compiler	new_compiler(mod_ty mod, PyObject *filename, PyCompilerFlags *pflags, int optimize, PyArena *arena, PyObject *module)	todo		changed-in-3.15:
-Python/compile.c	188	206	compiler_unit_free	compiler_unit_free(struct compiler_unit *u)	todo		
+Python/compile.c	188	206	compiler_unit_free	compiler_unit_free(struct compiler_unit *u)	excluded		no-behaviour: GC/dealloc/free plumbing (compiler_unit_free)
 Python/compile.c	211	234	_PyCompile_MaybeAddStaticAttributeToClass	_PyCompile_MaybeAddStaticAttributeToClass(compiler *c, expr_ty e)	todo		
 Python/compile.c	237	337	_PyCompile_SetQualname	_PyCompile_SetQualname(compiler *c)	todo		changed-in-3.15: new function
 Python/compile.c	343	452	const_cache_insert	const_cache_insert(PyObject *const_cache, PyObject *o, bool recursive)	todo		

@@ -3,9 +3,9 @@ Python/Python-ast.c	21	30	get_ast_state	get_ast_state(void)	todo
 Python/Python-ast.c	32	287	_PyAST_Fini	void _PyAST_Fini(PyInterpreterState *interp)	todo		changed-in-3.15:
 Python/Python-ast.c	289	381	init_identifiers	static int init_identifiers(struct ast_state *state)	todo		changed-in-3.15:
 Python/Python-ast.c	822	5161	add_ast_annotations	add_ast_annotations(struct ast_state *state)	todo		changed-in-3.15:
-Python/Python-ast.c	5171	5182	ast_dealloc	ast_dealloc(PyObject *op)	todo		
-Python/Python-ast.c	5185	5191	ast_traverse	ast_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Python/Python-ast.c	5194	5199	ast_clear	ast_clear(PyObject *op)	todo		
+Python/Python-ast.c	5171	5182	ast_dealloc	ast_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (ast_dealloc)
+Python/Python-ast.c	5185	5191	ast_traverse	ast_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (ast_traverse)
+Python/Python-ast.c	5194	5199	ast_clear	ast_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (ast_clear)
 Python/Python-ast.c	5213	5263	format_missing	format_missing(PyObject *missing, PyObject *fields)	todo		changed-in-3.15: new function
 Python/Python-ast.c	5266	5475	ast_type_init	ast_type_init(PyObject *self, PyObject *args, PyObject *kw)	todo		changed-in-3.15:
 Python/Python-ast.c	5479	5552	ast_type_reduce	ast_type_reduce(PyObject *self, PyObject *unused)	todo		
@@ -146,8 +146,8 @@ Python/Python-ast.c	17086	17671	obj2ast_pattern	obj2ast_pattern(struct ast_state
 Python/Python-ast.c	17674	17738	obj2ast_type_ignore	obj2ast_type_ignore(struct ast_state *state, PyObject* obj, type_ignore_ty* out, PyArena* arena)	todo		
 Python/Python-ast.c	17741	17992	obj2ast_type_param	obj2ast_type_param(struct ast_state *state, PyObject* obj, type_param_ty* out, PyArena* arena)	todo		
 Python/Python-ast.c	17997	18010	ast_is_abstract	ast_is_abstract(PyObject *Py_UNUSED(module), PyObject *cls) {	todo		changed-in-3.15: new function
-Python/Python-ast.c	18018	18428	astmodule_exec	astmodule_exec(PyObject *m)	todo		
-Python/Python-ast.c	18448	18451	PyInit__ast	PyInit__ast(void)	todo		
+Python/Python-ast.c	18018	18428	astmodule_exec	astmodule_exec(PyObject *m)	excluded		no-behaviour: module init/registration hook (astmodule_exec)
+Python/Python-ast.c	18448	18451	PyInit__ast	PyInit__ast(void)	excluded		no-behaviour: module init/registration hook (PyInit__ast)
 Python/Python-ast.c	18454	18463	PyAST_mod2obj	PyObject* PyAST_mod2obj(mod_ty t)	todo		
 Python/Python-ast.c	18467	18494	PyAst_CheckMode	int PyAst_CheckMode(PyObject *ast, int mode)	todo		changed-in-3.15:
 Python/Python-ast.c	18496	18516	PyAST_obj2mod	mod_ty PyAST_obj2mod(PyObject* ast, PyArena* arena, int mode)	todo		

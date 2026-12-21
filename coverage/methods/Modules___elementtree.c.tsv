@@ -4,8 +4,8 @@ Modules/_elementtree.c	75	80	_clear_joined_ptr	static void _clear_joined_ptr(PyO
 Modules/_elementtree.c	114	119	get_elementtree_state	get_elementtree_state(PyObject *module)	todo		
 Modules/_elementtree.c	122	127	get_elementtree_state_by_cls	get_elementtree_state_by_cls(PyTypeObject *cls)	todo		
 Modules/_elementtree.c	130	135	get_elementtree_state_by_type	get_elementtree_state_by_type(PyTypeObject *tp)	todo		
-Modules/_elementtree.c	138	166	elementtree_clear	elementtree_clear(PyObject *m)	todo		
-Modules/_elementtree.c	169	185	elementtree_traverse	elementtree_traverse(PyObject *m, visitproc visit, void *arg)	todo		
+Modules/_elementtree.c	138	166	elementtree_clear	elementtree_clear(PyObject *m)	excluded		no-behaviour: GC/dealloc/free plumbing (elementtree_clear)
+Modules/_elementtree.c	169	185	elementtree_traverse	elementtree_traverse(PyObject *m, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (elementtree_traverse)
 Modules/_elementtree.c	188	191	elementtree_free	elementtree_free(void *m)	todo		
 Modules/_elementtree.c	196	208	list_join	list_join(PyObject* list)	todo		
 Modules/_elementtree.c	213	216	is_empty_dict	is_empty_dict(PyObject *obj)	todo		
@@ -23,9 +23,9 @@ Modules/_elementtree.c	558	571	element_get_attrib	element_get_attrib(ElementObje
 Modules/_elementtree.c	574	592	element_get_text	element_get_text(ElementObject* self)	todo		
 Modules/_elementtree.c	595	613	element_get_tail	element_get_tail(ElementObject* self)	todo		
 Modules/_elementtree.c	616	659	subelement	subelement(PyObject *self, PyObject *args, PyObject *kwds)	todo		
-Modules/_elementtree.c	662	678	element_gc_traverse	element_gc_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Modules/_elementtree.c	681	693	element_gc_clear	element_gc_clear(PyObject *op)	todo		
-Modules/_elementtree.c	696	712	element_dealloc	element_dealloc(PyObject *op)	todo		
+Modules/_elementtree.c	662	678	element_gc_traverse	element_gc_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (element_gc_traverse)
+Modules/_elementtree.c	681	693	element_gc_clear	element_gc_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (element_gc_clear)
+Modules/_elementtree.c	696	712	element_dealloc	element_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (element_dealloc)
 Modules/_elementtree.c	726	735	_elementtree_Element_append_impl	_elementtree_Element_append_impl(ElementObject *self, PyTypeObject *cls, PyObject *subelement) /*[clinic end generated code: output=d00923711ea317fc input=8baf92679f9717b8]*/	modelled	textlibs-etree-writers-twins	
 Modules/_elementtree.c	743	752	_elementtree_Element_clear_impl	_elementtree_Element_clear_impl(ElementObject *self) /*[clinic end generated code: output=8bcd7a51f94cfff6 input=3c719ff94bf45dd6]*/	todo		
 Modules/_elementtree.c	763	797	_elementtree_Element___copy___impl	_elementtree_Element___copy___impl(ElementObject *self, PyTypeObject *cls) /*[clinic end generated code: output=da22894421ff2b36 input=91edb92d9f441213]*/	todo		review: copyC keeps only tag, class and attrib reference: the text and tail join copy (:775-779), the element_resize failure and the children copy loop (:782-794) are left out, and create_new_element's exact-dict emptiness test is misdescribed.
@@ -66,16 +66,16 @@ Modules/_elementtree.c	2100	2106	element_tag_setter	element_tag_setter(PyObject 
 Modules/_elementtree.c	2109	2115	element_text_setter	element_text_setter(PyObject *op, PyObject *value, void *closure)	todo		
 Modules/_elementtree.c	2118	2124	element_tail_setter	element_tail_setter(PyObject *op, PyObject *value, void *closure)	todo		
 Modules/_elementtree.c	2127	2143	element_attrib_setter	element_attrib_setter(PyObject *op, PyObject *value, void *closure)	todo		review: AttribInvariant only constrains successful stores, so a setter that refuses every value, or accepts it without storing, satisfies it; the dict/frozendict acceptance is not pinned.
-Modules/_elementtree.c	2174	2191	elementiter_dealloc	elementiter_dealloc(PyObject *op)	todo		
-Modules/_elementtree.c	2194	2205	elementiter_traverse	elementiter_traverse(PyObject *op, visitproc visit, void *arg)	todo		
+Modules/_elementtree.c	2174	2191	elementiter_dealloc	elementiter_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (elementiter_dealloc)
+Modules/_elementtree.c	2194	2205	elementiter_traverse	elementiter_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (elementiter_traverse)
 Modules/_elementtree.c	2210	2227	parent_stack_push_new	parent_stack_push_new(ElementIterObject *it, ElementObject *parent)	todo		
 Modules/_elementtree.c	2230	2339	elementiter_next	elementiter_next(PyObject *op)	todo		
 Modules/_elementtree.c	2362	2387	create_elementiter	create_elementiter(elementtreestate *st, ElementObject *self, PyObject *tag, int gettext)	todo		
 Modules/_elementtree.c	2433	2461	treebuilder_new	treebuilder_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		
 Modules/_elementtree.c	2476	2514	_elementtree_TreeBuilder___init___impl	_elementtree_TreeBuilder___init___impl(TreeBuilderObject *self, PyObject *element_factory, PyObject *comment_factory, PyObject *pi_factory, int insert_comments, int insert_pis) /*[clinic end generated code: output=8571d4dcadfdf952 input=ae98a94df20b5cc3]*/	todo		
-Modules/_elementtree.c	2517	2538	treebuilder_gc_traverse	treebuilder_gc_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Modules/_elementtree.c	2541	2561	treebuilder_gc_clear	treebuilder_gc_clear(PyObject *op)	todo		
-Modules/_elementtree.c	2564	2571	treebuilder_dealloc	treebuilder_dealloc(PyObject *self)	todo		
+Modules/_elementtree.c	2517	2538	treebuilder_gc_traverse	treebuilder_gc_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (treebuilder_gc_traverse)
+Modules/_elementtree.c	2541	2561	treebuilder_gc_clear	treebuilder_gc_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (treebuilder_gc_clear)
+Modules/_elementtree.c	2564	2571	treebuilder_dealloc	treebuilder_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (treebuilder_dealloc)
 Modules/_elementtree.c	2590	2624	_elementtree__set_factories_impl	_elementtree__set_factories_impl(PyObject *module, PyObject *comment_factory, PyObject *pi_factory) /*[clinic end generated code: output=813b408adee26535 input=0f415cb6b821f768]*/	todo		changed-in-3.15:
 Modules/_elementtree.c	2627	2679	treebuilder_extend_element_text_or_tail	treebuilder_extend_element_text_or_tail(elementtreestate *st, PyObject *element, PyObject **data, PyObject **dest, PyObject *name)	todo		
 Modules/_elementtree.c	2682	2700	treebuilder_flush_data	treebuilder_flush_data(TreeBuilderObject* self)	todo		
@@ -109,9 +109,9 @@ Modules/_elementtree.c	3628	3676	expat_pi_handler	expat_pi_handler(void *op, con
 Modules/_elementtree.c	3681	3698	xmlparser_new	xmlparser_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		
 Modules/_elementtree.c	3701	3710	ignore_attribute_error	ignore_attribute_error(PyObject *value)	todo		
 Modules/_elementtree.c	3722	3843	_elementtree_XMLParser___init___impl	_elementtree_XMLParser___init___impl(XMLParserObject *self, PyObject *target, const char *encoding) /*[clinic end generated code: output=3ae45ec6cdf344e4 input=7e716dd6e4f3e439]*/	todo		
-Modules/_elementtree.c	3846	3865	xmlparser_gc_traverse	xmlparser_gc_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Modules/_elementtree.c	3868	3894	xmlparser_gc_clear	xmlparser_gc_clear(PyObject *op)	todo		
-Modules/_elementtree.c	3897	3904	xmlparser_dealloc	xmlparser_dealloc(PyObject *self)	todo		
+Modules/_elementtree.c	3846	3865	xmlparser_gc_traverse	xmlparser_gc_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (xmlparser_gc_traverse)
+Modules/_elementtree.c	3868	3894	xmlparser_gc_clear	xmlparser_gc_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (xmlparser_gc_clear)
+Modules/_elementtree.c	3897	3904	xmlparser_dealloc	xmlparser_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (xmlparser_dealloc)
 Modules/_elementtree.c	3906	3915	_check_xmlparser	Py_LOCAL_INLINE(int) _check_xmlparser(XMLParserObject* self)	todo		
 Modules/_elementtree.c	3918	3941	expat_parse	expat_parse(elementtreestate *st, XMLParserObject *self, const char *data, int data_len, int final)	todo		
 Modules/_elementtree.c	3947	3962	expat_parse_large	expat_parse_large(elementtreestate *st, XMLParserObject *self, const char *data, Py_ssize_t data_len, int final)	todo		changed-in-3.15: new function
@@ -121,5 +121,5 @@ Modules/_elementtree.c	4041	4069	_elementtree_XMLParser_feed_impl	_elementtree_X
 Modules/_elementtree.c	4080	4160	_elementtree_XMLParser__parse_whole_impl	_elementtree_XMLParser__parse_whole_impl(XMLParserObject *self, PyObject *file) /*[clinic end generated code: output=60718a4e63d237d2 input=19ecc893b6f3e752]*/	todo		changed-in-3.15:
 Modules/_elementtree.c	4172	4277	_elementtree_XMLParser__setevents_impl	_elementtree_XMLParser__setevents_impl(XMLParserObject *self, PyObject *events_queue, PyObject *events_to_report) /*[clinic end generated code: output=1440092922b13ed1 input=abf90830a1c3b0fc]*/	todo		changed-in-3.15:
 Modules/_elementtree.c	4286	4291	xmlparser_version_getter	xmlparser_version_getter(PyObject *op, void *closure)	todo		
-Modules/_elementtree.c	4470	4564	module_exec	module_exec(PyObject *m)	todo		
-Modules/_elementtree.c	4586	4589	PyInit__elementtree	PyInit__elementtree(void)	todo		
+Modules/_elementtree.c	4470	4564	module_exec	module_exec(PyObject *m)	excluded		no-behaviour: module init/registration hook (module_exec)
+Modules/_elementtree.c	4586	4589	PyInit__elementtree	PyInit__elementtree(void)	excluded		no-behaviour: module init/registration hook (PyInit__elementtree)

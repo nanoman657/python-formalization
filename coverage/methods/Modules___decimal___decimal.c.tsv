@@ -58,7 +58,7 @@ Modules/_decimal/_decimal.c	1404	1409	_decimal_Context_clear_traps_impl	_decimal
 Modules/_decimal/_decimal.c	1418	1423	_decimal_Context_clear_flags_impl	_decimal_Context_clear_flags_impl(PyObject *self) /*[clinic end generated code: output=c86719a70177d0b6 input=a06055e2f3e7edb1]*/	todo		changed-in-3.15: new function
 Modules/_decimal/_decimal.c	1435	1486	context_new	context_new(PyTypeObject *type, PyObject *Py_UNUSED(args), PyObject *Py_UNUSED(kwds))	modelled	decimal-c-context-clean-template,decimal-c-context-clears-flags,decimal-c-context-copies-capitals	
 Modules/_decimal/_decimal.c	1489	1496	context_traverse	context_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal or deallocation, no Python-visible effect
-Modules/_decimal/_decimal.c	1499	1519	context_clear	context_clear(PyObject *op)	todo		
+Modules/_decimal/_decimal.c	1499	1519	context_clear	context_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (context_clear)
 Modules/_decimal/_decimal.c	1522	1529	context_dealloc	context_dealloc(PyObject *self)	excluded		no-behaviour: GC traversal or deallocation, no Python-visible effect
 Modules/_decimal/_decimal.c	1557	1567	context_init_impl	context_init_impl(PyObject *self, PyObject *prec, PyObject *rounding, PyObject *emin, PyObject *emax, PyObject *capitals, PyObject *clamp, PyObject *status, PyObject *traps) /*[clinic end generated code: output=8bfdc59fbe862f44 input=45c704b93cd02959]*/	modelled	decimal-c-context-clean-template,decimal-c-context-clears-flags,decimal-c-context-copies-capitals	
 Modules/_decimal/_decimal.c	1570	1599	context_repr	context_repr(PyObject *self)	todo		

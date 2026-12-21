@@ -9,11 +9,11 @@ Modules/_sre/sre.c	173	176	sre_lower_unicode	static unsigned int sre_lower_unico
 Modules/_sre/sre.c	178	181	sre_upper_unicode	static unsigned int sre_upper_unicode(unsigned int ch)	todo		
 Modules/_sre/sre.c	184	228	sre_category	sre_category(SRE_CODE category, unsigned int ch)	modelled	textlibs-re-category-negation	
 Modules/_sre/sre.c	231	236	char_loc_ignore	char_loc_ignore(SRE_CODE pattern, SRE_CODE ch)	modelled	textlibs-re-char-loc-ignore	
-Modules/_sre/sre.c	242	249	data_stack_dealloc	data_stack_dealloc(SRE_STATE* state)	todo		
+Modules/_sre/sre.c	242	249	data_stack_dealloc	data_stack_dealloc(SRE_STATE* state)	excluded		no-behaviour: GC/dealloc/free plumbing (data_stack_dealloc)
 Modules/_sre/sre.c	252	271	data_stack_grow	data_stack_grow(SRE_STATE* state, Py_ssize_t size)	todo		
 Modules/_sre/sre.c	280	306	repeat_pool_malloc	repeat_pool_malloc(SRE_STATE *state)	todo		
 Modules/_sre/sre.c	309	328	repeat_pool_free	repeat_pool_free(SRE_STATE *state, SRE_REPEAT *repeat)	todo		
-Modules/_sre/sre.c	331	350	repeat_pool_clear	repeat_pool_clear(SRE_STATE *state)	todo		
+Modules/_sre/sre.c	331	350	repeat_pool_clear	repeat_pool_clear(SRE_STATE *state)	excluded		no-behaviour: GC/dealloc/free plumbing (repeat_pool_clear)
 Modules/_sre/sre.c	386	391	get_sre_module_state	get_sre_module_state(PyObject *m)	todo		
 Modules/_sre/sre.c	419	423	_sre_getcodesize_impl	_sre_getcodesize_impl(PyObject *module) /*[clinic end generated code: output=e0db7ce34a6dd7b1 input=bd6f6ecf4916bb2b]*/	todo		
 Modules/_sre/sre.c	434	439	_sre_ascii_iscased_impl	_sre_ascii_iscased_impl(PyObject *module, int character) /*[clinic end generated code: output=4f454b630fbd19a2 input=9f0bd952812c7ed3]*/	modelled	textlibs-re-ascii-case	
@@ -27,9 +27,9 @@ Modules/_sre/sre.c	619	630	state_fini	state_fini(SRE_STATE* state)	todo
 Modules/_sre/sre.c	637	651	getslice	getslice(int isbytes, const void *ptr, PyObject* string, Py_ssize_t start, Py_ssize_t end)	todo		
 Modules/_sre/sre.c	654	681	state_getslice	state_getslice(SRE_STATE* state, Py_ssize_t index, PyObject* string, int empty)	todo		withdrawn: its laws assume scanLoop succeeds, which nothing states; waits for textlibs-re-sem-agrees-no-self-test
 Modules/_sre/sre.c	684	707	pattern_error	pattern_error(Py_ssize_t status)	todo		
-Modules/_sre/sre.c	710	721	pattern_traverse	pattern_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Modules/_sre/sre.c	724	734	pattern_clear	pattern_clear(PyObject *op)	todo		
-Modules/_sre/sre.c	737	745	pattern_dealloc	pattern_dealloc(PyObject *self)	todo		
+Modules/_sre/sre.c	710	721	pattern_traverse	pattern_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (pattern_traverse)
+Modules/_sre/sre.c	724	734	pattern_clear	pattern_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (pattern_clear)
+Modules/_sre/sre.c	737	745	pattern_dealloc	pattern_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (pattern_dealloc)
 Modules/_sre/sre.c	748	756	sre_match	sre_match(SRE_STATE* state, SRE_CODE* pattern)	todo		
 Modules/_sre/sre.c	759	767	sre_search	sre_search(SRE_STATE* state, SRE_CODE* pattern)	todo		
 Modules/_sre/sre.c	782	811	_sre_SRE_Pattern_prefixmatch_impl	_sre_SRE_Pattern_prefixmatch_impl(PatternObject *self, PyTypeObject *cls, PyObject *string, Py_ssize_t pos, Py_ssize_t endpos) /*[clinic end generated code: output=a0e079fb4f875240 input=e2a7e68ea47d048c]*/	todo		changed-in-3.15: new function
@@ -54,9 +54,9 @@ Modules/_sre/sre.c	1843	1926	_validate_charset	_validate_charset(SRE_CODE *code,
 Modules/_sre/sre.c	1930	2243	_validate_inner	_validate_inner(SRE_CODE *code, SRE_CODE *end, Py_ssize_t groups)	todo		
 Modules/_sre/sre.c	2246	2252	_validate_outer	_validate_outer(SRE_CODE *code, SRE_CODE *end, Py_ssize_t groups)	todo		
 Modules/_sre/sre.c	2255	2265	_validate	_validate(PatternObject *self)	todo		
-Modules/_sre/sre.c	2271	2279	match_traverse	match_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Modules/_sre/sre.c	2282	2289	match_clear	match_clear(PyObject *op)	todo		
-Modules/_sre/sre.c	2292	2299	match_dealloc	match_dealloc(PyObject *self)	todo		
+Modules/_sre/sre.c	2271	2279	match_traverse	match_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (match_traverse)
+Modules/_sre/sre.c	2282	2289	match_clear	match_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (match_clear)
+Modules/_sre/sre.c	2292	2299	match_dealloc	match_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (match_dealloc)
 Modules/_sre/sre.c	2302	2331	match_getslice_by_index	match_getslice_by_index(MatchObject* self, Py_ssize_t index, PyObject* def)	modelled	textlibs-re-match-methods-agree	
 Modules/_sre/sre.c	2334	2366	match_getindex	match_getindex(MatchObject* self, PyObject* index)	modelled	textlibs-re-group-index-range	
 Modules/_sre/sre.c	2369	2378	match_getslice	match_getslice(MatchObject* self, PyObject* index, PyObject* def)	modelled	textlibs-re-match-methods-agree	
@@ -77,23 +77,23 @@ Modules/_sre/sre.c	2684	2696	match_lastgroup_get	match_lastgroup_get(PyObject *o
 Modules/_sre/sre.c	2699	2706	match_regs_get	match_regs_get(PyObject *op, void *Py_UNUSED(ignored))	todo		
 Modules/_sre/sre.c	2709	2722	match_repr	match_repr(PyObject *op)	todo		
 Modules/_sre/sre.c	2726	2798	pattern_new_match	pattern_new_match(_sremodulestate* module_state, PatternObject* pattern, SRE_STATE* state, Py_ssize_t status)	todo		withdrawn: its laws assume scanLoop succeeds, which nothing states; waits for textlibs-re-sem-agrees-no-self-test
-Modules/_sre/sre.c	2805	2811	scanner_traverse	scanner_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Modules/_sre/sre.c	2814	2819	scanner_clear	scanner_clear(PyObject *op)	todo		
-Modules/_sre/sre.c	2822	2831	scanner_dealloc	scanner_dealloc(PyObject *self)	todo		
+Modules/_sre/sre.c	2805	2811	scanner_traverse	scanner_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (scanner_traverse)
+Modules/_sre/sre.c	2814	2819	scanner_clear	scanner_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (scanner_clear)
+Modules/_sre/sre.c	2822	2831	scanner_dealloc	scanner_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (scanner_dealloc)
 Modules/_sre/sre.c	2834	2848	scanner_begin	scanner_begin(ScannerObject* self)	todo		
 Modules/_sre/sre.c	2851	2855	scanner_end	scanner_end(ScannerObject* self)	todo		
 Modules/_sre/sre.c	2866	2904	_sre_SRE_Scanner_prefixmatch_impl	_sre_SRE_Scanner_prefixmatch_impl(ScannerObject *self, PyTypeObject *cls) /*[clinic end generated code: output=02b3b9d2954a2157 input=3049b20466c56a8e]*/	todo		changed-in-3.15: new function
 Modules/_sre/sre.c	2916	2954	_sre_SRE_Scanner_search_impl	_sre_SRE_Scanner_search_impl(ScannerObject *self, PyTypeObject *cls) /*[clinic end generated code: output=23e8fc78013f9161 input=056c2d37171d0bf2]*/	todo		withdrawn: its laws assume scanLoop succeeds, which nothing states; waits for textlibs-re-sem-agrees-no-self-test
 Modules/_sre/sre.c	2957	2983	pattern_scanner	pattern_scanner(_sremodulestate *module_state, PatternObject *self, PyObject *string, Py_ssize_t pos, Py_ssize_t endpos)	todo		
-Modules/_sre/sre.c	2989	2998	template_traverse	template_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Modules/_sre/sre.c	3001	3009	template_clear	template_clear(PyObject *op)	todo		
-Modules/_sre/sre.c	3012	3019	template_dealloc	template_dealloc(PyObject *self)	todo		
+Modules/_sre/sre.c	2989	2998	template_traverse	template_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (template_traverse)
+Modules/_sre/sre.c	3001	3009	template_clear	template_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (template_clear)
+Modules/_sre/sre.c	3012	3019	template_dealloc	template_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (template_dealloc)
 Modules/_sre/sre.c	3022	3085	expand_template	expand_template(TemplateObject *self, MatchObject *match)	todo		withdrawn: its laws assume scanLoop succeeds, which nothing states; waits for textlibs-re-sem-agrees-no-self-test
 Modules/_sre/sre.c	3089	3111	pattern_hash	pattern_hash(PyObject *op)	todo		
 Modules/_sre/sre.c	3114	3160	pattern_richcompare	pattern_richcompare(PyObject *lefto, PyObject *righto, int op)	todo		
-Modules/_sre/sre.c	3358	3369	sre_traverse	sre_traverse(PyObject *module, visitproc visit, void *arg)	todo		
-Modules/_sre/sre.c	3372	3383	sre_clear	sre_clear(PyObject *module)	todo		
+Modules/_sre/sre.c	3358	3369	sre_traverse	sre_traverse(PyObject *module, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (sre_traverse)
+Modules/_sre/sre.c	3372	3383	sre_clear	sre_clear(PyObject *module)	excluded		no-behaviour: GC/dealloc/free plumbing (sre_clear)
 Modules/_sre/sre.c	3386	3389	sre_free	sre_free(void *module)	todo		
 Modules/_sre/sre.c	3409	3418	_assert_match_aliases_prefixmatch	_assert_match_aliases_prefixmatch(PyMethodDef *methods)	excluded		internal-bootstrap: compares method tables at import and aborts in a debug build only
 Modules/_sre/sre.c	3422	3457	sre_exec	sre_exec(PyObject *m)	excluded		internal-bootstrap: adds the module constants and types at import
-Modules/_sre/sre.c	3479	3482	PyInit__sre	PyInit__sre(void)	todo		
+Modules/_sre/sre.c	3479	3482	PyInit__sre	PyInit__sre(void)	excluded		no-behaviour: module init/registration hook (PyInit__sre)

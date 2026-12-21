@@ -17,13 +17,13 @@ Python/instrumentation.c	340	343	get_original_opcode_ptr	get_original_opcode_ptr
 Python/instrumentation.c	346	349	set_original_opcode	set_original_opcode(_PyCoLineInstrumentationData *line_data, int index, uint8_t opcode)	todo		
 Python/instrumentation.c	352	365	get_line_delta	get_line_delta(_PyCoLineInstrumentationData *line_data, int index)	todo		
 Python/instrumentation.c	368	382	set_line_delta	set_line_delta(_PyCoLineInstrumentationData *line_data, int index, int line_delta)	todo		
-Python/instrumentation.c	387	395	dump_instrumentation_data_tools	dump_instrumentation_data_tools(PyCodeObject *code, uint8_t *tools, int i, FILE*out)	todo		
-Python/instrumentation.c	398	413	dump_instrumentation_data_lines	dump_instrumentation_data_lines(PyCodeObject *code, _PyCoLineInstrumentationData *lines, int i, FILE*out)	todo		changed-in-3.15:
-Python/instrumentation.c	416	424	dump_instrumentation_data_line_tools	dump_instrumentation_data_line_tools(PyCodeObject *code, uint8_t *line_tools, int i, FILE*out)	todo		
-Python/instrumentation.c	427	441	dump_instrumentation_data_per_instruction	dump_instrumentation_data_per_instruction(PyCodeObject *code, _PyCoMonitoringData *data, int i, FILE*out)	todo		
-Python/instrumentation.c	444	450	dump_global_monitors	dump_global_monitors(const char *prefix, _Py_GlobalMonitors monitors, FILE*out)	todo		
-Python/instrumentation.c	453	459	dump_local_monitors	dump_local_monitors(const char *prefix, _Py_LocalMonitors monitors, FILE*out)	todo		changed-in-3.15:
-Python/instrumentation.c	469	510	dump_instrumentation_data	dump_instrumentation_data(PyCodeObject *code, int star, FILE*out)	todo		
+Python/instrumentation.c	387	395	dump_instrumentation_data_tools	dump_instrumentation_data_tools(PyCodeObject *code, uint8_t *tools, int i, FILE*out)	excluded		no-behaviour: diagnostic/debug dumper (dump_instrumentation_data_tools) in Python/instrumentation.c
+Python/instrumentation.c	398	413	dump_instrumentation_data_lines	dump_instrumentation_data_lines(PyCodeObject *code, _PyCoLineInstrumentationData *lines, int i, FILE*out)	excluded		no-behaviour: diagnostic/debug dumper (dump_instrumentation_data_lines) in Python/instrumentation.c
+Python/instrumentation.c	416	424	dump_instrumentation_data_line_tools	dump_instrumentation_data_line_tools(PyCodeObject *code, uint8_t *line_tools, int i, FILE*out)	excluded		no-behaviour: diagnostic/debug dumper (dump_instrumentation_data_line_tools) in Python/instrumentation.c
+Python/instrumentation.c	427	441	dump_instrumentation_data_per_instruction	dump_instrumentation_data_per_instruction(PyCodeObject *code, _PyCoMonitoringData *data, int i, FILE*out)	excluded		no-behaviour: diagnostic/debug dumper (dump_instrumentation_data_per_instruction) in Python/instrumentation.c
+Python/instrumentation.c	444	450	dump_global_monitors	dump_global_monitors(const char *prefix, _Py_GlobalMonitors monitors, FILE*out)	excluded		no-behaviour: diagnostic/debug dumper (dump_global_monitors) in Python/instrumentation.c
+Python/instrumentation.c	453	459	dump_local_monitors	dump_local_monitors(const char *prefix, _Py_LocalMonitors monitors, FILE*out)	excluded		no-behaviour: diagnostic/debug dumper (dump_local_monitors) in Python/instrumentation.c
+Python/instrumentation.c	469	510	dump_instrumentation_data	dump_instrumentation_data(PyCodeObject *code, int star, FILE*out)	excluded		no-behaviour: diagnostic/debug dumper (dump_instrumentation_data) in Python/instrumentation.c
 Python/instrumentation.c	520	533	valid_opcode	valid_opcode(int opcode)	todo		changed-in-3.15:
 Python/instrumentation.c	536	629	sanity_check_instrumentation	sanity_check_instrumentation(PyCodeObject *code)	todo		changed-in-3.15:
 Python/instrumentation.c	638	674	_Py_GetBaseCodeUnit	_Py_GetBaseCodeUnit(PyCodeObject *code, int i)	todo		changed-in-3.15:
@@ -117,5 +117,5 @@ Python/instrumentation.c	3053	3065	make_branch_handler	static PyObject *make_bra
 Python/instrumentation.c	3068	3112	_PyMonitoring_RegisterCallback	_PyMonitoring_RegisterCallback(int tool_id, int event_id, PyObject *obj)	todo		
 Python/instrumentation.c	3125	3147	int_triple	int_triple(int a, int b, int c) {	todo		
 Python/instrumentation.c	3150	3190	branchesiter_next	branchesiter_next(PyObject *op)	todo		
-Python/instrumentation.c	3193	3198	branchesiter_dealloc	branchesiter_dealloc(PyObject *op)	todo		
+Python/instrumentation.c	3193	3198	branchesiter_dealloc	branchesiter_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (branchesiter_dealloc)
 Python/instrumentation.c	3214	3224	_PyInstrumentation_BranchesIterator	_PyInstrumentation_BranchesIterator(PyCodeObject *code)	todo		

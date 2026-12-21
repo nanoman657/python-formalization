@@ -22,8 +22,8 @@ Modules/_localemodule.c	883	892	_locale_textdomain_impl	_locale_textdomain_impl(
 Modules/_localemodule.c	905	934	_locale_bindtextdomain_impl	_locale_bindtextdomain_impl(PyObject *module, const char *domain, PyObject *dirname_obj) /*[clinic end generated code: output=6d6f3c7b345d785c input=c0dff085acfe272b]*/	todo		
 Modules/_localemodule.c	949	958	_locale_bind_textdomain_codeset_impl	_locale_bind_textdomain_codeset_impl(PyObject *module, const char *domain, const char *codeset) /*[clinic end generated code: output=fa452f9c8b1b9e89 input=23fbe3540400f259]*/	todo		
 Modules/_localemodule.c	971	975	_locale_getencoding_impl	_locale_getencoding_impl(PyObject *module) /*[clinic end generated code: output=86b326b971872e46 input=6503d11e5958b360]*/	todo		
-Modules/_localemodule.c	1008	1055	_locale_exec	_locale_exec(PyObject *module)	todo		
-Modules/_localemodule.c	1066	1071	locale_traverse	locale_traverse(PyObject *module, visitproc visit, void *arg)	todo		
-Modules/_localemodule.c	1074	1079	locale_clear	locale_clear(PyObject *module)	todo		
+Modules/_localemodule.c	1008	1055	_locale_exec	_locale_exec(PyObject *module)	excluded		no-behaviour: module init/registration hook (_locale_exec)
+Modules/_localemodule.c	1066	1071	locale_traverse	locale_traverse(PyObject *module, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (locale_traverse)
+Modules/_localemodule.c	1074	1079	locale_clear	locale_clear(PyObject *module)	excluded		no-behaviour: GC/dealloc/free plumbing (locale_clear)
 Modules/_localemodule.c	1082	1085	locale_free	locale_free(void *module)	todo		
-Modules/_localemodule.c	1100	1103	PyInit__locale	PyInit__locale(void)	todo		
+Modules/_localemodule.c	1100	1103	PyInit__locale	PyInit__locale(void)	excluded		no-behaviour: module init/registration hook (PyInit__locale)

@@ -41,7 +41,7 @@ Python/getargs.c	2047	2125	parse_format	parse_format(const char *format, int tot
 Python/getargs.c	2128	2147	new_kwtuple	new_kwtuple(const char * const *keywords, int total, int pos)	todo		
 Python/getargs.c	2150	2224	_parser_init	_parser_init(void *arg)	todo		
 Python/getargs.c	2227	2230	parser_init	parser_init(struct _PyArg_Parser *parser)	todo		
-Python/getargs.c	2233	2251	parser_clear	parser_clear(struct _PyArg_Parser *parser)	todo		
+Python/getargs.c	2233	2251	parser_clear	parser_clear(struct _PyArg_Parser *parser)	excluded		no-behaviour: GC/dealloc/free plumbing (parser_clear)
 Python/getargs.c	2254	2277	find_keyword	find_keyword(PyObject *kwnames, PyObject *const *kwstack, PyObject *key)	todo		
 Python/getargs.c	2280	2492	vgetargskeywordsfast_impl	vgetargskeywordsfast_impl(PyObject *const *args, Py_ssize_t nargs, PyObject *kwargs, PyObject *kwnames, struct _PyArg_Parser *parser, va_list *p_va, int flags)	todo		
 Python/getargs.c	2495	2513	vgetargskeywordsfast	vgetargskeywordsfast(PyObject *args, PyObject *keywords, struct _PyArg_Parser *parser, va_list *p_va, int flags)	todo		

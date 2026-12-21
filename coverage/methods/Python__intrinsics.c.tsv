@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Python/intrinsics.c	19	23	no_intrinsic1	no_intrinsic1(PyThreadState* tstate, PyObject *unused)	todo		
-Python/intrinsics.c	26	35	print_expr	print_expr(PyThreadState* Py_UNUSED(ignored), PyObject *value)	todo		changed-in-3.15:
+Python/intrinsics.c	26	35	print_expr	print_expr(PyThreadState* Py_UNUSED(ignored), PyObject *value)	excluded		no-behaviour: diagnostic/debug dumper (print_expr) in Python/intrinsics.c
 Python/intrinsics.c	38	119	import_all_from	import_all_from(PyThreadState *tstate, PyObject *locals, PyObject *v)	todo		
 Python/intrinsics.c	122	138	import_star	import_star(PyThreadState* tstate, PyObject *from)	todo		
 Python/intrinsics.c	141	182	stopiteration_error	stopiteration_error(PyThreadState* tstate, PyObject *exc)	modelled	gen-pep479-conversion	

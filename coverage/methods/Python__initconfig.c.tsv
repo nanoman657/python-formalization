@@ -1,139 +1,139 @@
 file	line	endline	name	signature	status	entry	note
-Python/initconfig.c	45	48	config_sys_flag_long	config_sys_flag_long(int value)	todo		
-Python/initconfig.c	51	55	config_sys_flag_not	config_sys_flag_not(int value)	todo		
-Python/initconfig.c	308	345	_Py_can_colorize	_Py_can_colorize(FILE *f)	todo		changed-in-3.15: new function
-Python/initconfig.c	352	402	fprint_help	fprint_help(FILE *f, const char *text, int colorize, const wchar_t *program)	todo		changed-in-3.15: new function
-Python/initconfig.c	639	710	_Py_GetGlobalVariablesAsDict	_Py_GetGlobalVariablesAsDict(void)	todo		
-Python/initconfig.c	713	722	Py_GETENV	Py_GETENV(const char *name)	todo		
-Python/initconfig.c	729	734	PyStatus_Error	PyStatus PyStatus_Error(const char *err_msg)	todo		
-Python/initconfig.c	753	780	_PyErr_SetFromPyStatus	_PyErr_SetFromPyStatus(PyStatus status)	todo		
-Python/initconfig.c	787	797	_PyWideStringList_CheckConsistency	_PyWideStringList_CheckConsistency(const PyWideStringList *list)	todo		
-Python/initconfig.c	802	822	_PyWideStringList_ClearEx	_PyWideStringList_ClearEx(PyWideStringList *list, bool use_default_allocator)	todo		
-Python/initconfig.c	825	828	_PyWideStringList_Clear	_PyWideStringList_Clear(PyWideStringList *list)	todo		
-Python/initconfig.c	831	875	_PyWideStringList_CopyEx	_PyWideStringList_CopyEx(PyWideStringList *list, const PyWideStringList *list2, bool use_default_allocator)	todo		
-Python/initconfig.c	878	881	_PyWideStringList_Copy	_PyWideStringList_Copy(PyWideStringList *list, const PyWideStringList *list2)	todo		
-Python/initconfig.c	884	921	PyWideStringList_Insert	PyWideStringList_Insert(PyWideStringList *list, Py_ssize_t index, const wchar_t *item)	todo		
-Python/initconfig.c	925	928	PyWideStringList_Append	PyWideStringList_Append(PyWideStringList *list, const wchar_t *item)	todo		
-Python/initconfig.c	932	941	_PyWideStringList_Extend	_PyWideStringList_Extend(PyWideStringList *list, const PyWideStringList *list2)	todo		
-Python/initconfig.c	945	953	_PyWideStringList_Find	_PyWideStringList_Find(PyWideStringList *list, const wchar_t *item)	todo		
-Python/initconfig.c	957	975	_PyWideStringList_AsList	_PyWideStringList_AsList(const PyWideStringList *list)	todo		
-Python/initconfig.c	979	997	_PyWideStringList_AsTuple	_PyWideStringList_AsTuple(const PyWideStringList *list)	todo		
-Python/initconfig.c	1003	1006	_Py_ClearArgcArgv	_Py_ClearArgcArgv(void)	todo		
-Python/initconfig.c	1010	1017	_Py_SetArgcArgv	_Py_SetArgcArgv(Py_ssize_t argc, wchar_t * const *argv)	todo		
-Python/initconfig.c	1022	1026	Py_GetArgcArgv	Py_GetArgcArgv(int *argc, wchar_t ***argv)	todo		
-Python/initconfig.c	1036	1106	config_check_consistency	config_check_consistency(const PyConfig *config)	todo		changed-in-3.15:
-Python/initconfig.c	1112	1155	PyConfig_Clear	PyConfig_Clear(PyConfig *config)	todo		
-Python/initconfig.c	1159	1221	_PyConfig_InitCompatConfig	_PyConfig_InitCompatConfig(PyConfig *config)	todo		changed-in-3.15:
-Python/initconfig.c	1225	1256	config_init_defaults	config_init_defaults(PyConfig *config)	todo		
-Python/initconfig.c	1260	1267	PyConfig_InitPythonConfig	PyConfig_InitPythonConfig(PyConfig *config)	todo		
-Python/initconfig.c	1271	1298	PyConfig_InitIsolatedConfig	PyConfig_InitIsolatedConfig(PyConfig *config)	todo		
-Python/initconfig.c	1303	1323	PyConfig_SetString	PyConfig_SetString(PyConfig *config, wchar_t **config_str, const wchar_t *str)	todo		
-Python/initconfig.c	1327	1354	config_set_bytes_string	config_set_bytes_string(PyConfig *config, wchar_t **config_str, const char *str, const char *decode_err_msg)	todo		
-Python/initconfig.c	1365	1369	PyConfig_SetBytesString	PyConfig_SetBytesString(PyConfig *config, wchar_t **config_str, const char *str)	todo		
-Python/initconfig.c	1373	1376	config_get_spec_member	config_get_spec_member(const PyConfig *config, const PyConfigSpec *spec)	todo		
-Python/initconfig.c	1380	1383	preconfig_get_spec_member	preconfig_get_spec_member(const PyPreConfig *preconfig, const PyConfigSpec *spec)	todo		
-Python/initconfig.c	1387	1432	_PyConfig_Copy	_PyConfig_Copy(PyConfig *config, const PyConfig *config2)	todo		
-Python/initconfig.c	1436	1459	_PyConfig_AsDict	_PyConfig_AsDict(const PyConfig *config)	todo		
-Python/initconfig.c	1463	1466	config_dict_invalid_value	config_dict_invalid_value(const char *name)	todo		
-Python/initconfig.c	1470	1489	config_dict_get_int	config_dict_get_int(PyObject *dict, const char *name, int *result)	todo		
-Python/initconfig.c	1493	1512	config_dict_get_ulong	config_dict_get_ulong(PyObject *dict, const char *name, unsigned long *result)	todo		
-Python/initconfig.c	1516	1550	config_dict_get_wstr	config_dict_get_wstr(PyObject *dict, const char *name, PyConfig *config, wchar_t **result)	todo		
-Python/initconfig.c	1554	1606	config_dict_get_wstrlist	config_dict_get_wstrlist(PyObject *dict, const char *name, PyConfig *config, PyWideStringList *result)	todo		
-Python/initconfig.c	1610	1666	config_dict_get_xoptions	config_dict_get_xoptions(PyObject *dict, const char *name, PyConfig *config, PyWideStringList *result)	todo		
-Python/initconfig.c	1670	1762	_PyConfig_FromDict	_PyConfig_FromDict(PyConfig *config, PyObject *dict)	todo		
-Python/initconfig.c	1766	1769	config_get_env	config_get_env(const PyConfig *config, const char *name)	todo		
-Python/initconfig.c	1776	1806	config_get_env_dup	config_get_env_dup(PyConfig *config, wchar_t **dest, wchar_t *wname, char *name, const char *decode_err_msg)	todo		
-Python/initconfig.c	1814	1854	config_get_global_vars	config_get_global_vars(PyConfig *config)	todo		
-Python/initconfig.c	1859	1898	config_set_global_vars	config_set_global_vars(const PyConfig *config)	todo		
-Python/initconfig.c	1902	1905	config_get_xoption	config_get_xoption(const PyConfig *config, wchar_t *name)	todo		
-Python/initconfig.c	1908	1916	config_get_xoption_value	config_get_xoption_value(const PyConfig *config, wchar_t *name)	todo		
-Python/initconfig.c	1920	1950	config_init_hash_seed	config_init_hash_seed(PyConfig *config)	todo		
-Python/initconfig.c	1954	1968	config_wstr_to_int	config_wstr_to_int(const wchar_t *wstr, int *result)	todo		
-Python/initconfig.c	1971	1991	config_read_gil	config_read_gil(PyConfig *config, size_t len, wchar_t first_char)	todo		
-Python/initconfig.c	1994	2094	config_read_env_vars	config_read_env_vars(PyConfig *config)	todo		changed-in-3.15:
-Python/initconfig.c	2097	2133	config_init_cpu_count	config_init_cpu_count(PyConfig *config)	todo		
-Python/initconfig.c	2136	2159	config_init_thread_inherit_context	config_init_thread_inherit_context(PyConfig *config)	todo		
-Python/initconfig.c	2162	2185	config_init_context_aware_warnings	config_init_context_aware_warnings(PyConfig *config)	todo		
-Python/initconfig.c	2188	2215	config_init_tlbc	config_init_tlbc(PyConfig *config)	todo		
-Python/initconfig.c	2218	2250	config_init_perf_profiling	config_init_perf_profiling(PyConfig *config)	todo		
-Python/initconfig.c	2253	2272	config_init_remote_debug	config_init_remote_debug(PyConfig *config)	todo		
-Python/initconfig.c	2275	2316	config_init_tracemalloc	config_init_tracemalloc(PyConfig *config)	todo		
-Python/initconfig.c	2319	2363	config_init_int_max_str_digits	config_init_int_max_str_digits(PyConfig *config)	todo		
-Python/initconfig.c	2366	2390	config_init_pycache_prefix	config_init_pycache_prefix(PyConfig *config)	todo		
-Python/initconfig.c	2395	2419	config_init_run_presite	config_init_run_presite(PyConfig *config)	todo		
-Python/initconfig.c	2423	2453	config_init_import_time	config_init_import_time(PyConfig *config)	todo		
-Python/initconfig.c	2456	2490	config_init_lazy_imports	config_init_lazy_imports(PyConfig *config)	todo		changed-in-3.15: new function
-Python/initconfig.c	2493	2516	config_init_pathconfig_warnings	config_init_pathconfig_warnings(PyConfig *config)	todo		changed-in-3.15: new function
-Python/initconfig.c	2519	2620	config_read_complex_options	config_read_complex_options(PyConfig *config)	todo		changed-in-3.15:
-Python/initconfig.c	2624	2652	config_get_stdio_errors	config_get_stdio_errors(const PyPreConfig *preconfig)	todo		
-Python/initconfig.c	2657	2673	config_get_locale_encoding	config_get_locale_encoding(PyConfig *config, const PyPreConfig *preconfig, wchar_t **locale_encoding)	todo		
-Python/initconfig.c	2677	2779	config_init_stdio_encoding	config_init_stdio_encoding(PyConfig *config, const PyPreConfig *preconfig)	todo		changed-in-3.15:
-Python/initconfig.c	2784	2811	config_get_fs_encoding	config_get_fs_encoding(PyConfig *config, const PyPreConfig *preconfig, wchar_t **fs_encoding)	todo		
-Python/initconfig.c	2815	2845	config_init_fs_encoding	config_init_fs_encoding(PyConfig *config, const PyPreConfig *preconfig)	todo		
-Python/initconfig.c	2849	2892	config_init_import	config_init_import(PyConfig *config, int compute_path_config)	todo		
-Python/initconfig.c	2895	2898	_PyConfig_InitImportConfig	_PyConfig_InitImportConfig(PyConfig *config)	todo		
-Python/initconfig.c	2902	3016	config_read	config_read(PyConfig *config, int compute_path_config)	todo		changed-in-3.15:
-Python/initconfig.c	3020	3053	config_init_stdio	config_init_stdio(const PyConfig *config)	todo		
-Python/initconfig.c	3061	3086	_PyConfig_Write	_PyConfig_Write(const PyConfig *config, _PyRuntimeState *runtime)	todo		changed-in-3.15:
-Python/initconfig.c	3092	3104	config_usage	config_usage(int error, const wchar_t* program)	todo		changed-in-3.15:
-Python/initconfig.c	3107	3111	config_envvars_usage	config_envvars_usage(void)	todo		changed-in-3.15:
-Python/initconfig.c	3114	3118	config_xoptions_usage	config_xoptions_usage(void)	todo		changed-in-3.15:
-Python/initconfig.c	3121	3128	config_complete_usage	config_complete_usage(const wchar_t* program)	todo		
-Python/initconfig.c	3133	3332	config_parse_cmdline	config_parse_cmdline(PyConfig *config, PyWideStringList *warnoptions, Py_ssize_t *opt_index)	todo		
-Python/initconfig.c	3343	3373	config_init_env_warnoptions	config_init_env_warnoptions(PyConfig *config, PyWideStringList *warnoptions)	todo		
-Python/initconfig.c	3377	3393	warnoptions_append	warnoptions_append(PyConfig *config, PyWideStringList *options, const wchar_t *option)	todo		
-Python/initconfig.c	3397	3410	warnoptions_extend	warnoptions_extend(PyConfig *config, PyWideStringList *options, const PyWideStringList *options2)	todo		
-Python/initconfig.c	3414	3492	config_init_warnoptions	config_init_warnoptions(PyConfig *config, const PyWideStringList *cmdline_warnoptions, const PyWideStringList *env_warnoptions, const PyWideStringList *sys_warnoptions)	todo		
-Python/initconfig.c	3496	3543	config_update_argv	config_update_argv(PyConfig *config, Py_ssize_t opt_index)	todo		
-Python/initconfig.c	3547	3576	core_read_precmdline	core_read_precmdline(PyConfig *config, _PyPreCmdline *precmdline)	todo		
-Python/initconfig.c	3581	3607	config_run_filename_abspath	config_run_filename_abspath(PyConfig *config)	todo		
-Python/initconfig.c	3611	3674	config_read_cmdline	config_read_cmdline(PyConfig *config)	todo		
-Python/initconfig.c	3678	3686	_PyConfig_SetPyArgv	_PyConfig_SetPyArgv(PyConfig *config, const _PyArgv *args)	todo		
-Python/initconfig.c	3692	3700	PyConfig_SetBytesArgv	PyConfig_SetBytesArgv(PyConfig *config, Py_ssize_t argc, char * const *argv)	todo		
-Python/initconfig.c	3704	3712	PyConfig_SetArgv	PyConfig_SetArgv(PyConfig *config, Py_ssize_t argc, wchar_t * const *argv)	todo		
-Python/initconfig.c	3716	3729	PyConfig_SetWideStringList	PyConfig_SetWideStringList(PyConfig *config, PyWideStringList *list, Py_ssize_t length, wchar_t **items)	todo		
-Python/initconfig.c	3740	3796	_PyConfig_Read	_PyConfig_Read(PyConfig *config, int compute_path_config)	todo		
-Python/initconfig.c	3800	3803	PyConfig_Read	PyConfig_Read(PyConfig *config)	todo		
-Python/initconfig.c	3807	3856	_Py_GetConfigsAsDict	_Py_GetConfigsAsDict(void)	todo		
-Python/initconfig.c	3860	3888	init_dump_ascii_wstr	init_dump_ascii_wstr(const wchar_t *str)	todo		
-Python/initconfig.c	3893	3960	_Py_DumpPathConfig	_Py_DumpPathConfig(PyThreadState *tstate)	todo		changed-in-3.15:
-Python/initconfig.c	3975	3978	initconfig_alloc	initconfig_alloc(void)	todo		
-Python/initconfig.c	3982	3992	PyInitConfig_Create	PyInitConfig_Create(void)	todo		
-Python/initconfig.c	3996	4006	PyInitConfig_Free	PyInitConfig_Free(PyInitConfig *config)	todo		
-Python/initconfig.c	4010	4037	PyInitConfig_GetError	PyInitConfig_GetError(PyInitConfig* config, const char **perr_msg)	todo		
-Python/initconfig.c	4041	4050	PyInitConfig_GetExitCode	PyInitConfig_GetExitCode(PyInitConfig* config, int *exitcode)	todo		
-Python/initconfig.c	4054	4057	initconfig_set_error	initconfig_set_error(PyInitConfig *config, const char *err_msg)	todo		
-Python/initconfig.c	4061	4069	initconfig_find_spec	initconfig_find_spec(const PyConfigSpec *spec, const char *name)	todo		
-Python/initconfig.c	4073	4080	PyInitConfig_HasOption	PyInitConfig_HasOption(PyInitConfig *config, const char *name)	todo		
-Python/initconfig.c	4084	4100	initconfig_prepare	initconfig_prepare(PyInitConfig *config, const char *name, void **raw_member)	todo		
-Python/initconfig.c	4104	4141	PyInitConfig_GetInt	PyInitConfig_GetInt(PyInitConfig *config, const char *name, int64_t *value)	todo		
-Python/initconfig.c	4145	4170	wstr_to_utf8	wstr_to_utf8(PyInitConfig *config, wchar_t *wstr)	todo		
-Python/initconfig.c	4174	4200	PyInitConfig_GetStr	PyInitConfig_GetStr(PyInitConfig *config, const char *name, char **value)	todo		
-Python/initconfig.c	4204	4234	PyInitConfig_GetStrList	PyInitConfig_GetStrList(PyInitConfig *config, const char *name, size_t *length, char ***items)	todo		
-Python/initconfig.c	4238	4244	PyInitConfig_FreeStrList	PyInitConfig_FreeStrList(size_t length, char **items)	todo		
-Python/initconfig.c	4248	4310	PyInitConfig_SetInt	PyInitConfig_SetInt(PyInitConfig *config, const char *name, int64_t value)	todo		
-Python/initconfig.c	4314	4340	utf8_to_wstr	utf8_to_wstr(PyInitConfig *config, const char *str)	todo		
-Python/initconfig.c	4344	4372	PyInitConfig_SetStr	PyInitConfig_SetStr(PyInitConfig *config, const char *name, const char* value)	todo		changed-in-3.15:
-Python/initconfig.c	4376	4381	initconfig_free_wstr	initconfig_free_wstr(wchar_t *member)	todo		
-Python/initconfig.c	4385	4391	initconfig_free_wstr_list	initconfig_free_wstr_list(PyWideStringList *list)	todo		
-Python/initconfig.c	4395	4410	initconfig_free_config	initconfig_free_config(const PyConfig *config)	todo		
-Python/initconfig.c	4414	4438	initconfig_set_str_list	initconfig_set_str_list(PyInitConfig *config, PyWideStringList *list, Py_ssize_t length, char * const *items)	todo		
-Python/initconfig.c	4442	4464	PyInitConfig_SetStrList	PyInitConfig_SetStrList(PyInitConfig *config, const char *name, size_t length, char * const *items)	todo		
-Python/initconfig.c	4468	4490	PyInitConfig_AddModule	PyInitConfig_AddModule(PyInitConfig *config, const char *name, PyObject* (*initfunc)(void))	todo		
-Python/initconfig.c	4494	4519	Py_InitializeFromInitConfig	Py_InitializeFromInitConfig(PyInitConfig *config)	todo		
-Python/initconfig.c	4525	4536	config_generic_find_spec	config_generic_find_spec(const PyConfigSpec *spec, const char *name)	todo		
-Python/initconfig.c	4540	4543	config_find_spec	config_find_spec(const char *name)	todo		
-Python/initconfig.c	4547	4550	preconfig_find_spec	preconfig_find_spec(const char *name)	todo		
-Python/initconfig.c	4554	4587	config_add_xoption	config_add_xoption(PyObject *dict, const wchar_t *str)	todo		
-Python/initconfig.c	4591	4608	_PyConfig_CreateXOptionsDict	_PyConfig_CreateXOptionsDict(const PyConfig *config)	todo		
-Python/initconfig.c	4612	4626	config_get_sys_write_bytecode	config_get_sys_write_bytecode(const PyConfig *config, int *value)	todo		changed-in-3.15:
-Python/initconfig.c	4630	4700	config_get	config_get(const PyConfig *config, const PyConfigSpec *spec, int use_sys)	todo		changed-in-3.15:
-Python/initconfig.c	4704	4719	preconfig_get	preconfig_get(const PyPreConfig *preconfig, const PyConfigSpec *spec)	todo		
-Python/initconfig.c	4723	4726	config_unknown_name_error	config_unknown_name_error(const char *name)	todo		
-Python/initconfig.c	4730	4746	PyConfig_Get	PyConfig_Get(const char *name)	todo		
-Python/initconfig.c	4750	4775	PyConfig_GetInt	PyConfig_GetInt(const char *name, int *value)	todo		
-Python/initconfig.c	4779	4796	config_names_add	config_names_add(PyObject *names, const PyConfigSpec *spec)	todo		
-Python/initconfig.c	4800	4821	PyConfig_Names	PyConfig_Names(void)	todo		
-Python/initconfig.c	4827	4876	config_set_sys_flag	config_set_sys_flag(const PyConfigSpec *spec, int int_value)	todo		
-Python/initconfig.c	4881	4888	config_set_int_attr	config_set_int_attr(const PyConfigSpec *spec, int value)	todo		
-Python/initconfig.c	4892	5033	PyConfig_Set	PyConfig_Set(const char *name, PyObject *value)	todo		
+Python/initconfig.c	45	48	config_sys_flag_long	config_sys_flag_long(int value)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_sys_flag_long)
+Python/initconfig.c	51	55	config_sys_flag_not	config_sys_flag_not(int value)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_sys_flag_not)
+Python/initconfig.c	308	345	_Py_can_colorize	_Py_can_colorize(FILE *f)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_Py_can_colorize)
+Python/initconfig.c	352	402	fprint_help	fprint_help(FILE *f, const char *text, int colorize, const wchar_t *program)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (fprint_help)
+Python/initconfig.c	639	710	_Py_GetGlobalVariablesAsDict	_Py_GetGlobalVariablesAsDict(void)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_Py_GetGlobalVariablesAsDict)
+Python/initconfig.c	713	722	Py_GETENV	Py_GETENV(const char *name)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (Py_GETENV)
+Python/initconfig.c	729	734	PyStatus_Error	PyStatus PyStatus_Error(const char *err_msg)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyStatus_Error)
+Python/initconfig.c	753	780	_PyErr_SetFromPyStatus	_PyErr_SetFromPyStatus(PyStatus status)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyErr_SetFromPyStatus)
+Python/initconfig.c	787	797	_PyWideStringList_CheckConsistency	_PyWideStringList_CheckConsistency(const PyWideStringList *list)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyWideStringList_CheckConsistency)
+Python/initconfig.c	802	822	_PyWideStringList_ClearEx	_PyWideStringList_ClearEx(PyWideStringList *list, bool use_default_allocator)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyWideStringList_ClearEx)
+Python/initconfig.c	825	828	_PyWideStringList_Clear	_PyWideStringList_Clear(PyWideStringList *list)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyWideStringList_Clear)
+Python/initconfig.c	831	875	_PyWideStringList_CopyEx	_PyWideStringList_CopyEx(PyWideStringList *list, const PyWideStringList *list2, bool use_default_allocator)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyWideStringList_CopyEx)
+Python/initconfig.c	878	881	_PyWideStringList_Copy	_PyWideStringList_Copy(PyWideStringList *list, const PyWideStringList *list2)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyWideStringList_Copy)
+Python/initconfig.c	884	921	PyWideStringList_Insert	PyWideStringList_Insert(PyWideStringList *list, Py_ssize_t index, const wchar_t *item)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyWideStringList_Insert)
+Python/initconfig.c	925	928	PyWideStringList_Append	PyWideStringList_Append(PyWideStringList *list, const wchar_t *item)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyWideStringList_Append)
+Python/initconfig.c	932	941	_PyWideStringList_Extend	_PyWideStringList_Extend(PyWideStringList *list, const PyWideStringList *list2)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyWideStringList_Extend)
+Python/initconfig.c	945	953	_PyWideStringList_Find	_PyWideStringList_Find(PyWideStringList *list, const wchar_t *item)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyWideStringList_Find)
+Python/initconfig.c	957	975	_PyWideStringList_AsList	_PyWideStringList_AsList(const PyWideStringList *list)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyWideStringList_AsList)
+Python/initconfig.c	979	997	_PyWideStringList_AsTuple	_PyWideStringList_AsTuple(const PyWideStringList *list)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyWideStringList_AsTuple)
+Python/initconfig.c	1003	1006	_Py_ClearArgcArgv	_Py_ClearArgcArgv(void)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_Py_ClearArgcArgv)
+Python/initconfig.c	1010	1017	_Py_SetArgcArgv	_Py_SetArgcArgv(Py_ssize_t argc, wchar_t * const *argv)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_Py_SetArgcArgv)
+Python/initconfig.c	1022	1026	Py_GetArgcArgv	Py_GetArgcArgv(int *argc, wchar_t ***argv)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (Py_GetArgcArgv)
+Python/initconfig.c	1036	1106	config_check_consistency	config_check_consistency(const PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_check_consistency)
+Python/initconfig.c	1112	1155	PyConfig_Clear	PyConfig_Clear(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyConfig_Clear)
+Python/initconfig.c	1159	1221	_PyConfig_InitCompatConfig	_PyConfig_InitCompatConfig(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyConfig_InitCompatConfig)
+Python/initconfig.c	1225	1256	config_init_defaults	config_init_defaults(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_defaults)
+Python/initconfig.c	1260	1267	PyConfig_InitPythonConfig	PyConfig_InitPythonConfig(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyConfig_InitPythonConfig)
+Python/initconfig.c	1271	1298	PyConfig_InitIsolatedConfig	PyConfig_InitIsolatedConfig(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyConfig_InitIsolatedConfig)
+Python/initconfig.c	1303	1323	PyConfig_SetString	PyConfig_SetString(PyConfig *config, wchar_t **config_str, const wchar_t *str)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyConfig_SetString)
+Python/initconfig.c	1327	1354	config_set_bytes_string	config_set_bytes_string(PyConfig *config, wchar_t **config_str, const char *str, const char *decode_err_msg)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_set_bytes_string)
+Python/initconfig.c	1365	1369	PyConfig_SetBytesString	PyConfig_SetBytesString(PyConfig *config, wchar_t **config_str, const char *str)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyConfig_SetBytesString)
+Python/initconfig.c	1373	1376	config_get_spec_member	config_get_spec_member(const PyConfig *config, const PyConfigSpec *spec)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_get_spec_member)
+Python/initconfig.c	1380	1383	preconfig_get_spec_member	preconfig_get_spec_member(const PyPreConfig *preconfig, const PyConfigSpec *spec)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (preconfig_get_spec_member)
+Python/initconfig.c	1387	1432	_PyConfig_Copy	_PyConfig_Copy(PyConfig *config, const PyConfig *config2)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyConfig_Copy)
+Python/initconfig.c	1436	1459	_PyConfig_AsDict	_PyConfig_AsDict(const PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyConfig_AsDict)
+Python/initconfig.c	1463	1466	config_dict_invalid_value	config_dict_invalid_value(const char *name)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_dict_invalid_value)
+Python/initconfig.c	1470	1489	config_dict_get_int	config_dict_get_int(PyObject *dict, const char *name, int *result)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_dict_get_int)
+Python/initconfig.c	1493	1512	config_dict_get_ulong	config_dict_get_ulong(PyObject *dict, const char *name, unsigned long *result)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_dict_get_ulong)
+Python/initconfig.c	1516	1550	config_dict_get_wstr	config_dict_get_wstr(PyObject *dict, const char *name, PyConfig *config, wchar_t **result)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_dict_get_wstr)
+Python/initconfig.c	1554	1606	config_dict_get_wstrlist	config_dict_get_wstrlist(PyObject *dict, const char *name, PyConfig *config, PyWideStringList *result)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_dict_get_wstrlist)
+Python/initconfig.c	1610	1666	config_dict_get_xoptions	config_dict_get_xoptions(PyObject *dict, const char *name, PyConfig *config, PyWideStringList *result)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_dict_get_xoptions)
+Python/initconfig.c	1670	1762	_PyConfig_FromDict	_PyConfig_FromDict(PyConfig *config, PyObject *dict)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyConfig_FromDict)
+Python/initconfig.c	1766	1769	config_get_env	config_get_env(const PyConfig *config, const char *name)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_get_env)
+Python/initconfig.c	1776	1806	config_get_env_dup	config_get_env_dup(PyConfig *config, wchar_t **dest, wchar_t *wname, char *name, const char *decode_err_msg)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_get_env_dup)
+Python/initconfig.c	1814	1854	config_get_global_vars	config_get_global_vars(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_get_global_vars)
+Python/initconfig.c	1859	1898	config_set_global_vars	config_set_global_vars(const PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_set_global_vars)
+Python/initconfig.c	1902	1905	config_get_xoption	config_get_xoption(const PyConfig *config, wchar_t *name)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_get_xoption)
+Python/initconfig.c	1908	1916	config_get_xoption_value	config_get_xoption_value(const PyConfig *config, wchar_t *name)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_get_xoption_value)
+Python/initconfig.c	1920	1950	config_init_hash_seed	config_init_hash_seed(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_hash_seed)
+Python/initconfig.c	1954	1968	config_wstr_to_int	config_wstr_to_int(const wchar_t *wstr, int *result)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_wstr_to_int)
+Python/initconfig.c	1971	1991	config_read_gil	config_read_gil(PyConfig *config, size_t len, wchar_t first_char)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_read_gil)
+Python/initconfig.c	1994	2094	config_read_env_vars	config_read_env_vars(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_read_env_vars)
+Python/initconfig.c	2097	2133	config_init_cpu_count	config_init_cpu_count(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_cpu_count)
+Python/initconfig.c	2136	2159	config_init_thread_inherit_context	config_init_thread_inherit_context(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_thread_inherit_context)
+Python/initconfig.c	2162	2185	config_init_context_aware_warnings	config_init_context_aware_warnings(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_context_aware_warnings)
+Python/initconfig.c	2188	2215	config_init_tlbc	config_init_tlbc(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_tlbc)
+Python/initconfig.c	2218	2250	config_init_perf_profiling	config_init_perf_profiling(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_perf_profiling)
+Python/initconfig.c	2253	2272	config_init_remote_debug	config_init_remote_debug(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_remote_debug)
+Python/initconfig.c	2275	2316	config_init_tracemalloc	config_init_tracemalloc(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_tracemalloc)
+Python/initconfig.c	2319	2363	config_init_int_max_str_digits	config_init_int_max_str_digits(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_int_max_str_digits)
+Python/initconfig.c	2366	2390	config_init_pycache_prefix	config_init_pycache_prefix(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_pycache_prefix)
+Python/initconfig.c	2395	2419	config_init_run_presite	config_init_run_presite(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_run_presite)
+Python/initconfig.c	2423	2453	config_init_import_time	config_init_import_time(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_import_time)
+Python/initconfig.c	2456	2490	config_init_lazy_imports	config_init_lazy_imports(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_lazy_imports)
+Python/initconfig.c	2493	2516	config_init_pathconfig_warnings	config_init_pathconfig_warnings(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_pathconfig_warnings)
+Python/initconfig.c	2519	2620	config_read_complex_options	config_read_complex_options(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_read_complex_options)
+Python/initconfig.c	2624	2652	config_get_stdio_errors	config_get_stdio_errors(const PyPreConfig *preconfig)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_get_stdio_errors)
+Python/initconfig.c	2657	2673	config_get_locale_encoding	config_get_locale_encoding(PyConfig *config, const PyPreConfig *preconfig, wchar_t **locale_encoding)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_get_locale_encoding)
+Python/initconfig.c	2677	2779	config_init_stdio_encoding	config_init_stdio_encoding(PyConfig *config, const PyPreConfig *preconfig)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_stdio_encoding)
+Python/initconfig.c	2784	2811	config_get_fs_encoding	config_get_fs_encoding(PyConfig *config, const PyPreConfig *preconfig, wchar_t **fs_encoding)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_get_fs_encoding)
+Python/initconfig.c	2815	2845	config_init_fs_encoding	config_init_fs_encoding(PyConfig *config, const PyPreConfig *preconfig)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_fs_encoding)
+Python/initconfig.c	2849	2892	config_init_import	config_init_import(PyConfig *config, int compute_path_config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_import)
+Python/initconfig.c	2895	2898	_PyConfig_InitImportConfig	_PyConfig_InitImportConfig(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyConfig_InitImportConfig)
+Python/initconfig.c	2902	3016	config_read	config_read(PyConfig *config, int compute_path_config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_read)
+Python/initconfig.c	3020	3053	config_init_stdio	config_init_stdio(const PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_stdio)
+Python/initconfig.c	3061	3086	_PyConfig_Write	_PyConfig_Write(const PyConfig *config, _PyRuntimeState *runtime)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyConfig_Write)
+Python/initconfig.c	3092	3104	config_usage	config_usage(int error, const wchar_t* program)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_usage)
+Python/initconfig.c	3107	3111	config_envvars_usage	config_envvars_usage(void)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_envvars_usage)
+Python/initconfig.c	3114	3118	config_xoptions_usage	config_xoptions_usage(void)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_xoptions_usage)
+Python/initconfig.c	3121	3128	config_complete_usage	config_complete_usage(const wchar_t* program)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_complete_usage)
+Python/initconfig.c	3133	3332	config_parse_cmdline	config_parse_cmdline(PyConfig *config, PyWideStringList *warnoptions, Py_ssize_t *opt_index)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_parse_cmdline)
+Python/initconfig.c	3343	3373	config_init_env_warnoptions	config_init_env_warnoptions(PyConfig *config, PyWideStringList *warnoptions)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_env_warnoptions)
+Python/initconfig.c	3377	3393	warnoptions_append	warnoptions_append(PyConfig *config, PyWideStringList *options, const wchar_t *option)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (warnoptions_append)
+Python/initconfig.c	3397	3410	warnoptions_extend	warnoptions_extend(PyConfig *config, PyWideStringList *options, const PyWideStringList *options2)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (warnoptions_extend)
+Python/initconfig.c	3414	3492	config_init_warnoptions	config_init_warnoptions(PyConfig *config, const PyWideStringList *cmdline_warnoptions, const PyWideStringList *env_warnoptions, const PyWideStringList *sys_warnoptions)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_init_warnoptions)
+Python/initconfig.c	3496	3543	config_update_argv	config_update_argv(PyConfig *config, Py_ssize_t opt_index)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_update_argv)
+Python/initconfig.c	3547	3576	core_read_precmdline	core_read_precmdline(PyConfig *config, _PyPreCmdline *precmdline)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (core_read_precmdline)
+Python/initconfig.c	3581	3607	config_run_filename_abspath	config_run_filename_abspath(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_run_filename_abspath)
+Python/initconfig.c	3611	3674	config_read_cmdline	config_read_cmdline(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_read_cmdline)
+Python/initconfig.c	3678	3686	_PyConfig_SetPyArgv	_PyConfig_SetPyArgv(PyConfig *config, const _PyArgv *args)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyConfig_SetPyArgv)
+Python/initconfig.c	3692	3700	PyConfig_SetBytesArgv	PyConfig_SetBytesArgv(PyConfig *config, Py_ssize_t argc, char * const *argv)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyConfig_SetBytesArgv)
+Python/initconfig.c	3704	3712	PyConfig_SetArgv	PyConfig_SetArgv(PyConfig *config, Py_ssize_t argc, wchar_t * const *argv)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyConfig_SetArgv)
+Python/initconfig.c	3716	3729	PyConfig_SetWideStringList	PyConfig_SetWideStringList(PyConfig *config, PyWideStringList *list, Py_ssize_t length, wchar_t **items)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyConfig_SetWideStringList)
+Python/initconfig.c	3740	3796	_PyConfig_Read	_PyConfig_Read(PyConfig *config, int compute_path_config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyConfig_Read)
+Python/initconfig.c	3800	3803	PyConfig_Read	PyConfig_Read(PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyConfig_Read)
+Python/initconfig.c	3807	3856	_Py_GetConfigsAsDict	_Py_GetConfigsAsDict(void)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_Py_GetConfigsAsDict)
+Python/initconfig.c	3860	3888	init_dump_ascii_wstr	init_dump_ascii_wstr(const wchar_t *str)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (init_dump_ascii_wstr)
+Python/initconfig.c	3893	3960	_Py_DumpPathConfig	_Py_DumpPathConfig(PyThreadState *tstate)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_Py_DumpPathConfig)
+Python/initconfig.c	3975	3978	initconfig_alloc	initconfig_alloc(void)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (initconfig_alloc)
+Python/initconfig.c	3982	3992	PyInitConfig_Create	PyInitConfig_Create(void)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyInitConfig_Create)
+Python/initconfig.c	3996	4006	PyInitConfig_Free	PyInitConfig_Free(PyInitConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyInitConfig_Free)
+Python/initconfig.c	4010	4037	PyInitConfig_GetError	PyInitConfig_GetError(PyInitConfig* config, const char **perr_msg)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyInitConfig_GetError)
+Python/initconfig.c	4041	4050	PyInitConfig_GetExitCode	PyInitConfig_GetExitCode(PyInitConfig* config, int *exitcode)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyInitConfig_GetExitCode)
+Python/initconfig.c	4054	4057	initconfig_set_error	initconfig_set_error(PyInitConfig *config, const char *err_msg)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (initconfig_set_error)
+Python/initconfig.c	4061	4069	initconfig_find_spec	initconfig_find_spec(const PyConfigSpec *spec, const char *name)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (initconfig_find_spec)
+Python/initconfig.c	4073	4080	PyInitConfig_HasOption	PyInitConfig_HasOption(PyInitConfig *config, const char *name)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyInitConfig_HasOption)
+Python/initconfig.c	4084	4100	initconfig_prepare	initconfig_prepare(PyInitConfig *config, const char *name, void **raw_member)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (initconfig_prepare)
+Python/initconfig.c	4104	4141	PyInitConfig_GetInt	PyInitConfig_GetInt(PyInitConfig *config, const char *name, int64_t *value)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyInitConfig_GetInt)
+Python/initconfig.c	4145	4170	wstr_to_utf8	wstr_to_utf8(PyInitConfig *config, wchar_t *wstr)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (wstr_to_utf8)
+Python/initconfig.c	4174	4200	PyInitConfig_GetStr	PyInitConfig_GetStr(PyInitConfig *config, const char *name, char **value)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyInitConfig_GetStr)
+Python/initconfig.c	4204	4234	PyInitConfig_GetStrList	PyInitConfig_GetStrList(PyInitConfig *config, const char *name, size_t *length, char ***items)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyInitConfig_GetStrList)
+Python/initconfig.c	4238	4244	PyInitConfig_FreeStrList	PyInitConfig_FreeStrList(size_t length, char **items)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyInitConfig_FreeStrList)
+Python/initconfig.c	4248	4310	PyInitConfig_SetInt	PyInitConfig_SetInt(PyInitConfig *config, const char *name, int64_t value)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyInitConfig_SetInt)
+Python/initconfig.c	4314	4340	utf8_to_wstr	utf8_to_wstr(PyInitConfig *config, const char *str)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (utf8_to_wstr)
+Python/initconfig.c	4344	4372	PyInitConfig_SetStr	PyInitConfig_SetStr(PyInitConfig *config, const char *name, const char* value)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyInitConfig_SetStr)
+Python/initconfig.c	4376	4381	initconfig_free_wstr	initconfig_free_wstr(wchar_t *member)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (initconfig_free_wstr)
+Python/initconfig.c	4385	4391	initconfig_free_wstr_list	initconfig_free_wstr_list(PyWideStringList *list)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (initconfig_free_wstr_list)
+Python/initconfig.c	4395	4410	initconfig_free_config	initconfig_free_config(const PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (initconfig_free_config)
+Python/initconfig.c	4414	4438	initconfig_set_str_list	initconfig_set_str_list(PyInitConfig *config, PyWideStringList *list, Py_ssize_t length, char * const *items)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (initconfig_set_str_list)
+Python/initconfig.c	4442	4464	PyInitConfig_SetStrList	PyInitConfig_SetStrList(PyInitConfig *config, const char *name, size_t length, char * const *items)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyInitConfig_SetStrList)
+Python/initconfig.c	4468	4490	PyInitConfig_AddModule	PyInitConfig_AddModule(PyInitConfig *config, const char *name, PyObject* (*initfunc)(void))	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyInitConfig_AddModule)
+Python/initconfig.c	4494	4519	Py_InitializeFromInitConfig	Py_InitializeFromInitConfig(PyInitConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (Py_InitializeFromInitConfig)
+Python/initconfig.c	4525	4536	config_generic_find_spec	config_generic_find_spec(const PyConfigSpec *spec, const char *name)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_generic_find_spec)
+Python/initconfig.c	4540	4543	config_find_spec	config_find_spec(const char *name)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_find_spec)
+Python/initconfig.c	4547	4550	preconfig_find_spec	preconfig_find_spec(const char *name)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (preconfig_find_spec)
+Python/initconfig.c	4554	4587	config_add_xoption	config_add_xoption(PyObject *dict, const wchar_t *str)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_add_xoption)
+Python/initconfig.c	4591	4608	_PyConfig_CreateXOptionsDict	_PyConfig_CreateXOptionsDict(const PyConfig *config)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (_PyConfig_CreateXOptionsDict)
+Python/initconfig.c	4612	4626	config_get_sys_write_bytecode	config_get_sys_write_bytecode(const PyConfig *config, int *value)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_get_sys_write_bytecode)
+Python/initconfig.c	4630	4700	config_get	config_get(const PyConfig *config, const PyConfigSpec *spec, int use_sys)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_get)
+Python/initconfig.c	4704	4719	preconfig_get	preconfig_get(const PyPreConfig *preconfig, const PyConfigSpec *spec)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (preconfig_get)
+Python/initconfig.c	4723	4726	config_unknown_name_error	config_unknown_name_error(const char *name)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_unknown_name_error)
+Python/initconfig.c	4730	4746	PyConfig_Get	PyConfig_Get(const char *name)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyConfig_Get)
+Python/initconfig.c	4750	4775	PyConfig_GetInt	PyConfig_GetInt(const char *name, int *value)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyConfig_GetInt)
+Python/initconfig.c	4779	4796	config_names_add	config_names_add(PyObject *names, const PyConfigSpec *spec)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_names_add)
+Python/initconfig.c	4800	4821	PyConfig_Names	PyConfig_Names(void)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyConfig_Names)
+Python/initconfig.c	4827	4876	config_set_sys_flag	config_set_sys_flag(const PyConfigSpec *spec, int int_value)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_set_sys_flag)
+Python/initconfig.c	4881	4888	config_set_int_attr	config_set_int_attr(const PyConfigSpec *spec, int value)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (config_set_int_attr)
+Python/initconfig.c	4892	5033	PyConfig_Set	PyConfig_Set(const char *name, PyObject *value)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Python/initconfig.c (PyConfig_Set)

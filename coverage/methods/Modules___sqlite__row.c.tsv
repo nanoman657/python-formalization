@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
-Modules/_sqlite/row.c	44	50	row_clear	row_clear(PyObject *op)	todo		
-Modules/_sqlite/row.c	53	60	row_traverse	row_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Modules/_sqlite/row.c	63	70	pysqlite_row_dealloc	pysqlite_row_dealloc(PyObject *self)	todo		
+Modules/_sqlite/row.c	44	50	row_clear	row_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (row_clear)
+Modules/_sqlite/row.c	53	60	row_traverse	row_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (row_traverse)
+Modules/_sqlite/row.c	63	70	pysqlite_row_dealloc	pysqlite_row_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (pysqlite_row_dealloc)
 Modules/_sqlite/row.c	83	99	pysqlite_row_new_impl	pysqlite_row_new_impl(PyTypeObject *type, pysqlite_Cursor *cursor, PyObject *data) /*[clinic end generated code: output=10d58b09a819a4c1 input=b9e954ca31345dbf]*/	todo		
 Modules/_sqlite/row.c	102	107	pysqlite_row_item	pysqlite_row_item(PyObject *op, Py_ssize_t idx)	todo		
 Modules/_sqlite/row.c	110	135	equal_ignore_case	equal_ignore_case(PyObject *left, PyObject *right)	todo		

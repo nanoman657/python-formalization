@@ -13,7 +13,7 @@ Objects/capsule.c	180	189	PyCapsule_SetDestructor	PyCapsule_SetDestructor(PyObje
 Objects/capsule.c	193	202	PyCapsule_SetContext	PyCapsule_SetContext(PyObject *op, void *context)	todo		
 Objects/capsule.c	206	226	_PyCapsule_SetTraverse	_PyCapsule_SetTraverse(PyObject *op, traverseproc traverse_func, inquiry clear_func)	todo		
 Objects/capsule.c	230	283	PyCapsule_Import	PyCapsule_Import(const char *name, int no_block)	todo		
-Objects/capsule.c	287	295	capsule_dealloc	capsule_dealloc(PyObject *op)	todo		
+Objects/capsule.c	287	295	capsule_dealloc	capsule_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (capsule_dealloc)
 Objects/capsule.c	299	315	capsule_repr	capsule_repr(PyObject *o)	todo		
 Objects/capsule.c	319	329	capsule_traverse	capsule_traverse(PyObject *self, visitproc visit, void *arg)	todo		
 Objects/capsule.c	333	340	capsule_clear	capsule_clear(PyObject *self)	todo		

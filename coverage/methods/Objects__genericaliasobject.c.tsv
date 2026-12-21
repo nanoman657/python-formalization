@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
-Objects/genericaliasobject.c	33	43	ga_dealloc	ga_dealloc(PyObject *self)	todo		
-Objects/genericaliasobject.c	46	53	ga_traverse	ga_traverse(PyObject *self, visitproc visit, void *arg)	todo		
+Objects/genericaliasobject.c	33	43	ga_dealloc	ga_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (ga_dealloc)
+Objects/genericaliasobject.c	46	53	ga_traverse	ga_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (ga_traverse)
 Objects/genericaliasobject.c	56	88	ga_repr_items_list	ga_repr_items_list(PyUnicodeWriter *writer, PyObject *p)	todo		
 Objects/genericaliasobject.c	91	146	ga_repr	ga_repr(PyObject *self)	todo		
 Objects/genericaliasobject.c	150	158	tuple_index	tuple_index(PyObject *self, Py_ssize_t len, PyObject *item)	todo		
@@ -30,9 +30,9 @@ Objects/genericaliasobject.c	887	894	ga_unpacked_tuple_args	ga_unpacked_tuple_ar
 Objects/genericaliasobject.c	906	930	setup_ga	setup_ga(gaobject *alias, PyObject *origin, PyObject *args) {	todo		
 Objects/genericaliasobject.c	933	952	ga_new	ga_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		
 Objects/genericaliasobject.c	959	979	ga_iternext	ga_iternext(PyObject *op)	todo		changed-in-3.15:
-Objects/genericaliasobject.c	982	988	ga_iter_dealloc	ga_iter_dealloc(PyObject *op)	todo		
-Objects/genericaliasobject.c	991	996	ga_iter_traverse	ga_iter_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Objects/genericaliasobject.c	999	1004	ga_iter_clear	ga_iter_clear(PyObject *self)	todo		
+Objects/genericaliasobject.c	982	988	ga_iter_dealloc	ga_iter_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (ga_iter_dealloc)
+Objects/genericaliasobject.c	991	996	ga_iter_traverse	ga_iter_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (ga_iter_traverse)
+Objects/genericaliasobject.c	999	1004	ga_iter_clear	ga_iter_clear(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (ga_iter_clear)
 Objects/genericaliasobject.c	1007	1029	ga_iter_reduce	ga_iter_reduce(PyObject *self, PyObject *Py_UNUSED(ignored))	todo		changed-in-3.15:
 Objects/genericaliasobject.c	1052	1060	ga_iter	ga_iter(PyObject *self) {	todo		
 Objects/genericaliasobject.c	1092	1104	Py_GenericAlias	Py_GenericAlias(PyObject *origin, PyObject *args)	todo		

@@ -7,9 +7,9 @@ Objects/frameobject.c	220	244	add_overwritten_fast_local	add_overwritten_fast_lo
 Objects/frameobject.c	247	321	framelocalsproxy_setitem	framelocalsproxy_setitem(PyObject *self, PyObject *key, PyObject *value)	todo		changed-in-3.15:
 Objects/frameobject.c	324	370	framelocalsproxy_merge	framelocalsproxy_merge(PyObject* self, PyObject* other)	todo		
 Objects/frameobject.c	373	409	framelocalsproxy_keys	framelocalsproxy_keys(PyObject *self, PyObject *Py_UNUSED(ignored))	todo		
-Objects/frameobject.c	412	418	framelocalsproxy_dealloc	framelocalsproxy_dealloc(PyObject *self)	todo		
+Objects/frameobject.c	412	418	framelocalsproxy_dealloc	framelocalsproxy_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (framelocalsproxy_dealloc)
 Objects/frameobject.c	421	451	framelocalsproxy_new	framelocalsproxy_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		
-Objects/frameobject.c	454	459	framelocalsproxy_tp_clear	framelocalsproxy_tp_clear(PyObject *self)	todo		
+Objects/frameobject.c	454	459	framelocalsproxy_tp_clear	framelocalsproxy_tp_clear(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (framelocalsproxy_tp_clear)
 Objects/frameobject.c	462	467	framelocalsproxy_visit	framelocalsproxy_visit(PyObject *self, visitproc visit, void *arg)	todo		
 Objects/frameobject.c	470	481	framelocalsproxy_iter	framelocalsproxy_iter(PyObject *self)	todo		
 Objects/frameobject.c	484	512	framelocalsproxy_richcompare	framelocalsproxy_richcompare(PyObject *lhs, PyObject *rhs, int op)	todo		
@@ -58,9 +58,9 @@ Objects/frameobject.c	1652	1843	frame_lineno_set_impl	frame_lineno_set_impl(PyFr
 Objects/frameobject.c	1855	1863	frame_trace_get_impl	frame_trace_get_impl(PyFrameObject *self) /*[clinic end generated code: output=5475cbfce07826cd input=e4eacf2c68cac577]*/	todo		
 Objects/frameobject.c	1874	1887	frame_trace_set_impl	frame_trace_set_impl(PyFrameObject *self, PyObject *value) /*[clinic end generated code: output=d6fe08335cf76ae4 input=9fb7a5805196eae2]*/	todo		
 Objects/frameobject.c	1899	1907	frame_generator_get_impl	frame_generator_get_impl(PyFrameObject *self) /*[clinic end generated code: output=97aeb2392562e55b input=3ffba57ba10f84be]*/	todo		
-Objects/frameobject.c	1925	1958	frame_dealloc	frame_dealloc(PyObject *op)	todo		
-Objects/frameobject.c	1961	1974	frame_traverse	frame_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Objects/frameobject.c	1977	1996	frame_tp_clear	frame_tp_clear(PyObject *op)	todo		
+Objects/frameobject.c	1925	1958	frame_dealloc	frame_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (frame_dealloc)
+Objects/frameobject.c	1961	1974	frame_traverse	frame_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (frame_traverse)
+Objects/frameobject.c	1977	1996	frame_tp_clear	frame_tp_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (frame_tp_clear)
 Objects/frameobject.c	2006	2025	frame_clear_impl	frame_clear_impl(PyFrameObject *self) /*[clinic end generated code: output=864c662f16e9bfcc input=c358f9cff5f9b681]*/	todo		changed-in-3.15:
 Objects/frameobject.c	2035	2043	frame___sizeof___impl	frame___sizeof___impl(PyFrameObject *self) /*[clinic end generated code: output=82948688e81078e2 input=908f90a83e73131d]*/	todo		
 Objects/frameobject.c	2046	2058	frame_repr	frame_repr(PyObject *op)	todo		

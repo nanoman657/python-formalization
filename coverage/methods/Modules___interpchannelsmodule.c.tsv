@@ -93,7 +93,7 @@ Modules/_interpchannelsmodule.c	2245	2291	new_channel_info	new_channel_info(PyOb
 Modules/_interpchannelsmodule.c	2313	2344	channel_id_converter	channel_id_converter(PyObject *arg, void *ptr)	todo		
 Modules/_interpchannelsmodule.c	2347	2374	newchannelid	newchannelid(PyTypeObject *cls, int64_t cid, int end, _channels *channels, int force, int resolve, channelid **res)	todo		
 Modules/_interpchannelsmodule.c	2379	2431	_channelid_new	_channelid_new(PyObject *mod, PyTypeObject *cls, PyObject *args, PyObject *kwds)	todo		
-Modules/_interpchannelsmodule.c	2434	2451	channelid_dealloc	channelid_dealloc(PyObject *op)	todo		
+Modules/_interpchannelsmodule.c	2434	2451	channelid_dealloc	channelid_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (channelid_dealloc)
 Modules/_interpchannelsmodule.c	2454	2471	channelid_repr	channelid_repr(PyObject *self)	todo		
 Modules/_interpchannelsmodule.c	2474	2478	channelid_str	channelid_str(PyObject *self)	todo		
 Modules/_interpchannelsmodule.c	2481	2485	channelid_int	channelid_int(PyObject *self)	todo		
@@ -126,7 +126,7 @@ Modules/_interpchannelsmodule.c	3429	3448	channelsmod_get_info	channelsmod_get_i
 Modules/_interpchannelsmodule.c	3456	3477	channelsmod_get_channel_defaults	channelsmod_get_channel_defaults(PyObject *self, PyObject *args, PyObject *kwds)	todo		
 Modules/_interpchannelsmodule.c	3485	3498	channelsmod__channel_id	channelsmod__channel_id(PyObject *self, PyObject *args, PyObject *kwds)	todo		
 Modules/_interpchannelsmodule.c	3501	3527	channelsmod__register_end_types	channelsmod__register_end_types(PyObject *self, PyObject *args, PyObject *kwds)	todo		
-Modules/_interpchannelsmodule.c	3570	3616	module_exec	module_exec(PyObject *mod)	todo		
+Modules/_interpchannelsmodule.c	3570	3616	module_exec	module_exec(PyObject *mod)	excluded		no-behaviour: module init/registration hook (module_exec)
 Modules/_interpchannelsmodule.c	3627	3632	module_traverse	module_traverse(PyObject *mod, visitproc visit, void *arg)	todo		
 Modules/_interpchannelsmodule.c	3635	3642	module_clear	module_clear(PyObject *mod)	todo		
 Modules/_interpchannelsmodule.c	3645	3654	module_free	module_free(void *mod)	todo		

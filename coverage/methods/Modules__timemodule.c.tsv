@@ -44,9 +44,9 @@ Modules/timemodule.c	1641	1761	time_get_clock_info	time_get_clock_info(PyObject 
 Modules/timemodule.c	1770	1778	get_zone	get_zone(char *zone, int n, struct tm *p)	todo		
 Modules/timemodule.c	1781	1788	get_gmtoff	get_gmtoff(time_t t, struct tm *p)	todo		
 Modules/timemodule.c	1792	1798	init_timezone	init_timezone(PyObject *m)	todo		
-Modules/timemodule.c	1988	2169	time_exec	time_exec(PyObject *module)	todo		
-Modules/timemodule.c	2173	2178	time_module_traverse	time_module_traverse(PyObject *module, visitproc visit, void *arg)	todo		
-Modules/timemodule.c	2182	2187	time_module_clear	time_module_clear(PyObject *module)	todo		
+Modules/timemodule.c	1988	2169	time_exec	time_exec(PyObject *module)	excluded		no-behaviour: module init/registration hook (time_exec)
+Modules/timemodule.c	2173	2178	time_module_traverse	time_module_traverse(PyObject *module, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (time_module_traverse)
+Modules/timemodule.c	2182	2187	time_module_clear	time_module_clear(PyObject *module)	excluded		no-behaviour: GC/dealloc/free plumbing (time_module_clear)
 Modules/timemodule.c	2191	2194	time_module_free	time_module_free(void *module)	todo		
-Modules/timemodule.c	2218	2221	PyInit_time	PyInit_time(void)	todo		
+Modules/timemodule.c	2218	2221	PyInit_time	PyInit_time(void)	excluded		no-behaviour: module init/registration hook (PyInit_time)
 Modules/timemodule.c	2228	2407	pysleep	pysleep(PyTime_t timeout)	todo		

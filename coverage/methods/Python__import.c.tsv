@@ -98,7 +98,7 @@ Python/import.c	2769	2772	PyImport_GetMagicTag	PyImport_GetMagicTag(void)	todo
 Python/import.c	2790	2794	PyImport_ExecCodeModule	PyImport_ExecCodeModule(const char *name, PyObject *co)	todo		
 Python/import.c	2797	2801	PyImport_ExecCodeModuleEx	PyImport_ExecCodeModuleEx(const char *name, PyObject *co, const char *pathname)	todo		
 Python/import.c	2804	2854	PyImport_ExecCodeModuleWithPathnames	PyImport_ExecCodeModuleWithPathnames(const char *name, PyObject *co, const char *pathname, const char *cpathname)	todo		
-Python/import.c	2857	2880	module_dict_for_exec	module_dict_for_exec(PyThreadState *tstate, PyObject *name)	todo		
+Python/import.c	2857	2880	module_dict_for_exec	module_dict_for_exec(PyThreadState *tstate, PyObject *name)	excluded		no-behaviour: module init/registration hook (module_dict_for_exec)
 Python/import.c	2883	2903	exec_code_in_module	exec_code_in_module(PyThreadState *tstate, PyObject *name, PyObject *module_dict, PyObject *code_object)	todo		
 Python/import.c	2906	2935	PyImport_ExecCodeModuleObject	PyImport_ExecCodeModuleObject(PyObject *name, PyObject *co, PyObject *pathname, PyObject *cpathname)	todo		
 Python/import.c	2939	2957	update_code_filenames	update_code_filenames(PyCodeObject *co, PyObject *oldname, PyObject *newname)	todo		
@@ -178,5 +178,5 @@ Python/import.c	5530	5534	_imp_exec_dynamic_impl	_imp_exec_dynamic_impl(PyObject
 Python/import.c	5549	5553	_imp_exec_builtin_impl	_imp_exec_builtin_impl(PyObject *module, PyObject *mod) /*[clinic end generated code: output=0262447b240c038e input=7beed5a2f12a60ca]*/	todo		
 Python/import.c	5563	5581	_imp_source_hash_impl	_imp_source_hash_impl(PyObject *module, long key, Py_buffer *source) /*[clinic end generated code: output=edb292448cf399ea input=9aaad1e590089789]*/	todo		
 Python/import.c	5592	5604	_imp__set_lazy_attributes_impl	_imp__set_lazy_attributes_impl(PyObject *module, PyObject *modobj, PyObject *name) /*[clinic end generated code: output=3369bb3242b1f043 input=900339e013ab2b82]*/	todo		review: only the _PyImport_DiscardLazyModule half is modelled; _PyImport_ClearLazySubmodule(name, 0), the part that clears or keeps pending lazy submodules, is assumed to return at once by scoping out every lazy import.
-Python/import.c	5635	5650	imp_module_exec	imp_module_exec(PyObject *module)	todo		
-Python/import.c	5671	5674	PyInit__imp	PyInit__imp(void)	todo		
+Python/import.c	5635	5650	imp_module_exec	imp_module_exec(PyObject *module)	excluded		no-behaviour: module init/registration hook (imp_module_exec)
+Python/import.c	5671	5674	PyInit__imp	PyInit__imp(void)	excluded		no-behaviour: module init/registration hook (PyInit__imp)

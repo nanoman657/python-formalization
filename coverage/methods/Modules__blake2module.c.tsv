@@ -1,12 +1,12 @@
 file	line	endline	name	signature	status	entry	note
 Modules/blake2module.c	85	90	blake2_get_state	blake2_get_state(PyObject *module)	todo		
 Modules/blake2module.c	94	99	blake2_get_state_from_type	blake2_get_state_from_type(PyTypeObject *module)	todo		
-Modules/blake2module.c	107	113	_blake2_traverse	_blake2_traverse(PyObject *module, visitproc visit, void *arg)	todo		
-Modules/blake2module.c	116	122	_blake2_clear	_blake2_clear(PyObject *module)	todo		
+Modules/blake2module.c	107	113	_blake2_traverse	_blake2_traverse(PyObject *module, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (_blake2_traverse)
+Modules/blake2module.c	116	122	_blake2_clear	_blake2_clear(PyObject *module)	excluded		no-behaviour: GC/dealloc/free plumbing (_blake2_clear)
 Modules/blake2module.c	125	128	_blake2_free	_blake2_free(void *module)	todo		
 Modules/blake2module.c	131	204	blake2module_init_cpu_features	blake2module_init_cpu_features(Blake2State *state)	todo		changed-in-3.15: new function
-Modules/blake2module.c	207	280	blake2_exec	blake2_exec(PyObject *m)	todo		changed-in-3.15:
-Modules/blake2module.c	303	306	PyInit__blake2	PyInit__blake2(void)	todo		
+Modules/blake2module.c	207	280	blake2_exec	blake2_exec(PyObject *m)	excluded		no-behaviour: module init/registration hook (blake2_exec)
+Modules/blake2module.c	303	306	PyInit__blake2	PyInit__blake2(void)	excluded		no-behaviour: module init/registration hook (PyInit__blake2)
 Modules/blake2module.c	323	326	is_blake2b	is_blake2b(blake2_impl impl)	todo		changed-in-3.15:
 Modules/blake2module.c	329	332	is_blake2s	is_blake2s(blake2_impl impl)	todo		changed-in-3.15:
 Modules/blake2module.c	335	355	type_to_impl	type_to_impl(PyTypeObject *type)	todo		changed-in-3.15:
@@ -27,4 +27,4 @@ Modules/blake2module.c	919	923	py_blake2b_get_block_size	py_blake2b_get_block_si
 Modules/blake2module.c	927	945	hacl_get_blake2_info	hacl_get_blake2_info(Blake2Object *self)	todo		changed-in-3.15: new function
 Modules/blake2module.c	949	954	py_blake2b_get_digest_size	py_blake2b_get_digest_size(PyObject *op, void *Py_UNUSED(closure))	todo		changed-in-3.15:
 Modules/blake2module.c	966	1003	py_blake2_clear	py_blake2_clear(PyObject *op)	todo		changed-in-3.15:
-Modules/blake2module.c	1006	1013	py_blake2_dealloc	py_blake2_dealloc(PyObject *self)	todo		
+Modules/blake2module.c	1006	1013	py_blake2_dealloc	py_blake2_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (py_blake2_dealloc)

@@ -20,15 +20,15 @@ Python/pythonrun.c	697	768	_PyErr_PrintEx	_PyErr_PrintEx(PyThreadState *tstate, 
 Python/pythonrun.c	771	774	_PyErr_Print	_PyErr_Print(PyThreadState *tstate)	todo		
 Python/pythonrun.c	777	781	PyErr_PrintEx	PyErr_PrintEx(int set_sys_last_vars)	todo		
 Python/pythonrun.c	784	787	PyErr_Print	PyErr_Print(void)	todo		
-Python/pythonrun.c	796	812	print_exception_invalid_type	print_exception_invalid_type(struct exception_print_context *ctx, PyObject *value)	todo		
-Python/pythonrun.c	815	827	print_exception_traceback	print_exception_traceback(struct exception_print_context *ctx, PyObject *value)	todo		
-Python/pythonrun.c	830	877	print_exception_file_and_line	print_exception_file_and_line(struct exception_print_context *ctx, PyObject **value_p)	todo		
-Python/pythonrun.c	881	965	print_exception_message	print_exception_message(struct exception_print_context *ctx, PyObject *type, PyObject *value)	todo		
-Python/pythonrun.c	968	1001	print_exception	print_exception(struct exception_print_context *ctx, PyObject *value)	todo		
-Python/pythonrun.c	1015	1038	print_chained	print_chained(struct exception_print_context* ctx, PyObject *value, const char * message, const char *tag)	todo		
-Python/pythonrun.c	1047	1068	print_exception_seen_lookup	print_exception_seen_lookup(struct exception_print_context *ctx, PyObject *value)	todo		
-Python/pythonrun.c	1071	1108	print_exception_cause_and_context	print_exception_cause_and_context(struct exception_print_context *ctx, PyObject *value)	todo		
-Python/pythonrun.c	1111	1132	print_exception_recursive	print_exception_recursive(struct exception_print_context *ctx, PyObject *value)	todo		
+Python/pythonrun.c	796	812	print_exception_invalid_type	print_exception_invalid_type(struct exception_print_context *ctx, PyObject *value)	excluded		no-behaviour: diagnostic/debug dumper (print_exception_invalid_type) in Python/pythonrun.c
+Python/pythonrun.c	815	827	print_exception_traceback	print_exception_traceback(struct exception_print_context *ctx, PyObject *value)	excluded		no-behaviour: diagnostic/debug dumper (print_exception_traceback) in Python/pythonrun.c
+Python/pythonrun.c	830	877	print_exception_file_and_line	print_exception_file_and_line(struct exception_print_context *ctx, PyObject **value_p)	excluded		no-behaviour: diagnostic/debug dumper (print_exception_file_and_line) in Python/pythonrun.c
+Python/pythonrun.c	881	965	print_exception_message	print_exception_message(struct exception_print_context *ctx, PyObject *type, PyObject *value)	excluded		no-behaviour: diagnostic/debug dumper (print_exception_message) in Python/pythonrun.c
+Python/pythonrun.c	968	1001	print_exception	print_exception(struct exception_print_context *ctx, PyObject *value)	excluded		no-behaviour: diagnostic/debug dumper (print_exception) in Python/pythonrun.c
+Python/pythonrun.c	1015	1038	print_chained	print_chained(struct exception_print_context* ctx, PyObject *value, const char * message, const char *tag)	excluded		no-behaviour: diagnostic/debug dumper (print_chained) in Python/pythonrun.c
+Python/pythonrun.c	1047	1068	print_exception_seen_lookup	print_exception_seen_lookup(struct exception_print_context *ctx, PyObject *value)	excluded		no-behaviour: diagnostic/debug dumper (print_exception_seen_lookup) in Python/pythonrun.c
+Python/pythonrun.c	1071	1108	print_exception_cause_and_context	print_exception_cause_and_context(struct exception_print_context *ctx, PyObject *value)	excluded		no-behaviour: diagnostic/debug dumper (print_exception_cause_and_context) in Python/pythonrun.c
+Python/pythonrun.c	1111	1132	print_exception_recursive	print_exception_recursive(struct exception_print_context *ctx, PyObject *value)	excluded		no-behaviour: diagnostic/debug dumper (print_exception_recursive) in Python/pythonrun.c
 Python/pythonrun.c	1135	1198	_PyErr_Display	_PyErr_Display(PyObject *file, PyObject *unused, PyObject *value, PyObject *tb)	todo		changed-in-3.15:
 Python/pythonrun.c	1201	1223	PyErr_Display	PyErr_Display(PyObject *unused, PyObject *value, PyObject *tb)	todo		changed-in-3.15:
 Python/pythonrun.c	1225	1228	_PyErr_DisplayException	void _PyErr_DisplayException(PyObject *file, PyObject *exc)	todo		

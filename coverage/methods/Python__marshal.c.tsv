@@ -43,5 +43,5 @@ Python/marshal.c	2014	2028	marshal_dump_impl	marshal_dump_impl(PyObject *module,
 Python/marshal.c	2051	2090	marshal_load_impl	marshal_load_impl(PyObject *module, PyObject *file, int allow_code) /*[clinic end generated code: output=0c1aaf3546ae3ed3 input=2dca7b570653b82f]*/	todo		
 Python/marshal.c	2112	2117	marshal_dumps_impl	marshal_dumps_impl(PyObject *module, PyObject *value, int version, int allow_code) /*[clinic end generated code: output=115f90da518d1d49 input=dc1edcafd43124c5]*/	todo		
 Python/marshal.c	2135	2153	marshal_loads_impl	marshal_loads_impl(PyObject *module, Py_buffer *bytes, int allow_code) /*[clinic end generated code: output=62c0c538d3edc31f input=286f1dbd6811d2ad]*/	todo		
-Python/marshal.c	2195	2201	marshal_module_exec	marshal_module_exec(PyObject *mod)	todo		
+Python/marshal.c	2195	2201	marshal_module_exec	marshal_module_exec(PyObject *mod)	excluded		no-behaviour: module init/registration hook (marshal_module_exec)
 Python/marshal.c	2220	2223	PyMarshal_Init	PyMarshal_Init(void)	todo		

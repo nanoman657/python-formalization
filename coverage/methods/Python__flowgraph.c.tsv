@@ -10,9 +10,9 @@ Python/flowgraph.c	231	241	basicblock_append_instructions	basicblock_append_inst
 Python/flowgraph.c	244	249	basicblock_nofallthrough	basicblock_nofallthrough(const basicblock *b) {	todo		
 Python/flowgraph.c	255	269	copy_basicblock	copy_basicblock(cfg_builder *g, basicblock *block)	todo		
 Python/flowgraph.c	272	279	basicblock_insert_instruction	basicblock_insert_instruction(basicblock *block, int pos, cfg_instr *instr) {	todo		
-Python/flowgraph.c	284	299	dump_instr	dump_instr(cfg_instr *i)	todo		
+Python/flowgraph.c	284	299	dump_instr	dump_instr(cfg_instr *i)	excluded		no-behaviour: diagnostic/debug dumper (dump_instr) in Python/flowgraph.c
 Python/flowgraph.c	302	305	basicblock_returns	basicblock_returns(const basicblock *b) {	todo		
-Python/flowgraph.c	308	329	dump_basicblock	dump_basicblock(const basicblock *b, bool highlight)	todo		changed-in-3.15:
+Python/flowgraph.c	308	329	dump_basicblock	dump_basicblock(const basicblock *b, bool highlight)	excluded		no-behaviour: diagnostic/debug dumper (dump_basicblock) in Python/flowgraph.c
 Python/flowgraph.c	332	337	_PyCfgBuilder_DumpGraph	_PyCfgBuilder_DumpGraph(const basicblock *entryblock, const basicblock *mark)	todo		changed-in-3.15:
 Python/flowgraph.c	345	351	cfg_builder_use_next_block	cfg_builder_use_next_block(cfg_builder *g, basicblock *block)	todo		
 Python/flowgraph.c	354	357	basicblock_exits_scope	basicblock_exits_scope(const basicblock *b) {	todo		

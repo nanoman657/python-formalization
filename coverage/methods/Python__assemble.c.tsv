@@ -2,7 +2,7 @@ file	line	endline	name	signature	status	entry	note
 Python/assemble.c	30	36	same_location	same_location(location a, location b)	todo		
 Python/assemble.c	39	48	instr_size	instr_size(instruction *instr)	todo		
 Python/assemble.c	62	87	assemble_init	assemble_init(struct assembler *a, int firstlineno)	todo		
-Python/assemble.c	90	95	assemble_free	assemble_free(struct assembler *a)	todo		
+Python/assemble.c	90	95	assemble_free	assemble_free(struct assembler *a)	excluded		no-behaviour: GC/dealloc/free plumbing (assemble_free)
 Python/assemble.c	98	101	write_except_byte	write_except_byte(struct assembler *a, int byte) {	todo		
 Python/assemble.c	106	127	assemble_emit_exception_table_item	assemble_emit_exception_table_item(struct assembler *a, int value, int msb)	todo		
 Python/assemble.c	133	155	assemble_emit_exception_table_entry	assemble_emit_exception_table_entry(struct assembler *a, int start, int end, int handler_offset, _PyExceptHandlerInfo *handler)	todo		

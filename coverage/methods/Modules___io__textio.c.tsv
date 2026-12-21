@@ -44,7 +44,7 @@ Modules/_io/textio.c	1341	1353	convert_optional_bool	convert_optional_bool(PyObj
 Modules/_io/textio.c	1356	1419	textiowrapper_change_encoding	textiowrapper_change_encoding(textio *self, PyObject *encoding, PyObject *errors, int newline_changed)	todo		
 Modules/_io/textio.c	1438	1513	_io_TextIOWrapper_reconfigure_impl	_io_TextIOWrapper_reconfigure_impl(textio *self, PyObject *encoding, PyObject *errors, PyObject *newline_obj, PyObject *line_buffering_obj, PyObject *write_through_obj) /*[clinic end generated code: output=52b812ff4b3d4b0f input=dc3bd35ebda702a7]*/	todo		
 Modules/_io/textio.c	1516	1533	textiowrapper_clear	textiowrapper_clear(PyObject *op)	excluded		no-behaviour: GC traversal/clear of object references, no Python-visible result
-Modules/_io/textio.c	1536	1549	textiowrapper_dealloc	textiowrapper_dealloc(PyObject *op)	todo		
+Modules/_io/textio.c	1536	1549	textiowrapper_dealloc	textiowrapper_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (textiowrapper_dealloc)
 Modules/_io/textio.c	1552	1569	textiowrapper_traverse	textiowrapper_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal/clear of object references, no Python-visible result
 Modules/_io/textio.c	1634	1649	_io_TextIOWrapper_detach_impl	_io_TextIOWrapper_detach_impl(textio *self) /*[clinic end generated code: output=7ba3715cd032d5f2 input=c908a3b4ef203b0f]*/	todo		changed-in-3.15:
 Modules/_io/textio.c	1654	1723	_textiowrapper_writeflush	_textiowrapper_writeflush(textio *self)	todo		changed-in-3.15:

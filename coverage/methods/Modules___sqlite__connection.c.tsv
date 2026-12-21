@@ -6,14 +6,14 @@ Modules/_sqlite/connection.c	126	137	sqlite3_int64_converter	sqlite3_int64_conve
 Modules/_sqlite/connection.c	159	179	new_statement_cache	new_statement_cache(pysqlite_Connection *self, pysqlite_state *state, int maxsize)	todo		
 Modules/_sqlite/connection.c	182	200	connection_exec_stmt	connection_exec_stmt(pysqlite_Connection *self, const char *sql)	todo		
 Modules/_sqlite/connection.c	234	345	pysqlite_connection_init_impl	pysqlite_connection_init_impl(pysqlite_Connection *self, PyObject *database, double timeout, int detect_types, const char *isolation_level, int check_same_thread, PyObject *factory, int cache_size, int uri, enum autocommit_mode autocommit) /*[clinic end generated code: output=cba057313ea7712f input=5ca4883d8747a49b]*/	todo		changed-in-3.15:
-Modules/_sqlite/connection.c	384	397	connection_traverse	connection_traverse(PyObject *op, visitproc visit, void *arg)	todo		changed-in-3.15:
+Modules/_sqlite/connection.c	384	397	connection_traverse	connection_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (connection_traverse)
 Modules/_sqlite/connection.c	400	406	clear_callback_context	clear_callback_context(callback_context *ctx)	todo		
-Modules/_sqlite/connection.c	409	420	connection_clear	connection_clear(PyObject *op)	todo		changed-in-3.15:
+Modules/_sqlite/connection.c	409	420	connection_clear	connection_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (connection_clear)
 Modules/_sqlite/connection.c	423	428	free_callback_contexts	free_callback_contexts(pysqlite_Connection *self)	todo		
 Modules/_sqlite/connection.c	431	443	remove_callbacks	remove_callbacks(sqlite3 *db)	todo		
 Modules/_sqlite/connection.c	446	472	connection_close	connection_close(pysqlite_Connection *self)	todo		
 Modules/_sqlite/connection.c	475	509	connection_finalize	connection_finalize(PyObject *self)	todo		
-Modules/_sqlite/connection.c	512	522	connection_dealloc	connection_dealloc(PyObject *self)	todo		
+Modules/_sqlite/connection.c	512	522	connection_dealloc	connection_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (connection_dealloc)
 Modules/_sqlite/connection.c	533	563	pysqlite_connection_cursor_impl	pysqlite_connection_cursor_impl(pysqlite_Connection *self, PyObject *factory) /*[clinic end generated code: output=562432a9e6af2aa1 input=4127345aa091b650]*/	todo		changed-in-3.15:
 Modules/_sqlite/connection.c	566	570	connection_get_row_factory	connection_get_row_factory(PyObject *op, void *closure)	todo		
 Modules/_sqlite/connection.c	573	583	connection_set_row_factory	connection_set_row_factory(PyObject *op, PyObject *value, void *closure)	todo		

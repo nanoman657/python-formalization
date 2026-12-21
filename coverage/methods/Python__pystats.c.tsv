@@ -2,15 +2,15 @@ file	line	endline	name	signature	status	entry	note
 Python/pystats.c	18	25	_PyStats_GetLocal	_PyStats_GetLocal(void)	todo		changed-in-3.15: new function
 Python/pystats.c	56	89	stats_to_dict	stats_to_dict(SpecializationStats *stats)	todo		
 Python/pystats.c	110	141	_Py_GetSpecializationStats	_Py_GetSpecializationStats(void) {	todo		changed-in-3.15: new function
-Python/pystats.c	150	192	print_spec_stats	print_spec_stats(FILE *out, OpcodeStats *stats)	todo		
-Python/pystats.c	197	206	print_call_stats	print_call_stats(FILE *out, CallStats *stats)	todo		
-Python/pystats.c	209	236	print_object_stats	print_object_stats(FILE *out, ObjectStats *stats)	todo		
-Python/pystats.c	239	248	print_gc_stats	print_gc_stats(FILE *out, GCStats *stats)	todo		
-Python/pystats.c	252	257	print_histogram	print_histogram(FILE *out, const char *name, uint64_t hist[_Py_UOP_HIST_SIZE])	todo		
-Python/pystats.c	262	334	print_optimization_stats	print_optimization_stats(FILE *out, OptimizationStats *stats)	todo		changed-in-3.15: new function
-Python/pystats.c	339	344	print_ft_stats	print_ft_stats(FILE *out, FTStats *stats)	todo		changed-in-3.15: new function
-Python/pystats.c	348	357	print_rare_event_stats	print_rare_event_stats(FILE *out, RareEventStats *stats)	todo		
-Python/pystats.c	360	373	print_stats	print_stats(FILE *out, PyStats *stats)	todo		changed-in-3.15: new function
+Python/pystats.c	150	192	print_spec_stats	print_spec_stats(FILE *out, OpcodeStats *stats)	excluded		no-behaviour: diagnostic/debug dumper (print_spec_stats) in Python/pystats.c
+Python/pystats.c	197	206	print_call_stats	print_call_stats(FILE *out, CallStats *stats)	excluded		no-behaviour: diagnostic/debug dumper (print_call_stats) in Python/pystats.c
+Python/pystats.c	209	236	print_object_stats	print_object_stats(FILE *out, ObjectStats *stats)	excluded		no-behaviour: diagnostic/debug dumper (print_object_stats) in Python/pystats.c
+Python/pystats.c	239	248	print_gc_stats	print_gc_stats(FILE *out, GCStats *stats)	excluded		no-behaviour: diagnostic/debug dumper (print_gc_stats) in Python/pystats.c
+Python/pystats.c	252	257	print_histogram	print_histogram(FILE *out, const char *name, uint64_t hist[_Py_UOP_HIST_SIZE])	excluded		no-behaviour: diagnostic/debug dumper (print_histogram) in Python/pystats.c
+Python/pystats.c	262	334	print_optimization_stats	print_optimization_stats(FILE *out, OptimizationStats *stats)	excluded		no-behaviour: diagnostic/debug dumper (print_optimization_stats) in Python/pystats.c
+Python/pystats.c	339	344	print_ft_stats	print_ft_stats(FILE *out, FTStats *stats)	excluded		no-behaviour: diagnostic/debug dumper (print_ft_stats) in Python/pystats.c
+Python/pystats.c	348	357	print_rare_event_stats	print_rare_event_stats(FILE *out, RareEventStats *stats)	excluded		no-behaviour: diagnostic/debug dumper (print_rare_event_stats) in Python/pystats.c
+Python/pystats.c	360	373	print_stats	print_stats(FILE *out, PyStats *stats)	excluded		no-behaviour: diagnostic/debug dumper (print_stats) in Python/pystats.c
 Python/pystats.c	378	389	merge_specialization_stats	merge_specialization_stats(SpecializationStats *dest, const SpecializationStats *src)	todo		changed-in-3.15: new function
 Python/pystats.c	392	401	merge_opcode_stats_array	merge_opcode_stats_array(OpcodeStats *dest, const OpcodeStats *src)	todo		changed-in-3.15: new function
 Python/pystats.c	404	413	merge_call_stats	merge_call_stats(CallStats *dest, const CallStats *src)	todo		changed-in-3.15: new function

@@ -13,15 +13,15 @@ Modules/_bz2module.c	287	301	_bz2_BZ2Compressor_flush_impl	_bz2_BZ2Compressor_fl
 Modules/_bz2module.c	304	313	BZ2_Malloc	BZ2_Malloc(void* ctx, int items, int size)	todo		
 Modules/_bz2module.c	316	319	BZ2_Free	BZ2_Free(void* ctx, void *ptr)	todo		
 Modules/_bz2module.c	335	366	_bz2_BZ2Compressor_impl	_bz2_BZ2Compressor_impl(PyTypeObject *type, int compresslevel) /*[clinic end generated code: output=83346c96beaacad7 input=d4500d2a52c8b263]*/	todo		changed-in-3.15:
-Modules/_bz2module.c	369	377	BZ2Compressor_dealloc	BZ2Compressor_dealloc(PyObject *op)	todo		changed-in-3.15:
+Modules/_bz2module.c	369	377	BZ2Compressor_dealloc	BZ2Compressor_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (BZ2Compressor_dealloc)
 Modules/_bz2module.c	411	467	decompress_buf	decompress_buf(BZ2Decompressor *d, Py_ssize_t max_length)	todo		changed-in-3.15:
 Modules/_bz2module.c	471	581	decompress	decompress(BZ2Decompressor *d, char *data, size_t len, Py_ssize_t max_length)	todo		changed-in-3.15:
 Modules/_bz2module.c	607	627	_bz2_BZ2Decompressor_decompress_impl	_bz2_BZ2Decompressor_decompress_impl(BZ2Decompressor *self, Py_buffer *data, Py_ssize_t max_length) /*[clinic end generated code: output=23e41045deb240a3 input=7f68faa9ff7a1b51]*/	todo		changed-in-3.15:
 Modules/_bz2module.c	639	668	_bz2_BZ2Decompressor_impl	_bz2_BZ2Decompressor_impl(PyTypeObject *type) /*[clinic end generated code: output=5150d51ccaab220e input=b87413ce51853528]*/	todo		changed-in-3.15:
-Modules/_bz2module.c	671	685	BZ2Decompressor_dealloc	BZ2Decompressor_dealloc(PyObject *op)	todo		changed-in-3.15:
+Modules/_bz2module.c	671	685	BZ2Decompressor_dealloc	BZ2Decompressor_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (BZ2Decompressor_dealloc)
 Modules/_bz2module.c	702	713	BZ2Decompressor_unused_data_get	BZ2Decompressor_unused_data_get(PyObject *op, void *Py_UNUSED(ignored))	todo		changed-in-3.15: new function
-Modules/_bz2module.c	753	775	_bz2_exec	_bz2_exec(PyObject *module)	todo		
-Modules/_bz2module.c	778	784	_bz2_traverse	_bz2_traverse(PyObject *module, visitproc visit, void *arg)	todo		
-Modules/_bz2module.c	787	793	_bz2_clear	_bz2_clear(PyObject *module)	todo		
+Modules/_bz2module.c	753	775	_bz2_exec	_bz2_exec(PyObject *module)	excluded		no-behaviour: module init/registration hook (_bz2_exec)
+Modules/_bz2module.c	778	784	_bz2_traverse	_bz2_traverse(PyObject *module, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (_bz2_traverse)
+Modules/_bz2module.c	787	793	_bz2_clear	_bz2_clear(PyObject *module)	excluded		no-behaviour: GC/dealloc/free plumbing (_bz2_clear)
 Modules/_bz2module.c	796	799	_bz2_free	_bz2_free(void *module)	todo		
-Modules/_bz2module.c	820	823	PyInit__bz2	PyInit__bz2(void)	todo		
+Modules/_bz2module.c	820	823	PyInit__bz2	PyInit__bz2(void)	excluded		no-behaviour: module init/registration hook (PyInit__bz2)

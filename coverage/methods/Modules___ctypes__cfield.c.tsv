@@ -9,9 +9,9 @@ Modules/_ctypes/cfield.c	304	308	PyCField_get_legacy_size	PyCField_get_legacy_si
 Modules/_ctypes/cfield.c	311	340	PyCField_get_bit_size	PyCField_get_bit_size(PyObject *self, void *Py_UNUSED(closure))	todo		
 Modules/_ctypes/cfield.c	343	346	PyCField_is_bitfield	PyCField_is_bitfield(PyObject *self, void *Py_UNUSED(closure))	todo		
 Modules/_ctypes/cfield.c	349	352	PyCField_is_anonymous	PyCField_is_anonymous(PyObject *self, void *Py_UNUSED(closure))	todo		
-Modules/_ctypes/cfield.c	406	412	PyCField_traverse	PyCField_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Modules/_ctypes/cfield.c	415	421	PyCField_clear	PyCField_clear(PyObject *op)	todo		
-Modules/_ctypes/cfield.c	424	431	PyCField_dealloc	PyCField_dealloc(PyObject *self)	todo		
+Modules/_ctypes/cfield.c	406	412	PyCField_traverse	PyCField_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (PyCField_traverse)
+Modules/_ctypes/cfield.c	415	421	PyCField_clear	PyCField_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (PyCField_clear)
+Modules/_ctypes/cfield.c	424	431	PyCField_dealloc	PyCField_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (PyCField_dealloc)
 Modules/_ctypes/cfield.c	434	456	PyCField_repr	PyCField_repr(PyObject *self)	todo		
 Modules/_ctypes/cfield.c	670	683	v_set	v_set(void *ptr, PyObject *value, Py_ssize_t size)	todo		
 Modules/_ctypes/cfield.c	686	690	v_get	v_get(void *ptr, Py_ssize_t size)	todo		

@@ -20,5 +20,5 @@ Modules/gcmodule.c	442	446	gc_is_finalized_impl	gc_is_finalized_impl(PyObject *m
 Modules/gcmodule.c	461	467	gc_freeze_impl	gc_freeze_impl(PyObject *module) /*[clinic end generated code: output=502159d9cdc4c139 input=02674706fc9c0de6]*/	todo		
 Modules/gcmodule.c	478	484	gc_unfreeze_impl	gc_unfreeze_impl(PyObject *module) /*[clinic end generated code: output=1c15f2043b25e169 input=2dd52b170f4cef6c]*/	todo		
 Modules/gcmodule.c	493	498	gc_get_freeze_count_impl	gc_get_freeze_count_impl(PyObject *module) /*[clinic end generated code: output=61cbd9f43aa032e1 input=45ffbc65cfe2a6ed]*/	todo		
-Modules/gcmodule.c	546	569	gcmodule_exec	gcmodule_exec(PyObject *module)	todo		
-Modules/gcmodule.c	589	592	PyInit_gc	PyInit_gc(void)	todo		
+Modules/gcmodule.c	546	569	gcmodule_exec	gcmodule_exec(PyObject *module)	excluded		no-behaviour: module init/registration hook (gcmodule_exec)
+Modules/gcmodule.c	589	592	PyInit_gc	PyInit_gc(void)	excluded		no-behaviour: module init/registration hook (PyInit_gc)

@@ -23,21 +23,21 @@ Modules/_lzmamodule.c	653	674	Compressor_init_xz	Compressor_init_xz(_lzma_state 
 Modules/_lzmamodule.c	677	711	Compressor_init_alone	Compressor_init_alone(_lzma_state *state, lzma_stream *lzs, uint32_t preset, PyObject *filterspecs)	todo		
 Modules/_lzmamodule.c	714	735	Compressor_init_raw	Compressor_init_raw(_lzma_state *state, lzma_stream *lzs, PyObject *filterspecs)	todo		
 Modules/_lzmamodule.c	771	853	Compressor_new	Compressor_new(PyTypeObject *type, PyObject *args, PyObject *kwargs)	todo		changed-in-3.15:
-Modules/_lzmamodule.c	856	864	Compressor_dealloc	Compressor_dealloc(PyObject *op)	todo		changed-in-3.15:
+Modules/_lzmamodule.c	856	864	Compressor_dealloc	Compressor_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (Compressor_dealloc)
 Modules/_lzmamodule.c	926	981	decompress_buf	decompress_buf(Decompressor *d, Py_ssize_t max_length)	todo		changed-in-3.15:
 Modules/_lzmamodule.c	984	1106	decompress	decompress(Decompressor *d, uint8_t *data, size_t len, Py_ssize_t max_length)	todo		changed-in-3.15:
 Modules/_lzmamodule.c	1132	1145	_lzma_LZMADecompressor_decompress_impl	_lzma_LZMADecompressor_decompress_impl(Decompressor *self, Py_buffer *data, Py_ssize_t max_length) /*[clinic end generated code: output=ef4e20ec7122241d input=0eb62669c4315dee]*/	todo		changed-in-3.15:
 Modules/_lzmamodule.c	1148	1164	Decompressor_init_raw	Decompressor_init_raw(_lzma_state *state, lzma_stream *lzs, PyObject *filterspecs)	todo		
 Modules/_lzmamodule.c	1193	1285	_lzma_LZMADecompressor_impl	_lzma_LZMADecompressor_impl(PyTypeObject *type, int format, PyObject *memlimit, PyObject *filters) /*[clinic end generated code: output=2d46d5e70f10bc7f input=ca40cd1cb1202b0d]*/	todo		changed-in-3.15:
-Modules/_lzmamodule.c	1288	1301	Decompressor_dealloc	Decompressor_dealloc(PyObject *op)	todo		changed-in-3.15:
+Modules/_lzmamodule.c	1288	1301	Decompressor_dealloc	Decompressor_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (Decompressor_dealloc)
 Modules/_lzmamodule.c	1321	1332	Decompressor_unused_data_get	Decompressor_unused_data_get(PyObject *op, void *Py_UNUSED(closure))	todo		changed-in-3.15: new function
 Modules/_lzmamodule.c	1385	1389	_lzma_is_check_supported_impl	_lzma_is_check_supported_impl(PyObject *module, int check_id) /*[clinic end generated code: output=e4f14ba3ce2ad0a5 input=5518297b97b2318f]*/	todo		
 Modules/_lzmamodule.c	1406	1424	_lzma__encode_filter_properties	_lzma__encode_filter_properties(PyObject *module, PyObject *arg)	todo		
 Modules/_lzmamodule.c	1427	1454	_lzma__encode_filter_properties_impl	_lzma__encode_filter_properties_impl(PyObject *module, lzma_filter filter)	todo		changed-in-3.15:
 Modules/_lzmamodule.c	1470	1493	_lzma__decode_filter_properties_impl	_lzma__decode_filter_properties_impl(PyObject *module, lzma_vli filter_id, Py_buffer *encoded_props) /*[clinic end generated code: output=714fd2ef565d5c60 input=b9750bf909109bbe]*/	todo		
 Modules/_lzmamodule.c	1498	1501	module_add_int_constant	module_add_int_constant(PyObject *m, const char *name, long long value)	todo		
-Modules/_lzmamodule.c	1504	1588	lzma_exec	lzma_exec(PyObject *module)	todo		
-Modules/_lzmamodule.c	1606	1614	lzma_traverse	lzma_traverse(PyObject *module, visitproc visit, void *arg)	todo		
-Modules/_lzmamodule.c	1617	1625	lzma_clear	lzma_clear(PyObject *module)	todo		
+Modules/_lzmamodule.c	1504	1588	lzma_exec	lzma_exec(PyObject *module)	excluded		no-behaviour: module init/registration hook (lzma_exec)
+Modules/_lzmamodule.c	1606	1614	lzma_traverse	lzma_traverse(PyObject *module, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (lzma_traverse)
+Modules/_lzmamodule.c	1617	1625	lzma_clear	lzma_clear(PyObject *module)	excluded		no-behaviour: GC/dealloc/free plumbing (lzma_clear)
 Modules/_lzmamodule.c	1628	1631	lzma_free	lzma_free(void *module)	todo		
-Modules/_lzmamodule.c	1645	1648	PyInit__lzma	PyInit__lzma(void)	todo		
+Modules/_lzmamodule.c	1645	1648	PyInit__lzma	PyInit__lzma(void)	excluded		no-behaviour: module init/registration hook (PyInit__lzma)

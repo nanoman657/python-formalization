@@ -6,8 +6,8 @@ Modules/sha2module.c	116	126	newSHA224object	newSHA224object(sha2_state *state)	
 Modules/sha2module.c	129	139	newSHA256object	newSHA256object(sha2_state *state)	todo		
 Modules/sha2module.c	142	153	newSHA384object	newSHA384object(sha2_state *state)	todo		changed-in-3.15:
 Modules/sha2module.c	156	167	newSHA512object	newSHA512object(sha2_state *state)	todo		changed-in-3.15:
-Modules/sha2module.c	171	182	SHA256_dealloc	SHA256_dealloc(PyObject *op)	todo		changed-in-3.15:
-Modules/sha2module.c	185	196	SHA512_dealloc	SHA512_dealloc(PyObject *op)	todo		changed-in-3.15:
+Modules/sha2module.c	171	182	SHA256_dealloc	SHA256_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (SHA256_dealloc)
+Modules/sha2module.c	185	196	SHA512_dealloc	SHA512_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (SHA512_dealloc)
 Modules/sha2module.c	202	218	update_256	update_256(Hacl_Hash_SHA2_state_t_256 *state, uint8_t *buf, Py_ssize_t len)	todo		
 Modules/sha2module.c	221	237	update_512	update_512(Hacl_Hash_SHA2_state_t_512 *state, uint8_t *buf, Py_ssize_t len)	todo		
 Modules/sha2module.c	251	276	SHA256Type_copy_impl	SHA256Type_copy_impl(SHA256object *self, PyTypeObject *cls) /*[clinic end generated code: output=fabd515577805cd3 input=3137146fcb88e212]*/	todo		changed-in-3.15:
@@ -28,8 +28,8 @@ Modules/sha2module.c	577	622	_sha2_sha256_impl	_sha2_sha256_impl(PyObject *modul
 Modules/sha2module.c	636	680	_sha2_sha224_impl	_sha2_sha224_impl(PyObject *module, PyObject *data, int usedforsecurity, PyObject *string_obj) /*[clinic end generated code: output=2163cb03b6cf6157 input=612f7682a889bc2a]*/	todo		changed-in-3.15:
 Modules/sha2module.c	694	739	_sha2_sha512_impl	_sha2_sha512_impl(PyObject *module, PyObject *data, int usedforsecurity, PyObject *string_obj) /*[clinic end generated code: output=cc3fcfce001a4538 input=19c9f2c06d59563a]*/	todo		changed-in-3.15:
 Modules/sha2module.c	753	798	_sha2_sha384_impl	_sha2_sha384_impl(PyObject *module, PyObject *data, int usedforsecurity, PyObject *string_obj) /*[clinic end generated code: output=b6e3db593b5a0330 input=9fd50c942ad9e0bf]*/	todo		changed-in-3.15:
-Modules/sha2module.c	811	819	_sha2_traverse	_sha2_traverse(PyObject *module, visitproc visit, void *arg)	todo		
-Modules/sha2module.c	822	830	_sha2_clear	_sha2_clear(PyObject *module)	todo		
+Modules/sha2module.c	811	819	_sha2_traverse	_sha2_traverse(PyObject *module, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (_sha2_traverse)
+Modules/sha2module.c	822	830	_sha2_clear	_sha2_clear(PyObject *module)	excluded		no-behaviour: GC/dealloc/free plumbing (_sha2_clear)
 Modules/sha2module.c	833	836	_sha2_free	_sha2_free(void *module)	todo		
-Modules/sha2module.c	839	885	sha2_exec	static int sha2_exec(PyObject *module)	todo		
-Modules/sha2module.c	907	910	PyInit__sha2	PyInit__sha2(void)	todo		
+Modules/sha2module.c	839	885	sha2_exec	static int sha2_exec(PyObject *module)	excluded		no-behaviour: module init/registration hook (sha2_exec)
+Modules/sha2module.c	907	910	PyInit__sha2	PyInit__sha2(void)	excluded		no-behaviour: module init/registration hook (PyInit__sha2)

@@ -17,7 +17,7 @@ Python/optimizer.c	341	347	_PyUOpName	_PyUOpName(int index)	todo		changed-in-3.1
 Python/optimizer.c	351	383	_PyUOpPrint	_PyUOpPrint(const _PyUOpInstruction *uop)	todo		changed-in-3.15:
 Python/optimizer.c	387	391	uop_len	uop_len(PyObject *op)	todo		
 Python/optimizer.c	394	432	uop_item	uop_item(PyObject *op, Py_ssize_t index)	todo		changed-in-3.15:
-Python/optimizer.c	440	447	executor_traverse	executor_traverse(PyObject *o, visitproc visit, void *arg)	todo		
+Python/optimizer.c	440	447	executor_traverse	executor_traverse(PyObject *o, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (executor_traverse)
 Python/optimizer.c	450	462	get_jit_code	get_jit_code(PyObject *self, PyObject *Py_UNUSED(ignored))	todo		
 Python/optimizer.c	473	476	executor_is_gc	executor_is_gc(PyObject *o)	todo		
 Python/optimizer.c	567	586	add_to_trace	add_to_trace( _PyJitTracerState *tracer, uint16_t opcode, uint16_t oparg, uint64_t operand, uint32_t target)	todo		changed-in-3.15:
@@ -68,4 +68,4 @@ Python/optimizer.c	2181	2185	is_stop	is_stop(_PyUOpInstruction const *inst)	todo
 Python/optimizer.c	2196	2265	executor_to_gv	executor_to_gv(_PyExecutorObject *executor, FILE *out)	todo		changed-in-3.15:
 Python/optimizer.c	2269	2280	_PyDumpExecutors	_PyDumpExecutors(FILE *out)	todo		changed-in-3.15:
 Python/optimizer.c	2285	2289	_PyDumpExecutors	_PyDumpExecutors(FILE *out)	todo		
-Python/optimizer.c	2292	2296	_PyExecutor_Free	_PyExecutor_Free(struct _PyExecutorObject *self)	todo		changed-in-3.15: new function
+Python/optimizer.c	2292	2296	_PyExecutor_Free	_PyExecutor_Free(struct _PyExecutorObject *self)	excluded		no-behaviour: unreachable stub (_PyExecutor_Free)

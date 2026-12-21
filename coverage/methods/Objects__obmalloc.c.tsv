@@ -36,8 +36,8 @@ Objects/obmalloc.c	768	810	_PyMem_GetAllocatorName	_PyMem_GetAllocatorName(const
 Objects/obmalloc.c	814	899	set_up_allocators_unlocked	set_up_allocators_unlocked(PyMemAllocatorName allocator)	excluded		internal-bootstrap: allocator selection or arena setup and teardown at startup and finalization (PYTHONMALLOC); no Python operation reaches it
 Objects/obmalloc.c	902	908	_PyMem_SetupAllocators	_PyMem_SetupAllocators(PyMemAllocatorName allocator)	excluded		internal-bootstrap: allocator selection or arena setup and teardown at startup and finalization (PYTHONMALLOC); no Python operation reaches it
 Objects/obmalloc.c	912	915	pymemallocator_eq	pymemallocator_eq(PyMemAllocatorEx *a, PyMemAllocatorEx *b)	excluded		internal-bootstrap: allocator selection or arena setup and teardown at startup and finalization (PYTHONMALLOC); no Python operation reaches it
-Objects/obmalloc.c	919	987	get_current_allocator_name_unlocked	get_current_allocator_name_unlocked(void)	todo		changed-in-3.15:
-Objects/obmalloc.c	990	996	_PyMem_GetCurrentAllocatorName	_PyMem_GetCurrentAllocatorName(void)	todo		
+Objects/obmalloc.c	919	987	get_current_allocator_name_unlocked	get_current_allocator_name_unlocked(void)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (get_current_allocator_name_unlocked)
+Objects/obmalloc.c	990	996	_PyMem_GetCurrentAllocatorName	_PyMem_GetCurrentAllocatorName(void)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_PyMem_GetCurrentAllocatorName)
 Objects/obmalloc.c	1000	1003	_PyMem_DebugEnabled	_PyMem_DebugEnabled(void)	excluded		internal-bootstrap: allocator selection or arena setup and teardown at startup and finalization (PYTHONMALLOC); no Python operation reaches it
 Objects/obmalloc.c	1007	1015	_PyMem_PymallocEnabled	_PyMem_PymallocEnabled(void)	excluded		internal-bootstrap: allocator selection or arena setup and teardown at startup and finalization (PYTHONMALLOC); no Python operation reaches it
 Objects/obmalloc.c	1019	1031	_PyMem_MimallocEnabled	_PyMem_MimallocEnabled(void)	excluded		internal-bootstrap: allocator selection or arena setup and teardown at startup and finalization (PYTHONMALLOC); no Python operation reaches it
@@ -82,15 +82,15 @@ Objects/obmalloc.c	1701	1711	PyObject_Malloc	PyObject_Malloc(size_t size)	exclud
 Objects/obmalloc.c	1714	1724	PyObject_Calloc	PyObject_Calloc(size_t nelem, size_t elsize)	excluded		no-behaviour: allocator plumbing that allocates, resizes or frees raw memory; the only Python-visible outcome is a NULL that the caller turns into MemoryError, and the caller's row models that
 Objects/obmalloc.c	1727	1733	PyObject_Realloc	PyObject_Realloc(void *ptr, size_t new_size)	excluded		no-behaviour: allocator plumbing that allocates, resizes or frees raw memory; the only Python-visible outcome is a NULL that the caller turns into MemoryError, and the caller's row models that
 Objects/obmalloc.c	1736	1740	PyObject_Free	PyObject_Free(void *ptr)	excluded		no-behaviour: allocator plumbing that allocates, resizes or frees raw memory; the only Python-visible outcome is a NULL that the caller turns into MemoryError, and the caller's row models that
-Objects/obmalloc.c	1772	1777	has_own_state	has_own_state(PyInterpreterState *interp)	todo		
-Objects/obmalloc.c	1780	1785	get_state	get_state(void)	todo		
-Objects/obmalloc.c	1800	1806	count_blocks	static bool count_blocks( const mi_heap_t* heap, const mi_heap_area_t* area, void* block, size_t block_size, void* allocated_blocks)	todo		
-Objects/obmalloc.c	1809	1832	get_mimalloc_allocated_blocks	get_mimalloc_allocated_blocks(PyInterpreterState *interp)	todo		changed-in-3.15:
-Objects/obmalloc.c	1836	1876	_PyInterpreterState_GetAllocatedBlocks	_PyInterpreterState_GetAllocatedBlocks(PyInterpreterState *interp)	todo		
+Objects/obmalloc.c	1772	1777	has_own_state	has_own_state(PyInterpreterState *interp)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (has_own_state)
+Objects/obmalloc.c	1780	1785	get_state	get_state(void)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (get_state)
+Objects/obmalloc.c	1800	1806	count_blocks	static bool count_blocks( const mi_heap_t* heap, const mi_heap_area_t* area, void* block, size_t block_size, void* allocated_blocks)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (count_blocks)
+Objects/obmalloc.c	1809	1832	get_mimalloc_allocated_blocks	get_mimalloc_allocated_blocks(PyInterpreterState *interp)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (get_mimalloc_allocated_blocks)
+Objects/obmalloc.c	1836	1876	_PyInterpreterState_GetAllocatedBlocks	_PyInterpreterState_GetAllocatedBlocks(PyInterpreterState *interp)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_PyInterpreterState_GetAllocatedBlocks)
 Objects/obmalloc.c	1881	1905	_PyInterpreterState_FinalizeAllocatedBlocks	_PyInterpreterState_FinalizeAllocatedBlocks(PyInterpreterState *interp)	excluded		internal-bootstrap: allocator selection or arena setup and teardown at startup and finalization (PYTHONMALLOC); no Python operation reaches it
 Objects/obmalloc.c	1916	1920	_Py_FinalizeAllocatedBlocks	_Py_FinalizeAllocatedBlocks(_PyRuntimeState *runtime)	excluded		internal-bootstrap: allocator selection or arena setup and teardown at startup and finalization (PYTHONMALLOC); no Python operation reaches it
-Objects/obmalloc.c	1923	1971	get_num_global_allocated_blocks	get_num_global_allocated_blocks(_PyRuntimeState *runtime)	todo		
-Objects/obmalloc.c	1974	1977	_Py_GetGlobalAllocatedBlocks	_Py_GetGlobalAllocatedBlocks(void)	todo		
+Objects/obmalloc.c	1923	1971	get_num_global_allocated_blocks	get_num_global_allocated_blocks(_PyRuntimeState *runtime)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (get_num_global_allocated_blocks)
+Objects/obmalloc.c	1974	1977	_Py_GetGlobalAllocatedBlocks	_Py_GetGlobalAllocatedBlocks(void)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_Py_GetGlobalAllocatedBlocks)
 Objects/obmalloc.c	1992	2025	arena_map_get	arena_map_get(OMState *state, pymem_block *p, int create)	excluded		no-behaviour: allocator plumbing that allocates, resizes or frees raw memory; the only Python-visible outcome is a NULL that the caller turns into MemoryError, and the caller's row models that
 Objects/obmalloc.c	2053	2094	arena_map_mark_used	arena_map_mark_used(OMState *state, uintptr_t arena_base, int is_used)	excluded		no-behaviour: allocator plumbing that allocates, resizes or frees raw memory; the only Python-visible outcome is a NULL that the caller turns into MemoryError, and the caller's row models that
 Objects/obmalloc.c	2099	2111	arena_map_is_used	arena_map_is_used(OMState *state, pymem_block *p)	excluded		no-behaviour: allocator plumbing that allocates, resizes or frees raw memory; the only Python-visible outcome is a NULL that the caller turns into MemoryError, and the caller's row models that
@@ -108,34 +108,34 @@ Objects/obmalloc.c	2766	2820	pymalloc_free	pymalloc_free(OMState *state, void *P
 Objects/obmalloc.c	2824	2837	_PyObject_Free	_PyObject_Free(void *ctx, void *p)	excluded		no-behaviour: allocator plumbing that allocates, resizes or frees raw memory; the only Python-visible outcome is a NULL that the caller turns into MemoryError, and the caller's row models that
 Objects/obmalloc.c	2850	2908	pymalloc_realloc	pymalloc_realloc(OMState *state, void *ctx, void **newptr_p, void *p, size_t nbytes)	excluded		no-behaviour: allocator plumbing that allocates, resizes or frees raw memory; the only Python-visible outcome is a NULL that the caller turns into MemoryError, and the caller's row models that
 Objects/obmalloc.c	2912	2926	_PyObject_Realloc	_PyObject_Realloc(void *ctx, void *ptr, size_t nbytes)	excluded		no-behaviour: allocator plumbing that allocates, resizes or frees raw memory; the only Python-visible outcome is a NULL that the caller turns into MemoryError, and the caller's row models that
-Objects/obmalloc.c	2935	2938	_PyInterpreterState_GetAllocatedBlocks	_PyInterpreterState_GetAllocatedBlocks(PyInterpreterState *Py_UNUSED(interp))	todo		
-Objects/obmalloc.c	2941	2944	_Py_GetGlobalAllocatedBlocks	_Py_GetGlobalAllocatedBlocks(void)	todo		
+Objects/obmalloc.c	2935	2938	_PyInterpreterState_GetAllocatedBlocks	_PyInterpreterState_GetAllocatedBlocks(PyInterpreterState *Py_UNUSED(interp))	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_PyInterpreterState_GetAllocatedBlocks)
+Objects/obmalloc.c	2941	2944	_Py_GetGlobalAllocatedBlocks	_Py_GetGlobalAllocatedBlocks(void)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_Py_GetGlobalAllocatedBlocks)
 Objects/obmalloc.c	2947	2950	_PyInterpreterState_FinalizeAllocatedBlocks	_PyInterpreterState_FinalizeAllocatedBlocks(PyInterpreterState *Py_UNUSED(interp))	excluded		internal-bootstrap: allocator selection or arena setup and teardown at startup and finalization (PYTHONMALLOC); no Python operation reaches it
 Objects/obmalloc.c	2953	2956	_Py_FinalizeAllocatedBlocks	_Py_FinalizeAllocatedBlocks(_PyRuntimeState *Py_UNUSED(runtime))	excluded		internal-bootstrap: allocator selection or arena setup and teardown at startup and finalization (PYTHONMALLOC); no Python operation reaches it
-Objects/obmalloc.c	2976	2979	bumpserialno	bumpserialno(void)	todo		
-Objects/obmalloc.c	2992	3001	read_size_t	read_size_t(const void *p)	todo		
-Objects/obmalloc.c	3007	3016	write_size_t	write_size_t(void *p, size_t n)	todo		
-Objects/obmalloc.c	3019	3043	fill_mem_debug	fill_mem_debug(debug_alloc_api_t *api, void *data, int c, size_t nbytes, bool is_alloc)	todo		
-Objects/obmalloc.c	3075	3132	_PyMem_DebugRawAlloc	_PyMem_DebugRawAlloc(int use_calloc, void *ctx, size_t nbytes)	todo		
-Objects/obmalloc.c	3135	3138	_PyMem_DebugRawMalloc	_PyMem_DebugRawMalloc(void *ctx, size_t nbytes)	todo		
-Objects/obmalloc.c	3141	3147	_PyMem_DebugRawCalloc	_PyMem_DebugRawCalloc(void *ctx, size_t nelem, size_t elsize)	todo		
-Objects/obmalloc.c	3156	3173	_PyMem_DebugRawFree	_PyMem_DebugRawFree(void *ctx, void *p)	todo		
-Objects/obmalloc.c	3177	3278	_PyMem_DebugRawRealloc	_PyMem_DebugRawRealloc(void *ctx, void *p, size_t nbytes)	todo		
-Objects/obmalloc.c	3281	3296	_PyMem_DebugCheckGIL	_PyMem_DebugCheckGIL(const char *func)	todo		
-Objects/obmalloc.c	3299	3303	_PyMem_DebugMalloc	_PyMem_DebugMalloc(void *ctx, size_t nbytes)	todo		
-Objects/obmalloc.c	3306	3310	_PyMem_DebugCalloc	_PyMem_DebugCalloc(void *ctx, size_t nelem, size_t elsize)	todo		
-Objects/obmalloc.c	3314	3318	_PyMem_DebugFree	_PyMem_DebugFree(void *ctx, void *ptr)	todo		
-Objects/obmalloc.c	3322	3326	_PyMem_DebugRealloc	_PyMem_DebugRealloc(void *ctx, void *ptr, size_t nbytes)	todo		
-Objects/obmalloc.c	3334	3373	_PyMem_DebugCheckAddress	_PyMem_DebugCheckAddress(const char *func, char api, const void *p)	todo		
-Objects/obmalloc.c	3377	3482	_PyObject_DebugDumpAddress	_PyObject_DebugDumpAddress(const void *p)	todo		
-Objects/obmalloc.c	3486	3519	printone	printone(FILE *out, const char* msg, size_t value)	todo		
-Objects/obmalloc.c	3522	3533	_PyDebugAllocatorStats	_PyDebugAllocatorStats(FILE *out, const char *block_name, int num_blocks, size_t sizeof_block)	todo		
+Objects/obmalloc.c	2976	2979	bumpserialno	bumpserialno(void)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (bumpserialno)
+Objects/obmalloc.c	2992	3001	read_size_t	read_size_t(const void *p)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (read_size_t)
+Objects/obmalloc.c	3007	3016	write_size_t	write_size_t(void *p, size_t n)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (write_size_t)
+Objects/obmalloc.c	3019	3043	fill_mem_debug	fill_mem_debug(debug_alloc_api_t *api, void *data, int c, size_t nbytes, bool is_alloc)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (fill_mem_debug)
+Objects/obmalloc.c	3075	3132	_PyMem_DebugRawAlloc	_PyMem_DebugRawAlloc(int use_calloc, void *ctx, size_t nbytes)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_PyMem_DebugRawAlloc)
+Objects/obmalloc.c	3135	3138	_PyMem_DebugRawMalloc	_PyMem_DebugRawMalloc(void *ctx, size_t nbytes)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_PyMem_DebugRawMalloc)
+Objects/obmalloc.c	3141	3147	_PyMem_DebugRawCalloc	_PyMem_DebugRawCalloc(void *ctx, size_t nelem, size_t elsize)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_PyMem_DebugRawCalloc)
+Objects/obmalloc.c	3156	3173	_PyMem_DebugRawFree	_PyMem_DebugRawFree(void *ctx, void *p)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_PyMem_DebugRawFree)
+Objects/obmalloc.c	3177	3278	_PyMem_DebugRawRealloc	_PyMem_DebugRawRealloc(void *ctx, void *p, size_t nbytes)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_PyMem_DebugRawRealloc)
+Objects/obmalloc.c	3281	3296	_PyMem_DebugCheckGIL	_PyMem_DebugCheckGIL(const char *func)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_PyMem_DebugCheckGIL)
+Objects/obmalloc.c	3299	3303	_PyMem_DebugMalloc	_PyMem_DebugMalloc(void *ctx, size_t nbytes)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_PyMem_DebugMalloc)
+Objects/obmalloc.c	3306	3310	_PyMem_DebugCalloc	_PyMem_DebugCalloc(void *ctx, size_t nelem, size_t elsize)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_PyMem_DebugCalloc)
+Objects/obmalloc.c	3314	3318	_PyMem_DebugFree	_PyMem_DebugFree(void *ctx, void *ptr)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_PyMem_DebugFree)
+Objects/obmalloc.c	3322	3326	_PyMem_DebugRealloc	_PyMem_DebugRealloc(void *ctx, void *ptr, size_t nbytes)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_PyMem_DebugRealloc)
+Objects/obmalloc.c	3334	3373	_PyMem_DebugCheckAddress	_PyMem_DebugCheckAddress(const char *func, char api, const void *p)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_PyMem_DebugCheckAddress)
+Objects/obmalloc.c	3377	3482	_PyObject_DebugDumpAddress	_PyObject_DebugDumpAddress(const void *p)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_PyObject_DebugDumpAddress)
+Objects/obmalloc.c	3486	3519	printone	printone(FILE *out, const char* msg, size_t value)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (printone)
+Objects/obmalloc.c	3522	3533	_PyDebugAllocatorStats	_PyDebugAllocatorStats(FILE *out, const char *block_name, int num_blocks, size_t sizeof_block)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_PyDebugAllocatorStats)
 Objects/obmalloc.c	3543	3550	_PyMem_obmalloc_state_on_heap	bool _PyMem_obmalloc_state_on_heap(PyInterpreterState *interp)	excluded		internal-bootstrap: allocator selection or arena setup and teardown at startup and finalization (PYTHONMALLOC); no Python operation reaches it
 Objects/obmalloc.c	3554	3561	init_obmalloc_pools	init_obmalloc_pools(PyInterpreterState *interp)	excluded		internal-bootstrap: allocator selection or arena setup and teardown at startup and finalization (PYTHONMALLOC); no Python operation reaches it
 Objects/obmalloc.c	3564	3586	_PyMem_init_obmalloc	int _PyMem_init_obmalloc(PyInterpreterState *interp)	excluded		internal-bootstrap: allocator selection or arena setup and teardown at startup and finalization (PYTHONMALLOC); no Python operation reaches it
 Objects/obmalloc.c	3592	3623	free_obmalloc_arenas	free_obmalloc_arenas(PyInterpreterState *interp)	excluded		internal-bootstrap: allocator selection or arena setup and teardown at startup and finalization (PYTHONMALLOC); no Python operation reaches it
-Objects/obmalloc.c	3631	3643	pool_is_in_list	pool_is_in_list(const poolp target, poolp list)	todo		
-Objects/obmalloc.c	3655	3666	_collect_alloc_stats	static bool _collect_alloc_stats( const mi_heap_t* heap, const mi_heap_area_t* area, void* block, size_t block_size, void* arg)	todo		
-Objects/obmalloc.c	3669	3688	py_mimalloc_print_stats	py_mimalloc_print_stats(FILE *out)	todo		
-Objects/obmalloc.c	3693	3847	pymalloc_print_stats	pymalloc_print_stats(FILE *out)	todo		
-Objects/obmalloc.c	3857	3873	_PyObject_DebugMallocStats	_PyObject_DebugMallocStats(FILE *out)	todo		
+Objects/obmalloc.c	3631	3643	pool_is_in_list	pool_is_in_list(const poolp target, poolp list)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (pool_is_in_list)
+Objects/obmalloc.c	3655	3666	_collect_alloc_stats	static bool _collect_alloc_stats( const mi_heap_t* heap, const mi_heap_area_t* area, void* block, size_t block_size, void* arg)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_collect_alloc_stats)
+Objects/obmalloc.c	3669	3688	py_mimalloc_print_stats	py_mimalloc_print_stats(FILE *out)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (py_mimalloc_print_stats)
+Objects/obmalloc.c	3693	3847	pymalloc_print_stats	pymalloc_print_stats(FILE *out)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (pymalloc_print_stats)
+Objects/obmalloc.c	3857	3873	_PyObject_DebugMallocStats	_PyObject_DebugMallocStats(FILE *out)	excluded		internal-bootstrap: interpreter startup/allocator plumbing in Objects/obmalloc.c (_PyObject_DebugMallocStats)

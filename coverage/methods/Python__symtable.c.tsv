@@ -1,9 +1,9 @@
 file	line	endline	name	signature	status	entry	note
 Python/symtable.c	93	173	ste_new	ste_new(struct symtable *st, identifier name, _Py_block_ty block, void *key, _Py_SourceLocation loc)	todo		changed-in-3.15:
 Python/symtable.c	176	181	ste_repr	ste_repr(PyObject *op)	todo		
-Python/symtable.c	184	198	ste_dealloc	ste_dealloc(PyObject *op)	todo		changed-in-3.15:
+Python/symtable.c	184	198	ste_dealloc	ste_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (ste_dealloc)
 Python/symtable.c	287	375	_dump_symtable	static void _dump_symtable(PySTEntryObject* ste, PyObject* prefix)	todo		
-Python/symtable.c	377	383	dump_symtable	static void dump_symtable(PySTEntryObject* ste)	todo		
+Python/symtable.c	377	383	dump_symtable	static void dump_symtable(PySTEntryObject* ste)	excluded		no-behaviour: diagnostic/debug dumper (dump_symtable) in Python/symtable.c
 Python/symtable.c	390	413	symtable_new	symtable_new(void)	todo		
 Python/symtable.c	416	492	_PySymtable_Build	_PySymtable_Build(mod_ty mod, PyObject *filename, _PyFutureFeatures *future)	todo		
 Python/symtable.c	496	502	_PySymtable_Free	_PySymtable_Free(struct symtable *st)	todo		

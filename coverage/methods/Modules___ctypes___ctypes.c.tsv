@@ -1,21 +1,21 @@
 file	line	endline	name	signature	status	entry	note
-Modules/_ctypes/_ctypes.c	156	163	_DictRemover_traverse	_DictRemover_traverse(PyObject *myself, visitproc visit, void *arg)	todo		
-Modules/_ctypes/_ctypes.c	166	172	_DictRemover_clear	_DictRemover_clear(PyObject *myself)	todo		
-Modules/_ctypes/_ctypes.c	175	182	_DictRemover_dealloc	_DictRemover_dealloc(PyObject *myself)	todo		
+Modules/_ctypes/_ctypes.c	156	163	_DictRemover_traverse	_DictRemover_traverse(PyObject *myself, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (_DictRemover_traverse)
+Modules/_ctypes/_ctypes.c	166	172	_DictRemover_clear	_DictRemover_clear(PyObject *myself)	excluded		no-behaviour: GC/dealloc/free plumbing (_DictRemover_clear)
+Modules/_ctypes/_ctypes.c	175	182	_DictRemover_dealloc	_DictRemover_dealloc(PyObject *myself)	excluded		no-behaviour: GC/dealloc/free plumbing (_DictRemover_dealloc)
 Modules/_ctypes/_ctypes.c	185	197	_DictRemover_call	_DictRemover_call(PyObject *myself, PyObject *args, PyObject *kw)	todo		
 Modules/_ctypes/_ctypes.c	219	244	PyDict_SetItemProxy	PyDict_SetItemProxy(ctypes_state *st, PyObject *dict, PyObject *key, PyObject *item)	todo		
 Modules/_ctypes/_ctypes.c	247	256	_PyDict_GetItemProxy	_PyDict_GetItemProxy(PyObject *dict, PyObject *key, PyObject **presult)	todo		
 Modules/_ctypes/_ctypes.c	270	322	_ctypes_alloc_format_string_for_type	_ctypes_alloc_format_string_for_type(const char *code, int big_endian)	todo		changed-in-3.15:
 Modules/_ctypes/_ctypes.c	331	354	_ctypes_alloc_format_string	_ctypes_alloc_format_string(const char *prefix, const char *suffix)	todo		
 Modules/_ctypes/_ctypes.c	363	398	_ctypes_alloc_format_string_with_shape	_ctypes_alloc_format_string_with_shape(int ndim, const Py_ssize_t *shape, const char *prefix, const char *suffix)	todo		
-Modules/_ctypes/_ctypes.c	414	420	StructParam_traverse	StructParam_traverse(PyObject *myself, visitproc visit, void *arg)	todo		
-Modules/_ctypes/_ctypes.c	423	428	StructParam_clear	StructParam_clear(PyObject *myself)	todo		
-Modules/_ctypes/_ctypes.c	431	440	StructParam_dealloc	StructParam_dealloc(PyObject *myself)	todo		
-Modules/_ctypes/_ctypes.c	467	481	CType_Type_traverse	CType_Type_traverse(PyObject *self, visitproc visit, void *arg)	todo		changed-in-3.15:
+Modules/_ctypes/_ctypes.c	414	420	StructParam_traverse	StructParam_traverse(PyObject *myself, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (StructParam_traverse)
+Modules/_ctypes/_ctypes.c	423	428	StructParam_clear	StructParam_clear(PyObject *myself)	excluded		no-behaviour: GC/dealloc/free plumbing (StructParam_clear)
+Modules/_ctypes/_ctypes.c	431	440	StructParam_dealloc	StructParam_dealloc(PyObject *myself)	excluded		no-behaviour: GC/dealloc/free plumbing (StructParam_dealloc)
+Modules/_ctypes/_ctypes.c	467	481	CType_Type_traverse	CType_Type_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (CType_Type_traverse)
 Modules/_ctypes/_ctypes.c	484	494	ctype_clear_stginfo	ctype_clear_stginfo(StgInfo *info)	todo		
 Modules/_ctypes/_ctypes.c	497	508	ctype_free_stginfo_members	ctype_free_stginfo_members(StgInfo *info)	todo		
 Modules/_ctypes/_ctypes.c	511	518	CType_Type_clear	CType_Type_clear(PyObject *self)	todo		changed-in-3.15:
-Modules/_ctypes/_ctypes.c	521	531	CType_Type_dealloc	CType_Type_dealloc(PyObject *self)	todo		changed-in-3.15:
+Modules/_ctypes/_ctypes.c	521	531	CType_Type_dealloc	CType_Type_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (CType_Type_dealloc)
 Modules/_ctypes/_ctypes.c	542	564	_ctypes_CType_Type___sizeof___impl	_ctypes_CType_Type___sizeof___impl(PyObject *self, PyTypeObject *cls) /*[clinic end generated code: output=c68c235be84d03f3 input=d064433b6110d1ce]*/	todo		
 Modules/_ctypes/_ctypes.c	573	597	_ctypes_CType_Type___pointer_type___get_impl	_ctypes_CType_Type___pointer_type___get_impl(PyObject *self) /*[clinic end generated code: output=718c9ff10b2b0012 input=ad12dc835943ceb8]*/	todo		changed-in-3.15: new function
 Modules/_ctypes/_ctypes.c	607	623	_ctypes_CType_Type___pointer_type___set_impl	_ctypes_CType_Type___pointer_type___set_impl(PyObject *self, PyObject *value) /*[clinic end generated code: output=6259be8ea21693fa input=7e24bceb1676349b]*/	todo		changed-in-3.15: new function
@@ -65,9 +65,9 @@ Modules/_ctypes/_ctypes.c	2928	2935	GetKeepedObjects	GetKeepedObjects(CDataObjec
 Modules/_ctypes/_ctypes.c	2938	2958	unique_key	unique_key(CDataObject *target, Py_ssize_t index)	todo		
 Modules/_ctypes/_ctypes.c	2961	2991	KeepRef_lock_held	KeepRef_lock_held(CDataObject *target, Py_ssize_t index, PyObject *keep)	todo		
 Modules/_ctypes/_ctypes.c	3012	3019	KeepRef	KeepRef(CDataObject *target, Py_ssize_t index, PyObject *keep)	todo		
-Modules/_ctypes/_ctypes.c	3033	3041	PyCData_traverse	PyCData_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Modules/_ctypes/_ctypes.c	3044	3054	PyCData_clear	PyCData_clear(PyObject *op)	todo		
-Modules/_ctypes/_ctypes.c	3057	3064	PyCData_dealloc	PyCData_dealloc(PyObject *self)	todo		
+Modules/_ctypes/_ctypes.c	3033	3041	PyCData_traverse	PyCData_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (PyCData_traverse)
+Modules/_ctypes/_ctypes.c	3044	3054	PyCData_clear	PyCData_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (PyCData_clear)
+Modules/_ctypes/_ctypes.c	3057	3064	PyCData_dealloc	PyCData_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (PyCData_dealloc)
 Modules/_ctypes/_ctypes.c	3081	3099	PyCData_item_type	PyCData_item_type(ctypes_state *st, PyObject *type)	todo		
 Modules/_ctypes/_ctypes.c	3102	3139	PyCData_NewGetBuffer	PyCData_NewGetBuffer(PyObject *myself, Py_buffer *view, int flags)	todo		
 Modules/_ctypes/_ctypes.c	3145	3149	PyCData_nohash	PyCData_nohash(PyObject *self)	todo		
@@ -103,9 +103,9 @@ Modules/_ctypes/_ctypes.c	4318	4347	_get_arg	_get_arg(int *pindex, PyObject *nam
 Modules/_ctypes/_ctypes.c	4368	4530	_build_callargs	_build_callargs(ctypes_state *st, PyCFuncPtrObject *self, PyObject *argtypes, PyObject *inargs, PyObject *kwds, int *poutmask, int *pinoutmask, unsigned int *pnumretvals)	todo		
 Modules/_ctypes/_ctypes.c	4541	4596	_build_result	_build_result(PyObject *result, PyObject *callargs, int outmask, int inoutmask, unsigned int numretvals)	todo		
 Modules/_ctypes/_ctypes.c	4599	4749	PyCFuncPtr_call	PyCFuncPtr_call(PyObject *op, PyObject *inargs, PyObject *kwds)	todo		
-Modules/_ctypes/_ctypes.c	4752	4764	PyCFuncPtr_traverse	PyCFuncPtr_traverse(PyObject *op, visitproc visit, void *arg)	todo		
-Modules/_ctypes/_ctypes.c	4767	4779	PyCFuncPtr_clear	PyCFuncPtr_clear(PyObject *op)	todo		
-Modules/_ctypes/_ctypes.c	4782	4789	PyCFuncPtr_dealloc	PyCFuncPtr_dealloc(PyObject *self)	todo		
+Modules/_ctypes/_ctypes.c	4752	4764	PyCFuncPtr_traverse	PyCFuncPtr_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (PyCFuncPtr_traverse)
+Modules/_ctypes/_ctypes.c	4767	4779	PyCFuncPtr_clear	PyCFuncPtr_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (PyCFuncPtr_clear)
+Modules/_ctypes/_ctypes.c	4782	4789	PyCFuncPtr_dealloc	PyCFuncPtr_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (PyCFuncPtr_dealloc)
 Modules/_ctypes/_ctypes.c	4792	4805	PyCFuncPtr_repr	PyCFuncPtr_repr(PyObject *op)	todo		
 Modules/_ctypes/_ctypes.c	4808	4816	PyCFuncPtr_bool	PyCFuncPtr_bool(PyObject *op)	todo		
 Modules/_ctypes/_ctypes.c	4853	4926	_init_pos_args	_init_pos_args(PyObject *self, PyTypeObject *type, PyObject *args, PyObject *kwds, Py_ssize_t index)	todo		
@@ -142,8 +142,8 @@ Modules/_ctypes/_ctypes.c	5828	5982	Pointer_subscript	Pointer_subscript(PyObject
 Modules/_ctypes/_ctypes.c	5985	5992	Pointer_bool	Pointer_bool(PyObject *self)	todo		
 Modules/_ctypes/_ctypes.c	6039	6072	comerror_init	comerror_init(PyObject *self, PyObject *args, PyObject *kwds)	todo		
 Modules/_ctypes/_ctypes.c	6075	6078	comerror_clear	comerror_clear(PyObject *self)	todo		
-Modules/_ctypes/_ctypes.c	6081	6085	comerror_traverse	comerror_traverse(PyObject *self, visitproc visit, void *arg)	todo		
-Modules/_ctypes/_ctypes.c	6088	6095	comerror_dealloc	comerror_dealloc(PyObject *self)	todo		
+Modules/_ctypes/_ctypes.c	6081	6085	comerror_traverse	comerror_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (comerror_traverse)
+Modules/_ctypes/_ctypes.c	6088	6095	comerror_dealloc	comerror_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (comerror_dealloc)
 Modules/_ctypes/_ctypes.c	6117	6125	string_at	string_at(const char *ptr, int size)	todo		
 Modules/_ctypes/_ctypes.c	6128	6153	cast_check_pointertype	cast_check_pointertype(ctypes_state *st, PyObject *arg)	todo		
 Modules/_ctypes/_ctypes.c	6156	6218	cast_lock_held	cast_lock_held(void *ptr, PyObject *src, PyObject *ctype)	todo		
@@ -152,8 +152,8 @@ Modules/_ctypes/_ctypes.c	6231	6240	wstring_at	wstring_at(const wchar_t *ptr, in
 Modules/_ctypes/_ctypes.c	6243	6257	memoryview_at	memoryview_at(void *ptr, Py_ssize_t size, int readonly)	todo		
 Modules/_ctypes/_ctypes.c	6260	6273	_ctypes_add_types	_ctypes_add_types(PyObject *mod)	todo		
 Modules/_ctypes/_ctypes.c	6358	6403	_ctypes_add_objects	_ctypes_add_objects(PyObject *mod)	todo		changed-in-3.15:
-Modules/_ctypes/_ctypes.c	6407	6461	_ctypes_mod_exec	_ctypes_mod_exec(PyObject *mod)	todo		
-Modules/_ctypes/_ctypes.c	6465	6496	module_traverse	module_traverse(PyObject *module, visitproc visit, void *arg) {	todo		
-Modules/_ctypes/_ctypes.c	6499	6530	module_clear	module_clear(PyObject *module) {	todo		
+Modules/_ctypes/_ctypes.c	6407	6461	_ctypes_mod_exec	_ctypes_mod_exec(PyObject *mod)	excluded		no-behaviour: module init/registration hook (_ctypes_mod_exec)
+Modules/_ctypes/_ctypes.c	6465	6496	module_traverse	module_traverse(PyObject *module, visitproc visit, void *arg) {	excluded		no-behaviour: GC/dealloc/free plumbing (module_traverse)
+Modules/_ctypes/_ctypes.c	6499	6530	module_clear	module_clear(PyObject *module) {	excluded		no-behaviour: GC/dealloc/free plumbing (module_clear)
 Modules/_ctypes/_ctypes.c	6533	6536	module_free	module_free(void *module)	todo		
-Modules/_ctypes/_ctypes.c	6559	6562	PyInit__ctypes	PyInit__ctypes(void)	todo		
+Modules/_ctypes/_ctypes.c	6559	6562	PyInit__ctypes	PyInit__ctypes(void)	excluded		no-behaviour: module init/registration hook (PyInit__ctypes)

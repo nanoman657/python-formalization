@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
-Objects/unionobject.c	20	32	unionobject_dealloc	unionobject_dealloc(PyObject *self)	todo		
-Objects/unionobject.c	35	43	union_traverse	union_traverse(PyObject *self, visitproc visit, void *arg)	todo		
+Objects/unionobject.c	20	32	unionobject_dealloc	unionobject_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (unionobject_dealloc)
+Objects/unionobject.c	35	43	union_traverse	union_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (union_traverse)
 Objects/unionobject.c	46	68	union_hash	union_hash(PyObject *self)	todo		
 Objects/unionobject.c	71	110	unions_equal	unions_equal(unionobject *a, unionobject *b)	todo		
 Objects/unionobject.c	113	129	union_richcompare	union_richcompare(PyObject *a, PyObject *b, int op)	todo		

@@ -10,8 +10,8 @@ Modules/_zstd/_zstdmodule.c	438	460	_zstd_get_param_bounds_impl	_zstd_get_param_
 Modules/_zstd/_zstdmodule.c	474	493	_zstd_get_frame_size_impl	_zstd_get_frame_size_impl(PyObject *module, Py_buffer *frame_buffer) /*[clinic end generated code: output=a7384c2f8780f442 input=aac83b33045b5f43]*/	todo		
 Modules/_zstd/_zstdmodule.c	505	535	_zstd_get_frame_info_impl	_zstd_get_frame_info_impl(PyObject *module, Py_buffer *frame_buffer) /*[clinic end generated code: output=56e033cf48001929 input=94b240583ae22ca5]*/	todo		
 Modules/_zstd/_zstdmodule.c	550	562	_zstd_set_parameter_types_impl	_zstd_set_parameter_types_impl(PyObject *module, PyObject *c_parameter_type, PyObject *d_parameter_type) /*[clinic end generated code: output=f3313b1294f19502 input=0529e918dfe54863]*/	todo		
-Modules/_zstd/_zstdmodule.c	575	586	_zstd_exec	_zstd_exec(PyObject *m)	todo		
-Modules/_zstd/_zstdmodule.c	707	721	_zstd_traverse	_zstd_traverse(PyObject *module, visitproc visit, void *arg)	todo		
-Modules/_zstd/_zstdmodule.c	724	738	_zstd_clear	_zstd_clear(PyObject *module)	todo		
+Modules/_zstd/_zstdmodule.c	575	586	_zstd_exec	_zstd_exec(PyObject *m)	excluded		no-behaviour: module init/registration hook (_zstd_exec)
+Modules/_zstd/_zstdmodule.c	707	721	_zstd_traverse	_zstd_traverse(PyObject *module, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (_zstd_traverse)
+Modules/_zstd/_zstdmodule.c	724	738	_zstd_clear	_zstd_clear(PyObject *module)	excluded		no-behaviour: GC/dealloc/free plumbing (_zstd_clear)
 Modules/_zstd/_zstdmodule.c	741	744	_zstd_free	_zstd_free(void *module)	todo		
-Modules/_zstd/_zstdmodule.c	767	770	PyInit__zstd	PyInit__zstd(void)	todo		
+Modules/_zstd/_zstdmodule.c	767	770	PyInit__zstd	PyInit__zstd(void)	excluded		no-behaviour: module init/registration hook (PyInit__zstd)

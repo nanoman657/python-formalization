@@ -31,4 +31,4 @@ Modules/_ctypes/_ctypes_test.c	740	743	py_func	PyObject *py_func(PyObject *self,
 Modules/_ctypes/_ctypes_test.c	835	838	get_last_tf_arg_s	PyObject *get_last_tf_arg_s(PyObject *self, PyObject *noargs)	todo		
 Modules/_ctypes/_ctypes_test.c	840	843	get_last_tf_arg_u	PyObject *get_last_tf_arg_u(PyObject *self, PyObject *noargs)	todo		
 Modules/_ctypes/_ctypes_test.c	1273	1276	_testfunc_pylist_append	_testfunc_pylist_append(PyObject *list, PyObject *item)	todo		
-Modules/_ctypes/_ctypes_test.c	1297	1300	PyInit__ctypes_test	PyInit__ctypes_test(void)	todo		
+Modules/_ctypes/_ctypes_test.c	1297	1300	PyInit__ctypes_test	PyInit__ctypes_test(void)	excluded		no-behaviour: module init/registration hook (PyInit__ctypes_test)

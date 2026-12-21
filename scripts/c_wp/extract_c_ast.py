@@ -1,0 +1,669 @@
+#!/usr/bin/env python3
+"""extract_c_ast.py — Macro-intercepted clang JSON AST extractor -> CFuncIR JSON.
+
+For a given CPython 3.15.2 source file (e.g. `Modules/_queuemodule.c` or
+`Objects/dictobject.c`), injects `c_wp_macro_stubs.h` after the top #include
+block (preserving exact #line numbers), runs `clang -fsyntax-only -Xclang -ast-dump=json`,
+falls back cleanly to raw clang AST if needed, matches `FunctionDecl` nodes to
+`coverage/methods/*.tsv` rows, and lowers them to a compact deterministic `CFuncIR`.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+from typing import Any, Dict, List, Optional, Tuple
+
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
+SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
+STUBS_HEADER = SCRIPT_DIR / "c_wp_macro_stubs.h"
+DEFAULT_CPY = pathlib.Path("/tmp/cpython-3.15.2-build/Python-3.15.2")
+METHODS_DIR = REPO_ROOT / "coverage" / "methods"
+
+EXTRA_INCLUDE_DIRS = [
+    "Modules/_decimal/libmpdec",
+    "Modules/expat",
+    "Modules/_hacl/include",
+    "Modules/_hacl",
+    "Modules/_sqlite",
+    "Modules/_ctypes",
+    "Modules/_io",
+    "Modules/cjkcodecs",
+    "Modules/_blake2",
+    "Objects",
+    "Objects/stringlib",
+    "Python",
+    "Parser",
+    "Include/internal/mimalloc",
+]
+
+BINOP_MAP = {
+    "+": "add", "-": "sub", "*": "mul", "/": "div", "%": "mod",
+    "==": "eq", "!=": "ne", "<": "lt", "<=": "le", ">": "gt", ">=": "ge",
+    "&&": "and", "||": "or",
+    "&": "band", "|": "bor", "^": "bxor", "<<": "shl", ">>": "shr",
+}
+COMPOUND_MAP = {
+    "+=": "add", "-=": "sub", "*=": "mul", "/=": "div", "%=": "mod",
+    "&=": "band", "|=": "bor", "^=": "bxor", "<<=": "shl", ">>=": "shr",
+}
+UNOP_MAP = {
+    "-": "neg", "+": "pos", "!": "not", "~": "bnot", "*": "deref", "&": "addr",
+}
+
+
+def load_tsv_rows(rel_file: str, status_filter: Optional[str] = "todo") -> List[Dict[str, str]]:
+    area = rel_file.split("/")[0]
+    tsv_name = rel_file.replace("/", "__") + ".tsv"
+    p = METHODS_DIR / tsv_name
+    if not p.exists():
+        # Try glob fallback for unusual path encodings
+        rows = []
+        for cand in sorted(METHODS_DIR.glob(f"{area}__*.tsv")):
+            with cand.open(newline="", encoding="utf-8") as f:
+                for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE, escapechar="\\"):
+                    if r["file"] == rel_file and (status_filter is None or r["status"] == status_filter):
+                        rows.append(r)
+        return rows
+    with p.open(newline="", encoding="utf-8") as f:
+        return [
+            r for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE, escapechar="\\")
+            if r["file"] == rel_file and (status_filter is None or r["status"] == status_filter)
+        ]
+
+
+def build_clang_cmd(src_path: pathlib.Path, orig_path: pathlib.Path, cpy: pathlib.Path) -> List[str]:
+    rel = str(orig_path.relative_to(cpy)) if str(orig_path).startswith(str(cpy)) else orig_path.name
+    cmd = [
+        "clang", "-fsyntax-only", "-Xclang", "-ast-dump=json",
+        "-Wno-everything",
+        f"-I{cpy}",
+        f"-I{cpy / 'Include'}",
+        f"-I{cpy / 'Include' / 'internal'}",
+        f"-I{orig_path.parent}",
+    ]
+    for d in EXTRA_INCLUDE_DIRS:
+        if rel.startswith(d) or (d == "Objects/stringlib" and rel.startswith("Objects/") and "bytes" not in rel and "unicode" not in rel and "bytearray" not in rel):
+            p = cpy / d
+            if p.is_dir():
+                cmd.append(f"-I{p}")
+    # Also add parent subdirs for known multi-file modules
+    if rel.startswith("Modules/_decimal/"):
+        cmd.append(f"-I{cpy / 'Modules/_decimal/libmpdec'}")
+    elif rel.startswith("Modules/_blake2/"):
+        cmd.append(f"-I{cpy / 'Modules/_blake2'}")
+        cmd.append(f"-I{cpy / 'Modules/_hacl/include'}")
+    elif rel.startswith("Modules/_hacl/") or rel.startswith("Modules/_sha") or rel.startswith("Modules/_md5"):
+        cmd.append(f"-I{cpy / 'Modules/_hacl/include'}")
+        cmd.append(f"-I{cpy / 'Modules/_hacl'}")
+    elif rel.startswith("Modules/pyexpat") or rel.startswith("Modules/expat"):
+        cmd.append(f"-I{cpy / 'Modules/expat'}")
+    elif rel.startswith("Modules/_ctypes"):
+        cmd.append(f"-I{cpy / 'Modules/_ctypes'}")
+    elif rel.startswith("Modules/_sqlite"):
+        cmd.append(f"-I{cpy / 'Modules/_sqlite'}")
+    elif rel.startswith("Modules/_io"):
+        cmd.append(f"-I{cpy / 'Modules/_io'}")
+    if rel.startswith("Modules/"):
+        cmd.append("-DPy_BUILD_CORE_MODULE")
+    else:
+        cmd.append("-DPy_BUILD_CORE")
+    cmd.append("-D_GNU_SOURCE")
+    cmd.append(str(src_path))
+    return cmd
+
+
+def inject_stubs(src_text: str, orig_path: pathlib.Path) -> str:
+    """Inject `#include "c_wp_macro_stubs.h"` after the initial #include block."""
+    lines = src_text.splitlines(keepends=True)
+    # Find the end of the leading include/comment/ifdef region (after Python.h include).
+    insert_idx = 0
+    saw_python_h = False
+    for i, ln in enumerate(lines[:250]):
+        s = ln.strip()
+        if re.match(r'#\s*include\s*["<]Python\.h[">]', s):
+            saw_python_h = True
+            insert_idx = i + 1
+        elif saw_python_h and re.match(r'#\s*include\b', s):
+            insert_idx = i + 1
+        elif saw_python_h and s and not s.startswith(("//", "/*", "*", "*/", "#")):
+            break
+    if not saw_python_h:
+        return src_text
+    # Ensure we aren't inside an unclosed #if (simple balance check on prefix).
+    # Instead, just check that inserting right after Python.h / includes is balanced enough;
+    # caller always falls back to raw clang if stubbed parse fails.
+    prefix = "".join(lines[:insert_idx])
+    suffix = "".join(lines[insert_idx:])
+    return (
+        f'#line 1 "{orig_path}"\n'
+        + prefix
+        + f'#include "{STUBS_HEADER}"\n'
+        + f'#line {insert_idx + 1} "{orig_path}"\n'
+        + suffix
+    )
+
+
+def run_clang_ast(orig_path: pathlib.Path, cpy: pathlib.Path, use_stubs: bool = True) -> Tuple[Optional[Dict[str, Any]], str, str]:
+    """Return (ast_json, mode, error_msg). mode in {'stubbed', 'raw', 'failed'}."""
+    src_text = orig_path.read_text(encoding="utf-8", errors="replace")
+    if use_stubs:
+        injected = inject_stubs(src_text, orig_path)
+        if injected != src_text:
+            with tempfile.NamedTemporaryFile(mode="w", suffix=".c", dir=str(orig_path.parent), delete=False, encoding="utf-8") as tf:
+                tf.write(injected)
+                tmp_path = pathlib.Path(tf.name)
+            try:
+                cmd = build_clang_cmd(tmp_path, orig_path, cpy)
+                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+                if proc.returncode == 0 and proc.stdout.strip():
+                    return json.loads(proc.stdout), "stubbed", ""
+                stub_err = proc.stderr[:400]
+            except Exception as e:
+                stub_err = str(e)
+            finally:
+                try:
+                    tmp_path.unlink()
+                except OSError:
+                    pass
+        else:
+            stub_err = "no Python.h"
+    else:
+        stub_err = "skipped"
+
+    # Fallback: raw clang AST
+    try:
+        cmd = build_clang_cmd(orig_path, orig_path, cpy)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        if proc.stdout.strip():
+            # clang may return non-zero on minor warnings/errors while still emitting valid AST JSON
+            try:
+                ast = json.loads(proc.stdout)
+                return ast, "raw" if proc.returncode == 0 else "raw_partial", ""
+            except json.JSONDecodeError as je:
+                return None, "failed", f"json:{je}; stderr:{proc.stderr[:250]}"
+        return None, "failed", f"stub:{stub_err} | raw:{proc.stderr[:250]}"
+    except Exception as e:
+        return None, "failed", str(e)
+
+
+def _node_line(node: Dict[str, Any]) -> Tuple[int, int]:
+    loc = node.get("loc") or {}
+    rng = node.get("range") or {}
+    b = rng.get("begin") or {}
+    e = rng.get("end") or {}
+    start = (
+        loc.get("presumedLine")
+        or (b.get("expansionLoc") or {}).get("presumedLine")
+        or b.get("presumedLine")
+        or b.get("line")
+        or loc.get("line")
+        or (b.get("expansionLoc") or {}).get("line")
+        or 0
+    )
+    end = (
+        e.get("presumedLine")
+        or (e.get("expansionLoc") or {}).get("presumedLine")
+        or e.get("line")
+        or (e.get("expansionLoc") or {}).get("line")
+        or start
+    )
+    return int(start), int(end)
+
+
+def _node_file(node: Dict[str, Any]) -> str:
+    loc = node.get("loc") or {}
+    for k in ("presumedFile", "file"):
+        if k in loc:
+            return loc[k]
+    rng = node.get("range") or {}
+    b = rng.get("begin") or {}
+    exp = b.get("expansionLoc") or {}
+    for src in (exp, b):
+        for k in ("presumedFile", "file"):
+            if k in src:
+                return src[k]
+    inc = loc.get("includedFrom") or b.get("includedFrom") or {}
+    if "file" in inc:
+        return inc["file"]
+    return ""
+
+
+def _unwrap_expr(node: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    while node and node.get("kind") in (
+        "ImplicitCastExpr", "ParenExpr", "CStyleCastExpr",
+        "ExprWithCleanups", "MaterializeTemporaryExpr", "FullExpr",
+        "ConstantExpr", "SubstNonTypeTemplateParmExpr",
+    ):
+        inner = node.get("inner") or []
+        if not inner:
+            break
+        node = inner[0]
+    return node
+
+
+def lower_expr(node: Optional[Dict[str, Any]], depth: int = 0) -> Dict[str, Any]:
+    if node is None or depth > 28:
+        return {"k": "opaque", "name": "depth_or_null", "args": []}
+    node = _unwrap_expr(node)
+    if node is None:
+        return {"k": "null"}
+    kind = node.get("kind", "")
+    inner = node.get("inner") or []
+
+    if kind == "IntegerLiteral":
+        try:
+            v = int(node.get("value", "0"))
+        except ValueError:
+            v = 0
+        return {"k": "int", "v": v}
+    if kind == "CharacterLiteral":
+        return {"k": "int", "v": int(node.get("value", 0))}
+    if kind == "FloatingLiteral":
+        return {"k": "opaque", "name": f"float_{node.get('value', '0')}", "args": []}
+    if kind == "StringLiteral":
+        val = str(node.get("value", ""))
+        if val.startswith('"') and val.endswith('"'):
+            val = val[1:-1]
+        return {"k": "str", "v": val[:80]}
+    if kind == "CXXBoolLiteralExpr":
+        return {"k": "bool", "v": bool(node.get("value", False))}
+    if kind == "DeclRefExpr":
+        rd = node.get("referencedDecl") or {}
+        name = rd.get("name") or ""
+        if name == "NULL":
+            return {"k": "null"}
+        if name in ("Py_None", "_Py_NoneStruct"):
+            return {"k": "opaque", "name": "Py_None", "args": []}
+        if name in ("Py_True", "_Py_TrueStruct"):
+            return {"k": "bool", "v": True}
+        if name in ("Py_False", "_Py_FalseStruct"):
+            return {"k": "bool", "v": False}
+        return {"k": "var", "name": name}
+    if kind == "MemberExpr":
+        name = node.get("name", "")
+        base = lower_expr(inner[0], depth + 1) if inner else {"k": "opaque", "name": "no_base", "args": []}
+        return {"k": "field", "base": base, "field": name}
+    if kind == "ArraySubscriptExpr":
+        if len(inner) >= 2:
+            return {"k": "index", "base": lower_expr(inner[0], depth + 1), "idx": lower_expr(inner[1], depth + 1)}
+        return {"k": "opaque", "name": "bad_index", "args": []}
+    if kind == "UnaryOperator":
+        opc = node.get("opcode", "")
+        if opc in UNOP_MAP and inner:
+            return {"k": "unop", "op": UNOP_MAP[opc], "arg": lower_expr(inner[0], depth + 1)}
+        if opc in ("++", "--") and inner:
+            op = "add" if opc == "++" else "sub"
+            return {"k": "binop", "op": op, "l": lower_expr(inner[0], depth + 1), "r": {"k": "int", "v": 1}}
+        return {"k": "opaque", "name": f"unop_{opc}", "args": [lower_expr(inner[0], depth + 1)] if inner else []}
+    if kind == "BinaryOperator":
+        opc = node.get("opcode", "")
+        if opc in BINOP_MAP and len(inner) >= 2:
+            return {"k": "binop", "op": BINOP_MAP[opc], "l": lower_expr(inner[0], depth + 1), "r": lower_expr(inner[1], depth + 1)}
+        if opc == "," and inner:
+            return lower_expr(inner[-1], depth + 1)
+        if opc == "=" and len(inner) >= 2:
+            return lower_expr(inner[1], depth + 1)
+        return {"k": "opaque", "name": f"binop_{opc}", "args": [lower_expr(x, depth + 1) for x in inner[:2]]}
+    if kind == "ConditionalOperator" and len(inner) >= 3:
+        return {"k": "ite", "c": lower_expr(inner[0], depth + 1), "t": lower_expr(inner[1], depth + 1), "e": lower_expr(inner[2], depth + 1)}
+    if kind == "BinaryConditionalOperator" and len(inner) >= 2:
+        c = lower_expr(inner[0], depth + 1)
+        return {"k": "ite", "c": c, "t": c, "e": lower_expr(inner[1], depth + 1)}
+    if kind == "CallExpr" and inner:
+        callee = _unwrap_expr(inner[0])
+        cname = ""
+        if callee and callee.get("kind") == "DeclRefExpr":
+            cname = (callee.get("referencedDecl") or {}).get("name", "")
+        elif callee and callee.get("kind") == "MemberExpr":
+            cname = callee.get("name", "")
+        if not cname:
+            cname = "indirect_call"
+        args = [lower_expr(a, depth + 1) for a in inner[1:8]]
+        return {"k": "call", "fn": cname, "args": args}
+    if kind == "UnaryExprOrTypeTraitExpr":
+        arg_t = node.get("argType", {}).get("qualType", "")
+        return {"k": "opaque", "name": f"sizeof_{re.sub(r'[^A-Za-z0-9_]', '_', arg_t)}", "args": []}
+    if kind == "CompoundLiteralExpr":
+        return {"k": "opaque", "name": "compound_lit", "args": []}
+    if kind == "InitListExpr":
+        return {"k": "opaque", "name": "init_list", "args": [lower_expr(a, depth + 1) for a in inner[:4]]}
+    if kind == "OpaqueValueExpr":
+        return {"k": "opaque", "name": "opaque_val", "args": []}
+    if kind == "StmtExpr":
+        return {"k": "opaque", "name": "stmt_expr", "args": []}
+    if kind == "PredefinedExpr":
+        return {"k": "str", "v": str(node.get("name", ""))}
+    return {"k": "opaque", "name": kind or "unknown", "args": []}
+
+
+def _extract_lvalue(node: Optional[Dict[str, Any]]) -> Tuple[str, Dict[str, Any]]:
+    node = _unwrap_expr(node)
+    if not node:
+        return "none", {}
+    kind = node.get("kind", "")
+    inner = node.get("inner") or []
+    if kind == "DeclRefExpr":
+        return "var", {"name": (node.get("referencedDecl") or {}).get("name", "_")}
+    if kind == "MemberExpr" and inner:
+        return "field", {"base": lower_expr(inner[0]), "field": node.get("name", "_")}
+    if kind == "ArraySubscriptExpr" and len(inner) >= 2:
+        return "index", {"base": lower_expr(inner[0]), "idx": lower_expr(inner[1])}
+    return "other", {}
+
+
+def _seq_stmts(stmts: List[Dict[str, Any]]) -> Dict[str, Any]:
+    clean = [s for s in stmts if s and s.get("k") != "nop"]
+    if not clean:
+        return {"k": "nop"}
+    acc = clean[-1]
+    for s in reversed(clean[:-1]):
+        acc = {"k": "seq", "a": s, "b": acc}
+    return acc
+
+
+def lower_stmt(node: Optional[Dict[str, Any]], depth: int = 0) -> Dict[str, Any]:
+    if node is None or depth > 24:
+        return {"k": "nop"}
+    kind = node.get("kind", "")
+    inner = node.get("inner") or []
+
+    if kind in ("NullStmt", "EmptyDecl", "StaticAssertDecl"):
+        return {"k": "nop"}
+    if kind == "CompoundStmt":
+        return _seq_stmts([lower_stmt(c, depth + 1) for c in inner])
+    if kind == "DeclStmt":
+        out = []
+        for d in inner:
+            if d.get("kind") == "VarDecl":
+                vname = d.get("name", "_")
+                d_inner = d.get("inner") or []
+                if d_inner:
+                    rhs = _unwrap_expr(d_inner[-1])
+                    if rhs and rhs.get("kind") == "CallExpr":
+                        ce = lower_expr(rhs, depth + 1)
+                        out.append({"k": "callAssign", "lhs": vname, "fn": ce["fn"], "args": ce["args"]})
+                    else:
+                        out.append({"k": "assignLocal", "name": vname, "val": lower_expr(d_inner[-1], depth + 1)})
+        return _seq_stmts(out)
+    if kind == "ReturnStmt":
+        if not inner:
+            return {"k": "ret", "val": {"k": "void"}}
+        return {"k": "ret", "val": lower_expr(inner[0], depth + 1)}
+    if kind == "IfStmt":
+        # Clang IfStmt inner: [cond, then, else?] (ignoring hasInit/hasVar by taking non-DeclStmt or last 2-3)
+        cond_node = inner[0] if len(inner) >= 1 else None
+        then_node = inner[1] if len(inner) >= 2 else None
+        else_node = inner[2] if len(inner) >= 3 else None
+        if node.get("hasVar") and len(inner) >= 3:
+            cond_node, then_node = inner[1], inner[2]
+            else_node = inner[3] if len(inner) >= 4 else None
+        return {
+            "k": "if",
+            "cond": lower_expr(cond_node, depth + 1),
+            "then": lower_stmt(then_node, depth + 1),
+            "else": lower_stmt(else_node, depth + 1) if else_node else {"k": "nop"},
+        }
+    if kind == "WhileStmt" and len(inner) >= 2:
+        return {
+            "k": "while",
+            "cond": lower_expr(inner[0], depth + 1),
+            "body": lower_stmt(inner[1], depth + 1),
+        }
+    if kind == "DoStmt" and len(inner) >= 2:
+        body = lower_stmt(inner[0], depth + 1)
+        cond = lower_expr(inner[1], depth + 1)
+        return {"k": "seq", "a": body, "b": {"k": "while", "cond": cond, "body": body}}
+    if kind == "ForStmt":
+        # Clang ForStmt inner typically: [init, null, cond, inc, body] (len 5)
+        init_s = lower_stmt(inner[0], depth + 1) if len(inner) >= 1 else {"k": "nop"}
+        cond_e = lower_expr(inner[2], depth + 1) if len(inner) >= 3 and inner[2] else {"k": "bool", "v": True}
+        inc_s = lower_stmt(inner[3], depth + 1) if len(inner) >= 4 else {"k": "nop"}
+        body_s = lower_stmt(inner[4], depth + 1) if len(inner) >= 5 else (lower_stmt(inner[-1], depth + 1) if inner else {"k": "nop"})
+        return {"k": "seq", "a": init_s, "b": {"k": "while", "cond": cond_e, "body": _seq_stmts([body_s, inc_s])}}
+    if kind == "SwitchStmt" and len(inner) >= 2:
+        cond = lower_expr(inner[0], depth + 1)
+        body_node = inner[1]
+        cases = []
+        default_s = {"k": "nop"}
+        if body_node.get("kind") == "CompoundStmt":
+            cur_val: Optional[int] = None
+            cur_is_def = False
+            cur_stmts: List[Dict[str, Any]] = []
+
+            def flush():
+                nonlocal cur_val, cur_is_def, cur_stmts, default_s
+                if cur_is_def:
+                    default_s = _seq_stmts(cur_stmts)
+                elif cur_val is not None:
+                    cases.append({"val": cur_val, "body": _seq_stmts(cur_stmts)})
+                cur_val = None
+                cur_is_def = False
+                cur_stmts = []
+
+            for ch in body_node.get("inner") or []:
+                if ch.get("kind") == "CaseStmt":
+                    flush()
+                    ci = ch.get("inner") or []
+                    ce = lower_expr(ci[0], depth + 1) if ci else {}
+                    if ce.get("k") == "int":
+                        cur_val = ce["v"]
+                    if len(ci) >= 2:
+                        cur_stmts.append(lower_stmt(ci[-1], depth + 1))
+                elif ch.get("kind") == "DefaultStmt":
+                    flush()
+                    cur_is_def = True
+                    di = ch.get("inner") or []
+                    if di:
+                        cur_stmts.append(lower_stmt(di[-1], depth + 1))
+                elif ch.get("kind") == "BreakStmt":
+                    continue
+                else:
+                    cur_stmts.append(lower_stmt(ch, depth + 1))
+            flush()
+        return {"k": "switch", "cond": cond, "cases": cases, "default": default_s}
+    if kind == "LabelStmt" and inner:
+        return lower_stmt(inner[-1], depth + 1)
+    if kind in ("BreakStmt", "ContinueStmt"):
+        return {"k": "nop"}
+    if kind == "GotoStmt":
+        return {"k": "nop"}
+    if kind == "AttributedStmt" and inner:
+        return lower_stmt(inner[-1], depth + 1)
+
+    # Expression statements (assignments, compound assignments, ++/--, calls)
+    unw = _unwrap_expr(node)
+    if not unw:
+        return {"k": "nop"}
+    ek = unw.get("kind", "")
+    ei = unw.get("inner") or []
+    if ek == "BinaryOperator" and len(ei) >= 2:
+        opc = unw.get("opcode", "")
+        if opc == "=":
+            lkind, linfo = _extract_lvalue(ei[0])
+            rhs_unw = _unwrap_expr(ei[1])
+            if lkind == "var" and rhs_unw and rhs_unw.get("kind") == "CallExpr":
+                ce = lower_expr(rhs_unw, depth + 1)
+                return {"k": "callAssign", "lhs": linfo["name"], "fn": ce["fn"], "args": ce["args"]}
+            rhs = lower_expr(ei[1], depth + 1)
+            if lkind == "var":
+                return {"k": "assignLocal", "name": linfo["name"], "val": rhs}
+            if lkind == "field":
+                return {"k": "assignField", "base": linfo["base"], "field": linfo["field"], "val": rhs}
+            if lkind == "index":
+                return {"k": "assignIndex", "base": linfo["base"], "idx": linfo["idx"], "val": rhs}
+        return {"k": "exprStmt", "expr": lower_expr(unw, depth + 1)}
+    if ek == "CompoundAssignOperator" and len(ei) >= 2:
+        opc = unw.get("opcode", "")
+        bop = COMPOUND_MAP.get(opc)
+        lkind, linfo = _extract_lvalue(ei[0])
+        if bop:
+            new_val = {"k": "binop", "op": bop, "l": lower_expr(ei[0], depth + 1), "r": lower_expr(ei[1], depth + 1)}
+            if lkind == "var":
+                return {"k": "assignLocal", "name": linfo["name"], "val": new_val}
+            if lkind == "field":
+                return {"k": "assignField", "base": linfo["base"], "field": linfo["field"], "val": new_val}
+            if lkind == "index":
+                return {"k": "assignIndex", "base": linfo["base"], "idx": linfo["idx"], "val": new_val}
+    if ek == "UnaryOperator" and unw.get("opcode") in ("++", "--") and ei:
+        op = "add" if unw.get("opcode") == "++" else "sub"
+        lkind, linfo = _extract_lvalue(ei[0])
+        new_val = {"k": "binop", "op": op, "l": lower_expr(ei[0], depth + 1), "r": {"k": "int", "v": 1}}
+        if lkind == "var":
+            return {"k": "assignLocal", "name": linfo["name"], "val": new_val}
+        if lkind == "field":
+            return {"k": "assignField", "base": linfo["base"], "field": linfo["field"], "val": new_val}
+        if lkind == "index":
+            return {"k": "assignIndex", "base": linfo["base"], "idx": linfo["idx"], "val": new_val}
+    if ek == "CallExpr":
+        return {"k": "exprStmt", "expr": lower_expr(unw, depth + 1)}
+    return {"k": "nop"}
+
+
+def collect_func_decls(ast: Dict[str, Any], target_path: pathlib.Path) -> Dict[str, List[Dict[str, Any]]]:
+    """Collect FunctionDecl definitions originating in target_path."""
+    by_name: Dict[str, List[Dict[str, Any]]] = {}
+    target_str = str(target_path)
+    target_base = target_path.name
+    cur_file = ""
+    for node in ast.get("inner") or []:
+        f = _node_file(node)
+        if f and "c_wp_macro_stubs.h" not in f:
+            cur_file = f
+        if node.get("kind") != "FunctionDecl":
+            continue
+        inner = node.get("inner") or []
+        has_body = any(c.get("kind") == "CompoundStmt" for c in inner)
+        if not has_body:
+            continue
+        # Prefer the FunctionDecl's own loc file (not a nested expansion/header)
+        nf = f if f else cur_file
+        if nf and "c_wp_macro_stubs.h" in nf:
+            continue
+        # If stubbed via #line, nf matches target_base; also allow matching when cur_file is empty
+        if nf and not (nf == target_str or nf.endswith("/" + target_base)):
+            continue
+        name = node.get("name", "")
+        if name:
+            by_name.setdefault(name, []).append(node)
+    return by_name
+
+
+def parse_clinic_file(c_path: pathlib.Path) -> Dict[str, Dict[str, Any]]:
+    """Parse clinic/*.c.h for parameter types and docstrings (best-effort)."""
+    clinic = c_path.parent / "clinic" / (c_path.name + ".h")
+    if not clinic.exists():
+        return {}
+    info: Dict[str, Dict[str, Any]] = {}
+    text = clinic.read_text(encoding="utf-8", errors="replace")
+    for m in re.finditer(r"static\s+[\w\s\*]+\s+(\w+_impl)\s*\(([^)]*)\);", text):
+        fn, params_raw = m.group(1), m.group(2)
+        params = [p.strip() for p in params_raw.split(",") if p.strip() and p.strip() != "void"]
+        info[fn] = {"params": params}
+    return info
+
+
+def extract_file(rel_file: str, cpy: pathlib.Path = DEFAULT_CPY, status_filter: Optional[str] = "todo") -> Dict[str, Any]:
+    orig_path = cpy / rel_file
+    rows = load_tsv_rows(rel_file, status_filter=status_filter)
+    if not orig_path.exists():
+        return {"file": rel_file, "mode": "missing", "error": "file not found", "total_rows": len(rows), "extracted": []}
+
+    ast, mode, err = run_clang_ast(orig_path, cpy, use_stubs=True)
+    if ast is None:
+        return {"file": rel_file, "mode": mode, "error": err, "total_rows": len(rows), "extracted": []}
+
+    decls = collect_func_decls(ast, orig_path)
+    clinic = parse_clinic_file(orig_path)
+    extracted: List[Dict[str, Any]] = []
+    unmatched: List[str] = []
+
+    for row in rows:
+        name = row["name"]
+        l1, l2 = int(row["line"]), int(row["endline"])
+        cands = decls.get(name, [])
+        chosen = None
+        if len(cands) == 1:
+            chosen = cands[0]
+        elif len(cands) > 1:
+            for c in cands:
+                cs, ce = _node_line(c)
+                if l1 - 3 <= cs <= l2 + 3:
+                    chosen = c
+                    break
+            if chosen is None:
+                chosen = cands[0]
+        if chosen is None:
+            unmatched.append(name)
+            continue
+
+        params = []
+        param_types = []
+        body_node = None
+        for ch in chosen.get("inner") or []:
+            if ch.get("kind") == "ParmVarDecl":
+                params.append(ch.get("name") or f"arg{len(params)}")
+                param_types.append((ch.get("type") or {}).get("qualType", ""))
+            elif ch.get("kind") == "CompoundStmt":
+                body_node = ch
+        ret_type = (chosen.get("type") or {}).get("qualType", "").split("(")[0].strip()
+        body_ir = lower_stmt(body_node)
+        has_loop = '"k": "while"' in json.dumps(body_ir)
+        extracted.append({
+            "file": rel_file,
+            "name": name,
+            "line": l1,
+            "endline": l2,
+            "lines": l2 - l1 + 1,
+            "sig": row["signature"],
+            "note": row.get("note", ""),
+            "ret_type": ret_type,
+            "params": params,
+            "param_types": param_types,
+            "clinic": clinic.get(name),
+            "has_loop": has_loop,
+            "body": body_ir,
+        })
+
+    return {
+        "file": rel_file,
+        "mode": mode,
+        "error": err,
+        "total_rows": len(rows),
+        "matched": len(extracted),
+        "unmatched": unmatched,
+        "extracted": extracted,
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("files", nargs="+", help="Relative CPython C file paths (e.g. Modules/_queuemodule.c)")
+    ap.add_argument("--cpy", default=str(DEFAULT_CPY))
+    ap.add_argument("--status", default="todo", help="TSV status filter (or 'all')")
+    ap.add_argument("--out", default="", help="Optional JSON output path")
+    args = ap.parse_args()
+
+    cpy = pathlib.Path(args.cpy)
+    st = None if args.status == "all" else args.status
+    results = []
+    for rel in args.files:
+        res = extract_file(rel, cpy=cpy, status_filter=st)
+        print(f"{rel}: mode={res['mode']} matched={res.get('matched', 0)}/{res['total_rows']} err={res.get('error', '')[:80]}")
+        results.append(res)
+
+    if args.out:
+        outp = pathlib.Path(args.out)
+        outp.parent.mkdir(parents=True, exist_ok=True)
+        outp.write_text(json.dumps(results if len(results) > 1 else results[0], indent=1), encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

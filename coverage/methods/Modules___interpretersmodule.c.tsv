@@ -5,7 +5,7 @@ Modules/_interpretersmodule.c	65	79	is_running_main	is_running_main(PyInterprete
 Modules/_interpretersmodule.c	83	87	is_notshareable_raised	is_notshareable_raised(PyThreadState *tstate)	todo		
 Modules/_interpretersmodule.c	90	95	unwrap_not_shareable	unwrap_not_shareable(PyThreadState *tstate, _PyXI_failure *failure)	todo		
 Modules/_interpretersmodule.c	141	164	xibufferview_from_buffer	xibufferview_from_buffer(PyTypeObject *cls, Py_buffer *view, int64_t interpid)	todo		
-Modules/_interpretersmodule.c	167	197	xibufferview_dealloc	xibufferview_dealloc(PyObject *op)	todo		
+Modules/_interpretersmodule.c	167	197	xibufferview_dealloc	xibufferview_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (xibufferview_dealloc)
 Modules/_interpretersmodule.c	200	211	xibufferview_getbuf	xibufferview_getbuf(PyObject *op, Py_buffer *view, int flags)	todo		
 Modules/_interpretersmodule.c	238	263	_memoryview_from_xid	_memoryview_from_xid(_PyXIData_t *data)	todo		
 Modules/_interpretersmodule.c	266	273	_pybuffer_shared_free	_pybuffer_shared_free(void* data)	todo		
@@ -24,7 +24,7 @@ Modules/_interpretersmodule.c	534	545	wrap_notshareable	wrap_notshareable(PyThre
 Modules/_interpretersmodule.c	548	593	_interp_call_unpack	_interp_call_unpack(struct interp_call *call, PyObject **p_func, PyObject **p_args, PyObject **p_kwargs)	todo		
 Modules/_interpretersmodule.c	596	624	_make_call	_make_call(struct interp_call *call, PyObject **p_result, _PyXI_failure *failure)	todo		
 Modules/_interpretersmodule.c	627	643	_run_script	_run_script(_PyXIData_t *script, PyObject *ns, _PyXI_failure *failure)	todo		
-Modules/_interpretersmodule.c	651	655	_run_result_clear	_run_result_clear(struct run_result *runres)	todo		
+Modules/_interpretersmodule.c	651	655	_run_result_clear	_run_result_clear(struct run_result *runres)	excluded		no-behaviour: GC/dealloc/free plumbing (_run_result_clear)
 Modules/_interpretersmodule.c	658	734	_run_in_interpreter	_run_in_interpreter(PyThreadState *tstate, PyInterpreterState *interp, _PyXIData_t *script, struct interp_call *call, PyObject *shareables, struct run_result *runres)	todo		
 Modules/_interpretersmodule.c	740	743	get_whence	get_whence(PyInterpreterState *interp)	todo		
 Modules/_interpretersmodule.c	747	785	resolve_interp	resolve_interp(PyObject *idobj, int restricted, int reqready, const char *op)	todo		
@@ -48,7 +48,7 @@ Modules/_interpretersmodule.c	1426	1436	_interpreters_whence_impl	_interpreters_
 Modules/_interpretersmodule.c	1449	1467	_interpreters_incref_impl	_interpreters_incref_impl(PyObject *module, PyObject *id, int implieslink, int restricted) /*[clinic end generated code: output=eccaa4e03fbe8ee2 input=a0a614748f2e348c]*/	todo		changed-in-3.15: new function
 Modules/_interpretersmodule.c	1479	1492	_interpreters_decref_impl	_interpreters_decref_impl(PyObject *module, PyObject *id, int restricted) /*[clinic end generated code: output=5c54db4b22086171 input=c4aa34f09c44e62a]*/	todo		changed-in-3.15: new function
 Modules/_interpretersmodule.c	1507	1557	_interpreters_capture_exception_impl	_interpreters_capture_exception_impl(PyObject *module, PyObject *exc_arg) /*[clinic end generated code: output=ef3f5393ef9c88a6 input=4e6289f8f2a47b5b]*/	todo		changed-in-3.15: new function
-Modules/_interpretersmodule.c	1598	1637	module_exec	module_exec(PyObject *mod)	todo		
+Modules/_interpretersmodule.c	1598	1637	module_exec	module_exec(PyObject *mod)	excluded		no-behaviour: module init/registration hook (module_exec)
 Modules/_interpretersmodule.c	1648	1653	module_traverse	module_traverse(PyObject *mod, visitproc visit, void *arg)	todo		
 Modules/_interpretersmodule.c	1656	1661	module_clear	module_clear(PyObject *mod)	todo		
 Modules/_interpretersmodule.c	1664	1669	module_free	module_free(void *mod)	todo		
