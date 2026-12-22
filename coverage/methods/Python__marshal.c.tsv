@@ -1,23 +1,23 @@
 file	line	endline	name	signature	status	entry	note
 Python/marshal.c	130	135	w_flush	w_flush(WFILE *p)	modelled	c-wp-Python-marshal-c-w-flush-L130	c-wp (CPython 3.15.2 source-AST mirror)
 Python/marshal.c	138	170	w_reserve	w_reserve(WFILE *p, Py_ssize_t needed)	todo		
-Python/marshal.c	173	195	w_string	w_string(const void *s, Py_ssize_t n, WFILE *p)	todo		
-Python/marshal.c	198	202	w_short	w_short(int x, WFILE *p)	todo		
+Python/marshal.c	173	195	w_string	w_string(const void *s, Py_ssize_t n, WFILE *p)	modelled	c-wp-Python-marshal-c-w-string-L173	c-wp (CPython 3.15.2 source-AST mirror)
+Python/marshal.c	198	202	w_short	w_short(int x, WFILE *p)	modelled	c-wp-Python-marshal-c-w-short-L198	c-wp (CPython 3.15.2 source-AST mirror)
 Python/marshal.c	205	211	w_long	w_long(long x, WFILE *p)	todo		
-Python/marshal.c	229	233	w_pstring	w_pstring(const void *s, Py_ssize_t n, WFILE *p)	todo		
-Python/marshal.c	236	240	w_short_pstring	w_short_pstring(const void *s, Py_ssize_t n, WFILE *p)	todo		
+Python/marshal.c	229	233	w_pstring	w_pstring(const void *s, Py_ssize_t n, WFILE *p)	modelled	c-wp-Python-marshal-c-w-pstring-L229	c-wp (CPython 3.15.2 source-AST mirror)
+Python/marshal.c	236	240	w_short_pstring	w_short_pstring(const void *s, Py_ssize_t n, WFILE *p)	modelled	c-wp-Python-marshal-c-w-short-pstring-L236	c-wp (CPython 3.15.2 source-AST mirror)
 Python/marshal.c	299	357	w_PyLong	w_PyLong(const PyLongObject *ob, char flag, WFILE *p)	todo		
 Python/marshal.c	360	368	w_float_bin	w_float_bin(double v, WFILE *p)	modelled	c-wp-Python-marshal-c-w-float-bin-L360	c-wp (CPython 3.15.2 source-AST mirror)
 Python/marshal.c	371	380	w_float_str	w_float_str(double v, WFILE *p)	modelled	c-wp-Python-marshal-c-w-float-str-L371	c-wp (CPython 3.15.2 source-AST mirror)
 Python/marshal.c	383	435	w_ref	w_ref(PyObject *v, char *flag, WFILE *p)	todo		changed-in-3.15:
-Python/marshal.c	438	456	w_complete	w_complete(PyObject *v, WFILE *p)	todo		
+Python/marshal.c	438	456	w_complete	w_complete(PyObject *v, WFILE *p)	modelled	c-wp-Python-marshal-c-w-complete-L438	c-wp (CPython 3.15.2 source-AST mirror)
 Python/marshal.c	462	497	w_object	w_object(PyObject *v, WFILE *p)	todo		
 Python/marshal.c	500	776	w_complex_object	w_complex_object(PyObject *v, char flag, WFILE *p)	todo		changed-in-3.15:
 Python/marshal.c	779	783	w_decref_entry	w_decref_entry(void *key)	modelled	c-wp-Python-marshal-c-w-decref-entry-L779	c-wp (CPython 3.15.2 source-AST mirror)
 Python/marshal.c	786	798	w_init_refs	w_init_refs(WFILE *wf, int version)	modelled	c-wp-Python-marshal-c-w-init-refs-L786	c-wp (CPython 3.15.2 source-AST mirror)
 Python/marshal.c	801	806	w_clear_refs	w_clear_refs(WFILE *wf)	modelled	c-wp-Python-marshal-c-w-clear-refs-L801	c-wp (CPython 3.15.2 source-AST mirror)
 Python/marshal.c	814	826	PyMarshal_WriteLongToFile	PyMarshal_WriteLongToFile(long x, FILE *fp, int version)	modelled	c-wp-Python-marshal-c-PyMarshal-WriteLongToFile-L814	c-wp (CPython 3.15.2 source-AST mirror)
-Python/marshal.c	829	849	PyMarshal_WriteObjectToFile	PyMarshal_WriteObjectToFile(PyObject *x, FILE *fp, int version)	todo		
+Python/marshal.c	829	849	PyMarshal_WriteObjectToFile	PyMarshal_WriteObjectToFile(PyObject *x, FILE *fp, int version)	modelled	c-wp-Python-marshal-c-PyMarshal-WriteObjectToFile-L829	c-wp (CPython 3.15.2 source-AST mirror)
 Python/marshal.c	864	932	r_string	r_string(Py_ssize_t n, RFILE *p)	todo		
 Python/marshal.c	935	959	r_byte	r_byte(RFILE *p)	modelled	c-wp-Python-marshal-c-r-byte-L935	c-wp (CPython 3.15.2 source-AST mirror)
 Python/marshal.c	962	975	r_short	r_short(RFILE *p)	modelled	c-wp-Python-marshal-c-r-short-L962	c-wp (CPython 3.15.2 source-AST mirror)
@@ -25,7 +25,7 @@ Python/marshal.c	978	995	r_long	r_long(RFILE *p)	modelled	c-wp-Python-marshal-c-
 Python/marshal.c	999	1008	r_long64	r_long64(RFILE *p)	modelled	c-wp-Python-marshal-c-r-long64-L999	c-wp (CPython 3.15.2 source-AST mirror)
 Python/marshal.c	1063	1113	r_PyLong	r_PyLong(RFILE *p)	todo		
 Python/marshal.c	1116	1122	r_float_bin	r_float_bin(RFILE *p)	modelled	c-wp-Python-marshal-c-r-float-bin-L1116	c-wp (CPython 3.15.2 source-AST mirror)
-Python/marshal.c	1127	1143	r_float_str	r_float_str(RFILE *p)	todo		
+Python/marshal.c	1127	1143	r_float_str	r_float_str(RFILE *p)	modelled	c-wp-Python-marshal-c-r-float-str-L1127	c-wp (CPython 3.15.2 source-AST mirror)
 Python/marshal.c	1147	1160	r_ref_reserve	r_ref_reserve(int flag, RFILE *p)	modelled	c-wp-Python-marshal-c-r-ref-reserve-L1147	c-wp (CPython 3.15.2 source-AST mirror)
 Python/marshal.c	1171	1179	r_ref_insert	r_ref_insert(PyObject *o, Py_ssize_t idx, int flag, RFILE *p)	modelled	c-wp-Python-marshal-c-r-ref-insert-L1171	c-wp (CPython 3.15.2 source-AST mirror)
 Python/marshal.c	1186	1196	r_ref	r_ref(PyObject *o, int flag, RFILE *p)	modelled	c-wp-Python-marshal-c-r-ref-L1186	c-wp (CPython 3.15.2 source-AST mirror)
@@ -39,7 +39,7 @@ Python/marshal.c	1886	1904	PyMarshal_ReadObjectFromFile	PyMarshal_ReadObjectFrom
 Python/marshal.c	1907	1926	PyMarshal_ReadObjectFromString	PyMarshal_ReadObjectFromString(const char *str, Py_ssize_t len)	todo		
 Python/marshal.c	1929	1983	_PyMarshal_WriteObjectToString	_PyMarshal_WriteObjectToString(PyObject *x, int version, int allow_code)	todo		changed-in-3.15:
 Python/marshal.c	1986	1989	PyMarshal_WriteObjectToString	PyMarshal_WriteObjectToString(PyObject *x, int version)	modelled	c-wp-Python-marshal-c-PyMarshal-WriteObjectToString-L1986	c-wp (CPython 3.15.2 source-AST mirror)
-Python/marshal.c	2014	2028	marshal_dump_impl	marshal_dump_impl(PyObject *module, PyObject *value, PyObject *file, int version, int allow_code) /*[clinic end generated code: output=429e5fd61c2196b9 input=041f7f6669b0aafb]*/	todo		
+Python/marshal.c	2014	2028	marshal_dump_impl	marshal_dump_impl(PyObject *module, PyObject *value, PyObject *file, int version, int allow_code) /*[clinic end generated code: output=429e5fd61c2196b9 input=041f7f6669b0aafb]*/	modelled	c-wp-Python-marshal-c-marshal-dump-impl-L2014	c-wp (CPython 3.15.2 source-AST mirror)
 Python/marshal.c	2051	2090	marshal_load_impl	marshal_load_impl(PyObject *module, PyObject *file, int allow_code) /*[clinic end generated code: output=0c1aaf3546ae3ed3 input=2dca7b570653b82f]*/	todo		
 Python/marshal.c	2112	2117	marshal_dumps_impl	marshal_dumps_impl(PyObject *module, PyObject *value, int version, int allow_code) /*[clinic end generated code: output=115f90da518d1d49 input=dc1edcafd43124c5]*/	modelled	c-wp-Python-marshal-c-marshal-dumps-impl-L2112	c-wp (CPython 3.15.2 source-AST mirror)
 Python/marshal.c	2135	2153	marshal_loads_impl	marshal_loads_impl(PyObject *module, Py_buffer *bytes, int allow_code) /*[clinic end generated code: output=62c0c538d3edc31f input=286f1dbd6811d2ad]*/	modelled	c-wp-Python-marshal-c-marshal-loads-impl-L2135	c-wp (CPython 3.15.2 source-AST mirror)

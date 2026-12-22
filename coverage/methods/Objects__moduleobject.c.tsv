@@ -3,7 +3,7 @@ Objects/moduleobject.c	33	51	assert_def_missing_or_redundant	assert_def_missing_
 Objects/moduleobject.c	63	78	_PyModule_IsExtension	_PyModule_IsExtension(PyObject *obj)	modelled	c-wp-Objects-moduleobject-c-PyModule-IsExtension-L63	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	82	144	PyModuleDef_Init	PyModuleDef_Init(PyModuleDef* def)	modelled	c-wp-Objects-moduleobject-c-PyModuleDef-Init-L82	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	147	169	module_init_dict	module_init_dict(PyModuleObject *mod, PyObject *md_dict, PyObject *name, PyObject *doc)	todo		
-Objects/moduleobject.c	172	197	new_module_notrack	new_module_notrack(PyTypeObject *mt)	todo		changed-in-3.15:
+Objects/moduleobject.c	172	197	new_module_notrack	new_module_notrack(PyTypeObject *mt)	modelled	c-wp-Objects-moduleobject-c-new-module-notrack-L172	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	204	216	module_dict_watcher	module_dict_watcher(PyDict_WatchEvent event, PyObject *dict, PyObject *key, PyObject *new_value)	modelled	c-wp-Objects-moduleobject-c-module-dict-watcher-L204	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	219	225	_PyModule_InitModuleDictWatcher	_PyModule_InitModuleDictWatcher(PyInterpreterState *interp)	modelled	c-wp-Objects-moduleobject-c-PyModule-InitModuleDictWatcher-L219	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	228	234	track_module	track_module(PyModuleObject *m)	modelled	c-wp-Objects-moduleobject-c-track-module-L228	c-wp (CPython 3.15.2 source-AST mirror)
@@ -11,7 +11,7 @@ Objects/moduleobject.c	237	244	new_module	new_module(PyTypeObject *mt, PyObject 
 Objects/moduleobject.c	247	260	PyModule_NewObject	PyModule_NewObject(PyObject *name)	modelled	c-wp-Objects-moduleobject-c-PyModule-NewObject-L247	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	263	272	PyModule_New	PyModule_New(const char *name)	modelled	c-wp-Objects-moduleobject-c-PyModule-New-L263	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	279	292	check_api_version	check_api_version(const char *name, int module_api_version)	modelled	c-wp-Objects-moduleobject-c-check-api-version-L279	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/moduleobject.c	295	321	_add_methods_to_object	_add_methods_to_object(PyObject *module, PyObject *name, PyMethodDef *functions)	todo		
+Objects/moduleobject.c	295	321	_add_methods_to_object	_add_methods_to_object(PyObject *module, PyObject *name, PyMethodDef *functions)	modelled	c-wp-Objects-moduleobject-c-add-methods-to-object-L295	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	324	332	PyModule_Create2	PyModule_Create2(PyModuleDef* module, int module_api_version)	modelled	c-wp-Objects-moduleobject-c-PyModule-Create2-L324	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	335	343	module_copy_members_from_deflike	module_copy_members_from_deflike( PyModuleObject *md, PyModuleDef *def_like /* not necessarily a valid Python object */)	modelled	c-wp-Objects-moduleobject-c-module-copy-members-from-deflike-L335	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	346	398	_PyModule_CreateInitialized	_PyModule_CreateInitialized(PyModuleDef* module, int module_api_version)	todo		changed-in-3.15:
@@ -20,21 +20,21 @@ Objects/moduleobject.c	670	674	PyModule_FromDefAndSpec2	PyModule_FromDefAndSpec2
 Objects/moduleobject.c	677	688	PyModule_FromSlotsAndSpec	PyModule_FromSlotsAndSpec(const PySlot *slots, PyObject *spec)	modelled	c-wp-Objects-moduleobject-c-PyModule-FromSlotsAndSpec-L677	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	692	701	PyUnstable_Module_SetGIL	PyUnstable_Module_SetGIL(PyObject *module, void *gil)	modelled	c-wp-Objects-moduleobject-c-PyUnstable-Module-SetGIL-L692	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	705	725	run_exec_func	run_exec_func(PyObject *module, int (*exec)(PyObject *))	modelled	c-wp-Objects-moduleobject-c-run-exec-func-L705	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/moduleobject.c	728	749	alloc_state	alloc_state(PyObject *module)	todo		changed-in-3.15: new function
+Objects/moduleobject.c	728	749	alloc_state	alloc_state(PyObject *module)	modelled	c-wp-Objects-moduleobject-c-alloc-state-L728	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	752	768	PyModule_Exec	PyModule_Exec(PyObject *module)	modelled	c-wp-Objects-moduleobject-c-PyModule-Exec-L752	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/moduleobject.c	771	799	PyModule_ExecDef	PyModule_ExecDef(PyObject *module, PyModuleDef *def)	todo		changed-in-3.15:
+Objects/moduleobject.c	771	799	PyModule_ExecDef	PyModule_ExecDef(PyObject *module, PyModuleDef *def)	modelled	c-wp-Objects-moduleobject-c-PyModule-ExecDef-L771	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	802	813	PyModule_AddFunctions	PyModule_AddFunctions(PyObject *m, PyMethodDef *functions)	modelled	c-wp-Objects-moduleobject-c-PyModule-AddFunctions-L802	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/moduleobject.c	816	827	PyModule_SetDocString	PyModule_SetDocString(PyObject *m, const char *doc)	todo		
+Objects/moduleobject.c	816	827	PyModule_SetDocString	PyModule_SetDocString(PyObject *m, const char *doc)	modelled	c-wp-Objects-moduleobject-c-PyModule-SetDocString-L816	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	830	837	PyModule_GetDict	PyModule_GetDict(PyObject *m)	modelled	c-wp-Objects-moduleobject-c-PyModule-GetDict-L830	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	840	850	PyModule_GetStateSize	PyModule_GetStateSize(PyObject *m, Py_ssize_t *size_p)	modelled	c-wp-Objects-moduleobject-c-PyModule-GetStateSize-L840	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	853	861	PyModule_GetToken_DuringGC	PyModule_GetToken_DuringGC(PyObject *m, void **token_p)	modelled	c-wp-Objects-moduleobject-c-PyModule-GetToken-DuringGC-L853	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	864	873	PyModule_GetToken	PyModule_GetToken(PyObject *m, void **token_p)	modelled	c-wp-Objects-moduleobject-c-PyModule-GetToken-L864	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	876	902	PyModule_GetNameObject	PyModule_GetNameObject(PyObject *mod)	todo		
 Objects/moduleobject.c	905	914	PyModule_GetName	PyModule_GetName(PyObject *m)	modelled	c-wp-Objects-moduleobject-c-PyModule-GetName-L905	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/moduleobject.c	917	948	_PyModule_GetFilenameObject	_PyModule_GetFilenameObject(PyObject *mod)	todo		
+Objects/moduleobject.c	917	948	_PyModule_GetFilenameObject	_PyModule_GetFilenameObject(PyObject *mod)	modelled	c-wp-Objects-moduleobject-c-PyModule-GetFilenameObject-L917	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	951	962	PyModule_GetFilenameObject	PyModule_GetFilenameObject(PyObject *mod)	modelled	c-wp-Objects-moduleobject-c-PyModule-GetFilenameObject-L951	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	965	975	PyModule_GetFilename	PyModule_GetFilename(PyObject *m)	modelled	c-wp-Objects-moduleobject-c-PyModule-GetFilename-L965	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/moduleobject.c	978	1010	_PyModule_GetFilenameUTF8	_PyModule_GetFilenameUTF8(PyObject *mod, char *buffer, Py_ssize_t maxlen)	todo		changed-in-3.15:
+Objects/moduleobject.c	978	1010	_PyModule_GetFilenameUTF8	_PyModule_GetFilenameUTF8(PyObject *mod, char *buffer, Py_ssize_t maxlen)	modelled	c-wp-Objects-moduleobject-c-PyModule-GetFilenameUTF8-L978	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	1013	1020	PyModule_GetDef	PyModule_GetDef(PyObject* m)	modelled	c-wp-Objects-moduleobject-c-PyModule-GetDef-L1013	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	1023	1029	PyModule_GetState_DuringGC	PyModule_GetState_DuringGC(PyObject* m)	modelled	c-wp-Objects-moduleobject-c-PyModule-GetState-DuringGC-L1023	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	1032	1039	PyModule_GetState	PyModule_GetState(PyObject* m)	modelled	c-wp-Objects-moduleobject-c-PyModule-GetState-L1032	c-wp (CPython 3.15.2 source-AST mirror)
@@ -45,16 +45,16 @@ Objects/moduleobject.c	1140	1165	module_dealloc	module_dealloc(PyObject *self)	e
 Objects/moduleobject.c	1168	1173	module_repr	module_repr(PyObject *self)	modelled	c-wp-Objects-moduleobject-c-module-repr-L1168	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	1178	1190	_PyModuleSpec_IsInitializing	_PyModuleSpec_IsInitializing(PyObject *spec)	modelled	c-wp-Objects-moduleobject-c-PyModuleSpec-IsInitializing-L1178	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	1196	1209	_PyModuleSpec_IsUninitializedSubmodule	_PyModuleSpec_IsUninitializedSubmodule(PyObject *spec, PyObject *name)	modelled	c-wp-Objects-moduleobject-c-PyModuleSpec-IsUninitializedSubmodule-L1196	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/moduleobject.c	1212	1240	_PyModuleSpec_GetFileOrigin	_PyModuleSpec_GetFileOrigin(PyObject *spec, PyObject **p_origin)	todo		
+Objects/moduleobject.c	1212	1240	_PyModuleSpec_GetFileOrigin	_PyModuleSpec_GetFileOrigin(PyObject *spec, PyObject **p_origin)	modelled	c-wp-Objects-moduleobject-c-PyModuleSpec-GetFileOrigin-L1212	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	1243	1314	_PyModule_IsPossiblyShadowing	_PyModule_IsPossiblyShadowing(PyObject *origin)	todo		changed-in-3.15:
-Objects/moduleobject.c	1317	1331	module_get_resolved_dict_item	module_get_resolved_dict_item(PyObject *dict, PyObject *name, PyObject **result)	todo		changed-in-3.15: new function
+Objects/moduleobject.c	1317	1331	module_get_resolved_dict_item	module_get_resolved_dict_item(PyObject *dict, PyObject *name, PyObject **result)	modelled	c-wp-Objects-moduleobject-c-module-get-resolved-dict-item-L1317	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	1334	1520	_Py_module_getattro_impl	_Py_module_getattro_impl(PyModuleObject *m, PyObject *name, int suppress)	todo		changed-in-3.15:
 Objects/moduleobject.c	1524	1528	_Py_module_getattro	_Py_module_getattro(PyObject *self, PyObject *name)	modelled	c-wp-Objects-moduleobject-c-Py-module-getattro-L1524	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	1531	1546	module_traverse	module_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (module_traverse)
 Objects/moduleobject.c	1549	1569	module_clear	module_clear(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (module_clear)
 Objects/moduleobject.c	1572	1602	module_dir	module_dir(PyObject *self, PyObject *args)	todo		changed-in-3.15:
-Objects/moduleobject.c	1611	1623	module_load_dict	module_load_dict(PyModuleObject *m)	todo		changed-in-3.15: new function
-Objects/moduleobject.c	1626	1644	module_get_annotate	module_get_annotate(PyObject *self, void *Py_UNUSED(ignored))	todo		changed-in-3.15:
+Objects/moduleobject.c	1611	1623	module_load_dict	module_load_dict(PyModuleObject *m)	modelled	c-wp-Objects-moduleobject-c-module-load-dict-L1611	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/moduleobject.c	1626	1644	module_get_annotate	module_get_annotate(PyObject *self, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-moduleobject-c-module-get-annotate-L1626	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/moduleobject.c	1647	1678	module_set_annotate	module_set_annotate(PyObject *self, PyObject *value, void *Py_UNUSED(ignored))	todo		changed-in-3.15:
 Objects/moduleobject.c	1681	1750	module_get_annotations	module_get_annotations(PyObject *self, void *Py_UNUSED(ignored))	todo		changed-in-3.15:
 Objects/moduleobject.c	1753	1784	module_set_annotations	module_set_annotations(PyObject *self, PyObject *value, void *Py_UNUSED(ignored))	todo		changed-in-3.15:

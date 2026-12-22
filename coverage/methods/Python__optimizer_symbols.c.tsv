@@ -4,16 +4,16 @@ Python/optimizer_symbols.c	76	136	_PyUOpSymPrint	_PyUOpSymPrint(JitOptRef ref)	t
 Python/optimizer_symbols.c	148	151	allocation_base	allocation_base(JitOptContext *ctx)	modelled	c-wp-Python-optimizer-symbols-c-allocation-base-L148	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	154	159	out_of_space	out_of_space(JitOptContext *ctx)	modelled	c-wp-Python-optimizer-symbols-c-out-of-space-L154	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	162	165	out_of_space_ref	out_of_space_ref(JitOptContext *ctx)	modelled	c-wp-Python-optimizer-symbols-c-out-of-space-ref-L162	c-wp (CPython 3.15.2 source-AST mirror)
-Python/optimizer_symbols.c	168	179	sym_new	sym_new(JitOptContext *ctx)	todo		changed-in-3.15:
+Python/optimizer_symbols.c	168	179	sym_new	sym_new(JitOptContext *ctx)	modelled	c-wp-Python-optimizer-symbols-c-sym-new-L168	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	181	185	make_const	static void make_const(JitOptSymbol *sym, PyObject *val)	modelled	c-wp-Python-optimizer-symbols-c-make-const-L181	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	188	193	sym_set_bottom	sym_set_bottom(JitOptContext *ctx, JitOptSymbol *sym)	todo		
 Python/optimizer_symbols.c	196	200	_Py_uop_sym_is_bottom	_Py_uop_sym_is_bottom(JitOptRef ref)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-is-bottom-L196	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	203	206	_Py_uop_sym_is_not_null	_Py_uop_sym_is_not_null(JitOptRef ref) {	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-is-not-null-L203	c-wp (CPython 3.15.2 source-AST mirror)
-Python/optimizer_symbols.c	209	225	_Py_uop_sym_is_const	_Py_uop_sym_is_const(JitOptContext *ctx, JitOptRef ref)	todo		changed-in-3.15:
+Python/optimizer_symbols.c	209	225	_Py_uop_sym_is_const	_Py_uop_sym_is_const(JitOptContext *ctx, JitOptRef ref)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-is-const-L209	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	228	231	_Py_uop_sym_is_null	_Py_uop_sym_is_null(JitOptRef ref)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-is-null-L228	c-wp (CPython 3.15.2 source-AST mirror)
-Python/optimizer_symbols.c	235	252	_Py_uop_sym_get_const	_Py_uop_sym_get_const(JitOptContext *ctx, JitOptRef ref)	todo		changed-in-3.15:
+Python/optimizer_symbols.c	235	252	_Py_uop_sym_get_const	_Py_uop_sym_get_const(JitOptContext *ctx, JitOptRef ref)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-get-const-L235	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	255	262	_Py_uop_sym_get_const_as_stackref	_Py_uop_sym_get_const_as_stackref(JitOptContext *ctx, JitOptRef sym)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-get-const-as-stackref-L255	c-wp (CPython 3.15.2 source-AST mirror)
-Python/optimizer_symbols.c	269	285	_Py_uop_sym_is_safe_const	_Py_uop_sym_is_safe_const(JitOptContext *ctx, JitOptRef sym)	todo		changed-in-3.15: new function
+Python/optimizer_symbols.c	269	285	_Py_uop_sym_is_safe_const	_Py_uop_sym_is_safe_const(JitOptContext *ctx, JitOptRef sym)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-is-safe-const-L269	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	288	299	_Py_uop_sym_is_not_container	_Py_uop_sym_is_not_container(JitOptRef sym)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-is-not-container-L288	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	302	379	_Py_uop_sym_set_type	_Py_uop_sym_set_type(JitOptContext *ctx, JitOptRef ref, PyTypeObject *typ)	todo		changed-in-3.15:
 Python/optimizer_symbols.c	382	473	_Py_uop_sym_set_type_version	_Py_uop_sym_set_type_version(JitOptContext *ctx, JitOptRef ref, unsigned int version)	todo		changed-in-3.15:
@@ -36,21 +36,21 @@ Python/optimizer_symbols.c	788	812	_Py_uop_sym_get_probable_value	_Py_uop_sym_ge
 Python/optimizer_symbols.c	815	828	_Py_uop_sym_get_probable_func_code	_Py_uop_sym_get_probable_func_code(JitOptRef ref)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-get-probable-func-code-L815	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	831	842	_Py_uop_sym_get_probable_function	_Py_uop_sym_get_probable_function(JitOptRef ref)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-get-probable-function-L831	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	845	899	_Py_uop_sym_truthiness	_Py_uop_sym_truthiness(JitOptContext *ctx, JitOptRef ref)	todo		changed-in-3.15:
-Python/optimizer_symbols.c	902	920	_Py_uop_sym_new_tuple	_Py_uop_sym_new_tuple(JitOptContext *ctx, int size, JitOptRef *args)	todo		changed-in-3.15:
-Python/optimizer_symbols.c	923	937	_Py_uop_sym_tuple_getitem	_Py_uop_sym_tuple_getitem(JitOptContext *ctx, JitOptRef ref, Py_ssize_t item)	todo		changed-in-3.15:
+Python/optimizer_symbols.c	902	920	_Py_uop_sym_new_tuple	_Py_uop_sym_new_tuple(JitOptContext *ctx, int size, JitOptRef *args)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-new-tuple-L902	c-wp (CPython 3.15.2 source-AST mirror)
+Python/optimizer_symbols.c	923	937	_Py_uop_sym_tuple_getitem	_Py_uop_sym_tuple_getitem(JitOptContext *ctx, JitOptRef ref, Py_ssize_t item)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-tuple-getitem-L923	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	940	953	_Py_uop_sym_tuple_length	_Py_uop_sym_tuple_length(JitOptRef ref)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-tuple-length-L940	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	957	966	_Py_uop_symbol_is_immortal	_Py_uop_symbol_is_immortal(JitOptSymbol *sym)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-symbol-is-immortal-L957	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	969	976	_Py_uop_sym_is_compact_int	_Py_uop_sym_is_compact_int(JitOptRef ref)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-is-compact-int-L969	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	979	983	_Py_uop_sym_is_immortal	_Py_uop_sym_is_immortal(JitOptRef ref)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-is-immortal-L979	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	986	1034	_Py_uop_sym_set_compact_int	_Py_uop_sym_set_compact_int(JitOptContext *ctx, JitOptRef ref)	todo		changed-in-3.15: new function
-Python/optimizer_symbols.c	1037	1053	_Py_uop_sym_new_predicate	_Py_uop_sym_new_predicate(JitOptContext *ctx, JitOptRef lhs_ref, JitOptRef rhs_ref, JitOptPredicateKind kind)	todo		changed-in-3.15: new function
+Python/optimizer_symbols.c	1037	1053	_Py_uop_sym_new_predicate	_Py_uop_sym_new_predicate(JitOptContext *ctx, JitOptRef lhs_ref, JitOptRef rhs_ref, JitOptPredicateKind kind)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-new-predicate-L1037	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	1056	1100	_Py_uop_sym_apply_predicate_narrowing	_Py_uop_sym_apply_predicate_narrowing(JitOptContext *ctx, JitOptRef ref, bool branch_is_true)	todo		changed-in-3.15: new function
-Python/optimizer_symbols.c	1103	1125	_Py_uop_sym_new_truthiness	_Py_uop_sym_new_truthiness(JitOptContext *ctx, JitOptRef ref, bool truthy)	todo		changed-in-3.15:
+Python/optimizer_symbols.c	1103	1125	_Py_uop_sym_new_truthiness	_Py_uop_sym_new_truthiness(JitOptContext *ctx, JitOptRef ref, bool truthy)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-new-truthiness-L1103	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	1128	1136	_Py_uop_sym_new_compact_int	_Py_uop_sym_new_compact_int(JitOptContext *ctx)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-new-compact-int-L1128	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	1139	1206	_Py_uop_sym_set_recorded_value	_Py_uop_sym_set_recorded_value(JitOptContext *ctx, JitOptRef ref, PyObject *value)	todo		changed-in-3.15: new function
 Python/optimizer_symbols.c	1208	1267	_Py_uop_sym_set_recorded_gen_func	_Py_uop_sym_set_recorded_gen_func(JitOptContext *ctx, JitOptRef ref, PyFunctionObject *value)	todo		changed-in-3.15: new function
 Python/optimizer_symbols.c	1270	1323	_Py_uop_sym_set_recorded_type	_Py_uop_sym_set_recorded_type(JitOptContext *ctx, JitOptRef ref, PyTypeObject *type)	todo		changed-in-3.15: new function
-Python/optimizer_symbols.c	1327	1350	_Py_uop_frame_new_from_symbol	_Py_uop_frame_new_from_symbol( JitOptContext *ctx, JitOptRef callable, JitOptRef *args, int arg_len)	todo		changed-in-3.15: new function
+Python/optimizer_symbols.c	1327	1350	_Py_uop_frame_new_from_symbol	_Py_uop_frame_new_from_symbol( JitOptContext *ctx, JitOptRef callable, JitOptRef *args, int arg_len)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-frame-new-from-symbol-L1327	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	1354	1423	_Py_uop_frame_new	_Py_uop_frame_new( JitOptContext *ctx, PyCodeObject *co, JitOptRef *args, int arg_len)	todo		changed-in-3.15:
 Python/optimizer_symbols.c	1426	1453	_Py_uop_sym_set_stack_depth	_Py_uop_sym_set_stack_depth(JitOptContext *ctx, int stack_depth, JitOptRef *current_sp) {	todo		changed-in-3.15: new function
 Python/optimizer_symbols.c	1457	1470	_Py_uop_abstractcontext_fini	_Py_uop_abstractcontext_fini(JitOptContext *ctx)	todo		

@@ -2,22 +2,22 @@ file	line	endline	name	signature	status	entry	note
 Modules/sha2module.c	71	76	sha2_get_state	sha2_get_state(PyObject *module)	modelled	c-wp-Modules-sha2module-c-sha2-get-state-L71	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/sha2module.c	92	101	SHA256copy	SHA256copy(SHA256object *src, SHA256object *dest)	todo		
 Modules/sha2module.c	104	113	SHA512copy	SHA512copy(SHA512object *src, SHA512object *dest)	todo		
-Modules/sha2module.c	116	126	newSHA224object	newSHA224object(sha2_state *state)	todo		
-Modules/sha2module.c	129	139	newSHA256object	newSHA256object(sha2_state *state)	todo		
-Modules/sha2module.c	142	153	newSHA384object	newSHA384object(sha2_state *state)	todo		changed-in-3.15:
-Modules/sha2module.c	156	167	newSHA512object	newSHA512object(sha2_state *state)	todo		changed-in-3.15:
+Modules/sha2module.c	116	126	newSHA224object	newSHA224object(sha2_state *state)	modelled	c-wp-Modules-sha2module-c-newSHA224object-L116	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/sha2module.c	129	139	newSHA256object	newSHA256object(sha2_state *state)	modelled	c-wp-Modules-sha2module-c-newSHA256object-L129	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/sha2module.c	142	153	newSHA384object	newSHA384object(sha2_state *state)	modelled	c-wp-Modules-sha2module-c-newSHA384object-L142	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/sha2module.c	156	167	newSHA512object	newSHA512object(sha2_state *state)	modelled	c-wp-Modules-sha2module-c-newSHA512object-L156	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/sha2module.c	171	182	SHA256_dealloc	SHA256_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (SHA256_dealloc)
 Modules/sha2module.c	185	196	SHA512_dealloc	SHA512_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (SHA512_dealloc)
-Modules/sha2module.c	202	218	update_256	update_256(Hacl_Hash_SHA2_state_t_256 *state, uint8_t *buf, Py_ssize_t len)	todo		
-Modules/sha2module.c	221	237	update_512	update_512(Hacl_Hash_SHA2_state_t_512 *state, uint8_t *buf, Py_ssize_t len)	todo		
-Modules/sha2module.c	251	276	SHA256Type_copy_impl	SHA256Type_copy_impl(SHA256object *self, PyTypeObject *cls) /*[clinic end generated code: output=fabd515577805cd3 input=3137146fcb88e212]*/	todo		changed-in-3.15:
-Modules/sha2module.c	287	313	SHA512Type_copy_impl	SHA512Type_copy_impl(SHA512object *self, PyTypeObject *cls) /*[clinic end generated code: output=66d2a8ef20de8302 input=f673a18f66527c90]*/	todo		changed-in-3.15:
-Modules/sha2module.c	322	333	SHA256Type_digest_impl	SHA256Type_digest_impl(SHA256object *self) /*[clinic end generated code: output=3a2e3997a98ee792 input=f1f4cfea5cbde35c]*/	todo		changed-in-3.15:
-Modules/sha2module.c	342	353	SHA512Type_digest_impl	SHA512Type_digest_impl(SHA512object *self) /*[clinic end generated code: output=dd8c6320070458e0 input=f6470dd359071f4b]*/	todo		changed-in-3.15:
-Modules/sha2module.c	362	371	SHA256Type_hexdigest_impl	SHA256Type_hexdigest_impl(SHA256object *self) /*[clinic end generated code: output=96cb68996a780ab3 input=0cc4c714693010d1]*/	todo		changed-in-3.15:
-Modules/sha2module.c	380	389	SHA512Type_hexdigest_impl	SHA512Type_hexdigest_impl(SHA512object *self) /*[clinic end generated code: output=cbd6f844aba1fe7c input=498b877b25cbe0a2]*/	todo		changed-in-3.15:
-Modules/sha2module.c	401	412	SHA256Type_update_impl	SHA256Type_update_impl(SHA256object *self, PyObject *obj) /*[clinic end generated code: output=dc58a580cf8905a5 input=b2d449d5b30f0f5a]*/	todo		changed-in-3.15:
-Modules/sha2module.c	424	435	SHA512Type_update_impl	SHA512Type_update_impl(SHA512object *self, PyObject *obj) /*[clinic end generated code: output=9af211766c0b7365 input=ded2b46656566283]*/	todo		changed-in-3.15:
+Modules/sha2module.c	202	218	update_256	update_256(Hacl_Hash_SHA2_state_t_256 *state, uint8_t *buf, Py_ssize_t len)	modelled	c-wp-Modules-sha2module-c-update-256-L202	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/sha2module.c	221	237	update_512	update_512(Hacl_Hash_SHA2_state_t_512 *state, uint8_t *buf, Py_ssize_t len)	modelled	c-wp-Modules-sha2module-c-update-512-L221	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/sha2module.c	251	276	SHA256Type_copy_impl	SHA256Type_copy_impl(SHA256object *self, PyTypeObject *cls) /*[clinic end generated code: output=fabd515577805cd3 input=3137146fcb88e212]*/	modelled	c-wp-Modules-sha2module-c-SHA256Type-copy-impl-L251	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/sha2module.c	287	313	SHA512Type_copy_impl	SHA512Type_copy_impl(SHA512object *self, PyTypeObject *cls) /*[clinic end generated code: output=66d2a8ef20de8302 input=f673a18f66527c90]*/	modelled	c-wp-Modules-sha2module-c-SHA512Type-copy-impl-L287	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/sha2module.c	322	333	SHA256Type_digest_impl	SHA256Type_digest_impl(SHA256object *self) /*[clinic end generated code: output=3a2e3997a98ee792 input=f1f4cfea5cbde35c]*/	modelled	c-wp-Modules-sha2module-c-SHA256Type-digest-impl-L322	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/sha2module.c	342	353	SHA512Type_digest_impl	SHA512Type_digest_impl(SHA512object *self) /*[clinic end generated code: output=dd8c6320070458e0 input=f6470dd359071f4b]*/	modelled	c-wp-Modules-sha2module-c-SHA512Type-digest-impl-L342	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/sha2module.c	362	371	SHA256Type_hexdigest_impl	SHA256Type_hexdigest_impl(SHA256object *self) /*[clinic end generated code: output=96cb68996a780ab3 input=0cc4c714693010d1]*/	modelled	c-wp-Modules-sha2module-c-SHA256Type-hexdigest-impl-L362	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/sha2module.c	380	389	SHA512Type_hexdigest_impl	SHA512Type_hexdigest_impl(SHA512object *self) /*[clinic end generated code: output=cbd6f844aba1fe7c input=498b877b25cbe0a2]*/	modelled	c-wp-Modules-sha2module-c-SHA512Type-hexdigest-impl-L380	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/sha2module.c	401	412	SHA256Type_update_impl	SHA256Type_update_impl(SHA256object *self, PyObject *obj) /*[clinic end generated code: output=dc58a580cf8905a5 input=b2d449d5b30f0f5a]*/	modelled	c-wp-Modules-sha2module-c-SHA256Type-update-impl-L401	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/sha2module.c	424	435	SHA512Type_update_impl	SHA512Type_update_impl(SHA512object *self, PyObject *obj) /*[clinic end generated code: output=9af211766c0b7365 input=ded2b46656566283]*/	modelled	c-wp-Modules-sha2module-c-SHA512Type-update-impl-L424	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/sha2module.c	454	457	SHA256_get_block_size	SHA256_get_block_size(PyObject *Py_UNUSED(self), void *Py_UNUSED(closure))	modelled	c-wp-Modules-sha2module-c-SHA256-get-block-size-L454	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/sha2module.c	460	463	SHA512_get_block_size	SHA512_get_block_size(PyObject *Py_UNUSED(self), void *Py_UNUSED(closure))	modelled	c-wp-Modules-sha2module-c-SHA512-get-block-size-L460	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/sha2module.c	466	470	SHA256_get_digest_size	SHA256_get_digest_size(PyObject *op, void *Py_UNUSED(closure))	modelled	c-wp-Modules-sha2module-c-SHA256-get-digest-size-L466	c-wp (CPython 3.15.2 source-AST mirror)

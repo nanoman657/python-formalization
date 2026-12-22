@@ -7,7 +7,7 @@ Objects/longobject.c	126	142	long_normalize	long_normalize(PyLongObject *v)	mode
 Objects/longobject.c	159	197	long_alloc	long_alloc(Py_ssize_t size)	todo		changed-in-3.15:
 Objects/longobject.c	200	203	_PyLong_New	_PyLong_New(Py_ssize_t size)	modelled	c-wp-Objects-longobject-c-PyLong-New-L200	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/longobject.c	206	219	_PyLong_FromDigits	_PyLong_FromDigits(int negative, Py_ssize_t digit_count, digit *digits)	modelled	longobj-from-digits	
-Objects/longobject.c	222	248	_PyLong_Copy	_PyLong_Copy(PyLongObject *src)	todo		
+Objects/longobject.c	222	248	_PyLong_Copy	_PyLong_Copy(PyLongObject *src)	modelled	c-wp-Objects-longobject-c-PyLong-Copy-L222	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/longobject.c	251	270	_PyLong_FromMedium	_PyLong_FromMedium(sdigit x)	modelled	longobj-from-stwodigits	
 Objects/longobject.c	273	309	_PyLong_FromLarge	_PyLong_FromLarge(stwodigits ival)	modelled	longobj-from-stwodigits	
 Objects/longobject.c	313	323	_PyLong_FromSTwoDigits	_PyLong_FromSTwoDigits(stwodigits x)	modelled	longobj-from-stwodigits	
@@ -44,7 +44,7 @@ Objects/longobject.c	1282	1463	PyLong_AsNativeBytes	PyLong_AsNativeBytes(PyObjec
 Objects/longobject.c	1467	1485	PyLong_FromNativeBytes	PyLong_FromNativeBytes(const void* buffer, size_t n, int flags)	modelled	c-wp-Objects-longobject-c-PyLong-FromNativeBytes-L1467	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/longobject.c	1489	1502	PyLong_FromUnsignedNativeBytes	PyLong_FromUnsignedNativeBytes(const void* buffer, size_t n, int flags)	modelled	c-wp-Objects-longobject-c-PyLong-FromUnsignedNativeBytes-L1489	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/longobject.c	1508	1520	PyLong_FromVoidPtr	PyLong_FromVoidPtr(void *p)	modelled	longobj-from-c	
-Objects/longobject.c	1525	1555	PyLong_AsVoidPtr	PyLong_AsVoidPtr(PyObject *vv)	todo		
+Objects/longobject.c	1525	1555	PyLong_AsVoidPtr	PyLong_AsVoidPtr(PyObject *vv)	modelled	c-wp-Objects-longobject-c-PyLong-AsVoidPtr-L1525	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/longobject.c	1566	1569	PyLong_FromLongLong	PyLong_FromLongLong(long long ival)	modelled	longobj-from-c	
 Objects/longobject.c	1574	1577	PyLong_FromSsize_t	PyLong_FromSsize_t(Py_ssize_t ival)	modelled	longobj-from-c	
 Objects/longobject.c	1583	1622	PyLong_AsLongLong	PyLong_AsLongLong(PyObject *vv)	modelled	longobj-index-conversions	
@@ -78,7 +78,7 @@ Objects/longobject.c	3217	3276	long_divrem	long_divrem(PyLongObject *a, PyLongOb
 Objects/longobject.c	3281	3318	long_rem	long_rem(PyLongObject *a, PyLongObject *b, PyLongObject **prem)	modelled	longobj-divrem	
 Objects/longobject.c	3324	3453	x_divrem	x_divrem(PyLongObject *v1, PyLongObject *w1, PyLongObject **prem)	todo		changed-in-3.15:
 Objects/longobject.c	3468	3561	_PyLong_Frexp	_PyLong_Frexp(PyLongObject *a, int64_t *e)	todo		
-Objects/longobject.c	3567	3596	PyLong_AsDouble	PyLong_AsDouble(PyObject *v)	todo		
+Objects/longobject.c	3567	3596	PyLong_AsDouble	PyLong_AsDouble(PyObject *v)	modelled	c-wp-Objects-longobject-c-PyLong-AsDouble-L3567	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/longobject.c	3605	3623	long_compare	long_compare(PyLongObject *a, PyLongObject *b)	modelled	longobj-compare,longobj-richcompare	
 Objects/longobject.c	3626	3635	long_richcompare	long_richcompare(PyObject *self, PyObject *other, int op)	modelled	longobj-richcompare	
 Objects/longobject.c	3638	3651	_PyLong_ExactDealloc	_PyLong_ExactDealloc(PyObject *self)	excluded		no-behaviour: returns memory to the freelist or allocator; immortal small ints are only re-marked
@@ -139,7 +139,7 @@ Objects/longobject.c	6079	6082	long_get1	long_get1(PyObject *Py_UNUSED(self), vo
 Objects/longobject.c	6094	6110	int___format___impl	int___format___impl(PyObject *self, PyObject *format_spec) /*[clinic end generated code: output=b4929dee9ae18689 input=d5e1254a47e8d1dc]*/	modelled	c-wp-Objects-longobject-c-int-format-impl-L6094	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/longobject.c	6118	6193	_PyLong_DivmodNear	_PyLong_DivmodNear(PyObject *a, PyObject *b)	modelled	longobj-divmod-near	
 Objects/longobject.c	6207	6265	int___round___impl	int___round___impl(PyObject *self, PyObject *o_ndigits) /*[clinic end generated code: output=954fda6b18875998 input=30c2aec788263144]*/	modelled	longobj-int-round,mathint-round-half-even	
-Objects/longobject.c	6274	6281	int___sizeof___impl	int___sizeof___impl(PyObject *self) /*[clinic end generated code: output=3303f008eaa6a0a5 input=9b51620c76fc4507]*/	todo		
+Objects/longobject.c	6274	6281	int___sizeof___impl	int___sizeof___impl(PyObject *self) /*[clinic end generated code: output=3303f008eaa6a0a5 input=9b51620c76fc4507]*/	modelled	c-wp-Objects-longobject-c-int-sizeof-impl-L6274	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/longobject.c	6295	6302	int_bit_length_impl	int_bit_length_impl(PyObject *self) /*[clinic end generated code: output=fc1977c9353d6a59 input=e4eb7a587e849a32]*/	modelled	longobj-num-bits	
 Objects/longobject.c	6305	6311	popcount_digit	popcount_digit(digit d)	modelled	longobj-bit-count	
 Objects/longobject.c	6328	6343	int_bit_count_impl	int_bit_count_impl(PyObject *self) /*[clinic end generated code: output=2e571970daf1e5c3 input=f2510a306761db15]*/	modelled	longobj-bit-count	
@@ -149,8 +149,8 @@ Objects/longobject.c	6452	6504	int_from_bytes_impl	int_from_bytes_impl(PyTypeObj
 Objects/longobject.c	6507	6510	long_long_meth	long_long_meth(PyObject *self, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Objects-longobject-c-long-long-meth-L6507	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/longobject.c	6513	6516	long_long_getter	long_long_getter(PyObject *self, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-longobject-c-long-long-getter-L6513	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/longobject.c	6526	6530	int_is_integer_impl	int_is_integer_impl(PyObject *self) /*[clinic end generated code: output=90f8e794ce5430ef input=aacf01a2c81c0244]*/	modelled	c-wp-Objects-longobject-c-int-is-integer-impl-L6526	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/longobject.c	6533	6553	long_vectorcall	long_vectorcall(PyObject *type, PyObject * const*args, size_t nargsf, PyObject *kwnames)	todo		
-Objects/longobject.c	6721	6748	PyLong_GetInfo	PyLong_GetInfo(void)	todo		
+Objects/longobject.c	6533	6553	long_vectorcall	long_vectorcall(PyObject *type, PyObject * const*args, size_t nargsf, PyObject *kwnames)	modelled	c-wp-Objects-longobject-c-long-vectorcall-L6533	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/longobject.c	6721	6748	PyLong_GetInfo	PyLong_GetInfo(void)	modelled	c-wp-Objects-longobject-c-PyLong-GetInfo-L6721	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/longobject.c	6754	6764	_PyLong_InitTypes	_PyLong_InitTypes(PyInterpreterState *interp)	excluded		internal-bootstrap: registers the sys.int_info struct sequence at interpreter start
 Objects/longobject.c	6768	6771	_PyLong_FiniTypes	_PyLong_FiniTypes(PyInterpreterState *interp)	excluded		internal-bootstrap: unregisters the sys.int_info struct sequence at interpreter shutdown
 Objects/longobject.c	6776	6778	PyUnstable_Long_IsCompact	PyUnstable_Long_IsCompact(const PyLongObject* op) {	modelled	c-wp-Objects-longobject-c-PyUnstable-Long-IsCompact-L6776	c-wp (CPython 3.15.2 source-AST mirror)
@@ -159,12 +159,12 @@ Objects/longobject.c	6788	6791	PyLong_FromInt32	PyObject* PyLong_FromInt32(int32
 Objects/longobject.c	6793	6796	PyLong_FromUInt32	PyObject* PyLong_FromUInt32(uint32_t value)	modelled	longobj-from-c	
 Objects/longobject.c	6798	6801	PyLong_FromInt64	PyObject* PyLong_FromInt64(int64_t value)	modelled	longobj-from-c	
 Objects/longobject.c	6803	6806	PyLong_FromUInt64	PyObject* PyLong_FromUInt64(uint64_t value)	modelled	longobj-from-c	
-Objects/longobject.c	6826	6829	PyLong_AsInt32	int PyLong_AsInt32(PyObject *obj, int32_t *result)	todo		changed-in-3.15:
-Objects/longobject.c	6831	6834	PyLong_AsInt64	int PyLong_AsInt64(PyObject *obj, int64_t *result)	todo		changed-in-3.15:
-Objects/longobject.c	6856	6859	PyLong_AsUInt32	int PyLong_AsUInt32(PyObject *obj, uint32_t *result)	todo		changed-in-3.15:
-Objects/longobject.c	6861	6864	PyLong_AsUInt64	int PyLong_AsUInt64(PyObject *obj, uint64_t *result)	todo		changed-in-3.15:
+Objects/longobject.c	6826	6829	PyLong_AsInt32	int PyLong_AsInt32(PyObject *obj, int32_t *result)	modelled	c-wp-Objects-longobject-c-PyLong-AsInt32-L6826	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/longobject.c	6831	6834	PyLong_AsInt64	int PyLong_AsInt64(PyObject *obj, int64_t *result)	modelled	c-wp-Objects-longobject-c-PyLong-AsInt64-L6831	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/longobject.c	6856	6859	PyLong_AsUInt32	int PyLong_AsUInt32(PyObject *obj, uint32_t *result)	modelled	c-wp-Objects-longobject-c-PyLong-AsUInt32-L6856	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/longobject.c	6861	6864	PyLong_AsUInt64	int PyLong_AsUInt64(PyObject *obj, uint64_t *result)	modelled	c-wp-Objects-longobject-c-PyLong-AsUInt64-L6861	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/longobject.c	6876	6879	PyLong_GetNativeLayout	PyLong_GetNativeLayout(void)	modelled	c-wp-Objects-longobject-c-PyLong-GetNativeLayout-L6876	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/longobject.c	6883	6922	PyLong_Export	PyLong_Export(PyObject *obj, PyLongExport *export_long)	todo		
+Objects/longobject.c	6883	6922	PyLong_Export	PyLong_Export(PyObject *obj, PyLongExport *export_long)	modelled	c-wp-Objects-longobject-c-PyLong-Export-L6883	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/longobject.c	6926	6933	PyLong_FreeExport	PyLong_FreeExport(PyLongExport *export_long)	excluded		no-behaviour: drops the reference held by the export; no value is produced
 Objects/longobject.c	6939	6961	PyLongWriter_Create	PyLongWriter_Create(int negative, Py_ssize_t ndigits, void **digits)	modelled	longobj-export-writer,longobj-writer	
 Objects/longobject.c	6965	6974	PyLongWriter_Discard	PyLongWriter_Discard(PyLongWriter *writer)	excluded		no-behaviour: frees an unfinished writer; no value is produced

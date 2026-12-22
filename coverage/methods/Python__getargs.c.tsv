@@ -11,47 +11,47 @@ Python/getargs.c	187	197	_PyArg_VaParse_SizeT	_PyArg_VaParse_SizeT(PyObject *arg
 Python/getargs.c	203	209	cleanup_ptr	cleanup_ptr(PyObject *self, void *ptr)	modelled	c-wp-Python-getargs-c-cleanup-ptr-L203	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	212	219	cleanup_buffer	cleanup_buffer(PyObject *self, void *ptr)	modelled	c-wp-Python-getargs-c-cleanup-buffer-L212	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	222	233	addcleanup	addcleanup(void *ptr, freelist_t *freelist, destr_t destructor)	todo		
-Python/getargs.c	236	252	cleanreturn	cleanreturn(int retval, freelist_t *freelist)	todo		
+Python/getargs.c	236	252	cleanreturn	cleanreturn(int retval, freelist_t *freelist)	modelled	c-wp-Python-getargs-c-cleanreturn-L236	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	256	410	vgetargs1_impl	vgetargs1_impl(PyObject *compat_args, PyObject *const *stack, Py_ssize_t nargs, const char *format, va_list *p_va, int flags)	todo		
 Python/getargs.c	413	436	vgetargs1	vgetargs1(PyObject *args, const char *format, va_list *p_va, int flags)	modelled	c-wp-Python-getargs-c-vgetargs1-L413	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	440	479	seterror	seterror(Py_ssize_t iarg, const char *msg, int *levels, const char *fname, const char *message)	todo		
 Python/getargs.c	501	626	converttuple	converttuple(PyObject *arg, const char **p_format, va_list *p_va, int flags, int *levels, char *msgbuf, size_t bufsize, freelist_t *freelist)	todo		
-Python/getargs.c	632	654	convertitem	convertitem(PyObject *arg, const char **p_format, va_list *p_va, int flags, int *levels, char *msgbuf, size_t bufsize, freelist_t *freelist)	todo		
+Python/getargs.c	632	654	convertitem	convertitem(PyObject *arg, const char **p_format, va_list *p_va, int flags, int *levels, char *msgbuf, size_t bufsize, freelist_t *freelist)	modelled	c-wp-Python-getargs-c-convertitem-L632	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	663	670	_PyArg_BadArgument	_PyArg_BadArgument(const char *fname, const char *displayname, const char *expected, PyObject *arg)	modelled	c-wp-Python-getargs-c-PyArg-BadArgument-L663	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	673	687	converterr	converterr(const char *expected, PyObject *arg, char *msgbuf, size_t bufsize)	modelled	c-wp-Python-getargs-c-converterr-L673	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	690	698	convertcharerr	convertcharerr(const char *expected, const char *what, Py_ssize_t size, char *msgbuf, size_t bufsize)	modelled	c-wp-Python-getargs-c-convertcharerr-L690	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	712	1381	convertsimple	convertsimple(PyObject *arg, const char **p_format, va_list *p_va, int flags, char *msgbuf, size_t bufsize, freelist_t *freelist)	todo		changed-in-3.15:
 Python/getargs.c	1384	1403	convertbuffer	convertbuffer(PyObject *arg, const void **p, const char **errmsg)	modelled	c-wp-Python-getargs-c-convertbuffer-L1384	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	1406	1415	getbuffer	getbuffer(PyObject *arg, Py_buffer *view, const char **errmsg)	modelled	c-wp-Python-getargs-c-getbuffer-L1406	c-wp (CPython 3.15.2 source-AST mirror)
-Python/getargs.c	1422	1443	PyArg_ParseTupleAndKeywords	PyArg_ParseTupleAndKeywords(PyObject *args, PyObject *keywords, const char *format, const char * const *kwlist, ...)	todo		
-Python/getargs.c	1446	1468	_PyArg_ParseTupleAndKeywords_SizeT	_PyArg_ParseTupleAndKeywords_SizeT(PyObject *args, PyObject *keywords, const char *format, const char * const *kwlist, ...)	todo		
-Python/getargs.c	1472	1494	PyArg_VaParseTupleAndKeywords	PyArg_VaParseTupleAndKeywords(PyObject *args, PyObject *keywords, const char *format, const char * const *kwlist, va_list va)	todo		
-Python/getargs.c	1497	1520	_PyArg_VaParseTupleAndKeywords_SizeT	_PyArg_VaParseTupleAndKeywords_SizeT(PyObject *args, PyObject *keywords, const char *format, const char * const *kwlist, va_list va)	todo		
+Python/getargs.c	1422	1443	PyArg_ParseTupleAndKeywords	PyArg_ParseTupleAndKeywords(PyObject *args, PyObject *keywords, const char *format, const char * const *kwlist, ...)	modelled	c-wp-Python-getargs-c-PyArg-ParseTupleAndKeywords-L1422	c-wp (CPython 3.15.2 source-AST mirror)
+Python/getargs.c	1446	1468	_PyArg_ParseTupleAndKeywords_SizeT	_PyArg_ParseTupleAndKeywords_SizeT(PyObject *args, PyObject *keywords, const char *format, const char * const *kwlist, ...)	modelled	c-wp-Python-getargs-c-PyArg-ParseTupleAndKeywords-SizeT-L1446	c-wp (CPython 3.15.2 source-AST mirror)
+Python/getargs.c	1472	1494	PyArg_VaParseTupleAndKeywords	PyArg_VaParseTupleAndKeywords(PyObject *args, PyObject *keywords, const char *format, const char * const *kwlist, va_list va)	modelled	c-wp-Python-getargs-c-PyArg-VaParseTupleAndKeywords-L1472	c-wp (CPython 3.15.2 source-AST mirror)
+Python/getargs.c	1497	1520	_PyArg_VaParseTupleAndKeywords_SizeT	_PyArg_VaParseTupleAndKeywords_SizeT(PyObject *args, PyObject *keywords, const char *format, const char * const *kwlist, va_list va)	modelled	c-wp-Python-getargs-c-PyArg-VaParseTupleAndKeywords-SizeT-L1497	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	1522	1533	_PyArg_ParseTupleAndKeywordsFast	PyAPI_FUNC(int) _PyArg_ParseTupleAndKeywordsFast(PyObject *args, PyObject *keywords, struct _PyArg_Parser *parser, ...)	modelled	c-wp-Python-getargs-c-PyArg-ParseTupleAndKeywordsFast-L1522	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	1536	1546	_PyArg_ParseTupleAndKeywordsFast_SizeT	_PyArg_ParseTupleAndKeywordsFast_SizeT(PyObject *args, PyObject *keywords, struct _PyArg_Parser *parser, ...)	modelled	c-wp-Python-getargs-c-PyArg-ParseTupleAndKeywordsFast-SizeT-L1536	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	1549	1559	_PyArg_ParseStackAndKeywords	_PyArg_ParseStackAndKeywords(PyObject *const *args, Py_ssize_t nargs, PyObject *kwnames, struct _PyArg_Parser *parser, ...)	modelled	c-wp-Python-getargs-c-PyArg-ParseStackAndKeywords-L1549	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	1562	1572	_PyArg_ParseStackAndKeywords_SizeT	_PyArg_ParseStackAndKeywords_SizeT(PyObject *const *args, Py_ssize_t nargs, PyObject *kwnames, struct _PyArg_Parser *parser, ...)	modelled	c-wp-Python-getargs-c-PyArg-ParseStackAndKeywords-SizeT-L1562	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	1576	1636	error_unexpected_keyword_arg	error_unexpected_keyword_arg(PyObject *kwargs, PyObject *kwnames, PyObject *kwtuple, const char *fname)	todo		
 Python/getargs.c	1639	1651	PyArg_ValidateKeywordArguments	PyArg_ValidateKeywordArguments(PyObject *kwargs)	modelled	c-wp-Python-getargs-c-PyArg-ValidateKeywordArguments-L1639	c-wp (CPython 3.15.2 source-AST mirror)
-Python/getargs.c	1657	1668	find_keyword_str	find_keyword_str(PyObject *kwnames, PyObject *const *kwstack, const char *key)	todo		changed-in-3.15: new function
+Python/getargs.c	1657	1668	find_keyword_str	find_keyword_str(PyObject *kwnames, PyObject *const *kwstack, const char *key)	modelled	c-wp-Python-getargs-c-find-keyword-str-L1657	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	1673	2012	vgetargskeywords_impl	vgetargskeywords_impl(PyObject *const *args, Py_ssize_t nargs, PyObject *kwargs, PyObject *kwnames, const char *format, const char * const *kwlist, va_list *p_va, int flags)	todo		changed-in-3.15: new function
 Python/getargs.c	2015	2023	vgetargskeywords	vgetargskeywords(PyObject *argstuple, PyObject *kwargs, const char *format, const char * const *kwlist, va_list *p_va, int flags)	modelled	c-wp-Python-getargs-c-vgetargskeywords-L2015	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	2026	2044	scan_keywords	scan_keywords(const char * const *keywords, int *ptotal, int *pposonly)	todo		
 Python/getargs.c	2047	2125	parse_format	parse_format(const char *format, int total, int npos, const char **pfname, const char **pcustommsg, int *pmin, int *pmax)	todo		
-Python/getargs.c	2128	2147	new_kwtuple	new_kwtuple(const char * const *keywords, int total, int pos)	todo		
+Python/getargs.c	2128	2147	new_kwtuple	new_kwtuple(const char * const *keywords, int total, int pos)	modelled	c-wp-Python-getargs-c-new-kwtuple-L2128	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	2150	2224	_parser_init	_parser_init(void *arg)	todo		
 Python/getargs.c	2227	2230	parser_init	parser_init(struct _PyArg_Parser *parser)	modelled	c-wp-Python-getargs-c-parser-init-L2227	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	2233	2251	parser_clear	parser_clear(struct _PyArg_Parser *parser)	excluded		no-behaviour: GC/dealloc/free plumbing (parser_clear)
-Python/getargs.c	2254	2277	find_keyword	find_keyword(PyObject *kwnames, PyObject *const *kwstack, PyObject *key)	todo		
+Python/getargs.c	2254	2277	find_keyword	find_keyword(PyObject *kwnames, PyObject *const *kwstack, PyObject *key)	modelled	c-wp-Python-getargs-c-find-keyword-L2254	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	2280	2492	vgetargskeywordsfast_impl	vgetargskeywordsfast_impl(PyObject *const *args, Py_ssize_t nargs, PyObject *kwargs, PyObject *kwnames, struct _PyArg_Parser *parser, va_list *p_va, int flags)	todo		
-Python/getargs.c	2495	2513	vgetargskeywordsfast	vgetargskeywordsfast(PyObject *args, PyObject *keywords, struct _PyArg_Parser *parser, va_list *p_va, int flags)	todo		
+Python/getargs.c	2495	2513	vgetargskeywordsfast	vgetargskeywordsfast(PyObject *args, PyObject *keywords, struct _PyArg_Parser *parser, va_list *p_va, int flags)	modelled	c-wp-Python-getargs-c-vgetargskeywordsfast-L2495	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	2519	2695	_PyArg_UnpackKeywords	_PyArg_UnpackKeywords(PyObject *const *args, Py_ssize_t nargs, PyObject *kwargs, PyObject *kwnames, struct _PyArg_Parser *parser, int minpos, int maxpos, int minkw, int varpos, PyObject **buf)	todo		
 Python/getargs.c	2698	2830	skipitem	skipitem(const char **p_format, va_list *p_va, int flags)	todo		
-Python/getargs.c	2836	2877	_PyArg_CheckPositional	_PyArg_CheckPositional(const char *name, Py_ssize_t nargs, Py_ssize_t min, Py_ssize_t max)	todo		
-Python/getargs.c	2880	2895	unpack_stack	unpack_stack(PyObject *const *args, Py_ssize_t nargs, const char *name, Py_ssize_t min, Py_ssize_t max, va_list vargs)	todo		
+Python/getargs.c	2836	2877	_PyArg_CheckPositional	_PyArg_CheckPositional(const char *name, Py_ssize_t nargs, Py_ssize_t min, Py_ssize_t max)	modelled	c-wp-Python-getargs-c-PyArg-CheckPositional-L2836	c-wp (CPython 3.15.2 source-AST mirror)
+Python/getargs.c	2880	2895	unpack_stack	unpack_stack(PyObject *const *args, Py_ssize_t nargs, const char *name, Py_ssize_t min, Py_ssize_t max, va_list vargs)	modelled	c-wp-Python-getargs-c-unpack-stack-L2880	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	2898	2917	PyArg_UnpackTuple	PyArg_UnpackTuple(PyObject *args, const char *name, Py_ssize_t min, Py_ssize_t max, ...)	modelled	c-wp-Python-getargs-c-PyArg-UnpackTuple-L2898	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	2920	2930	_PyArg_UnpackStack	_PyArg_UnpackStack(PyObject *const *args, Py_ssize_t nargs, const char *name, Py_ssize_t min, Py_ssize_t max, ...)	modelled	c-wp-Python-getargs-c-PyArg-UnpackStack-L2920	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	2943	2959	_PyArg_NoKeywords	_PyArg_NoKeywords(const char *funcname, PyObject *kwargs)	modelled	c-wp-Python-getargs-c-PyArg-NoKeywords-L2943	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	2962	2976	_PyArg_NoPositional	_PyArg_NoPositional(const char *funcname, PyObject *args)	modelled	c-wp-Python-getargs-c-PyArg-NoPositional-L2962	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	2979	2993	_PyArg_NoKwnames	_PyArg_NoKwnames(const char *funcname, PyObject *kwnames)	modelled	c-wp-Python-getargs-c-PyArg-NoKwnames-L2979	c-wp (CPython 3.15.2 source-AST mirror)
-Python/getargs.c	2996	3006	_PyArg_Fini	_PyArg_Fini(void)	todo		
+Python/getargs.c	2996	3006	_PyArg_Fini	_PyArg_Fini(void)	modelled	c-wp-Python-getargs-c-PyArg-Fini-L2996	c-wp (CPython 3.15.2 source-AST mirror)

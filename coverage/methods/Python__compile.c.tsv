@@ -7,7 +7,7 @@ Python/compile.c	211	234	_PyCompile_MaybeAddStaticAttributeToClass	_PyCompile_Ma
 Python/compile.c	237	337	_PyCompile_SetQualname	_PyCompile_SetQualname(compiler *c)	todo		changed-in-3.15: new function
 Python/compile.c	343	452	const_cache_insert	const_cache_insert(PyObject *const_cache, PyObject *o, bool recursive)	todo		
 Python/compile.c	455	458	merge_consts_recursive	merge_consts_recursive(PyObject *const_cache, PyObject *o)	modelled	c-wp-Python-compile-c-merge-consts-recursive-L455	c-wp (CPython 3.15.2 source-AST mirror)
-Python/compile.c	461	484	_PyCompile_DictAddObj	_PyCompile_DictAddObj(PyObject *dict, PyObject *o)	todo		
+Python/compile.c	461	484	_PyCompile_DictAddObj	_PyCompile_DictAddObj(PyObject *dict, PyObject *o)	modelled	c-wp-Python-compile-c-PyCompile-DictAddObj-L461	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	487	497	_PyCompile_AddConst	_PyCompile_AddConst(compiler *c, PyObject *o)	modelled	c-wp-Python-compile-c-PyCompile-AddConst-L487	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	500	523	list2dict	list2dict(PyObject *list)	todo		
 Python/compile.c	534	597	dictbytype	dictbytype(PyObject *src, int scope_type, int flag, Py_ssize_t offset)	todo		
@@ -16,12 +16,12 @@ Python/compile.c	735	770	_PyCompile_ExitScope	_PyCompile_ExitScope(compiler *c)	
 Python/compile.c	777	795	_PyCompile_PushFBlock	_PyCompile_PushFBlock(compiler *c, location loc, fblocktype t, jump_target_label block_label, jump_target_label exit, void *datum)	todo		
 Python/compile.c	798	808	_PyCompile_PopFBlock	_PyCompile_PopFBlock(compiler *c, fblocktype t, jump_target_label block_label)	todo		
 Python/compile.c	811	817	_PyCompile_TopFBlock	_PyCompile_TopFBlock(compiler *c)	modelled	c-wp-Python-compile-c-PyCompile-TopFBlock-L811	c-wp (CPython 3.15.2 source-AST mirror)
-Python/compile.c	820	837	_PyCompile_InExceptionHandler	_PyCompile_InExceptionHandler(compiler *c)	todo		changed-in-3.15: new function
+Python/compile.c	820	837	_PyCompile_InExceptionHandler	_PyCompile_InExceptionHandler(compiler *c)	modelled	c-wp-Python-compile-c-PyCompile-InExceptionHandler-L820	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	840	846	_PyCompile_DeferredAnnotations	_PyCompile_DeferredAnnotations(compiler *c, PyObject **deferred_annotations, PyObject **conditional_annotation_indices)	modelled	c-wp-Python-compile-c-PyCompile-DeferredAnnotations-L840	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	849	861	start_location	start_location(asdl_stmt_seq *stmts)	modelled	c-wp-Python-compile-c-start-location-L849	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	864	891	compiler_codegen	compiler_codegen(compiler *c, mod_ty mod)	todo		
 Python/compile.c	894	908	compiler_mod	compiler_mod(compiler *c, mod_ty mod)	modelled	c-wp-Python-compile-c-compiler-mod-L894	c-wp (CPython 3.15.2 source-AST mirror)
-Python/compile.c	911	934	_PyCompile_GetRefType	_PyCompile_GetRefType(compiler *c, PyObject *name)	todo		
+Python/compile.c	911	934	_PyCompile_GetRefType	_PyCompile_GetRefType(compiler *c, PyObject *name)	modelled	c-wp-Python-compile-c-PyCompile-GetRefType-L911	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	937	944	dict_lookup_arg	dict_lookup_arg(PyObject *dict, PyObject *name)	modelled	c-wp-Python-compile-c-dict-lookup-arg-L937	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	947	951	_PyCompile_LookupCellvar	_PyCompile_LookupCellvar(compiler *c, PyObject *name)	modelled	c-wp-Python-compile-c-PyCompile-LookupCellvar-L947	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	954	990	_PyCompile_LookupArg	_PyCompile_LookupArg(compiler *c, PyCodeObject *co, PyObject *name)	todo		
@@ -32,8 +32,8 @@ Python/compile.c	1144	1175	_PyCompile_RevertInlinedComprehensionScopes	_PyCompil
 Python/compile.c	1178	1181	_PyCompile_EnterConditionalBlock	_PyCompile_EnterConditionalBlock(struct _PyCompiler *c)	modelled	c-wp-Python-compile-c-PyCompile-EnterConditionalBlock-L1178	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	1184	1188	_PyCompile_LeaveConditionalBlock	_PyCompile_LeaveConditionalBlock(struct _PyCompiler *c)	modelled	c-wp-Python-compile-c-PyCompile-LeaveConditionalBlock-L1184	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	1191	1234	_PyCompile_AddDeferredAnnotation	_PyCompile_AddDeferredAnnotation(compiler *c, stmt_ty s, PyObject **conditional_annotation_index)	todo		
-Python/compile.c	1240	1253	_PyCompile_Error	_PyCompile_Error(compiler *c, location loc, const char *format, ...)	todo		
-Python/compile.c	1260	1277	_PyCompile_Warn	_PyCompile_Warn(compiler *c, location loc, const char *format, ...)	todo		changed-in-3.15:
+Python/compile.c	1240	1253	_PyCompile_Error	_PyCompile_Error(compiler *c, location loc, const char *format, ...)	modelled	c-wp-Python-compile-c-PyCompile-Error-L1240	c-wp (CPython 3.15.2 source-AST mirror)
+Python/compile.c	1260	1277	_PyCompile_Warn	_PyCompile_Warn(compiler *c, location loc, const char *format, ...)	modelled	c-wp-Python-compile-c-PyCompile-Warn-L1260	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	1280	1283	_PyCompile_Mangle	_PyCompile_Mangle(compiler *c, PyObject *name)	modelled	c-wp-Python-compile-c-PyCompile-Mangle-L1280	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	1286	1289	_PyCompile_MaybeMangle	_PyCompile_MaybeMangle(compiler *c, PyObject *name)	modelled	c-wp-Python-compile-c-PyCompile-MaybeMangle-L1286	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	1292	1295	_PyCompile_InstrSequence	_PyCompile_InstrSequence(compiler *c)	modelled	c-wp-Python-compile-c-PyCompile-InstrSequence-L1292	c-wp (CPython 3.15.2 source-AST mirror)
@@ -49,12 +49,12 @@ Python/compile.c	1366	1369	_PyCompile_IsInInlinedComp	_PyCompile_IsInInlinedComp
 Python/compile.c	1372	1376	_PyCompile_Qualname	_PyCompile_Qualname(compiler *c)	modelled	c-wp-Python-compile-c-PyCompile-Qualname-L1372	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	1379	1382	_PyCompile_Metadata	_PyCompile_Metadata(compiler *c)	modelled	c-wp-Python-compile-c-PyCompile-Metadata-L1379	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	1386	1401	_PyCompile_ConstCacheMergeOne	_PyCompile_ConstCacheMergeOne(PyObject *const_cache, PyObject **obj)	modelled	c-wp-Python-compile-c-PyCompile-ConstCacheMergeOne-L1386	c-wp (CPython 3.15.2 source-AST mirror)
-Python/compile.c	1404	1426	consts_dict_keys_inorder	consts_dict_keys_inorder(PyObject *dict)	todo		
+Python/compile.c	1404	1426	consts_dict_keys_inorder	consts_dict_keys_inorder(PyObject *dict)	modelled	c-wp-Python-compile-c-consts-dict-keys-inorder-L1404	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	1429	1459	compute_code_flags	compute_code_flags(compiler *c)	todo		
 Python/compile.c	1462	1505	optimize_and_assemble_code_unit	optimize_and_assemble_code_unit(struct compiler_unit *u, PyObject *const_cache, int code_flags, PyObject *filename)	todo		changed-in-3.15:
 Python/compile.c	1509	1525	_PyCompile_OptimizeAndAssemble	_PyCompile_OptimizeAndAssemble(compiler *c, int addNone)	modelled	c-wp-Python-compile-c-PyCompile-OptimizeAndAssemble-L1509	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	1528	1541	_PyAST_Compile	_PyAST_Compile(mod_ty mod, PyObject *filename, PyCompilerFlags *pflags, int optimize, PyArena *arena, PyObject *module)	modelled	c-wp-Python-compile-c-PyAST-Compile-L1528	c-wp (CPython 3.15.2 source-AST mirror)
-Python/compile.c	1544	1562	_PyCompile_AstPreprocess	_PyCompile_AstPreprocess(mod_ty mod, PyObject *filename, PyCompilerFlags *cf, int optimize, PyArena *arena, int no_const_folding, PyObject *module)	todo		changed-in-3.15:
+Python/compile.c	1544	1562	_PyCompile_AstPreprocess	_PyCompile_AstPreprocess(mod_ty mod, PyObject *filename, PyCompilerFlags *cf, int optimize, PyArena *arena, int no_const_folding, PyObject *module)	modelled	c-wp-Python-compile-c-PyCompile-AstPreprocess-L1544	c-wp (CPython 3.15.2 source-AST mirror)
 Python/compile.c	1569	1652	_PyCompile_CleanDoc	_PyCompile_CleanDoc(PyObject *doc)	todo		
 Python/compile.c	1661	1745	_PyCompile_CodeGen	_PyCompile_CodeGen(PyObject *ast, PyObject *filename, PyCompilerFlags *pflags, int optimize, int compile_mode)	todo		changed-in-3.15:
 Python/compile.c	1750	1798	_PyCompile_Assemble	_PyCompile_Assemble(_PyCompile_CodeUnitMetadata *umd, PyObject *filename, PyObject *seq)	todo		changed-in-3.15:

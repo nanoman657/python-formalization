@@ -5,21 +5,21 @@ Modules/zlibmodule.c	67	70	OutputBuffer_GetDataSize	OutputBuffer_GetDataSize(_Bl
 Modules/zlibmodule.c	73	76	OutputBuffer_Finish	OutputBuffer_Finish(_BlocksOutputBuffer *buffer, uint32_t avail_out)	modelled	c-wp-Modules-zlibmodule-c-OutputBuffer-Finish-L73	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	79	82	OutputBuffer_OnError	OutputBuffer_OnError(_BlocksOutputBuffer *buffer)	modelled	c-wp-Modules-zlibmodule-c-OutputBuffer-OnError-L79	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	109	125	OutputBuffer_WindowInitWithSize	OutputBuffer_WindowInitWithSize(_BlocksOutputBuffer *buffer, _Uint32Window *window, Py_ssize_t init_size, Bytef **next_out, uint32_t *avail_out)	modelled	c-wp-Modules-zlibmodule-c-OutputBuffer-WindowInitWithSize-L109	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/zlibmodule.c	132	164	OutputBuffer_WindowGrow	OutputBuffer_WindowGrow(_BlocksOutputBuffer *buffer, _Uint32Window *window, Bytef **next_out, uint32_t *avail_out)	todo		
+Modules/zlibmodule.c	132	164	OutputBuffer_WindowGrow	OutputBuffer_WindowGrow(_BlocksOutputBuffer *buffer, _Uint32Window *window, Bytef **next_out, uint32_t *avail_out)	modelled	c-wp-Modules-zlibmodule-c-OutputBuffer-WindowGrow-L132	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	171	176	OutputBuffer_WindowFinish	OutputBuffer_WindowFinish(_BlocksOutputBuffer *buffer, _Uint32Window *window, uint32_t avail_out)	modelled	c-wp-Modules-zlibmodule-c-OutputBuffer-WindowFinish-L171	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	179	182	OutputBuffer_WindowOnError	OutputBuffer_WindowOnError(_BlocksOutputBuffer *buffer, _Uint32Window *window)	modelled	c-wp-Modules-zlibmodule-c-OutputBuffer-WindowOnError-L179	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	207	212	get_zlib_state	get_zlib_state(PyObject *module)	modelled	c-wp-Modules-zlibmodule-c-get-zlib-state-L207	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	229	255	zlib_error	zlib_error(zlibstate *state, z_stream zst, int err, const char *msg)	modelled	c-wp-Modules-zlibmodule-c-zlib-error-L229	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/zlibmodule.c	265	288	newcompobject	newcompobject(PyTypeObject *type)	todo		changed-in-3.15:
+Modules/zlibmodule.c	265	288	newcompobject	newcompobject(PyTypeObject *type)	modelled	c-wp-Modules-zlibmodule-c-newcompobject-L265	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	291	298	PyZlib_Malloc	PyZlib_Malloc(voidpf ctx, uInt items, uInt size)	modelled	c-wp-Modules-zlibmodule-c-PyZlib-Malloc-L291	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	301	304	PyZlib_Free	PyZlib_Free(voidpf ctx, void *ptr)	modelled	c-wp-Modules-zlibmodule-c-PyZlib-Free-L301	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/zlibmodule.c	307	311	arrange_input_buffer	arrange_input_buffer(z_stream *zst, Py_ssize_t *remains)	todo		
+Modules/zlibmodule.c	307	311	arrange_input_buffer	arrange_input_buffer(z_stream *zst, Py_ssize_t *remains)	modelled	c-wp-Modules-zlibmodule-c-arrange-input-buffer-L307	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	328	409	zlib_compress_impl	zlib_compress_impl(PyObject *module, Py_buffer *data, int level, int wbits) /*[clinic end generated code: output=46bd152fadd66df2 input=c4d06ee5782a7e3f]*/	todo		changed-in-3.15:
 Modules/zlibmodule.c	426	530	zlib_decompress_impl	zlib_decompress_impl(PyObject *module, Py_buffer *data, int wbits, Py_ssize_t bufsize) /*[clinic end generated code: output=77c7e35111dc8c42 input=530077065b3a2233]*/	todo		changed-in-3.15:
 Modules/zlibmodule.c	561	616	zlib_compressobj_impl	zlib_compressobj_impl(PyObject *module, int level, int method, int wbits, int memLevel, int strategy, Py_buffer *zdict) /*[clinic end generated code: output=8b5bed9c8fc3814d input=1a6f61d8a8885c0d]*/	todo		
-Modules/zlibmodule.c	619	640	set_inflate_zdict	set_inflate_zdict(zlibstate *state, compobject *self)	todo		
+Modules/zlibmodule.c	619	640	set_inflate_zdict	set_inflate_zdict(zlibstate *state, compobject *self)	modelled	c-wp-Modules-zlibmodule-c-set-inflate-zdict-L619	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	655	702	zlib_decompressobj_impl	zlib_decompressobj_impl(PyObject *module, int wbits, PyObject *zdict) /*[clinic end generated code: output=3069b99994f36906 input=d3832b8511fc977b]*/	todo		
-Modules/zlibmodule.c	705	719	compobject_dealloc_impl	compobject_dealloc_impl(PyObject *op, int (*dealloc)(z_streamp))	todo		changed-in-3.15:
+Modules/zlibmodule.c	705	719	compobject_dealloc_impl	compobject_dealloc_impl(PyObject *op, int (*dealloc)(z_streamp))	modelled	c-wp-Modules-zlibmodule-c-compobject-dealloc-impl-L705	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	722	728	compobject_traverse	compobject_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (compobject_traverse)
 Modules/zlibmodule.c	731	734	Comp_dealloc	Comp_dealloc(PyObject *op)	modelled	c-wp-Modules-zlibmodule-c-Comp-dealloc-L731	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	737	740	Decomp_dealloc	Decomp_dealloc(PyObject *op)	modelled	c-wp-Modules-zlibmodule-c-Decomp-dealloc-L737	c-wp (CPython 3.15.2 source-AST mirror)
@@ -36,7 +36,7 @@ Modules/zlibmodule.c	1229	1234	zlib_Decompress___deepcopy___impl	zlib_Decompress
 Modules/zlibmodule.c	1250	1356	zlib_Decompress_flush_impl	zlib_Decompress_flush_impl(compobject *self, PyTypeObject *cls, Py_ssize_t length) /*[clinic end generated code: output=4532fc280bd0f8f2 input=42f1f4b75230e2cd]*/	todo		changed-in-3.15:
 Modules/zlibmodule.c	1384	1398	ZlibDecompressor_dealloc	ZlibDecompressor_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (ZlibDecompressor_dealloc)
 Modules/zlibmodule.c	1401	1407	ZlibDecompressor_traverse	ZlibDecompressor_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (ZlibDecompressor_traverse)
-Modules/zlibmodule.c	1410	1431	set_inflate_zdict_ZlibDecompressor	set_inflate_zdict_ZlibDecompressor(zlibstate *state, ZlibDecompressor *self)	todo		
+Modules/zlibmodule.c	1410	1431	set_inflate_zdict_ZlibDecompressor	set_inflate_zdict_ZlibDecompressor(zlibstate *state, ZlibDecompressor *self)	modelled	c-wp-Modules-zlibmodule-c-set-inflate-zdict-ZlibDecompressor-L1410	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	1434	1470	arrange_output_buffer_with_maximum	arrange_output_buffer_with_maximum(uint32_t *avail_out, uint8_t **next_out, PyObject **buffer, Py_ssize_t length, Py_ssize_t max_length)	todo		
 Modules/zlibmodule.c	1479	1573	decompress_buf	decompress_buf(ZlibDecompressor *self, Py_ssize_t max_length)	todo		changed-in-3.15:
 Modules/zlibmodule.c	1577	1687	decompress	decompress(ZlibDecompressor *self, uint8_t *data, size_t len, Py_ssize_t max_length)	todo		changed-in-3.15:
@@ -44,11 +44,11 @@ Modules/zlibmodule.c	1749	1796	zlib__ZlibDecompressor_impl	zlib__ZlibDecompresso
 Modules/zlibmodule.c	1826	1834	Decomp_unused_data_get	Decomp_unused_data_get(PyObject *op, void *Py_UNUSED(ignored))	modelled	c-wp-Modules-zlibmodule-c-Decomp-unused-data-get-L1826	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	1837	1845	Decomp_unconsumed_tail_get	Decomp_unconsumed_tail_get(PyObject *op, void *Py_UNUSED(ignored))	modelled	c-wp-Modules-zlibmodule-c-Decomp-unconsumed-tail-get-L1837	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	1869	1877	ZlibDecompressor_unused_data_get	ZlibDecompressor_unused_data_get(PyObject *op, void *Py_UNUSED(ignored))	modelled	c-wp-Modules-zlibmodule-c-ZlibDecompressor-unused-data-get-L1869	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/zlibmodule.c	1908	1931	zlib_adler32_impl	zlib_adler32_impl(PyObject *module, Py_buffer *data, unsigned int value) /*[clinic end generated code: output=422106f5ca8c92c0 input=6ff4557872160e88]*/	todo		
+Modules/zlibmodule.c	1908	1931	zlib_adler32_impl	zlib_adler32_impl(PyObject *module, Py_buffer *data, unsigned int value) /*[clinic end generated code: output=422106f5ca8c92c0 input=6ff4557872160e88]*/	modelled	c-wp-Modules-zlibmodule-c-zlib-adler32-impl-L1908	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	1954	1970	zlib_adler32_combine_impl	zlib_adler32_combine_impl(PyObject *module, unsigned int adler1, unsigned int adler2, PyObject *len2) /*[clinic end generated code: output=61842cefb16afb1b input=51bb045c95130c6f]*/	modelled	c-wp-Modules-zlibmodule-c-zlib-adler32-combine-impl-L1954	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/zlibmodule.c	1988	2019	zlib_crc32_impl	zlib_crc32_impl(PyObject *module, Py_buffer *data, unsigned int value) /*[clinic end generated code: output=b217562e4fe6d6a6 input=1229cb2fb5ea948a]*/	todo		
+Modules/zlibmodule.c	1988	2019	zlib_crc32_impl	zlib_crc32_impl(PyObject *module, Py_buffer *data, unsigned int value) /*[clinic end generated code: output=b217562e4fe6d6a6 input=1229cb2fb5ea948a]*/	modelled	c-wp-Modules-zlibmodule-c-zlib-crc32-impl-L1988	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	2042	2058	zlib_crc32_combine_impl	zlib_crc32_combine_impl(PyObject *module, unsigned int crc1, unsigned int crc2, PyObject *len2) /*[clinic end generated code: output=c4def907c602e6eb input=9c8a065d9040dc66]*/	modelled	c-wp-Modules-zlibmodule-c-zlib-crc32-combine-impl-L2042	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/zlibmodule.c	2061	2079	zlib_getattr	zlib_getattr(PyObject *self, PyObject *args)	todo		changed-in-3.15: new function
+Modules/zlibmodule.c	2061	2079	zlib_getattr	zlib_getattr(PyObject *self, PyObject *args)	modelled	c-wp-Modules-zlibmodule-c-zlib-getattr-L2061	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	2179	2187	zlib_clear	zlib_clear(PyObject *mod)	excluded		no-behaviour: GC/dealloc/free plumbing (zlib_clear)
 Modules/zlibmodule.c	2190	2198	zlib_traverse	zlib_traverse(PyObject *mod, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (zlib_traverse)
 Modules/zlibmodule.c	2201	2204	zlib_free	zlib_free(void *mod)	modelled	c-wp-Modules-zlibmodule-c-zlib-free-L2201	c-wp (CPython 3.15.2 source-AST mirror)
