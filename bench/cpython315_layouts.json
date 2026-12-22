@@ -1,0 +1,874 @@
+{
+  "PyObject": {
+    "size": 16,
+    "fields": [
+      {
+        "name": "ob_refcnt_full",
+        "offset": 0,
+        "type": "int64_t",
+        "width": 4
+      },
+      {
+        "name": "ob_overflow",
+        "offset": 4,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_flags",
+        "offset": 6,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_type",
+        "offset": 8,
+        "type": "PyTypeObject *",
+        "width": 8
+      }
+    ]
+  },
+  "PyVarObject": {
+    "size": 24,
+    "fields": [
+      {
+        "name": "ob_base",
+        "offset": 0,
+        "type": "struct _object",
+        "width": 4
+      },
+      {
+        "name": "ob_overflow",
+        "offset": 4,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_flags",
+        "offset": 6,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_type",
+        "offset": 8,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "ob_size",
+        "offset": 16,
+        "type": "Py_ssize_t",
+        "width": 8
+      }
+    ]
+  },
+  "PyLongObject": {
+    "size": 32,
+    "fields": [
+      {
+        "name": "ob_base",
+        "offset": 0,
+        "type": "struct _object",
+        "width": 4
+      },
+      {
+        "name": "ob_overflow",
+        "offset": 4,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_flags",
+        "offset": 6,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_type",
+        "offset": 8,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "long_value",
+        "offset": 16,
+        "type": "struct _PyLongValue",
+        "width": 8
+      },
+      {
+        "name": "ob_digit",
+        "offset": 24,
+        "type": "digit[1]",
+        "width": 8
+      }
+    ]
+  },
+  "PyLongValue": {
+    "size": 16,
+    "fields": [
+      {
+        "name": "lv_tag",
+        "offset": 0,
+        "type": "uintptr_t",
+        "width": 8
+      },
+      {
+        "name": "ob_digit",
+        "offset": 8,
+        "type": "digit[1]",
+        "width": 8
+      }
+    ]
+  },
+  "PyASCIIObject": {
+    "size": 40,
+    "fields": [
+      {
+        "name": "ob_base",
+        "offset": 0,
+        "type": "struct _object",
+        "width": 4
+      },
+      {
+        "name": "ob_overflow",
+        "offset": 4,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_flags",
+        "offset": 6,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_type",
+        "offset": 8,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "length",
+        "offset": 16,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "hash",
+        "offset": 24,
+        "type": "Py_hash_t",
+        "width": 8
+      },
+      {
+        "name": "state",
+        "offset": 32,
+        "type": "struct _PyUnicodeObject_state",
+        "width": 8
+      }
+    ]
+  },
+  "PyTypeObject": {
+    "size": 424,
+    "fields": [
+      {
+        "name": "ob_base",
+        "offset": 0,
+        "type": "struct PyVarObject",
+        "width": 4
+      },
+      {
+        "name": "ob_overflow",
+        "offset": 4,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_flags",
+        "offset": 6,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_type",
+        "offset": 8,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "ob_size",
+        "offset": 16,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "tp_name",
+        "offset": 24,
+        "type": "const char *",
+        "width": 8
+      },
+      {
+        "name": "tp_basicsize",
+        "offset": 32,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "tp_itemsize",
+        "offset": 40,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "tp_dealloc",
+        "offset": 48,
+        "type": "destructor",
+        "width": 8
+      },
+      {
+        "name": "tp_vectorcall_offset",
+        "offset": 56,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "tp_getattr",
+        "offset": 64,
+        "type": "getattrfunc",
+        "width": 8
+      },
+      {
+        "name": "tp_setattr",
+        "offset": 72,
+        "type": "setattrfunc",
+        "width": 8
+      },
+      {
+        "name": "tp_as_async",
+        "offset": 80,
+        "type": "PyAsyncMethods *",
+        "width": 8
+      },
+      {
+        "name": "tp_repr",
+        "offset": 88,
+        "type": "reprfunc",
+        "width": 8
+      },
+      {
+        "name": "tp_as_number",
+        "offset": 96,
+        "type": "PyNumberMethods *",
+        "width": 8
+      },
+      {
+        "name": "tp_as_sequence",
+        "offset": 104,
+        "type": "PySequenceMethods *",
+        "width": 8
+      },
+      {
+        "name": "tp_as_mapping",
+        "offset": 112,
+        "type": "PyMappingMethods *",
+        "width": 8
+      },
+      {
+        "name": "tp_hash",
+        "offset": 120,
+        "type": "hashfunc",
+        "width": 8
+      },
+      {
+        "name": "tp_call",
+        "offset": 128,
+        "type": "ternaryfunc",
+        "width": 8
+      },
+      {
+        "name": "tp_str",
+        "offset": 136,
+        "type": "reprfunc",
+        "width": 8
+      },
+      {
+        "name": "tp_getattro",
+        "offset": 144,
+        "type": "getattrofunc",
+        "width": 8
+      },
+      {
+        "name": "tp_setattro",
+        "offset": 152,
+        "type": "setattrofunc",
+        "width": 8
+      },
+      {
+        "name": "tp_as_buffer",
+        "offset": 160,
+        "type": "PyBufferProcs *",
+        "width": 8
+      },
+      {
+        "name": "tp_flags",
+        "offset": 168,
+        "type": "unsigned long",
+        "width": 8
+      },
+      {
+        "name": "tp_doc",
+        "offset": 176,
+        "type": "const char *",
+        "width": 8
+      },
+      {
+        "name": "tp_traverse",
+        "offset": 184,
+        "type": "traverseproc",
+        "width": 8
+      },
+      {
+        "name": "tp_clear",
+        "offset": 192,
+        "type": "inquiry",
+        "width": 8
+      },
+      {
+        "name": "tp_richcompare",
+        "offset": 200,
+        "type": "richcmpfunc",
+        "width": 8
+      },
+      {
+        "name": "tp_weaklistoffset",
+        "offset": 208,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "tp_iter",
+        "offset": 216,
+        "type": "getiterfunc",
+        "width": 8
+      },
+      {
+        "name": "tp_iternext",
+        "offset": 224,
+        "type": "iternextfunc",
+        "width": 8
+      },
+      {
+        "name": "tp_methods",
+        "offset": 232,
+        "type": "PyMethodDef *",
+        "width": 8
+      },
+      {
+        "name": "tp_members",
+        "offset": 240,
+        "type": "PyMemberDef *",
+        "width": 8
+      },
+      {
+        "name": "tp_getset",
+        "offset": 248,
+        "type": "PyGetSetDef *",
+        "width": 8
+      },
+      {
+        "name": "tp_base",
+        "offset": 256,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "tp_dict",
+        "offset": 264,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "tp_descr_get",
+        "offset": 272,
+        "type": "descrgetfunc",
+        "width": 8
+      },
+      {
+        "name": "tp_descr_set",
+        "offset": 280,
+        "type": "descrsetfunc",
+        "width": 8
+      },
+      {
+        "name": "tp_dictoffset",
+        "offset": 288,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "tp_init",
+        "offset": 296,
+        "type": "initproc",
+        "width": 8
+      },
+      {
+        "name": "tp_alloc",
+        "offset": 304,
+        "type": "allocfunc",
+        "width": 8
+      },
+      {
+        "name": "tp_new",
+        "offset": 312,
+        "type": "newfunc",
+        "width": 8
+      },
+      {
+        "name": "tp_free",
+        "offset": 320,
+        "type": "freefunc",
+        "width": 8
+      },
+      {
+        "name": "tp_is_gc",
+        "offset": 328,
+        "type": "inquiry",
+        "width": 8
+      },
+      {
+        "name": "tp_bases",
+        "offset": 336,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "tp_mro",
+        "offset": 344,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "tp_cache",
+        "offset": 352,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "tp_subclasses",
+        "offset": 360,
+        "type": "void *",
+        "width": 8
+      },
+      {
+        "name": "tp_weaklist",
+        "offset": 368,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "tp_del",
+        "offset": 376,
+        "type": "destructor",
+        "width": 8
+      },
+      {
+        "name": "tp_version_tag",
+        "offset": 384,
+        "type": "unsigned int",
+        "width": 8
+      },
+      {
+        "name": "tp_finalize",
+        "offset": 392,
+        "type": "destructor",
+        "width": 8
+      },
+      {
+        "name": "tp_vectorcall",
+        "offset": 400,
+        "type": "vectorcallfunc",
+        "width": 8
+      },
+      {
+        "name": "tp_watched",
+        "offset": 408,
+        "type": "unsigned char",
+        "width": 2
+      },
+      {
+        "name": "tp_versions_used",
+        "offset": 410,
+        "type": "uint16_t",
+        "width": 6
+      },
+      {
+        "name": "_tp_iteritem",
+        "offset": 416,
+        "type": "_Py_iteritemfunc",
+        "width": 8
+      }
+    ]
+  },
+  "PyCodeObject": {
+    "size": 216,
+    "fields": [
+      {
+        "name": "ob_base",
+        "offset": 0,
+        "type": "struct PyVarObject",
+        "width": 4
+      },
+      {
+        "name": "ob_overflow",
+        "offset": 4,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_flags",
+        "offset": 6,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_type",
+        "offset": 8,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "ob_size",
+        "offset": 16,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "co_consts",
+        "offset": 24,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "co_names",
+        "offset": 32,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "co_exceptiontable",
+        "offset": 40,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "co_flags",
+        "offset": 48,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "co_argcount",
+        "offset": 52,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "co_posonlyargcount",
+        "offset": 56,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "co_kwonlyargcount",
+        "offset": 60,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "co_stacksize",
+        "offset": 64,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "co_firstlineno",
+        "offset": 68,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "co_nlocalsplus",
+        "offset": 72,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "co_framesize",
+        "offset": 76,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "co_nlocals",
+        "offset": 80,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "co_ncellvars",
+        "offset": 84,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "co_nfreevars",
+        "offset": 88,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "co_version",
+        "offset": 92,
+        "type": "uint32_t",
+        "width": 4
+      },
+      {
+        "name": "co_localsplusnames",
+        "offset": 96,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "co_localspluskinds",
+        "offset": 104,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "co_filename",
+        "offset": 112,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "co_name",
+        "offset": 120,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "co_qualname",
+        "offset": 128,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "co_linetable",
+        "offset": 136,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "co_weakreflist",
+        "offset": 144,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "co_executors",
+        "offset": 152,
+        "type": "_PyExecutorArray *",
+        "width": 8
+      },
+      {
+        "name": "_co_cached",
+        "offset": 160,
+        "type": "_PyCoCached *",
+        "width": 8
+      },
+      {
+        "name": "_co_instrumentation_version",
+        "offset": 168,
+        "type": "uintptr_t",
+        "width": 8
+      },
+      {
+        "name": "_co_monitoring",
+        "offset": 176,
+        "type": "struct _PyCoMonitoringData *",
+        "width": 8
+      },
+      {
+        "name": "_co_unique_id",
+        "offset": 184,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "_co_firsttraceable",
+        "offset": 192,
+        "type": "int",
+        "width": 8
+      },
+      {
+        "name": "co_extra",
+        "offset": 200,
+        "type": "void *",
+        "width": 8
+      },
+      {
+        "name": "co_code_adaptive",
+        "offset": 208,
+        "type": "char[1]",
+        "width": 8
+      }
+    ]
+  },
+  "PyInterpreterFrame": {
+    "size": 88,
+    "fields": [
+      {
+        "name": "f_executable",
+        "offset": 0,
+        "type": "union _PyStackRef",
+        "width": 8
+      },
+      {
+        "name": "previous",
+        "offset": 8,
+        "type": "struct _PyInterpreterFrame *",
+        "width": 8
+      },
+      {
+        "name": "f_funcobj",
+        "offset": 16,
+        "type": "union _PyStackRef",
+        "width": 8
+      },
+      {
+        "name": "f_globals",
+        "offset": 24,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "f_builtins",
+        "offset": 32,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "f_locals",
+        "offset": 40,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "frame_obj",
+        "offset": 48,
+        "type": "PyFrameObject *",
+        "width": 8
+      },
+      {
+        "name": "instr_ptr",
+        "offset": 56,
+        "type": "_Py_CODEUNIT *",
+        "width": 8
+      },
+      {
+        "name": "stackpointer",
+        "offset": 64,
+        "type": "_PyStackRef *",
+        "width": 8
+      },
+      {
+        "name": "return_offset",
+        "offset": 72,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "owner",
+        "offset": 74,
+        "type": "char",
+        "width": 1
+      },
+      {
+        "name": "visited",
+        "offset": 75,
+        "type": "uint8_t",
+        "width": 5
+      },
+      {
+        "name": "localsplus",
+        "offset": 80,
+        "type": "_PyStackRef[1]",
+        "width": 8
+      }
+    ]
+  },
+  "PyModuleDef_Base": {
+    "size": 40,
+    "fields": [
+      {
+        "name": "ob_base",
+        "offset": 0,
+        "type": "struct _object",
+        "width": 4
+      },
+      {
+        "name": "ob_overflow",
+        "offset": 4,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_flags",
+        "offset": 6,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_type",
+        "offset": 8,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "m_init",
+        "offset": 16,
+        "type": "PyObject *(*)(void)",
+        "width": 8
+      },
+      {
+        "name": "m_index",
+        "offset": 24,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "m_copy",
+        "offset": 32,
+        "type": "PyObject *",
+        "width": 8
+      }
+    ]
+  },
+  "PyCriticalSection": {
+    "size": 16,
+    "fields": [
+      {
+        "name": "_cs_prev",
+        "offset": 0,
+        "type": "uintptr_t",
+        "width": 8
+      },
+      {
+        "name": "_cs_mutex",
+        "offset": 8,
+        "type": "struct PyMutex *",
+        "width": 8
+      }
+    ]
+  }
+}

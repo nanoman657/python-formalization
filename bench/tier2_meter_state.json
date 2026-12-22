@@ -3,7 +3,7 @@
   "meter_source": "fallback_conservative",
   "transcript_path": "",
   "start_usage": null,
-  "total_iet": 2016330.0,
-  "last_phase": "phase3-gap7-compile-ceval",
+  "total_iet": 2493894.0,
+  "last_phase": "phase4-gap8-mem-llvm-gc",
   "init_utc": "2026-12-22T06:33:20Z"
 }
