@@ -146,6 +146,10 @@ import PyLean.Tier2.LibBridgesExt56
 import PyLean.Tier2.LibBridgesExt57
 import PyLean.Tier2.LibBridgesExt58
 import PyLean.Tier2.LibBridgesExt59
+import PyLean.Tier2.DynamicBridge
+import PyLean.Tier2.FreeThreading
+import PyLean.Tier2.SpecializeBisim
+import PyLean.Tier2.Caveat2Certs
 
 /-!
 PyLean.Tier2 — The O(1) Certified Refinement Stack (`Tier 2-Core-4M` + Wave 2a/2b-1/2b-2 scaling).
@@ -317,6 +321,10 @@ def entries : List Entry :=
   PyLean.Tier2.LibBridgesExt56.entries ++
   PyLean.Tier2.LibBridgesExt57.entries ++
   PyLean.Tier2.LibBridgesExt58.entries ++
-  PyLean.Tier2.LibBridgesExt59.entries
+  PyLean.Tier2.LibBridgesExt59.entries ++
+  PyLean.Tier2.DynamicBridge.entries ++
+  PyLean.Tier2.FreeThreading.entries ++
+  PyLean.Tier2.SpecializeBisim.entries ++
+  PyLean.Tier2.Caveat2Certs.entries
 
 end PyLean.Tier2
