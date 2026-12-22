@@ -32,6 +32,7 @@ HEADER = (
     "import PyLean.CWP.WP\n"
     "import PyLean.CWP.WPTactic\n"
     "import PyLean.CWP.WPExt\n"
+    "import PyLean.CWP.WPLoop\n"
     "open PyLean.Registry PyLean.CWP\n\n"
 )
 

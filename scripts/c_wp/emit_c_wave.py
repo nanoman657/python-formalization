@@ -85,7 +85,8 @@ def emit_wave(items: List[Dict], wave: int, max_per_file: int = 35, prefix: str 
             "import PyLean.CWP.Semantics\n"
             "import PyLean.CWP.WP\n"
             "import PyLean.CWP.WPTactic\n"
-            "import PyLean.CWP.WPExt\n\n"
+            "import PyLean.CWP.WPExt\n"
+            "import PyLean.CWP.WPLoop\n\n"
             f"namespace {mod_full}\n\n"
             "open PyLean.Registry PyLean.CWP\n\n"
         )

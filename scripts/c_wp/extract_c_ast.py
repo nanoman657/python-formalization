@@ -310,6 +310,44 @@ def collect_enum_values(ast: Dict[str, Any]) -> Dict[str, int]:
     return vals
 
 
+_PYRUNTIME_LAYOUT_SUFFIXES = frozenset({"_ascii", "ob_base", "ob_base_", "ascii", "latin1", "data"})
+
+
+def _fold_pyruntime_field(expr: Dict[str, Any]) -> Dict[str, Any]:
+    """Fold _PyRuntime.static_objects.singletons... / _Py_ID(...) field chains without colliding singletons."""
+    base_direct = expr.get("base")
+    fld = str(expr.get("field", ""))
+    if isinstance(base_direct, dict) and base_direct.get("k") == "opaque":
+        nm = str(base_direct.get("name", ""))
+        if nm.startswith("_Py_ID:"):
+            return base_direct if fld in _PYRUNTIME_LAYOUT_SUFFIXES else expr
+        if nm.startswith("_PyRuntime:"):
+            if fld in _PYRUNTIME_LAYOUT_SUFFIXES:
+                return base_direct
+            path = nm[len("_PyRuntime:"):]
+            if path.endswith(".identifiers") or path == "identifiers":
+                ident = fld[4:] if fld.startswith("_py_") else fld
+                return {"k": "opaque", "name": f"_Py_ID:{ident}", "args": []}
+            return {"k": "opaque", "name": f"_PyRuntime:{path}.{fld}", "args": []}
+    fields: List[str] = []
+    cur = expr
+    while isinstance(cur, dict) and cur.get("k") == "field":
+        fields.append(str(cur.get("field", "")))
+        cur = cur.get("base")
+    if isinstance(cur, dict) and cur.get("k") == "var" and cur.get("name") == "_PyRuntime":
+        fields.reverse()
+        if fields[:2] == ["static_objects", "singletons"]:
+            if "identifiers" in fields:
+                idx = fields.index("identifiers")
+                if idx + 1 < len(fields):
+                    ident = fields[idx + 1]
+                    if ident.startswith("_py_"):
+                        ident = ident[4:]
+                    return {"k": "opaque", "name": f"_Py_ID:{ident}", "args": []}
+            return {"k": "opaque", "name": f"_PyRuntime:{'.'.join(fields)}", "args": []}
+    return expr
+
+
 def lower_expr(node: Optional[Dict[str, Any]], depth: int = 0, enum_vals: Optional[Dict[str, int]] = None) -> Dict[str, Any]:
     if node is None or depth > 28:
         return {"k": "opaque", "name": "depth_or_null", "args": []}
@@ -359,7 +397,7 @@ def lower_expr(node: Optional[Dict[str, Any]], depth: int = 0, enum_vals: Option
     if kind == "MemberExpr":
         name = node.get("name", "")
         base = lower_expr(inner[0], depth + 1, enum_vals) if inner else {"k": "opaque", "name": "no_base", "args": []}
-        return {"k": "field", "base": base, "field": name}
+        return _fold_pyruntime_field({"k": "field", "base": base, "field": name})
     if kind == "ArraySubscriptExpr":
         if len(inner) >= 2:
             return {"k": "index", "base": lower_expr(inner[0], depth + 1, enum_vals), "idx": lower_expr(inner[1], depth + 1, enum_vals)}
@@ -489,6 +527,8 @@ def lower_stmt(node: Optional[Dict[str, Any]], depth: int = 0, enum_vals: Option
     if kind == "DoStmt" and len(inner) >= 2:
         body = lower_stmt(inner[0], depth + 1, enum_vals)
         cond = lower_expr(inner[1], depth + 1, enum_vals)
+        if (cond.get("k") == "int" and cond.get("v") == 0) or (cond.get("k") == "bool" and cond.get("v") is False):
+            return body
         return {"k": "seq", "a": body, "b": {"k": "while", "cond": cond, "body": body}}
     if kind == "ForStmt":
         # Clang ForStmt inner typically: [init, null, cond, inc, body] (len 5)
@@ -646,8 +686,14 @@ def _match_rows_from_ast(
     rel_file: str,
     clinic: Dict[str, Dict[str, Any]],
     enum_vals: Dict[str, int],
+    alias_stringlib: bool = False,
 ) -> Tuple[List[Dict[str, Any]], List[Dict[str, str]]]:
     decls = collect_func_decls(ast, orig_path)
+    if alias_stringlib:
+        for nm, lst in list(decls.items()):
+            for pfx in ("ascii_", "asciilib_", "ucs1_", "ucs1lib_"):
+                if nm.startswith(pfx):
+                    decls.setdefault("stringlib_" + nm[len(pfx):], lst)
     extracted: List[Dict[str, Any]] = []
     still_unmatched: List[Dict[str, str]] = []
     for row in rows:
@@ -699,6 +745,36 @@ def _match_rows_from_ast(
     return extracted, still_unmatched
 
 
+def _run_stringlib_template_ast(orig_path: pathlib.Path, cpy: pathlib.Path) -> Tuple[Optional[Dict[str, Any]], str, str]:
+    """Wrap Objects/stringlib/*.h in a temp .c file with Python.h + asciilib.h."""
+    wrapper = (
+        '#include "Python.h"\n'
+        '#include "Objects/stringlib/asciilib.h"\n'
+        f'#include "{STUBS_HEADER}"\n'
+        f'#include "{orig_path}"\n'
+    )
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".c", dir=str(orig_path.parent), delete=False, encoding="utf-8") as tf:
+        tf.write(wrapper)
+        tmp_path = pathlib.Path(tf.name)
+    try:
+        cmd = build_clang_cmd(tmp_path, orig_path, cpy)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        if proc.stdout.strip():
+            try:
+                ast = json.loads(proc.stdout)
+                return ast, "stringlib_wrap" if proc.returncode == 0 else "stringlib_partial", ""
+            except json.JSONDecodeError as je:
+                return None, "failed", f"json:{je}; stderr:{proc.stderr[:200]}"
+        return None, "failed", proc.stderr[:250]
+    except Exception as e:
+        return None, "failed", str(e)
+    finally:
+        try:
+            tmp_path.unlink()
+        except OSError:
+            pass
+
+
 def extract_file(rel_file: str, cpy: pathlib.Path = DEFAULT_CPY, status_filter: Optional[str] = "todo") -> Dict[str, Any]:
     orig_path = cpy / rel_file
     rows = load_tsv_rows(rel_file, status_filter=status_filter)
@@ -716,8 +792,22 @@ def extract_file(rel_file: str, cpy: pathlib.Path = DEFAULT_CPY, status_filter: 
         got, remaining_rows = _match_rows_from_ast(remaining_rows, ast, orig_path, rel_file, clinic, enum_vals)
         extracted.extend(got)
 
+    # Header template wrapper for Objects/stringlib/*.h
+    if remaining_rows and rel_file.startswith("Objects/stringlib/") and rel_file.endswith(".h"):
+        ast_sl, mode_sl, err_sl = _run_stringlib_template_ast(orig_path, cpy)
+        if ast_sl is not None:
+            ev_sl = collect_enum_values(ast_sl)
+            for k, v in ev_sl.items():
+                enum_vals.setdefault(k, v)
+            got_sl, remaining_rows = _match_rows_from_ast(remaining_rows, ast_sl, orig_path, rel_file, clinic, enum_vals, alias_stringlib=True)
+            if got_sl:
+                extracted.extend(got_sl)
+                mode = f"{mode}+{mode_sl}"
+        elif not err:
+            err = err_sl
+
     # Secondary #ifdef fallback passes ONLY when relevant macro guards appear
-    if remaining_rows and not rel_file.endswith("bytecodes.c"):
+    if remaining_rows and not rel_file.endswith("bytecodes.c") and not (rel_file.startswith("Objects/stringlib/") and rel_file.endswith(".h")):
         src_text = orig_path.read_text(encoding="utf-8", errors="replace")
         fallback_specs = []
         if not extracted or any(m in src_text for m in ("_Py_TIER2", "Py_STATS", "_Py_JIT")):
