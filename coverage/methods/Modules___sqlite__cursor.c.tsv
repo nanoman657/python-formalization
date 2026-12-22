@@ -8,16 +8,16 @@ Modules/_sqlite/cursor.c	147	158	stmt_reset	stmt_reset(pysqlite_Statement *self)
 Modules/_sqlite/cursor.c	161	172	cursor_traverse	cursor_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (cursor_traverse)
 Modules/_sqlite/cursor.c	175	194	cursor_clear	cursor_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (cursor_clear)
 Modules/_sqlite/cursor.c	197	206	cursor_dealloc	cursor_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (cursor_dealloc)
-Modules/_sqlite/cursor.c	209	233	_pysqlite_get_converter	_pysqlite_get_converter(pysqlite_state *state, const char *keystr, Py_ssize_t keylen)	todo		changed-in-3.15:
+Modules/_sqlite/cursor.c	209	233	_pysqlite_get_converter	_pysqlite_get_converter(pysqlite_state *state, const char *keystr, Py_ssize_t keylen)	modelled	c-wp-Modules-sqlite-cursor-c-pysqlite-get-converter-L209	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/cursor.c	236	312	pysqlite_build_row_cast_map	pysqlite_build_row_cast_map(pysqlite_Cursor* self)	todo		changed-in-3.15:
-Modules/_sqlite/cursor.c	315	335	_pysqlite_build_column_name	_pysqlite_build_column_name(pysqlite_Cursor *self, const char *colname)	todo		
+Modules/_sqlite/cursor.c	315	335	_pysqlite_build_column_name	_pysqlite_build_column_name(pysqlite_Cursor *self, const char *colname)	modelled	c-wp-Modules-sqlite-cursor-c-pysqlite-build-column-name-L315	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/cursor.c	344	473	_pysqlite_fetch_one_row	_pysqlite_fetch_one_row(pysqlite_Cursor* self)	todo		
 Modules/_sqlite/cursor.c	480	501	check_cursor	static int check_cursor(pysqlite_Cursor* cur)	modelled	c-wp-Modules-sqlite-cursor-c-check-cursor-L480	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_sqlite/cursor.c	504	530	begin_transaction	begin_transaction(pysqlite_Connection *self)	todo		
+Modules/_sqlite/cursor.c	504	530	begin_transaction	begin_transaction(pysqlite_Connection *self)	modelled	c-wp-Modules-sqlite-cursor-c-begin-transaction-L504	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/cursor.c	533	539	get_statement_from_cache	get_statement_from_cache(pysqlite_Cursor *self, PyObject *operation)	modelled	c-wp-Modules-sqlite-cursor-c-get-statement-from-cache-L533	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/cursor.c	542	551	stmt_step	stmt_step(sqlite3_stmt *statement)	modelled	c-wp-Modules-sqlite-cursor-c-stmt-step-L542	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/cursor.c	554	636	bind_param	bind_param(pysqlite_state *state, pysqlite_Statement *self, int pos, PyObject *parameter)	todo		
-Modules/_sqlite/cursor.c	640	652	need_adapt	need_adapt(pysqlite_state *state, PyObject *obj)	todo		
+Modules/_sqlite/cursor.c	640	652	need_adapt	need_adapt(pysqlite_state *state, PyObject *obj)	modelled	c-wp-Modules-sqlite-cursor-c-need-adapt-L640	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/cursor.c	655	792	bind_parameters	bind_parameters(pysqlite_state *state, pysqlite_Statement *self, PyObject *parameters)	todo		changed-in-3.15:
 Modules/_sqlite/cursor.c	795	1022	_pysqlite_query_execute	_pysqlite_query_execute(pysqlite_Cursor* self, int multiple, PyObject* operation, PyObject* second_argument)	todo		changed-in-3.15:
 Modules/_sqlite/cursor.c	1035	1040	pysqlite_cursor_execute_impl	pysqlite_cursor_execute_impl(pysqlite_Cursor *self, PyObject *sql, PyObject *parameters) /*[clinic end generated code: output=d81b4655c7c0bbad input=a8e0200a11627f94]*/	modelled	c-wp-Modules-sqlite-cursor-c-pysqlite-cursor-execute-impl-L1035	c-wp (CPython 3.15.2 source-AST mirror)
@@ -33,5 +33,5 @@ Modules/_sqlite/cursor.c	1326	1359	pysqlite_cursor_close_impl	pysqlite_cursor_cl
 Modules/_sqlite/cursor.c	1367	1371	_sqlite3_Cursor_arraysize_get_impl	_sqlite3_Cursor_arraysize_get_impl(pysqlite_Cursor *self) /*[clinic end generated code: output=e0919d97175e6c50 input=3278f8d3ecbd90e3]*/	modelled	c-wp-Modules-sqlite-cursor-c-sqlite3-Cursor-arraysize-get-impl-L1367	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/cursor.c	1379	1388	_sqlite3_Cursor_arraysize_set_impl	_sqlite3_Cursor_arraysize_set_impl(pysqlite_Cursor *self, PyObject *value) /*[clinic end generated code: output=af59a6b09f8cce6e input=ace48cb114e26060]*/	modelled	c-wp-Modules-sqlite-cursor-c-sqlite3-Cursor-arraysize-set-impl-L1379	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/cursor.c	1414	1418	cursor_get_row_factory	cursor_get_row_factory(PyObject *op, void *Py_UNUSED(closure))	modelled	c-wp-Modules-sqlite-cursor-c-cursor-get-row-factory-L1414	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_sqlite/cursor.c	1421	1431	cursor_set_row_factory	cursor_set_row_factory(PyObject *op, PyObject *value, void *Py_UNUSED(closure))	todo		changed-in-3.15: new function
+Modules/_sqlite/cursor.c	1421	1431	cursor_set_row_factory	cursor_set_row_factory(PyObject *op, PyObject *value, void *Py_UNUSED(closure))	modelled	c-wp-Modules-sqlite-cursor-c-cursor-set-row-factory-L1421	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/cursor.c	1465	1474	pysqlite_cursor_setup_types	pysqlite_cursor_setup_types(PyObject *module)	modelled	c-wp-Modules-sqlite-cursor-c-pysqlite-cursor-setup-types-L1465	c-wp (CPython 3.15.2 source-AST mirror)

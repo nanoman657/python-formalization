@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Parser/pegen.c	18	24	_PyPegen_interactive_exit	_PyPegen_interactive_exit(Parser *p)	modelled	c-wp-Parser-pegen-c-PyPegen-interactive-exit-L18	c-wp (CPython 3.15.2 source-AST mirror)
-Parser/pegen.c	27	49	_PyPegen_byte_offset_to_character_offset_line	_PyPegen_byte_offset_to_character_offset_line(PyObject *line, Py_ssize_t col_offset, Py_ssize_t end_col_offset)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
+Parser/pegen.c	27	49	_PyPegen_byte_offset_to_character_offset_line	_PyPegen_byte_offset_to_character_offset_line(PyObject *line, Py_ssize_t col_offset, Py_ssize_t end_col_offset)	modelled	c-wp-Parser-pegen-c-PyPegen-byte-offset-to-character-offset-line-L27	c-wp (CPython 3.15.2 source-AST mirror)
 Parser/pegen.c	52	66	_PyPegen_byte_offset_to_character_offset_raw	_PyPegen_byte_offset_to_character_offset_raw(const char* str, Py_ssize_t col_offset)	modelled	c-wp-Parser-pegen-c-PyPegen-byte-offset-to-character-offset-raw-L52	c-wp (CPython 3.15.2 source-AST mirror)
 Parser/pegen.c	69	76	_PyPegen_byte_offset_to_character_offset	_PyPegen_byte_offset_to_character_offset(PyObject *line, Py_ssize_t col_offset)	modelled	c-wp-Parser-pegen-c-PyPegen-byte-offset-to-character-offset-L69	c-wp (CPython 3.15.2 source-AST mirror)
 Parser/pegen.c	81	94	_PyPegen_insert_memo	_PyPegen_insert_memo(Parser *p, int mark, int type, void *node)	modelled	pygrammar-peg-memo-cache	
@@ -27,9 +27,9 @@ Parser/pegen.c	585	589	_PyPegen_name_token	_PyPegen_name_token(Parser *p)	modell
 Parser/pegen.c	592	595	_PyPegen_string_token	_PyPegen_string_token(Parser *p)	modelled	c-wp-Parser-pegen-c-PyPegen-string-token-L592	c-wp (CPython 3.15.2 source-AST mirror)
 Parser/pegen.c	597	612	_PyPegen_soft_keyword_token	expr_ty _PyPegen_soft_keyword_token(Parser *p) {	modelled	pygrammar-peg-token-readers-exact,pygrammar-peg-token-readers-frontier	
 Parser/pegen.c	615	656	parsenumber_raw	parsenumber_raw(const char *s)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
-Parser/pegen.c	659	685	parsenumber	parsenumber(const char *s)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
+Parser/pegen.c	659	685	parsenumber	parsenumber(const char *s)	modelled	c-wp-Parser-pegen-c-parsenumber-L659	c-wp (CPython 3.15.2 source-AST mirror)
 Parser/pegen.c	688	741	_PyPegen_number_token	_PyPegen_number_token(Parser *p)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
-Parser/pegen.c	747	770	bad_single_statement	bad_single_statement(Parser *p)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
+Parser/pegen.c	747	770	bad_single_statement	bad_single_statement(Parser *p)	modelled	c-wp-Parser-pegen-c-bad-single-statement-L747	c-wp (CPython 3.15.2 source-AST mirror)
 Parser/pegen.c	773	795	compute_parser_flags	compute_parser_flags(PyCompilerFlags *flags)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
 Parser/pegen.c	800	857	_PyPegen_Parser_New	_PyPegen_Parser_New(struct tok_state *tok, int start_rule, int flags, int feature_version, int *errcode, const char* source, PyArena *arena)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
 Parser/pegen.c	860	869	_PyPegen_Parser_Free	_PyPegen_Parser_Free(Parser *p)	excluded		no-behaviour: frees the parser

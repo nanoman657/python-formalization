@@ -5,15 +5,15 @@ Modules/main.c	91	96	config_run_code	static inline int config_run_code(const PyC
 Modules/main.c	101	104	stdin_is_interactive	stdin_is_interactive(const PyConfig *config)	modelled	c-wp-Modules-main-c-stdin-is-interactive-L101	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/main.c	109	119	pymain_err_print	pymain_err_print(int *exitcode_p)	modelled	c-wp-Modules-main-c-pymain-err-print-L109	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/main.c	123	128	pymain_exit_err_print	pymain_exit_err_print(void)	modelled	c-wp-Modules-main-c-pymain-exit-err-print-L123	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/main.c	134	163	pymain_get_importer	pymain_get_importer(const wchar_t *filename, PyObject **importer_p, int *exitcode)	todo		changed-in-3.15:
-Modules/main.c	167	189	pymain_sys_path_add_path0	pymain_sys_path_add_path0(PyInterpreterState *interp, PyObject *path0)	todo		
-Modules/main.c	193	207	pymain_header	pymain_header(const PyConfig *config)	todo		
+Modules/main.c	134	163	pymain_get_importer	pymain_get_importer(const wchar_t *filename, PyObject **importer_p, int *exitcode)	modelled	c-wp-Modules-main-c-pymain-get-importer-L134	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/main.c	167	189	pymain_sys_path_add_path0	pymain_sys_path_add_path0(PyInterpreterState *interp, PyObject *path0)	modelled	c-wp-Modules-main-c-pymain-sys-path-add-path0-L167	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/main.c	193	207	pymain_header	pymain_header(const PyConfig *config)	modelled	c-wp-Modules-main-c-pymain-header-L193	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/main.c	211	242	pymain_import_readline	pymain_import_readline(const PyConfig *config)	todo		
 Modules/main.c	246	289	pymain_run_command	pymain_run_command(wchar_t *command)	todo		changed-in-3.15:
 Modules/main.c	293	352	pymain_run_pyrepl	pymain_run_pyrepl(int pythonstartup)	todo		
 Modules/main.c	356	391	pymain_run_module	pymain_run_module(const wchar_t *modname, int set_argv0)	todo		changed-in-3.15:
 Modules/main.c	395	444	pymain_run_file_obj	pymain_run_file_obj(PyObject *program_name, PyObject *filename, int skip_source_first_line)	todo		
-Modules/main.c	447	464	pymain_run_file	pymain_run_file(const PyConfig *config)	todo		
+Modules/main.c	447	464	pymain_run_file	pymain_run_file(const PyConfig *config)	modelled	c-wp-Modules-main-c-pymain-run-file-L447	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/main.c	468	524	pymain_run_startup	pymain_run_startup(PyConfig *config, int *exitcode)	todo		changed-in-3.15:
 Modules/main.c	530	557	pymain_run_interactive_hook	pymain_run_interactive_hook(int *exitcode)	todo		changed-in-3.15:
 Modules/main.c	561	572	pymain_set_inspect	pymain_set_inspect(PyConfig *config, int inspect)	modelled	c-wp-Modules-main-c-pymain-set-inspect-L561	c-wp (CPython 3.15.2 source-AST mirror)

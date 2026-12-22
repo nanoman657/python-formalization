@@ -23,12 +23,12 @@ Python/pystats.c	523	532	merge_gc_stats_array	merge_gc_stats_array(GCStats *dest
 Python/pystats.c	535	541	stats_zero_thread	stats_zero_thread(_PyThreadStateImpl *tstate)	todo		changed-in-3.15: new function
 Python/pystats.c	545	562	stats_merge_thread	stats_merge_thread(_PyThreadStateImpl *tstate)	todo		changed-in-3.15: new function
 Python/pystats.c	567	607	stats_toggle_on_off	stats_toggle_on_off(PyThreadState *tstate, int on)	todo		changed-in-3.15: new function
-Python/pystats.c	611	631	stats_zero_all	stats_zero_all(void)	todo		changed-in-3.15: new function
+Python/pystats.c	611	631	stats_zero_all	stats_zero_all(void)	modelled	c-wp-Python-pystats-c-stats-zero-all-L611	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystats.c	635	653	stats_merge_all	stats_merge_all(void)	modelled	c-wp-Python-pystats-c-stats-merge-all-L635	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystats.c	656	660	_Py_StatsOn	_Py_StatsOn(void)	modelled	c-wp-Python-pystats-c-Py-StatsOn-L656	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystats.c	663	667	_Py_StatsOff	_Py_StatsOff(void)	modelled	c-wp-Python-pystats-c-Py-StatsOff-L663	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystats.c	670	673	_Py_StatsClear	_Py_StatsClear(void)	modelled	c-wp-Python-pystats-c-Py-StatsClear-L670	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pystats.c	676	685	mem_is_zero	mem_is_zero(unsigned char *ptr, size_t size)	todo		
+Python/pystats.c	676	685	mem_is_zero	mem_is_zero(unsigned char *ptr, size_t size)	modelled	c-wp-Python-pystats-c-mem-is-zero-L676	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystats.c	688	752	_Py_PrintSpecializationStats	_Py_PrintSpecializationStats(int to_file)	todo		changed-in-3.15: new function
 Python/pystats.c	755	767	_PyStats_InterpInit	_PyStats_InterpInit(PyInterpreterState *interp)	todo		changed-in-3.15: new function
 Python/pystats.c	770	782	_PyStats_ThreadInit	_PyStats_ThreadInit(PyInterpreterState *interp, _PyThreadStateImpl *tstate)	modelled	c-wp-Python-pystats-c-PyStats-ThreadInit-L770	c-wp (CPython 3.15.2 source-AST mirror)

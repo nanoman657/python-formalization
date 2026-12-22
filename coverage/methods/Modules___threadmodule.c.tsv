@@ -5,9 +5,9 @@ Modules/_threadmodule.c	156	162	get_thread_handle_state	get_thread_handle_state(
 Modules/_threadmodule.c	165	170	set_thread_handle_state	set_thread_handle_state(ThreadHandle *handle, ThreadHandleState state)	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (set_thread_handle_state)
 Modules/_threadmodule.c	173	179	ThreadHandle_ident	ThreadHandle_ident(ThreadHandle *handle)	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (ThreadHandle_ident)
 Modules/_threadmodule.c	182	191	ThreadHandle_get_os_handle	ThreadHandle_get_os_handle(ThreadHandle *handle, PyThread_handle_t *os_handle)	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (ThreadHandle_get_os_handle)
-Modules/_threadmodule.c	194	199	add_to_shutdown_handles	add_to_shutdown_handles(thread_module_state *state, ThreadHandle *handle)	todo		
-Modules/_threadmodule.c	202	210	clear_shutdown_handles	clear_shutdown_handles(thread_module_state *state)	todo		
-Modules/_threadmodule.c	213	220	remove_from_shutdown_handles	remove_from_shutdown_handles(ThreadHandle *handle)	todo		
+Modules/_threadmodule.c	194	199	add_to_shutdown_handles	add_to_shutdown_handles(thread_module_state *state, ThreadHandle *handle)	modelled	c-wp-Modules-threadmodule-c-add-to-shutdown-handles-L194	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_threadmodule.c	202	210	clear_shutdown_handles	clear_shutdown_handles(thread_module_state *state)	modelled	c-wp-Modules-threadmodule-c-clear-shutdown-handles-L202	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_threadmodule.c	213	220	remove_from_shutdown_handles	remove_from_shutdown_handles(ThreadHandle *handle)	modelled	c-wp-Modules-threadmodule-c-remove-from-shutdown-handles-L213	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_threadmodule.c	223	245	ThreadHandle_new	ThreadHandle_new(void)	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (ThreadHandle_new)
 Modules/_threadmodule.c	248	251	ThreadHandle_incref	ThreadHandle_incref(ThreadHandle *self)	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (ThreadHandle_incref)
 Modules/_threadmodule.c	254	265	detach_thread	detach_thread(ThreadHandle *self)	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (detach_thread)
@@ -58,12 +58,12 @@ Modules/_threadmodule.c	1276	1285	rlock_new_impl	rlock_new_impl(PyTypeObject *ty
 Modules/_threadmodule.c	1288	1305	rlock_repr	rlock_repr(PyObject *op)	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (rlock_repr)
 Modules/_threadmodule.c	1314	1319	_thread_RLock__at_fork_reinit_impl	_thread_RLock__at_fork_reinit_impl(rlockobject *self) /*[clinic end generated code: output=d77a4ce40351817c input=a3b625b026a8df4f]*/	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (_thread_RLock__at_fork_reinit_impl)
 Modules/_threadmodule.c	1419	1426	localdummy_dealloc	localdummy_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (localdummy_dealloc)
-Modules/_threadmodule.c	1469	1500	create_sentinel_wr	create_sentinel_wr(localobject *self)	todo		changed-in-3.15:
+Modules/_threadmodule.c	1469	1500	create_sentinel_wr	create_sentinel_wr(localobject *self)	modelled	c-wp-Modules-threadmodule-c-create-sentinel-wr-L1469	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_threadmodule.c	1503	1564	local_new	local_new(PyTypeObject *type, PyObject *args, PyObject *kw)	todo		changed-in-3.15:
 Modules/_threadmodule.c	1567	1576	local_traverse	local_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (local_traverse)
 Modules/_threadmodule.c	1579	1587	local_clear	local_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (local_clear)
 Modules/_threadmodule.c	1590	1603	local_dealloc	local_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (local_dealloc)
-Modules/_threadmodule.c	1607	1628	create_localdummies	create_localdummies(thread_module_state *state)	todo		
+Modules/_threadmodule.c	1607	1628	create_localdummies	create_localdummies(thread_module_state *state)	modelled	c-wp-Modules-threadmodule-c-create-localdummies-L1607	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_threadmodule.c	1634	1690	create_localsdict	create_localsdict(localobject *self, thread_module_state *state, PyObject **localsdict, PyObject **sentinel_wr)	todo		
 Modules/_threadmodule.c	1696	1745	_ldict	_ldict(localobject *self, thread_module_state *state)	todo		
 Modules/_threadmodule.c	1748	1778	local_setattro	local_setattro(PyObject *op, PyObject *name, PyObject *v)	todo		

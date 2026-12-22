@@ -7,8 +7,8 @@ Objects/exceptions.c	92	121	BaseException_vectorcall	BaseException_vectorcall(Py
 Objects/exceptions.c	125	135	BaseException_clear	BaseException_clear(PyObject *op)	modelled	typeobj-exc-clear-fields,typeobj-exc-memoryerror-freelist-fresh	
 Objects/exceptions.c	138	147	BaseException_dealloc	BaseException_dealloc(PyObject *op)	excluded		no-behaviour: deallocation; the object model has no reference counts
 Objects/exceptions.c	150	160	BaseException_traverse	BaseException_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC tp_traverse
-Objects/exceptions.c	163	182	BaseException_str	BaseException_str(PyObject *op)	todo		
-Objects/exceptions.c	185	202	BaseException_repr	BaseException_repr(PyObject *op)	todo		
+Objects/exceptions.c	163	182	BaseException_str	BaseException_str(PyObject *op)	modelled	c-wp-Objects-exceptions-c-BaseException-str-L163	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/exceptions.c	185	202	BaseException_repr	BaseException_repr(PyObject *op)	modelled	c-wp-Objects-exceptions-c-BaseException-repr-L185	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/exceptions.c	212	219	BaseException___reduce___impl	BaseException___reduce___impl(PyBaseExceptionObject *self) /*[clinic end generated code: output=af87c1247ef98748 input=283be5a10d9c964f]*/	modelled	typeobj-exc-nameerror-reduce,typeobj-exc-reduce	
 Objects/exceptions.c	235	258	BaseException___setstate___impl	BaseException___setstate___impl(PyBaseExceptionObject *self, PyObject *state) /*[clinic end generated code: output=f3834889950453ab input=f9b1aea70382cdb6]*/	modelled	typeobj-exc-setstate,typeobj-exc-setstate-table	
 Objects/exceptions.c	271	278	BaseException_with_traceback_impl	BaseException_with_traceback_impl(PyBaseExceptionObject *self, PyObject *tb) /*[clinic end generated code: output=81e92f2387927f10 input=b5fb64d834717e36]*/	modelled	typeobj-exc-traceback-set-stores,typeobj-exc-traceback-setter	
@@ -28,7 +28,7 @@ Objects/exceptions.c	547	554	PyException_SetCause	PyException_SetCause(PyObject 
 Objects/exceptions.c	557	564	PyException_GetContext	PyException_GetContext(PyObject *self)	modelled	c-wp-Objects-exceptions-c-PyException-GetContext-L557	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/exceptions.c	568	573	PyException_SetContext	PyException_SetContext(PyObject *self, PyObject *context)	modelled	typeobj-exc-context-set	
 Objects/exceptions.c	576	583	PyException_GetArgs	PyException_GetArgs(PyObject *self)	modelled	c-wp-Objects-exceptions-c-PyException-GetArgs-L576	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/exceptions.c	586	592	PyException_SetArgs	PyException_SetArgs(PyObject *self, PyObject *args)	todo		
+Objects/exceptions.c	586	592	PyException_SetArgs	PyException_SetArgs(PyObject *self, PyObject *args)	modelled	c-wp-Objects-exceptions-c-PyException-SetArgs-L586	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/exceptions.c	595	599	PyExceptionClass_Name	PyExceptionClass_Name(PyObject *ob)	modelled	c-wp-Objects-exceptions-c-PyExceptionClass-Name-L595	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/exceptions.c	743	747	PyStopIterationObject_CAST	PyStopIterationObject_CAST(PyObject *self)	excluded		no-behaviour: pointer cast with a debug assert
 Objects/exceptions.c	750	765	StopIteration_init	StopIteration_init(PyObject *op, PyObject *args, PyObject *kwds)	modelled	typeobj-exc-stopiteration-value	
@@ -42,7 +42,7 @@ Objects/exceptions.c	843	848	SystemExit_dealloc	SystemExit_dealloc(PyObject *sel
 Objects/exceptions.c	851	856	SystemExit_traverse	SystemExit_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC tp_traverse
 Objects/exceptions.c	875	879	PyBaseExceptionGroupObject_CAST	PyBaseExceptionGroupObject_CAST(PyObject *exc)	excluded		no-behaviour: pointer cast with a debug assert
 Objects/exceptions.c	882	1007	BaseExceptionGroup_new	BaseExceptionGroup_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	modelled	typeobj-exc-eg-choose-nested,typeobj-exc-eg-isinstance,typeobj-exc-eg-nested-flag,typeobj-exc-eg-new-refusals,typeobj-exc-eg-new-stores,typeobj-exc-eg-no-base-in-exception,typeobj-exc-eg-rejects-empty,typeobj-exc-eg-rejects-non-exception,typeobj-exc-eg-repr-after-new,typeobj-exc-eg-wraps	
-Objects/exceptions.c	1010	1023	_PyExc_CreateExceptionGroup	_PyExc_CreateExceptionGroup(const char *msg_str, PyObject *excs)	todo		review: EgCreatedThroughClass is rfl on the one-line createExceptionGroup, which AGENTS.md says is not coverage.
+Objects/exceptions.c	1010	1023	_PyExc_CreateExceptionGroup	_PyExc_CreateExceptionGroup(const char *msg_str, PyObject *excs)	modelled	c-wp-Objects-exceptions-c-PyExc-CreateExceptionGroup-L1010	review: EgCreatedThroughClass is rfl on the one-line createExceptionGroup, which AGENTS.md says is not coverage.; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/exceptions.c	1026	1035	BaseExceptionGroup_init	BaseExceptionGroup_init(PyObject *self, PyObject *args, PyObject *kwds)	modelled	typeobj-exc-eg-init	
 Objects/exceptions.c	1038	1045	BaseExceptionGroup_clear	BaseExceptionGroup_clear(PyObject *op)	excluded		no-behaviour: GC tp_clear; drops references, no Python-visible effect while the object is reachable
 Objects/exceptions.c	1048	1053	BaseExceptionGroup_dealloc	BaseExceptionGroup_dealloc(PyObject *self)	excluded		no-behaviour: deallocation; the object model has no reference counts
@@ -101,7 +101,7 @@ Objects/exceptions.c	2856	2861	SyntaxError_dealloc	SyntaxError_dealloc(PyObject 
 Objects/exceptions.c	2864	2877	SyntaxError_traverse	SyntaxError_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC tp_traverse
 Objects/exceptions.c	2883	2904	my_basename	my_basename(PyObject *name)	modelled	typeobj-exc-my-basename-exact,typeobj-exc-my-basename	
 Objects/exceptions.c	2908	2951	SyntaxError_str	SyntaxError_str(PyObject *op)	modelled	typeobj-exc-syntaxerror-lineno,typeobj-exc-syntaxerror-plain,typeobj-exc-syntaxerror-str-formats	
-Objects/exceptions.c	3019	3035	KeyError_str	KeyError_str(PyObject *op)	todo		
+Objects/exceptions.c	3019	3035	KeyError_str	KeyError_str(PyObject *op)	modelled	c-wp-Objects-exceptions-c-KeyError-str-L3019	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/exceptions.c	3065	3081	check_unicode_error_attribute	check_unicode_error_attribute(PyObject *attr, const char *name, int as_bytes)	modelled	typeobj-exc-unicode-attr-full,typeobj-exc-unicode-attr-check	
 Objects/exceptions.c	3094	3098	as_unicode_error_attribute	as_unicode_error_attribute(PyObject *attr, const char *name, int as_bytes)	modelled	typeobj-exc-unicode-attr-full	
 Objects/exceptions.c	3128	3137	check_unicode_error_type	check_unicode_error_type(PyObject *self, const char *expect_type)	modelled	typeobj-exc-unicode-attr-full,typeobj-exc-unicode-capi	
@@ -164,7 +164,7 @@ Objects/exceptions.c	4495	4509	_PyExc_InitTypes	_PyExc_InitTypes(PyInterpreterSt
 Objects/exceptions.c	4513	4519	_PyExc_FiniTypes	_PyExc_FiniTypes(PyInterpreterState *interp)	excluded		internal-bootstrap: interpreter teardown
 Objects/exceptions.c	4523	4529	_PyExc_InitGlobalObjects	_PyExc_InitGlobalObjects(PyInterpreterState *interp)	excluded		internal-bootstrap: calls preallocate_memerrors at startup
 Objects/exceptions.c	4532	4587	_PyExc_InitState	_PyExc_InitState(PyInterpreterState *interp)	todo		
-Objects/exceptions.c	4592	4626	_PyBuiltins_AddExceptions	_PyBuiltins_AddExceptions(PyObject *bltinmod)	todo		changed-in-3.15: was excluded: internal-bootstrap: fills the builtins namespace; initialState in Builtins.lean binds the same names and aliases
+Objects/exceptions.c	4592	4626	_PyBuiltins_AddExceptions	_PyBuiltins_AddExceptions(PyObject *bltinmod)	modelled	c-wp-Objects-exceptions-c-PyBuiltins-AddExceptions-L4592	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/exceptions.c	4629	4633	_PyExc_ClearExceptionGroupType	_PyExc_ClearExceptionGroupType(PyInterpreterState *interp)	excluded		internal-bootstrap: interpreter teardown
 Objects/exceptions.c	4636	4643	_PyExc_Fini	_PyExc_Fini(PyInterpreterState *interp)	excluded		internal-bootstrap: interpreter teardown
 Objects/exceptions.c	4646	4658	_PyException_AddNote	_PyException_AddNote(PyObject *exc, PyObject *note)	modelled	c-wp-Objects-exceptions-c-PyException-AddNote-L4646	c-wp (CPython 3.15.2 source-AST mirror)

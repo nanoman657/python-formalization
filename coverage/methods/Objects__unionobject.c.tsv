@@ -1,19 +1,19 @@
 file	line	endline	name	signature	status	entry	note
 Objects/unionobject.c	20	32	unionobject_dealloc	unionobject_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (unionobject_dealloc)
 Objects/unionobject.c	35	43	union_traverse	union_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (union_traverse)
-Objects/unionobject.c	46	68	union_hash	union_hash(PyObject *self)	todo		
+Objects/unionobject.c	46	68	union_hash	union_hash(PyObject *self)	modelled	c-wp-Objects-unionobject-c-union-hash-L46	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unionobject.c	71	110	unions_equal	unions_equal(unionobject *a, unionobject *b)	todo		
 Objects/unionobject.c	113	129	union_richcompare	union_richcompare(PyObject *a, PyObject *b, int op)	modelled	c-wp-Objects-unionobject-c-union-richcompare-L113	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unionobject.c	143	157	unionbuilder_init	unionbuilder_init(unionbuilder *ub, bool is_checked)	todo		
 Objects/unionobject.c	160	165	unionbuilder_finalize	unionbuilder_finalize(unionbuilder *ub)	modelled	c-wp-Objects-unionobject-c-unionbuilder-finalize-L160	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unionobject.c	168	205	unionbuilder_add_single_unchecked	unionbuilder_add_single_unchecked(unionbuilder *ub, PyObject *arg)	todo		
-Objects/unionobject.c	208	229	unionbuilder_add_single	unionbuilder_add_single(unionbuilder *ub, PyObject *arg)	todo		
-Objects/unionobject.c	232	241	unionbuilder_add_tuple	unionbuilder_add_tuple(unionbuilder *ub, PyObject *tuple)	todo		
-Objects/unionobject.c	244	255	is_unionable	is_unionable(PyObject *obj)	todo		changed-in-3.15:
-Objects/unionobject.c	258	277	_Py_union_type_or	_Py_union_type_or(PyObject* self, PyObject* other)	todo		
+Objects/unionobject.c	208	229	unionbuilder_add_single	unionbuilder_add_single(unionbuilder *ub, PyObject *arg)	modelled	c-wp-Objects-unionobject-c-unionbuilder-add-single-L208	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/unionobject.c	232	241	unionbuilder_add_tuple	unionbuilder_add_tuple(unionbuilder *ub, PyObject *tuple)	modelled	c-wp-Objects-unionobject-c-unionbuilder-add-tuple-L232	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/unionobject.c	244	255	is_unionable	is_unionable(PyObject *obj)	modelled	c-wp-Objects-unionobject-c-is-unionable-L244	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/unionobject.c	258	277	_Py_union_type_or	_Py_union_type_or(PyObject* self, PyObject* other)	modelled	c-wp-Objects-unionobject-c-Py-union-type-or-L258	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unionobject.c	280	318	union_repr	union_repr(PyObject *self)	todo		
 Objects/unionobject.c	327	339	union_init_parameters	union_init_parameters(unionobject *alias)	modelled	c-wp-Objects-unionobject-c-union-init-parameters-L327	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/unionobject.c	342	357	union_getitem	union_getitem(PyObject *self, PyObject *item)	todo		
+Objects/unionobject.c	342	357	union_getitem	union_getitem(PyObject *self, PyObject *item)	modelled	c-wp-Objects-unionobject-c-union-getitem-L342	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unionobject.c	364	371	union_parameters	union_parameters(PyObject *self, void *Py_UNUSED(unused))	modelled	c-wp-Objects-unionobject-c-union-parameters-L364	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unionobject.c	374	377	union_name	union_name(PyObject *Py_UNUSED(self), void *Py_UNUSED(ignored))	modelled	c-wp-Objects-unionobject-c-union-name-L374	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unionobject.c	380	383	union_origin	union_origin(PyObject *Py_UNUSED(self), void *Py_UNUSED(ignored))	modelled	c-wp-Objects-unionobject-c-union-origin-L380	c-wp (CPython 3.15.2 source-AST mirror)

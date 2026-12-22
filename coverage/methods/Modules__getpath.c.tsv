@@ -1,12 +1,12 @@
 file	line	endline	name	signature	status	entry	note
-Modules/getpath.c	64	85	getpath_abspath	getpath_abspath(PyObject *Py_UNUSED(self), PyObject *args)	todo		
-Modules/getpath.c	89	101	getpath_basename	getpath_basename(PyObject *Py_UNUSED(self), PyObject *args)	todo		
+Modules/getpath.c	64	85	getpath_abspath	getpath_abspath(PyObject *Py_UNUSED(self), PyObject *args)	modelled	c-wp-Modules-getpath-c-getpath-abspath-L64	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/getpath.c	89	101	getpath_basename	getpath_basename(PyObject *Py_UNUSED(self), PyObject *args)	modelled	c-wp-Modules-getpath-c-getpath-basename-L89	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/getpath.c	105	117	getpath_dirname	getpath_dirname(PyObject *Py_UNUSED(self), PyObject *args)	modelled	c-wp-Modules-getpath-c-getpath-dirname-L105	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/getpath.c	121	135	getpath_isabs	getpath_isabs(PyObject *Py_UNUSED(self), PyObject *args)	todo		
-Modules/getpath.c	139	170	getpath_hassuffix	getpath_hassuffix(PyObject *Py_UNUSED(self), PyObject *args)	todo		
-Modules/getpath.c	174	195	getpath_isdir	getpath_isdir(PyObject *Py_UNUSED(self), PyObject *args)	todo		
-Modules/getpath.c	199	220	getpath_isfile	getpath_isfile(PyObject *Py_UNUSED(self), PyObject *args)	todo		
-Modules/getpath.c	224	252	getpath_isxfile	getpath_isxfile(PyObject *Py_UNUSED(self), PyObject *args)	todo		
+Modules/getpath.c	121	135	getpath_isabs	getpath_isabs(PyObject *Py_UNUSED(self), PyObject *args)	modelled	c-wp-Modules-getpath-c-getpath-isabs-L121	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/getpath.c	139	170	getpath_hassuffix	getpath_hassuffix(PyObject *Py_UNUSED(self), PyObject *args)	modelled	c-wp-Modules-getpath-c-getpath-hassuffix-L139	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/getpath.c	174	195	getpath_isdir	getpath_isdir(PyObject *Py_UNUSED(self), PyObject *args)	modelled	c-wp-Modules-getpath-c-getpath-isdir-L174	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/getpath.c	199	220	getpath_isfile	getpath_isfile(PyObject *Py_UNUSED(self), PyObject *args)	modelled	c-wp-Modules-getpath-c-getpath-isfile-L199	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/getpath.c	224	252	getpath_isxfile	getpath_isxfile(PyObject *Py_UNUSED(self), PyObject *args)	modelled	c-wp-Modules-getpath-c-getpath-isxfile-L224	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/getpath.c	256	337	getpath_joinpath	getpath_joinpath(PyObject *Py_UNUSED(self), PyObject *args)	todo		
 Modules/getpath.c	341	423	getpath_readlines	getpath_readlines(PyObject *Py_UNUSED(self), PyObject *args)	todo		changed-in-3.15:
 Modules/getpath.c	427	565	getpath_realpath	getpath_realpath(PyObject *Py_UNUSED(self) , PyObject *args)	todo		

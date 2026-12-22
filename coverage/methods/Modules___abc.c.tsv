@@ -7,14 +7,14 @@ Modules/_abc.c	83	90	set_cache_version	set_cache_version(_abc_data *impl, uint64
 Modules/_abc.c	93	101	abc_data_traverse	abc_data_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (abc_data_traverse)
 Modules/_abc.c	104	111	abc_data_clear	abc_data_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (abc_data_clear)
 Modules/_abc.c	114	121	abc_data_dealloc	abc_data_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (abc_data_dealloc)
-Modules/_abc.c	124	143	abc_data_new	abc_data_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		
-Modules/_abc.c	165	178	_get_impl	_get_impl(PyObject *module, PyObject *self)	todo		
+Modules/_abc.c	124	143	abc_data_new	abc_data_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	modelled	c-wp-Modules-abc-c-abc-data-new-L124	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_abc.c	165	178	_get_impl	_get_impl(PyObject *module, PyObject *self)	modelled	c-wp-Modules-abc-c-get-impl-L165	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_abc.c	181	201	_in_weak_set	_in_weak_set(_abc_data *impl, PyObject **pset, PyObject *obj)	modelled	c-wp-Modules-abc-c-in-weak-set-L181	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_abc.c	204	216	_destroy	_destroy(PyObject *setweakref, PyObject *objweakref)	modelled	c-wp-Modules-abc-c-destroy-L204	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_abc.c	223	257	_add_to_weak_set	_add_to_weak_set(_abc_data *impl, PyObject **pset, PyObject *obj)	todo		
-Modules/_abc.c	271	288	_abc__reset_registry	_abc__reset_registry(PyObject *module, PyObject *self) /*[clinic end generated code: output=92d591a43566cc10 input=12a0b7eb339ac35c]*/	todo		
-Modules/_abc.c	302	325	_abc__reset_caches	_abc__reset_caches(PyObject *module, PyObject *self) /*[clinic end generated code: output=f296f0d5c513f80c input=c0ac616fd8acfb6f]*/	todo		
-Modules/_abc.c	341	358	_abc__get_dump	_abc__get_dump(PyObject *module, PyObject *self) /*[clinic end generated code: output=9d9569a8e2c1c443 input=2c5deb1bfe9e3c79]*/	todo		
+Modules/_abc.c	271	288	_abc__reset_registry	_abc__reset_registry(PyObject *module, PyObject *self) /*[clinic end generated code: output=92d591a43566cc10 input=12a0b7eb339ac35c]*/	modelled	c-wp-Modules-abc-c-abc-reset-registry-L271	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_abc.c	302	325	_abc__reset_caches	_abc__reset_caches(PyObject *module, PyObject *self) /*[clinic end generated code: output=f296f0d5c513f80c input=c0ac616fd8acfb6f]*/	modelled	c-wp-Modules-abc-c-abc-reset-caches-L302	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_abc.c	341	358	_abc__get_dump	_abc__get_dump(PyObject *module, PyObject *self) /*[clinic end generated code: output=9d9569a8e2c1c443 input=2c5deb1bfe9e3c79]*/	modelled	c-wp-Modules-abc-c-abc-get-dump-L341	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_abc.c	362	482	compute_abstract_methods	compute_abstract_methods(PyObject *self)	todo		
 Modules/_abc.c	497	544	_abc__abc_init	_abc__abc_init(PyObject *module, PyObject *self) /*[clinic end generated code: output=594757375714cda1 input=0b3513f947736d39]*/	todo		
 Modules/_abc.c	558	607	_abc__abc_register_impl	_abc__abc_register_impl(PyObject *module, PyObject *self, PyObject *subclass) /*[clinic end generated code: output=7851e7668c963524 input=135ab13a581b4414]*/	todo		

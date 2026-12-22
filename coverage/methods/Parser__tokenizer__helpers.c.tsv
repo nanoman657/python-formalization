@@ -15,6 +15,6 @@ Parser/tokenizer/helpers.c	377	403	get_normal_name	get_normal_name(const char *s
 Parser/tokenizer/helpers.c	407	453	get_coding_spec	get_coding_spec(const char *s, char **spec, Py_ssize_t size, struct tok_state *tok)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
 Parser/tokenizer/helpers.c	460	510	_PyTokenizer_check_coding_spec	_PyTokenizer_check_coding_spec(const char* line, Py_ssize_t size, struct tok_state *tok, int set_readline(struct tok_state *, const char *))	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
 Parser/tokenizer/helpers.c	518	574	valid_utf8	valid_utf8(const unsigned char* s)	todo		
-Parser/tokenizer/helpers.c	577	610	_PyTokenizer_ensure_utf8	_PyTokenizer_ensure_utf8(const char *line, struct tok_state *tok, int lineno)	todo		changed-in-3.15:
+Parser/tokenizer/helpers.c	577	610	_PyTokenizer_ensure_utf8	_PyTokenizer_ensure_utf8(const char *line, struct tok_state *tok, int lineno)	modelled	c-wp-Parser-tokenizer-helpers-c-PyTokenizer-ensure-utf8-L577	c-wp (CPython 3.15.2 source-AST mirror)
 Parser/tokenizer/helpers.c	617	641	_PyTokenizer_print_escape	_PyTokenizer_print_escape(FILE *f, const char *s, Py_ssize_t size)	excluded		test-support: Py_DEBUG tracing only
 Parser/tokenizer/helpers.c	644	649	_PyTokenizer_tok_dump	_PyTokenizer_tok_dump(int type, char *start, char *end)	excluded		test-support: Py_DEBUG tracing only

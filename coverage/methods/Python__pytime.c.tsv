@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Python/pytime.c	62	74	_PyTime_GCD	_PyTime_GCD(PyTime_t x, PyTime_t y)	todo		
+Python/pytime.c	62	74	_PyTime_GCD	_PyTime_GCD(PyTime_t x, PyTime_t y)	modelled	c-wp-Python-pytime-c-PyTime-GCD-L62	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	78	88	_PyTimeFraction_Set	_PyTimeFraction_Set(_PyTimeFraction *frac, PyTime_t numer, PyTime_t denom)	modelled	c-wp-Python-pytime-c-PyTimeFraction-Set-L78	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	92	95	_PyTimeFraction_Resolution	_PyTimeFraction_Resolution(const _PyTimeFraction *frac)	modelled	c-wp-Python-pytime-c-PyTimeFraction-Resolution-L92	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	99	103	pytime_time_t_overflow	pytime_time_t_overflow(void)	modelled	c-wp-Python-pytime-c-pytime-time-t-overflow-L99	c-wp (CPython 3.15.2 source-AST mirror)
@@ -18,16 +18,16 @@ Python/pytime.c	284	302	_PyTime_calc_yday	_PyTime_calc_yday(const SYSTEMTIME *st
 Python/pytime.c	309	362	_PyTime_windows_filetime	_PyTime_windows_filetime(time_t timer, struct tm *tm, int is_local)	excluded		platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Python/pytime.c); not in the Linux build this project models
 Python/pytime.c	369	377	pytime_round_half_even	pytime_round_half_even(double x)	modelled	c-wp-Python-pytime-c-pytime-round-half-even-L369	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	381	401	pytime_round	pytime_round(double x, _PyTime_round_t round)	modelled	c-wp-Python-pytime-c-pytime-round-L381	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pytime.c	405	449	pytime_double_to_denominator	pytime_double_to_denominator(double d, time_t *sec, long *numerator, long idenominator, _PyTime_round_t round)	todo		
+Python/pytime.c	405	449	pytime_double_to_denominator	pytime_double_to_denominator(double d, time_t *sec, long *numerator, long idenominator, _PyTime_round_t round)	modelled	c-wp-Python-pytime-c-pytime-double-to-denominator-L405	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	453	480	pytime_object_to_denominator	pytime_object_to_denominator(PyObject *obj, time_t *sec, long *numerator, long denominator, _PyTime_round_t round)	modelled	c-wp-Python-pytime-c-pytime-object-to-denominator-L453	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pytime.c	484	518	_PyTime_ObjectToTime_t	_PyTime_ObjectToTime_t(PyObject *obj, time_t *sec, _PyTime_round_t round)	todo		changed-in-3.15:
+Python/pytime.c	484	518	_PyTime_ObjectToTime_t	_PyTime_ObjectToTime_t(PyObject *obj, time_t *sec, _PyTime_round_t round)	modelled	c-wp-Python-pytime-c-PyTime-ObjectToTime-t-L484	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	522	526	_PyTime_ObjectToTimespec	_PyTime_ObjectToTimespec(PyObject *obj, time_t *sec, long *nsec, _PyTime_round_t round)	modelled	c-wp-Python-pytime-c-PyTime-ObjectToTimespec-L522	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	530	534	_PyTime_ObjectToTimeval	_PyTime_ObjectToTimeval(PyObject *obj, time_t *sec, long *usec, _PyTime_round_t round)	modelled	c-wp-Python-pytime-c-PyTime-ObjectToTimeval-L530	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	538	551	_PyTime_FromSeconds	_PyTime_FromSeconds(int seconds)	modelled	c-wp-Python-pytime-c-PyTime-FromSeconds-L538	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	555	559	_PyTime_FromMicrosecondsClamp	_PyTime_FromMicrosecondsClamp(PyTime_t us)	modelled	c-wp-Python-pytime-c-PyTime-FromMicrosecondsClamp-L555	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pytime.c	564	584	pytime_fromtimespec	pytime_fromtimespec(PyTime_t *tp, const struct timespec *ts, int raise_exc)	todo		
+Python/pytime.c	564	584	pytime_fromtimespec	pytime_fromtimespec(PyTime_t *tp, const struct timespec *ts, int raise_exc)	modelled	c-wp-Python-pytime-c-pytime-fromtimespec-L564	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	587	590	_PyTime_FromTimespec	_PyTime_FromTimespec(PyTime_t *tp, const struct timespec *ts)	modelled	c-wp-Python-pytime-c-PyTime-FromTimespec-L587	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pytime.c	596	614	pytime_fromtimeval	pytime_fromtimeval(PyTime_t *tp, struct timeval *tv, int raise_exc)	todo		
+Python/pytime.c	596	614	pytime_fromtimeval	pytime_fromtimeval(PyTime_t *tp, struct timeval *tv, int raise_exc)	modelled	c-wp-Python-pytime-c-pytime-fromtimeval-L596	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	618	621	_PyTime_FromTimeval	_PyTime_FromTimeval(PyTime_t *tp, struct timeval *tv)	modelled	c-wp-Python-pytime-c-PyTime-FromTimeval-L618	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	626	647	pytime_from_double	pytime_from_double(PyTime_t *tp, double value, _PyTime_round_t round, long unit_to_ns)	modelled	c-wp-Python-pytime-c-pytime-from-double-L626	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	651	686	pytime_from_object	pytime_from_object(PyTime_t *tp, PyObject *obj, _PyTime_round_t round, long unit_to_ns)	todo		changed-in-3.15:
