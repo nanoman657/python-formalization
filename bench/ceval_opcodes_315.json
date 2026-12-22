@@ -1,0 +1,152 @@
+{
+  "NOP": {
+    "pops": 0,
+    "pushes": 0,
+    "inputs": [],
+    "outputs": []
+  },
+  "POP_TOP": {
+    "pops": 1,
+    "pushes": 0,
+    "inputs": [
+      "value"
+    ],
+    "outputs": []
+  },
+  "PUSH_NULL": {
+    "pops": 0,
+    "pushes": 1,
+    "inputs": [],
+    "outputs": [
+      "res"
+    ]
+  },
+  "COPY": {
+    "pops": 2,
+    "pushes": 3,
+    "inputs": [
+      "bottom",
+      "unused[oparg-1]"
+    ],
+    "outputs": [
+      "bottom",
+      "unused[oparg-1]",
+      "top"
+    ]
+  },
+  "SWAP": {
+    "pops": 3,
+    "pushes": 3,
+    "inputs": [
+      "bottom",
+      "unused[oparg-2]",
+      "top"
+    ],
+    "outputs": [
+      "bottom",
+      "unused[oparg-2]",
+      "top"
+    ]
+  },
+  "LOAD_FAST": {
+    "pops": 0,
+    "pushes": 1,
+    "inputs": [],
+    "outputs": [
+      "value"
+    ]
+  },
+  "LOAD_FAST_CHECK": {
+    "pops": 0,
+    "pushes": 1,
+    "inputs": [],
+    "outputs": [
+      "value"
+    ]
+  },
+  "LOAD_FAST_AND_CLEAR": {
+    "pops": 0,
+    "pushes": 1,
+    "inputs": [],
+    "outputs": [
+      "value"
+    ]
+  },
+  "LOAD_FAST_LOAD_FAST": {
+    "pops": 0,
+    "pushes": 2,
+    "inputs": [],
+    "outputs": [
+      "value1",
+      "value2"
+    ]
+  },
+  "LOAD_FAST_BORROW_LOAD_FAST_BORROW": {
+    "pops": 0,
+    "pushes": 2,
+    "inputs": [],
+    "outputs": [
+      "value1",
+      "value2"
+    ]
+  },
+  "STORE_FAST_LOAD_FAST": {
+    "pops": 1,
+    "pushes": 1,
+    "inputs": [
+      "value1"
+    ],
+    "outputs": [
+      "value2"
+    ]
+  },
+  "STORE_FAST_STORE_FAST": {
+    "pops": 2,
+    "pushes": 0,
+    "inputs": [
+      "value2",
+      "value1"
+    ],
+    "outputs": []
+  },
+  "LOAD_CONST": {
+    "pops": 0,
+    "pushes": 1,
+    "inputs": [],
+    "outputs": [
+      "value"
+    ]
+  },
+  "LOAD_SMALL_INT": {
+    "pops": 0,
+    "pushes": 1,
+    "inputs": [],
+    "outputs": [
+      "value"
+    ]
+  },
+  "LOAD_COMMON_CONSTANT": {
+    "pops": 0,
+    "pushes": 1,
+    "inputs": [],
+    "outputs": [
+      "value"
+    ]
+  },
+  "UNARY_NOT": {
+    "pops": 1,
+    "pushes": 1,
+    "inputs": [
+      "value"
+    ],
+    "outputs": [
+      "res"
+    ]
+  },
+  "JUMP_FORWARD": {
+    "pops": 0,
+    "pushes": 0,
+    "inputs": [],
+    "outputs": []
+  }
+}
