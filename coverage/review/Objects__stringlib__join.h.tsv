@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Objects/stringlib/join.h	156	stringlib_bytes_join	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-stringlib-join-h-stringlib-bytes-join-L156) at Objects/stringlib/join.h:156-172 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

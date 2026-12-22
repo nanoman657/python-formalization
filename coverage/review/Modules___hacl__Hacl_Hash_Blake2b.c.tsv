@@ -1,0 +1,25 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_hacl/Hacl_Hash_Blake2b.c	35	update_block	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	493	Hacl_Hash_Blake2b_init	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	579	update_key	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	596	Hacl_Hash_Blake2b_update_multi	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	618	Hacl_Hash_Blake2b_update_last	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	638	update_blocks	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	671	update	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	687	Hacl_Hash_Blake2b_finish	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	709	malloc_raw	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	924	Hacl_Hash_Blake2b_malloc_with_params_and_key	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	947	Hacl_Hash_Blake2b_malloc_with_key	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	970	Hacl_Hash_Blake2b_malloc	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	975	index_of_state	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	985	reset_raw	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	1109	Hacl_Hash_Blake2b_reset_with_key_and_params	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	1127	Hacl_Hash_Blake2b_reset_with_key	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	1147	function	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	1160	Hacl_Hash_Blake2b_update	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	1374	Hacl_Hash_Blake2b_digest	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	1453	Hacl_Hash_Blake2b_info	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	1466	Hacl_Hash_Blake2b_free	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	1482	Hacl_Hash_Blake2b_copy	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	1602	Hacl_Hash_Blake2b_hash_with_key	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_Blake2b.c	1627	Hacl_Hash_Blake2b_hash_with_key_and_params	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code

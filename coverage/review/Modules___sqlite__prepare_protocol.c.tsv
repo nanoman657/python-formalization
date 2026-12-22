@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_sqlite/prepare_protocol.c	34	pysqlite_prepare_protocol_init	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sqlite-prepare-protocol-c-pysqlite-prepare-protocol-init-L34) at Modules/_sqlite/prepare_protocol.c:34-37 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_sqlite/prepare_protocol.c	40	pysqlite_prepare_protocol_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (pysqlite_prepare_protocol_dealloc)
+Modules/_sqlite/prepare_protocol.c	67	pysqlite_prepare_protocol_setup_types	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sqlite-prepare-protocol-c-pysqlite-prepare-protocol-setup-types-L67) at Modules/_sqlite/prepare_protocol.c:67-76 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

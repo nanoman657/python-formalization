@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Parser/tokenizer/file_tokenizer.c	125	fp_getc	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Parser-tokenizer-file-tokenizer-c-fp-getc-L125) at Parser/tokenizer/file_tokenizer.c:125-127 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Parser/tokenizer/file_tokenizer.c	130	fp_ungetc	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Parser-tokenizer-file-tokenizer-c-fp-ungetc-L130) at Parser/tokenizer/file_tokenizer.c:130-132 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Parser/tokenizer/file_tokenizer.c	416	fdopen_borrow	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Parser-tokenizer-file-tokenizer-c-fdopen-borrow-L416) at Parser/tokenizer/file_tokenizer.c:416-421 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Parser/tokenizer/file_tokenizer.c	424	fdopen_borrow	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Parser-tokenizer-file-tokenizer-c-fdopen-borrow-L424) at Parser/tokenizer/file_tokenizer.c:424-430 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

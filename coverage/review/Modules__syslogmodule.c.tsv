@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/syslogmodule.c	75	is_main_interpreter	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/syslogmodule.c (is_main_interpreter)
+Modules/syslogmodule.c	81	syslog_get_argv	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/syslogmodule.c (syslog_get_argv)
+Modules/syslogmodule.c	150	syslog_openlog_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/syslogmodule.c (syslog_openlog_impl)
+Modules/syslogmodule.c	215	syslog_syslog_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/syslogmodule.c (syslog_syslog_impl)
+Modules/syslogmodule.c	257	syslog_closelog_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/syslogmodule.c (syslog_closelog_impl)
+Modules/syslogmodule.c	289	syslog_setlogmask_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/syslogmodule.c (syslog_setlogmask_impl)
+Modules/syslogmodule.c	315	syslog_LOG_MASK_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/syslogmodule.c (syslog_LOG_MASK_impl)
+Modules/syslogmodule.c	331	syslog_LOG_UPTO_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/syslogmodule.c (syslog_LOG_UPTO_impl)
+Modules/syslogmodule.c	351	syslog_exec	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/syslogmodule.c (syslog_exec)
+Modules/syslogmodule.c	467	PyInit_syslog	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/syslogmodule.c (PyInit_syslog)

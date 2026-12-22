@@ -1,0 +1,20 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testcapi/codec.c	7	codec_register	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/codec.c	16	codec_unregister	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/codec.c	25	codec_known_encoding	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/codec.c	37	codec_encode	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/codec.c	49	codec_decode	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/codec.c	61	codec_encoder	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/codec.c	71	codec_decoder	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/codec.c	81	codec_incremental_encoder	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/codec.c	92	codec_incremental_decoder	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/codec.c	103	codec_stream_reader	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/codec.c	115	codec_stream_writer	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/codec.c	129	codec_register_error	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/codec.c	143	codec_lookup_error	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/codec.c	153	codec_strict_errors	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/codec.c	160	codec_ignore_errors	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/codec.c	167	codec_replace_errors	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/codec.c	174	codec_xmlcharrefreplace_errors	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/codec.c	181	codec_backslashreplace_errors	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/codec.c	214	_PyTestCapi_Init_Codec	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

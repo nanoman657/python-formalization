@@ -1,0 +1,15 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testcapi/long.c	37	pylong_fromunicodeobject	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/long.c	51	pylong_asnativebytes	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/long.c	76	pylong_fromnativebytes	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/long.c	97	pylong_getsign	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/long.c	109	pylong_ispositive	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/long.c	117	pylong_isnegative	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/long.c	125	pylong_iszero	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/long.c	133	pylong_aspid	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/long.c	145	layout_to_dict	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/long.c	156	pylong_export	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/long.c	208	pylongwriter_create	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/long.c	258	pylongwriter_finish_bug	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/long.c	277	get_pylong_layout	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/long.c	302	_PyTestCapi_Init_Long	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

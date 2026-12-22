@@ -1,0 +1,18 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testcapi/vectorcall.c	18	fastcall_args	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/vectorcall.c	44	_testcapi_pyobject_fastcalldict_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/vectorcall.c	75	_testcapi_pyobject_vectorcall_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/vectorcall.c	105	override_vectorcall	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/vectorcall.c	112	function_setvectorcall	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/vectorcall.c	131	_testcapi_pyvectorcall_call_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/vectorcall.c	148	VectorCallClass_tpcall	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/vectorcall.c	176	_testcapi_VectorCallClass_set_vectorcall_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/vectorcall.c	227	_testcapi_make_vectorcall_class_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/vectorcall.c	256	_testcapi_has_vectorcall_flag_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/vectorcall.c	279	MethodDescriptor_vectorcall	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/vectorcall.c	289	MethodDescriptor_new	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/vectorcall.c	297	func_descr_get	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/vectorcall.c	306	nop_descr_get	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/vectorcall.c	312	call_return_args	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/vectorcall.c	349	MethodDescriptor2_new	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/vectorcall.c	372	_PyTestCapi_Init_Vectorcall	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

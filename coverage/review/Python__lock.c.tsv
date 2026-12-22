@@ -1,0 +1,34 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/lock.c	44	_Py_yield	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-lock-c-Py-yield-L44) at Python/lock.c:44-51 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/lock.c	54	_PyMutex_LockTimed	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PyMutex_LockTimed)
+Python/lock.c	161	mutex_unpark	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (mutex_unpark)
+Python/lock.c	184	_PyMutex_TryUnlock	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PyMutex_TryUnlock)
+Python/lock.c	212	_PyRawMutex_LockSlow	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PyRawMutex_LockSlow)
+Python/lock.c	252	_PyRawMutex_UnlockSlow	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PyRawMutex_UnlockSlow)
+Python/lock.c	277	_PyEvent_IsSet	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-lock-c-PyEvent-IsSet-L277) at Python/lock.c:277-281 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/lock.c	284	_PyEvent_Notify	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-lock-c-PyEvent-Notify-L284) at Python/lock.c:284-299 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/lock.c	302	PyEvent_Wait	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-lock-c-PyEvent-Wait-L302) at Python/lock.c:302-306 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/lock.c	309	PyEvent_WaitTimed	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-lock-c-PyEvent-WaitTimed-L309) at Python/lock.c:309-329 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/lock.c	332	unlock_once	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (unlock_once)
+Python/lock.c	390	recursive_mutex_is_owned_by	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (recursive_mutex_is_owned_by)
+Python/lock.c	396	_PyRecursiveMutex_IsLockedByCurrentThread	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PyRecursiveMutex_IsLockedByCurrentThread)
+Python/lock.c	402	_PyRecursiveMutex_Lock	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PyRecursiveMutex_Lock)
+Python/lock.c	415	_PyRecursiveMutex_LockTimed	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PyRecursiveMutex_LockTimed)
+Python/lock.c	431	_PyRecursiveMutex_Unlock	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PyRecursiveMutex_Unlock)
+Python/lock.c	440	_PyRecursiveMutex_TryUnlock	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PyRecursiveMutex_TryUnlock)
+Python/lock.c	463	_PyRecursiveMutex_at_fork_reinit	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PyRecursiveMutex_at_fork_reinit)
+Python/lock.c	480	rwmutex_set_parked_and_wait	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (rwmutex_set_parked_and_wait)
+Python/lock.c	498	rwmutex_reader_count	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (rwmutex_reader_count)
+Python/lock.c	504	_PyRWMutex_RLock	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PyRWMutex_RLock)
+Python/lock.c	535	_PyRWMutex_RUnlock	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PyRWMutex_RUnlock)
+Python/lock.c	548	_PyRWMutex_Lock	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PyRWMutex_Lock)
+Python/lock.c	569	_PyRWMutex_Unlock	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PyRWMutex_Unlock)
+Python/lock.c	583	_PySeqLock_LockWrite	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PySeqLock_LockWrite)
+Python/lock.c	604	_PySeqLock_AbandonWrite	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PySeqLock_AbandonWrite)
+Python/lock.c	611	_PySeqLock_UnlockWrite	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PySeqLock_UnlockWrite)
+Python/lock.c	618	_PySeqLock_BeginRead	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PySeqLock_BeginRead)
+Python/lock.c	629	_PySeqLock_EndRead	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PySeqLock_EndRead)
+Python/lock.c	644	_PySeqLock_AfterFork	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (_PySeqLock_AfterFork)
+Python/lock.c	658	PyMutex_Lock	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (PyMutex_Lock)
+Python/lock.c	665	PyMutex_Unlock	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (PyMutex_Unlock)
+Python/lock.c	675	PyMutex_IsLocked	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (PyMutex_IsLocked)

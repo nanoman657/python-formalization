@@ -1,0 +1,22 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_abc.c	28	get_abc_state	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-get-abc-state-L28) at Modules/_abc.c:28-33 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_abc.c	36	get_invalidation_counter	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-get-invalidation-counter-L36) at Modules/_abc.c:36-43 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_abc.c	46	increment_invalidation_counter	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-increment-invalidation-counter-L46) at Modules/_abc.c:46-53 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_abc.c	73	get_cache_version	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-get-cache-version-L73) at Modules/_abc.c:73-80 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_abc.c	83	set_cache_version	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-set-cache-version-L83) at Modules/_abc.c:83-90 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_abc.c	93	abc_data_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (abc_data_traverse)
+Modules/_abc.c	104	abc_data_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (abc_data_clear)
+Modules/_abc.c	114	abc_data_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (abc_data_dealloc)
+Modules/_abc.c	124	abc_data_new	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-abc-data-new-L124) at Modules/_abc.c:124-143 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_abc.c	165	_get_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-get-impl-L165) at Modules/_abc.c:165-178 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_abc.c	181	_in_weak_set	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-in-weak-set-L181) at Modules/_abc.c:181-201 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_abc.c	204	_destroy	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-destroy-L204) at Modules/_abc.c:204-216 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_abc.c	271	_abc__reset_registry	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-abc-reset-registry-L271) at Modules/_abc.c:271-288 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_abc.c	302	_abc__reset_caches	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-abc-reset-caches-L302) at Modules/_abc.c:302-325 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_abc.c	341	_abc__get_dump	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-abc-get-dump-L341) at Modules/_abc.c:341-358 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_abc.c	932	_abc_get_cache_token_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-abc-get-cache-token-impl-L932) at Modules/_abc.c:932-937 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_abc.c	952	_abcmodule_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (_abcmodule_exec)
+Modules/_abc.c	965	_abcmodule_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (_abcmodule_traverse)
+Modules/_abc.c	973	_abcmodule_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (_abcmodule_clear)
+Modules/_abc.c	981	_abcmodule_free	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-abcmodule-free-L981) at Modules/_abc.c:981-984 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_abc.c	1007	PyInit__abc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__abc)

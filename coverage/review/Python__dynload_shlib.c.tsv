@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/dynload_shlib.c	64	_PyImport_FindSharedFuncptr	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: interpreter startup/allocator plumbing in Python/dynload_shlib.c (_PyImport_FindSharedFuncptr)

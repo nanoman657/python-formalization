@@ -1,0 +1,13 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testlimitedcapi/type.c	29	get_heaptype_for_name	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/type.c	37	get_type_name	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/type.c	48	get_type_qualname	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/type.c	59	get_type_fullyqualname	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/type.c	70	get_type_module_name	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/type.c	81	type_modified	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/type.c	93	type_ready	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/type.c	110	type_freeze	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/type.c	124	type_clearcache	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/type.c	136	type_getflags	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/type.c	149	type_issubtype	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/type.c	179	_PyTestLimitedCAPI_Init_Type	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

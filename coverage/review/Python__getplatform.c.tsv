@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/getplatform.c	9	Py_GetPlatform	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: interpreter startup/allocator plumbing in Python/getplatform.c (Py_GetPlatform)

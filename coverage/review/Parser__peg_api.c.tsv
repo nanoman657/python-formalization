@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Parser/peg_api.c	6	_PyParser_ASTFromString	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Parser-peg-api-c-PyParser-ASTFromString-L6) at Parser/peg_api.c:6-17 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Parser/peg_api.c	20	_PyParser_ASTFromFile	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Parser-peg-api-c-PyParser-ASTFromFile-L20) at Parser/peg_api.c:20-29 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Parser/peg_api.c	32	_PyParser_InteractiveASTFromFile	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Parser-peg-api-c-PyParser-InteractiveASTFromFile-L32) at Parser/peg_api.c:32-42 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

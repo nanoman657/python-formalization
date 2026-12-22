@@ -1,0 +1,6 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_uuidmodule.c	28	py_uuid_generate_time_safe	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/_uuidmodule.c (py_uuid_generate_time_safe)
+Modules/_uuidmodule.c	56	py_UuidCreate	FAITHFUL	-	-	-	Exclusion reason verified: platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Modules/_uuidmodule.c); not in the Linux build this project models
+Modules/_uuidmodule.c	82	py_windows_has_stable_node	FAITHFUL	-	-	-	Exclusion reason verified: platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Modules/_uuidmodule.c); not in the Linux build this project models
+Modules/_uuidmodule.c	95	uuid_exec	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/_uuidmodule.c (uuid_exec)
+Modules/_uuidmodule.c	151	PyInit__uuid	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/_uuidmodule.c (PyInit__uuid)

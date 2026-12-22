@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/rotatingtree.c	17	randombits	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-rotatingtree-c-randombits-L17) at Modules/rotatingtree.c:17-29 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/rotatingtree.c	35	RotatingTree_Add	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-rotatingtree-c-RotatingTree-Add-L35) at Modules/rotatingtree.c:35-46 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/rotatingtree.c	111	RotatingTree_Enum	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-rotatingtree-c-RotatingTree-Enum-L111) at Modules/rotatingtree.c:111-125 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

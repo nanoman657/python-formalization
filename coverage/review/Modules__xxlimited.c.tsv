@@ -1,0 +1,22 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/xxlimited.c	118	Xxo_state_from_type	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	154	Xxo_get_data	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	170	Xxo_get_data_DuringGC	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	188	Xxo_new	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	230	Xxo_traverse	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	246	Xxo_clear	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	259	Xxo_finalize	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	270	Xxo_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	294	Xxo_getattro	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	322	Xxo_setattro	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	371	Xxo_demo	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	410	Xxo_getbuffer	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	428	Xxo_releasebuffer	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	440	Xxo_get_x_exports	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	514	xx_foo	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	531	xx_new	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	557	xx_modexec	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	601	xx_traverse	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	613	xx_clear	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	625	xx_free	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited.c	681	PyModExport_xxlimited	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

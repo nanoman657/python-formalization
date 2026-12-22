@@ -1,0 +1,17 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testlimitedcapi/heaptype_relative.c	20	make_sized_heaptypes	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/heaptype_relative.c	82	var_heaptype_set_data_to_3s	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/heaptype_relative.c	100	var_heaptype_get_data	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/heaptype_relative.c	124	subclass_var_heaptype	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/heaptype_relative.c	156	subclass_heaptype	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/heaptype_relative.c	187	heaptype_with_member_extract_and_check_memb	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/heaptype_relative.c	216	heaptype_with_member_get_memb	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/heaptype_relative.c	223	heaptype_with_member_set_memb	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/heaptype_relative.c	234	get_memb_offset	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/heaptype_relative.c	241	heaptype_with_member_get_memb_relative	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/heaptype_relative.c	248	heaptype_with_member_set_memb_relative	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/heaptype_relative.c	264	heapctypewithrelativedict_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/heaptype_relative.c	303	heapctypewithrelativeweakref_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/heaptype_relative.c	359	make_heaptype_with_member_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/heaptype_relative.c	406	test_alignof_max_align_t	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/heaptype_relative.c	432	_PyTestLimitedCAPI_Init_HeaptypeRelative	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_multiprocessing/posixshmem.c	45	_posixshmem_shm_open_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/_multiprocessing/posixshmem.c (_posixshmem_shm_open_impl)
+Modules/_multiprocessing/posixshmem.c	91	_posixshmem_shm_unlink_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/_multiprocessing/posixshmem.c (_posixshmem_shm_unlink_impl)
+Modules/_multiprocessing/posixshmem.c	148	PyInit__posixshmem	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/_multiprocessing/posixshmem.c (PyInit__posixshmem)

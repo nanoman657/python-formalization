@@ -1,0 +1,10 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/Python-tokenize.c	17	get_tokenize_state	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module state accessor
+Python/Python-tokenize.c	57	tokenizeriter_new_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-Python-tokenize-c-tokenizeriter-new-impl-L57) at Python/Python-tokenize.c:57-86 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/Python-tokenize.c	185	_get_current_line	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-Python-tokenize-c-get-current-line-L185) at Python/Python-tokenize.c:185-203 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/Python-tokenize.c	353	tokenizeriter_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: frees the iterator
+Python/Python-tokenize.c	380	tokenizemodule_exec	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: module init
+Python/Python-tokenize.c	411	tokenizemodule_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC traversal
+Python/Python-tokenize.c	419	tokenizemodule_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC clear
+Python/Python-tokenize.c	427	tokenizemodule_free	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC free
+Python/Python-tokenize.c	444	PyInit__tokenize	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: module init

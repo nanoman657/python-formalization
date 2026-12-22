@@ -1,0 +1,12 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/bootstrap_hash.c	55	win32_urandom	FAITHFUL	-	-	-	Exclusion reason verified: platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Python/bootstrap_hash.c); not in the Linux build this project models
+Python/bootstrap_hash.c	92	py_getrandom	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: interpreter startup/allocator plumbing in Python/bootstrap_hash.c (py_getrandom)
+Python/bootstrap_hash.c	213	py_getentropy	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: interpreter startup/allocator plumbing in Python/bootstrap_hash.c (py_getentropy)
+Python/bootstrap_hash.c	302	dev_urandom	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: interpreter startup/allocator plumbing in Python/bootstrap_hash.c (dev_urandom)
+Python/bootstrap_hash.c	400	dev_urandom_close	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: interpreter startup/allocator plumbing in Python/bootstrap_hash.c (dev_urandom_close)
+Python/bootstrap_hash.c	420	lcg_urandom	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: interpreter startup/allocator plumbing in Python/bootstrap_hash.c (lcg_urandom)
+Python/bootstrap_hash.c	478	pyurandom	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: interpreter startup/allocator plumbing in Python/bootstrap_hash.c (pyurandom)
+Python/bootstrap_hash.c	532	_PyOS_URandom	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: interpreter startup/allocator plumbing in Python/bootstrap_hash.c (_PyOS_URandom)
+Python/bootstrap_hash.c	546	_PyOS_URandomNonblock	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: interpreter startup/allocator plumbing in Python/bootstrap_hash.c (_PyOS_URandomNonblock)
+Python/bootstrap_hash.c	553	_Py_HashRandomization_Init	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: interpreter startup/allocator plumbing in Python/bootstrap_hash.c (_Py_HashRandomization_Init)
+Python/bootstrap_hash.c	593	_Py_HashRandomization_Fini	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: interpreter startup/allocator plumbing in Python/bootstrap_hash.c (_Py_HashRandomization_Fini)

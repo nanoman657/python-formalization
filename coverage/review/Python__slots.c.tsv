@@ -1,0 +1,9 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/slots.c	21	kind_name	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-slots-c-kind-name-L21) at Python/slots.c:21-30 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/slots.c	52	_PySlotIterator_Init	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-slots-c-PySlotIterator-Init-L52) at Python/slots.c:52-56 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/slots.c	59	_PySlotIterator_InitLegacy	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-slots-c-PySlotIterator-InitLegacy-L59) at Python/slots.c:59-63 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/slots.c	66	_PySlotIterator_Rewind	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-slots-c-PySlotIterator-Rewind-L66) at Python/slots.c:66-76 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/slots.c	79	seen_index	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-slots-c-seen-index-L79) at Python/slots.c:79-82 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/slots.c	85	seen_mask	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-slots-c-seen-mask-L85) at Python/slots.c:85-88 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/slots.c	91	_PySlotIterator_SawSlot	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-slots-c-PySlotIterator-SawSlot-L91) at Python/slots.c:91-96 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/slots.c	100	advance	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-slots-c-advance-L100) at Python/slots.c:100-110 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

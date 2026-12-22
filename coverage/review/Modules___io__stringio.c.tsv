@@ -1,0 +1,8 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_io/stringio.c	399	_io_StringIO_readline_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-io-stringio-c-io-StringIO-readline-impl-L399) at Modules/_io/stringio.c:399-407 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_io/stringio.c	610	stringio_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC traversal/clear of object references, no Python-visible result
+Modules/_io/stringio.c	622	stringio_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC traversal/clear of object references, no Python-visible result
+Modules/_io/stringio.c	633	stringio_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: frees memory and drops references only; no finalizer, no output
+Modules/_io/stringio.c	651	stringio_new	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-io-stringio-c-stringio-new-L651) at Modules/_io/stringio.c:651-670 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_io/stringio.c	1008	_io_StringIO_closed_get_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-io-stringio-c-io-StringIO-closed-get-impl-L1008) at Modules/_io/stringio.c:1008-1013 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_io/stringio.c	1022	_io_StringIO_line_buffering_get_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-io-stringio-c-io-StringIO-line-buffering-get-impl-L1022) at Modules/_io/stringio.c:1022-1028 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

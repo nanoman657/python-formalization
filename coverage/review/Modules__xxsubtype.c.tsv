@@ -1,0 +1,12 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/xxsubtype.c	32	spamlist_getstate	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxsubtype.c	42	spamlist_setstate	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxsubtype.c	54	spamlist_specialmeth	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxsubtype.c	87	spamlist_init	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxsubtype.c	98	spamlist_state_get	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxsubtype.c	161	spamdict_getstate	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxsubtype.c	171	spamdict_setstate	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxsubtype.c	192	spamdict_init	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxsubtype.c	250	spam_bench	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxsubtype.c	277	xxsubtype_exec	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxsubtype.c	328	PyInit_xxsubtype	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

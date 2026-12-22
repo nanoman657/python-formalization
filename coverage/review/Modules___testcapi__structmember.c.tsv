@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testcapi/structmember.c	55	test_structmembers_new	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/structmember.c	144	test_structmembers_free	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/structmember.c	193	_PyTestCapi_Init_Structmember	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

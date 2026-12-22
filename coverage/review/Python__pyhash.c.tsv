@@ -1,0 +1,8 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/pyhash.c	133	Py_HashPointer	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyhash-c-Py-HashPointer-L133) at Python/pyhash.c:133-140 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pyhash.c	143	PyObject_GenericHash	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyhash-c-PyObject-GenericHash-L143) at Python/pyhash.c:143-146 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pyhash.c	149	Py_HashBuffer	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyhash-c-Py-HashBuffer-L149) at Python/pyhash.c:149-197 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pyhash.c	215	PyHash_GetFuncDef	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyhash-c-PyHash-GetFuncDef-L215) at Python/pyhash.c:215-218 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pyhash.c	472	_Py_KeyedHash	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyhash-c-Py-KeyedHash-L472) at Python/pyhash.c:472-475 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pyhash.c	480	pysiphash	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyhash-c-pysiphash-L480) at Python/pyhash.c:480-484 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pyhash.c	491	pysiphash	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyhash-c-pysiphash-L491) at Python/pyhash.c:491-495 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

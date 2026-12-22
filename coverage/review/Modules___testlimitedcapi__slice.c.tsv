@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testlimitedcapi/slice.c	15	slice_check	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slice.c	22	slice_new	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slice.c	38	slice_getindices	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slice.c	66	slice_getindicesex_macro	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slice.c	98	slice_getindicesex_seq_macro	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slice.c	122	slice_unpack	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slice.c	141	slice_adjustindices	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slice.c	158	slice_getindicesex_func	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slice.c	193	slice_getindicesex_seq_func	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slice.c	237	_PyTestLimitedCAPI_Init_Slice	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

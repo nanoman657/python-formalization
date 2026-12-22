@@ -1,0 +1,7 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_ssl/debughelpers.c	11	_PySSL_msg_callback	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_ssl/debughelpers.c	90	_PySSLContext_get_msg_callback	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_ssl/debughelpers.c	101	_PySSLContext_set_msg_callback	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_ssl/debughelpers.c	131	_PySSL_keylog_callback	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_ssl/debughelpers.c	179	_PySSLContext_get_keylog_filename	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_ssl/debughelpers.c	190	_PySSLContext_set_keylog_filename	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library

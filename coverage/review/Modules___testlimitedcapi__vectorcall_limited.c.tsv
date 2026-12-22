@@ -1,0 +1,7 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testlimitedcapi/vectorcall_limited.c	22	LimitedVectorCallClass_tpcall	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/vectorcall_limited.c	35	LimitedVectorCallClass_new	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/vectorcall_limited.c	54	_testlimitedcapi_call_vectorcall	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/vectorcall_limited.c	107	_testlimitedcapi_call_vectorcall_method	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/vectorcall_limited.c	187	LimitedRelativeVectorCallClass_new	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/vectorcall_limited.c	224	_PyTestLimitedCAPI_Init_VectorcallLimited	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

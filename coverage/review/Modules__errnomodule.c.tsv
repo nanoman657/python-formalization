@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/errnomodule.c	59	_add_errcode	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-errnomodule-c-add-errcode-L59) at Modules/errnomodule.c:59-86 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/errnomodule.c	89	errno_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (errno_exec)
+Modules/errnomodule.c	985	PyInit_errno	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit_errno)

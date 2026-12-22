@@ -44,3 +44,4 @@ Modules/_io/bytesio.c	1257	bytesiobuf_getbuffer	FAITHFUL	yes	yes	yes	The slot ad
 Modules/_io/bytesio.c	1273	bytesiobuf_releasebuffer	FAITHFUL	yes	yes	yes	bRelease and Share.release are exports - 1 (:1277); BytesIOReleaseExports and GetbufferLive pin that getbuffer then release restores the count, with contents and position unchanged, so a release that did nothing or reset the count to 0 fails.
 Modules/_io/bytesio.c	1281	bytesiobuf_traverse	FAITHFUL	-	-	-	no-behaviour applies by the GC policy: Py_VISIT of the type and the source BytesIO only.
 Modules/_io/bytesio.c	1290	bytesiobuf_dealloc	FAITHFUL	-	-	-	no-behaviour applies by the dealloc policy: it untracks, drops the source reference and frees, calling nothing itself.
+Modules/_io/bytesio.c	1036	bytesio_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (bytesio_dealloc)

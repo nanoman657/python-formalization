@@ -1,0 +1,27 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_dbmmodule.c	48	get_dbm_state	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	80	newdbmobject	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	102	dbm_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	115	dbm_length_lock_held	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	138	dbm_length	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	148	dbm_bool_lock_held	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	180	dbm_bool	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	190	dbm_subscript_lock_held	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	217	dbm_subscript	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	227	dbm_ass_sub_lock_held	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	282	dbm_ass_sub	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	299	_dbm_dbm_close_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	319	_dbm_dbm_keys_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	351	dbm_contains_lock_held	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	385	dbm_contains	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	406	_dbm_dbm_get_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	439	_dbm_dbm_setdefault_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	487	_dbm_dbm_clear_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	511	dbm__enter__	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	517	dbm__exit__	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	586	dbmopen_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	632	_dbm_exec	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	654	_dbm_module_traverse	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	663	_dbm_module_clear	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	672	_dbm_module_free	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_dbmmodule.c	697	PyInit__dbm	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library

@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Objects/enumobject.c	90	check_keyword	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-enumobject-c-check-keyword-L90) at Objects/enumobject.c:90-100 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/enumobject.c	156	enum_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (enum_dealloc)
+Objects/enumobject.c	167	enum_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (enum_traverse)
+Objects/enumobject.c	275	enum_reduce	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-enumobject-c-enum-reduce-L275) at Objects/enumobject.c:275-289 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/enumobject.c	410	reversed_vectorcall	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-enumobject-c-reversed-vectorcall-L410) at Objects/enumobject.c:410-423 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/enumobject.c	426	reversed_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (reversed_dealloc)
+Objects/enumobject.c	435	reversed_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (reversed_traverse)
+Objects/enumobject.c	467	reversed_len	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-enumobject-c-reversed-len-L467) at Objects/enumobject.c:467-481 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/enumobject.c	486	reversed_reduce	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-enumobject-c-reversed-reduce-L486) at Objects/enumobject.c:486-496 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/enumobject.c	499	reversed_setstate	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-enumobject-c-reversed-setstate-L499) at Objects/enumobject.c:499-520 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

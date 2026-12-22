@@ -1,0 +1,10 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testlimitedcapi/bytearray.c	7	bytearray_check	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytearray.c	15	bytearray_checkexact	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytearray.c	23	bytearray_fromstringandsize	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytearray.c	41	bytearray_fromobject	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytearray.c	49	bytearray_size	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytearray.c	57	bytearray_asstring	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytearray.c	76	bytearray_concat	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytearray.c	90	bytearray_resize	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytearray.c	116	_PyTestLimitedCAPI_Init_ByteArray	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testlimitedcapi/object.c	15	get_constant	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/object.c	33	get_constant_borrowed	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/object.c	51	test_constants	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/object.c	75	_PyTestLimitedCAPI_Init_Object	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

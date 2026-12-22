@@ -1,0 +1,6 @@
+file	line	name	verdict	mirror	property	settled	reason
+Objects/unicode_writer.c	90	_PyUnicodeWriter_Init	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-unicode-writer-c-PyUnicodeWriter-Init-L90) at Objects/unicode_writer.c:90-101 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/unicode_writer.c	135	PyUnicodeWriter_Discard	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: frees the writer
+Objects/unicode_writer.c	147	_PyUnicodeWriter_InitWithBuffer	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-unicode-writer-c-PyUnicodeWriter-InitWithBuffer-L147) at Objects/unicode_writer.c:147-156 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/unicode_writer.c	238	_PyUnicodeWriter_PrepareKindInternal	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-unicode-writer-c-PyUnicodeWriter-PrepareKindInternal-L238) at Objects/unicode_writer.c:238-256 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/unicode_writer.c	630	_PyUnicodeWriter_Dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: releases the buffer

@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testlimitedcapi/version.c	32	_testlimitedcapi_pack_full_version_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/version.c	56	_testlimitedcapi_pack_version_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/version.c	74	_PyTestLimitedCAPI_Init_Version	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

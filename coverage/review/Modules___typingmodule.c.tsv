@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_typingmodule.c	31	_typing__idfunc	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-typingmodule-c-typing-idfunc-L31) at Modules/_typingmodule.c:31-35 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_typingmodule.c	47	_typing_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (_typing_exec)
+Modules/_typingmodule.c	97	PyInit__typing	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__typing)

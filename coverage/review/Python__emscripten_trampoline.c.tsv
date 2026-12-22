@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/emscripten_trampoline.c	57	getPyEMTrampolinePtr	FAITHFUL	-	-	-	Exclusion reason verified: platform: added to PLATFORM_OBJS only for Emscripten (configure.ac:5408)
+Python/emscripten_trampoline.c	90	addOnPreRun	FAITHFUL	-	-	-	Exclusion reason verified: platform: added to PLATFORM_OBJS only for Emscripten (configure.ac:5408)
+Python/emscripten_trampoline.c	98	_PyEM_TrampolineCall	FAITHFUL	-	-	-	Exclusion reason verified: platform: added to PLATFORM_OBJS only for Emscripten (configure.ac:5408)

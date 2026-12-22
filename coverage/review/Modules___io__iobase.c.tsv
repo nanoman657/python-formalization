@@ -1,0 +1,12 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_io/iobase.c	172	_io__IOBase_flush_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-io-iobase-c-io-IOBase-flush-impl-L172) at Modules/_io/iobase.c:172-185 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_io/iobase.c	250	_PyIOBase_cannot_pickle	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-io-iobase-c-PyIOBase-cannot-pickle-L250) at Modules/_io/iobase.c:250-255 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_io/iobase.c	270	_io__IOBase_close_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-io-iobase-c-io-IOBase-close-impl-L270) at Modules/_io/iobase.c:270-291 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_io/iobase.c	336	_PyIOBase_finalize	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-io-iobase-c-PyIOBase-finalize-L336) at Modules/_io/iobase.c:336-349 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_io/iobase.c	352	iobase_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC traversal/clear of object references, no Python-visible result
+Modules/_io/iobase.c	361	iobase_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC traversal/clear of object references, no Python-visible result
+Modules/_io/iobase.c	371	iobase_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (iobase_dealloc)
+Modules/_io/iobase.c	508	iobase_exit	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-io-iobase-c-iobase-exit-L508) at Modules/_io/iobase.c:508-511 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_io/iobase.c	689	iobase_iternext	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-io-iobase-c-iobase-iternext-L689) at Modules/_io/iobase.c:689-703 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_io/iobase.c	1023	rawiobase_readinto	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-io-iobase-c-rawiobase-readinto-L1023) at Modules/_io/iobase.c:1023-1027 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_io/iobase.c	1030	rawiobase_write	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-io-iobase-c-rawiobase-write-L1030) at Modules/_io/iobase.c:1030-1034 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/expat/xcs.c	45	xcslen	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xcs.c	63	xcscmp	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xcs.c	78	xcsncmp	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code

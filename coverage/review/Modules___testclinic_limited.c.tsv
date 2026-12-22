@@ -1,0 +1,8 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testclinic_limited.c	34	test_empty_function_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testclinic_limited.c	50	my_int_func_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testclinic_limited.c	67	my_int_sum_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testclinic_limited.c	84	my_float_sum_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testclinic_limited.c	101	my_double_sum_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testclinic_limited.c	118	get_file_descriptor_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testclinic_limited.c	143	PyInit__testclinic_limited	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

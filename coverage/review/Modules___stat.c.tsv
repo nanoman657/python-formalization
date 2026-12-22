@@ -1,0 +1,6 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_stat.c	379	stat_S_IMODE	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-stat-c-stat-S-IMODE-L379) at Modules/_stat.c:379-385 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_stat.c	392	stat_S_IFMT	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-stat-c-stat-S-IFMT-L392) at Modules/_stat.c:392-398 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_stat.c	453	stat_filemode	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-stat-c-stat-filemode-L453) at Modules/_stat.c:453-465 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_stat.c	564	stat_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (stat_exec)
+Modules/_stat.c	710	PyInit__stat	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__stat)

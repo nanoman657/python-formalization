@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/tkappinit.c	22	Tcl_AppInit	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library

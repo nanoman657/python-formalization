@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testlimitedcapi/threadstate.c	5	threadstate_set_async_exc	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/threadstate.c	22	_PyTestLimitedCAPI_Init_ThreadState	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

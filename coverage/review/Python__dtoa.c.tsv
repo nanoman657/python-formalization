@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/dtoa.c	344	Balloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: pool allocation; a Bigint in the model owns its limb list
+Python/dtoa.c	378	Bfree	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: pool deallocation
+Python/dtoa.c	405	Balloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: pool allocation; a Bigint in the model owns its limb list
+Python/dtoa.c	428	Bfree	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: pool deallocation
+Python/dtoa.c	1088	ratio	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-dtoa-c-ratio-L1088) at Python/dtoa.c:1088-1103 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/dtoa.c	2113	rv_alloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: allocates the digit buffer
+Python/dtoa.c	2131	nrv_alloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: copies a constant string into the digit buffer; the strings are in the DtoaSpecial results
+Python/dtoa.c	2152	_Py_dg_freedtoa	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: frees the digit buffer
+Python/dtoa.c	2819	_PyDtoa_Init	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: fills the p5s cache, modelled as the constant p5s and checked in p5s_val
+Python/dtoa.c	2845	_PyDtoa_Fini	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: frees the p5s cache

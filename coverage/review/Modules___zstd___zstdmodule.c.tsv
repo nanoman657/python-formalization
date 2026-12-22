@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_zstd/_zstdmodule.c	202	get_zstd_state	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-zstd-zstdmodule-c-get-zstd-state-L202) at Modules/_zstd/_zstdmodule.c:202-207 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_zstd/_zstdmodule.c	438	_zstd_get_param_bounds_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-zstd-zstdmodule-c-zstd-get-param-bounds-impl-L438) at Modules/_zstd/_zstdmodule.c:438-460 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_zstd/_zstdmodule.c	474	_zstd_get_frame_size_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-zstd-zstdmodule-c-zstd-get-frame-size-impl-L474) at Modules/_zstd/_zstdmodule.c:474-493 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_zstd/_zstdmodule.c	505	_zstd_get_frame_info_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-zstd-zstdmodule-c-zstd-get-frame-info-impl-L505) at Modules/_zstd/_zstdmodule.c:505-535 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_zstd/_zstdmodule.c	550	_zstd_set_parameter_types_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-zstd-zstdmodule-c-zstd-set-parameter-types-impl-L550) at Modules/_zstd/_zstdmodule.c:550-562 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_zstd/_zstdmodule.c	575	_zstd_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (_zstd_exec)
+Modules/_zstd/_zstdmodule.c	707	_zstd_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (_zstd_traverse)
+Modules/_zstd/_zstdmodule.c	724	_zstd_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (_zstd_clear)
+Modules/_zstd/_zstdmodule.c	741	_zstd_free	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-zstd-zstdmodule-c-zstd-free-L741) at Modules/_zstd/_zstdmodule.c:741-744 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_zstd/_zstdmodule.c	767	PyInit__zstd	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__zstd)

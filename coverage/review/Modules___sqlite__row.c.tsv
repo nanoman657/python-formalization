@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_sqlite/row.c	44	row_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (row_clear)
+Modules/_sqlite/row.c	53	row_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (row_traverse)
+Modules/_sqlite/row.c	63	pysqlite_row_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (pysqlite_row_dealloc)
+Modules/_sqlite/row.c	83	pysqlite_row_new_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sqlite-row-c-pysqlite-row-new-impl-L83) at Modules/_sqlite/row.c:83-99 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_sqlite/row.c	102	pysqlite_row_item	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sqlite-row-c-pysqlite-row-item-L102) at Modules/_sqlite/row.c:102-107 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_sqlite/row.c	187	pysqlite_row_length	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sqlite-row-c-pysqlite-row-length-L187) at Modules/_sqlite/row.c:187-191 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_sqlite/row.c	225	pysqlite_iter	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sqlite-row-c-pysqlite-iter-L225) at Modules/_sqlite/row.c:225-229 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_sqlite/row.c	232	pysqlite_row_hash	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sqlite-row-c-pysqlite-row-hash-L232) at Modules/_sqlite/row.c:232-244 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_sqlite/row.c	247	pysqlite_row_richcompare	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sqlite-row-c-pysqlite-row-richcompare-L247) at Modules/_sqlite/row.c:247-266 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_sqlite/row.c	298	pysqlite_row_setup_types	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sqlite-row-c-pysqlite-row-setup-types-L298) at Modules/_sqlite/row.c:298-307 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

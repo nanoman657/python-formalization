@@ -1,0 +1,9 @@
+file	line	name	verdict	mirror	property	settled	reason
+Objects/interpolationobject.c	9	_conversion_converter	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-interpolationobject-c-conversion-converter-L9) at Objects/interpolationobject.c:9-32 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/interpolationobject.c	63	interpolation_new_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-interpolationobject-c-interpolation-new-impl-L63) at Objects/interpolationobject.c:63-79 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/interpolationobject.c	82	interpolation_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (interpolation_dealloc)
+Objects/interpolationobject.c	90	interpolation_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (interpolation_clear)
+Objects/interpolationobject.c	101	interpolation_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (interpolation_traverse)
+Objects/interpolationobject.c	112	interpolation_repr	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-interpolationobject-c-interpolation-repr-L112) at Objects/interpolationobject.c:112-118 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/interpolationobject.c	129	interpolation_reduce	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-interpolationobject-c-interpolation-reduce-L129) at Objects/interpolationobject.c:129-135 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/interpolationobject.c	228	_PyInterpolation_GetValueRef	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-interpolationobject-c-PyInterpolation-GetValueRef-L228) at Objects/interpolationobject.c:228-231 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

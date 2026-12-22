@@ -1,0 +1,21 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/expat/xmltok.c	141	isNever	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	148	utf8_isName2	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	154	utf8_isName3	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	162	utf8_isNmstrt2	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	168	utf8_isNmstrt3	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	176	utf8_isInvalid2	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	182	utf8_isInvalid3	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	188	utf8_isInvalid4	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	540	unicode_byte_type	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	887	streqci	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	915	toAscii	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	926	isSpace	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	1157	checkCharRefNumber	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	1181	XmlUtf8Encode	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	1217	XmlUtf16Encode	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	1244	XmlSizeOfUnknownEncoding	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	1249	unknown_isName	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	1258	unknown_isNmstrt	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	1267	unknown_isInvalid	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmltok.c	1428	getEncodingIndex	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code

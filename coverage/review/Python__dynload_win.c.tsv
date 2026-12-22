@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/dynload_win.c	40	GetPythonImport	FAITHFUL	-	-	-	Exclusion reason verified: platform: the Windows extension-module loader, compiled only on Windows
+Python/dynload_win.c	159	_Py_CheckPython3	FAITHFUL	-	-	-	Exclusion reason verified: platform: the Windows extension-module loader, compiled only on Windows
+Python/dynload_win.c	217	_Py_CheckPython3t	FAITHFUL	-	-	-	Exclusion reason verified: platform: the Windows extension-module loader, compiled only on Windows
+Python/dynload_win.c	275	_PyImport_FindSharedFuncptrWindows	FAITHFUL	-	-	-	Exclusion reason verified: platform: the Windows extension-module loader, compiled only on Windows

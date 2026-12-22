@@ -1,0 +1,13 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_hacl/Hacl_HMAC.c	49	Hacl_HMAC_compute_md5	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_HMAC.c	159	Hacl_HMAC_compute_sha1	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_HMAC.c	269	Hacl_HMAC_compute_sha2_224	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_HMAC.c	393	Hacl_HMAC_compute_sha2_256	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_HMAC.c	517	Hacl_HMAC_compute_sha2_384	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_HMAC.c	649	Hacl_HMAC_compute_sha2_512	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_HMAC.c	781	Hacl_HMAC_compute_sha3_224	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_HMAC.c	907	Hacl_HMAC_compute_sha3_256	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_HMAC.c	1033	Hacl_HMAC_compute_sha3_384	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_HMAC.c	1159	Hacl_HMAC_compute_sha3_512	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_HMAC.c	1285	Hacl_HMAC_compute_blake2s_32	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_HMAC.c	1426	Hacl_HMAC_compute_blake2b_32	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code

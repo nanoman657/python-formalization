@@ -1,0 +1,15 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_hacl/Hacl_Hash_SHA1.c	33	Hacl_Hash_SHA1_init	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_SHA1.c	38	update	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_SHA1.c	126	pad	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_SHA1.c	139	Hacl_Hash_SHA1_finish	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_SHA1.c	144	Hacl_Hash_SHA1_update_multi	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_SHA1.c	155	Hacl_Hash_SHA1_update_last	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_SHA1.c	175	Hacl_Hash_SHA1_hash_oneshot	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_SHA1.c	202	Hacl_Hash_SHA1_malloc	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_SHA1.c	268	Hacl_Hash_SHA1_reset	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_SHA1.c	283	Hacl_Hash_SHA1_update	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_SHA1.c	448	Hacl_Hash_SHA1_digest	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_SHA1.c	483	Hacl_Hash_SHA1_free	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_SHA1.c	493	Hacl_Hash_SHA1_copy	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_SHA1.c	563	Hacl_Hash_SHA1_hash	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code

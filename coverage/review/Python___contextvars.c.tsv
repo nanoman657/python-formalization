@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/_contextvars.c	16	_contextvars_copy_context_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-contextvars-c-contextvars-copy-context-impl-L16) at Python/_contextvars.c:16-20 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/_contextvars.c	31	_contextvars_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (_contextvars_exec)
+Python/_contextvars.c	66	PyInit__contextvars	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__contextvars)

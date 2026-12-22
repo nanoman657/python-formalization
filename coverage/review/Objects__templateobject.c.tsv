@@ -1,0 +1,16 @@
+file	line	name	verdict	mirror	property	settled	reason
+Objects/templateobject.c	19	templateiter_next	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-templateobject-c-templateiter-next-L19) at Objects/templateobject.c:19-39 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/templateobject.c	42	templateiter_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (templateiter_dealloc)
+Objects/templateobject.c	50	templateiter_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (templateiter_clear)
+Objects/templateobject.c	59	templateiter_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (templateiter_traverse)
+Objects/templateobject.c	186	template_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (template_dealloc)
+Objects/templateobject.c	194	template_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (template_clear)
+Objects/templateobject.c	203	template_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (template_traverse)
+Objects/templateobject.c	212	template_repr	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-templateobject-c-template-repr-L212) at Objects/templateobject.c:212-219 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/templateobject.c	222	template_iter	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-templateobject-c-template-iter-L222) at Objects/templateobject.c:222-250 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/templateobject.c	253	template_strings_concat	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-templateobject-c-template-strings-concat-L253) at Objects/templateobject.c:253-281 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/templateobject.c	284	template_concat_templates	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-templateobject-c-template-concat-templates-L284) at Objects/templateobject.c:284-301 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/templateobject.c	304	_PyTemplate_Concat	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-templateobject-c-PyTemplate-Concat-L304) at Objects/templateobject.c:304-314 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/templateobject.c	317	template_values_get	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-templateobject-c-template-values-get-L317) at Objects/templateobject.c:317-333 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/templateobject.c	352	template_reduce	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-templateobject-c-template-reduce-L352) at Objects/templateobject.c:352-372 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/templateobject.c	407	_PyTemplate_Build	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-templateobject-c-PyTemplate-Build-L407) at Objects/templateobject.c:407-418 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

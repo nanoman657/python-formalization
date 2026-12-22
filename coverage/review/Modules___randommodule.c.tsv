@@ -1,0 +1,7 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_randommodule.c	102	get_random_state	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: fetches the per-module state struct; no Python-visible behaviour of its own
+Modules/_randommodule.c	605	_random_exec	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: creates the type and caches int.__abs__ at import; the type is modelled through its methods
+Modules/_randommodule.c	647	_random_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC traversal of the cached type
+Modules/_randommodule.c	654	_random_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC clear, releases two references at module teardown
+Modules/_randommodule.c	662	_random_free	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module deallocation, calls _random_clear
+Modules/_randommodule.c	680	PyInit__random	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: module init entry point, returns the module definition

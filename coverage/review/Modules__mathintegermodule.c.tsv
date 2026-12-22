@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/mathintegermodule.c	1243	math_integer_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (math_integer_exec)
+Modules/mathintegermodule.c	1294	PyInit__math_integer	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__math_integer)

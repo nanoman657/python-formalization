@@ -1,0 +1,25 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testcapi/datetime.c	9	test_datetime_capi	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	54	datetime_check_date	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	60	datetime_check_time	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	66	datetime_check_datetime	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	72	datetime_check_delta	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	78	datetime_check_tzinfo	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	91	make_timezones_capi	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	129	get_timezones_offset_zero	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	170	get_timezone_utc_capi	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	183	get_date_fromdate	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	205	get_datetime_fromdateandtime	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	235	get_datetime_fromdateandtimeandfold	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	268	get_time_fromtime	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	294	get_time_fromtimeandfold	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	321	get_delta_fromdsu	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	346	get_date_fromtimestamp	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	375	get_datetime_fromtimestamp	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	411	test_PyDateTime_GET	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	423	test_PyDateTime_DATE_GET	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	435	test_PyDateTime_TIME_GET	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	447	test_PyDateTime_DELTA_GET	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	482	_PyTestCapi_Init_DateTime	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	496	_testcapi_datetime_exec	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/datetime.c	520	PyInit__testcapi_datetime	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

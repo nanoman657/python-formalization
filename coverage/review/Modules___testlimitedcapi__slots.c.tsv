@@ -1,0 +1,15 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testlimitedcapi/slots.c	18	demo_getbuffer	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slots.c	32	demo_releasebuffer	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slots.c	47	demo_ass_subscript	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slots.c	55	demo_length	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slots.c	69	type_from_slots	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slots.c	303	type_from_null_slot	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slots.c	318	type_from_null_spec_slot	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slots.c	334	demo_create	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slots.c	341	demo_exec	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slots.c	349	module_from_slots	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slots.c	571	module_from_gil_slot	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slots.c	586	module_from_null_slot	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slots.c	614	type_from_base_slots	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/slots.c	666	_PyTestLimitedCAPI_Init_Slots	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

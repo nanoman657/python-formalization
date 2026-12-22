@@ -1,0 +1,13 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/qsbr.c	47	qsbr_allocate	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-qsbr-allocate-L47) at Python/qsbr.c:47-58 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/qsbr.c	62	initialize_new_array	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-initialize-new-array-L62) at Python/qsbr.c:62-77 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/qsbr.c	81	grow_thread_array	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-grow-thread-array-L81) at Python/qsbr.c:81-112 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/qsbr.c	115	_Py_qsbr_advance	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-Py-qsbr-advance-L115) at Python/qsbr.c:115-121 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/qsbr.c	124	_Py_qsbr_shared_next	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-Py-qsbr-shared-next-L124) at Python/qsbr.c:124-127 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/qsbr.c	161	_Py_qsbr_poll	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-Py-qsbr-poll-L161) at Python/qsbr.c:161-172 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/qsbr.c	175	_Py_qsbr_attach	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-Py-qsbr-attach-L175) at Python/qsbr.c:175-181 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/qsbr.c	184	_Py_qsbr_detach	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-Py-qsbr-detach-L184) at Python/qsbr.c:184-189 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/qsbr.c	192	_Py_qsbr_reserve	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-Py-qsbr-reserve-L192) at Python/qsbr.c:192-218 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/qsbr.c	221	_Py_qsbr_register	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-Py-qsbr-register-L221) at Python/qsbr.c:221-233 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/qsbr.c	264	_Py_qsbr_fini	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-Py-qsbr-fini-L264) at Python/qsbr.c:264-272 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/qsbr.c	275	_Py_qsbr_after_fork	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-Py-qsbr-after-fork-L275) at Python/qsbr.c:275-291 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

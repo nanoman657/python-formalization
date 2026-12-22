@@ -1,0 +1,7 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testcapi/hash.c	5	hash_getfuncdef	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/hash.c	49	long_from_hash	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/hash.c	57	hash_pointer	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/hash.c	70	hash_buffer	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/hash.c	84	object_generichash	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/hash.c	101	_PyTestCapi_Init_Hash	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

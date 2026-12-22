@@ -1,0 +1,18 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testcapi/gc.c	4	test_gc_control	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/gc.c	66	without_gc	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/gc.c	84	slot_tp_del	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/gc.c	139	with_tp_del	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/gc.c	163	gc_visit_callback_basic	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/gc.c	174	test_gc_visit_objects_basic	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/gc.c	199	gc_call_no_args	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/gc.c	216	test_gc_visit_objects_frozen	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/gc.c	261	test_gc_visit_objects_exit_early	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/gc.c	279	obj_extra_data_new	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/gc.c	291	obj_extra_data_get_extra_storage	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/gc.c	297	obj_extra_data_get	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/gc.c	308	obj_extra_data_set	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/gc.c	324	obj_extra_data_traverse	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/gc.c	333	obj_extra_data_clear	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/gc.c	341	obj_extra_data_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/gc.c	377	_PyTestCapi_Init_GC	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

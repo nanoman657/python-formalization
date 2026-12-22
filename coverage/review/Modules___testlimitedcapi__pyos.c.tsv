@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testlimitedcapi/pyos.c	5	test_PyOS_mystrnicmp	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/pyos.c	30	test_PyOS_mystricmp	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/pyos.c	53	_PyTestLimitedCAPI_Init_PyOS	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/dup2.c	21	dup2	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-dup2-c-dup2-L21) at Python/dup2.c:21-37 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

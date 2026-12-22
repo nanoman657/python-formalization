@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_suggestions.c	20	_suggestions__generate_suggestions_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/_suggestions.c (_suggestions__generate_suggestions_impl)
+Modules/_suggestions.c	69	PyInit__suggestions	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/_suggestions.c (PyInit__suggestions)

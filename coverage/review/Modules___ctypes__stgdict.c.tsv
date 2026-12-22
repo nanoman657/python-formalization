@@ -1,0 +1,6 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_ctypes/stgdict.c	24	PyCStgInfo_clone	FAITHFUL	-	-	-	Exclusion reason verified: platform: libffi/C-ABI marshaling in Modules/_ctypes/stgdict.c (PyCStgInfo_clone)
+Modules/_ctypes/stgdict.c	85	MakeFields	FAITHFUL	-	-	-	Exclusion reason verified: platform: libffi/C-ABI marshaling in Modules/_ctypes/stgdict.c (MakeFields)
+Modules/_ctypes/stgdict.c	168	MakeAnonFields	FAITHFUL	-	-	-	Exclusion reason verified: platform: libffi/C-ABI marshaling in Modules/_ctypes/stgdict.c (MakeAnonFields)
+Modules/_ctypes/stgdict.c	230	PyCStructUnionType_update_stginfo	FAITHFUL	-	-	-	Exclusion reason verified: platform: libffi/C-ABI marshaling in Modules/_ctypes/stgdict.c (PyCStructUnionType_update_stginfo)
+Modules/_ctypes/stgdict.c	494	_replace_array_elements	FAITHFUL	-	-	-	Exclusion reason verified: platform: libffi/C-ABI marshaling in Modules/_ctypes/stgdict.c (_replace_array_elements)

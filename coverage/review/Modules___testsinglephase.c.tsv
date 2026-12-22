@@ -1,0 +1,25 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testsinglephase.c	236	clear_global_state	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	244	get_module_state	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	264	clear_state	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	273	_set_initialized	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	293	init_state	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	330	init_module	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	357	common_state_initialized	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	378	common_look_up_self	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	400	common_sum	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	420	basic_initialized_count	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	437	basic__clear_globals	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	454	basic__clear_module_state	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	502	init__testsinglephase_basic	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	536	PyInit__testsinglephase	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	543	PyInit__testsinglephase_basic_wrapper	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	550	PyInit__testsinglephase_basic_copy	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	598	PyInit__testsinglephase_with_reinit	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	663	PyInit__testsinglephase_with_state	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	708	PyInit__testsinglephase_check_cache_first	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	727	PyInit__testsinglephase_with_reinit_check_cache_first	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	746	PyInit__testsinglephase_with_state_check_cache_first	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	764	circularmod_clear_static_var	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	783	PyInit__testsinglephase_circular	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testsinglephase.c	808	PyInit__testsinglephase_raise_exception	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

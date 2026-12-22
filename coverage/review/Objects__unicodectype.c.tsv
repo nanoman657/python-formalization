@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Objects/unicodectype.c	151	_PyUnicode_IsPrintable	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-unicodectype-c-PyUnicode-IsPrintable-L151) at Objects/unicodectype.c:151-156 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/unicodectype.c	272	_PyUnicode_IsCaseIgnorable	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-unicodectype-c-PyUnicode-IsCaseIgnorable-L272) at Objects/unicodectype.c:272-277 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/unicodectype.c	282	_PyUnicode_IsAlpha	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-unicodectype-c-PyUnicode-IsAlpha-L282) at Objects/unicodectype.c:282-287 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

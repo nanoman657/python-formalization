@@ -1,0 +1,17 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/sha1module.c	51	sha1_get_state	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha1module-c-sha1-get-state-L51) at Modules/sha1module.c:51-56 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/sha1module.c	71	newSHA1object	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha1module-c-newSHA1object-L71) at Modules/sha1module.c:71-82 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/sha1module.c	87	SHA1_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (SHA1_dealloc)
+Modules/sha1module.c	112	SHA1Type_copy_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha1module-c-SHA1Type-copy-impl-L112) at Modules/sha1module.c:112-130 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/sha1module.c	139	SHA1Type_digest_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha1module-c-SHA1Type-digest-impl-L139) at Modules/sha1module.c:139-147 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/sha1module.c	156	SHA1Type_hexdigest_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha1module-c-SHA1Type-hexdigest-impl-L156) at Modules/sha1module.c:156-164 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/sha1module.c	167	update	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha1module-c-update-L167) at Modules/sha1module.c:167-183 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/sha1module.c	195	SHA1Type_update_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha1module-c-SHA1Type-update-impl-L195) at Modules/sha1module.c:195-206 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/sha1module.c	217	SHA1_get_block_size	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha1module-c-SHA1-get-block-size-L217) at Modules/sha1module.c:217-220 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/sha1module.c	223	SHA1_get_name	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha1module-c-SHA1-get-name-L223) at Modules/sha1module.c:223-226 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/sha1module.c	229	sha1_get_digest_size	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha1module-c-sha1-get-digest-size-L229) at Modules/sha1module.c:229-232 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/sha1module.c	325	_sha1_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (_sha1_traverse)
+Modules/sha1module.c	333	_sha1_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (_sha1_clear)
+Modules/sha1module.c	341	_sha1_free	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha1module-c-sha1-free-L341) at Modules/sha1module.c:341-344 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/sha1module.c	347	_sha1_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (_sha1_exec)
+Modules/sha1module.c	392	PyInit__sha1	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__sha1)

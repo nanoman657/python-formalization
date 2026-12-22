@@ -1,0 +1,8 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/fcntlmodule.c	62	fcntl_fcntl_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/fcntlmodule.c (fcntl_fcntl_impl)
+Modules/fcntlmodule.c	205	fcntl_ioctl_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/fcntlmodule.c (fcntl_ioctl_impl)
+Modules/fcntlmodule.c	374	fcntl_flock_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/fcntlmodule.c (fcntl_flock_impl)
+Modules/fcntlmodule.c	461	fcntl_lockf_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/fcntlmodule.c (fcntl_lockf_impl)
+Modules/fcntlmodule.c	549	all_ins	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/fcntlmodule.c (all_ins)
+Modules/fcntlmodule.c	829	fcntl_exec	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/fcntlmodule.c (fcntl_exec)
+Modules/fcntlmodule.c	855	PyInit_fcntl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/fcntlmodule.c (PyInit_fcntl)

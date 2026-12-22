@@ -1,0 +1,22 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_xxtestfuzz/fuzzer.c	22	fuzz_builtin_float	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	38	fuzz_builtin_int	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	72	fuzz_builtin_unicode	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	85	init_struct_unpack	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	99	fuzz_struct_unpack	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	152	init_json_loads	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	162	fuzz_json_loads	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	198	init_sre_compile	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	221	fuzz_sre_compile	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	286	init_sre_match	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	311	fuzz_sre_match	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	345	init_csv_reader	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	355	fuzz_csv_reader	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	402	init_ast_literal_eval	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	411	fuzz_ast_literal_eval	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	449	init_elementtree_parsewhole	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	474	fuzz_elementtree_parsewhole	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	517	fuzz_pycompile	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	586	_run_fuzz	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	602	LLVMFuzzerInitialize	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_xxtestfuzz/fuzzer.c	635	LLVMFuzzerTestOneInput	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

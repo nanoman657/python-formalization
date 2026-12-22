@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Objects/stringlib/find_max_char.h	20	stringlib_find_max_char	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-stringlib-find-max-char-h-stringlib-find-max-char-L20) at Objects/stringlib/find_max_char.h:20-44 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/stringlib/find_max_char.h	59	stringlib_find_max_char	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-stringlib-find-max-char-h-stringlib-find-max-char-L59) at Objects/stringlib/find_max_char.h:59-123 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

@@ -1,0 +1,7 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testlimitedcapi/complex.c	6	complex_check	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/complex.c	13	complex_checkexact	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/complex.c	20	complex_fromdoubles	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/complex.c	32	complex_realasdouble	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/complex.c	47	complex_imagasdouble	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/complex.c	72	_PyTestLimitedCAPI_Init_Complex	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

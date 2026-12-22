@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/getversion.c	11	_Py_InitVersion	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: interpreter startup/allocator plumbing in Python/getversion.c (_Py_InitVersion)
+Python/getversion.c	27	Py_GetVersion	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: interpreter startup/allocator plumbing in Python/getversion.c (Py_GetVersion)

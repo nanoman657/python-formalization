@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testcapi/time.c	5	pytime_from_nanoseconds	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/time.c	24	test_pytime_assecondsdouble	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/time.c	40	pytime_as_float	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/time.c	48	test_pytime_monotonic	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/time.c	62	test_pytime_monotonic_raw	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/time.c	80	test_pytime_perf_counter	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/time.c	94	test_pytime_perf_counter_raw	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/time.c	112	test_pytime_time	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/time.c	126	test_pytime_time_raw	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/time.c	155	_PyTestCapi_Init_Time	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

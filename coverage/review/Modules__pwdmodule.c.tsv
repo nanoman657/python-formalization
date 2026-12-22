@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/pwdmodule.c	57	get_pwd_state	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/pwdmodule.c (get_pwd_state)
+Modules/pwdmodule.c	74	mkpwent	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/pwdmodule.c (mkpwent)
+Modules/pwdmodule.c	133	pwd_getpwuid	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/pwdmodule.c (pwd_getpwuid)
+Modules/pwdmodule.c	226	pwd_getpwnam_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/pwdmodule.c (pwd_getpwnam_impl)
+Modules/pwdmodule.c	314	pwd_getpwall_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/pwdmodule.c (pwd_getpwall_impl)
+Modules/pwdmodule.c	360	pwdmodule_exec	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/pwdmodule.c (pwdmodule_exec)
+Modules/pwdmodule.c	382	pwdmodule_traverse	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/pwdmodule.c (pwdmodule_traverse)
+Modules/pwdmodule.c	386	pwdmodule_clear	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/pwdmodule.c (pwdmodule_clear)
+Modules/pwdmodule.c	390	pwdmodule_free	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/pwdmodule.c (pwdmodule_free)
+Modules/pwdmodule.c	408	PyInit_pwd	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/pwdmodule.c (PyInit_pwd)

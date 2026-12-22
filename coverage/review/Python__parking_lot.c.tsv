@@ -1,0 +1,12 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/parking_lot.c	54	_PySemaphore_Init	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/parking_lot.c (_PySemaphore_Init)
+Python/parking_lot.c	84	_PySemaphore_Destroy	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/parking_lot.c (_PySemaphore_Destroy)
+Python/parking_lot.c	97	_PySemaphore_Wait	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/parking_lot.c (_PySemaphore_Wait)
+Python/parking_lot.c	231	_PySemaphore_Wakeup	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/parking_lot.c (_PySemaphore_Wakeup)
+Python/parking_lot.c	253	enqueue	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-parking-lot-c-enqueue-L253) at Python/parking_lot.c:253-257 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/parking_lot.c	260	dequeue	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-parking-lot-c-dequeue-L260) at Python/parking_lot.c:260-275 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/parking_lot.c	296	atomic_memcmp	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-parking-lot-c-atomic-memcmp-L296) at Python/parking_lot.c:296-305 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/parking_lot.c	308	_PyParkingLot_Park	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/parking_lot.c (_PyParkingLot_Park)
+Python/parking_lot.c	372	_PyParkingLot_Unpark	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/parking_lot.c (_PyParkingLot_Unpark)
+Python/parking_lot.c	395	_PyParkingLot_UnparkAll	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/parking_lot.c (_PyParkingLot_UnparkAll)
+Python/parking_lot.c	413	_PyParkingLot_AfterFork	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/parking_lot.c (_PyParkingLot_AfterFork)

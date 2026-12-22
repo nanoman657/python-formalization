@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/emscripten_trampoline_inner.c	24	__attribute__	FAITHFUL	-	-	-	Exclusion reason verified: platform: compiled to WebAssembly only for Emscripten (Makefile.pre.in:3225)

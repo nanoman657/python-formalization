@@ -1,0 +1,14 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/xxlimited_35.c	31	newXxoObject	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited_35.c	44	Xxo_traverse	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited_35.c	53	Xxo_clear	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited_35.c	61	Xxo_finalize	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited_35.c	68	Xxo_demo	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited_35.c	87	Xxo_getattro	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited_35.c	103	Xxo_setattr	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited_35.c	152	xx_foo	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited_35.c	166	xx_new	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited_35.c	181	xx_roj	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited_35.c	209	null_richcompare	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited_35.c	247	xx_modexec	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/xxlimited_35.c	329	PyInit_xxlimited_35	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

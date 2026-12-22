@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testcapi/file.c	24	_testcapi_pyfile_newstdprinter_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/file.c	42	_testcapi_py_fopen_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/file.c	71	_testcapi_py_universalnewlinefgets_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/file.c	108	_PyTestCapi_Init_File	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

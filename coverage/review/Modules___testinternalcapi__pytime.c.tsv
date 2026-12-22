@@ -1,0 +1,14 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testinternalcapi/pytime.c	13	test_pytime_fromseconds	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/pytime.c	24	check_time_rounding	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/pytime.c	38	test_pytime_fromsecondsobject	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/pytime.c	56	test_PyTime_AsTimeval	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/pytime.c	83	test_PyTime_AsTimeval_clamp	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/pytime.c	109	test_PyTime_AsTimespec	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/pytime.c	127	test_PyTime_AsTimespec_clamp	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/pytime.c	144	test_PyTime_AsMilliseconds	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/pytime.c	163	test_PyTime_AsMicroseconds	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/pytime.c	182	test_pytime_object_to_time_t	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/pytime.c	200	test_pytime_object_to_timeval	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/pytime.c	219	test_pytime_object_to_timespec	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/pytime.c	255	_PyTestInternalCapi_Init_PyTime	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

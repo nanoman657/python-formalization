@@ -1,0 +1,7 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testlimitedcapi/file.c	21	pyfile_fromfd	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/file.c	57	_testcapi_pyfile_getline_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/file.c	75	_testcapi_pyfile_writeobject_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/file.c	86	pyfile_writestring	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/file.c	109	_testcapi_pyobject_asfiledescriptor	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/file.c	127	_PyTestLimitedCAPI_Init_File	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Parser/tokenizer/readline_tokenizer.c	105	_PyTokenizer_FromReadline	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Parser-tokenizer-readline-tokenizer-c-PyTokenizer-FromReadline-L105) at Parser/tokenizer/readline_tokenizer.c:105-131 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

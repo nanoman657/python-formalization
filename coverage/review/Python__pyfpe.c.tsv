@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/pyfpe.c	15	PyFPE_dummy	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyfpe-c-PyFPE-dummy-L15) at Python/pyfpe.c:15-18 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

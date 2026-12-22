@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_typesmodule.c	11	_types_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (_types_exec)
+Modules/_typesmodule.c	73	PyInit__types	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__types)

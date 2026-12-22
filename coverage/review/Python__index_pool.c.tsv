@@ -1,0 +1,14 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/index_pool.c	11	swap	FAITHFUL	-	-	-	Exclusion reason verified: platform: inside #ifdef Py_GIL_DISABLED (Python/index_pool.c:8-197); free-threaded build only
+Python/index_pool.c	19	heap_try_swap	FAITHFUL	-	-	-	Exclusion reason verified: platform: inside #ifdef Py_GIL_DISABLED (Python/index_pool.c:8-197); free-threaded build only
+Python/index_pool.c	40	parent	FAITHFUL	-	-	-	Exclusion reason verified: platform: inside #ifdef Py_GIL_DISABLED (Python/index_pool.c:8-197); free-threaded build only
+Python/index_pool.c	46	left_child	FAITHFUL	-	-	-	Exclusion reason verified: platform: inside #ifdef Py_GIL_DISABLED (Python/index_pool.c:8-197); free-threaded build only
+Python/index_pool.c	52	right_child	FAITHFUL	-	-	-	Exclusion reason verified: platform: inside #ifdef Py_GIL_DISABLED (Python/index_pool.c:8-197); free-threaded build only
+Python/index_pool.c	58	heap_add	FAITHFUL	-	-	-	Exclusion reason verified: platform: inside #ifdef Py_GIL_DISABLED (Python/index_pool.c:8-197); free-threaded build only
+Python/index_pool.c	73	heap_min_child	FAITHFUL	-	-	-	Exclusion reason verified: platform: inside #ifdef Py_GIL_DISABLED (Python/index_pool.c:8-197); free-threaded build only
+Python/index_pool.c	90	heap_pop	FAITHFUL	-	-	-	Exclusion reason verified: platform: inside #ifdef Py_GIL_DISABLED (Python/index_pool.c:8-197); free-threaded build only
+Python/index_pool.c	111	heap_ensure_capacity	FAITHFUL	-	-	-	Exclusion reason verified: platform: inside #ifdef Py_GIL_DISABLED (Python/index_pool.c:8-197); free-threaded build only
+Python/index_pool.c	138	heap_fini	FAITHFUL	-	-	-	Exclusion reason verified: platform: inside #ifdef Py_GIL_DISABLED (Python/index_pool.c:8-197); free-threaded build only
+Python/index_pool.c	152	_PyIndexPool_AllocIndex	FAITHFUL	-	-	-	Exclusion reason verified: platform: inside #ifdef Py_GIL_DISABLED (Python/index_pool.c:8-197); free-threaded build only
+Python/index_pool.c	183	_PyIndexPool_FreeIndex	FAITHFUL	-	-	-	Exclusion reason verified: platform: inside #ifdef Py_GIL_DISABLED (Python/index_pool.c:8-197); free-threaded build only
+Python/index_pool.c	192	_PyIndexPool_Fini	FAITHFUL	-	-	-	Exclusion reason verified: platform: inside #ifdef Py_GIL_DISABLED (Python/index_pool.c:8-197); free-threaded build only

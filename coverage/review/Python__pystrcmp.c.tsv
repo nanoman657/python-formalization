@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/pystrcmp.c	7	PyOS_mystrnicmp	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystrcmp-c-PyOS-mystrnicmp-L7) at Python/pystrcmp.c:7-19 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pystrcmp.c	22	PyOS_mystricmp	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystrcmp-c-PyOS-mystricmp-L22) at Python/pystrcmp.c:22-30 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

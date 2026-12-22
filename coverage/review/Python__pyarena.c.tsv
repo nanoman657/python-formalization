@@ -1,0 +1,7 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/pyarena.c	74	block_new	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyarena-c-block-new-L74) at Python/pyarena.c:74-87 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pyarena.c	90	block_free	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (block_free)
+Python/pyarena.c	125	_PyArena_New	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyarena-c-PyArena-New-L125) at Python/pyarena.c:125-151 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pyarena.c	154	_PyArena_Free	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyarena-c-PyArena-Free-L154) at Python/pyarena.c:154-174 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pyarena.c	177	_PyArena_Malloc	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyarena-c-PyArena-Malloc-L177) at Python/pyarena.c:177-197 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pyarena.c	200	_PyArena_AddPyObject	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyarena-c-PyArena-AddPyObject-L200) at Python/pyarena.c:200-207 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

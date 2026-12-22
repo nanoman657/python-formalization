@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Objects/boolobject.c	14	bool_repr	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-boolobject-c-bool-repr-L14) at Objects/boolobject.c:14-17 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/boolobject.c	21	PyBool_FromLong	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-boolobject-c-PyBool-FromLong-L21) at Objects/boolobject.c:21-24 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/boolobject.c	160	bool_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: never called; re-marks an immortal object

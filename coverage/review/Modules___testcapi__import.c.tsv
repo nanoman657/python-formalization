@@ -1,0 +1,9 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testcapi/import.c	5	pyimport_lazyimportwithoutframe	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/import.c	27	pyimport_importmoduleattr	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/import.c	42	pyimport_importmoduleattrstring	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/import.c	55	pyimport_setlazyimportsmode	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/import.c	74	pyimport_getlazyimportsmode	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/import.c	88	pyimport_setlazyimportsfilter	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/import.c	103	pyimport_getlazyimportsfilter	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/import.c	124	_PyTestCapi_Init_Import	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

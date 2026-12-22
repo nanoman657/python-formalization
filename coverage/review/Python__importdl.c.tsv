@@ -1,0 +1,6 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/importdl.c	85	_Py_ext_module_loader_info_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (_Py_ext_module_loader_info_clear)
+Python/importdl.c	154	_Py_ext_module_loader_info_init_for_builtin	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-importdl-c-Py-ext-module-loader-info-init-for-builtin-L154) at Python/importdl.c:154-176 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/importdl.c	179	_Py_ext_module_loader_info_init_for_core	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-importdl-c-Py-ext-module-loader-info-init-for-core-L179) at Python/importdl.c:179-188 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/importdl.c	192	_Py_ext_module_loader_info_init_from_spec	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-importdl-c-Py-ext-module-loader-info-init-from-spec-L192) at Python/importdl.c:192-211 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/importdl.c	361	findfuncptr	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-importdl-c-findfuncptr-L361) at Python/importdl.c:361-373 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

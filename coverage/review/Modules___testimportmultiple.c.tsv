@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testimportmultiple.c	32	PyInit__testimportmultiple	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testimportmultiple.c	49	PyInit__testimportmultiple_foo	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testimportmultiple.c	66	PyInit__testimportmultiple_bar	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

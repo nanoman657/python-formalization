@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/emscripten_signal.c	30	_Py_CheckEmscriptenSignals	FAITHFUL	-	-	-	Exclusion reason verified: platform: added to PLATFORM_OBJS only for Emscripten (configure.ac:5408)
+Python/emscripten_signal.c	45	_Py_CheckEmscriptenSignalsPeriodically	FAITHFUL	-	-	-	Exclusion reason verified: platform: added to PLATFORM_OBJS only for Emscripten (configure.ac:5408)

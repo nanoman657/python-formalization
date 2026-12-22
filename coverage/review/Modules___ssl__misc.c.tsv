@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_ssl/misc.c	9	_PySSL_BytesFromBIO	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_ssl/misc.c	24	_PySSL_UnicodeFromBIO	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library

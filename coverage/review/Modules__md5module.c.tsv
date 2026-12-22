@@ -1,0 +1,17 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/md5module.c	53	md5_get_state	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-md5module-c-md5-get-state-L53) at Modules/md5module.c:53-58 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/md5module.c	73	newMD5object	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-md5module-c-newMD5object-L73) at Modules/md5module.c:73-84 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/md5module.c	88	MD5_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (MD5_dealloc)
+Modules/md5module.c	113	MD5Type_copy_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-md5module-c-MD5Type-copy-impl-L113) at Modules/md5module.c:113-131 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/md5module.c	140	MD5Type_digest_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-md5module-c-MD5Type-digest-impl-L140) at Modules/md5module.c:140-148 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/md5module.c	157	MD5Type_hexdigest_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-md5module-c-MD5Type-hexdigest-impl-L157) at Modules/md5module.c:157-165 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/md5module.c	168	update	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-md5module-c-update-L168) at Modules/md5module.c:168-185 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/md5module.c	197	MD5Type_update_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-md5module-c-MD5Type-update-impl-L197) at Modules/md5module.c:197-208 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/md5module.c	219	MD5_get_block_size	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-md5module-c-MD5-get-block-size-L219) at Modules/md5module.c:219-222 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/md5module.c	225	MD5_get_name	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-md5module-c-MD5-get-name-L225) at Modules/md5module.c:225-228 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/md5module.c	231	md5_get_digest_size	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-md5module-c-md5-get-digest-size-L231) at Modules/md5module.c:231-234 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/md5module.c	328	_md5_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (_md5_traverse)
+Modules/md5module.c	336	_md5_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (_md5_clear)
+Modules/md5module.c	344	_md5_free	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-md5module-c-md5-free-L344) at Modules/md5module.c:344-347 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/md5module.c	351	md5_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (md5_exec)
+Modules/md5module.c	389	PyInit__md5	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__md5)

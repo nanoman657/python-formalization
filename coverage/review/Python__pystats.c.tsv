@@ -1,0 +1,20 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/pystats.c	18	_PyStats_GetLocal	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystats-c-PyStats-GetLocal-L18) at Python/pystats.c:18-25 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pystats.c	150	print_spec_stats	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: diagnostic/debug dumper (print_spec_stats) in Python/pystats.c
+Python/pystats.c	197	print_call_stats	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: diagnostic/debug dumper (print_call_stats) in Python/pystats.c
+Python/pystats.c	209	print_object_stats	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: diagnostic/debug dumper (print_object_stats) in Python/pystats.c
+Python/pystats.c	239	print_gc_stats	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: diagnostic/debug dumper (print_gc_stats) in Python/pystats.c
+Python/pystats.c	252	print_histogram	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: diagnostic/debug dumper (print_histogram) in Python/pystats.c
+Python/pystats.c	262	print_optimization_stats	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: diagnostic/debug dumper (print_optimization_stats) in Python/pystats.c
+Python/pystats.c	339	print_ft_stats	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: diagnostic/debug dumper (print_ft_stats) in Python/pystats.c
+Python/pystats.c	348	print_rare_event_stats	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: diagnostic/debug dumper (print_rare_event_stats) in Python/pystats.c
+Python/pystats.c	360	print_stats	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: diagnostic/debug dumper (print_stats) in Python/pystats.c
+Python/pystats.c	611	stats_zero_all	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystats-c-stats-zero-all-L611) at Python/pystats.c:611-631 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pystats.c	635	stats_merge_all	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystats-c-stats-merge-all-L635) at Python/pystats.c:635-653 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pystats.c	656	_Py_StatsOn	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystats-c-Py-StatsOn-L656) at Python/pystats.c:656-660 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pystats.c	663	_Py_StatsOff	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystats-c-Py-StatsOff-L663) at Python/pystats.c:663-667 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pystats.c	670	_Py_StatsClear	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystats-c-Py-StatsClear-L670) at Python/pystats.c:670-673 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pystats.c	676	mem_is_zero	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystats-c-mem-is-zero-L676) at Python/pystats.c:676-685 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pystats.c	770	_PyStats_ThreadInit	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystats-c-PyStats-ThreadInit-L770) at Python/pystats.c:770-782 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pystats.c	796	_PyStats_Attach	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystats-c-PyStats-Attach-L796) at Python/pystats.c:796-812 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pystats.c	815	_PyStats_Detach	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystats-c-PyStats-Detach-L815) at Python/pystats.c:815-818 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

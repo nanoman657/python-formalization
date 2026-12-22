@@ -1,0 +1,9 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testlimitedcapi/build.c	6	return_string	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/build.c	15	py_getversion	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/build.c	23	py_getplatform	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/build.c	31	py_getcopyright	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/build.c	39	py_getcompiler	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/build.c	47	py_getbuildinfo	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/build.c	55	_py_getbuiltwithassert	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/build.c	75	_PyTestLimitedCAPI_Init_Build	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_remote_debugging/asyncio.c	16	_Py_RemoteDebug_GetAsyncioDebugAddress	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-remote-debugging-asyncio-c-Py-RemoteDebug-GetAsyncioDebugAddress-L16) at Modules/_remote_debugging/asyncio.c:16-63 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

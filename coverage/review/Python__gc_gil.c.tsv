@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/gc_gil.c	12	_PyGC_ClearAllFreeLists	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-gc-gil-c-PyGC-ClearAllFreeLists-L12) at Python/gc_gil.c:12-15 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testcapi/numbers.c	6	number_check	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/numbers.c	93	number_tobase	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/numbers.c	107	number_asssizet	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/numbers.c	170	_PyTestCapi_Init_Numbers	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

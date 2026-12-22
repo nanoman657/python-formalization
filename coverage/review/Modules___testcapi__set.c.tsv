@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testcapi/set.c	5	set_get_size	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/set.c	13	test_set_type_size	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/set.c	41	_PyTestCapi_Init_Set	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

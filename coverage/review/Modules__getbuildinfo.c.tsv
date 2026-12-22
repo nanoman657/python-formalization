@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/getbuildinfo.c	45	Py_GetBuildInfo	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-getbuildinfo-c-Py-GetBuildInfo-L45) at Modules/getbuildinfo.c:45-61 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/getbuildinfo.c	64	_Py_gitversion	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-getbuildinfo-c-Py-gitversion-L64) at Modules/getbuildinfo.c:64-67 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/getbuildinfo.c	70	_Py_gitidentifier	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-getbuildinfo-c-Py-gitidentifier-L70) at Modules/getbuildinfo.c:70-79 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/getbuildinfo.c	87	_Py_GetBuiltWithAssert	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-getbuildinfo-c-Py-GetBuiltWithAssert-L87) at Modules/getbuildinfo.c:87-95 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/grpmodule.c	49	get_grp_state	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/grpmodule.c (get_grp_state)
+Modules/grpmodule.c	66	mkgrent	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/grpmodule.c (mkgrent)
+Modules/grpmodule.c	129	grp_getgrgid_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/grpmodule.c (grp_getgrgid_impl)
+Modules/grpmodule.c	217	grp_getgrnam_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/grpmodule.c (grp_getgrnam_impl)
+Modules/grpmodule.c	303	grp_getgrall_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/grpmodule.c (grp_getgrall_impl)
+Modules/grpmodule.c	359	grpmodule_exec	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/grpmodule.c (grpmodule_exec)
+Modules/grpmodule.c	381	grpmodule_traverse	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/grpmodule.c (grpmodule_traverse)
+Modules/grpmodule.c	386	grpmodule_clear	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/grpmodule.c (grpmodule_clear)
+Modules/grpmodule.c	391	grpmodule_free	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/grpmodule.c (grpmodule_free)
+Modules/grpmodule.c	408	PyInit_grp	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/GUI binding in Modules/grpmodule.c (PyInit_grp)

@@ -1,0 +1,8 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testcapi/list.c	6	list_get_size	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/list.c	14	list_get_item	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/list.c	27	list_set_item	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/list.c	43	list_clear	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/list.c	51	list_extend	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/list.c	64	test_list_api	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/list.c	117	_PyTestCapi_Init_List	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

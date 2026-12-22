@@ -1,0 +1,8 @@
+file	line	name	verdict	mirror	property	settled	reason
+Objects/namespaceobject.c	28	namespace_new	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-namespaceobject-c-namespace-new-L28) at Objects/namespaceobject.c:28-43 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/namespaceobject.c	83	namespace_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (namespace_dealloc)
+Objects/namespaceobject.c	178	namespace_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (namespace_traverse)
+Objects/namespaceobject.c	187	namespace_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (namespace_clear)
+Objects/namespaceobject.c	196	namespace_richcompare	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-namespaceobject-c-namespace-richcompare-L196) at Objects/namespaceobject.c:196-207 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/namespaceobject.c	213	namespace_reduce	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-namespaceobject-c-namespace-reduce-L213) at Objects/namespaceobject.c:213-224 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/namespaceobject.c	322	_PyNamespace_New	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-namespaceobject-c-PyNamespace-New-L322) at Objects/namespaceobject.c:322-336 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

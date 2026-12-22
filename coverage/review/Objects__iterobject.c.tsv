@@ -1,0 +1,13 @@
+file	line	name	verdict	mirror	property	settled	reason
+Objects/iterobject.c	36	iter_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (iter_dealloc)
+Objects/iterobject.c	45	iter_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (iter_traverse)
+Objects/iterobject.c	86	iter_len	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-iterobject-c-iter-len-L86) at Objects/iterobject.c:86-105 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/iterobject.c	110	iter_reduce	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-iterobject-c-iter-reduce-L110) at Objects/iterobject.c:110-123 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/iterobject.c	128	iter_setstate	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-iterobject-c-iter-setstate-L128) at Objects/iterobject.c:128-140 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/iterobject.c	205	calliter_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (calliter_dealloc)
+Objects/iterobject.c	215	calliter_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (calliter_traverse)
+Objects/iterobject.c	321	anextawaitable_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (anextawaitable_dealloc)
+Objects/iterobject.c	331	anextawaitable_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (anextawaitable_traverse)
+Objects/iterobject.c	441	anextawaitable_send	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-iterobject-c-anextawaitable-send-L441) at Objects/iterobject.c:441-445 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/iterobject.c	449	anextawaitable_throw	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-iterobject-c-anextawaitable-throw-L449) at Objects/iterobject.c:449-453 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/iterobject.c	457	anextawaitable_close	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-iterobject-c-anextawaitable-close-L457) at Objects/iterobject.c:457-461 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

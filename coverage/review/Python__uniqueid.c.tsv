@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/uniqueid.c	24	resize_interp_type_id_pool	FAITHFUL	-	-	-	Exclusion reason verified: platform: per-object unique ids for free-threaded refcounting, inside #ifdef Py_GIL_DISABLED (Python/uniqueid.c:16-232)
+Python/uniqueid.c	54	resize_local_refcounts	FAITHFUL	-	-	-	Exclusion reason verified: platform: per-object unique ids for free-threaded refcounting, inside #ifdef Py_GIL_DISABLED (Python/uniqueid.c:16-232)
+Python/uniqueid.c	80	_PyObject_AssignUniqueId	FAITHFUL	-	-	-	Exclusion reason verified: platform: per-object unique ids for free-threaded refcounting, inside #ifdef Py_GIL_DISABLED (Python/uniqueid.c:16-232)
+Python/uniqueid.c	105	_PyObject_ReleaseUniqueId	FAITHFUL	-	-	-	Exclusion reason verified: platform: per-object unique ids for free-threaded refcounting, inside #ifdef Py_GIL_DISABLED (Python/uniqueid.c:16-232)
+Python/uniqueid.c	120	clear_unique_id	FAITHFUL	-	-	-	Exclusion reason verified: platform: per-object unique ids for free-threaded refcounting, inside #ifdef Py_GIL_DISABLED (Python/uniqueid.c:16-232)
+Python/uniqueid.c	144	_PyObject_DisablePerThreadRefcounting	FAITHFUL	-	-	-	Exclusion reason verified: platform: per-object unique ids for free-threaded refcounting, inside #ifdef Py_GIL_DISABLED (Python/uniqueid.c:16-232)
+Python/uniqueid.c	153	_PyObject_ThreadIncrefSlow	FAITHFUL	-	-	-	Exclusion reason verified: platform: per-object unique ids for free-threaded refcounting, inside #ifdef Py_GIL_DISABLED (Python/uniqueid.c:16-232)
+Python/uniqueid.c	171	_PyObject_MergePerThreadRefcounts	FAITHFUL	-	-	-	Exclusion reason verified: platform: per-object unique ids for free-threaded refcounting, inside #ifdef Py_GIL_DISABLED (Python/uniqueid.c:16-232)
+Python/uniqueid.c	193	_PyObject_FinalizePerThreadRefcounts	FAITHFUL	-	-	-	Exclusion reason verified: platform: per-object unique ids for free-threaded refcounting, inside #ifdef Py_GIL_DISABLED (Python/uniqueid.c:16-232)
+Python/uniqueid.c	204	_PyObject_FinalizeUniqueIdPool	FAITHFUL	-	-	-	Exclusion reason verified: platform: per-object unique ids for free-threaded refcounting, inside #ifdef Py_GIL_DISABLED (Python/uniqueid.c:16-232)

@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testcapi/float.c	26	_testcapi_float_pack_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/float.c	74	_testcapi_float_unpack_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/float.c	105	test_string_to_double	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/float.c	168	_PyTestCapi_Init_Float	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

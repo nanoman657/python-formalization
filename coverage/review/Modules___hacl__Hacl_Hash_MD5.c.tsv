@@ -1,0 +1,15 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_hacl/Hacl_Hash_MD5.c	48	Hacl_Hash_MD5_init	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_MD5.c	53	update	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_MD5.c	964	pad	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_MD5.c	977	Hacl_Hash_MD5_finish	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_MD5.c	982	Hacl_Hash_MD5_update_multi	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_MD5.c	993	Hacl_Hash_MD5_update_last	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_MD5.c	1013	Hacl_Hash_MD5_hash_oneshot	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_MD5.c	1040	Hacl_Hash_MD5_malloc	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_MD5.c	1106	Hacl_Hash_MD5_reset	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_MD5.c	1121	Hacl_Hash_MD5_update	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_MD5.c	1286	Hacl_Hash_MD5_digest	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_MD5.c	1321	Hacl_Hash_MD5_free	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_MD5.c	1331	Hacl_Hash_MD5_copy	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/_hacl/Hacl_Hash_MD5.c	1401	Hacl_Hash_MD5_hash	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code

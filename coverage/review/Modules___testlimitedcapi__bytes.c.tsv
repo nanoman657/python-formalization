@@ -1,0 +1,15 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testlimitedcapi/bytes.c	7	bytes_check	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytes.c	15	bytes_checkexact	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytes.c	23	bytes_fromstringandsize	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytes.c	41	bytes_fromstring	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytes.c	54	bytes_fromobject	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytes.c	62	bytes_size	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytes.c	70	bytes_asstring	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytes.c	89	bytes_asstringandsize	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytes.c	113	bytes_asstringandsize_null	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytes.c	137	bytes_repr	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytes.c	150	bytes_concat	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytes.c	181	bytes_concatanddel	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytes.c	213	bytes_decodeescape	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/bytes.c	248	_PyTestLimitedCAPI_Init_Bytes	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

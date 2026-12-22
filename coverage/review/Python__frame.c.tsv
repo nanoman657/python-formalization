@@ -1,0 +1,6 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/frame.c	21	_PyFrame_MakeAndSetFrameObject	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-frame-c-PyFrame-MakeAndSetFrameObject-L21) at Python/frame.c:21-45 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/frame.c	93	_PyFrame_ClearLocals	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-frame-c-PyFrame-ClearLocals-L93) at Python/frame.c:93-104 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/frame.c	133	PyUnstable_InterpreterFrame_GetCode	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-frame-c-PyUnstable-InterpreterFrame-GetCode-L133) at Python/frame.c:133-136 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/frame.c	141	PyUnstable_InterpreterFrame_GetLasti	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-frame-c-PyUnstable-InterpreterFrame-GetLasti-L141) at Python/frame.c:141-144 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/frame.c	147	PyUnstable_InterpreterFrame_GetLine	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-frame-c-PyUnstable-InterpreterFrame-GetLine-L147) at Python/frame.c:147-151 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

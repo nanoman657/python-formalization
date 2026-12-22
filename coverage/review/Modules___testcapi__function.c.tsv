@@ -1,0 +1,12 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testcapi/function.c	6	function_get_code	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/function.c	18	function_get_globals	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/function.c	30	function_get_module	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/function.c	42	function_get_defaults	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/function.c	56	function_set_defaults	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/function.c	70	function_get_kw_defaults	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/function.c	84	function_set_kw_defaults	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/function.c	98	function_get_closure	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/function.c	112	function_set_closure	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/function.c	127	function_get_annotations	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/function.c	148	_PyTestCapi_Init_Function	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

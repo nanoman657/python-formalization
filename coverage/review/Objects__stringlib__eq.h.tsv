@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Objects/stringlib/eq.h	6	unicode_eq	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-stringlib-eq-h-unicode-eq-L6) at Objects/stringlib/eq.h:6-22 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

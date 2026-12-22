@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/structmember.c	13	member_get_object	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-structmember-c-member-get-object-L13) at Python/structmember.c:13-22 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/structmember.c	25	_PyMember_GetOffset	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-structmember-c-PyMember-GetOffset-L25) at Python/structmember.c:25-33 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

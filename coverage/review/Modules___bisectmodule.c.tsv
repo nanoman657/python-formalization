@@ -1,0 +1,9 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_bisectmodule.c	25	get_bisect_state	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-bisectmodule-c-get-bisect-state-L25) at Modules/_bisectmodule.c:25-30 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_bisectmodule.c	33	get_sq_item	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-bisectmodule-c-get-sq-item-L33) at Modules/_bisectmodule.c:33-50 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_bisectmodule.c	170	_bisect_bisect_right_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-bisectmodule-c-bisect-bisect-right-impl-L170) at Modules/_bisectmodule.c:170-175 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_bisectmodule.c	351	_bisect_bisect_left_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-bisectmodule-c-bisect-bisect-left-impl-L351) at Modules/_bisectmodule.c:351-356 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_bisectmodule.c	430	bisect_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (bisect_clear)
+Modules/_bisectmodule.c	438	bisect_free	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-bisectmodule-c-bisect-free-L438) at Modules/_bisectmodule.c:438-441 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_bisectmodule.c	444	bisect_modexec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (bisect_modexec)
+Modules/_bisectmodule.c	474	PyInit__bisect	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__bisect)

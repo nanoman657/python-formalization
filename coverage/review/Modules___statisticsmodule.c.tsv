@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_statisticsmodule.c	156	PyInit__statistics	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__statistics)

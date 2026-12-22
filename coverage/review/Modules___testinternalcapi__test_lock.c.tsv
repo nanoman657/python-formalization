@@ -1,0 +1,21 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testinternalcapi/test_lock.c	23	pysleep	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	33	test_lock_basic	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	53	lock_thread	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	72	test_lock_two_threads	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	118	counter_thread	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	132	test_lock_counter	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	157	slow_counter_thread	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	174	test_lock_counter_slow	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	223	splitmix64	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	232	thread_benchmark_locks	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	297	_testinternalcapi_benchmark_locks_impl	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	388	test_lock_benchmark	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	401	init_maybe_fail	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	414	test_lock_once	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	441	rdlock_thread	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	459	wrlock_thread	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	474	wait_until	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	487	test_lock_rwlock	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	530	test_lock_recursive	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_lock.c	566	_PyTestInternalCapi_Init_Lock	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

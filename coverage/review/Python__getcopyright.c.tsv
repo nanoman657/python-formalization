@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/getcopyright.c	20	Py_GetCopyright	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: interpreter startup/allocator plumbing in Python/getcopyright.c (Py_GetCopyright)

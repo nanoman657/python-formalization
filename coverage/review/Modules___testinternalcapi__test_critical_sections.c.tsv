@@ -1,0 +1,16 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testinternalcapi/test_critical_sections.c	24	test_critical_sections	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_critical_sections.c	63	lock_unlock_object	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_critical_sections.c	73	lock_unlock_two_objects	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_critical_sections.c	86	test_critical_sections_nest	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_critical_sections.c	117	test_critical_sections_suspend	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_critical_sections.c	148	thread_critical_sections	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_critical_sections.c	180	test_critical_sections_threads	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_critical_sections.c	205	pysleep	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_critical_sections.c	224	thread_gc	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_critical_sections.c	268	test_critical_sections_gc	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_critical_sections.c	292	test_critical_section1_reacquisition	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_critical_sections.c	323	test_critical_section2_reacquisition	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_critical_sections.c	398	thread_stw	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_critical_sections.c	417	test_critical_sections_stw	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testinternalcapi/test_critical_sections.c	484	_PyTestInternalCapi_Init_CriticalSection	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

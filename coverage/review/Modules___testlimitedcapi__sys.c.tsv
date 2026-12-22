@@ -1,0 +1,9 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testlimitedcapi/sys.c	9	sys_getattr	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/sys.c	16	sys_getattrstring	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/sys.c	27	sys_getoptionalattr	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/sys.c	48	sys_getoptionalattrstring	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/sys.c	73	sys_getobject	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/sys.c	88	sys_setobject	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/sys.c	101	sys_getxoptions	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/sys.c	120	_PyTestLimitedCAPI_Init_Sys	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

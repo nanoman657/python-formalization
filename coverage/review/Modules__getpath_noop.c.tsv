@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/getpath_noop.c	8	_PyConfig_InitPathConfig	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-getpath-noop-c-PyConfig-InitPathConfig-L8) at Modules/getpath_noop.c:8-11 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/getpath_noop.c	16	_Py_Get_Getpath_CodeObject	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-getpath-noop-c-Py-Get-Getpath-CodeObject-L16) at Modules/getpath_noop.c:16-21 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

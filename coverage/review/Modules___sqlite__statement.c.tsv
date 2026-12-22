@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_sqlite/statement.c	116	stmt_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (stmt_dealloc)
+Modules/_sqlite/statement.c	148	lstrip_sql	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sqlite-statement-c-lstrip-sql-L148) at Modules/_sqlite/statement.c:148-193 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_sqlite/statement.c	210	pysqlite_statement_setup_types	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sqlite-statement-c-pysqlite-statement-setup-types-L210) at Modules/_sqlite/statement.c:210-219 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

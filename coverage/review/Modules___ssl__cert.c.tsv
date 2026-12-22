@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_ssl/cert.c	18	newCertificate	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_ssl/cert.c	39	_PySSL_CertificateFromX509	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_ssl/cert.c	45	_PySSL_CertificateFromX509Stack	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_ssl/cert.c	74	_ssl_Certificate_public_bytes_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_ssl/cert.c	124	_ssl_Certificate_get_info_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_ssl/cert.c	131	_x509name_print	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_ssl/cert.c	160	certificate_repr	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_ssl/cert.c	183	certificate_hash	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_ssl/cert.c	199	certificate_richcompare	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library
+Modules/_ssl/cert.c	221	certificate_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: platform: binds an external library

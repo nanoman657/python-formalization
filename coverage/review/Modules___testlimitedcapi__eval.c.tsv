@@ -1,0 +1,13 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testlimitedcapi/eval.c	5	eval_get_func_name	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/eval.c	11	eval_get_func_desc	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/eval.c	17	eval_getlocals	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/eval.c	23	eval_getglobals	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/eval.c	29	eval_getbuiltins	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/eval.c	35	eval_getframe	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/eval.c	41	eval_getframe_builtins	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/eval.c	47	eval_getframe_globals	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/eval.c	53	eval_getframe_locals	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/eval.c	59	eval_get_recursion_limit	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/eval.c	66	eval_set_recursion_limit	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/eval.c	92	_PyTestLimitedCAPI_Init_Eval	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

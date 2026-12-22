@@ -1,0 +1,9 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testcapi/tuple.c	6	tuple_get_size	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/tuple.c	13	tuple_get_item	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/tuple.c	25	tuple_copy	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/tuple.c	39	tuple_set_item	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/tuple.c	69	_tuple_resize	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/tuple.c	96	_check_tuple_item_is_NULL	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/tuple.c	108	tuple_fromarray	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testcapi/tuple.c	145	_PyTestCapi_Init_Tuple	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

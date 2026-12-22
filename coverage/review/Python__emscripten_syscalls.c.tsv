@@ -1,0 +1,7 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/emscripten_syscalls.c	22	__syscall_getuid32	FAITHFUL	-	-	-	Exclusion reason verified: platform: added to PLATFORM_OBJS only for Emscripten (configure.ac:5408)
+Python/emscripten_syscalls.c	42	__syscall_umask	FAITHFUL	-	-	-	Exclusion reason verified: platform: added to PLATFORM_OBJS only for Emscripten (configure.ac:5408)
+Python/emscripten_syscalls.c	132	__attribute__	FAITHFUL	-	-	-	Exclusion reason verified: platform: added to PLATFORM_OBJS only for Emscripten (configure.ac:5408)
+Python/emscripten_syscalls.c	210	if	FAITHFUL	-	-	-	Exclusion reason verified: platform: added to PLATFORM_OBJS only for Emscripten (configure.ac:5408)
+Python/emscripten_syscalls.c	285	__syscall_poll	FAITHFUL	-	-	-	Exclusion reason verified: platform: added to PLATFORM_OBJS only for Emscripten (configure.ac:5408)
+Python/emscripten_syscalls.c	299	__syscall_ioctl	FAITHFUL	-	-	-	Exclusion reason verified: platform: added to PLATFORM_OBJS only for Emscripten (configure.ac:5408)

@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/pymath.c	10	_Py_get_387controlword	FAITHFUL	-	-	-	Exclusion reason verified: platform: reads the x87 control word; only built for x87 math, not on x86-64 or AArch64
+Python/pymath.c	16	_Py_set_387controlword	FAITHFUL	-	-	-	Exclusion reason verified: platform: sets the x87 control word; only built for x87 math

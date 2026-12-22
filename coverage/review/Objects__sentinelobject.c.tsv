@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Objects/sentinelobject.c	32	caller	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-sentinelobject-c-caller-L32) at Objects/sentinelobject.c:32-47 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/sentinelobject.c	50	sentinel_new_with_module	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-sentinelobject-c-sentinel-new-with-module-L50) at Objects/sentinelobject.c:50-63 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/sentinelobject.c	76	sentinel_new_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-sentinelobject-c-sentinel-new-impl-L76) at Objects/sentinelobject.c:76-90 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/sentinelobject.c	125	sentinel_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (sentinel_clear)
+Objects/sentinelobject.c	135	sentinel_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (sentinel_dealloc)
+Objects/sentinelobject.c	143	sentinel_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (sentinel_traverse)
+Objects/sentinelobject.c	153	sentinel_repr	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-sentinelobject-c-sentinel-repr-L153) at Objects/sentinelobject.c:153-160 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/sentinelobject.c	163	sentinel_copy	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-sentinelobject-c-sentinel-copy-L163) at Objects/sentinelobject.c:163-166 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/sentinelobject.c	169	sentinel_deepcopy	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-sentinelobject-c-sentinel-deepcopy-L169) at Objects/sentinelobject.c:169-172 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/sentinelobject.c	175	sentinel_reduce	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-sentinelobject-c-sentinel-reduce-L175) at Objects/sentinelobject.c:175-179 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

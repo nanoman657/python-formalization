@@ -1,0 +1,21 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testlimitedcapi/import.c	15	pyimport_getmagicnumber	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	24	pyimport_getmagictag	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	33	pyimport_getmoduledict	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	41	pyimport_getmodule	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	55	pyimport_addmoduleobject	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	64	pyimport_addmodule	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	78	pyimport_addmoduleref	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	92	pyimport_import	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	101	pyimport_importmodule	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	115	pyimport_importmodulenoblock	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	131	pyimport_importmoduleex	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	150	pyimport_importmodulelevel	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	170	pyimport_importmodulelevelobject	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	189	pyimport_importfrozenmodule	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	203	pyimport_importfrozenmoduleobject	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	212	pyimport_executecodemodule	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	228	pyimport_executecodemoduleex	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	245	pyimport_executecodemodulewithpathnames	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	264	pyimport_executecodemoduleobject	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/import.c	304	_PyTestLimitedCAPI_Init_Import	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests

@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/symtablemodule.c	141	PyInit__symtable	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__symtable)

@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/expat/xmlrole.c	1226	common	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmlrole.c	1238	XmlPrologStateInit	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code
+Modules/expat/xmlrole.c	1250	XmlPrologStateInitExternalEntity	FAITHFUL	-	-	-	Exclusion reason verified: vendored: third-party code

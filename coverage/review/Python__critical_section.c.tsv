@@ -1,0 +1,12 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/critical_section.c	14	untag_critical_section	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/critical_section.c (untag_critical_section)
+Python/critical_section.c	21	_PyCriticalSection_BeginSlow	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/critical_section.c (_PyCriticalSection_BeginSlow)
+Python/critical_section.c	65	_PyCriticalSection2_BeginSlow	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/critical_section.c (_PyCriticalSection2_BeginSlow)
+Python/critical_section.c	109	_PyCriticalSection_SuspendAll	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/critical_section.c (_PyCriticalSection_SuspendAll)
+Python/critical_section.c	133	_PyCriticalSection_Resume	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/critical_section.c (_PyCriticalSection_Resume)
+Python/critical_section.c	169	PyCriticalSection_Begin	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/critical_section.c (PyCriticalSection_Begin)
+Python/critical_section.c	178	PyCriticalSection_BeginMutex	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/critical_section.c (PyCriticalSection_BeginMutex)
+Python/critical_section.c	187	PyCriticalSection_End	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/critical_section.c (PyCriticalSection_End)
+Python/critical_section.c	196	PyCriticalSection2_Begin	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/critical_section.c (PyCriticalSection2_Begin)
+Python/critical_section.c	205	PyCriticalSection2_BeginMutex	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/critical_section.c (PyCriticalSection2_BeginMutex)
+Python/critical_section.c	214	PyCriticalSection2_End	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/critical_section.c (PyCriticalSection2_End)

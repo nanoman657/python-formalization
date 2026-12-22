@@ -1,0 +1,10 @@
+file	line	name	verdict	mirror	property	settled	reason
+Objects/cellobject.c	56	PyCell_Get	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-cellobject-c-PyCell-Get-L56) at Objects/cellobject.c:56-63 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/cellobject.c	66	PyCell_Set	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-cellobject-c-PyCell-Set-L66) at Objects/cellobject.c:66-74 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/cellobject.c	77	cell_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (cell_dealloc)
+Objects/cellobject.c	97	cell_richcompare	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-cellobject-c-cell-richcompare-L97) at Objects/cellobject.c:97-115 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/cellobject.c	118	cell_repr	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-cellobject-c-cell-repr-L118) at Objects/cellobject.c:118-128 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/cellobject.c	131	cell_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (cell_traverse)
+Objects/cellobject.c	139	cell_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (cell_clear)
+Objects/cellobject.c	147	cell_get_contents	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-cellobject-c-cell-get-contents-L147) at Objects/cellobject.c:147-156 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Objects/cellobject.c	159	cell_set_contents	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-cellobject-c-cell-set-contents-L159) at Objects/cellobject.c:159-165 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

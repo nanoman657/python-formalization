@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/_testlimitedcapi/run.c	11	run_compilestring	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
+Modules/_testlimitedcapi/run.c	31	_PyTestLimitedCAPI_Init_Run	FAITHFUL	-	-	-	Exclusion reason verified: test-support: only for CPython's own tests
