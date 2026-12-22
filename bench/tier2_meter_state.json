@@ -1,0 +1,9 @@
+{
+  "hard_cap_iet": 6000000.0,
+  "meter_source": "fallback_conservative",
+  "transcript_path": "",
+  "start_usage": null,
+  "total_iet": 687342.0,
+  "last_phase": "phase1-gap5-concrete-bridge",
+  "init_utc": "2026-12-22T06:33:20Z"
+}
