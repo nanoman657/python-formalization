@@ -3,7 +3,7 @@
   "meter_source": "fallback_conservative",
   "transcript_path": "",
   "start_usage": null,
-  "total_iet": 4222638.0,
-  "last_phase": "wave4a-caveat2-dyn-ft-spec",
+  "total_iet": 4527366.0,
+  "last_phase": "wave4b-llvm-o2-semantic",
   "init_utc": "2026-12-22T17:06:55Z"
 }

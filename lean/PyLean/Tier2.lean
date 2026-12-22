@@ -150,6 +150,38 @@ import PyLean.Tier2.DynamicBridge
 import PyLean.Tier2.FreeThreading
 import PyLean.Tier2.SpecializeBisim
 import PyLean.Tier2.Caveat2Certs
+import PyLean.Tier2.LLVMO2Semantic
+import PyLean.Tier2.LLVMO2Certs1
+import PyLean.Tier2.LLVMO2Certs2
+import PyLean.Tier2.LLVMO2Certs3
+import PyLean.Tier2.LLVMO2Certs4
+import PyLean.Tier2.LLVMO2Certs5
+import PyLean.Tier2.LLVMO2Certs6
+import PyLean.Tier2.LLVMO2Certs7
+import PyLean.Tier2.LLVMO2Certs8
+import PyLean.Tier2.LLVMO2Certs9
+import PyLean.Tier2.LLVMO2Certs10
+import PyLean.Tier2.LLVMO2Certs11
+import PyLean.Tier2.LLVMO2Certs12
+import PyLean.Tier2.LLVMO2Certs13
+import PyLean.Tier2.LLVMO2Certs14
+import PyLean.Tier2.LLVMO2Certs15
+import PyLean.Tier2.LLVMO2Certs16
+import PyLean.Tier2.LLVMO2Certs17
+import PyLean.Tier2.LLVMO2Certs18
+import PyLean.Tier2.LLVMO2Certs19
+import PyLean.Tier2.LLVMO2Certs20
+import PyLean.Tier2.LLVMO2Certs21
+import PyLean.Tier2.LLVMO2Certs22
+import PyLean.Tier2.LLVMO2Certs23
+import PyLean.Tier2.LLVMO2Certs24
+import PyLean.Tier2.LLVMO2Certs25
+import PyLean.Tier2.LLVMO2Certs26
+import PyLean.Tier2.LLVMO2Certs27
+import PyLean.Tier2.LLVMO2Certs28
+import PyLean.Tier2.LLVMO2Certs29
+import PyLean.Tier2.LLVMO2Certs30
+import PyLean.Tier2.LLVMO2Certs31
 
 /-!
 PyLean.Tier2 — The O(1) Certified Refinement Stack (`Tier 2-Core-4M` + Wave 2a/2b-1/2b-2 scaling).
@@ -325,6 +357,38 @@ def entries : List Entry :=
   PyLean.Tier2.DynamicBridge.entries ++
   PyLean.Tier2.FreeThreading.entries ++
   PyLean.Tier2.SpecializeBisim.entries ++
-  PyLean.Tier2.Caveat2Certs.entries
+  PyLean.Tier2.Caveat2Certs.entries ++
+  PyLean.Tier2.LLVMO2Semantic.entries ++
+  PyLean.Tier2.LLVMO2Certs1.entries ++
+  PyLean.Tier2.LLVMO2Certs2.entries ++
+  PyLean.Tier2.LLVMO2Certs3.entries ++
+  PyLean.Tier2.LLVMO2Certs4.entries ++
+  PyLean.Tier2.LLVMO2Certs5.entries ++
+  PyLean.Tier2.LLVMO2Certs6.entries ++
+  PyLean.Tier2.LLVMO2Certs7.entries ++
+  PyLean.Tier2.LLVMO2Certs8.entries ++
+  PyLean.Tier2.LLVMO2Certs9.entries ++
+  PyLean.Tier2.LLVMO2Certs10.entries ++
+  PyLean.Tier2.LLVMO2Certs11.entries ++
+  PyLean.Tier2.LLVMO2Certs12.entries ++
+  PyLean.Tier2.LLVMO2Certs13.entries ++
+  PyLean.Tier2.LLVMO2Certs14.entries ++
+  PyLean.Tier2.LLVMO2Certs15.entries ++
+  PyLean.Tier2.LLVMO2Certs16.entries ++
+  PyLean.Tier2.LLVMO2Certs17.entries ++
+  PyLean.Tier2.LLVMO2Certs18.entries ++
+  PyLean.Tier2.LLVMO2Certs19.entries ++
+  PyLean.Tier2.LLVMO2Certs20.entries ++
+  PyLean.Tier2.LLVMO2Certs21.entries ++
+  PyLean.Tier2.LLVMO2Certs22.entries ++
+  PyLean.Tier2.LLVMO2Certs23.entries ++
+  PyLean.Tier2.LLVMO2Certs24.entries ++
+  PyLean.Tier2.LLVMO2Certs25.entries ++
+  PyLean.Tier2.LLVMO2Certs26.entries ++
+  PyLean.Tier2.LLVMO2Certs27.entries ++
+  PyLean.Tier2.LLVMO2Certs28.entries ++
+  PyLean.Tier2.LLVMO2Certs29.entries ++
+  PyLean.Tier2.LLVMO2Certs30.entries ++
+  PyLean.Tier2.LLVMO2Certs31.entries
 
 end PyLean.Tier2
