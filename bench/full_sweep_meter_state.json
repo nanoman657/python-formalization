@@ -3,7 +3,7 @@
   "meter_source": "fallback_conservative",
   "transcript_path": "",
   "start_usage": null,
-  "total_iet": 1802648.0,
-  "last_phase": "wave2b1-cloop-clink-compile-cfg",
+  "total_iet": 2200416.0,
+  "last_phase": "wave2b2-concrete-bridge-ext",
   "init_utc": "2026-12-22T17:06:55Z"
 }

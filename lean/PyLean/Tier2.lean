@@ -86,12 +86,73 @@ import PyLean.Tier2.CompileCertsCFG37
 import PyLean.Tier2.CompileCertsCFG38
 import PyLean.Tier2.CompileCertsCFG39
 import PyLean.Tier2.CompileCertsCFG40
+import PyLean.Tier2.ConcreteBridgeExt
+import PyLean.Tier2.LibBridgesExt1
+import PyLean.Tier2.LibBridgesExt2
+import PyLean.Tier2.LibBridgesExt3
+import PyLean.Tier2.LibBridgesExt4
+import PyLean.Tier2.LibBridgesExt5
+import PyLean.Tier2.LibBridgesExt6
+import PyLean.Tier2.LibBridgesExt7
+import PyLean.Tier2.LibBridgesExt8
+import PyLean.Tier2.LibBridgesExt9
+import PyLean.Tier2.LibBridgesExt10
+import PyLean.Tier2.LibBridgesExt11
+import PyLean.Tier2.LibBridgesExt12
+import PyLean.Tier2.LibBridgesExt13
+import PyLean.Tier2.LibBridgesExt14
+import PyLean.Tier2.LibBridgesExt15
+import PyLean.Tier2.LibBridgesExt16
+import PyLean.Tier2.LibBridgesExt17
+import PyLean.Tier2.LibBridgesExt18
+import PyLean.Tier2.LibBridgesExt19
+import PyLean.Tier2.LibBridgesExt20
+import PyLean.Tier2.LibBridgesExt21
+import PyLean.Tier2.LibBridgesExt22
+import PyLean.Tier2.LibBridgesExt23
+import PyLean.Tier2.LibBridgesExt24
+import PyLean.Tier2.LibBridgesExt25
+import PyLean.Tier2.LibBridgesExt26
+import PyLean.Tier2.LibBridgesExt27
+import PyLean.Tier2.LibBridgesExt28
+import PyLean.Tier2.LibBridgesExt29
+import PyLean.Tier2.LibBridgesExt30
+import PyLean.Tier2.LibBridgesExt31
+import PyLean.Tier2.LibBridgesExt32
+import PyLean.Tier2.LibBridgesExt33
+import PyLean.Tier2.LibBridgesExt34
+import PyLean.Tier2.LibBridgesExt35
+import PyLean.Tier2.LibBridgesExt36
+import PyLean.Tier2.LibBridgesExt37
+import PyLean.Tier2.LibBridgesExt38
+import PyLean.Tier2.LibBridgesExt39
+import PyLean.Tier2.LibBridgesExt40
+import PyLean.Tier2.LibBridgesExt41
+import PyLean.Tier2.LibBridgesExt42
+import PyLean.Tier2.LibBridgesExt43
+import PyLean.Tier2.LibBridgesExt44
+import PyLean.Tier2.LibBridgesExt45
+import PyLean.Tier2.LibBridgesExt46
+import PyLean.Tier2.LibBridgesExt47
+import PyLean.Tier2.LibBridgesExt48
+import PyLean.Tier2.LibBridgesExt49
+import PyLean.Tier2.LibBridgesExt50
+import PyLean.Tier2.LibBridgesExt51
+import PyLean.Tier2.LibBridgesExt52
+import PyLean.Tier2.LibBridgesExt53
+import PyLean.Tier2.LibBridgesExt54
+import PyLean.Tier2.LibBridgesExt55
+import PyLean.Tier2.LibBridgesExt56
+import PyLean.Tier2.LibBridgesExt57
+import PyLean.Tier2.LibBridgesExt58
+import PyLean.Tier2.LibBridgesExt59
 
 /-!
-PyLean.Tier2 — The O(1) Certified Refinement Stack (`Tier 2-Core-4M` + Wave 2a/2b-1 scaling).
+PyLean.Tier2 — The O(1) Certified Refinement Stack (`Tier 2-Core-4M` + Wave 2a/2b-1/2b-2 scaling).
 
 Aggregates all modules covering Gaps 5–8:
-  * Gap 5 (`ConcreteBridge`, `LibBridges`): concrete `ObjModel` bridge for real `Lib` functions.
+  * Gap 5 (`ConcreteBridge`, `LibBridges`, `ConcreteBridgeExt`, `LibBridgesExt1..59`): concrete
+    `ObjModel` / `concreteOMExt` bridges for 3,911 real `Lib` functions (57 + 3,854).
   * Gap 6 (`EnvLink`, `WPLoopInv`, `CLoopUpgrades`, `CLoopScale`, `CLoopCerts1..4`,
     `CLinkCerts1..10`): C caller-callee linking (960 cross-file pairs) & unbounded loops
     (419 parameterized `CWave` loops).
@@ -196,6 +257,66 @@ def entries : List Entry :=
   PyLean.Tier2.CompileCertsCFG37.entries ++
   PyLean.Tier2.CompileCertsCFG38.entries ++
   PyLean.Tier2.CompileCertsCFG39.entries ++
-  PyLean.Tier2.CompileCertsCFG40.entries
+  PyLean.Tier2.CompileCertsCFG40.entries ++
+  PyLean.Tier2.ConcreteBridgeExt.entries ++
+  PyLean.Tier2.LibBridgesExt1.entries ++
+  PyLean.Tier2.LibBridgesExt2.entries ++
+  PyLean.Tier2.LibBridgesExt3.entries ++
+  PyLean.Tier2.LibBridgesExt4.entries ++
+  PyLean.Tier2.LibBridgesExt5.entries ++
+  PyLean.Tier2.LibBridgesExt6.entries ++
+  PyLean.Tier2.LibBridgesExt7.entries ++
+  PyLean.Tier2.LibBridgesExt8.entries ++
+  PyLean.Tier2.LibBridgesExt9.entries ++
+  PyLean.Tier2.LibBridgesExt10.entries ++
+  PyLean.Tier2.LibBridgesExt11.entries ++
+  PyLean.Tier2.LibBridgesExt12.entries ++
+  PyLean.Tier2.LibBridgesExt13.entries ++
+  PyLean.Tier2.LibBridgesExt14.entries ++
+  PyLean.Tier2.LibBridgesExt15.entries ++
+  PyLean.Tier2.LibBridgesExt16.entries ++
+  PyLean.Tier2.LibBridgesExt17.entries ++
+  PyLean.Tier2.LibBridgesExt18.entries ++
+  PyLean.Tier2.LibBridgesExt19.entries ++
+  PyLean.Tier2.LibBridgesExt20.entries ++
+  PyLean.Tier2.LibBridgesExt21.entries ++
+  PyLean.Tier2.LibBridgesExt22.entries ++
+  PyLean.Tier2.LibBridgesExt23.entries ++
+  PyLean.Tier2.LibBridgesExt24.entries ++
+  PyLean.Tier2.LibBridgesExt25.entries ++
+  PyLean.Tier2.LibBridgesExt26.entries ++
+  PyLean.Tier2.LibBridgesExt27.entries ++
+  PyLean.Tier2.LibBridgesExt28.entries ++
+  PyLean.Tier2.LibBridgesExt29.entries ++
+  PyLean.Tier2.LibBridgesExt30.entries ++
+  PyLean.Tier2.LibBridgesExt31.entries ++
+  PyLean.Tier2.LibBridgesExt32.entries ++
+  PyLean.Tier2.LibBridgesExt33.entries ++
+  PyLean.Tier2.LibBridgesExt34.entries ++
+  PyLean.Tier2.LibBridgesExt35.entries ++
+  PyLean.Tier2.LibBridgesExt36.entries ++
+  PyLean.Tier2.LibBridgesExt37.entries ++
+  PyLean.Tier2.LibBridgesExt38.entries ++
+  PyLean.Tier2.LibBridgesExt39.entries ++
+  PyLean.Tier2.LibBridgesExt40.entries ++
+  PyLean.Tier2.LibBridgesExt41.entries ++
+  PyLean.Tier2.LibBridgesExt42.entries ++
+  PyLean.Tier2.LibBridgesExt43.entries ++
+  PyLean.Tier2.LibBridgesExt44.entries ++
+  PyLean.Tier2.LibBridgesExt45.entries ++
+  PyLean.Tier2.LibBridgesExt46.entries ++
+  PyLean.Tier2.LibBridgesExt47.entries ++
+  PyLean.Tier2.LibBridgesExt48.entries ++
+  PyLean.Tier2.LibBridgesExt49.entries ++
+  PyLean.Tier2.LibBridgesExt50.entries ++
+  PyLean.Tier2.LibBridgesExt51.entries ++
+  PyLean.Tier2.LibBridgesExt52.entries ++
+  PyLean.Tier2.LibBridgesExt53.entries ++
+  PyLean.Tier2.LibBridgesExt54.entries ++
+  PyLean.Tier2.LibBridgesExt55.entries ++
+  PyLean.Tier2.LibBridgesExt56.entries ++
+  PyLean.Tier2.LibBridgesExt57.entries ++
+  PyLean.Tier2.LibBridgesExt58.entries ++
+  PyLean.Tier2.LibBridgesExt59.entries
 
 end PyLean.Tier2

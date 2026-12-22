@@ -1,0 +1,767 @@
+{
+  "total_bridged": 3854,
+  "pure_concreteOM": 743,
+  "concreteOMExt": 3111,
+  "skipped_in_lib_bridges_old": 57,
+  "not_bridged": 3707,
+  "specs_seen": 7618,
+  "shards": 59,
+  "per_shard": [
+    {
+      "module": "LibBridgesExt1",
+      "count": 75,
+      "pure_concreteOM": 34,
+      "concreteOMExt": 41,
+      "imports": [
+        "Wave10a",
+        "Wave10b",
+        "Wave10c",
+        "Wave10d",
+        "Wave10e"
+      ]
+    },
+    {
+      "module": "LibBridgesExt2",
+      "count": 61,
+      "pure_concreteOM": 15,
+      "concreteOMExt": 46,
+      "imports": [
+        "Wave10e",
+        "Wave10f",
+        "Wave10g",
+        "Wave10h",
+        "Wave10i"
+      ]
+    },
+    {
+      "module": "LibBridgesExt3",
+      "count": 71,
+      "pure_concreteOM": 10,
+      "concreteOMExt": 61,
+      "imports": [
+        "Wave10j",
+        "Wave10k",
+        "Wave10l",
+        "Wave10m",
+        "Wave10n"
+      ]
+    },
+    {
+      "module": "LibBridgesExt4",
+      "count": 65,
+      "pure_concreteOM": 14,
+      "concreteOMExt": 51,
+      "imports": [
+        "Wave10o",
+        "Wave10p",
+        "Wave11a",
+        "Wave11b",
+        "Wave11c"
+      ]
+    },
+    {
+      "module": "LibBridgesExt5",
+      "count": 64,
+      "pure_concreteOM": 21,
+      "concreteOMExt": 43,
+      "imports": [
+        "Wave11d",
+        "Wave11e",
+        "Wave11f",
+        "Wave11g",
+        "Wave11h"
+      ]
+    },
+    {
+      "module": "LibBridgesExt6",
+      "count": 75,
+      "pure_concreteOM": 22,
+      "concreteOMExt": 53,
+      "imports": [
+        "Wave11i",
+        "Wave11j",
+        "Wave11k",
+        "Wave11l",
+        "Wave11m"
+      ]
+    },
+    {
+      "module": "LibBridgesExt7",
+      "count": 61,
+      "pure_concreteOM": 6,
+      "concreteOMExt": 55,
+      "imports": [
+        "Wave11m",
+        "Wave11n",
+        "Wave11o",
+        "Wave11p",
+        "Wave11q"
+      ]
+    },
+    {
+      "module": "LibBridgesExt8",
+      "count": 40,
+      "pure_concreteOM": 19,
+      "concreteOMExt": 21,
+      "imports": [
+        "Wave11r",
+        "Wave12a",
+        "Wave12b",
+        "Wave12c",
+        "Wave12d"
+      ]
+    },
+    {
+      "module": "LibBridgesExt9",
+      "count": 75,
+      "pure_concreteOM": 14,
+      "concreteOMExt": 61,
+      "imports": [
+        "Wave12e",
+        "Wave12f",
+        "Wave12g",
+        "Wave12h",
+        "Wave12i"
+      ]
+    },
+    {
+      "module": "LibBridgesExt10",
+      "count": 57,
+      "pure_concreteOM": 6,
+      "concreteOMExt": 51,
+      "imports": [
+        "Wave12i",
+        "Wave12j",
+        "Wave12k",
+        "Wave12l",
+        "Wave12m"
+      ]
+    },
+    {
+      "module": "LibBridgesExt11",
+      "count": 53,
+      "pure_concreteOM": 13,
+      "concreteOMExt": 40,
+      "imports": [
+        "Wave12n",
+        "Wave12o",
+        "Wave12p",
+        "Wave13a",
+        "Wave13b"
+      ]
+    },
+    {
+      "module": "LibBridgesExt12",
+      "count": 75,
+      "pure_concreteOM": 21,
+      "concreteOMExt": 54,
+      "imports": [
+        "Wave13c",
+        "Wave13d",
+        "Wave13e",
+        "Wave13f",
+        "Wave13g"
+      ]
+    },
+    {
+      "module": "LibBridgesExt13",
+      "count": 63,
+      "pure_concreteOM": 23,
+      "concreteOMExt": 40,
+      "imports": [
+        "Wave13g",
+        "Wave13h",
+        "Wave13i",
+        "Wave13j",
+        "Wave13k"
+      ]
+    },
+    {
+      "module": "LibBridgesExt14",
+      "count": 68,
+      "pure_concreteOM": 33,
+      "concreteOMExt": 35,
+      "imports": [
+        "Wave13l",
+        "Wave13m",
+        "Wave13n",
+        "Wave13o",
+        "Wave13p"
+      ]
+    },
+    {
+      "module": "LibBridgesExt15",
+      "count": 71,
+      "pure_concreteOM": 30,
+      "concreteOMExt": 41,
+      "imports": [
+        "Wave14a",
+        "Wave14b",
+        "Wave14c",
+        "Wave14d",
+        "Wave14e"
+      ]
+    },
+    {
+      "module": "LibBridgesExt16",
+      "count": 68,
+      "pure_concreteOM": 29,
+      "concreteOMExt": 39,
+      "imports": [
+        "Wave14f",
+        "Wave14g",
+        "Wave14h",
+        "Wave14i",
+        "Wave14j"
+      ]
+    },
+    {
+      "module": "LibBridgesExt17",
+      "count": 68,
+      "pure_concreteOM": 25,
+      "concreteOMExt": 43,
+      "imports": [
+        "Wave14k",
+        "Wave14l",
+        "Wave14m",
+        "Wave14n",
+        "Wave14o"
+      ]
+    },
+    {
+      "module": "LibBridgesExt18",
+      "count": 62,
+      "pure_concreteOM": 15,
+      "concreteOMExt": 47,
+      "imports": [
+        "Wave14p",
+        "Wave14q",
+        "Wave15a",
+        "Wave15b",
+        "Wave15c"
+      ]
+    },
+    {
+      "module": "LibBridgesExt19",
+      "count": 75,
+      "pure_concreteOM": 17,
+      "concreteOMExt": 58,
+      "imports": [
+        "Wave15d",
+        "Wave15e",
+        "Wave15f",
+        "Wave15g",
+        "Wave15h"
+      ]
+    },
+    {
+      "module": "LibBridgesExt20",
+      "count": 75,
+      "pure_concreteOM": 14,
+      "concreteOMExt": 61,
+      "imports": [
+        "Wave15h",
+        "Wave15i",
+        "Wave15j",
+        "Wave15k",
+        "Wave15l"
+      ]
+    },
+    {
+      "module": "LibBridgesExt21",
+      "count": 75,
+      "pure_concreteOM": 18,
+      "concreteOMExt": 57,
+      "imports": [
+        "Wave15l",
+        "Wave15m",
+        "Wave15n",
+        "Wave15o",
+        "Wave15p"
+      ]
+    },
+    {
+      "module": "LibBridgesExt22",
+      "count": 69,
+      "pure_concreteOM": 13,
+      "concreteOMExt": 56,
+      "imports": [
+        "Wave15p",
+        "Wave16a",
+        "Wave16b",
+        "Wave16c",
+        "Wave16d"
+      ]
+    },
+    {
+      "module": "LibBridgesExt23",
+      "count": 75,
+      "pure_concreteOM": 0,
+      "concreteOMExt": 75,
+      "imports": [
+        "Wave16e",
+        "Wave16f",
+        "Wave16g"
+      ]
+    },
+    {
+      "module": "LibBridgesExt24",
+      "count": 75,
+      "pure_concreteOM": 0,
+      "concreteOMExt": 75,
+      "imports": [
+        "Wave16g",
+        "Wave16h",
+        "Wave16i",
+        "Wave16j"
+      ]
+    },
+    {
+      "module": "LibBridgesExt25",
+      "count": 75,
+      "pure_concreteOM": 1,
+      "concreteOMExt": 74,
+      "imports": [
+        "Wave16j",
+        "Wave16k",
+        "Wave16l",
+        "Wave16m"
+      ]
+    },
+    {
+      "module": "LibBridgesExt26",
+      "count": 75,
+      "pure_concreteOM": 0,
+      "concreteOMExt": 75,
+      "imports": [
+        "Wave16m",
+        "Wave16n",
+        "Wave16o"
+      ]
+    },
+    {
+      "module": "LibBridgesExt27",
+      "count": 75,
+      "pure_concreteOM": 2,
+      "concreteOMExt": 73,
+      "imports": [
+        "Wave16o",
+        "Wave16p",
+        "Wave16q",
+        "Wave16r"
+      ]
+    },
+    {
+      "module": "LibBridgesExt28",
+      "count": 75,
+      "pure_concreteOM": 2,
+      "concreteOMExt": 73,
+      "imports": [
+        "Wave16r",
+        "Wave16s",
+        "Wave16t",
+        "Wave16u"
+      ]
+    },
+    {
+      "module": "LibBridgesExt29",
+      "count": 65,
+      "pure_concreteOM": 15,
+      "concreteOMExt": 50,
+      "imports": [
+        "Wave16u",
+        "Wave16v",
+        "Wave16w",
+        "Wave16x",
+        "Wave16y"
+      ]
+    },
+    {
+      "module": "LibBridgesExt30",
+      "count": 44,
+      "pure_concreteOM": 8,
+      "concreteOMExt": 36,
+      "imports": [
+        "Wave16z",
+        "Wave17a",
+        "Wave17aa",
+        "Wave17ab",
+        "Wave17ac"
+      ]
+    },
+    {
+      "module": "LibBridgesExt31",
+      "count": 58,
+      "pure_concreteOM": 17,
+      "concreteOMExt": 41,
+      "imports": [
+        "Wave17ad",
+        "Wave17ae",
+        "Wave17af",
+        "Wave17ag",
+        "Wave17ah"
+      ]
+    },
+    {
+      "module": "LibBridgesExt32",
+      "count": 54,
+      "pure_concreteOM": 7,
+      "concreteOMExt": 47,
+      "imports": [
+        "Wave17ai",
+        "Wave17aj",
+        "Wave17ak",
+        "Wave17al",
+        "Wave17am"
+      ]
+    },
+    {
+      "module": "LibBridgesExt33",
+      "count": 60,
+      "pure_concreteOM": 15,
+      "concreteOMExt": 45,
+      "imports": [
+        "Wave17an",
+        "Wave17ao",
+        "Wave17ap",
+        "Wave17aq",
+        "Wave17ar"
+      ]
+    },
+    {
+      "module": "LibBridgesExt34",
+      "count": 53,
+      "pure_concreteOM": 6,
+      "concreteOMExt": 47,
+      "imports": [
+        "Wave17as",
+        "Wave17at",
+        "Wave17au",
+        "Wave17av",
+        "Wave17aw"
+      ]
+    },
+    {
+      "module": "LibBridgesExt35",
+      "count": 36,
+      "pure_concreteOM": 10,
+      "concreteOMExt": 26,
+      "imports": [
+        "Wave17ax",
+        "Wave17ay",
+        "Wave17az",
+        "Wave17b",
+        "Wave17ba"
+      ]
+    },
+    {
+      "module": "LibBridgesExt36",
+      "count": 48,
+      "pure_concreteOM": 13,
+      "concreteOMExt": 35,
+      "imports": [
+        "Wave17bb",
+        "Wave17bc",
+        "Wave17bd",
+        "Wave17be",
+        "Wave17bf"
+      ]
+    },
+    {
+      "module": "LibBridgesExt37",
+      "count": 68,
+      "pure_concreteOM": 17,
+      "concreteOMExt": 51,
+      "imports": [
+        "Wave17bg",
+        "Wave17bh",
+        "Wave17bi",
+        "Wave17bj",
+        "Wave17bk"
+      ]
+    },
+    {
+      "module": "LibBridgesExt38",
+      "count": 68,
+      "pure_concreteOM": 18,
+      "concreteOMExt": 50,
+      "imports": [
+        "Wave17bl",
+        "Wave17bm",
+        "Wave17bn",
+        "Wave17bo",
+        "Wave17c"
+      ]
+    },
+    {
+      "module": "LibBridgesExt39",
+      "count": 47,
+      "pure_concreteOM": 12,
+      "concreteOMExt": 35,
+      "imports": [
+        "Wave17d",
+        "Wave17e",
+        "Wave17f",
+        "Wave17g",
+        "Wave17h"
+      ]
+    },
+    {
+      "module": "LibBridgesExt40",
+      "count": 63,
+      "pure_concreteOM": 9,
+      "concreteOMExt": 54,
+      "imports": [
+        "Wave17i",
+        "Wave17j",
+        "Wave17k",
+        "Wave17l",
+        "Wave17m"
+      ]
+    },
+    {
+      "module": "LibBridgesExt41",
+      "count": 64,
+      "pure_concreteOM": 19,
+      "concreteOMExt": 45,
+      "imports": [
+        "Wave17n",
+        "Wave17o",
+        "Wave17p",
+        "Wave17q",
+        "Wave17r"
+      ]
+    },
+    {
+      "module": "LibBridgesExt42",
+      "count": 72,
+      "pure_concreteOM": 14,
+      "concreteOMExt": 58,
+      "imports": [
+        "Wave17s",
+        "Wave17t",
+        "Wave17u",
+        "Wave17v",
+        "Wave17w"
+      ]
+    },
+    {
+      "module": "LibBridgesExt43",
+      "count": 75,
+      "pure_concreteOM": 5,
+      "concreteOMExt": 70,
+      "imports": [
+        "Wave17x",
+        "Wave17y",
+        "Wave17z",
+        "Wave18a",
+        "Wave18aa"
+      ]
+    },
+    {
+      "module": "LibBridgesExt44",
+      "count": 75,
+      "pure_concreteOM": 1,
+      "concreteOMExt": 74,
+      "imports": [
+        "Wave18aa",
+        "Wave18ab",
+        "Wave18ac",
+        "Wave18ad",
+        "Wave18ae"
+      ]
+    },
+    {
+      "module": "LibBridgesExt45",
+      "count": 75,
+      "pure_concreteOM": 7,
+      "concreteOMExt": 68,
+      "imports": [
+        "Wave18ae",
+        "Wave18af",
+        "Wave18b",
+        "Wave18c",
+        "Wave18d"
+      ]
+    },
+    {
+      "module": "LibBridgesExt46",
+      "count": 75,
+      "pure_concreteOM": 1,
+      "concreteOMExt": 74,
+      "imports": [
+        "Wave18d",
+        "Wave18e",
+        "Wave18f",
+        "Wave18g",
+        "Wave18h"
+      ]
+    },
+    {
+      "module": "LibBridgesExt47",
+      "count": 74,
+      "pure_concreteOM": 5,
+      "concreteOMExt": 69,
+      "imports": [
+        "Wave18h",
+        "Wave18i",
+        "Wave18j",
+        "Wave18k",
+        "Wave18l"
+      ]
+    },
+    {
+      "module": "LibBridgesExt48",
+      "count": 75,
+      "pure_concreteOM": 3,
+      "concreteOMExt": 72,
+      "imports": [
+        "Wave18m",
+        "Wave18n",
+        "Wave18o",
+        "Wave18p"
+      ]
+    },
+    {
+      "module": "LibBridgesExt49",
+      "count": 75,
+      "pure_concreteOM": 0,
+      "concreteOMExt": 75,
+      "imports": [
+        "Wave18p",
+        "Wave18q",
+        "Wave18r",
+        "Wave18s",
+        "Wave18t"
+      ]
+    },
+    {
+      "module": "LibBridgesExt50",
+      "count": 75,
+      "pure_concreteOM": 3,
+      "concreteOMExt": 72,
+      "imports": [
+        "Wave18t",
+        "Wave18u",
+        "Wave18v",
+        "Wave18w",
+        "Wave18x"
+      ]
+    },
+    {
+      "module": "LibBridgesExt51",
+      "count": 54,
+      "pure_concreteOM": 7,
+      "concreteOMExt": 47,
+      "imports": [
+        "Wave18x",
+        "Wave18y",
+        "Wave18z",
+        "Wave1a",
+        "Wave1b"
+      ]
+    },
+    {
+      "module": "LibBridgesExt52",
+      "count": 47,
+      "pure_concreteOM": 5,
+      "concreteOMExt": 42,
+      "imports": [
+        "Wave2a",
+        "Wave2b",
+        "Wave3a",
+        "Wave3b",
+        "Wave4a"
+      ]
+    },
+    {
+      "module": "LibBridgesExt53",
+      "count": 67,
+      "pure_concreteOM": 12,
+      "concreteOMExt": 55,
+      "imports": [
+        "Wave4b",
+        "Wave5a",
+        "Wave5b",
+        "Wave5c",
+        "Wave6a"
+      ]
+    },
+    {
+      "module": "LibBridgesExt54",
+      "count": 68,
+      "pure_concreteOM": 13,
+      "concreteOMExt": 55,
+      "imports": [
+        "Wave6b",
+        "Wave7a",
+        "Wave7b",
+        "Wave7c",
+        "Wave7d"
+      ]
+    },
+    {
+      "module": "LibBridgesExt55",
+      "count": 70,
+      "pure_concreteOM": 31,
+      "concreteOMExt": 39,
+      "imports": [
+        "Wave7e",
+        "Wave7f",
+        "Wave7g",
+        "Wave8a",
+        "Wave8b"
+      ]
+    },
+    {
+      "module": "LibBridgesExt56",
+      "count": 58,
+      "pure_concreteOM": 11,
+      "concreteOMExt": 47,
+      "imports": [
+        "Wave8c",
+        "Wave8d",
+        "Wave8e",
+        "Wave8f",
+        "Wave8g"
+      ]
+    },
+    {
+      "module": "LibBridgesExt57",
+      "count": 69,
+      "pure_concreteOM": 17,
+      "concreteOMExt": 52,
+      "imports": [
+        "Wave8h",
+        "Wave8i",
+        "Wave8j",
+        "Wave9a",
+        "Wave9b"
+      ]
+    },
+    {
+      "module": "LibBridgesExt58",
+      "count": 70,
+      "pure_concreteOM": 9,
+      "concreteOMExt": 61,
+      "imports": [
+        "Wave9c",
+        "Wave9d",
+        "Wave9e",
+        "Wave9f",
+        "Wave9g"
+      ]
+    },
+    {
+      "module": "LibBridgesExt59",
+      "count": 36,
+      "pure_concreteOM": 16,
+      "concreteOMExt": 20,
+      "imports": [
+        "Wave9h",
+        "Wave9i",
+        "Wave9j"
+      ]
+    }
+  ]
+}
