@@ -1,0 +1,79 @@
+{
+  "loops_total": 419,
+  "loop_shards": [
+    {
+      "module": "CLoopCerts1",
+      "cwave_files": 12,
+      "loops": 138
+    },
+    {
+      "module": "CLoopCerts2",
+      "cwave_files": 12,
+      "loops": 103
+    },
+    {
+      "module": "CLoopCerts3",
+      "cwave_files": 12,
+      "loops": 98
+    },
+    {
+      "module": "CLoopCerts4",
+      "cwave_files": 8,
+      "loops": 80
+    }
+  ],
+  "links_total": 960,
+  "cross_file_links": 960,
+  "link_shards": [
+    {
+      "module": "CLinkCerts1",
+      "cwave_files": 36,
+      "links": 103
+    },
+    {
+      "module": "CLinkCerts2",
+      "cwave_files": 36,
+      "links": 77
+    },
+    {
+      "module": "CLinkCerts3",
+      "cwave_files": 36,
+      "links": 76
+    },
+    {
+      "module": "CLinkCerts4",
+      "cwave_files": 36,
+      "links": 90
+    },
+    {
+      "module": "CLinkCerts5",
+      "cwave_files": 36,
+      "links": 69
+    },
+    {
+      "module": "CLinkCerts6",
+      "cwave_files": 34,
+      "links": 120
+    },
+    {
+      "module": "CLinkCerts7",
+      "cwave_files": 21,
+      "links": 120
+    },
+    {
+      "module": "CLinkCerts8",
+      "cwave_files": 21,
+      "links": 120
+    },
+    {
+      "module": "CLinkCerts9",
+      "cwave_files": 21,
+      "links": 120
+    },
+    {
+      "module": "CLinkCerts10",
+      "cwave_files": 20,
+      "links": 65
+    }
+  ]
+}

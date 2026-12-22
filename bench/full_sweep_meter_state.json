@@ -3,7 +3,7 @@
   "meter_source": "fallback_conservative",
   "transcript_path": "",
   "start_usage": null,
-  "total_iet": 1320588.0,
-  "last_phase": "wave2a-layouts-refsafe-ceval-ext",
+  "total_iet": 1802648.0,
+  "last_phase": "wave2b1-cloop-clink-compile-cfg",
   "init_utc": "2026-12-22T17:06:55Z"
 }
