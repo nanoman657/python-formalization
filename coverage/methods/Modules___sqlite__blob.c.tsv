@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Modules/_sqlite/blob.c	22	32	close_blob	close_blob(pysqlite_Blob *self)	todo		
+Modules/_sqlite/blob.c	22	32	close_blob	close_blob(pysqlite_Blob *self)	modelled	c-wp-Modules-sqlite-blob-c-close-blob-L22	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/blob.c	35	41	blob_traverse	blob_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (blob_traverse)
 Modules/_sqlite/blob.c	44	49	blob_clear	blob_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (blob_clear)
 Modules/_sqlite/blob.c	52	64	blob_dealloc	blob_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (blob_dealloc)

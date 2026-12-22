@@ -9,7 +9,7 @@ Modules/zlibmodule.c	132	164	OutputBuffer_WindowGrow	OutputBuffer_WindowGrow(_Bl
 Modules/zlibmodule.c	171	176	OutputBuffer_WindowFinish	OutputBuffer_WindowFinish(_BlocksOutputBuffer *buffer, _Uint32Window *window, uint32_t avail_out)	modelled	c-wp-Modules-zlibmodule-c-OutputBuffer-WindowFinish-L171	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	179	182	OutputBuffer_WindowOnError	OutputBuffer_WindowOnError(_BlocksOutputBuffer *buffer, _Uint32Window *window)	modelled	c-wp-Modules-zlibmodule-c-OutputBuffer-WindowOnError-L179	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	207	212	get_zlib_state	get_zlib_state(PyObject *module)	modelled	c-wp-Modules-zlibmodule-c-get-zlib-state-L207	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/zlibmodule.c	229	255	zlib_error	zlib_error(zlibstate *state, z_stream zst, int err, const char *msg)	todo		
+Modules/zlibmodule.c	229	255	zlib_error	zlib_error(zlibstate *state, z_stream zst, int err, const char *msg)	modelled	c-wp-Modules-zlibmodule-c-zlib-error-L229	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	265	288	newcompobject	newcompobject(PyTypeObject *type)	todo		changed-in-3.15:
 Modules/zlibmodule.c	291	298	PyZlib_Malloc	PyZlib_Malloc(voidpf ctx, uInt items, uInt size)	modelled	c-wp-Modules-zlibmodule-c-PyZlib-Malloc-L291	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/zlibmodule.c	301	304	PyZlib_Free	PyZlib_Free(voidpf ctx, void *ptr)	modelled	c-wp-Modules-zlibmodule-c-PyZlib-Free-L301	c-wp (CPython 3.15.2 source-AST mirror)

@@ -21,7 +21,7 @@ Objects/methodobject.c	407	421	cfunction_check_kwargs	cfunction_check_kwargs(PyT
 Objects/methodobject.c	426	432	cfunction_enter_call	cfunction_enter_call(PyThreadState *tstate, PyObject *func)	excluded		no-behaviour: recursion check around a C call
 Objects/methodobject.c	436	452	cfunction_vectorcall_FASTCALL	cfunction_vectorcall_FASTCALL( PyObject *func, PyObject *const *args, size_t nargsf, PyObject *kwnames)	todo		
 Objects/methodobject.c	455	468	cfunction_vectorcall_FASTCALL_KEYWORDS	cfunction_vectorcall_FASTCALL_KEYWORDS( PyObject *func, PyObject *const *args, size_t nargsf, PyObject *kwnames)	modelled	c-wp-Objects-methodobject-c-cfunction-vectorcall-FASTCALL-KEYWORDS-L455	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/methodobject.c	471	484	cfunction_vectorcall_FASTCALL_KEYWORDS_METHOD	cfunction_vectorcall_FASTCALL_KEYWORDS_METHOD( PyObject *func, PyObject *const *args, size_t nargsf, PyObject *kwnames)	todo		
+Objects/methodobject.c	471	484	cfunction_vectorcall_FASTCALL_KEYWORDS_METHOD	cfunction_vectorcall_FASTCALL_KEYWORDS_METHOD( PyObject *func, PyObject *const *args, size_t nargsf, PyObject *kwnames)	modelled	c-wp-Objects-methodobject-c-cfunction-vectorcall-FASTCALL-KEYWORDS-METHOD-L471	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/methodobject.c	487	512	cfunction_vectorcall_NOARGS	cfunction_vectorcall_NOARGS( PyObject *func, PyObject *const *args, size_t nargsf, PyObject *kwnames)	todo		
 Objects/methodobject.c	515	540	cfunction_vectorcall_O	cfunction_vectorcall_O( PyObject *func, PyObject *const *args, size_t nargsf, PyObject *kwnames)	todo		
 Objects/methodobject.c	544	578	cfunction_call	cfunction_call(PyObject *func, PyObject *args, PyObject *kwargs)	todo		

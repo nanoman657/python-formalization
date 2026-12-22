@@ -3,4 +3,4 @@ Modules/_sqlite/util.c	34	72	get_exception_class	get_exception_class(pysqlite_st
 Modules/_sqlite/util.c	75	119	raise_exception	raise_exception(PyObject *type, int errcode, const char *errmsg)	todo		
 Modules/_sqlite/util.c	122	133	set_error_from_code	set_error_from_code(pysqlite_state *state, int code)	modelled	c-wp-Modules-sqlite-util-c-set-error-from-code-L122	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/util.c	139	154	set_error_from_db	set_error_from_db(pysqlite_state *state, sqlite3 *db)	modelled	c-wp-Modules-sqlite-util-c-set-error-from-db-L139	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_sqlite/util.c	163	186	_pysqlite_long_as_int64	_pysqlite_long_as_int64(PyObject * py_val)	todo		
+Modules/_sqlite/util.c	163	186	_pysqlite_long_as_int64	_pysqlite_long_as_int64(PyObject * py_val)	modelled	c-wp-Modules-sqlite-util-c-pysqlite-long-as-int64-L163	c-wp (CPython 3.15.2 source-AST mirror)

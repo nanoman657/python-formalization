@@ -2,11 +2,11 @@ file	line	endline	name	signature	status	entry	note
 Modules/hmacmodule.c	55	60	set_invalid_key_length_error	set_invalid_key_length_error(void)	modelled	c-wp-Modules-hmacmodule-c-set-invalid-key-length-error-L55	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/hmacmodule.c	63	68	set_invalid_msg_length_error	set_invalid_msg_length_error(void)	modelled	c-wp-Modules-hmacmodule-c-set-invalid-msg-length-error-L63	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/hmacmodule.c	267	272	get_hmacmodule_state	get_hmacmodule_state(PyObject *module)	modelled	c-wp-Modules-hmacmodule-c-get-hmacmodule-state-L267	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/hmacmodule.c	324	339	assert_is_static_hmac_hash_kind	assert_is_static_hmac_hash_kind(HMAC_Hash_Kind kind)	todo		
-Modules/hmacmodule.c	353	375	narrow_hmac_hash_kind	narrow_hmac_hash_kind(hmacmodule_state *state, HMAC_Hash_Kind kind)	todo		
-Modules/hmacmodule.c	386	418	_hacl_convert_errno	_hacl_convert_errno(hacl_errno_t code)	todo		changed-in-3.15:
+Modules/hmacmodule.c	324	339	assert_is_static_hmac_hash_kind	assert_is_static_hmac_hash_kind(HMAC_Hash_Kind kind)	modelled	c-wp-Modules-hmacmodule-c-assert-is-static-hmac-hash-kind-L324	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/hmacmodule.c	353	375	narrow_hmac_hash_kind	narrow_hmac_hash_kind(hmacmodule_state *state, HMAC_Hash_Kind kind)	modelled	c-wp-Modules-hmacmodule-c-narrow-hmac-hash-kind-L353	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/hmacmodule.c	386	418	_hacl_convert_errno	_hacl_convert_errno(hacl_errno_t code)	modelled	c-wp-Modules-hmacmodule-c-hacl-convert-errno-L386	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/hmacmodule.c	426	436	_hacl_hmac_state_new	_hacl_hmac_state_new(HMAC_Hash_Kind kind, uint8_t *key, uint32_t len)	modelled	c-wp-Modules-hmacmodule-c-hacl-hmac-state-new-L426	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/hmacmodule.c	442	447	_hacl_hmac_state_free	_hacl_hmac_state_free(HACL_HMAC_state *state)	todo		
+Modules/hmacmodule.c	442	447	_hacl_hmac_state_free	_hacl_hmac_state_free(HACL_HMAC_state *state)	modelled	c-wp-Modules-hmacmodule-c-hacl-hmac-state-free-L442	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/hmacmodule.c	456	460	_hacl_hmac_state_update_once	_hacl_hmac_state_update_once(HACL_HMAC_state *state, uint8_t *buf, uint32_t len)	modelled	c-wp-Modules-hmacmodule-c-hacl-hmac-state-update-once-L456	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/hmacmodule.c	470	486	_hacl_hmac_state_update	_hacl_hmac_state_update(HACL_HMAC_state *state, uint8_t *buf, Py_ssize_t len)	todo		changed-in-3.15: new function
 Modules/hmacmodule.c	543	550	find_hash_info_by_utf8name	find_hash_info_by_utf8name(hmacmodule_state *state, const char *name, const py_hmac_hinfo **info)	modelled	c-wp-Modules-hmacmodule-c-find-hash-info-by-utf8name-L543	c-wp (CPython 3.15.2 source-AST mirror)
@@ -19,7 +19,7 @@ Modules/hmacmodule.c	690	704	hmac_set_hinfo	hmac_set_hinfo(hmacmodule_state *sta
 Modules/hmacmodule.c	716	734	hmac_new_initial_state	hmac_new_initial_state(HMACObject *self, uint8_t *key, Py_ssize_t len)	todo		
 Modules/hmacmodule.c	747	800	_hmac_new_impl	_hmac_new_impl(PyObject *module, PyObject *keyobj, PyObject *msgobj, PyObject *hash_info_ref) /*[clinic end generated code: output=7c7573a427d58758 input=92fc7c0a00707d42]*/	todo		changed-in-3.15:
 Modules/hmacmodule.c	806	819	hmac_copy_hinfo	hmac_copy_hinfo(HMACObject *out, const HMACObject *src)	todo		changed-in-3.15:
-Modules/hmacmodule.c	829	838	hmac_copy_state	hmac_copy_state(HMACObject *out, const HMACObject *src)	todo		
+Modules/hmacmodule.c	829	838	hmac_copy_state	hmac_copy_state(HMACObject *out, const HMACObject *src)	modelled	c-wp-Modules-hmacmodule-c-hmac-copy-state-L829	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/hmacmodule.c	849	870	_hmac_HMAC_copy_impl	_hmac_HMAC_copy_impl(HMACObject *self, PyTypeObject *cls) /*[clinic end generated code: output=a955bfa55b65b215 input=17b2c0ad0b147e36]*/	modelled	c-wp-Modules-hmacmodule-c-hmac-HMAC-copy-impl-L849	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/hmacmodule.c	881	893	_hmac_HMAC_update_impl	_hmac_HMAC_update_impl(HMACObject *self, PyObject *msgobj) /*[clinic end generated code: output=962134ada5e55985 input=7c0ea830efb03367]*/	todo		changed-in-3.15:
 Modules/hmacmodule.c	906	918	hmac_digest_compute_locked	hmac_digest_compute_locked(HMACObject *self, uint8_t *digest)	todo		changed-in-3.15: new function

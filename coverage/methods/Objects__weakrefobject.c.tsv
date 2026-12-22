@@ -14,7 +14,7 @@ Objects/weakrefobject.c	216	242	weakref_repr	weakref_repr(PyObject *self)	todo		
 Objects/weakrefobject.c	249	273	weakref_richcompare	weakref_richcompare(PyObject* self, PyObject* other, int op)	todo		
 Objects/weakrefobject.c	281	302	get_basic_refs	get_basic_refs(PyWeakReference *head, PyWeakReference **refp, PyWeakReference **proxyp)	todo		
 Objects/weakrefobject.c	306	313	insert_after	insert_after(PyWeakReference *newref, PyWeakReference *prev)	todo		
-Objects/weakrefobject.c	319	328	insert_head	insert_head(PyWeakReference *newref, PyWeakReference **list)	todo		
+Objects/weakrefobject.c	319	328	insert_head	insert_head(PyWeakReference *newref, PyWeakReference **list)	modelled	c-wp-Objects-weakrefobject-c-insert-head-L319	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/weakrefobject.c	334	357	try_reuse_basic_ref	try_reuse_basic_ref(PyWeakReference *list, PyTypeObject *type, PyObject *callback)	todo		
 Objects/weakrefobject.c	360	363	is_basic_ref	is_basic_ref(PyWeakReference *ref)	modelled	c-wp-Objects-weakrefobject-c-is-basic-ref-L360	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/weakrefobject.c	366	369	is_basic_proxy	is_basic_proxy(PyWeakReference *proxy)	modelled	c-wp-Objects-weakrefobject-c-is-basic-proxy-L366	c-wp (CPython 3.15.2 source-AST mirror)
@@ -26,7 +26,7 @@ Objects/weakrefobject.c	460	464	parse_weakref_init_args	parse_weakref_init_args(
 Objects/weakrefobject.c	467	474	weakref___new__	weakref___new__(PyTypeObject *type, PyObject *args, PyObject *kwargs)	modelled	c-wp-Objects-weakrefobject-c-weakref-new-L467	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/weakrefobject.c	477	488	weakref___init__	weakref___init__(PyObject *self, PyObject *args, PyObject *kwargs)	modelled	c-wp-Objects-weakrefobject-c-weakref-init-L477	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/weakrefobject.c	528	536	proxy_check_ref	proxy_check_ref(PyObject *obj)	modelled	c-wp-Objects-weakrefobject-c-proxy-check-ref-L528	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/weakrefobject.c	543	553	proxy_unwrap	proxy_unwrap(PyObject *obj)	todo		changed-in-3.15: new function
+Objects/weakrefobject.c	543	553	proxy_unwrap	proxy_unwrap(PyObject *obj)	modelled	c-wp-Objects-weakrefobject-c-proxy-unwrap-L543	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/weakrefobject.c	629	645	proxy_repr	proxy_repr(PyObject *proxy)	modelled	c-wp-Objects-weakrefobject-c-proxy-repr-L629	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/weakrefobject.c	649	658	proxy_setattr	proxy_setattr(PyObject *proxy, PyObject *name, PyObject *value)	modelled	c-wp-Objects-weakrefobject-c-proxy-setattr-L649	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/weakrefobject.c	661	673	proxy_richcompare	proxy_richcompare(PyObject *proxy, PyObject *v, int op)	modelled	c-wp-Objects-weakrefobject-c-proxy-richcompare-L661	c-wp (CPython 3.15.2 source-AST mirror)
@@ -39,9 +39,9 @@ Objects/weakrefobject.c	781	790	proxy_iter	proxy_iter(PyObject *proxy)	modelled	
 Objects/weakrefobject.c	793	809	proxy_iternext	proxy_iternext(PyObject *proxy)	todo		
 Objects/weakrefobject.c	948	952	PyWeakref_NewRef	PyWeakref_NewRef(PyObject *ob, PyObject *callback)	modelled	c-wp-Objects-weakrefobject-c-PyWeakref-NewRef-L948	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/weakrefobject.c	955	962	PyWeakref_NewProxy	PyWeakref_NewProxy(PyObject *ob, PyObject *callback)	modelled	c-wp-Objects-weakrefobject-c-PyWeakref-NewProxy-L955	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/weakrefobject.c	965	976	PyWeakref_IsDead	PyWeakref_IsDead(PyObject *ref)	todo		
-Objects/weakrefobject.c	979	993	PyWeakref_GetRef	PyWeakref_GetRef(PyObject *ref, PyObject **pobj)	todo		
-Objects/weakrefobject.c	997	1010	PyWeakref_GetObject	PyAPI_FUNC(PyObject *) PyWeakref_GetObject(PyObject *ref)	todo		changed-in-3.15:
+Objects/weakrefobject.c	965	976	PyWeakref_IsDead	PyWeakref_IsDead(PyObject *ref)	modelled	c-wp-Objects-weakrefobject-c-PyWeakref-IsDead-L965	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/weakrefobject.c	979	993	PyWeakref_GetRef	PyWeakref_GetRef(PyObject *ref, PyObject **pobj)	modelled	c-wp-Objects-weakrefobject-c-PyWeakref-GetRef-L979	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/weakrefobject.c	997	1010	PyWeakref_GetObject	PyAPI_FUNC(PyObject *) PyWeakref_GetObject(PyObject *ref)	modelled	c-wp-Objects-weakrefobject-c-PyWeakref-GetObject-L997	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/weakrefobject.c	1016	1027	handle_callback	handle_callback(PyWeakReference *ref, PyObject *callback)	modelled	c-wp-Objects-weakrefobject-c-handle-callback-L1016	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/weakrefobject.c	1036	1117	PyObject_ClearWeakRefs	PyObject_ClearWeakRefs(PyObject *object)	todo		
 Objects/weakrefobject.c	1120	1125	PyUnstable_Object_ClearWeakRefsNoCallbacks	PyUnstable_Object_ClearWeakRefsNoCallbacks(PyObject *obj)	modelled	c-wp-Objects-weakrefobject-c-PyUnstable-Object-ClearWeakRefsNoCallbacks-L1120	c-wp (CPython 3.15.2 source-AST mirror)

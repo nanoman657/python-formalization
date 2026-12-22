@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Objects/call.c	14	21	null_error	null_error(PyThreadState *tstate)	modelled	c-wp-Objects-call-c-null-error-L14	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/call.c	25	71	_Py_CheckFunctionResult	_Py_CheckFunctionResult(PyThreadState *tstate, PyObject *callable, PyObject *result, const char *where)	todo		
+Objects/call.c	25	71	_Py_CheckFunctionResult	_Py_CheckFunctionResult(PyThreadState *tstate, PyObject *callable, PyObject *result, const char *where)	modelled	c-wp-Objects-call-c-Py-CheckFunctionResult-L25	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/call.c	75	95	_Py_CheckSlotResult	_Py_CheckSlotResult(PyObject *obj, const char *slot_name, int success)	modelled	c-wp-Objects-call-c-Py-CheckSlotResult-L75	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/call.c	102	107	PyObject_CallNoArgs	PyObject_CallNoArgs(PyObject *func)	modelled	c-wp-Objects-call-c-PyObject-CallNoArgs-L102	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/call.c	111	151	_PyObject_VectorcallDictTstate	_PyObject_VectorcallDictTstate(PyThreadState *tstate, PyObject *callable, PyObject *const *args, size_t nargsf, PyObject *kwargs)	todo		
@@ -11,11 +11,11 @@ Objects/call.c	257	260	PyVectorcall_Function	PyVectorcall_Function(PyObject *cal
 Objects/call.c	264	290	_PyVectorcall_Call	_PyVectorcall_Call(PyThreadState *tstate, vectorcallfunc func, PyObject *callable, PyObject *tuple, PyObject *kwargs)	todo		
 Objects/call.c	294	319	PyVectorcall_Call	PyVectorcall_Call(PyObject *callable, PyObject *tuple, PyObject *kwargs)	todo		
 Objects/call.c	323	329	PyObject_Vectorcall	PyObject_Vectorcall(PyObject *callable, PyObject *const *args, size_t nargsf, PyObject *kwnames)	modelled	c-wp-Objects-call-c-PyObject-Vectorcall-L323	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/call.c	333	367	_PyObject_Call	_PyObject_Call(PyThreadState *tstate, PyObject *callable, PyObject *args, PyObject *kwargs)	todo		
+Objects/call.c	333	367	_PyObject_Call	_PyObject_Call(PyThreadState *tstate, PyObject *callable, PyObject *args, PyObject *kwargs)	modelled	c-wp-Objects-call-c-PyObject-Call-L333	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/call.c	370	374	PyObject_Call	PyObject_Call(PyObject *callable, PyObject *args, PyObject *kwargs)	modelled	c-wp-Objects-call-c-PyObject-Call-L370	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/call.c	378	382	PyCFunction_Call	PyAPI_FUNC(PyObject *) PyCFunction_Call(PyObject *callable, PyObject *args, PyObject *kwargs)	modelled	c-wp-Objects-call-c-PyCFunction-Call-L378	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/call.c	386	396	PyObject_CallOneArg	PyObject_CallOneArg(PyObject *func, PyObject *arg)	modelled	c-wp-Objects-call-c-PyObject-CallOneArg-L386	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/call.c	402	418	_PyFunction_Vectorcall	_PyFunction_Vectorcall(PyObject *func, PyObject* const* stack, size_t nargsf, PyObject *kwnames)	todo		
+Objects/call.c	402	418	_PyFunction_Vectorcall	_PyFunction_Vectorcall(PyObject *func, PyObject* const* stack, size_t nargsf, PyObject *kwnames)	modelled	c-wp-Objects-call-c-PyFunction-Vectorcall-L402	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/call.c	425	456	PyEval_CallObjectWithKeywords	PyAPI_FUNC(PyObject*) PyEval_CallObjectWithKeywords(PyObject *callable, PyObject *args, PyObject *kwargs)	todo		
 Objects/call.c	460	473	PyObject_CallObject	PyObject_CallObject(PyObject *callable, PyObject *args)	modelled	c-wp-Objects-call-c-PyObject-CallObject-L460	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/call.c	478	511	_PyObject_Call_Prepend	_PyObject_Call_Prepend(PyThreadState *tstate, PyObject *callable, PyObject *obj, PyObject *args, PyObject *kwargs)	todo		
@@ -35,7 +35,7 @@ Objects/call.c	832	884	_PyObject_VectorcallPrepend	_PyObject_VectorcallPrepend(P
 Objects/call.c	887	934	PyObject_VectorcallMethod	PyObject_VectorcallMethod(PyObject *name, PyObject *const *args, size_t nargsf, PyObject *kwnames)	todo		
 Objects/call.c	938	966	PyObject_CallMethodObjArgs	PyObject_CallMethodObjArgs(PyObject *obj, PyObject *name, ...)	todo		
 Objects/call.c	970	981	PyObject_CallFunctionObjArgs	PyObject_CallFunctionObjArgs(PyObject *callable, ...)	modelled	c-wp-Objects-call-c-PyObject-CallFunctionObjArgs-L970	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/call.c	987	995	_PyStack_AsDict	_PyStack_AsDict(PyObject *const *values, PyObject *kwnames)	todo		
+Objects/call.c	987	995	_PyStack_AsDict	_PyStack_AsDict(PyObject *const *values, PyObject *kwnames)	modelled	c-wp-Objects-call-c-PyStack-AsDict-L987	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/call.c	1015	1081	_PyStack_UnpackDict	_PyStack_UnpackDict(PyThreadState *tstate, PyObject *const *args, Py_ssize_t nargs, PyObject *kwargs, PyObject **p_kwnames)	todo		changed-in-3.15:
 Objects/call.c	1084	1093	_PyStack_UnpackDict_Free	_PyStack_UnpackDict_Free(PyObject *const *stack, Py_ssize_t nargs, PyObject *kwnames)	todo		changed-in-3.15:
 Objects/call.c	1096	1100	_PyStack_UnpackDict_FreeNoDecRef	_PyStack_UnpackDict_FreeNoDecRef(PyObject *const *stack, PyObject *kwnames)	modelled	c-wp-Objects-call-c-PyStack-UnpackDict-FreeNoDecRef-L1096	c-wp (CPython 3.15.2 source-AST mirror)

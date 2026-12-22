@@ -21,7 +21,7 @@ Python/getargs.c	663	670	_PyArg_BadArgument	_PyArg_BadArgument(const char *fname
 Python/getargs.c	673	687	converterr	converterr(const char *expected, PyObject *arg, char *msgbuf, size_t bufsize)	modelled	c-wp-Python-getargs-c-converterr-L673	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	690	698	convertcharerr	convertcharerr(const char *expected, const char *what, Py_ssize_t size, char *msgbuf, size_t bufsize)	modelled	c-wp-Python-getargs-c-convertcharerr-L690	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	712	1381	convertsimple	convertsimple(PyObject *arg, const char **p_format, va_list *p_va, int flags, char *msgbuf, size_t bufsize, freelist_t *freelist)	todo		changed-in-3.15:
-Python/getargs.c	1384	1403	convertbuffer	convertbuffer(PyObject *arg, const void **p, const char **errmsg)	todo		
+Python/getargs.c	1384	1403	convertbuffer	convertbuffer(PyObject *arg, const void **p, const char **errmsg)	modelled	c-wp-Python-getargs-c-convertbuffer-L1384	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	1406	1415	getbuffer	getbuffer(PyObject *arg, Py_buffer *view, const char **errmsg)	modelled	c-wp-Python-getargs-c-getbuffer-L1406	c-wp (CPython 3.15.2 source-AST mirror)
 Python/getargs.c	1422	1443	PyArg_ParseTupleAndKeywords	PyArg_ParseTupleAndKeywords(PyObject *args, PyObject *keywords, const char *format, const char * const *kwlist, ...)	todo		
 Python/getargs.c	1446	1468	_PyArg_ParseTupleAndKeywords_SizeT	_PyArg_ParseTupleAndKeywords_SizeT(PyObject *args, PyObject *keywords, const char *format, const char * const *kwlist, ...)	todo		

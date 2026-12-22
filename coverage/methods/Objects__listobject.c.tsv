@@ -12,7 +12,7 @@ Objects/listobject.c	303	327	list_new_prealloc	list_new_prealloc(Py_ssize_t size
 Objects/listobject.c	330	339	PyList_Size	PyList_Size(PyObject *op)	modelled	bytesobj-capi-agree	
 Objects/listobject.c	342	352	valid_index	valid_index(Py_ssize_t i, Py_ssize_t limit)	modelled	bytesobj-capi-agree,bytesobj-contains-agree,bytesobj-list-ops-succeed	
 Objects/listobject.c	357	372	list_item_impl	list_item_impl(PyListObject *self, Py_ssize_t idx)	excluded		platform: compiled only under Py_GIL_DISABLED; the model is of the default build
-Objects/listobject.c	375	399	list_get_item_ref	list_get_item_ref(PyListObject *op, Py_ssize_t i)	todo		candidates:bytesobj-contains-agree,bytesobj-contains-reentrant,bytesobj-list-count-step,bytesobj-list-index-step
+Objects/listobject.c	375	399	list_get_item_ref	list_get_item_ref(PyListObject *op, Py_ssize_t i)	modelled	c-wp-Objects-listobject-c-list-get-item-ref-L375	candidates:bytesobj-contains-agree,bytesobj-contains-reentrant,bytesobj-list-count-step,bytesobj-list-index-step; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/listobject.c	402	408	list_get_item_ref	list_get_item_ref(PyListObject *op, Py_ssize_t i)	modelled	bytesobj-contains-agree	
 Objects/listobject.c	412	424	PyList_GetItem	PyList_GetItem(PyObject *op, Py_ssize_t i)	modelled	bytesobj-capi-agree	
 Objects/listobject.c	427	440	PyList_GetItemRef	PyList_GetItemRef(PyObject *op, Py_ssize_t i)	modelled	bytesobj-capi-agree	

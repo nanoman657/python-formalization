@@ -5,13 +5,13 @@ Modules/_sqlite/module.c	113	135	pysqlite_register_adapter_impl	pysqlite_registe
 Modules/_sqlite/module.c	148	170	pysqlite_register_converter_impl	pysqlite_register_converter_impl(PyObject *module, PyObject *orig_name, PyObject *callable) /*[clinic end generated code: output=a2f2bfeed7230062 input=159a444971b40378]*/	todo		
 Modules/_sqlite/module.c	182	189	pysqlite_enable_callback_trace_impl	pysqlite_enable_callback_trace_impl(PyObject *module, int enable) /*[clinic end generated code: output=4ff1d051c698f194 input=cb79d3581eb77c40]*/	modelled	c-wp-Modules-sqlite-module-c-pysqlite-enable-callback-trace-impl-L182	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/module.c	203	209	pysqlite_adapt_impl	pysqlite_adapt_impl(PyObject *module, PyObject *obj, PyObject *proto, PyObject *alt) /*[clinic end generated code: output=0c3927c5fcd23dd9 input=a53dc9993e81e15f]*/	modelled	c-wp-Modules-sqlite-module-c-pysqlite-adapt-impl-L203	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_sqlite/module.c	211	220	converters_init	static int converters_init(PyObject* module)	todo		
-Modules/_sqlite/module.c	223	231	load_functools_lru_cache	load_functools_lru_cache(PyObject *module)	todo		
+Modules/_sqlite/module.c	211	220	converters_init	static int converters_init(PyObject* module)	modelled	c-wp-Modules-sqlite-module-c-converters-init-L211	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_sqlite/module.c	223	231	load_functools_lru_cache	load_functools_lru_cache(PyObject *module)	modelled	c-wp-Modules-sqlite-module-c-load-functools-lru-cache-L223	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/module.c	384	394	add_error_constants	add_error_constants(PyObject *module)	todo		
 Modules/_sqlite/module.c	397	406	pysqlite_error_name	pysqlite_error_name(int rc)	todo		
 Modules/_sqlite/module.c	409	440	add_keyword_tuple	add_keyword_tuple(PyObject *module)	todo		changed-in-3.15: new function
 Modules/_sqlite/module.c	443	542	add_integer_constants	add_integer_constants(PyObject *module) {	todo		
-Modules/_sqlite/module.c	548	564	get_threadsafety	get_threadsafety(pysqlite_state *state)	todo		
+Modules/_sqlite/module.c	548	564	get_threadsafety	get_threadsafety(pysqlite_state *state)	modelled	c-wp-Modules-sqlite-module-c-get-threadsafety-L548	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/module.c	567	597	module_traverse	module_traverse(PyObject *module, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (module_traverse)
 Modules/_sqlite/module.c	600	640	module_clear	module_clear(PyObject *module)	excluded		no-behaviour: GC/dealloc/free plumbing (module_clear)
 Modules/_sqlite/module.c	643	646	module_free	module_free(void *module)	modelled	c-wp-Modules-sqlite-module-c-module-free-L643	c-wp (CPython 3.15.2 source-AST mirror)

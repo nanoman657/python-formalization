@@ -24,7 +24,7 @@ Python/ast_unparse.c	545	560	append_ast_keyword	append_ast_keyword(PyUnicodeWrit
 Python/ast_unparse.c	563	595	append_ast_call	append_ast_call(PyUnicodeWriter *writer, expr_ty e)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
 Python/ast_unparse.c	598	611	escape_braces	escape_braces(PyObject *orig)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
 Python/ast_unparse.c	614	624	append_fstring_unicode	append_fstring_unicode(PyUnicodeWriter *writer, PyObject *unicode)	modelled	c-wp-Python-ast-unparse-c-append-fstring-unicode-L614	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ast_unparse.c	627	645	append_fstring_element	append_fstring_element(PyUnicodeWriter *writer, expr_ty e, bool is_format_spec)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
+Python/ast_unparse.c	627	645	append_fstring_element	append_fstring_element(PyUnicodeWriter *writer, expr_ty e, bool is_format_spec)	modelled	c-wp-Python-ast-unparse-c-append-fstring-element-L627	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ast_unparse.c	650	669	build_ftstring_body	build_ftstring_body(asdl_expr_seq *values, bool is_format_spec)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
 Python/ast_unparse.c	672	687	append_templatestr	append_templatestr(PyUnicodeWriter *writer, expr_ty e)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
 Python/ast_unparse.c	690	710	append_joinedstr	append_joinedstr(PyUnicodeWriter *writer, expr_ty e, bool is_format_spec)	modelled	pygrammar-unparse-c-roundtrip	

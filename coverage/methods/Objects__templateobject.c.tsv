@@ -7,11 +7,11 @@ Objects/templateobject.c	93	183	template_new	template_new(PyTypeObject *type, Py
 Objects/templateobject.c	186	191	template_dealloc	template_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (template_dealloc)
 Objects/templateobject.c	194	200	template_clear	template_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (template_clear)
 Objects/templateobject.c	203	209	template_traverse	template_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (template_traverse)
-Objects/templateobject.c	212	219	template_repr	template_repr(PyObject *op)	todo		
+Objects/templateobject.c	212	219	template_repr	template_repr(PyObject *op)	modelled	c-wp-Objects-templateobject-c-template-repr-L212	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/templateobject.c	222	250	template_iter	template_iter(PyObject *op)	todo		changed-in-3.15:
 Objects/templateobject.c	253	281	template_strings_concat	template_strings_concat(PyObject *left, PyObject *right)	todo		
 Objects/templateobject.c	284	301	template_concat_templates	template_concat_templates(templateobject *self, templateobject *other)	todo		
 Objects/templateobject.c	304	314	_PyTemplate_Concat	_PyTemplate_Concat(PyObject *self, PyObject *other)	modelled	c-wp-Objects-templateobject-c-PyTemplate-Concat-L304	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/templateobject.c	317	333	template_values_get	template_values_get(PyObject *op, void *Py_UNUSED(data))	todo		
 Objects/templateobject.c	352	372	template_reduce	template_reduce(PyObject *op, PyObject *Py_UNUSED(dummy))	todo		
-Objects/templateobject.c	407	418	_PyTemplate_Build	_PyTemplate_Build(PyObject *strings, PyObject *interpolations)	todo		
+Objects/templateobject.c	407	418	_PyTemplate_Build	_PyTemplate_Build(PyObject *strings, PyObject *interpolations)	modelled	c-wp-Objects-templateobject-c-PyTemplate-Build-L407	c-wp (CPython 3.15.2 source-AST mirror)

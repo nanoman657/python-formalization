@@ -25,12 +25,12 @@ Modules/_io/iobase.c	447	461	_PyIOBase_check_readable	_PyIOBase_check_readable(_
 Modules/_io/iobase.c	472	476	_io__IOBase_writable_impl	_io__IOBase_writable_impl(PyObject *self) /*[clinic end generated code: output=406001d0985be14f input=9dcac18a013a05b5]*/	modelled	pyio-base-inquiries-false	
 Modules/_io/iobase.c	480	494	_PyIOBase_check_writable	_PyIOBase_check_writable(_PyIO_State *state, PyObject *self, PyObject *args)	modelled	pyio-base-checks	
 Modules/_io/iobase.c	499	505	iobase_enter	iobase_enter(PyObject *self, PyObject *args)	modelled	pyio-base-closed-protocol	
-Modules/_io/iobase.c	508	511	iobase_exit	iobase_exit(PyObject *self, PyObject *args)	todo		
+Modules/_io/iobase.c	508	511	iobase_exit	iobase_exit(PyObject *self, PyObject *args)	modelled	c-wp-Modules-io-iobase-c-iobase-exit-L508	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_io/iobase.c	528	533	_io__IOBase_fileno_impl	_io__IOBase_fileno_impl(PyObject *self, PyTypeObject *cls) /*[clinic end generated code: output=7caaa32a6f4ada3d input=1927c8bea5c85099]*/	modelled	pyio-base-unsupported-ops,pyio-stringio-unsupported	
 Modules/_io/iobase.c	544	550	_io__IOBase_isatty_impl	_io__IOBase_isatty_impl(PyObject *self) /*[clinic end generated code: output=60cab77cede41cdd input=9ef76530d368458b]*/	modelled	pyio-base-closed-protocol,pyio-stringio-inquiries	
 Modules/_io/iobase.c	569	677	_io__IOBase_readline_impl	_io__IOBase_readline_impl(PyObject *self, Py_ssize_t limit) /*[clinic end generated code: output=4479f79b58187840 input=d0c596794e877bff]*/	todo		changed-in-3.15:
 Modules/_io/iobase.c	680	686	iobase_iter	iobase_iter(PyObject *self)	modelled	pyio-base-closed-protocol,pyio-stringio-c-readlines-hint-doc	
-Modules/_io/iobase.c	689	703	iobase_iternext	iobase_iternext(PyObject *self)	todo		
+Modules/_io/iobase.c	689	703	iobase_iternext	iobase_iternext(PyObject *self)	modelled	c-wp-Modules-io-iobase-c-iobase-iternext-L689	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_io/iobase.c	718	778	_io__IOBase_readlines_impl	_io__IOBase_readlines_impl(PyObject *self, Py_ssize_t hint) /*[clinic end generated code: output=2f50421677fa3dea input=9400c786ea9dc416]*/	modelled	pyio-stringio-c-readlines-hint-doc	
 Modules/_io/iobase.c	792	828	_io__IOBase_writelines	_io__IOBase_writelines(PyObject *self, PyObject *lines) /*[clinic end generated code: output=976eb0a9b60a6628 input=cac3fc8864183359]*/	todo		
 Modules/_io/iobase.c	923	961	_io__RawIOBase_read_impl	_io__RawIOBase_read_impl(PyObject *self, Py_ssize_t n) /*[clinic end generated code: output=6cdeb731e3c9f13c input=b6d0dcf6417d1374]*/	todo		changed-in-3.15:

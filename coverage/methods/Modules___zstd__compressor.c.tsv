@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
-Modules/_zstd/compressor.c	63	96	zstd_contentsize_converter	zstd_contentsize_converter(PyObject *size, unsigned long long *p)	todo		
-Modules/_zstd/compressor.c	101	127	_zstd_set_c_level	_zstd_set_c_level(ZstdCompressor *self, int level)	todo		
+Modules/_zstd/compressor.c	63	96	zstd_contentsize_converter	zstd_contentsize_converter(PyObject *size, unsigned long long *p)	modelled	c-wp-Modules-zstd-compressor-c-zstd-contentsize-converter-L63	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_zstd/compressor.c	101	127	_zstd_set_c_level	_zstd_set_c_level(ZstdCompressor *self, int level)	modelled	c-wp-Modules-zstd-compressor-c-zstd-set-c-level-L101	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_zstd/compressor.c	130	198	_zstd_set_c_parameters	_zstd_set_c_parameters(ZstdCompressor *self, PyObject *options)	todo		
 Modules/_zstd/compressor.c	201	205	capsule_free_cdict	capsule_free_cdict(PyObject *capsule)	todo		
 Modules/_zstd/compressor.c	208	270	_get_CDict	_get_CDict(ZstdDict *self, int compressionLevel)	todo		

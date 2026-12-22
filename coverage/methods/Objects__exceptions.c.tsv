@@ -61,7 +61,7 @@ Objects/exceptions.c	1543	1578	exception_group_projection	exception_group_projec
 Objects/exceptions.c	1581	1593	is_same_exception_metadata	is_same_exception_metadata(PyObject *exc1, PyObject *exc2)	modelled	typeobj-exc-same-metadata-iff,typeobj-exc-same-metadata-notes	
 Objects/exceptions.c	1612	1702	_PyExc_PrepReraiseStar	_PyExc_PrepReraiseStar(PyObject *orig, PyObject *excs)	modelled	typeobj-exc-prep-reraise-group,typeobj-exc-prep-reraise-short	
 Objects/exceptions.c	1705	1738	PyUnstable_Exc_PrepReraiseStar	PyUnstable_Exc_PrepReraiseStar(PyObject *orig, PyObject *excs)	modelled	typeobj-exc-prep-reraise-handoff,typeobj-exc-prep-reraise-validates	
-Objects/exceptions.c	1768	1783	create_exception_group_class	create_exception_group_class(void) {	todo		changed-in-3.15:
+Objects/exceptions.c	1768	1783	create_exception_group_class	create_exception_group_class(void) {	modelled	c-wp-Objects-exceptions-c-create-exception-group-class-L1768	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/exceptions.c	1797	1801	PyImportErrorObject_CAST	PyImportErrorObject_CAST(PyObject *self)	excluded		no-behaviour: pointer cast with a debug assert
 Objects/exceptions.c	1804	1837	ImportError_init	ImportError_init(PyObject *op, PyObject *args, PyObject *kwds)	modelled	typeobj-exc-importerror-init-kw,typeobj-exc-importerror-msg,typeobj-exc-init-accepts	
 Objects/exceptions.c	1840	1848	ImportError_clear	ImportError_clear(PyObject *op)	excluded		no-behaviour: GC tp_clear; drops references, no Python-visible effect while the object is reachable

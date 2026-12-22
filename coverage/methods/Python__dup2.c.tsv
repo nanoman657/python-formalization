@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Python/dup2.c	21	37	dup2	dup2(int fd1, int fd2)	todo		
+Python/dup2.c	21	37	dup2	dup2(int fd1, int fd2)	modelled	c-wp-Python-dup2-c-dup2-L21	c-wp (CPython 3.15.2 source-AST mirror)

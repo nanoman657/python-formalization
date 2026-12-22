@@ -41,7 +41,7 @@ Objects/longobject.c	1109	1254	_PyLong_AsByteArray	_PyLong_AsByteArray(PyLongObj
 Objects/longobject.c	1258	1267	_fits_in_n_bits	_fits_in_n_bits(Py_ssize_t v, Py_ssize_t n)	modelled	longobj-native-bytes	
 Objects/longobject.c	1270	1279	_resolve_endianness	_resolve_endianness(int *endianness)	modelled	c-wp-Objects-longobject-c-resolve-endianness-L1270	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/longobject.c	1282	1463	PyLong_AsNativeBytes	PyLong_AsNativeBytes(PyObject* vv, void* buffer, Py_ssize_t n, int flags)	todo		
-Objects/longobject.c	1467	1485	PyLong_FromNativeBytes	PyLong_FromNativeBytes(const void* buffer, size_t n, int flags)	todo		
+Objects/longobject.c	1467	1485	PyLong_FromNativeBytes	PyLong_FromNativeBytes(const void* buffer, size_t n, int flags)	modelled	c-wp-Objects-longobject-c-PyLong-FromNativeBytes-L1467	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/longobject.c	1489	1502	PyLong_FromUnsignedNativeBytes	PyLong_FromUnsignedNativeBytes(const void* buffer, size_t n, int flags)	modelled	c-wp-Objects-longobject-c-PyLong-FromUnsignedNativeBytes-L1489	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/longobject.c	1508	1520	PyLong_FromVoidPtr	PyLong_FromVoidPtr(void *p)	modelled	longobj-from-c	
 Objects/longobject.c	1525	1555	PyLong_AsVoidPtr	PyLong_AsVoidPtr(PyObject *vv)	todo		

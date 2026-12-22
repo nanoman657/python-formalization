@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Objects/genobject.c	42	51	gen_try_set_frame_state	gen_try_set_frame_state(PyGenObject *gen, int8_t *expected, int8_t state)	todo		changed-in-3.15: new function
+Objects/genobject.c	42	51	gen_try_set_frame_state	gen_try_set_frame_state(PyGenObject *gen, int8_t *expected, int8_t state)	modelled	c-wp-Objects-genobject-c-gen-try-set-frame-state-L42	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/genobject.c	69	71	_PyGen_GetCode	_PyGen_GetCode(PyGenObject *gen) {	modelled	c-wp-Objects-genobject-c-PyGen-GetCode-L69	review: a fact about setState, not about the body; assumes away the audit hook; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/genobject.c	74	79	PyGen_GetCode	PyGen_GetCode(PyGenObject *gen) {	modelled	c-wp-Objects-genobject-c-PyGen-GetCode-L74	review: a fact about setState, not about the body; assumes away the audit hook; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/genobject.c	82	105	gen_traverse	gen_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal of the references a generator holds; no effect on the state machine
@@ -22,7 +22,7 @@ Objects/genobject.c	625	726	_gen_throw	_gen_throw(PyGenObject *gen, int close_on
 Objects/genobject.c	730	757	gen_throw	gen_throw(PyObject *op, PyObject *const *args, Py_ssize_t nargs)	modelled	gen-throw-args,gen-throw-arity	
 Objects/genobject.c	761	774	gen_iternext	gen_iternext(PyObject *self)	modelled	gen-iternext-vs-send-none	
 Objects/genobject.c	783	799	_PyGen_SetStopIterationValue	_PyGen_SetStopIterationValue(PyObject *value)	todo		review: the setter is a constructor: the NULL and failed-call branches are not mirrored, and = on values claims identity
-Objects/genobject.c	811	826	_PyGen_FetchStopIterationValue	_PyGen_FetchStopIterationValue(PyObject **pvalue)	todo		review: the setter is a constructor: the NULL and failed-call branches are not mirrored, and = on values claims identity
+Objects/genobject.c	811	826	_PyGen_FetchStopIterationValue	_PyGen_FetchStopIterationValue(PyObject **pvalue)	modelled	c-wp-Objects-genobject-c-PyGen-FetchStopIterationValue-L811	review: the setter is a constructor: the NULL and failed-call branches are not mirrored, and = on values claims identity; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/genobject.c	829	834	gen_repr	gen_repr(PyObject *self)	modelled	c-wp-Objects-genobject-c-gen-repr-L829	review: restates the format of a one-line definition; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/genobject.c	837	842	gen_get_name	gen_get_name(PyObject *self, void *Py_UNUSED(ignored))	excluded		trivial: Py_NewRef(gi_name) (:837-842), one field read with no branch
 Objects/genobject.c	845	861	gen_set_name	gen_set_name(PyObject *self, PyObject *value, void *Py_UNUSED(ignored))	modelled	gen-name-setters	
@@ -67,7 +67,7 @@ Objects/genobject.c	1738	1753	async_gen_athrow	async_gen_athrow(PyObject *op, Py
 Objects/genobject.c	1756	1759	ag_getframe	ag_getframe(PyObject *ag, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-genobject-c-ag-getframe-L1756	review: restates one-line getters and assumes the audit hook passes; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/genobject.c	1762	1765	ag_getcode	ag_getcode(PyObject *gen, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-genobject-c-ag-getcode-L1762	review: a fact about setState, not about the body; assumes away the audit hook; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/genobject.c	1768	1785	ag_getstate	ag_getstate(PyObject *self, void *Py_UNUSED(ignored))	todo		changed-in-3.15: new function
-Objects/genobject.c	1895	1909	PyAsyncGen_New	PyAsyncGen_New(PyFrameObject *f, PyObject *name, PyObject *qualname)	todo		review: field reads of constructors; the frame copy of gen_new_with_qualname is not mirrored
+Objects/genobject.c	1895	1909	PyAsyncGen_New	PyAsyncGen_New(PyFrameObject *f, PyObject *name, PyObject *qualname)	modelled	c-wp-Objects-genobject-c-PyAsyncGen-New-L1895	review: field reads of constructors; the frame copy of gen_new_with_qualname is not mirrored; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/genobject.c	1912	1938	async_gen_unwrap_value	async_gen_unwrap_value(PyAsyncGenObject *gen, PyObject *result)	modelled	gen-async-unwrap-outcomes	
 Objects/genobject.c	1945	1961	async_gen_asend_dealloc	async_gen_asend_dealloc(PyObject *self)	modelled	gen-dealloc-finalizers	
 Objects/genobject.c	1964	1970	async_gen_asend_traverse	async_gen_asend_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal

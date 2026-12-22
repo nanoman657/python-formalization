@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
-Python/interpconfig.c	13	27	gil_flag_to_str	gil_flag_to_str(int flag)	todo		
-Python/interpconfig.c	30	52	gil_flag_from_str	gil_flag_from_str(const char *str, int *p_flag)	todo		
+Python/interpconfig.c	13	27	gil_flag_to_str	gil_flag_to_str(int flag)	modelled	c-wp-Python-interpconfig-c-gil-flag-to-str-L13	c-wp (CPython 3.15.2 source-AST mirror)
+Python/interpconfig.c	30	52	gil_flag_from_str	gil_flag_from_str(const char *str, int *p_flag)	modelled	c-wp-Python-interpconfig-c-gil-flag-from-str-L30	c-wp (CPython 3.15.2 source-AST mirror)
 Python/interpconfig.c	55	102	_PyInterpreterConfig_AsDict	_PyInterpreterConfig_AsDict(PyInterpreterConfig *config)	todo		
 Python/interpconfig.c	105	121	_config_dict_get_bool	_config_dict_get_bool(PyObject *dict, const char *name, int *p_flag)	modelled	c-wp-Python-interpconfig-c-config-dict-get-bool-L105	c-wp (CPython 3.15.2 source-AST mirror)
 Python/interpconfig.c	124	145	_config_dict_copy_str	_config_dict_copy_str(PyObject *dict, const char *name, char *buf, size_t bufsize)	todo		changed-in-3.15:

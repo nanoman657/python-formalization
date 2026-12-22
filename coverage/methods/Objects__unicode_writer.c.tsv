@@ -5,7 +5,7 @@ Objects/unicode_writer.c	105	132	PyUnicodeWriter_Create	PyUnicodeWriter_Create(P
 Objects/unicode_writer.c	135	142	PyUnicodeWriter_Discard	void PyUnicodeWriter_Discard(PyUnicodeWriter *writer)	excluded		no-behaviour: frees the writer
 Objects/unicode_writer.c	147	156	_PyUnicodeWriter_InitWithBuffer	_PyUnicodeWriter_InitWithBuffer(_PyUnicodeWriter *writer, PyObject *buffer)	modelled	c-wp-Objects-unicode-writer-c-PyUnicodeWriter-InitWithBuffer-L147	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicode_writer.c	160	235	_PyUnicodeWriter_PrepareInternal	_PyUnicodeWriter_PrepareInternal(_PyUnicodeWriter *writer, Py_ssize_t length, Py_UCS4 maxchar)	todo		changed-in-3.15: new function
-Objects/unicode_writer.c	238	256	_PyUnicodeWriter_PrepareKindInternal	_PyUnicodeWriter_PrepareKindInternal(_PyUnicodeWriter *writer, int kind)	todo		changed-in-3.15: new function
+Objects/unicode_writer.c	238	256	_PyUnicodeWriter_PrepareKindInternal	_PyUnicodeWriter_PrepareKindInternal(_PyUnicodeWriter *writer, int kind)	modelled	c-wp-Objects-unicode-writer-c-PyUnicodeWriter-PrepareKindInternal-L238	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/unicode_writer.c	260	263	_PyUnicodeWriter_WriteChar	_PyUnicodeWriter_WriteChar(_PyUnicodeWriter *writer, Py_UCS4 ch)	modelled	unicodeobj-writer-paths-agree	applyOp .char
 Objects/unicode_writer.c	267	276	PyUnicodeWriter_WriteChar	PyUnicodeWriter_WriteChar(PyUnicodeWriter *writer, Py_UCS4 ch)	modelled	unicodeobj-writer-paths-agree	
 Objects/unicode_writer.c	280	309	_PyUnicodeWriter_WriteStr	_PyUnicodeWriter_WriteStr(_PyUnicodeWriter *writer, PyObject *str)	todo		changed-in-3.15: new function

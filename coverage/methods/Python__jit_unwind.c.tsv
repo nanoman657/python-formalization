@@ -3,7 +3,7 @@ Python/jit_unwind.c	138	149	elfctx_append_string	static uint32_t elfctx_append_s
 Python/jit_unwind.c	161	171	elfctx_append_sleb128	static void elfctx_append_sleb128(ELFObjectContext* ctx, int32_t v) {	todo		
 Python/jit_unwind.c	182	192	elfctx_append_uleb128	static void elfctx_append_uleb128(ELFObjectContext* ctx, uint32_t v) {	todo		
 Python/jit_unwind.c	233	244	elf_init_ehframe	static inline void elf_init_ehframe(ELFObjectContext* ctx, int absolute_addr) {	modelled	c-wp-Python-jit-unwind-c-elf-init-ehframe-L233	c-wp (CPython 3.15.2 source-AST mirror)
-Python/jit_unwind.c	247	263	_PyJitUnwind_EhFrameSize	_PyJitUnwind_EhFrameSize(int absolute_addr)	todo		changed-in-3.15: new function
+Python/jit_unwind.c	247	263	_PyJitUnwind_EhFrameSize	_PyJitUnwind_EhFrameSize(int absolute_addr)	modelled	c-wp-Python-jit-unwind-c-PyJitUnwind-EhFrameSize-L247	c-wp (CPython 3.15.2 source-AST mirror)
 Python/jit_unwind.c	266	288	_PyJitUnwind_BuildEhFrame	_PyJitUnwind_BuildEhFrame(uint8_t *buffer, size_t buffer_size, const void *code_addr, size_t code_size, int absolute_addr)	todo		changed-in-3.15: new function
 Python/jit_unwind.c	318	649	elf_init_ehframe_perf	static void elf_init_ehframe_perf(ELFObjectContext* ctx) {	todo		changed-in-3.15: new function
 Python/jit_unwind.c	663	698	elf_init_ehframe_gdb	static void elf_init_ehframe_gdb(ELFObjectContext* ctx) {	todo		changed-in-3.15: new function

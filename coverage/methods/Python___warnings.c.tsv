@@ -49,7 +49,7 @@ Python/_warnings.c	1474	1477	PyErr_Warn	PyErr_Warn(PyObject *category, const cha
 Python/_warnings.c	1481	1501	PyErr_WarnExplicitObject	PyErr_WarnExplicitObject(PyObject *category, PyObject *message, PyObject *filename, int lineno, PyObject *module, PyObject *registry)	todo		
 Python/_warnings.c	1504	1533	PyErr_WarnExplicit	PyErr_WarnExplicit(PyObject *category, const char *text, const char *filename_str, int lineno, const char *module_str, PyObject *registry)	todo		
 Python/_warnings.c	1536	1577	PyErr_WarnExplicitFormat	PyErr_WarnExplicitFormat(PyObject *category, const char *filename_str, int lineno, const char *module_str, PyObject *registry, const char *format, ...)	todo		
-Python/_warnings.c	1580	1591	_PyErr_WarnUnawaitedAgenMethod	_PyErr_WarnUnawaitedAgenMethod(PyAsyncGenObject *agen, PyObject *method)	todo		
+Python/_warnings.c	1580	1591	_PyErr_WarnUnawaitedAgenMethod	_PyErr_WarnUnawaitedAgenMethod(PyAsyncGenObject *agen, PyObject *method)	modelled	c-wp-Python-warnings-c-PyErr-WarnUnawaitedAgenMethod-L1580	c-wp (CPython 3.15.2 source-AST mirror)
 Python/_warnings.c	1595	1643	_PyErr_WarnUnawaitedCoroutine	_PyErr_WarnUnawaitedCoroutine(PyObject *coro)	todo		
 Python/_warnings.c	1658	1681	warnings_module_exec	warnings_module_exec(PyObject *module)	excluded		internal-bootstrap: exports the state objects as _warnings.filters, _onceregistry, _defaultaction, _warnings_context
 Python/_warnings.c	1703	1706	_PyWarnings_Init	_PyWarnings_Init(void)	excluded		internal-bootstrap: module definition

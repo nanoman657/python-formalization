@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Modules/_bisectmodule.c	25	30	get_bisect_state	get_bisect_state(PyObject *module)	modelled	c-wp-Modules-bisectmodule-c-get-bisect-state-L25	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_bisectmodule.c	33	50	get_sq_item	get_sq_item(PyObject *s)	todo		
+Modules/_bisectmodule.c	33	50	get_sq_item	get_sq_item(PyObject *s)	modelled	c-wp-Modules-bisectmodule-c-get-sq-item-L33	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_bisectmodule.c	53	145	internal_bisect_right	internal_bisect_right(PyObject *list, PyObject *item, Py_ssize_t lo, Py_ssize_t hi, PyObject* key)	todo		changed-in-3.15: only the lo check left, into the clinic converter. Accel.cInternalRight mirrors the new body and the difftest runs it, but over ints with pure keys: no raising comparison or key, no generic element, so the row stays uncredited as it was on 3.14.7
 Modules/_bisectmodule.c	170	175	_bisect_bisect_right_impl	_bisect_bisect_right_impl(PyObject *module, PyObject *a, PyObject *x, Py_ssize_t lo, Py_ssize_t hi, PyObject *key) /*[clinic end generated code: output=3a4bc09cc7c8a73d input=27717afe1a61bfaa]*/	modelled	c-wp-Modules-bisectmodule-c-bisect-bisect-right-impl-L170	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_bisectmodule.c	198	230	_bisect_insort_right_impl	_bisect_insort_right_impl(PyObject *module, PyObject *a, PyObject *x, Py_ssize_t lo, Py_ssize_t hi, PyObject *key) /*[clinic end generated code: output=ac3bf26d07aedda2 input=f2caa8abec0763e8]*/	todo		

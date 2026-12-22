@@ -16,7 +16,7 @@ Modules/_io/stringio.c	594	607	_io_StringIO_close_impl	_io_StringIO_close_impl(s
 Modules/_io/stringio.c	610	619	stringio_traverse	stringio_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal/clear of object references, no Python-visible result
 Modules/_io/stringio.c	622	630	stringio_clear	stringio_clear(PyObject *op)	excluded		no-behaviour: GC traversal/clear of object references, no Python-visible result
 Modules/_io/stringio.c	633	648	stringio_dealloc	stringio_dealloc(PyObject *op)	excluded		no-behaviour: frees memory and drops references only; no finalizer, no output
-Modules/_io/stringio.c	651	670	stringio_new	stringio_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		
+Modules/_io/stringio.c	651	670	stringio_new	stringio_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	modelled	c-wp-Modules-io-stringio-c-stringio-new-L651	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_io/stringio.c	684	792	_io_StringIO___init___impl	_io_StringIO___init___impl(stringio *self, PyObject *value, PyObject *newline_obj) /*[clinic end generated code: output=a421ea023b22ef4e input=cee2d9181b2577a3]*/	modelled	pyio-stringio-c-newline-legal,pyio-stringio-c-newline-legal-no-nul	
 Modules/_io/stringio.c	804	810	_io_StringIO_readable_impl	_io_StringIO_readable_impl(stringio *self) /*[clinic end generated code: output=b19d44dd8b1ceb99 input=6cd2ffd65a8e8763]*/	modelled	pyio-stringio-inquiries	
 Modules/_io/stringio.c	820	826	_io_StringIO_writable_impl	_io_StringIO_writable_impl(stringio *self) /*[clinic end generated code: output=13e4dd77187074ca input=1b3c63dbaa761c69]*/	modelled	pyio-stringio-inquiries	

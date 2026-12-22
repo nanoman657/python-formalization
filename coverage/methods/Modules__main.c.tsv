@@ -24,7 +24,7 @@ Modules/main.c	659	772	pymain_run_python	pymain_run_python(int *exitcode)	todo
 Modules/main.c	778	789	pymain_free	pymain_free(void)	modelled	c-wp-Modules-main-c-pymain-free-L778	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/main.c	793	815	exit_sigint	exit_sigint(void)	modelled	c-wp-Modules-main-c-exit-sigint-L793	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/main.c	819	828	pymain_exit_error	pymain_exit_error(PyStatus status)	modelled	c-wp-Modules-main-c-pymain-exit-error-L819	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/main.c	832	853	Py_RunMain	Py_RunMain(void)	todo		
-Modules/main.c	857	869	pymain_main	pymain_main(_PyArgv *args)	todo		
+Modules/main.c	832	853	Py_RunMain	Py_RunMain(void)	modelled	c-wp-Modules-main-c-Py-RunMain-L832	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/main.c	857	869	pymain_main	pymain_main(_PyArgv *args)	modelled	c-wp-Modules-main-c-pymain-main-L857	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/main.c	873	881	Py_Main	Py_Main(int argc, wchar_t **argv)	modelled	c-wp-Modules-main-c-Py-Main-L873	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/main.c	885	893	Py_BytesMain	Py_BytesMain(int argc, char **argv)	modelled	c-wp-Modules-main-c-Py-BytesMain-L885	c-wp (CPython 3.15.2 source-AST mirror)

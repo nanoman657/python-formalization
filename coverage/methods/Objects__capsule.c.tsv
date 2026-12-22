@@ -7,10 +7,10 @@ Objects/capsule.c	99	112	PyCapsule_GetPointer	PyCapsule_GetPointer(PyObject *op,
 Objects/capsule.c	116	123	PyCapsule_GetName	PyCapsule_GetName(PyObject *op)	modelled	c-wp-Objects-capsule-c-PyCapsule-GetName-L116	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/capsule.c	127	134	PyCapsule_GetDestructor	PyCapsule_GetDestructor(PyObject *op)	modelled	c-wp-Objects-capsule-c-PyCapsule-GetDestructor-L127	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/capsule.c	138	145	PyCapsule_GetContext	PyCapsule_GetContext(PyObject *op)	modelled	c-wp-Objects-capsule-c-PyCapsule-GetContext-L138	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/capsule.c	149	163	PyCapsule_SetPointer	PyCapsule_SetPointer(PyObject *op, void *pointer)	todo		
-Objects/capsule.c	167	176	PyCapsule_SetName	PyCapsule_SetName(PyObject *op, const char *name)	todo		
-Objects/capsule.c	180	189	PyCapsule_SetDestructor	PyCapsule_SetDestructor(PyObject *op, PyCapsule_Destructor destructor)	todo		
-Objects/capsule.c	193	202	PyCapsule_SetContext	PyCapsule_SetContext(PyObject *op, void *context)	todo		
+Objects/capsule.c	149	163	PyCapsule_SetPointer	PyCapsule_SetPointer(PyObject *op, void *pointer)	modelled	c-wp-Objects-capsule-c-PyCapsule-SetPointer-L149	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/capsule.c	167	176	PyCapsule_SetName	PyCapsule_SetName(PyObject *op, const char *name)	modelled	c-wp-Objects-capsule-c-PyCapsule-SetName-L167	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/capsule.c	180	189	PyCapsule_SetDestructor	PyCapsule_SetDestructor(PyObject *op, PyCapsule_Destructor destructor)	modelled	c-wp-Objects-capsule-c-PyCapsule-SetDestructor-L180	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/capsule.c	193	202	PyCapsule_SetContext	PyCapsule_SetContext(PyObject *op, void *context)	modelled	c-wp-Objects-capsule-c-PyCapsule-SetContext-L193	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/capsule.c	206	226	_PyCapsule_SetTraverse	_PyCapsule_SetTraverse(PyObject *op, traverseproc traverse_func, inquiry clear_func)	todo		
 Objects/capsule.c	230	283	PyCapsule_Import	PyCapsule_Import(const char *name, int no_block)	todo		
 Objects/capsule.c	287	295	capsule_dealloc	capsule_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (capsule_dealloc)

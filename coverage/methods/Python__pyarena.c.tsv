@@ -4,5 +4,5 @@ Python/pyarena.c	90	96	block_free	block_free(block *b) {	excluded		no-behaviour:
 Python/pyarena.c	99	122	block_alloc	block_alloc(block *b, size_t size)	todo		
 Python/pyarena.c	125	151	_PyArena_New	_PyArena_New(void)	todo		
 Python/pyarena.c	154	174	_PyArena_Free	_PyArena_Free(PyArena *arena)	modelled	c-wp-Python-pyarena-c-PyArena-Free-L154	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pyarena.c	177	197	_PyArena_Malloc	_PyArena_Malloc(PyArena *arena, size_t size)	todo		
+Python/pyarena.c	177	197	_PyArena_Malloc	_PyArena_Malloc(PyArena *arena, size_t size)	modelled	c-wp-Python-pyarena-c-PyArena-Malloc-L177	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pyarena.c	200	207	_PyArena_AddPyObject	_PyArena_AddPyObject(PyArena *arena, PyObject *obj)	modelled	c-wp-Python-pyarena-c-PyArena-AddPyObject-L200	c-wp (CPython 3.15.2 source-AST mirror)
