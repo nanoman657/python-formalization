@@ -1,9 +1,9 @@
 file	line	endline	name	signature	status	entry	note
-Python/sysmodule.c	80	99	PySys_GetAttr	PySys_GetAttr(PyObject *name)	todo		changed-in-3.15: new function
+Python/sysmodule.c	80	99	PySys_GetAttr	PySys_GetAttr(PyObject *name)	modelled	c-wp-Python-sysmodule-c-PySys-GetAttr-L80	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	102	115	PySys_GetAttrString	PySys_GetAttrString(const char *name)	modelled	c-wp-Python-sysmodule-c-PySys-GetAttrString-L102	c-wp (CPython 3.15.2 source-AST mirror)
-Python/sysmodule.c	118	134	PySys_GetOptionalAttr	PySys_GetOptionalAttr(PyObject *name, PyObject **value)	todo		changed-in-3.15: new function
+Python/sysmodule.c	118	134	PySys_GetOptionalAttr	PySys_GetOptionalAttr(PyObject *name, PyObject **value)	modelled	c-wp-Python-sysmodule-c-PySys-GetOptionalAttr-L118	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	137	146	PySys_GetOptionalAttrString	PySys_GetOptionalAttrString(const char *name, PyObject **value)	modelled	c-wp-Python-sysmodule-c-PySys-GetOptionalAttrString-L137	c-wp (CPython 3.15.2 source-AST mirror)
-Python/sysmodule.c	149	167	PySys_GetObject	PySys_GetObject(const char *name)	todo		
+Python/sysmodule.c	149	167	PySys_GetObject	PySys_GetObject(const char *name)	modelled	c-wp-Python-sysmodule-c-PySys-GetObject-L149	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	170	189	sys_set_object	sys_set_object(PyInterpreterState *interp, PyObject *key, PyObject *v)	modelled	c-wp-Python-sysmodule-c-sys-set-object-L170	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	192	196	_PySys_SetAttr	_PySys_SetAttr(PyObject *key, PyObject *v)	modelled	c-wp-Python-sysmodule-c-PySys-SetAttr-L192	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	199	206	sys_set_object_str	sys_set_object_str(PyInterpreterState *interp, const char *name, PyObject *v)	modelled	c-wp-Python-sysmodule-c-sys-set-object-str-L199	c-wp (CPython 3.15.2 source-AST mirror)
@@ -29,7 +29,7 @@ Python/sysmodule.c	894	898	sys_unraisablehook	sys_unraisablehook(PyObject *modul
 Python/sysmodule.c	916	922	sys_exit_impl	sys_exit_impl(PyObject *module, PyObject *status) /*[clinic end generated code: output=13870986c1ab2ec0 input=b86ca9497baa94f2]*/	modelled	c-wp-Python-sysmodule-c-sys-exit-impl-L916	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	926	931	get_utf8_unicode	get_utf8_unicode(void)	modelled	c-wp-Python-sysmodule-c-get-utf8-unicode-L926	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	940	944	sys_getdefaultencoding_impl	sys_getdefaultencoding_impl(PyObject *module) /*[clinic end generated code: output=256d19dfcc0711e6 input=d416856ddbef6909]*/	modelled	c-wp-Python-sysmodule-c-sys-getdefaultencoding-impl-L940	c-wp (CPython 3.15.2 source-AST mirror)
-Python/sysmodule.c	953	969	sys_getfilesystemencoding_impl	sys_getfilesystemencoding_impl(PyObject *module) /*[clinic end generated code: output=1dc4bdbe9be44aa7 input=8475f8649b8c7d8c]*/	todo		
+Python/sysmodule.c	953	969	sys_getfilesystemencoding_impl	sys_getfilesystemencoding_impl(PyObject *module) /*[clinic end generated code: output=1dc4bdbe9be44aa7 input=8475f8649b8c7d8c]*/	modelled	c-wp-Python-sysmodule-c-sys-getfilesystemencoding-impl-L953	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	978	989	sys_getfilesystemencodeerrors_impl	sys_getfilesystemencodeerrors_impl(PyObject *module) /*[clinic end generated code: output=ba77b36bbf7c96f5 input=22a1e8365566f1e5]*/	modelled	c-wp-Python-sysmodule-c-sys-getfilesystemencodeerrors-impl-L978	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	1005	1019	sys_intern_impl	sys_intern_impl(PyObject *module, PyObject *s) /*[clinic end generated code: output=be680c24f5c9e5d6 input=849483c006924e2f]*/	modelled	c-wp-Python-sysmodule-c-sys-intern-impl-L1005	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	1032	1036	sys__is_interned_impl	sys__is_interned_impl(PyObject *module, PyObject *string) /*[clinic end generated code: output=c3678267b4e9d7ed input=039843e17883b606]*/	modelled	c-wp-Python-sysmodule-c-sys-is-interned-impl-L1032	c-wp (CPython 3.15.2 source-AST mirror)
@@ -61,7 +61,7 @@ Python/sysmodule.c	1885	1891	sys_mdebug_impl	sys_mdebug_impl(PyObject *module, i
 Python/sysmodule.c	1903	1909	sys_get_int_max_str_digits_impl	sys_get_int_max_str_digits_impl(PyObject *module) /*[clinic end generated code: output=0042f5e8ae0e8631 input=77fb74e987ba7ecb]*/	modelled	c-wp-Python-sysmodule-c-sys-get-int-max-str-digits-impl-L1903	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	1922	1929	sys_set_int_max_str_digits_impl	sys_set_int_max_str_digits_impl(PyObject *module, int maxdigits) /*[clinic end generated code: output=734d4c2511f2a56d input=d4c0bf50c466d57a]*/	modelled	c-wp-Python-sysmodule-c-sys-set-int-max-str-digits-impl-L1922	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	1932	1980	_PySys_GetSizeOf	_PySys_GetSizeOf(PyObject *o)	todo		
-Python/sysmodule.c	1983	2008	sys_getsizeof	sys_getsizeof(PyObject *self, PyObject *args, PyObject *kwds)	todo		
+Python/sysmodule.c	1983	2008	sys_getsizeof	sys_getsizeof(PyObject *self, PyObject *args, PyObject *kwds)	modelled	c-wp-Python-sysmodule-c-sys-getsizeof-L1983	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	2029	2033	sys_getrefcount_impl	sys_getrefcount_impl(PyObject *module, PyObject *object) /*[clinic end generated code: output=5fd477f2264b85b2 input=bf474efd50a21535]*/	modelled	c-wp-Python-sysmodule-c-sys-getrefcount-impl-L2029	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	2041	2047	sys_gettotalrefcount_impl	sys_gettotalrefcount_impl(PyObject *module) /*[clinic end generated code: output=4103886cf17c25bc input=53b744faa5d2e4f6]*/	todo		
 Python/sysmodule.c	2058	2064	sys_getallocatedblocks_impl	sys_getallocatedblocks_impl(PyObject *module) /*[clinic end generated code: output=f0c4e873f0b6dcf7 input=dab13ee346a0673e]*/	modelled	c-wp-Python-sysmodule-c-sys-getallocatedblocks-impl-L2058	c-wp (CPython 3.15.2 source-AST mirror)
@@ -90,26 +90,26 @@ Python/sysmodule.c	2638	2643	sys__get_cpu_count_config_impl	sys__get_cpu_count_c
 Python/sysmodule.c	2652	2658	sys__baserepl_impl	sys__baserepl_impl(PyObject *module) /*[clinic end generated code: output=f19a36375ebe0a45 input=ade0ebb9fab56f3c]*/	modelled	c-wp-Python-sysmodule-c-sys-baserepl-impl-L2652	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	2668	2676	sys__is_gil_enabled_impl	sys__is_gil_enabled_impl(PyObject *module) /*[clinic end generated code: output=57732cf53f5b9120 input=7e9c47f15a00e809]*/	modelled	c-wp-Python-sysmodule-c-sys-is-gil-enabled-impl-L2668	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	2683	2712	PyUnstable_PerfMapState_Init	PyAPI_FUNC(int) PyUnstable_PerfMapState_Init(void) {	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (PyUnstable_PerfMapState_Init)
-Python/sysmodule.c	2734	2747	PyUnstable_PerfMapState_Fini	PyAPI_FUNC(void) PyUnstable_PerfMapState_Fini(void) {	todo		
+Python/sysmodule.c	2734	2747	PyUnstable_PerfMapState_Fini	PyAPI_FUNC(void) PyUnstable_PerfMapState_Fini(void) {	modelled	c-wp-Python-sysmodule-c-PyUnstable-PerfMapState-Fini-L2734	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	2749	2793	PyUnstable_CopyPerfMapFile	PyAPI_FUNC(int) PyUnstable_CopyPerfMapFile(const char* parent_filename) {	todo		
 Python/sysmodule.c	2812	2820	sys_set_lazy_imports_filter_impl	sys_set_lazy_imports_filter_impl(PyObject *module, PyObject *filter) /*[clinic end generated code: output=10251d49469c278c input=fd51ed8df6ab54b7]*/	modelled	c-wp-Python-sysmodule-c-sys-set-lazy-imports-filter-impl-L2812	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	2831	2840	sys_get_lazy_imports_filter_impl	sys_get_lazy_imports_filter_impl(PyObject *module) /*[clinic end generated code: output=3bf73022892165af input=cf1e07cb8e203c94]*/	modelled	c-wp-Python-sysmodule-c-sys-get-lazy-imports-filter-impl-L2831	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	2860	2885	sys_set_lazy_imports_impl	sys_set_lazy_imports_impl(PyObject *module, PyObject *mode) /*[clinic end generated code: output=1ff34ba6c4feaf73 input=db3242f0ff6e5dcc]*/	todo		changed-in-3.15: new function
 Python/sysmodule.c	2898	2910	sys_get_lazy_imports_impl	sys_get_lazy_imports_impl(PyObject *module) /*[clinic end generated code: output=4147dec48c51ae99 input=6f8dd4f2c82893f2]*/	modelled	c-wp-Python-sysmodule-c-sys-get-lazy-imports-impl-L2898	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	2995	3011	list_builtin_module_names	list_builtin_module_names(void)	modelled	c-wp-Python-sysmodule-c-list-builtin-module-names-L2995	c-wp (CPython 3.15.2 source-AST mirror)
-Python/sysmodule.c	3015	3036	list_stdlib_module_names	list_stdlib_module_names(void)	todo		
+Python/sysmodule.c	3015	3036	list_stdlib_module_names	list_stdlib_module_names(void)	modelled	c-wp-Python-sysmodule-c-list-stdlib-module-names-L3015	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	3065	3082	_alloc_preinit_entry	_alloc_preinit_entry(const wchar_t *value)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (_alloc_preinit_entry)
 Python/sysmodule.c	3085	3104	_append_preinit_entry	_append_preinit_entry(_Py_PreInitEntry *optionlist, const wchar_t *value)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (_append_preinit_entry)
 Python/sysmodule.c	3107	3118	_clear_preinit_entries	_clear_preinit_entries(_Py_PreInitEntry *optionlist)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (_clear_preinit_entries)
 Python/sysmodule.c	3122	3136	_PySys_ReadPreinitWarnOptions	_PySys_ReadPreinitWarnOptions(PyWideStringList *options)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (_PySys_ReadPreinitWarnOptions)
 Python/sysmodule.c	3140	3154	_PySys_ReadPreinitXOptions	_PySys_ReadPreinitXOptions(PyConfig *config)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (_PySys_ReadPreinitXOptions)
-Python/sysmodule.c	3158	3186	get_warnoptions	get_warnoptions(PyThreadState *tstate)	todo		changed-in-3.15:
-Python/sysmodule.c	3188	3206	PySys_ResetWarnOptions	PyAPI_FUNC(void) PySys_ResetWarnOptions(void)	todo		changed-in-3.15:
+Python/sysmodule.c	3158	3186	get_warnoptions	get_warnoptions(PyThreadState *tstate)	modelled	c-wp-Python-sysmodule-c-get-warnoptions-L3158	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	3188	3206	PySys_ResetWarnOptions	PyAPI_FUNC(void) PySys_ResetWarnOptions(void)	modelled	c-wp-Python-sysmodule-c-PySys-ResetWarnOptions-L3188	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	3209	3222	_PySys_AddWarnOptionWithError	_PySys_AddWarnOptionWithError(PyThreadState *tstate, PyObject *option)	modelled	c-wp-Python-sysmodule-c-PySys-AddWarnOptionWithError-L3209	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	3225	3235	PySys_AddWarnOptionUnicode	PyAPI_FUNC(void) PySys_AddWarnOptionUnicode(PyObject *option)	modelled	c-wp-Python-sysmodule-c-PySys-AddWarnOptionUnicode-L3225	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	3238	3255	PySys_AddWarnOption	PyAPI_FUNC(void) PySys_AddWarnOption(const wchar_t *s)	modelled	c-wp-Python-sysmodule-c-PySys-AddWarnOption-L3238	c-wp (CPython 3.15.2 source-AST mirror)
-Python/sysmodule.c	3258	3270	PySys_HasWarnOptions	PyAPI_FUNC(int) PySys_HasWarnOptions(void)	todo		changed-in-3.15:
-Python/sysmodule.c	3273	3301	get_xoptions	get_xoptions(PyThreadState *tstate)	todo		changed-in-3.15:
+Python/sysmodule.c	3258	3270	PySys_HasWarnOptions	PyAPI_FUNC(int) PySys_HasWarnOptions(void)	modelled	c-wp-Python-sysmodule-c-PySys-HasWarnOptions-L3258	c-wp (CPython 3.15.2 source-AST mirror)
+Python/sysmodule.c	3273	3301	get_xoptions	get_xoptions(PyThreadState *tstate)	modelled	c-wp-Python-sysmodule-c-get-xoptions-L3273	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	3304	3345	_PySys_AddXOptionWithError	_PySys_AddXOptionWithError(const wchar_t *s)	todo		
 Python/sysmodule.c	3348	3360	PySys_AddXOption	PyAPI_FUNC(void) PySys_AddXOption(const wchar_t *s)	modelled	c-wp-Python-sysmodule-c-PySys-AddXOption-L3348	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	3363	3369	PySys_GetXOptions	PySys_GetXOptions(void)	modelled	c-wp-Python-sysmodule-c-PySys-GetXOptions-L3363	c-wp (CPython 3.15.2 source-AST mirror)
@@ -118,7 +118,7 @@ Python/sysmodule.c	3532	3567	_PySys_SetFlagObj	_PySys_SetFlagObj(Py_ssize_t pos,
 Python/sysmodule.c	3571	3581	_PySys_SetFlagInt	_PySys_SetFlagInt(Py_ssize_t pos, int value)	modelled	c-wp-Python-sysmodule-c-PySys-SetFlagInt-L3571	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	3585	3637	set_flags_from_config	set_flags_from_config(PyInterpreterState *interp, PyObject *flags)	todo		changed-in-3.15:
 Python/sysmodule.c	3641	3653	make_flags	make_flags(PyInterpreterState *interp)	modelled	c-wp-Python-sysmodule-c-make-flags-L3641	c-wp (CPython 3.15.2 source-AST mirror)
-Python/sysmodule.c	3680	3723	make_version_info	make_version_info(PyThreadState *tstate)	todo		
+Python/sysmodule.c	3680	3723	make_version_info	make_version_info(PyThreadState *tstate)	modelled	c-wp-Python-sysmodule-c-make-version-info-L3680	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	3744	3817	make_impl_info	make_impl_info(PyObject *version_info)	todo		changed-in-3.15:
 Python/sysmodule.c	3821	3876	make_abi_info	make_abi_info(void)	todo		changed-in-3.15: new function
 Python/sysmodule.c	3943	3999	make_emscripten_info	make_emscripten_info(void)	excluded		platform: OS-specific implementation variant (make_emscripten_info) in Python/sysmodule.c
@@ -132,7 +132,7 @@ Python/sysmodule.c	4352	4436	_PySys_Create	_PySys_Create(PyThreadState *tstate, 
 Python/sysmodule.c	4440	4454	_PySys_FiniTypes	_PySys_FiniTypes(PyInterpreterState *interp)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (_PySys_FiniTypes)
 Python/sysmodule.c	4458	4488	makepathobject	makepathobject(const wchar_t *path, wchar_t delim)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (makepathobject)
 Python/sysmodule.c	4491	4502	PySys_SetPath	PyAPI_FUNC(void) PySys_SetPath(const wchar_t *path)	excluded		internal-bootstrap: runtime sys hook/init plumbing in Python/sysmodule.c (PySys_SetPath)
-Python/sysmodule.c	4505	4521	make_sys_argv	make_sys_argv(int argc, wchar_t * const * argv)	todo		
+Python/sysmodule.c	4505	4521	make_sys_argv	make_sys_argv(int argc, wchar_t * const * argv)	modelled	c-wp-Python-sysmodule-c-make-sys-argv-L4505	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	4524	4568	PySys_SetArgvEx	PySys_SetArgvEx(int argc, wchar_t **argv, int updatepath)	todo		changed-in-3.15:
 Python/sysmodule.c	4571	4577	PySys_SetArgv	PySys_SetArgv(int argc, wchar_t **argv)	modelled	c-wp-Python-sysmodule-c-PySys-SetArgv-L4571	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	4583	4594	sys_pyfile_write_unicode	sys_pyfile_write_unicode(PyObject *unicode, PyObject *file)	modelled	c-wp-Python-sysmodule-c-sys-pyfile-write-unicode-L4583	c-wp (CPython 3.15.2 source-AST mirror)
@@ -140,7 +140,7 @@ Python/sysmodule.c	4597	4612	sys_pyfile_write	sys_pyfile_write(const char *text,
 Python/sysmodule.c	4643	4664	sys_write	sys_write(PyObject *key, FILE *fp, const char *format, va_list va)	todo		changed-in-3.15:
 Python/sysmodule.c	4667	4674	PySys_WriteStdout	PySys_WriteStdout(const char *format, ...)	modelled	c-wp-Python-sysmodule-c-PySys-WriteStdout-L4667	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	4677	4684	PySys_WriteStderr	PySys_WriteStderr(const char *format, ...)	modelled	c-wp-Python-sysmodule-c-PySys-WriteStderr-L4677	c-wp (CPython 3.15.2 source-AST mirror)
-Python/sysmodule.c	4687	4707	sys_format	sys_format(PyObject *key, FILE *fp, const char *format, va_list va)	todo		changed-in-3.15:
+Python/sysmodule.c	4687	4707	sys_format	sys_format(PyObject *key, FILE *fp, const char *format, va_list va)	modelled	c-wp-Python-sysmodule-c-sys-format-L4687	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	4710	4717	PySys_FormatStdout	PySys_FormatStdout(const char *format, ...)	modelled	c-wp-Python-sysmodule-c-PySys-FormatStdout-L4710	c-wp (CPython 3.15.2 source-AST mirror)
 Python/sysmodule.c	4720	4727	PySys_FormatStderr	PySys_FormatStderr(const char *format, ...)	modelled	c-wp-Python-sysmodule-c-PySys-FormatStderr-L4720	c-wp (CPython 3.15.2 source-AST mirror)
-Python/sysmodule.c	4731	4752	_PySys_SetIntMaxStrDigits	_PySys_SetIntMaxStrDigits(int maxdigits)	todo		
+Python/sysmodule.c	4731	4752	_PySys_SetIntMaxStrDigits	_PySys_SetIntMaxStrDigits(int maxdigits)	modelled	c-wp-Python-sysmodule-c-PySys-SetIntMaxStrDigits-L4731	c-wp (CPython 3.15.2 source-AST mirror)

@@ -11,7 +11,7 @@ Modules/_sre/sre.c	184	228	sre_category	sre_category(SRE_CODE category, unsigned
 Modules/_sre/sre.c	231	236	char_loc_ignore	char_loc_ignore(SRE_CODE pattern, SRE_CODE ch)	modelled	textlibs-re-char-loc-ignore	
 Modules/_sre/sre.c	242	249	data_stack_dealloc	data_stack_dealloc(SRE_STATE* state)	excluded		no-behaviour: GC/dealloc/free plumbing (data_stack_dealloc)
 Modules/_sre/sre.c	252	271	data_stack_grow	data_stack_grow(SRE_STATE* state, Py_ssize_t size)	modelled	c-wp-Modules-sre-sre-c-data-stack-grow-L252	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_sre/sre.c	280	306	repeat_pool_malloc	repeat_pool_malloc(SRE_STATE *state)	todo		
+Modules/_sre/sre.c	280	306	repeat_pool_malloc	repeat_pool_malloc(SRE_STATE *state)	modelled	c-wp-Modules-sre-sre-c-repeat-pool-malloc-L280	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	309	328	repeat_pool_free	repeat_pool_free(SRE_STATE *state, SRE_REPEAT *repeat)	todo		
 Modules/_sre/sre.c	331	350	repeat_pool_clear	repeat_pool_clear(SRE_STATE *state)	excluded		no-behaviour: GC/dealloc/free plumbing (repeat_pool_clear)
 Modules/_sre/sre.c	386	391	get_sre_module_state	get_sre_module_state(PyObject *m)	modelled	c-wp-Modules-sre-sre-c-get-sre-module-state-L386	c-wp (CPython 3.15.2 source-AST mirror)
@@ -21,7 +21,7 @@ Modules/_sre/sre.c	450	455	_sre_unicode_iscased_impl	_sre_unicode_iscased_impl(P
 Modules/_sre/sre.c	466	470	_sre_ascii_tolower_impl	_sre_ascii_tolower_impl(PyObject *module, int character) /*[clinic end generated code: output=228294ed6ff2a612 input=272c609b5b61f136]*/	modelled	textlibs-re-ascii-case	
 Modules/_sre/sre.c	481	485	_sre_unicode_tolower_impl	_sre_unicode_tolower_impl(PyObject *module, int character) /*[clinic end generated code: output=6422272d7d7fee65 input=91d708c5f3c2045a]*/	modelled	c-wp-Modules-sre-sre-c-sre-unicode-tolower-impl-L481	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	488	499	state_reset	state_reset(SRE_STATE* state)	modelled	c-wp-Modules-sre-sre-c-state-reset-L488	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_sre/sre.c	502	537	getstring	getstring(PyObject* string, Py_ssize_t* p_length, int* p_isbytes, int* p_charsize, Py_buffer *view)	todo		
+Modules/_sre/sre.c	502	537	getstring	getstring(PyObject* string, Py_ssize_t* p_length, int* p_isbytes, int* p_charsize, Py_buffer *view)	modelled	c-wp-Modules-sre-sre-c-getstring-L502	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	540	616	state_init	state_init(SRE_STATE* state, PatternObject* pattern, PyObject* string, Py_ssize_t start, Py_ssize_t end)	todo		
 Modules/_sre/sre.c	619	630	state_fini	state_fini(SRE_STATE* state)	modelled	c-wp-Modules-sre-sre-c-state-fini-L619	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	637	651	getslice	getslice(int isbytes, const void *ptr, PyObject* string, Py_ssize_t start, Py_ssize_t end)	modelled	c-wp-Modules-sre-sre-c-getslice-L637	c-wp (CPython 3.15.2 source-AST mirror)
@@ -32,11 +32,11 @@ Modules/_sre/sre.c	724	734	pattern_clear	pattern_clear(PyObject *op)	excluded		n
 Modules/_sre/sre.c	737	745	pattern_dealloc	pattern_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (pattern_dealloc)
 Modules/_sre/sre.c	748	756	sre_match	sre_match(SRE_STATE* state, SRE_CODE* pattern)	modelled	c-wp-Modules-sre-sre-c-sre-match-L748	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	759	767	sre_search	sre_search(SRE_STATE* state, SRE_CODE* pattern)	modelled	c-wp-Modules-sre-sre-c-sre-search-L759	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_sre/sre.c	782	811	_sre_SRE_Pattern_prefixmatch_impl	_sre_SRE_Pattern_prefixmatch_impl(PatternObject *self, PyTypeObject *cls, PyObject *string, Py_ssize_t pos, Py_ssize_t endpos) /*[clinic end generated code: output=a0e079fb4f875240 input=e2a7e68ea47d048c]*/	todo		changed-in-3.15: new function
-Modules/_sre/sre.c	827	857	_sre_SRE_Pattern_fullmatch_impl	_sre_SRE_Pattern_fullmatch_impl(PatternObject *self, PyTypeObject *cls, PyObject *string, Py_ssize_t pos, Py_ssize_t endpos) /*[clinic end generated code: output=625b75b027ef94da input=50981172ab0fcfdd]*/	todo		
-Modules/_sre/sre.c	875	903	_sre_SRE_Pattern_search_impl	_sre_SRE_Pattern_search_impl(PatternObject *self, PyTypeObject *cls, PyObject *string, Py_ssize_t pos, Py_ssize_t endpos) /*[clinic end generated code: output=bd7f2d9d583e1463 input=05e9feee0334c156]*/	todo		
+Modules/_sre/sre.c	782	811	_sre_SRE_Pattern_prefixmatch_impl	_sre_SRE_Pattern_prefixmatch_impl(PatternObject *self, PyTypeObject *cls, PyObject *string, Py_ssize_t pos, Py_ssize_t endpos) /*[clinic end generated code: output=a0e079fb4f875240 input=e2a7e68ea47d048c]*/	modelled	c-wp-Modules-sre-sre-c-sre-SRE-Pattern-prefixmatch-impl-L782	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_sre/sre.c	827	857	_sre_SRE_Pattern_fullmatch_impl	_sre_SRE_Pattern_fullmatch_impl(PatternObject *self, PyTypeObject *cls, PyObject *string, Py_ssize_t pos, Py_ssize_t endpos) /*[clinic end generated code: output=625b75b027ef94da input=50981172ab0fcfdd]*/	modelled	c-wp-Modules-sre-sre-c-sre-SRE-Pattern-fullmatch-impl-L827	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_sre/sre.c	875	903	_sre_SRE_Pattern_search_impl	_sre_SRE_Pattern_search_impl(PatternObject *self, PyTypeObject *cls, PyObject *string, Py_ssize_t pos, Py_ssize_t endpos) /*[clinic end generated code: output=bd7f2d9d583e1463 input=05e9feee0334c156]*/	modelled	c-wp-Modules-sre-sre-c-sre-SRE-Pattern-search-impl-L875	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	916	1000	_sre_SRE_Pattern_findall_impl	_sre_SRE_Pattern_findall_impl(PatternObject *self, PyObject *string, Py_ssize_t pos, Py_ssize_t endpos) /*[clinic end generated code: output=f4966baceea60aca input=5b6a4ee799741563]*/	todo		withdrawn: its laws assume scanLoop succeeds, which nothing states; waits for textlibs-re-sem-agrees-no-self-test
-Modules/_sre/sre.c	1018	1041	_sre_SRE_Pattern_finditer_impl	_sre_SRE_Pattern_finditer_impl(PatternObject *self, PyTypeObject *cls, PyObject *string, Py_ssize_t pos, Py_ssize_t endpos) /*[clinic end generated code: output=1791dbf3618ade56 input=ee28865796048023]*/	todo		withdrawn: its laws assume scanLoop succeeds, which nothing states; waits for textlibs-re-sem-agrees-no-self-test
+Modules/_sre/sre.c	1018	1041	_sre_SRE_Pattern_finditer_impl	_sre_SRE_Pattern_finditer_impl(PatternObject *self, PyTypeObject *cls, PyObject *string, Py_ssize_t pos, Py_ssize_t endpos) /*[clinic end generated code: output=1791dbf3618ade56 input=ee28865796048023]*/	modelled	c-wp-Modules-sre-sre-c-sre-SRE-Pattern-finditer-impl-L1018	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	1055	1063	_sre_SRE_Pattern_scanner_impl	_sre_SRE_Pattern_scanner_impl(PatternObject *self, PyTypeObject *cls, PyObject *string, Py_ssize_t pos, Py_ssize_t endpos) /*[clinic end generated code: output=f70cd506112f1bd9 input=2e487e5151bcee4c]*/	modelled	c-wp-Modules-sre-sre-c-sre-SRE-Pattern-scanner-impl-L1055	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	1075	1166	_sre_SRE_Pattern_split_impl	_sre_SRE_Pattern_split_impl(PatternObject *self, PyObject *string, Py_ssize_t maxsplit) /*[clinic end generated code: output=7ac66f381c45e0be input=1eeeb10dafc9947a]*/	todo		withdrawn: its laws assume scanLoop succeeds, which nothing states; waits for textlibs-re-sem-agrees-no-self-test
 Modules/_sre/sre.c	1169	1223	compile_template	compile_template(_sremodulestate *module_state, PatternObject *pattern, PyObject *template)	todo		
@@ -49,18 +49,18 @@ Modules/_sre/sre.c	1508	1516	_sre_SRE_Pattern__fail_after_impl	_sre_SRE_Pattern_
 Modules/_sre/sre.c	1520	1598	pattern_repr	pattern_repr(PyObject *self)	todo		
 Modules/_sre/sre.c	1604	1610	pattern_groupindex	pattern_groupindex(PyObject *op, void *Py_UNUSED(ignored))	modelled	c-wp-Modules-sre-sre-c-pattern-groupindex-L1604	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	1627	1710	_sre_compile_impl	_sre_compile_impl(PyObject *module, PyObject *pattern, int flags, PyObject *code, Py_ssize_t groups, PyObject *groupindex, PyObject *indexgroup) /*[clinic end generated code: output=ef9c2b3693776404 input=0a68476dbbe5db30]*/	todo		
-Modules/_sre/sre.c	1725	1774	_sre_template_impl	_sre_template_impl(PyObject *module, PyObject *pattern, PyObject *template) /*[clinic end generated code: output=d51290e596ebca86 input=af55380b27f02942]*/	todo		
+Modules/_sre/sre.c	1725	1774	_sre_template_impl	_sre_template_impl(PyObject *module, PyObject *pattern, PyObject *template) /*[clinic end generated code: output=d51290e596ebca86 input=af55380b27f02942]*/	modelled	c-wp-Modules-sre-sre-c-sre-template-impl-L1725	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	1843	1926	_validate_charset	_validate_charset(SRE_CODE *code, SRE_CODE *end)	todo		
 Modules/_sre/sre.c	1930	2243	_validate_inner	_validate_inner(SRE_CODE *code, SRE_CODE *end, Py_ssize_t groups)	todo		
-Modules/_sre/sre.c	2246	2252	_validate_outer	_validate_outer(SRE_CODE *code, SRE_CODE *end, Py_ssize_t groups)	todo		
-Modules/_sre/sre.c	2255	2265	_validate	_validate(PatternObject *self)	todo		
+Modules/_sre/sre.c	2246	2252	_validate_outer	_validate_outer(SRE_CODE *code, SRE_CODE *end, Py_ssize_t groups)	modelled	c-wp-Modules-sre-sre-c-validate-outer-L2246	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_sre/sre.c	2255	2265	_validate	_validate(PatternObject *self)	modelled	c-wp-Modules-sre-sre-c-validate-L2255	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	2271	2279	match_traverse	match_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (match_traverse)
 Modules/_sre/sre.c	2282	2289	match_clear	match_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (match_clear)
 Modules/_sre/sre.c	2292	2299	match_dealloc	match_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (match_dealloc)
 Modules/_sre/sre.c	2302	2331	match_getslice_by_index	match_getslice_by_index(MatchObject* self, Py_ssize_t index, PyObject* def)	modelled	textlibs-re-match-methods-agree	
 Modules/_sre/sre.c	2334	2366	match_getindex	match_getindex(MatchObject* self, PyObject* index)	modelled	textlibs-re-group-index-range	
 Modules/_sre/sre.c	2369	2378	match_getslice	match_getslice(MatchObject* self, PyObject* index, PyObject* def)	modelled	textlibs-re-match-methods-agree	
-Modules/_sre/sre.c	2390	2401	_sre_SRE_Match_expand_impl	_sre_SRE_Match_expand_impl(MatchObject *self, PyObject *template) /*[clinic end generated code: output=931b58ccc323c3a1 input=dc74d81265376ac3]*/	todo		
+Modules/_sre/sre.c	2390	2401	_sre_SRE_Match_expand_impl	_sre_SRE_Match_expand_impl(MatchObject *self, PyObject *template) /*[clinic end generated code: output=931b58ccc323c3a1 input=dc74d81265376ac3]*/	modelled	c-wp-Modules-sre-sre-c-sre-SRE-Match-expand-impl-L2390	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	2404	2437	match_group	match_group(PyObject *op, PyObject* args)	modelled	textlibs-re-match-methods-agree	
 Modules/_sre/sre.c	2440	2444	match_getitem	match_getitem(PyObject *op, PyObject* name)	modelled	c-wp-Modules-sre-sre-c-match-getitem-L2440	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	2456	2477	_sre_SRE_Match_groups_impl	_sre_SRE_Match_groups_impl(MatchObject *self, PyObject *default_value) /*[clinic end generated code: output=daf8e2641537238a input=bb069ef55dabca91]*/	modelled	textlibs-re-match-methods-agree	
@@ -75,7 +75,7 @@ Modules/_sre/sre.c	2659	2663	_sre_SRE_Match___deepcopy___impl	_sre_SRE_Match___d
 Modules/_sre/sre.c	2675	2681	match_lastindex_get	match_lastindex_get(PyObject *op, void *Py_UNUSED(ignored))	modelled	c-wp-Modules-sre-sre-c-match-lastindex-get-L2675	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	2684	2696	match_lastgroup_get	match_lastgroup_get(PyObject *op, void *Py_UNUSED(ignored))	modelled	c-wp-Modules-sre-sre-c-match-lastgroup-get-L2684	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	2699	2706	match_regs_get	match_regs_get(PyObject *op, void *Py_UNUSED(ignored))	modelled	c-wp-Modules-sre-sre-c-match-regs-get-L2699	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_sre/sre.c	2709	2722	match_repr	match_repr(PyObject *op)	todo		
+Modules/_sre/sre.c	2709	2722	match_repr	match_repr(PyObject *op)	modelled	c-wp-Modules-sre-sre-c-match-repr-L2709	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	2726	2798	pattern_new_match	pattern_new_match(_sremodulestate* module_state, PatternObject* pattern, SRE_STATE* state, Py_ssize_t status)	todo		withdrawn: its laws assume scanLoop succeeds, which nothing states; waits for textlibs-re-sem-agrees-no-self-test
 Modules/_sre/sre.c	2805	2811	scanner_traverse	scanner_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (scanner_traverse)
 Modules/_sre/sre.c	2814	2819	scanner_clear	scanner_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (scanner_clear)
@@ -84,12 +84,12 @@ Modules/_sre/sre.c	2834	2848	scanner_begin	scanner_begin(ScannerObject* self)	mo
 Modules/_sre/sre.c	2851	2855	scanner_end	scanner_end(ScannerObject* self)	modelled	c-wp-Modules-sre-sre-c-scanner-end-L2851	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	2866	2904	_sre_SRE_Scanner_prefixmatch_impl	_sre_SRE_Scanner_prefixmatch_impl(ScannerObject *self, PyTypeObject *cls) /*[clinic end generated code: output=02b3b9d2954a2157 input=3049b20466c56a8e]*/	todo		changed-in-3.15: new function
 Modules/_sre/sre.c	2916	2954	_sre_SRE_Scanner_search_impl	_sre_SRE_Scanner_search_impl(ScannerObject *self, PyTypeObject *cls) /*[clinic end generated code: output=23e8fc78013f9161 input=056c2d37171d0bf2]*/	todo		withdrawn: its laws assume scanLoop succeeds, which nothing states; waits for textlibs-re-sem-agrees-no-self-test
-Modules/_sre/sre.c	2957	2983	pattern_scanner	pattern_scanner(_sremodulestate *module_state, PatternObject *self, PyObject *string, Py_ssize_t pos, Py_ssize_t endpos)	todo		
+Modules/_sre/sre.c	2957	2983	pattern_scanner	pattern_scanner(_sremodulestate *module_state, PatternObject *self, PyObject *string, Py_ssize_t pos, Py_ssize_t endpos)	modelled	c-wp-Modules-sre-sre-c-pattern-scanner-L2957	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	2989	2998	template_traverse	template_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (template_traverse)
 Modules/_sre/sre.c	3001	3009	template_clear	template_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (template_clear)
 Modules/_sre/sre.c	3012	3019	template_dealloc	template_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (template_dealloc)
 Modules/_sre/sre.c	3022	3085	expand_template	expand_template(TemplateObject *self, MatchObject *match)	todo		withdrawn: its laws assume scanLoop succeeds, which nothing states; waits for textlibs-re-sem-agrees-no-self-test
-Modules/_sre/sre.c	3089	3111	pattern_hash	pattern_hash(PyObject *op)	todo		
+Modules/_sre/sre.c	3089	3111	pattern_hash	pattern_hash(PyObject *op)	modelled	c-wp-Modules-sre-sre-c-pattern-hash-L3089	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sre/sre.c	3114	3160	pattern_richcompare	pattern_richcompare(PyObject *lefto, PyObject *righto, int op)	todo		
 Modules/_sre/sre.c	3358	3369	sre_traverse	sre_traverse(PyObject *module, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (sre_traverse)
 Modules/_sre/sre.c	3372	3383	sre_clear	sre_clear(PyObject *module)	excluded		no-behaviour: GC/dealloc/free plumbing (sre_clear)

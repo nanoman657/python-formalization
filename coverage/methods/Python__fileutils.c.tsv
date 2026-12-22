@@ -1,8 +1,8 @@
 file	line	endline	name	signature	status	entry	note
 Python/fileutils.c	62	75	get_surrogateescape	get_surrogateescape(_Py_error_handler errors, int *surrogateescape)	modelled	c-wp-Python-fileutils-c-get-surrogateescape-L62	c-wp (CPython 3.15.2 source-AST mirror)
-Python/fileutils.c	79	142	_Py_device_encoding	_Py_device_encoding(int fd)	todo		changed-in-3.15:
+Python/fileutils.c	79	142	_Py_device_encoding	_Py_device_encoding(int fd)	modelled	c-wp-Python-fileutils-c-Py-device-encoding-L79	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	146	168	is_valid_wide_char	is_valid_wide_char(wchar_t ch)	modelled	c-wp-Python-fileutils-c-is-valid-wide-char-L146	c-wp (CPython 3.15.2 source-AST mirror)
-Python/fileutils.c	172	184	_Py_mbstowcs	_Py_mbstowcs(wchar_t *dest, const char *src, size_t n)	todo		
+Python/fileutils.c	172	184	_Py_mbstowcs	_Py_mbstowcs(wchar_t *dest, const char *src, size_t n)	modelled	c-wp-Python-fileutils-c-Py-mbstowcs-L172	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	189	199	_Py_mbrtowc	_Py_mbrtowc(wchar_t *pwc, const char *str, size_t len, mbstate_t *pmbs)	modelled	c-wp-Python-fileutils-c-Py-mbrtowc-L189	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	239	336	check_force_ascii	check_force_ascii(void)	todo		changed-in-3.15:
 Python/fileutils.c	340	346	_Py_GetForceASCII	_Py_GetForceASCII(void)	modelled	c-wp-Python-fileutils-c-Py-GetForceASCII-L340	c-wp (CPython 3.15.2 source-AST mirror)
@@ -12,7 +12,7 @@ Python/fileutils.c	417	420	_Py_GetForceASCII	_Py_GetForceASCII(void)	modelled	c-
 Python/fileutils.c	423	426	_Py_ResetForceASCII	_Py_ResetForceASCII(void)	modelled	c-wp-Python-fileutils-c-Py-ResetForceASCII-L423	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	432	480	decode_ascii	decode_ascii(const char *arg, wchar_t **wstr, size_t *wlen, const char **reason, _Py_error_handler errors)	todo		
 Python/fileutils.c	484	597	decode_current_locale	decode_current_locale(const char* arg, wchar_t **wstr, size_t *wlen, const char **reason, _Py_error_handler errors)	todo		
-Python/fileutils.c	623	662	_Py_DecodeLocaleEx	_Py_DecodeLocaleEx(const char* arg, wchar_t **wstr, size_t *wlen, const char **reason, int current_locale, _Py_error_handler errors)	todo		
+Python/fileutils.c	623	662	_Py_DecodeLocaleEx	_Py_DecodeLocaleEx(const char* arg, wchar_t **wstr, size_t *wlen, const char **reason, int current_locale, _Py_error_handler errors)	modelled	c-wp-Python-fileutils-c-Py-DecodeLocaleEx-L623	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	685	699	Py_DecodeLocale	Py_DecodeLocale(const char* arg, size_t *wlen)	modelled	c-wp-Python-fileutils-c-Py-DecodeLocale-L685	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	703	793	encode_current_locale	encode_current_locale(const wchar_t *text, char **str, size_t *error_pos, const char **reason, int raw_malloc, _Py_error_handler errors)	todo		
 Python/fileutils.c	814	855	encode_locale_ex	encode_locale_ex(const wchar_t *text, char **str, size_t *error_pos, const char **reason, int raw_malloc, int current_locale, _Py_error_handler errors)	todo		
@@ -53,16 +53,16 @@ Python/fileutils.c	1950	2048	_Py_write_impl	_Py_write_impl(int fd, const void *b
 Python/fileutils.c	2061	2071	_Py_write	_Py_write(int fd, const void *buf, size_t count)	modelled	c-wp-Python-fileutils-c-Py-write-L2061	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	2081	2084	_Py_write_noraise	_Py_write_noraise(int fd, const void *buf, size_t count)	modelled	c-wp-Python-fileutils-c-Py-write-noraise-L2081	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	2094	2132	_Py_wreadlink	_Py_wreadlink(const wchar_t *path, wchar_t *buf, size_t buflen)	todo		
-Python/fileutils.c	2143	2176	_Py_wrealpath	_Py_wrealpath(const wchar_t *path, wchar_t *resolved_path, size_t resolved_path_len)	todo		changed-in-3.15:
+Python/fileutils.c	2143	2176	_Py_wrealpath	_Py_wrealpath(const wchar_t *path, wchar_t *resolved_path, size_t resolved_path_len)	modelled	c-wp-Python-fileutils-c-Py-wrealpath-L2143	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	2181	2201	_Py_isabs	_Py_isabs(const wchar_t *path)	modelled	c-wp-Python-fileutils-c-Py-isabs-L2181	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	2210	2264	_Py_abspath	_Py_abspath(const wchar_t *path, wchar_t **abspath_p)	todo		
 Python/fileutils.c	2272	2297	PathCchSkipRoot	PathCchSkipRoot(const wchar_t *path, const wchar_t **rootEnd)	todo		
 Python/fileutils.c	2300	2329	PathCchCombineEx	PathCchCombineEx(wchar_t *buffer, size_t bufsize, const wchar_t *dirname, const wchar_t *relfile, unsigned long flags)	todo		
 Python/fileutils.c	2334	2424	_Py_skiproot	_Py_skiproot(const wchar_t *path, Py_ssize_t size, Py_ssize_t *drvsize, Py_ssize_t *rootsize)	todo		
 Python/fileutils.c	2428	2461	join_relfile	join_relfile(wchar_t *buffer, size_t bufsize, const wchar_t *dirname, const wchar_t *relfile)	todo		
-Python/fileutils.c	2467	2486	_Py_join_relfile	_Py_join_relfile(const wchar_t *dirname, const wchar_t *relfile)	todo		
+Python/fileutils.c	2467	2486	_Py_join_relfile	_Py_join_relfile(const wchar_t *dirname, const wchar_t *relfile)	modelled	c-wp-Python-fileutils-c-Py-join-relfile-L2467	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	2495	2500	_Py_add_relfile	_Py_add_relfile(wchar_t *dirname, const wchar_t *relfile, size_t bufsize)	modelled	c-wp-Python-fileutils-c-Py-add-relfile-L2495	c-wp (CPython 3.15.2 source-AST mirror)
-Python/fileutils.c	2504	2512	_Py_find_basename	_Py_find_basename(const wchar_t *filename)	todo		
+Python/fileutils.c	2504	2512	_Py_find_basename	_Py_find_basename(const wchar_t *filename)	modelled	c-wp-Python-fileutils-c-Py-find-basename-L2504	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	2521	2633	_Py_normpath_and_size	_Py_normpath_and_size(wchar_t *path, Py_ssize_t size, Py_ssize_t *normsize)	todo		
 Python/fileutils.c	2641	2645	_Py_normpath	_Py_normpath(wchar_t *path, Py_ssize_t size)	modelled	c-wp-Python-fileutils-c-Py-normpath-L2641	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	2654	2678	_Py_wgetcwd	_Py_wgetcwd(wchar_t *buf, size_t buflen)	modelled	c-wp-Python-fileutils-c-Py-wgetcwd-L2654	c-wp (CPython 3.15.2 source-AST mirror)
@@ -78,7 +78,7 @@ Python/fileutils.c	2928	2935	_Py_open_osfhandle_noraise	_Py_open_osfhandle_norai
 Python/fileutils.c	2938	2945	_Py_open_osfhandle	_Py_open_osfhandle(void *handle, int flags)	excluded		platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Python/fileutils.c); not in the Linux build this project models
 Python/fileutils.c	2949	3024	_Py_GetLocaleconvNumeric	_Py_GetLocaleconvNumeric(struct lconv *lc, PyObject **decimal_point, PyObject **thousands_sep)	todo		
 Python/fileutils.c	3047	3060	_fdwalk_close_func	_fdwalk_close_func(void *lohi, int fd)	todo		
-Python/fileutils.c	3065	3101	_Py_closerange	_Py_closerange(int first, int last)	todo		
+Python/fileutils.c	3065	3101	_Py_closerange	_Py_closerange(int first, int last)	modelled	c-wp-Python-fileutils-c-Py-closerange-L3065	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	3108	3124	_Py_GetTicksPerSecond	_Py_GetTicksPerSecond(long *ticks_per_second)	modelled	c-wp-Python-fileutils-c-Py-GetTicksPerSecond-L3108	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	3131	3174	_Py_IsValidFD	_Py_IsValidFD(int fd)	modelled	c-wp-Python-fileutils-c-Py-IsValidFD-L3131	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	3183	3268	_Py_strerror	_Py_strerror(int code) /*[clinic end generated code: output=baebf09fa02a78f2 input=75a8673d97915a91]*/	modelled	c-wp-Python-fileutils-c-Py-strerror-L3183	c-wp (CPython 3.15.2 source-AST mirror)

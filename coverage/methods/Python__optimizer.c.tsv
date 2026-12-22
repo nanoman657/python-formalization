@@ -3,15 +3,15 @@ Python/optimizer.c	45	57	has_space_for_executor	has_space_for_executor(PyCodeObj
 Python/optimizer.c	60	90	get_index_for_executor	get_index_for_executor(PyCodeObject *code, _Py_CODEUNIT *instr)	todo		
 Python/optimizer.c	93	113	insert_executor	insert_executor(PyCodeObject *code, _Py_CODEUNIT *instr, int index, _PyExecutorObject *executor)	todo		
 Python/optimizer.c	129	203	_PyOptimizer_Optimize	_PyOptimizer_Optimize( _PyInterpreterFrame *frame, PyThreadState *tstate)	todo		changed-in-3.15:
-Python/optimizer.c	206	220	get_executor_lock_held	get_executor_lock_held(PyCodeObject *code, int offset)	todo		
+Python/optimizer.c	206	220	get_executor_lock_held	get_executor_lock_held(PyCodeObject *code, int offset)	modelled	c-wp-Python-optimizer-c-get-executor-lock-held-L206	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer.c	223	230	_Py_GetExecutor	_Py_GetExecutor(PyCodeObject *code, int offset)	modelled	c-wp-Python-optimizer-c-Py-GetExecutor-L223	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer.c	233	236	is_valid	is_valid(PyObject *self, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Python-optimizer-c-is-valid-L233	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer.c	239	242	get_opcode	get_opcode(PyObject *self, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Python-optimizer-c-get-opcode-L239	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer.c	245	248	get_oparg	get_oparg(PyObject *self, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Python-optimizer-c-get-oparg-L245	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer.c	255	261	_PyExecutor_Free	_PyExecutor_Free(_PyExecutorObject *self)	modelled	c-wp-Python-optimizer-c-PyExecutor-Free-L255	c-wp (CPython 3.15.2 source-AST mirror)
-Python/optimizer.c	266	277	executor_clear_exits	executor_clear_exits(_PyExecutorObject *executor)	todo		changed-in-3.15: new function
+Python/optimizer.c	266	277	executor_clear_exits	executor_clear_exits(_PyExecutorObject *executor)	modelled	c-wp-Python-optimizer-c-executor-clear-exits-L266	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer.c	281	317	_Py_ClearExecutorDeletionList	_Py_ClearExecutorDeletionList(PyInterpreterState *interp)	todo		changed-in-3.15:
-Python/optimizer.c	320	330	add_to_pending_deletion_list	add_to_pending_deletion_list(_PyExecutorObject *self)	todo		changed-in-3.15:
+Python/optimizer.c	320	330	add_to_pending_deletion_list	add_to_pending_deletion_list(_PyExecutorObject *self)	modelled	c-wp-Python-optimizer-c-add-to-pending-deletion-list-L320	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer.c	333	338	uop_dealloc	uop_dealloc(PyObject *op) {	modelled	c-wp-Python-optimizer-c-uop-dealloc-L333	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer.c	341	347	_PyUOpName	_PyUOpName(int index)	modelled	c-wp-Python-optimizer-c-PyUOpName-L341	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer.c	351	383	_PyUOpPrint	_PyUOpPrint(const _PyUOpInstruction *uop)	todo		changed-in-3.15:
@@ -33,16 +33,16 @@ Python/optimizer.c	1155	1236	_PyJit_TryInitializeTracing	_PyJit_TryInitializeTra
 Python/optimizer.c	1239	1288	_PyJit_FinalizeTracing	_PyJit_FinalizeTracing(PyThreadState *tstate, int err)	todo		changed-in-3.15: new function
 Python/optimizer.c	1291	1301	_PyJit_EnterExecutorShouldStopTracing	_PyJit_EnterExecutorShouldStopTracing(int og_opcode)	modelled	c-wp-Python-optimizer-c-PyJit-EnterExecutorShouldStopTracing-L1291	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer.c	1304	1310	_PyJit_TracerFree	_PyJit_TracerFree(_PyThreadStateImpl *_tstate)	modelled	c-wp-Python-optimizer-c-PyJit-TracerFree-L1304	c-wp (CPython 3.15.2 source-AST mirror)
-Python/optimizer.c	1324	1334	count_exits	count_exits(_PyUOpInstruction *buffer, int length)	todo		changed-in-3.15:
-Python/optimizer.c	1341	1353	get_cached_entries_for_side_exit	get_cached_entries_for_side_exit(_PyUOpInstruction *inst)	todo		changed-in-3.15: new function
+Python/optimizer.c	1324	1334	count_exits	count_exits(_PyUOpInstruction *buffer, int length)	modelled	c-wp-Python-optimizer-c-count-exits-L1324	c-wp (CPython 3.15.2 source-AST mirror)
+Python/optimizer.c	1341	1353	get_cached_entries_for_side_exit	get_cached_entries_for_side_exit(_PyUOpInstruction *inst)	modelled	c-wp-Python-optimizer-c-get-cached-entries-for-side-exit-L1341	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer.c	1355	1368	make_exit	static void make_exit(_PyUOpInstruction *inst, int opcode, int target, bool is_control_flow)	modelled	c-wp-Python-optimizer-c-make-exit-L1355	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer.c	1373	1450	prepare_for_execution	prepare_for_execution(_PyUOpInstruction *buffer, int length)	todo		changed-in-3.15:
 Python/optimizer.c	1455	1467	allocate_executor	allocate_executor(int exit_count, int length)	modelled	c-wp-Python-optimizer-c-allocate-executor-L1455	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer.c	1478	1481	target_unused	target_unused(int opcode)	todo		
 Python/optimizer.c	1484	1532	sanity_check	sanity_check(_PyExecutorObject *executor)	todo		changed-in-3.15:
 Python/optimizer.c	1543	1618	make_executor_from_uops	make_executor_from_uops(_PyThreadStateImpl *tstate, _PyUOpInstruction *buffer, int length, const _PyBloomFilter *dependencies)	todo		changed-in-3.15:
-Python/optimizer.c	1623	1637	effective_trace_length	int effective_trace_length(_PyUOpInstruction *buffer, int length)	todo		
-Python/optimizer.c	1642	1683	stack_allocate	stack_allocate(_PyUOpInstruction *buffer, _PyUOpInstruction *output, int length)	todo		changed-in-3.15: new function
+Python/optimizer.c	1623	1637	effective_trace_length	int effective_trace_length(_PyUOpInstruction *buffer, int length)	modelled	c-wp-Python-optimizer-c-effective-trace-length-L1623	c-wp (CPython 3.15.2 source-AST mirror)
+Python/optimizer.c	1642	1683	stack_allocate	stack_allocate(_PyUOpInstruction *buffer, _PyUOpInstruction *output, int length)	modelled	c-wp-Python-optimizer-c-stack-allocate-L1642	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer.c	1686	1764	uop_optimize	uop_optimize( _PyInterpreterFrame *frame, PyThreadState *tstate, _PyExecutorObject **exec_ptr, bool progress_needed)	todo		changed-in-3.15:
 Python/optimizer.c	1772	1799	link_executor	link_executor(_PyExecutorObject *executor, const _PyBloomFilter *bloom)	todo		changed-in-3.15:
 Python/optimizer.c	1802	1815	unlink_executor	unlink_executor(_PyExecutorObject *executor)	todo		changed-in-3.15:
@@ -58,12 +58,12 @@ Python/optimizer.c	1940	1947	_Py_Executor_DependsOn	_Py_Executor_DependsOn(_PyEx
 Python/optimizer.c	1954	1988	_Py_Executors_InvalidateDependency	_Py_Executors_InvalidateDependency(PyInterpreterState *interp, void *obj, int is_invalidation)	todo		changed-in-3.15:
 Python/optimizer.c	1992	2009	_Py_Executors_InvalidateAll	_Py_Executors_InvalidateAll(PyInterpreterState *interp, int is_invalidation)	todo		changed-in-3.15:
 Python/optimizer.c	2012	2044	_Py_Executors_InvalidateCold	_Py_Executors_InvalidateCold(PyInterpreterState *interp)	todo		changed-in-3.15:
-Python/optimizer.c	2049	2064	escape_angles	escape_angles(const char *input, Py_ssize_t size, char *buffer) {	todo		changed-in-3.15: new function
-Python/optimizer.c	2067	2089	write_str	write_str(PyObject *str, FILE *out)	todo		changed-in-3.15:
-Python/optimizer.c	2092	2107	find_line_number	find_line_number(PyCodeObject *code, _PyExecutorObject *executor)	todo		
+Python/optimizer.c	2049	2064	escape_angles	escape_angles(const char *input, Py_ssize_t size, char *buffer) {	modelled	c-wp-Python-optimizer-c-escape-angles-L2049	c-wp (CPython 3.15.2 source-AST mirror)
+Python/optimizer.c	2067	2089	write_str	write_str(PyObject *str, FILE *out)	modelled	c-wp-Python-optimizer-c-write-str-L2067	c-wp (CPython 3.15.2 source-AST mirror)
+Python/optimizer.c	2092	2107	find_line_number	find_line_number(PyCodeObject *code, _PyExecutorObject *executor)	modelled	c-wp-Python-optimizer-c-find-line-number-L2092	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer.c	2130	2141	get_background_color	get_background_color(_PyUOpInstruction const *inst, uint64_t max_hotness)	modelled	c-wp-Python-optimizer-c-get-background-color-L2130	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer.c	2144	2155	get_foreground_color	get_foreground_color(_PyUOpInstruction const *inst, uint64_t max_hotness)	modelled	c-wp-Python-optimizer-c-get-foreground-color-L2144	c-wp (CPython 3.15.2 source-AST mirror)
-Python/optimizer.c	2159	2178	write_row_for_uop	write_row_for_uop(_PyExecutorObject *executor, uint32_t i, FILE *out)	todo		changed-in-3.15: new function
+Python/optimizer.c	2159	2178	write_row_for_uop	write_row_for_uop(_PyExecutorObject *executor, uint32_t i, FILE *out)	modelled	c-wp-Python-optimizer-c-write-row-for-uop-L2159	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer.c	2181	2185	is_stop	is_stop(_PyUOpInstruction const *inst)	modelled	c-wp-Python-optimizer-c-is-stop-L2181	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer.c	2196	2265	executor_to_gv	executor_to_gv(_PyExecutorObject *executor, FILE *out)	todo		changed-in-3.15:
 Python/optimizer.c	2269	2280	_PyDumpExecutors	_PyDumpExecutors(FILE *out)	modelled	c-wp-Python-optimizer-c-PyDumpExecutors-L2269	c-wp (CPython 3.15.2 source-AST mirror)

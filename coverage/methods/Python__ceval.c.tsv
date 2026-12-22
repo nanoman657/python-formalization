@@ -1,18 +1,18 @@
 file	line	endline	name	signature	status	entry	note
 Python/ceval.c	12	16	Py_GetRecursionLimit	Py_GetRecursionLimit(void)	modelled	c-wp-Python-ceval-c-Py-GetRecursionLimit-L12	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ceval.c	19	31	Py_SetRecursionLimit	Py_SetRecursionLimit(int new_limit)	todo		
+Python/ceval.c	19	31	Py_SetRecursionLimit	Py_SetRecursionLimit(int new_limit)	modelled	c-wp-Python-ceval-c-Py-SetRecursionLimit-L19	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	34	55	_Py_ReachedRecursionLimitWithMargin	_Py_ReachedRecursionLimitWithMargin(PyThreadState *tstate, int margin_count)	modelled	c-wp-Python-ceval-c-Py-ReachedRecursionLimitWithMargin-L34	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	58	69	_Py_EnterRecursiveCallUnchecked	_Py_EnterRecursiveCallUnchecked(PyThreadState *tstate)	modelled	c-wp-Python-ceval-c-Py-EnterRecursiveCallUnchecked-L58	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	110	115	pthread_getattr_np	int pthread_getattr_np(pthread_t thread, pthread_attr_t *attr) {	excluded		platform: Emscripten-only shim (reads the Emscripten stack base, end and default guard size); not built on the 3.15.2 POSIX target
 Python/ceval.c	119	123	pthread_attr_getguardsize	int pthread_attr_getguardsize(const pthread_attr_t *restrict a, size_t *restrict size)	excluded		platform: Emscripten-only musl copy for hardware_stack_limits; not built on the POSIX target
 Python/ceval.c	125	136	pthread_attr_getstack	int pthread_attr_getstack(const pthread_attr_t *restrict a, void **restrict addr, size_t *restrict size)	excluded		platform: Emscripten-only musl copy for hardware_stack_limits; not built on the POSIX target
 Python/ceval.c	138	141	pthread_attr_destroy	int pthread_attr_destroy(pthread_attr_t *a)	excluded		platform: Emscripten-only musl copy for hardware_stack_limits; not built on the POSIX target
-Python/ceval.c	146	204	hardware_stack_limits	hardware_stack_limits(uintptr_t *base, uintptr_t *top, uintptr_t sp)	todo		changed-in-3.15:
+Python/ceval.c	146	204	hardware_stack_limits	hardware_stack_limits(uintptr_t *base, uintptr_t *top, uintptr_t sp)	modelled	c-wp-Python-ceval-c-hardware-stack-limits-L146	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	207	244	tstate_set_stack	tstate_set_stack(PyThreadState *tstate, uintptr_t base, uintptr_t top)	modelled	c-wp-Python-ceval-c-tstate-set-stack-L207	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	248	259	_Py_InitializeRecursionLimits	_Py_InitializeRecursionLimits(PyThreadState *tstate)	modelled	c-wp-Python-ceval-c-Py-InitializeRecursionLimits-L248	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	263	277	PyUnstable_ThreadState_SetStackProtection	PyUnstable_ThreadState_SetStackProtection(PyThreadState *tstate, void *stack_start_addr, size_t stack_size)	modelled	c-wp-Python-ceval-c-PyUnstable-ThreadState-SetStackProtection-L263	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	281	292	PyUnstable_ThreadState_ResetStackProtection	PyUnstable_ThreadState_ResetStackProtection(PyThreadState *tstate)	modelled	c-wp-Python-ceval-c-PyUnstable-ThreadState-ResetStackProtection-L281	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ceval.c	298	336	_Py_CheckRecursiveCall	_Py_CheckRecursiveCall(PyThreadState *tstate, const char *where)	todo		
+Python/ceval.c	298	336	_Py_CheckRecursiveCall	_Py_CheckRecursiveCall(PyThreadState *tstate, const char *where)	modelled	c-wp-Python-ceval-c-Py-CheckRecursiveCall-L298	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	440	523	_PyEval_MatchKeys	_PyEval_MatchKeys(PyThreadState *tstate, PyObject *map, PyObject *keys)	modelled	bytecode-match-keys	
 Python/ceval.c	529	549	match_class_attr	match_class_attr(PyThreadState *tstate, PyObject *subject, PyObject *type, PyObject *name, PyObject *seen)	modelled	bytecode-match-class	
 Python/ceval.c	554	669	_PyEval_MatchClass	_PyEval_MatchClass(PyThreadState *tstate, PyObject *subject, PyObject *type, Py_ssize_t nargs, PyObject *kwargs)	modelled	bytecode-match-class	
@@ -26,14 +26,14 @@ Python/ceval.c	850	867	_Py_BuiltinCallFastWithKeywords_StackRef	_Py_BuiltinCallF
 Python/ceval.c	870	888	_PyCallMethodDescriptorFast_StackRef	_PyCallMethodDescriptorFast_StackRef( _PyStackRef callable, PyCFunctionFast cfunc, PyObject *self, _PyStackRef *arguments, int total_args)	modelled	bytecode-call-method-descriptor	
 Python/ceval.c	891	909	_PyCallMethodDescriptorFastWithKeywords_StackRef	_PyCallMethodDescriptorFastWithKeywords_StackRef( _PyStackRef callable, PyCFunctionFastWithKeywords cfunc, PyObject *self, _PyStackRef *arguments, int total_args)	modelled	bytecode-call-method-descriptor	
 Python/ceval.c	912	927	_Py_CallBuiltinClass_StackRef	_Py_CallBuiltinClass_StackRef( _PyStackRef callable, _PyStackRef *arguments, int total_args)	modelled	bytecode-call-builtin-fn	
-Python/ceval.c	930	952	_Py_BuildString_StackRefSteal	_Py_BuildString_StackRefSteal( _PyStackRef *arguments, int total_args)	todo		changed-in-3.15: new function
-Python/ceval.c	955	981	_Py_BuildMap_StackRefSteal	_Py_BuildMap_StackRefSteal( _PyStackRef *arguments, int half_args)	todo		changed-in-3.15: new function
-Python/ceval.c	984	1000	_Py_LoadAttr_StackRefSteal	_Py_LoadAttr_StackRefSteal( PyThreadState *tstate, _PyStackRef owner, PyObject *name, _PyStackRef *self_or_null)	todo		
+Python/ceval.c	930	952	_Py_BuildString_StackRefSteal	_Py_BuildString_StackRefSteal( _PyStackRef *arguments, int total_args)	modelled	c-wp-Python-ceval-c-Py-BuildString-StackRefSteal-L930	c-wp (CPython 3.15.2 source-AST mirror)
+Python/ceval.c	955	981	_Py_BuildMap_StackRefSteal	_Py_BuildMap_StackRefSteal( _PyStackRef *arguments, int half_args)	modelled	c-wp-Python-ceval-c-Py-BuildMap-StackRefSteal-L955	c-wp (CPython 3.15.2 source-AST mirror)
+Python/ceval.c	984	1000	_Py_LoadAttr_StackRefSteal	_Py_LoadAttr_StackRefSteal( PyThreadState *tstate, _PyStackRef owner, PyObject *name, _PyStackRef *self_or_null)	modelled	c-wp-Python-ceval-c-Py-LoadAttr-StackRefSteal-L984	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	1026	1045	_Py_CheckRecursiveCallPy	int _Py_CheckRecursiveCallPy( PyThreadState *tstate)	modelled	c-wp-Python-ceval-c-Py-CheckRecursiveCallPy-L1026	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ceval.c	1066	1086	_PyObjectArray_FromStackRefArray	_PyObjectArray_FromStackRefArray(_PyStackRef *input, Py_ssize_t nargs, PyObject **scratch)	todo		changed-in-3.15:
+Python/ceval.c	1066	1086	_PyObjectArray_FromStackRefArray	_PyObjectArray_FromStackRefArray(_PyStackRef *input, Py_ssize_t nargs, PyObject **scratch)	modelled	c-wp-Python-ceval-c-PyObjectArray-FromStackRefArray-L1066	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	1089	1094	_PyObjectArray_Free	_PyObjectArray_Free(PyObject **array, PyObject **scratch)	excluded		no-behaviour: frees a heap array unless it is the caller's scratch buffer (PyMem_Free); allocator plumbing with no Python-visible effect
 Python/ceval.c	1099	1108	stop_tracing_and_jit	stop_tracing_and_jit(PyThreadState *tstate, _PyInterpreterFrame *frame)	modelled	c-wp-Python-ceval-c-stop-tracing-and-jit-L1099	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ceval.c	1131	1163	_PyEval_GetIter	_PyEval_GetIter(_PyStackRef iterable, _PyStackRef *index_or_null, int yield_from)	todo		changed-in-3.15: new function
+Python/ceval.c	1131	1163	_PyEval_GetIter	_PyEval_GetIter(_PyStackRef iterable, _PyStackRef *index_or_null, int yield_from)	modelled	c-wp-Python-ceval-c-PyEval-GetIter-L1131	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	1166	1175	_Py_ReachedRecursionLimit	_Py_ReachedRecursionLimit(PyThreadState *tstate) {	modelled	c-wp-Python-ceval-c-Py-ReachedRecursionLimit-L1166	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	1195	1215	dtrace_function_entry	dtrace_function_entry(_PyInterpreterFrame *frame)	todo		changed-in-3.15: new function
 Python/ceval.c	1218	1238	dtrace_function_return	dtrace_function_return(_PyInterpreterFrame *frame)	todo		changed-in-3.15: new function
@@ -77,21 +77,21 @@ Python/ceval.c	2711	2742	_PyEval_GetFrameLocals	_PyEval_GetFrameLocals(void)	tod
 Python/ceval.c	2745	2752	_PyEval_GetGlobals	_PyEval_GetGlobals(PyThreadState *tstate)	modelled	c-wp-Python-ceval-c-PyEval-GetGlobals-L2745	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2755	2759	PyEval_GetGlobals	PyEval_GetGlobals(void)	modelled	c-wp-Python-ceval-c-PyEval-GetGlobals-L2755	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2762	2775	_PyEval_GetGlobalsFromRunningMain	_PyEval_GetGlobalsFromRunningMain(PyThreadState *tstate)	todo		
-Python/ceval.c	2778	2794	get_globals_builtins	get_globals_builtins(PyObject *globals)	todo		changed-in-3.15:
-Python/ceval.c	2797	2814	set_globals_builtins	set_globals_builtins(PyObject *globals, PyObject *builtins)	todo		changed-in-3.15:
+Python/ceval.c	2778	2794	get_globals_builtins	get_globals_builtins(PyObject *globals)	modelled	c-wp-Python-ceval-c-get-globals-builtins-L2778	c-wp (CPython 3.15.2 source-AST mirror)
+Python/ceval.c	2797	2814	set_globals_builtins	set_globals_builtins(PyObject *globals, PyObject *builtins)	modelled	c-wp-Python-ceval-c-set-globals-builtins-L2797	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2817	2843	_PyEval_EnsureBuiltins	_PyEval_EnsureBuiltins(PyThreadState *tstate, PyObject *globals, PyObject **p_builtins)	todo		
 Python/ceval.c	2846	2870	_PyEval_EnsureBuiltinsWithModule	_PyEval_EnsureBuiltinsWithModule(PyThreadState *tstate, PyObject *globals, PyObject **p_builtins)	todo		
 Python/ceval.c	2873	2876	PyEval_GetFrameLocals	PyEval_GetFrameLocals(void)	modelled	c-wp-Python-ceval-c-PyEval-GetFrameLocals-L2873	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2878	2886	PyEval_GetFrameGlobals	PyObject* PyEval_GetFrameGlobals(void)	modelled	c-wp-Python-ceval-c-PyEval-GetFrameGlobals-L2878	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2888	2892	PyEval_GetFrameBuiltins	PyObject* PyEval_GetFrameBuiltins(void)	modelled	c-wp-Python-ceval-c-PyEval-GetFrameBuiltins-L2888	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ceval.c	2895	2913	PyEval_MergeCompilerFlags	PyEval_MergeCompilerFlags(PyCompilerFlags *cf)	todo		changed-in-3.15:
+Python/ceval.c	2895	2913	PyEval_MergeCompilerFlags	PyEval_MergeCompilerFlags(PyCompilerFlags *cf)	modelled	c-wp-Python-ceval-c-PyEval-MergeCompilerFlags-L2895	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2917	2927	PyEval_GetFuncName	PyEval_GetFuncName(PyObject *func)	modelled	c-wp-Python-ceval-c-PyEval-GetFuncName-L2917	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2930	2940	PyEval_GetFuncDesc	PyEval_GetFuncDesc(PyObject *func)	modelled	c-wp-Python-ceval-c-PyEval-GetFuncDesc-L2930	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2949	2955	_PyEval_SliceIndex	_PyEval_SliceIndex(PyObject *v, Py_ssize_t *pi)	modelled	c-wp-Python-ceval-c-PyEval-SliceIndex-L2949	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2958	2979	_PyEval_SliceIndexNotNone	_PyEval_SliceIndexNotNone(PyObject *v, Py_ssize_t *pi)	modelled	c-wp-Python-ceval-c-PyEval-SliceIndexNotNone-L2958	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	2982	2999	_PyEval_UnpackIndices	_PyEval_UnpackIndices(PyObject *start, PyObject *stop, Py_ssize_t len, Py_ssize_t *istart, Py_ssize_t *istop)	modelled	c-wp-Python-ceval-c-PyEval-UnpackIndices-L2982	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	3002	3020	_PyEval_ImportName	_PyEval_ImportName(PyThreadState *tstate, PyObject *builtins, PyObject *globals, PyObject *locals, PyObject *name, PyObject *fromlist, PyObject *level)	todo		changed-in-3.15:
-Python/ceval.c	3023	3048	_PyEval_ImportNameWithImport	_PyEval_ImportNameWithImport(PyThreadState *tstate, PyObject *import_func, PyObject *globals, PyObject *locals, PyObject *name, PyObject *fromlist, PyObject *level)	todo		changed-in-3.15: new function
+Python/ceval.c	3023	3048	_PyEval_ImportNameWithImport	_PyEval_ImportNameWithImport(PyThreadState *tstate, PyObject *import_func, PyObject *globals, PyObject *locals, PyObject *name, PyObject *fromlist, PyObject *level)	modelled	c-wp-Python-ceval-c-PyEval-ImportNameWithImport-L3023	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	3051	3086	check_lazy_import_compatibility	check_lazy_import_compatibility(PyThreadState *tstate, PyObject *globals, PyObject *name, PyObject *level)	todo		changed-in-3.15: new function
 Python/ceval.c	3089	3093	is_lazy_import_module_level	is_lazy_import_module_level(void)	modelled	c-wp-Python-ceval-c-is-lazy-import-module-level-L3089	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval.c	3096	3164	_PyEval_LazyImportName	_PyEval_LazyImportName(PyThreadState *tstate, PyObject *builtins, PyObject *globals, PyObject *locals, PyObject *name, PyObject *fromlist, PyObject *level, int lazy)	todo		changed-in-3.15: new function

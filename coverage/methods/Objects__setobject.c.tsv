@@ -35,23 +35,23 @@ Objects/setobject.c	1015	1027	frozenset_hash	frozenset_hash(PyObject *self)	mode
 Objects/setobject.c	1040	1047	setiter_dealloc	setiter_dealloc(PyObject *self)	excluded		no-behaviour: deallocation, runs when no reference remains
 Objects/setobject.c	1050	1055	setiter_traverse	setiter_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal or GC clear hook, no effect on the object's Python-level behaviour
 Objects/setobject.c	1058	1065	setiter_len	setiter_len(PyObject *op, PyObject *Py_UNUSED(ignored))	modelled	set-iter-len	
-Objects/setobject.c	1070	1085	setiter_reduce	setiter_reduce(PyObject *op, PyObject *Py_UNUSED(ignored))	todo		
+Objects/setobject.c	1070	1085	setiter_reduce	setiter_reduce(PyObject *op, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Objects-setobject-c-setiter-reduce-L1070	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	1095	1136	setiter_iternext	static PyObject *setiter_iternext(PyObject *self)	modelled	set-iter-len	
 Objects/setobject.c	1172	1184	set_iter	set_iter(PyObject *so)	modelled	set-iter-len	
 Objects/setobject.c	1187	1219	set_update_dict_lock_held	set_update_dict_lock_held(PySetObject *so, PyObject *other)	todo		changed-in-3.15:
 Objects/setobject.c	1222	1244	set_update_iterable_lock_held	set_update_iterable_lock_held(PySetObject *so, PyObject *other)	modelled	set-iter-routes,set-update-iterable-body,set-update-iterable-refines	
-Objects/setobject.c	1247	1256	set_update_lock_held	set_update_lock_held(PySetObject *so, PyObject *other)	todo		changed-in-3.15:
-Objects/setobject.c	1260	1281	set_update_local	set_update_local(PySetObject *so, PyObject *other)	todo		changed-in-3.15:
+Objects/setobject.c	1247	1256	set_update_lock_held	set_update_lock_held(PySetObject *so, PyObject *other)	modelled	c-wp-Objects-setobject-c-set-update-lock-held-L1247	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/setobject.c	1260	1281	set_update_local	set_update_local(PySetObject *so, PyObject *other)	modelled	c-wp-Objects-setobject-c-set-update-local-L1260	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	1284	1317	set_update_internal	set_update_internal(PySetObject *so, PyObject *other)	todo		changed-in-3.15:
-Objects/setobject.c	1328	1340	set_update_impl	set_update_impl(PySetObject *so, PyObject * const *others, Py_ssize_t others_length) /*[clinic end generated code: output=017c781c992d5c23 input=ed5d78885b076636]*/	todo		
-Objects/setobject.c	1351	1376	make_new_set_untracked	make_new_set_untracked(PyTypeObject *type, PyObject *iterable)	todo		
+Objects/setobject.c	1328	1340	set_update_impl	set_update_impl(PySetObject *so, PyObject * const *others, Py_ssize_t others_length) /*[clinic end generated code: output=017c781c992d5c23 input=ed5d78885b076636]*/	modelled	c-wp-Objects-setobject-c-set-update-impl-L1328	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/setobject.c	1351	1376	make_new_set_untracked	make_new_set_untracked(PyTypeObject *type, PyObject *iterable)	modelled	c-wp-Objects-setobject-c-make-new-set-untracked-L1351	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	1379	1386	make_new_set	make_new_set(PyTypeObject *type, PyObject *iterable)	modelled	c-wp-Objects-setobject-c-make-new-set-L1379	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	1389	1398	make_new_set_basetype_untracked	make_new_set_basetype_untracked(PyTypeObject *type, PyObject *iterable)	modelled	c-wp-Objects-setobject-c-make-new-set-basetype-untracked-L1389	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	1401	1408	make_new_set_basetype	make_new_set_basetype(PyTypeObject *type, PyObject *iterable)	modelled	c-wp-Objects-setobject-c-make-new-set-basetype-L1401	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/setobject.c	1412	1428	_PyFrozenSet_MaybeUntrack	_PyFrozenSet_MaybeUntrack(PyObject *op)	todo		changed-in-3.15: new function
+Objects/setobject.c	1412	1428	_PyFrozenSet_MaybeUntrack	_PyFrozenSet_MaybeUntrack(PyObject *op)	modelled	c-wp-Objects-setobject-c-PyFrozenSet-MaybeUntrack-L1412	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	1431	1446	make_new_frozenset	make_new_frozenset(PyTypeObject *type, PyObject *iterable)	modelled	c-wp-Objects-setobject-c-make-new-frozenset-L1431	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	1449	1464	frozenset_new	frozenset_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	modelled	c-wp-Objects-setobject-c-frozenset-new-L1449	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/setobject.c	1467	1481	frozenset_vectorcall	frozenset_vectorcall(PyObject *type, PyObject * const*args, size_t nargsf, PyObject *kwnames)	todo		
+Objects/setobject.c	1467	1481	frozenset_vectorcall	frozenset_vectorcall(PyObject *type, PyObject * const*args, size_t nargsf, PyObject *kwnames)	modelled	c-wp-Objects-setobject-c-frozenset-vectorcall-L1467	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	1484	1487	set_new	set_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	modelled	c-wp-Objects-setobject-c-set-new-L1484	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	1491	1497	copy_small_table	copy_small_table(setentry *dest, setentry *src)	excluded		platform: free-threaded build only (Py_GIL_DISABLED); the GIL build the model covers has no such code
 Objects/setobject.c	1512	1568	set_swap_bodies	set_swap_bodies(PySetObject *a, PySetObject *b)	todo		changed-in-3.15:
@@ -59,29 +59,29 @@ Objects/setobject.c	1571	1583	set_copy_untracked_lock_held	set_copy_untracked_lo
 Objects/setobject.c	1594	1602	set_copy_impl	set_copy_impl(PySetObject *so) /*[clinic end generated code: output=c9223a1e1cc6b041 input=c169a4fbb8209257]*/	modelled	set-copy-refines	
 Objects/setobject.c	1613	1620	frozenset_copy_impl	frozenset_copy_impl(PySetObject *so) /*[clinic end generated code: output=b356263526af9e70 input=fbf5bef131268dd7]*/	modelled	c-wp-Objects-setobject-c-frozenset-copy-impl-L1613	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	1631	1636	set_clear_impl	set_clear_impl(PySetObject *so) /*[clinic end generated code: output=4e71d5a83904161a input=c6f831b366111950]*/	modelled	c-wp-Objects-setobject-c-set-clear-impl-L1631	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/setobject.c	1647	1671	set_union_impl	set_union_impl(PySetObject *so, PyObject * const *others, Py_ssize_t others_length) /*[clinic end generated code: output=b1bfa3d74065f27e input=55a2e81db6347a4f]*/	todo		
+Objects/setobject.c	1647	1671	set_union_impl	set_union_impl(PySetObject *so, PyObject * const *others, Py_ssize_t others_length) /*[clinic end generated code: output=b1bfa3d74065f27e input=55a2e81db6347a4f]*/	modelled	c-wp-Objects-setobject-c-set-union-impl-L1647	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	1674	1693	set_or	set_or(PyObject *self, PyObject *other)	todo		
-Objects/setobject.c	1696	1706	set_ior	set_ior(PyObject *self, PyObject *other)	todo		
+Objects/setobject.c	1696	1706	set_ior	set_ior(PyObject *self, PyObject *other)	modelled	c-wp-Objects-setobject-c-set-ior-L1696	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	1709	1791	set_intersection	set_intersection(PySetObject *so, PyObject *other)	modelled	set-inter-iter-body,set-inter-iter-refines,set-inter-refines,set-intersection-branches	
-Objects/setobject.c	1802	1826	set_intersection_multi_impl	set_intersection_multi_impl(PySetObject *so, PyObject * const *others, Py_ssize_t others_length) /*[clinic end generated code: output=db9ff9f875132b6b input=36c7b615694cadae]*/	todo		
+Objects/setobject.c	1802	1826	set_intersection_multi_impl	set_intersection_multi_impl(PySetObject *so, PyObject * const *others, Py_ssize_t others_length) /*[clinic end generated code: output=db9ff9f875132b6b input=36c7b615694cadae]*/	modelled	c-wp-Objects-setobject-c-set-intersection-multi-impl-L1802	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	1829	1839	set_intersection_update	set_intersection_update(PySetObject *so, PyObject *other)	modelled	c-wp-Objects-setobject-c-set-intersection-update-L1829	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	1850	1864	set_intersection_update_multi_impl	set_intersection_update_multi_impl(PySetObject *so, PyObject * const *others, Py_ssize_t others_length) /*[clinic end generated code: output=d768b5584675b48d input=782e422fc370e4fc]*/	modelled	c-wp-Objects-setobject-c-set-intersection-update-multi-impl-L1850	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/setobject.c	1867	1879	set_and	set_and(PyObject *self, PyObject *other)	todo		
-Objects/setobject.c	1882	1898	set_iand	set_iand(PyObject *self, PyObject *other)	todo		
+Objects/setobject.c	1867	1879	set_and	set_and(PyObject *self, PyObject *other)	modelled	c-wp-Objects-setobject-c-set-and-L1867	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/setobject.c	1882	1898	set_iand	set_iand(PyObject *self, PyObject *other)	modelled	c-wp-Objects-setobject-c-set-iand-L1882	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	1911	1968	set_isdisjoint_impl	set_isdisjoint_impl(PySetObject *so, PyObject *other) /*[clinic end generated code: output=273493f2d57c565e input=32f8dcab5e0fc7d6]*/	modelled	set-disjoint-iter-refines,set-disjoint-refines,set-isdisjoint-branches,set-iter-routes	
 Objects/setobject.c	1971	2029	set_difference_update_internal	set_difference_update_internal(PySetObject *so, PyObject *other)	todo		
-Objects/setobject.c	2040	2057	set_difference_update_impl	set_difference_update_impl(PySetObject *so, PyObject * const *others, Py_ssize_t others_length) /*[clinic end generated code: output=04a22179b322cfe6 input=93ac28ba5b233696]*/	todo		
+Objects/setobject.c	2040	2057	set_difference_update_impl	set_difference_update_impl(PySetObject *so, PyObject * const *others, Py_ssize_t others_length) /*[clinic end generated code: output=04a22179b322cfe6 input=93ac28ba5b233696]*/	modelled	c-wp-Objects-setobject-c-set-difference-update-impl-L2040	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	2060	2071	set_copy_and_difference_untracked	set_copy_and_difference_untracked(PySetObject *so, PyObject *other)	modelled	c-wp-Objects-setobject-c-set-copy-and-difference-untracked-L2060	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	2074	2147	set_difference_untracked	set_difference_untracked(PySetObject *so, PyObject *other)	todo		changed-in-3.15:
-Objects/setobject.c	2159	2190	set_difference_multi_impl	set_difference_multi_impl(PySetObject *so, PyObject * const *others, Py_ssize_t others_length) /*[clinic end generated code: output=b0d33fb05d5477a7 input=e0fbedbf79d91d4e]*/	todo		
-Objects/setobject.c	2193	2207	set_sub	set_sub(PyObject *self, PyObject *other)	todo		
-Objects/setobject.c	2210	2224	set_isub	set_isub(PyObject *self, PyObject *other)	todo		
-Objects/setobject.c	2227	2255	set_symmetric_difference_update_dict	set_symmetric_difference_update_dict(PySetObject *so, PyObject *other)	todo		changed-in-3.15:
+Objects/setobject.c	2159	2190	set_difference_multi_impl	set_difference_multi_impl(PySetObject *so, PyObject * const *others, Py_ssize_t others_length) /*[clinic end generated code: output=b0d33fb05d5477a7 input=e0fbedbf79d91d4e]*/	modelled	c-wp-Objects-setobject-c-set-difference-multi-impl-L2159	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/setobject.c	2193	2207	set_sub	set_sub(PyObject *self, PyObject *other)	modelled	c-wp-Objects-setobject-c-set-sub-L2193	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/setobject.c	2210	2224	set_isub	set_isub(PyObject *self, PyObject *other)	modelled	c-wp-Objects-setobject-c-set-isub-L2210	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/setobject.c	2227	2255	set_symmetric_difference_update_dict	set_symmetric_difference_update_dict(PySetObject *so, PyObject *other)	modelled	c-wp-Objects-setobject-c-set-symmetric-difference-update-dict-L2227	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	2258	2282	set_symmetric_difference_update_set	set_symmetric_difference_update_set(PySetObject *so, PySetObject *other)	modelled	set-sym-update-refines	
 Objects/setobject.c	2295	2334	set_symmetric_difference_update_impl	set_symmetric_difference_update_impl(PySetObject *so, PyObject *other) /*[clinic end generated code: output=79f80b4ee5da66c1 input=86a3dddac9bfb15e]*/	todo		changed-in-3.15:
-Objects/setobject.c	2348	2366	set_symmetric_difference_impl	set_symmetric_difference_impl(PySetObject *so, PyObject *other) /*[clinic end generated code: output=270ee0b5d42b0797 input=8c29b0be90d47feb]*/	todo		
-Objects/setobject.c	2369	2375	set_xor	set_xor(PyObject *self, PyObject *other)	todo		
-Objects/setobject.c	2378	2391	set_ixor	set_ixor(PyObject *self, PyObject *other)	todo		
+Objects/setobject.c	2348	2366	set_symmetric_difference_impl	set_symmetric_difference_impl(PySetObject *so, PyObject *other) /*[clinic end generated code: output=270ee0b5d42b0797 input=8c29b0be90d47feb]*/	modelled	c-wp-Objects-setobject-c-set-symmetric-difference-impl-L2348	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/setobject.c	2369	2375	set_xor	set_xor(PyObject *self, PyObject *other)	modelled	c-wp-Objects-setobject-c-set-xor-L2369	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/setobject.c	2378	2391	set_ixor	set_ixor(PyObject *self, PyObject *other)	modelled	c-wp-Objects-setobject-c-set-ixor-L2378	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	2404	2436	set_issubset_impl	set_issubset_impl(PySetObject *so, PyObject *other) /*[clinic end generated code: output=b2b59d5f314555ce input=f2a4fd0f2537758b]*/	todo		
 Objects/setobject.c	2449	2477	set_issuperset_impl	set_issuperset_impl(PySetObject *so, PyObject *other) /*[clinic end generated code: output=ecf00ce552c09461 input=5f2e1f262e6e4ccc]*/	todo		
 Objects/setobject.c	2480	2521	set_richcompare	set_richcompare(PyObject *self, PyObject *w, int op)	todo		
@@ -91,21 +91,21 @@ Objects/setobject.c	2567	2571	set_contains	set_contains(PyObject *self, PyObject
 Objects/setobject.c	2584	2593	set___contains___impl	set___contains___impl(PySetObject *so, PyObject *key) /*[clinic end generated code: output=b44863d034b3c70e input=cf4c72db704e4cf0]*/	modelled	set-contains-body,set-contains-retry	
 Objects/setobject.c	2606	2626	frozenset___contains___impl	frozenset___contains___impl(PySetObject *so, PyObject *key) /*[clinic end generated code: output=2301ed91bc3a6dd5 input=2f04922a98d8bab7]*/	modelled	set-contains-body,set-contains-retry	
 Objects/setobject.c	2641	2665	set_remove_impl	set_remove_impl(PySetObject *so, PyObject *key) /*[clinic end generated code: output=0b9134a2a2200363 input=893e1cb1df98227a]*/	todo		
-Objects/setobject.c	2681	2700	set_discard_impl	set_discard_impl(PySetObject *so, PyObject *key) /*[clinic end generated code: output=eec3b687bf32759e input=861cb7fb69b4def0]*/	todo		
+Objects/setobject.c	2681	2700	set_discard_impl	set_discard_impl(PySetObject *so, PyObject *key) /*[clinic end generated code: output=eec3b687bf32759e input=861cb7fb69b4def0]*/	modelled	c-wp-Objects-setobject-c-set-discard-impl-L2681	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	2711	2731	set___reduce___impl	set___reduce___impl(PySetObject *so) /*[clinic end generated code: output=9af7d0e029df87ee input=59405a4249e82f71]*/	todo		
 Objects/setobject.c	2742	2750	set___sizeof___impl	set___sizeof___impl(PySetObject *so) /*[clinic end generated code: output=4bfa3df7bd38ed88 input=09e1a09f168eaa23]*/	modelled	c-wp-Objects-setobject-c-set-sizeof-impl-L2742	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	2753	2779	set_init	set_init(PyObject *so, PyObject *args, PyObject *kwds)	todo		
-Objects/setobject.c	2782	2801	set_vectorcall	set_vectorcall(PyObject *type, PyObject * const*args, size_t nargsf, PyObject *kwnames)	todo		
+Objects/setobject.c	2782	2801	set_vectorcall	set_vectorcall(PyObject *type, PyObject * const*args, size_t nargsf, PyObject *kwnames)	modelled	c-wp-Objects-setobject-c-set-vectorcall-L2782	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	3023	3026	PySet_New	PySet_New(PyObject *iterable)	modelled	c-wp-Objects-setobject-c-PySet-New-L3023	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	3029	3036	PyFrozenSet_New	PyFrozenSet_New(PyObject *iterable)	modelled	c-wp-Objects-setobject-c-PyFrozenSet-New-L3029	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/setobject.c	3039	3046	PySet_Size	PySet_Size(PyObject *anyset)	todo		
+Objects/setobject.c	3039	3046	PySet_Size	PySet_Size(PyObject *anyset)	modelled	c-wp-Objects-setobject-c-PySet-Size-L3039	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	3049	3057	PySet_Clear	PySet_Clear(PyObject *set)	modelled	c-wp-Objects-setobject-c-PySet-Clear-L3049	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	3060	3063	_PySet_ClearInternal	_PySet_ClearInternal(PySetObject *so)	modelled	c-wp-Objects-setobject-c-PySet-ClearInternal-L3060	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/setobject.c	3066	3080	PySet_Contains	PySet_Contains(PyObject *anyset, PyObject *key)	todo		changed-in-3.15:
+Objects/setobject.c	3066	3080	PySet_Contains	PySet_Contains(PyObject *anyset, PyObject *key)	modelled	c-wp-Objects-setobject-c-PySet-Contains-L3066	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	3083	3095	PySet_Discard	PySet_Discard(PyObject *set, PyObject *key)	modelled	c-wp-Objects-setobject-c-PySet-Discard-L3083	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/setobject.c	3098	3123	PySet_Add	PySet_Add(PyObject *anyset, PyObject *key)	todo		changed-in-3.15:
-Objects/setobject.c	3126	3139	_PySet_NextEntry	_PySet_NextEntry(PyObject *set, Py_ssize_t *pos, PyObject **key, Py_hash_t *hash)	todo		
-Objects/setobject.c	3142	3156	_PySet_NextEntryRef	_PySet_NextEntryRef(PyObject *set, Py_ssize_t *pos, PyObject **key, Py_hash_t *hash)	todo		
+Objects/setobject.c	3098	3123	PySet_Add	PySet_Add(PyObject *anyset, PyObject *key)	modelled	c-wp-Objects-setobject-c-PySet-Add-L3098	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/setobject.c	3126	3139	_PySet_NextEntry	_PySet_NextEntry(PyObject *set, Py_ssize_t *pos, PyObject **key, Py_hash_t *hash)	modelled	c-wp-Objects-setobject-c-PySet-NextEntry-L3126	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/setobject.c	3142	3156	_PySet_NextEntryRef	_PySet_NextEntryRef(PyObject *set, Py_ssize_t *pos, PyObject **key, Py_hash_t *hash)	modelled	c-wp-Objects-setobject-c-PySet-NextEntryRef-L3142	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	3159	3166	PySet_Pop	PySet_Pop(PyObject *set)	modelled	c-wp-Objects-setobject-c-PySet-Pop-L3159	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	3169	3176	_PySet_Update	_PySet_Update(PyObject *set, PyObject *iterable)	modelled	c-wp-Objects-setobject-c-PySet-Update-L3169	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/setobject.c	3184	3187	dummy_repr	dummy_repr(PyObject *op)	excluded		no-behaviour: repr of the private dummy key, which Python code cannot reach
