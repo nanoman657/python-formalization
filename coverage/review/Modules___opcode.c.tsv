@@ -11,3 +11,4 @@ Modules/_opcode.c	214	_opcode_get_specialization_stats_impl	FAITHFUL	yes	yes	yes
 Modules/_opcode.c	383	_opcode_get_executor_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-opcode-c-opcode-get-executor-impl-L383) at Modules/_opcode.c:383-399 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Modules/_opcode.c	422	_opcode_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (_opcode_exec)
 Modules/_opcode.c	447	PyInit__opcode	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__opcode)
+Modules/_opcode.c	37	_opcode_stack_effect_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-opcode-c-opcode-stack-effect-impl-L37) at Modules/_opcode.c:37-71 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

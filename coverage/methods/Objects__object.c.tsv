@@ -40,18 +40,18 @@ Objects/object.c	555	563	_PyObject_New	_PyObject_New(PyTypeObject *tp)	excluded	
 Objects/object.c	566	576	_PyObject_NewVar	_PyObject_NewVar(PyTypeObject *tp, Py_ssize_t nitems)	excluded		no-behaviour: object allocator or free list
 Objects/object.c	579	593	PyObject_CallFinalizer	PyObject_CallFinalizer(PyObject *self)	modelled	c-wp-Objects-object-c-PyObject-CallFinalizer-L579	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	596	631	PyObject_CallFinalizerFromDealloc	PyObject_CallFinalizerFromDealloc(PyObject *self)	modelled	c-wp-Objects-object-c-PyObject-CallFinalizerFromDealloc-L596	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/object.c	634	695	PyObject_Print	PyObject_Print(PyObject *op, FILE *fp, int flags)	todo		
+Objects/object.c	634	695	PyObject_Print	PyObject_Print(PyObject *op, FILE *fp, int flags)	modelled	c-wp-Objects-object-c-PyObject-Print-L634	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	699	701	_Py_BreakPoint	_Py_BreakPoint(void)	excluded		test-support: debug-build diagnostic, not reachable from Python
 Objects/object.c	711	717	_PyObject_IsFreed	_PyObject_IsFreed(PyObject *op)	excluded		test-support: debug-build diagnostic, not reachable from Python
 Objects/object.c	722	757	PyObject_Dump	PyObject_Dump(PyObject* op)	modelled	c-wp-Objects-object-c-PyObject-Dump-L722	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	760	798	PyObject_Repr	PyObject_Repr(PyObject *v)	modelled	typeobj-repr-str-result	
 Objects/object.c	801	841	PyObject_Str	PyObject_Str(PyObject *v)	modelled	typeobj-str-result	
 Objects/object.c	844	868	PyObject_ASCII	PyObject_ASCII(PyObject *v)	modelled	c-wp-Objects-object-c-PyObject-ASCII-L844	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/object.c	871	900	PyObject_Bytes	PyObject_Bytes(PyObject *v)	todo		changed-in-3.15:
+Objects/object.c	871	900	PyObject_Bytes	PyObject_Bytes(PyObject *v)	modelled	c-wp-Objects-object-c-PyObject-Bytes-L871	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	903	915	clear_freelist	clear_freelist(struct _Py_freelist *freelist, int is_finalization, freefunc dofree)	excluded		no-behaviour: object allocator or free list
 Objects/object.c	918	924	free_object	free_object(void *obj)	excluded		no-behaviour: object allocator or free list
 Objects/object.c	927	959	_PyObject_ClearFreeLists	_PyObject_ClearFreeLists(struct _Py_freelists *freelists, int is_finalization)	excluded		no-behaviour: object allocator or free list
-Objects/object.c	962	1009	_PyObject_FunctionStr	def _PyObject_FunctionStr(x): try: qualname = x.__qualname__ except AttributeError: return str(x) try: mod = x.__module__ if mod is not None and mod != 'builtins': return f\"{x.__module__}.{qualname}()\" except AttributeError: pass return qualname */ PyObject * _PyObject_FunctionStr(PyObject *x)	todo		
+Objects/object.c	962	1009	_PyObject_FunctionStr	def _PyObject_FunctionStr(x): try: qualname = x.__qualname__ except AttributeError: return str(x) try: mod = x.__module__ if mod is not None and mod != 'builtins': return f\"{x.__module__}.{qualname}()\" except AttributeError: pass return qualname */ PyObject * _PyObject_FunctionStr(PyObject *x)	modelled	c-wp-Objects-object-c-PyObject-FunctionStr-L962	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	1049	1094	do_richcompare	do_richcompare(PyThreadState *tstate, PyObject *v, PyObject *w, int op)	modelled	typeobj-richcompare-defaults,typeobj-richcompare-left-first,typeobj-richcompare-subclass-first	
 Objects/object.c	1100	1117	PyObject_RichCompare	PyObject_RichCompare(PyObject *v, PyObject *w, int op)	modelled	typeobj-richcompare-subclass-first	
 Objects/object.c	1122	1148	PyObject_RichCompareBool	PyObject_RichCompareBool(PyObject *v, PyObject *w, int op)	modelled	typeobj-richcomparebool-identity	
@@ -64,14 +64,14 @@ Objects/object.c	1219	1243	PyObject_SetAttrString	PyObject_SetAttrString(PyObjec
 Objects/object.c	1246	1249	PyObject_DelAttrString	PyObject_DelAttrString(PyObject *v, const char *name)	modelled	c-wp-Objects-object-c-PyObject-DelAttrString-L1246	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	1252	1266	_PyObject_IsAbstract	_PyObject_IsAbstract(PyObject *obj)	modelled	c-wp-Objects-object-c-PyObject-IsAbstract-L1252	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	1269	1280	_PyObject_GetAttrId	_PyObject_GetAttrId(PyObject *v, _Py_Identifier *name)	modelled	c-wp-Objects-object-c-PyObject-GetAttrId-L1269	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/object.c	1283	1308	_PyObject_SetAttributeErrorContext	_PyObject_SetAttributeErrorContext(PyObject* v, PyObject* name)	todo		changed-in-3.15:
+Objects/object.c	1283	1308	_PyObject_SetAttributeErrorContext	_PyObject_SetAttributeErrorContext(PyObject* v, PyObject* name)	modelled	c-wp-Objects-object-c-PyObject-SetAttributeErrorContext-L1283	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	1311	1342	PyObject_GetAttr	PyObject_GetAttr(PyObject *v, PyObject *name)	modelled	typeobj-optional-attr-agrees	
-Objects/object.c	1348	1390	_PyObject_GetAttrStackRef	_PyObject_GetAttrStackRef(PyObject *v, PyObject *name)	todo		changed-in-3.15: new function
+Objects/object.c	1348	1390	_PyObject_GetAttrStackRef	_PyObject_GetAttrStackRef(PyObject *v, PyObject *name)	modelled	c-wp-Objects-object-c-PyObject-GetAttrStackRef-L1348	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	1393	1458	PyObject_GetOptionalAttr	PyObject_GetOptionalAttr(PyObject *v, PyObject *name, PyObject **result)	modelled	typeobj-optional-attr-agrees	
 Objects/object.c	1461	1483	PyObject_GetOptionalAttrString	PyObject_GetOptionalAttrString(PyObject *obj, const char *name, PyObject **result)	modelled	c-wp-Objects-object-c-PyObject-GetOptionalAttrString-L1461	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	1486	1492	PyObject_HasAttrWithError	PyObject_HasAttrWithError(PyObject *obj, PyObject *name)	modelled	c-wp-Objects-object-c-PyObject-HasAttrWithError-L1486	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	1495	1506	PyObject_HasAttr	PyObject_HasAttr(PyObject *obj, PyObject *name)	modelled	c-wp-Objects-object-c-PyObject-HasAttr-L1495	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/object.c	1509	1565	PyObject_SetAttr	PyObject_SetAttr(PyObject *v, PyObject *name, PyObject *value)	todo		changed-in-3.15:
+Objects/object.c	1509	1565	PyObject_SetAttr	PyObject_SetAttr(PyObject *v, PyObject *name, PyObject *value)	modelled	c-wp-Objects-object-c-PyObject-SetAttr-L1509	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	1568	1571	PyObject_DelAttr	PyObject_DelAttr(PyObject *v, PyObject *name)	modelled	c-wp-Objects-object-c-PyObject-DelAttr-L1568	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	1574	1599	_PyObject_ComputedDictPointer	_PyObject_ComputedDictPointer(PyObject *obj)	modelled	c-wp-Objects-object-c-PyObject-ComputedDictPointer-L1574	not credited: typeobj-inst-dict-get-exact names the dict slot this lands on but does not mirror the managed-dict and negative-offset address arithmetic at :1574-1599; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	1609	1623	_PyObject_GetDictPtr	_PyObject_GetDictPtr(PyObject *obj)	modelled	typeobj-getattr-instance-dict,typeobj-inst-dict-get-exact	
@@ -81,13 +81,13 @@ Objects/object.c	1657	1746	_PyObject_GetMethod	_PyObject_GetMethod(PyObject *obj
 Objects/object.c	1757	1882	_PyObject_GetMethodStackRef	_PyObject_GetMethodStackRef(PyThreadState *ts, _PyStackRef *self, PyObject *name, _PyStackRef *method)	modelled	typeobj-get-method	
 Objects/object.c	1888	2008	_PyObject_GenericGetAttrWithDict	_PyObject_GenericGetAttrWithDict(PyObject *obj, PyObject *name, PyObject *dict, int suppress)	modelled	typeobj-getattr-class-attr,typeobj-getattr-data-descr,typeobj-getattr-instance-dict,typeobj-getattr-nondata-descr,typeobj-getattr-suppress,typeobj-inst-dict-get-exact	
 Objects/object.c	2011	2014	PyObject_GenericGetAttr	PyObject_GenericGetAttr(PyObject *obj, PyObject *name)	modelled	c-wp-Objects-object-c-PyObject-GenericGetAttr-L2011	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/object.c	2017	2116	_PyObject_GenericSetAttrWithDict	_PyObject_GenericSetAttrWithDict(PyObject *obj, PyObject *name, PyObject *value, PyObject *dict)	todo		
+Objects/object.c	2017	2116	_PyObject_GenericSetAttrWithDict	_PyObject_GenericSetAttrWithDict(PyObject *obj, PyObject *name, PyObject *value, PyObject *dict)	modelled	c-wp-Objects-object-c-PyObject-GenericSetAttrWithDict-L2017	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	2119	2122	PyObject_GenericSetAttr	PyObject_GenericSetAttr(PyObject *obj, PyObject *name, PyObject *value)	modelled	c-wp-Objects-object-c-PyObject-GenericSetAttr-L2119	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	2125	2132	PyObject_GenericSetDict	PyObject_GenericSetDict(PyObject *obj, PyObject *value, void *context)	modelled	c-wp-Objects-object-c-PyObject-GenericSetDict-L2125	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	2139	2161	PyObject_IsTrue	PyObject_IsTrue(PyObject *v)	modelled	typeobj-istrue-default,typeobj-istrue-len	
 Objects/object.c	2167	2174	PyObject_Not	PyObject_Not(PyObject *v)	modelled	c-wp-Objects-object-c-PyObject-Not-L2167	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	2179	2184	PyCallable_Check	PyCallable_Check(PyObject *x)	modelled	c-wp-Objects-object-c-PyCallable-Check-L2179	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/object.c	2189	2231	_dir_locals	_dir_locals(void)	todo		
+Objects/object.c	2189	2231	_dir_locals	_dir_locals(void)	modelled	c-wp-Objects-object-c-dir-locals-L2189	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	2235	2261	_dir_object	_dir_object(PyObject *obj)	modelled	c-wp-Objects-object-c-dir-object-L2235	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	2268	2271	PyObject_Dir	PyObject_Dir(PyObject *obj)	modelled	c-wp-Objects-object-c-PyObject-Dir-L2268	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	2281	2284	none_repr	none_repr(PyObject *op)	modelled	c-wp-Objects-object-c-none-repr-L2281	c-wp (CPython 3.15.2 source-AST mirror)
@@ -124,7 +124,7 @@ Objects/object.c	2986	2990	_Py_PrintReferenceAddresses	_Py_PrintReferenceAddress
 Objects/object.c	3008	3042	_Py_GetObject	_Py_GetObject(_Py_hashtable_t *ht, const void *key, const void *value, void *user_data)	excluded		test-support: debug-build diagnostic, not reachable from Python
 Objects/object.c	3047	3074	_Py_GetObjects	_Py_GetObjects(PyObject *self, PyObject *args)	excluded		test-support: debug-build diagnostic, not reachable from Python
 Objects/object.c	3087	3093	_PyObject_DebugTypeStats	_PyObject_DebugTypeStats(FILE *out)	excluded		test-support: debug-build diagnostic, not reachable from Python
-Objects/object.c	3108	3139	Py_ReprEnter	Py_ReprEnter(PyObject *obj)	todo		changed-in-3.15:
+Objects/object.c	3108	3139	Py_ReprEnter	Py_ReprEnter(PyObject *obj)	modelled	c-wp-Objects-object-c-Py-ReprEnter-L3108	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	3142	3170	Py_ReprLeave	Py_ReprLeave(PyObject *obj)	modelled	c-wp-Objects-object-c-Py-ReprLeave-L3142	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/object.c	3179	3198	_PyTrash_thread_deposit_object	_PyTrash_thread_deposit_object(PyThreadState *tstate, PyObject *op)	excluded		no-behaviour: object allocator or free list
 Objects/object.c	3203	3234	_PyTrash_thread_destroy_chain	_PyTrash_thread_destroy_chain(PyThreadState *tstate)	excluded		no-behaviour: object allocator or free list

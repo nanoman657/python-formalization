@@ -54,7 +54,7 @@ Objects/exceptions.c	1151	1230	exceptiongroup_subset	exceptiongroup_subset( PyBa
 Objects/exceptions.c	1245	1276	get_matcher_type	get_matcher_type(PyObject *value, _exceptiongroup_split_matcher_type *type)	modelled	typeobj-exc-matcher-refuses,typeobj-exc-matcher-type	
 Objects/exceptions.c	1279	1314	exceptiongroup_split_check_match	exceptiongroup_split_check_match(PyObject *exc, _exceptiongroup_split_matcher_type matcher_type, PyObject *matcher_value)	modelled	typeobj-exc-check-match-branches,typeobj-exc-check-match-class,typeobj-exc-instance-ids,typeobj-exc-match-by-type,typeobj-exc-split-partition	
 Objects/exceptions.c	1322	1430	exceptiongroup_split_recursive	exceptiongroup_split_recursive(PyObject *exc, _exceptiongroup_split_matcher_type matcher_type, PyObject *matcher_value, bool construct_rest, _exceptiongroup_split_result *result)	modelled	typeobj-exc-split-partition,typeobj-exc-split-structure,typeobj-exc-subgroup-is-split-match,typeobj-exc-split-identity,typeobj-exc-split-leaf	
-Objects/exceptions.c	1440	1463	BaseExceptionGroup_split_impl	BaseExceptionGroup_split_impl(PyBaseExceptionGroupObject *self, PyObject *matcher_value) /*[clinic end generated code: output=d74db579da4df6e2 input=0c5cfbfed57e0052]*/	todo		changed-in-3.15: was typeobj-exc-split-partition,typeobj-exc-split-structure,typeobj-exc-split-identity
+Objects/exceptions.c	1440	1463	BaseExceptionGroup_split_impl	BaseExceptionGroup_split_impl(PyBaseExceptionGroupObject *self, PyObject *matcher_value) /*[clinic end generated code: output=d74db579da4df6e2 input=0c5cfbfed57e0052]*/	modelled	c-wp-Objects-exceptions-c-BaseExceptionGroup-split-impl-L1440	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/exceptions.c	1473	1496	BaseExceptionGroup_subgroup_impl	BaseExceptionGroup_subgroup_impl(PyBaseExceptionGroupObject *self, PyObject *matcher_value) /*[clinic end generated code: output=07dbec8f77d4dd8e input=988ffdd755a151ce]*/	modelled	typeobj-exc-split-identity	
 Objects/exceptions.c	1499	1534	collect_exception_group_leaf_ids	collect_exception_group_leaf_ids(PyObject *exc, PyObject *leaf_ids)	modelled	typeobj-exc-leaf-ids	
 Objects/exceptions.c	1543	1578	exception_group_projection	exception_group_projection(PyObject *eg, PyObject *keep)	todo		open: ProjectionLeafGroup covers a group of leaves only; nested groups need SplitHyp for the instance-ids matcher, whose answer depends on egCheck in the current world, so SplitComputesSpec does not apply as stated
@@ -70,16 +70,16 @@ Objects/exceptions.c	1859	1867	ImportError_traverse	ImportError_traverse(PyObjec
 Objects/exceptions.c	1870	1877	ImportError_str	ImportError_str(PyObject *op)	modelled	typeobj-exc-importerror-msg	
 Objects/exceptions.c	1880	1908	ImportError_getstate	ImportError_getstate(PyObject *op)	modelled	typeobj-exc-importerror-getstate-reduce,typeobj-exc-reduce-keeps-name	
 Objects/exceptions.c	1912	1925	ImportError_reduce	ImportError_reduce(PyObject *self, PyObject *Py_UNUSED(ignored))	modelled	typeobj-exc-importerror-getstate-reduce	
-Objects/exceptions.c	1928	1981	ImportError_repr	ImportError_repr(PyObject *self)	todo		changed-in-3.15: new function
+Objects/exceptions.c	1928	1981	ImportError_repr	ImportError_repr(PyObject *self)	modelled	c-wp-Objects-exceptions-c-ImportError-repr-L1928	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/exceptions.c	2039	2043	PyOSErrorObject_CAST	PyOSErrorObject_CAST(PyObject *self)	excluded		no-behaviour: pointer cast with a debug assert
 Objects/exceptions.c	2184	2201	oserror_use_init	oserror_use_init(PyTypeObject *type)	modelled	typeobj-exc-oserror-use-init-slots,typeobj-exc-oserror-parsed-once	
-Objects/exceptions.c	2204	2269	OSError_new	OSError_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		
+Objects/exceptions.c	2204	2269	OSError_new	OSError_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	modelled	c-wp-Objects-exceptions-c-OSError-new-L2204	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/exceptions.c	2272	2308	OSError_init	OSError_init(PyObject *op, PyObject *args, PyObject *kwds)	modelled	typeobj-exc-oserror-init-effects,typeobj-exc-oserror-init-two-or-none,typeobj-exc-oserror-init-use-init	
 Objects/exceptions.c	2311	2322	OSError_clear	OSError_clear(PyObject *op)	excluded		no-behaviour: GC tp_clear; drops references, no Python-visible effect while the object is reachable
 Objects/exceptions.c	2325	2330	OSError_dealloc	OSError_dealloc(PyObject *self)	excluded		no-behaviour: deallocation; the object model has no reference counts
 Objects/exceptions.c	2333	2344	OSError_traverse	OSError_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC tp_traverse
 Objects/exceptions.c	2347	2390	OSError_str	OSError_str(PyObject *op)	modelled	typeobj-exc-oserror-str,typeobj-exc-oserror-str-branches,typeobj-exc-oserror-str-no-crash	
-Objects/exceptions.c	2393	2431	OSError_reduce	OSError_reduce(PyObject *op, PyObject *Py_UNUSED(ignored))	todo		changed-in-3.15:
+Objects/exceptions.c	2393	2431	OSError_reduce	OSError_reduce(PyObject *op, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Objects-exceptions-c-OSError-reduce-L2393	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/exceptions.c	2434	2442	OSError_written_get	OSError_written_get(PyObject *op, void *context)	modelled	typeobj-exc-oserror-written	
 Objects/exceptions.c	2445	2462	OSError_written_set	OSError_written_set(PyObject *op, PyObject *arg, void *context)	modelled	typeobj-exc-oserror-written-set,typeobj-exc-oserror-written	
 Objects/exceptions.c	2574	2578	PyNameErrorObject_CAST	PyNameErrorObject_CAST(PyObject *self)	excluded		no-behaviour: pointer cast with a debug assert
@@ -117,7 +117,7 @@ Objects/exceptions.c	3284	3294	unicode_error_adjust_end	unicode_error_adjust_end
 Objects/exceptions.c	3304	3313	assert_adjusted_unicode_error_end	assert_adjusted_unicode_error_end(Py_ssize_t end, Py_ssize_t objlen)	modelled	typeobj-exc-unicode-adjust	
 Objects/exceptions.c	3330	3337	unicode_error_adjust_len	unicode_error_adjust_len(Py_ssize_t start, Py_ssize_t end, Py_ssize_t objlen)	modelled	typeobj-exc-unicode-adjust-keeps,typeobj-exc-unicode-adjust	
 Objects/exceptions.c	3343	3348	assert_adjusted_unicode_error_len	assert_adjusted_unicode_error_len(Py_ssize_t ranlen, Py_ssize_t objlen)	modelled	typeobj-exc-unicode-adjust	
-Objects/exceptions.c	3383	3431	_PyUnicodeError_GetParams	_PyUnicodeError_GetParams(PyObject *self, PyObject **obj, Py_ssize_t *objlen, Py_ssize_t *start, Py_ssize_t *end, Py_ssize_t *slen, int as_bytes)	todo		
+Objects/exceptions.c	3383	3431	_PyUnicodeError_GetParams	_PyUnicodeError_GetParams(PyObject *self, PyObject **obj, Py_ssize_t *objlen, Py_ssize_t *start, Py_ssize_t *end, Py_ssize_t *slen, int as_bytes)	modelled	c-wp-Objects-exceptions-c-PyUnicodeError-GetParams-L3383	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/exceptions.c	3438	3442	PyUnicodeEncodeError_GetEncoding	PyUnicodeEncodeError_GetEncoding(PyObject *self)	modelled	typeobj-exc-unicode-getters	
 Objects/exceptions.c	3446	3450	PyUnicodeDecodeError_GetEncoding	PyUnicodeDecodeError_GetEncoding(PyObject *self)	modelled	typeobj-exc-unicode-getters	
 Objects/exceptions.c	3456	3460	PyUnicodeEncodeError_GetObject	PyUnicodeEncodeError_GetObject(PyObject *self)	modelled	typeobj-exc-unicode-getters	

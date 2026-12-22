@@ -1,2 +1,4 @@
 file	line	name	verdict	mirror	property	settled	reason
 Modules/symtablemodule.c	141	PyInit__symtable	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__symtable)
+Modules/symtablemodule.c	26	_symtable_symtable_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-symtablemodule-c-symtable-symtable-impl-L26) at Modules/symtablemodule.c:26-74 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/symtablemodule.c	82	symtable_init_constants	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-symtablemodule-c-symtable-init-constants-L82) at Modules/symtablemodule.c:82-122 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

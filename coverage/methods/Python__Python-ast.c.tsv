@@ -1,18 +1,18 @@
 file	line	endline	name	signature	status	entry	note
 Python/Python-ast.c	21	30	get_ast_state	get_ast_state(void)	modelled	c-wp-Python-Python-ast-c-get-ast-state-L21	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	32	287	_PyAST_Fini	void _PyAST_Fini(PyInterpreterState *interp)	todo		changed-in-3.15:
-Python/Python-ast.c	289	381	init_identifiers	static int init_identifiers(struct ast_state *state)	todo		changed-in-3.15:
+Python/Python-ast.c	289	381	init_identifiers	static int init_identifiers(struct ast_state *state)	modelled	c-wp-Python-Python-ast-c-init-identifiers-L289	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	822	5161	add_ast_annotations	add_ast_annotations(struct ast_state *state)	todo		changed-in-3.15:
 Python/Python-ast.c	5171	5182	ast_dealloc	ast_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (ast_dealloc)
 Python/Python-ast.c	5185	5191	ast_traverse	ast_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (ast_traverse)
 Python/Python-ast.c	5194	5199	ast_clear	ast_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (ast_clear)
-Python/Python-ast.c	5213	5263	format_missing	format_missing(PyObject *missing, PyObject *fields)	todo		changed-in-3.15: new function
-Python/Python-ast.c	5266	5475	ast_type_init	ast_type_init(PyObject *self, PyObject *args, PyObject *kw)	todo		changed-in-3.15:
-Python/Python-ast.c	5479	5552	ast_type_reduce	ast_type_reduce(PyObject *self, PyObject *unused)	todo		
+Python/Python-ast.c	5213	5263	format_missing	format_missing(PyObject *missing, PyObject *fields)	modelled	c-wp-Python-Python-ast-c-format-missing-L5213	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	5266	5475	ast_type_init	ast_type_init(PyObject *self, PyObject *args, PyObject *kw)	modelled	c-wp-Python-Python-ast-c-ast-type-init-L5266	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	5479	5552	ast_type_reduce	ast_type_reduce(PyObject *self, PyObject *unused)	modelled	c-wp-Python-Python-ast-c-ast-type-reduce-L5479	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	5573	5610	ast_type_replace_update_payload	ast_type_replace_update_payload(PyObject *payload, PyObject *keys, PyObject *dict)	modelled	c-wp-Python-Python-ast-c-ast-type-replace-update-payload-L5573	c-wp (CPython 3.15.2 source-AST mirror)
-Python/Python-ast.c	5614	5672	ast_type_replace	ast_type_replace(PyObject *self, PyObject *args, PyObject *kwargs)	todo		changed-in-3.15:
-Python/Python-ast.c	5702	5786	ast_repr_list	ast_repr_list(PyObject *list, int depth)	todo		
-Python/Python-ast.c	5789	5909	ast_repr_max_depth	ast_repr_max_depth(AST_object *self, int depth)	todo		changed-in-3.15:
+Python/Python-ast.c	5614	5672	ast_type_replace	ast_type_replace(PyObject *self, PyObject *args, PyObject *kwargs)	modelled	c-wp-Python-Python-ast-c-ast-type-replace-L5614	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	5702	5786	ast_repr_list	ast_repr_list(PyObject *list, int depth)	modelled	c-wp-Python-Python-ast-c-ast-repr-list-L5702	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	5789	5909	ast_repr_max_depth	ast_repr_max_depth(AST_object *self, int depth)	modelled	c-wp-Python-Python-ast-c-ast-repr-max-depth-L5789	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	5912	5915	ast_repr	ast_repr(PyObject *self)	modelled	c-wp-Python-Python-ast-c-ast-repr-L5912	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	5943	5967	make_type	make_type(struct ast_state *state, const char *type, PyObject* base, const char* const* fields, int num_fields, const char *doc)	modelled	c-wp-Python-Python-ast-c-make-type-L5943	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	5970	5987	add_attributes	add_attributes(struct ast_state *state, PyObject *type, const char * const *attrs, int num_fields)	modelled	c-wp-Python-Python-ast-c-add-attributes-L5970	c-wp (CPython 3.15.2 source-AST mirror)
@@ -107,48 +107,48 @@ Python/Python-ast.c	8766	8781	_PyAST_TypeIgnore	_PyAST_TypeIgnore(int lineno, st
 Python/Python-ast.c	8784	8806	_PyAST_TypeVar	_PyAST_TypeVar(identifier name, expr_ty bound, expr_ty default_value, int lineno, int col_offset, int end_lineno, int end_col_offset, PyArena *arena)	modelled	c-wp-Python-Python-ast-c-PyAST-TypeVar-L8784	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	8809	8829	_PyAST_ParamSpec	_PyAST_ParamSpec(identifier name, expr_ty default_value, int lineno, int col_offset, int end_lineno, int end_col_offset, PyArena *arena)	modelled	c-wp-Python-Python-ast-c-PyAST-ParamSpec-L8809	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	8832	8853	_PyAST_TypeVarTuple	_PyAST_TypeVarTuple(identifier name, expr_ty default_value, int lineno, int col_offset, int end_lineno, int end_col_offset, PyArena *arena)	modelled	c-wp-Python-Python-ast-c-PyAST-TypeVarTuple-L8832	c-wp (CPython 3.15.2 source-AST mirror)
-Python/Python-ast.c	8857	8930	ast2obj_mod	ast2obj_mod(struct ast_state *state, void* _o)	todo		
+Python/Python-ast.c	8857	8930	ast2obj_mod	ast2obj_mod(struct ast_state *state, void* _o)	modelled	c-wp-Python-Python-ast-c-ast2obj-mod-L8857	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	8933	9544	ast2obj_stmt	ast2obj_stmt(struct ast_state *state, void* _o)	todo		changed-in-3.15:
 Python/Python-ast.c	9547	10062	ast2obj_expr	ast2obj_expr(struct ast_state *state, void* _o)	todo		
 Python/Python-ast.c	10064	10075	ast2obj_expr_context	PyObject* ast2obj_expr_context(struct ast_state *state, expr_context_ty o)	modelled	c-wp-Python-Python-ast-c-ast2obj-expr-context-L10064	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	10076	10085	ast2obj_boolop	PyObject* ast2obj_boolop(struct ast_state *state, boolop_ty o)	modelled	c-wp-Python-Python-ast-c-ast2obj-boolop-L10076	c-wp (CPython 3.15.2 source-AST mirror)
-Python/Python-ast.c	10086	10117	ast2obj_operator	PyObject* ast2obj_operator(struct ast_state *state, operator_ty o)	todo		
+Python/Python-ast.c	10086	10117	ast2obj_operator	PyObject* ast2obj_operator(struct ast_state *state, operator_ty o)	modelled	c-wp-Python-Python-ast-c-ast2obj-operator-L10086	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	10118	10131	ast2obj_unaryop	PyObject* ast2obj_unaryop(struct ast_state *state, unaryop_ty o)	modelled	c-wp-Python-Python-ast-c-ast2obj-unaryop-L10118	c-wp (CPython 3.15.2 source-AST mirror)
-Python/Python-ast.c	10132	10157	ast2obj_cmpop	PyObject* ast2obj_cmpop(struct ast_state *state, cmpop_ty o)	todo		
-Python/Python-ast.c	10159	10200	ast2obj_comprehension	ast2obj_comprehension(struct ast_state *state, void* _o)	todo		
-Python/Python-ast.c	10203	10264	ast2obj_excepthandler	ast2obj_excepthandler(struct ast_state *state, void* _o)	todo		
-Python/Python-ast.c	10267	10323	ast2obj_arguments	ast2obj_arguments(struct ast_state *state, void* _o)	todo		
-Python/Python-ast.c	10326	10382	ast2obj_arg	ast2obj_arg(struct ast_state *state, void* _o)	todo		
-Python/Python-ast.c	10385	10436	ast2obj_keyword	ast2obj_keyword(struct ast_state *state, void* _o)	todo		
-Python/Python-ast.c	10439	10490	ast2obj_alias	ast2obj_alias(struct ast_state *state, void* _o)	todo		
-Python/Python-ast.c	10493	10524	ast2obj_withitem	ast2obj_withitem(struct ast_state *state, void* _o)	todo		
-Python/Python-ast.c	10527	10563	ast2obj_match_case	ast2obj_match_case(struct ast_state *state, void* _o)	todo		
-Python/Python-ast.c	10566	10723	ast2obj_pattern	ast2obj_pattern(struct ast_state *state, void* _o)	todo		
-Python/Python-ast.c	10726	10761	ast2obj_type_ignore	ast2obj_type_ignore(struct ast_state *state, void* _o)	todo		
-Python/Python-ast.c	10764	10854	ast2obj_type_param	ast2obj_type_param(struct ast_state *state, void* _o)	todo		
+Python/Python-ast.c	10132	10157	ast2obj_cmpop	PyObject* ast2obj_cmpop(struct ast_state *state, cmpop_ty o)	modelled	c-wp-Python-Python-ast-c-ast2obj-cmpop-L10132	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	10159	10200	ast2obj_comprehension	ast2obj_comprehension(struct ast_state *state, void* _o)	modelled	c-wp-Python-Python-ast-c-ast2obj-comprehension-L10159	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	10203	10264	ast2obj_excepthandler	ast2obj_excepthandler(struct ast_state *state, void* _o)	modelled	c-wp-Python-Python-ast-c-ast2obj-excepthandler-L10203	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	10267	10323	ast2obj_arguments	ast2obj_arguments(struct ast_state *state, void* _o)	modelled	c-wp-Python-Python-ast-c-ast2obj-arguments-L10267	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	10326	10382	ast2obj_arg	ast2obj_arg(struct ast_state *state, void* _o)	modelled	c-wp-Python-Python-ast-c-ast2obj-arg-L10326	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	10385	10436	ast2obj_keyword	ast2obj_keyword(struct ast_state *state, void* _o)	modelled	c-wp-Python-Python-ast-c-ast2obj-keyword-L10385	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	10439	10490	ast2obj_alias	ast2obj_alias(struct ast_state *state, void* _o)	modelled	c-wp-Python-Python-ast-c-ast2obj-alias-L10439	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	10493	10524	ast2obj_withitem	ast2obj_withitem(struct ast_state *state, void* _o)	modelled	c-wp-Python-Python-ast-c-ast2obj-withitem-L10493	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	10527	10563	ast2obj_match_case	ast2obj_match_case(struct ast_state *state, void* _o)	modelled	c-wp-Python-Python-ast-c-ast2obj-match-case-L10527	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	10566	10723	ast2obj_pattern	ast2obj_pattern(struct ast_state *state, void* _o)	modelled	c-wp-Python-Python-ast-c-ast2obj-pattern-L10566	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	10726	10761	ast2obj_type_ignore	ast2obj_type_ignore(struct ast_state *state, void* _o)	modelled	c-wp-Python-Python-ast-c-ast2obj-type-ignore-L10726	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	10764	10854	ast2obj_type_param	ast2obj_type_param(struct ast_state *state, void* _o)	modelled	c-wp-Python-Python-ast-c-ast2obj-type-param-L10764	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	10858	11110	obj2ast_mod	obj2ast_mod(struct ast_state *state, PyObject* obj, mod_ty* out, PyArena* arena)	todo		
 Python/Python-ast.c	11113	13803	obj2ast_stmt	obj2ast_stmt(struct ast_state *state, PyObject* obj, stmt_ty* out, PyArena* arena)	todo		changed-in-3.15:
 Python/Python-ast.c	13806	15715	obj2ast_expr	obj2ast_expr(struct ast_state *state, PyObject* obj, expr_ty* out, PyArena* arena)	todo		changed-in-3.15:
-Python/Python-ast.c	15718	15750	obj2ast_expr_context	obj2ast_expr_context(struct ast_state *state, PyObject* obj, expr_context_ty* out, PyArena* arena)	todo		
+Python/Python-ast.c	15718	15750	obj2ast_expr_context	obj2ast_expr_context(struct ast_state *state, PyObject* obj, expr_context_ty* out, PyArena* arena)	modelled	c-wp-Python-Python-ast-c-obj2ast-expr-context-L15718	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	15753	15777	obj2ast_boolop	obj2ast_boolop(struct ast_state *state, PyObject* obj, boolop_ty* out, PyArena* arena)	modelled	c-wp-Python-Python-ast-c-obj2ast-boolop-L15753	c-wp (CPython 3.15.2 source-AST mirror)
-Python/Python-ast.c	15780	15892	obj2ast_operator	obj2ast_operator(struct ast_state *state, PyObject* obj, operator_ty* out, PyArena* arena)	todo		
-Python/Python-ast.c	15895	15935	obj2ast_unaryop	obj2ast_unaryop(struct ast_state *state, PyObject* obj, unaryop_ty* out, PyArena* arena)	todo		
-Python/Python-ast.c	15938	16026	obj2ast_cmpop	obj2ast_cmpop(struct ast_state *state, PyObject* obj, cmpop_ty* out, PyArena* arena)	todo		
-Python/Python-ast.c	16029	16133	obj2ast_comprehension	obj2ast_comprehension(struct ast_state *state, PyObject* obj, comprehension_ty* out, PyArena* arena)	todo		
-Python/Python-ast.c	16136	16312	obj2ast_excepthandler	obj2ast_excepthandler(struct ast_state *state, PyObject* obj, excepthandler_ty* out, PyArena* arena)	todo		
+Python/Python-ast.c	15780	15892	obj2ast_operator	obj2ast_operator(struct ast_state *state, PyObject* obj, operator_ty* out, PyArena* arena)	modelled	c-wp-Python-Python-ast-c-obj2ast-operator-L15780	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	15895	15935	obj2ast_unaryop	obj2ast_unaryop(struct ast_state *state, PyObject* obj, unaryop_ty* out, PyArena* arena)	modelled	c-wp-Python-Python-ast-c-obj2ast-unaryop-L15895	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	15938	16026	obj2ast_cmpop	obj2ast_cmpop(struct ast_state *state, PyObject* obj, cmpop_ty* out, PyArena* arena)	modelled	c-wp-Python-Python-ast-c-obj2ast-cmpop-L15938	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	16029	16133	obj2ast_comprehension	obj2ast_comprehension(struct ast_state *state, PyObject* obj, comprehension_ty* out, PyArena* arena)	modelled	c-wp-Python-Python-ast-c-obj2ast-comprehension-L16029	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	16136	16312	obj2ast_excepthandler	obj2ast_excepthandler(struct ast_state *state, PyObject* obj, excepthandler_ty* out, PyArena* arena)	modelled	c-wp-Python-Python-ast-c-obj2ast-excepthandler-L16136	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	16315	16558	obj2ast_arguments	obj2ast_arguments(struct ast_state *state, PyObject* obj, arguments_ty* out, PyArena* arena)	todo		
-Python/Python-ast.c	16561	16698	obj2ast_arg	obj2ast_arg(struct ast_state *state, PyObject* obj, arg_ty* out, PyArena* arena)	todo		
-Python/Python-ast.c	16701	16821	obj2ast_keyword	obj2ast_keyword(struct ast_state *state, PyObject* obj, keyword_ty* out, PyArena* arena)	todo		
-Python/Python-ast.c	16824	16944	obj2ast_alias	obj2ast_alias(struct ast_state *state, PyObject* obj, alias_ty* out, PyArena* arena)	todo		
-Python/Python-ast.c	16947	16994	obj2ast_withitem	obj2ast_withitem(struct ast_state *state, PyObject* obj, withitem_ty* out, PyArena* arena)	todo		
-Python/Python-ast.c	16997	17083	obj2ast_match_case	obj2ast_match_case(struct ast_state *state, PyObject* obj, match_case_ty* out, PyArena* arena)	todo		
+Python/Python-ast.c	16561	16698	obj2ast_arg	obj2ast_arg(struct ast_state *state, PyObject* obj, arg_ty* out, PyArena* arena)	modelled	c-wp-Python-Python-ast-c-obj2ast-arg-L16561	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	16701	16821	obj2ast_keyword	obj2ast_keyword(struct ast_state *state, PyObject* obj, keyword_ty* out, PyArena* arena)	modelled	c-wp-Python-Python-ast-c-obj2ast-keyword-L16701	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	16824	16944	obj2ast_alias	obj2ast_alias(struct ast_state *state, PyObject* obj, alias_ty* out, PyArena* arena)	modelled	c-wp-Python-Python-ast-c-obj2ast-alias-L16824	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	16947	16994	obj2ast_withitem	obj2ast_withitem(struct ast_state *state, PyObject* obj, withitem_ty* out, PyArena* arena)	modelled	c-wp-Python-Python-ast-c-obj2ast-withitem-L16947	c-wp (CPython 3.15.2 source-AST mirror)
+Python/Python-ast.c	16997	17083	obj2ast_match_case	obj2ast_match_case(struct ast_state *state, PyObject* obj, match_case_ty* out, PyArena* arena)	modelled	c-wp-Python-Python-ast-c-obj2ast-match-case-L16997	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	17086	17671	obj2ast_pattern	obj2ast_pattern(struct ast_state *state, PyObject* obj, pattern_ty* out, PyArena* arena)	todo		
-Python/Python-ast.c	17674	17738	obj2ast_type_ignore	obj2ast_type_ignore(struct ast_state *state, PyObject* obj, type_ignore_ty* out, PyArena* arena)	todo		
+Python/Python-ast.c	17674	17738	obj2ast_type_ignore	obj2ast_type_ignore(struct ast_state *state, PyObject* obj, type_ignore_ty* out, PyArena* arena)	modelled	c-wp-Python-Python-ast-c-obj2ast-type-ignore-L17674	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	17741	17992	obj2ast_type_param	obj2ast_type_param(struct ast_state *state, PyObject* obj, type_param_ty* out, PyArena* arena)	todo		
 Python/Python-ast.c	17997	18010	ast_is_abstract	ast_is_abstract(PyObject *Py_UNUSED(module), PyObject *cls) {	modelled	c-wp-Python-Python-ast-c-ast-is-abstract-L17997	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	18018	18428	astmodule_exec	astmodule_exec(PyObject *m)	excluded		no-behaviour: module init/registration hook (astmodule_exec)
 Python/Python-ast.c	18448	18451	PyInit__ast	PyInit__ast(void)	excluded		no-behaviour: module init/registration hook (PyInit__ast)
 Python/Python-ast.c	18454	18463	PyAST_mod2obj	PyObject* PyAST_mod2obj(mod_ty t)	modelled	c-wp-Python-Python-ast-c-PyAST-mod2obj-L18454	c-wp (CPython 3.15.2 source-AST mirror)
-Python/Python-ast.c	18467	18494	PyAst_CheckMode	int PyAst_CheckMode(PyObject *ast, int mode)	todo		changed-in-3.15:
+Python/Python-ast.c	18467	18494	PyAst_CheckMode	int PyAst_CheckMode(PyObject *ast, int mode)	modelled	c-wp-Python-Python-ast-c-PyAst-CheckMode-L18467	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	18496	18516	PyAST_obj2mod	mod_ty PyAST_obj2mod(PyObject* ast, PyArena* arena, int mode)	modelled	c-wp-Python-Python-ast-c-PyAST-obj2mod-L18496	c-wp (CPython 3.15.2 source-AST mirror)
 Python/Python-ast.c	18518	18525	PyAST_Check	int PyAST_Check(PyObject* obj)	modelled	c-wp-Python-Python-ast-c-PyAST-Check-L18518	c-wp (CPython 3.15.2 source-AST mirror)

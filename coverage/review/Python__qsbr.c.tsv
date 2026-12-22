@@ -11,3 +11,4 @@ Python/qsbr.c	192	_Py_qsbr_reserve	FAITHFUL	yes	yes	yes	Verified CFunc source-AS
 Python/qsbr.c	221	_Py_qsbr_register	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-Py-qsbr-register-L221) at Python/qsbr.c:221-233 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/qsbr.c	264	_Py_qsbr_fini	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-Py-qsbr-fini-L264) at Python/qsbr.c:264-272 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/qsbr.c	275	_Py_qsbr_after_fork	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-Py-qsbr-after-fork-L275) at Python/qsbr.c:275-291 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/qsbr.c	130	qsbr_poll_scan	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-qsbr-poll-scan-L130) at Python/qsbr.c:130-158 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

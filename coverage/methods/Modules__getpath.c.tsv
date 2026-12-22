@@ -7,18 +7,18 @@ Modules/getpath.c	139	170	getpath_hassuffix	getpath_hassuffix(PyObject *Py_UNUSE
 Modules/getpath.c	174	195	getpath_isdir	getpath_isdir(PyObject *Py_UNUSED(self), PyObject *args)	modelled	c-wp-Modules-getpath-c-getpath-isdir-L174	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/getpath.c	199	220	getpath_isfile	getpath_isfile(PyObject *Py_UNUSED(self), PyObject *args)	modelled	c-wp-Modules-getpath-c-getpath-isfile-L199	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/getpath.c	224	252	getpath_isxfile	getpath_isxfile(PyObject *Py_UNUSED(self), PyObject *args)	modelled	c-wp-Modules-getpath-c-getpath-isxfile-L224	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/getpath.c	256	337	getpath_joinpath	getpath_joinpath(PyObject *Py_UNUSED(self), PyObject *args)	todo		
-Modules/getpath.c	341	423	getpath_readlines	getpath_readlines(PyObject *Py_UNUSED(self), PyObject *args)	todo		changed-in-3.15:
-Modules/getpath.c	427	565	getpath_realpath	getpath_realpath(PyObject *Py_UNUSED(self) , PyObject *args)	todo		
+Modules/getpath.c	256	337	getpath_joinpath	getpath_joinpath(PyObject *Py_UNUSED(self), PyObject *args)	modelled	c-wp-Modules-getpath-c-getpath-joinpath-L256	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/getpath.c	341	423	getpath_readlines	getpath_readlines(PyObject *Py_UNUSED(self), PyObject *args)	modelled	c-wp-Modules-getpath-c-getpath-readlines-L341	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/getpath.c	427	565	getpath_realpath	getpath_realpath(PyObject *Py_UNUSED(self) , PyObject *args)	modelled	c-wp-Modules-getpath-c-getpath-realpath-L427	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/getpath.c	588	600	getpath_warn	getpath_warn(PyObject *Py_UNUSED(self), PyObject *args)	modelled	c-wp-Modules-getpath-c-getpath-warn-L588	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/getpath.c	604	607	getpath_nowarn	getpath_nowarn(PyObject *Py_UNUSED(self), PyObject *args)	modelled	c-wp-Modules-getpath-c-getpath-nowarn-L604	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/getpath.c	615	639	funcs_to_dict	funcs_to_dict(PyObject *dict, int warnings)	todo		
+Modules/getpath.c	615	639	funcs_to_dict	funcs_to_dict(PyObject *dict, int warnings)	modelled	c-wp-Modules-getpath-c-funcs-to-dict-L615	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/getpath.c	644	659	wchar_to_dict	wchar_to_dict(PyObject *dict, const char *key, const wchar_t *s)	modelled	c-wp-Modules-getpath-c-wchar-to-dict-L644	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/getpath.c	664	684	decode_to_dict	decode_to_dict(PyObject *dict, const char *key, const char *s)	modelled	c-wp-Modules-getpath-c-decode-to-dict-L664	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/getpath.c	688	738	env_to_dict	env_to_dict(PyObject *dict, const char *key, int and_clear)	todo		
+Modules/getpath.c	688	738	env_to_dict	env_to_dict(PyObject *dict, const char *key, int and_clear)	modelled	c-wp-Modules-getpath-c-env-to-dict-L688	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/getpath.c	743	754	int_to_dict	int_to_dict(PyObject *dict, const char *key, int v)	modelled	c-wp-Modules-getpath-c-int-to-dict-L743	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/getpath.c	759	774	winmodule_to_dict	winmodule_to_dict(PyObject *dict, const char *key, HMODULE mod)	excluded		platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Modules/getpath.c); not in the Linux build this project models
 Modules/getpath.c	780	808	progname_to_dict	progname_to_dict(PyObject *dict, const char *key)	modelled	c-wp-Modules-getpath-c-progname-to-dict-L780	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/getpath.c	813	835	library_to_dict	library_to_dict(PyObject *dict, const char *key)	modelled	c-wp-Modules-getpath-c-library-to-dict-L813	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/getpath.c	839	843	_Py_Get_Getpath_CodeObject	_Py_Get_Getpath_CodeObject(void)	modelled	c-wp-Modules-getpath-c-Py-Get-Getpath-CodeObject-L839	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/getpath.c	862	987	_PyConfig_InitPathConfig	_PyConfig_InitPathConfig(PyConfig *config, int compute_path_config)	todo		
+Modules/getpath.c	862	987	_PyConfig_InitPathConfig	_PyConfig_InitPathConfig(PyConfig *config, int compute_path_config)	modelled	c-wp-Modules-getpath-c-PyConfig-InitPathConfig-L862	c-wp (CPython 3.15.2 source-AST mirror)

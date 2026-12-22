@@ -9,3 +9,5 @@ Python/dtoa.c	2131	nrv_alloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behavi
 Python/dtoa.c	2152	_Py_dg_freedtoa	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: frees the digit buffer
 Python/dtoa.c	2819	_PyDtoa_Init	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: fills the p5s cache, modelled as the constant p5s and checked in p5s_val
 Python/dtoa.c	2845	_PyDtoa_Fini	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: frees the p5s cache
+Python/dtoa.c	1040	d2b	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-dtoa-c-d2b-L1040) at Python/dtoa.c:1040-1082 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/dtoa.c	1142	quorem	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-dtoa-c-quorem-L1142) at Python/dtoa.c:1142-1205 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

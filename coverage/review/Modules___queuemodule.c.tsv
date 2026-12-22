@@ -24,3 +24,5 @@ Modules/_queuemodule.c	528	queue_clear	FAITHFUL	-	-	-	Exclusion reason verified:
 Modules/_queuemodule.c	537	queue_free	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-queuemodule-c-queue-free-L537) at Modules/_queuemodule.c:537-540 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Modules/_queuemodule.c	590	queuemodule_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (queuemodule_exec)
 Modules/_queuemodule.c	639	PyInit__queue	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__queue)
+Modules/_queuemodule.c	95	resize_ringbuf	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-queuemodule-c-resize-ringbuf-L95) at Modules/_queuemodule.c:95-132 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_queuemodule.c	377	_queue_SimpleQueue_get_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-queuemodule-c-queue-SimpleQueue-get-impl-L377) at Modules/_queuemodule.c:377-451 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

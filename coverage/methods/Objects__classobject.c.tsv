@@ -3,9 +3,9 @@ Objects/classobject.c	26	33	PyMethod_Function	PyMethod_Function(PyObject *im)	mo
 Objects/classobject.c	36	43	PyMethod_Self	PyMethod_Self(PyObject *im)	modelled	c-wp-Objects-classobject-c-PyMethod-Self-L36	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/classobject.c	47	56	method_vectorcall	method_vectorcall(PyObject *method, PyObject *const *args, size_t nargsf, PyObject *kwnames)	modelled	c-wp-Objects-classobject-c-method-vectorcall-L47	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/classobject.c	65	84	PyMethod_New	PyMethod_New(PyObject *func, PyObject *self)	modelled	c-wp-Objects-classobject-c-PyMethod-New-L65	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/classobject.c	91	116	method___reduce___impl	method___reduce___impl(PyMethodObject *self) /*[clinic end generated code: output=6c04506d0fa6fdcb input=143a0bf5e96de6e8]*/	todo		changed-in-3.15: was typeobj-reduce-getattr-method
+Objects/classobject.c	91	116	method___reduce___impl	method___reduce___impl(PyMethodObject *self) /*[clinic end generated code: output=6c04506d0fa6fdcb input=143a0bf5e96de6e8]*/	modelled	c-wp-Objects-classobject-c-method-reduce-impl-L91	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/classobject.c	143	147	method_get_doc	method_get_doc(PyObject *self, void *context)	modelled	c-wp-Objects-classobject-c-method-get-doc-L143	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/classobject.c	155	182	method_getattro	method_getattro(PyObject *obj, PyObject *name)	todo		
+Objects/classobject.c	155	182	method_getattro	method_getattro(PyObject *obj, PyObject *name)	modelled	c-wp-Objects-classobject-c-method-getattro-L155	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/classobject.c	195	210	method_new_impl	method_new_impl(PyTypeObject *type, PyObject *function, PyObject *instance) /*[clinic end generated code: output=d33ef4ebf702e1f7 input=4e32facc3c3108ae]*/	modelled	typeobj-method-new-binding	
 Objects/classobject.c	213	222	method_dealloc	method_dealloc(PyObject *self)	excluded		no-behaviour: deallocation and reference counting
 Objects/classobject.c	225	250	method_richcompare	method_richcompare(PyObject *self, PyObject *other, int op)	modelled	typeobj-method-compare-protocol,typeobj-method-eq-by-binding,typeobj-method-equal-hash-equal	
@@ -16,7 +16,7 @@ Objects/classobject.c	307	311	method_descr_get	method_descr_get(PyObject *meth, 
 Objects/classobject.c	347	355	PyInstanceMethod_New	PyInstanceMethod_New(PyObject *func) {	modelled	c-wp-Objects-classobject-c-PyInstanceMethod-New-L347	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/classobject.c	358	365	PyInstanceMethod_Function	PyInstanceMethod_Function(PyObject *im)	modelled	c-wp-Objects-classobject-c-PyInstanceMethod-Function-L358	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/classobject.c	376	380	instancemethod_get_doc	instancemethod_get_doc(PyObject *self, void *context)	modelled	c-wp-Objects-classobject-c-instancemethod-get-doc-L376	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/classobject.c	388	412	instancemethod_getattro	instancemethod_getattro(PyObject *self, PyObject *name)	todo		
+Objects/classobject.c	388	412	instancemethod_getattro	instancemethod_getattro(PyObject *self, PyObject *name)	modelled	c-wp-Objects-classobject-c-instancemethod-getattro-L388	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/classobject.c	415	419	instancemethod_dealloc	instancemethod_dealloc(PyObject *self) {	excluded		no-behaviour: deallocation and reference counting
 Objects/classobject.c	422	425	instancemethod_traverse	instancemethod_traverse(PyObject *self, visitproc visit, void *arg) {	excluded		no-behaviour: GC traversal or clearing, no Python-visible effect beyond collection timing, which the model does not have
 Objects/classobject.c	428	431	instancemethod_call	instancemethod_call(PyObject *self, PyObject *arg, PyObject *kw)	modelled	c-wp-Objects-classobject-c-instancemethod-call-L428	c-wp (CPython 3.15.2 source-AST mirror)

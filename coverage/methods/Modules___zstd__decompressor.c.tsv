@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Modules/_zstd/decompressor.c	58	81	_get_DDict	_get_DDict(ZstdDict *self)	modelled	c-wp-Modules-zstd-decompressor-c-get-DDict-L58	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_zstd/decompressor.c	84	134	_zstd_set_d_parameters	_zstd_set_d_parameters(ZstdDecompressor *self, PyObject *options)	modelled	c-wp-Modules-zstd-decompressor-c-zstd-set-d-parameters-L84	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_zstd/decompressor.c	137	170	_zstd_load_impl	_zstd_load_impl(ZstdDecompressor *self, ZstdDict *zd, _zstd_state *mod_state, int type)	todo		
+Modules/_zstd/decompressor.c	137	170	_zstd_load_impl	_zstd_load_impl(ZstdDecompressor *self, ZstdDict *zd, _zstd_state *mod_state, int type)	modelled	c-wp-Modules-zstd-decompressor-c-zstd-load-impl-L137	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_zstd/decompressor.c	174	188	_zstd_load_d_dict	_zstd_load_d_dict(ZstdDecompressor *self, PyObject *dict)	modelled	c-wp-Modules-zstd-decompressor-c-zstd-load-d-dict-L174	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_zstd/decompressor.c	215	281	decompress_lock_held	decompress_lock_held(ZstdDecompressor *self, ZSTD_inBuffer *in, Py_ssize_t max_length)	todo		changed-in-3.15:
 Modules/_zstd/decompressor.c	284	300	decompressor_reset_session_lock_held	decompressor_reset_session_lock_held(ZstdDecompressor *self)	modelled	c-wp-Modules-zstd-decompressor-c-decompressor-reset-session-lock-held-L284	c-wp (CPython 3.15.2 source-AST mirror)

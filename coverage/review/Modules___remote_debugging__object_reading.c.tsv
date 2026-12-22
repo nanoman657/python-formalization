@@ -1,2 +1,3 @@
 file	line	name	verdict	mirror	property	settled	reason
 Modules/_remote_debugging/object_reading.c	31	read_py_ptr	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-remote-debugging-object-reading-c-read-py-ptr-L31) at Modules/_remote_debugging/object_reading.c:31-39 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_remote_debugging/object_reading.c	230	read_py_long	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-remote-debugging-object-reading-c-read-py-long-L230) at Modules/_remote_debugging/object_reading.c:230-326 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

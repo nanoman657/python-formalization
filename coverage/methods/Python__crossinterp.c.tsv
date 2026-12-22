@@ -4,7 +4,7 @@ Python/crossinterp.c	38	53	runpy_run_path	runpy_run_path(const char *filename, c
 Python/crossinterp.c	57	64	set_exc_with_cause	set_exc_with_cause(PyObject *exctype, const char *msg)	todo		
 Python/crossinterp.c	84	90	sync_module_clear	sync_module_clear(struct sync_module *data)	excluded		no-behaviour: GC/dealloc/free plumbing (sync_module_clear)
 Python/crossinterp.c	93	103	sync_module_capture_exc	sync_module_capture_exc(PyThreadState *tstate, struct sync_module *data)	modelled	c-wp-Python-crossinterp-c-sync-module-capture-exc-L93	c-wp (CPython 3.15.2 source-AST mirror)
-Python/crossinterp.c	107	195	ensure_isolated_main	ensure_isolated_main(PyThreadState *tstate, struct sync_module *main)	todo		
+Python/crossinterp.c	107	195	ensure_isolated_main	ensure_isolated_main(PyThreadState *tstate, struct sync_module *main)	modelled	c-wp-Python-crossinterp-c-ensure-isolated-main-L107	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	199	204	main_mod_matches	main_mod_matches(PyObject *expected)	modelled	c-wp-Python-crossinterp-c-main-mod-matches-L199	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	208	225	apply_isolated_main	apply_isolated_main(PyThreadState *tstate, struct sync_module *main)	modelled	c-wp-Python-crossinterp-c-apply-isolated-main-L208	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	228	241	restore_main	restore_main(PyThreadState *tstate, struct sync_module *main)	modelled	c-wp-Python-crossinterp-c-restore-main-L228	c-wp (CPython 3.15.2 source-AST mirror)
@@ -20,22 +20,22 @@ Python/crossinterp.c	398	406	_PyXIData_Clear	_PyXIData_Clear(PyInterpreterState 
 Python/crossinterp.c	412	427	_set_xid_lookup_failure	_set_xid_lookup_failure(PyThreadState *tstate, PyObject *obj, const char *msg, PyObject *cause)	modelled	c-wp-Python-crossinterp-c-set-xid-lookup-failure-L412	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	431	445	_PyObject_CheckXIData	_PyObject_CheckXIData(PyThreadState *tstate, PyObject *obj)	modelled	c-wp-Python-crossinterp-c-PyObject-CheckXIData-L431	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	448	467	_check_xidata	_check_xidata(PyThreadState *tstate, _PyXIData_t *xidata)	modelled	c-wp-Python-crossinterp-c-check-xidata-L448	c-wp (CPython 3.15.2 source-AST mirror)
-Python/crossinterp.c	470	521	_get_xidata	_get_xidata(PyThreadState *tstate, PyObject *obj, xidata_fallback_t fallback, _PyXIData_t *xidata)	todo		
+Python/crossinterp.c	470	521	_get_xidata	_get_xidata(PyThreadState *tstate, PyObject *obj, xidata_fallback_t fallback, _PyXIData_t *xidata)	modelled	c-wp-Python-crossinterp-c-get-xidata-L470	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	524	528	_PyObject_GetXIDataNoFallback	_PyObject_GetXIDataNoFallback(PyThreadState *tstate, PyObject *obj, _PyXIData_t *xidata)	modelled	c-wp-Python-crossinterp-c-PyObject-GetXIDataNoFallback-L524	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	531	566	_PyObject_GetXIData	_PyObject_GetXIData(PyThreadState *tstate, PyObject *obj, xidata_fallback_t fallback, _PyXIData_t *xidata)	todo		
 Python/crossinterp.c	582	595	_get_pickle_dumps	_get_pickle_dumps(PyThreadState *tstate)	modelled	c-wp-Python-crossinterp-c-get-pickle-dumps-L582	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	598	611	_get_pickle_loads	_get_pickle_loads(PyThreadState *tstate)	modelled	c-wp-Python-crossinterp-c-get-pickle-loads-L598	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	618	626	_PyPickle_Dumps	_PyPickle_Dumps(struct _pickle_context *ctx, PyObject *obj)	modelled	c-wp-Python-crossinterp-c-PyPickle-Dumps-L618	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	637	640	_unpickle_context_clear	_unpickle_context_clear(struct _unpickle_context *ctx)	modelled	c-wp-Python-crossinterp-c-unpickle-context-clear-L637	c-wp (CPython 3.15.2 source-AST mirror)
-Python/crossinterp.c	643	677	check_missing___main___attr	check_missing___main___attr(PyObject *exc)	todo		changed-in-3.15:
-Python/crossinterp.c	680	733	_PyPickle_Loads	_PyPickle_Loads(struct _unpickle_context *ctx, PyObject *pickled)	todo		changed-in-3.15:
+Python/crossinterp.c	643	677	check_missing___main___attr	check_missing___main___attr(PyObject *exc)	modelled	c-wp-Python-crossinterp-c-check-missing-main-attr-L643	c-wp (CPython 3.15.2 source-AST mirror)
+Python/crossinterp.c	680	733	_PyPickle_Loads	_PyPickle_Loads(struct _unpickle_context *ctx, PyObject *pickled)	modelled	c-wp-Python-crossinterp-c-PyPickle-Loads-L680	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	748	762	_set_pickle_xid_context	_set_pickle_xid_context(PyThreadState *tstate, struct _pickle_xid_context *ctx)	modelled	c-wp-Python-crossinterp-c-set-pickle-xid-context-L748	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	771	802	_PyPickle_LoadFromXIData	_PyPickle_LoadFromXIData(_PyXIData_t *xidata)	modelled	c-wp-Python-crossinterp-c-PyPickle-LoadFromXIData-L771	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	806	842	_PyPickle_GetXIData	_PyPickle_GetXIData(PyThreadState *tstate, PyObject *obj, _PyXIData_t *xidata)	modelled	c-wp-Python-crossinterp-c-PyPickle-GetXIData-L806	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	848	862	_PyMarshal_ReadObjectFromXIData	_PyMarshal_ReadObjectFromXIData(_PyXIData_t *xidata)	modelled	c-wp-Python-crossinterp-c-PyMarshal-ReadObjectFromXIData-L848	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	865	884	_PyMarshal_GetXIData	_PyMarshal_GetXIData(PyThreadState *tstate, PyObject *obj, _PyXIData_t *xidata)	modelled	c-wp-Python-crossinterp-c-PyMarshal-GetXIData-L865	c-wp (CPython 3.15.2 source-AST mirror)
-Python/crossinterp.c	890	921	verify_script	verify_script(PyThreadState *tstate, PyCodeObject *co, int checked, int pure)	todo		
-Python/crossinterp.c	924	1002	get_script_xidata	get_script_xidata(PyThreadState *tstate, PyObject *obj, int pure, _PyXIData_t *xidata)	todo		
+Python/crossinterp.c	890	921	verify_script	verify_script(PyThreadState *tstate, PyCodeObject *co, int checked, int pure)	modelled	c-wp-Python-crossinterp-c-verify-script-L890	c-wp (CPython 3.15.2 source-AST mirror)
+Python/crossinterp.c	924	1002	get_script_xidata	get_script_xidata(PyThreadState *tstate, PyObject *obj, int pure, _PyXIData_t *xidata)	modelled	c-wp-Python-crossinterp-c-get-script-xidata-L924	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1005	1009	_PyCode_GetScriptXIData	_PyCode_GetScriptXIData(PyThreadState *tstate, PyObject *obj, _PyXIData_t *xidata)	modelled	c-wp-Python-crossinterp-c-PyCode-GetScriptXIData-L1005	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1012	1016	_PyCode_GetPureScriptXIData	_PyCode_GetPureScriptXIData(PyThreadState *tstate, PyObject *obj, _PyXIData_t *xidata)	modelled	c-wp-Python-crossinterp-c-PyCode-GetPureScriptXIData-L1012	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1022	1025	_PyXIData_NewObject	_PyXIData_NewObject(_PyXIData_t *xidata)	modelled	c-wp-Python-crossinterp-c-PyXIData-NewObject-L1022	c-wp (CPython 3.15.2 source-AST mirror)
@@ -44,26 +44,26 @@ Python/crossinterp.c	1035	1069	_xidata_release	_xidata_release(_PyXIData_t *xida
 Python/crossinterp.c	1072	1075	_PyXIData_Release	_PyXIData_Release(_PyXIData_t *xidata)	modelled	c-wp-Python-crossinterp-c-PyXIData-Release-L1072	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1078	1081	_PyXIData_ReleaseAndRawFree	_PyXIData_ReleaseAndRawFree(_PyXIData_t *xidata)	modelled	c-wp-Python-crossinterp-c-PyXIData-ReleaseAndRawFree-L1078	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1089	1112	_copy_string_obj_raw	_copy_string_obj_raw(PyObject *strobj, Py_ssize_t *p_size)	modelled	c-wp-Python-crossinterp-c-copy-string-obj-raw-L1089	c-wp (CPython 3.15.2 source-AST mirror)
-Python/crossinterp.c	1116	1167	_convert_exc_to_TracebackException	_convert_exc_to_TracebackException(PyObject *exc, PyObject **p_tbexc)	todo		changed-in-3.15:
+Python/crossinterp.c	1116	1167	_convert_exc_to_TracebackException	_convert_exc_to_TracebackException(PyObject *exc, PyObject **p_tbexc)	modelled	c-wp-Python-crossinterp-c-convert-exc-to-TracebackException-L1116	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1175	1200	_format_TracebackException	_format_TracebackException(PyObject *tbexc)	modelled	c-wp-Python-crossinterp-c-format-TracebackException-L1175	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1204	1218	_release_xid_data	_release_xid_data(_PyXIData_t *xidata, int rawfree)	modelled	c-wp-Python-crossinterp-c-release-xid-data-L1204	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1226	1278	_excinfo_init_type_from_exception	_excinfo_init_type_from_exception(struct _excinfo_type *info, PyObject *exc)	todo		
 Python/crossinterp.c	1281	1319	_excinfo_init_type_from_object	_excinfo_init_type_from_object(struct _excinfo_type *info, PyObject *exctype)	todo		
-Python/crossinterp.c	1322	1338	_excinfo_clear_type	_excinfo_clear_type(struct _excinfo_type *info)	todo		
-Python/crossinterp.c	1341	1368	_excinfo_normalize_type	_excinfo_normalize_type(struct _excinfo_type *info, const char **p_module, const char **p_qualname)	todo		
+Python/crossinterp.c	1322	1338	_excinfo_clear_type	_excinfo_clear_type(struct _excinfo_type *info)	modelled	c-wp-Python-crossinterp-c-excinfo-clear-type-L1322	c-wp (CPython 3.15.2 source-AST mirror)
+Python/crossinterp.c	1341	1368	_excinfo_normalize_type	_excinfo_normalize_type(struct _excinfo_type *info, const char **p_module, const char **p_qualname)	modelled	c-wp-Python-crossinterp-c-excinfo-normalize-type-L1341	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1371	1374	excinfo_is_set	excinfo_is_set(_PyXI_excinfo *info)	modelled	c-wp-Python-crossinterp-c-excinfo-is-set-L1371	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1377	1387	_PyXI_excinfo_clear	_PyXI_excinfo_clear(_PyXI_excinfo *info)	modelled	c-wp-Python-crossinterp-c-PyXI-excinfo-clear-L1377	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1390	1419	_PyXI_excinfo_format	_PyXI_excinfo_format(_PyXI_excinfo *info)	modelled	c-wp-Python-crossinterp-c-PyXI-excinfo-format-L1390	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1422	1475	_PyXI_excinfo_InitFromException	_PyXI_excinfo_InitFromException(_PyXI_excinfo *info, PyObject *exc)	todo		
 Python/crossinterp.c	1478	1526	_PyXI_excinfo_InitFromObject	_PyXI_excinfo_InitFromObject(_PyXI_excinfo *info, PyObject *obj)	todo		
 Python/crossinterp.c	1529	1560	_PyXI_excinfo_Apply	_PyXI_excinfo_Apply(_PyXI_excinfo *info, PyObject *exctype)	todo		changed-in-3.15:
-Python/crossinterp.c	1563	1619	_PyXI_excinfo_TypeAsObject	_PyXI_excinfo_TypeAsObject(_PyXI_excinfo *info)	todo		
-Python/crossinterp.c	1622	1684	_PyXI_excinfo_AsObject	_PyXI_excinfo_AsObject(_PyXI_excinfo *info)	todo		
-Python/crossinterp.c	1688	1713	_PyXI_NewExcInfo	_PyXI_NewExcInfo(PyObject *exc)	todo		
+Python/crossinterp.c	1563	1619	_PyXI_excinfo_TypeAsObject	_PyXI_excinfo_TypeAsObject(_PyXI_excinfo *info)	modelled	c-wp-Python-crossinterp-c-PyXI-excinfo-TypeAsObject-L1563	c-wp (CPython 3.15.2 source-AST mirror)
+Python/crossinterp.c	1622	1684	_PyXI_excinfo_AsObject	_PyXI_excinfo_AsObject(_PyXI_excinfo *info)	modelled	c-wp-Python-crossinterp-c-PyXI-excinfo-AsObject-L1622	c-wp (CPython 3.15.2 source-AST mirror)
+Python/crossinterp.c	1688	1713	_PyXI_NewExcInfo	_PyXI_NewExcInfo(PyObject *exc)	modelled	c-wp-Python-crossinterp-c-PyXI-NewExcInfo-L1688	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1716	1721	_PyXI_FreeExcInfo	_PyXI_FreeExcInfo(_PyXI_excinfo *info)	modelled	c-wp-Python-crossinterp-c-PyXI-FreeExcInfo-L1716	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1724	1727	_PyXI_FormatExcInfo	_PyXI_FormatExcInfo(_PyXI_excinfo *info)	modelled	c-wp-Python-crossinterp-c-PyXI-FormatExcInfo-L1724	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1730	1733	_PyXI_ExcInfoAsObject	_PyXI_ExcInfoAsObject(_PyXI_excinfo *info)	modelled	c-wp-Python-crossinterp-c-PyXI-ExcInfoAsObject-L1730	c-wp (CPython 3.15.2 source-AST mirror)
-Python/crossinterp.c	1743	1790	_PyXI_ApplyErrorCode	_PyXI_ApplyErrorCode(_PyXI_errcode code, PyInterpreterState *interp)	todo		
+Python/crossinterp.c	1743	1790	_PyXI_ApplyErrorCode	_PyXI_ApplyErrorCode(_PyXI_errcode code, PyInterpreterState *interp)	modelled	c-wp-Python-crossinterp-c-PyXI-ApplyErrorCode-L1743	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1805	1811	clear_xi_failure	clear_xi_failure(_PyXI_failure *failure)	todo		
 Python/crossinterp.c	1814	1818	copy_xi_failure	copy_xi_failure(_PyXI_failure *dest, _PyXI_failure *src)	modelled	c-wp-Python-crossinterp-c-copy-xi-failure-L1814	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1821	1830	_PyXI_NewFailure	_PyXI_NewFailure(void)	modelled	c-wp-Python-crossinterp-c-PyXI-NewFailure-L1821	c-wp (CPython 3.15.2 source-AST mirror)
@@ -78,7 +78,7 @@ Python/crossinterp.c	1937	1962	xi_error_resolve_current_exc	xi_error_resolve_cur
 Python/crossinterp.c	1965	1977	xi_error_set_override	xi_error_set_override(PyThreadState *tstate, _PyXI_error *err, _PyXI_failure *override)	modelled	c-wp-Python-crossinterp-c-xi-error-set-override-L1965	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1980	1986	xi_error_set_override_code	xi_error_set_override_code(PyThreadState *tstate, _PyXI_error *err, _PyXI_errcode code)	modelled	c-wp-Python-crossinterp-c-xi-error-set-override-code-L1980	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	1989	2011	xi_error_set_exc	xi_error_set_exc(PyThreadState *tstate, _PyXI_error *err, PyObject *exc)	modelled	c-wp-Python-crossinterp-c-xi-error-set-exc-L1989	c-wp (CPython 3.15.2 source-AST mirror)
-Python/crossinterp.c	2014	2066	_PyXI_ApplyError	_PyXI_ApplyError(_PyXI_error *error, const char *failure)	todo		
+Python/crossinterp.c	2014	2066	_PyXI_ApplyError	_PyXI_ApplyError(_PyXI_error *error, const char *failure)	modelled	c-wp-Python-crossinterp-c-PyXI-ApplyError-L2014	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	2094	2100	_sharednsitem_is_initialized	_sharednsitem_is_initialized(_PyXI_namespace_item *item)	modelled	c-wp-Python-crossinterp-c-sharednsitem-is-initialized-L2094	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	2104	2114	_sharednsitem_init	_sharednsitem_init(_PyXI_namespace_item *item, PyObject *key)	todo		
 Python/crossinterp.c	2117	2126	_sharednsitem_has_value	_sharednsitem_has_value(_PyXI_namespace_item *item, int64_t *p_interpid)	modelled	c-wp-Python-crossinterp-c-sharednsitem-has-value-L2117	c-wp (CPython 3.15.2 source-AST mirror)
@@ -88,9 +88,9 @@ Python/crossinterp.c	2161	2168	_sharednsitem_clear	_sharednsitem_clear(_PyXI_nam
 Python/crossinterp.c	2171	2188	_sharednsitem_copy_from_ns	_sharednsitem_copy_from_ns(struct _sharednsitem *item, PyObject *ns, xidata_fallback_t fallback)	modelled	c-wp-Python-crossinterp-c-sharednsitem-copy-from-ns-L2171	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	2191	2212	_sharednsitem_apply	_sharednsitem_apply(_PyXI_namespace_item *item, PyObject *ns, PyObject *dflt)	modelled	c-wp-Python-crossinterp-c-sharednsitem-apply-L2191	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	2224	2242	_sharedns_check_counts	_sharedns_check_counts(_PyXI_namespace *ns)	modelled	c-wp-Python-crossinterp-c-sharedns-check-counts-L2224	c-wp (CPython 3.15.2 source-AST mirror)
-Python/crossinterp.c	2245	2296	_sharedns_check_consistency	_sharedns_check_consistency(_PyXI_namespace *ns)	todo		
+Python/crossinterp.c	2245	2296	_sharedns_check_consistency	_sharedns_check_consistency(_PyXI_namespace *ns)	modelled	c-wp-Python-crossinterp-c-sharedns-check-consistency-L2245	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	2300	2333	_sharedns_alloc	_sharedns_alloc(Py_ssize_t maxitems)	modelled	c-wp-Python-crossinterp-c-sharedns-alloc-L2300	c-wp (CPython 3.15.2 source-AST mirror)
-Python/crossinterp.c	2336	2379	_sharedns_free	_sharedns_free(_PyXI_namespace *ns)	todo		
+Python/crossinterp.c	2336	2379	_sharedns_free	_sharedns_free(_PyXI_namespace *ns)	modelled	c-wp-Python-crossinterp-c-sharedns-free-L2336	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	2382	2433	_create_sharedns	_create_sharedns(PyObject *names)	todo		
 Python/crossinterp.c	2439	2462	_fill_sharedns	_fill_sharedns(_PyXI_namespace *ns, PyObject *nsobj, xidata_fallback_t fallback, _PyXI_failure *p_err)	modelled	c-wp-Python-crossinterp-c-fill-sharedns-L2439	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	2465	2469	_sharedns_free_pending	_sharedns_free_pending(void *data)	modelled	c-wp-Python-crossinterp-c-sharedns-free-pending-L2465	c-wp (CPython 3.15.2 source-AST mirror)
@@ -102,21 +102,21 @@ Python/crossinterp.c	2571	2574	_session_is_active	_session_is_active(_PyXI_sessi
 Python/crossinterp.c	2580	2610	_enter_session	_enter_session(_PyXI_session *session, PyInterpreterState *interp)	modelled	c-wp-Python-crossinterp-c-enter-session-L2580	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	2613	2645	_exit_session	_exit_session(_PyXI_session *session)	modelled	c-wp-Python-crossinterp-c-exit-session-L2613	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	2648	2664	_propagate_not_shareable_error	_propagate_not_shareable_error(PyThreadState *tstate, _PyXI_failure *override)	modelled	c-wp-Python-crossinterp-c-propagate-not-shareable-error-L2648	c-wp (CPython 3.15.2 source-AST mirror)
-Python/crossinterp.c	2672	2784	_PyXI_Enter	_PyXI_Enter(_PyXI_session *session, PyInterpreterState *interp, PyObject *nsupdates, _PyXI_session_result *result)	todo		
-Python/crossinterp.c	2791	2890	_PyXI_Exit	_PyXI_Exit(_PyXI_session *session, _PyXI_failure *override, _PyXI_session_result *result)	todo		
-Python/crossinterp.c	2896	2934	capture_session_error	capture_session_error(_PyXI_session *session, _PyXI_error *err, _PyXI_failure *override)	todo		
+Python/crossinterp.c	2672	2784	_PyXI_Enter	_PyXI_Enter(_PyXI_session *session, PyInterpreterState *interp, PyObject *nsupdates, _PyXI_session_result *result)	modelled	c-wp-Python-crossinterp-c-PyXI-Enter-L2672	c-wp (CPython 3.15.2 source-AST mirror)
+Python/crossinterp.c	2791	2890	_PyXI_Exit	_PyXI_Exit(_PyXI_session *session, _PyXI_failure *override, _PyXI_session_result *result)	modelled	c-wp-Python-crossinterp-c-PyXI-Exit-L2791	c-wp (CPython 3.15.2 source-AST mirror)
+Python/crossinterp.c	2896	2934	capture_session_error	capture_session_error(_PyXI_session *session, _PyXI_error *err, _PyXI_failure *override)	modelled	c-wp-Python-crossinterp-c-capture-session-error-L2896	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	2937	2967	_ensure_main_ns	_ensure_main_ns(_PyXI_session *session, _PyXI_failure *failure)	modelled	c-wp-Python-crossinterp-c-ensure-main-ns-L2937	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	2970	2980	_PyXI_GetMainNamespace	_PyXI_GetMainNamespace(_PyXI_session *session, _PyXI_failure *failure)	modelled	c-wp-Python-crossinterp-c-PyXI-GetMainNamespace-L2970	c-wp (CPython 3.15.2 source-AST mirror)
-Python/crossinterp.c	2984	3043	_pop_preserved	_pop_preserved(_PyXI_session *session, _PyXI_namespace **p_xidata, PyObject **p_obj, _PyXI_failure *p_failure)	todo		
-Python/crossinterp.c	3046	3068	_finish_preserved	_finish_preserved(_PyXI_namespace *xidata, PyObject **p_preserved)	todo		
-Python/crossinterp.c	3071	3100	_PyXI_Preserve	_PyXI_Preserve(_PyXI_session *session, const char *name, PyObject *value, _PyXI_failure *p_failure)	todo		
+Python/crossinterp.c	2984	3043	_pop_preserved	_pop_preserved(_PyXI_session *session, _PyXI_namespace **p_xidata, PyObject **p_obj, _PyXI_failure *p_failure)	modelled	c-wp-Python-crossinterp-c-pop-preserved-L2984	c-wp (CPython 3.15.2 source-AST mirror)
+Python/crossinterp.c	3046	3068	_finish_preserved	_finish_preserved(_PyXI_namespace *xidata, PyObject **p_preserved)	modelled	c-wp-Python-crossinterp-c-finish-preserved-L3046	c-wp (CPython 3.15.2 source-AST mirror)
+Python/crossinterp.c	3071	3100	_PyXI_Preserve	_PyXI_Preserve(_PyXI_session *session, const char *name, PyObject *value, _PyXI_failure *p_failure)	modelled	c-wp-Python-crossinterp-c-PyXI-Preserve-L3071	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	3103	3110	_PyXI_GetPreserved	_PyXI_GetPreserved(_PyXI_session_result *result, const char *name)	modelled	c-wp-Python-crossinterp-c-PyXI-GetPreserved-L3103	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	3113	3117	_PyXI_ClearResult	_PyXI_ClearResult(_PyXI_session_result *result)	todo		
 Python/crossinterp.c	3125	3130	_Py_xi_global_state_init	_Py_xi_global_state_init(_PyXI_global_state_t *state)	modelled	c-wp-Python-crossinterp-c-Py-xi-global-state-init-L3125	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	3133	3137	_Py_xi_global_state_fini	_Py_xi_global_state_fini(_PyXI_global_state_t *state)	modelled	c-wp-Python-crossinterp-c-Py-xi-global-state-fini-L3133	c-wp (CPython 3.15.2 source-AST mirror)
-Python/crossinterp.c	3140	3163	_Py_xi_state_init	_Py_xi_state_init(_PyXI_state_t *state, PyInterpreterState *interp)	todo		changed-in-3.15:
+Python/crossinterp.c	3140	3163	_Py_xi_state_init	_Py_xi_state_init(_PyXI_state_t *state, PyInterpreterState *interp)	modelled	c-wp-Python-crossinterp-c-Py-xi-state-init-L3140	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	3166	3182	_Py_xi_state_fini	_Py_xi_state_fini(_PyXI_state_t *state, PyInterpreterState *interp)	modelled	c-wp-Python-crossinterp-c-Py-xi-state-fini-L3166	c-wp (CPython 3.15.2 source-AST mirror)
-Python/crossinterp.c	3186	3217	_PyXI_Init	_PyXI_Init(PyInterpreterState *interp)	todo		
+Python/crossinterp.c	3186	3217	_PyXI_Init	_PyXI_Init(PyInterpreterState *interp)	modelled	c-wp-Python-crossinterp-c-PyXI-Init-L3186	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	3223	3240	_PyXI_Fini	_PyXI_Fini(PyInterpreterState *interp)	modelled	c-wp-Python-crossinterp-c-PyXI-Fini-L3223	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	3243	3253	_PyXI_InitTypes	_PyXI_InitTypes(PyInterpreterState *interp)	modelled	c-wp-Python-crossinterp-c-PyXI-InitTypes-L3243	c-wp (CPython 3.15.2 source-AST mirror)
 Python/crossinterp.c	3256	3261	_PyXI_FiniTypes	_PyXI_FiniTypes(PyInterpreterState *interp)	modelled	c-wp-Python-crossinterp-c-PyXI-FiniTypes-L3256	c-wp (CPython 3.15.2 source-AST mirror)

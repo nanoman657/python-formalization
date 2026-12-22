@@ -27,3 +27,7 @@ Modules/sha2module.c	822	_sha2_clear	FAITHFUL	-	-	-	Exclusion reason verified: n
 Modules/sha2module.c	833	_sha2_free	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha2module-c-sha2-free-L833) at Modules/sha2module.c:833-836 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Modules/sha2module.c	839	sha2_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (sha2_exec)
 Modules/sha2module.c	907	PyInit__sha2	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__sha2)
+Modules/sha2module.c	577	_sha2_sha256_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha2module-c-sha2-sha256-impl-L577) at Modules/sha2module.c:577-622 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/sha2module.c	636	_sha2_sha224_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha2module-c-sha2-sha224-impl-L636) at Modules/sha2module.c:636-680 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/sha2module.c	694	_sha2_sha512_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha2module-c-sha2-sha512-impl-L694) at Modules/sha2module.c:694-739 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/sha2module.c	753	_sha2_sha384_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha2module-c-sha2-sha384-impl-L753) at Modules/sha2module.c:753-798 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

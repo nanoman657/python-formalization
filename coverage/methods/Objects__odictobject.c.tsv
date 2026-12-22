@@ -6,30 +6,30 @@ Objects/odictobject.c	619	631	_odict_find_node_hash	_odict_find_node_hash(PyODic
 Objects/odictobject.c	634	650	_odict_find_node	_odict_find_node(PyODictObject *od, PyObject *key)	modelled	odict-iter-bounded	
 Objects/odictobject.c	653	664	_odict_add_head	_odict_add_head(PyODictObject *od, _ODictNode *node)	todo		withdrawn: theorem is rfl on a thin definition
 Objects/odictobject.c	667	678	_odict_add_tail	_odict_add_tail(PyODictObject *od, _ODictNode *node)	todo		withdrawn: theorem is rfl on a thin definition
-Objects/odictobject.c	682	716	_odict_add_new_node	_odict_add_new_node(PyODictObject *od, PyObject *key, Py_hash_t hash)	todo		
+Objects/odictobject.c	682	716	_odict_add_new_node	_odict_add_new_node(PyODictObject *od, PyObject *key, Py_hash_t hash)	modelled	c-wp-Objects-odictobject-c-odict-add-new-node-L682	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	727	743	_odict_remove_node	_odict_remove_node(PyODictObject *od, _ODictNode *node)	todo		withdrawn: theorem is rfl on a thin definition
 Objects/odictobject.c	762	792	_odict_clear_node	_odict_clear_node(PyODictObject *od, _ODictNode *node, PyObject *key, Py_hash_t hash)	modelled	c-wp-Objects-odictobject-c-odict-clear-node-L762	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/odictobject.c	795	813	_odict_clear_nodes	_odict_clear_nodes(PyODictObject *od)	todo		withdrawn: theorem is rfl on a thin definition
-Objects/odictobject.c	819	863	_odict_keys_equal	_odict_keys_equal(PyODictObject *a, PyODictObject *b)	todo		
+Objects/odictobject.c	795	813	_odict_clear_nodes	_odict_clear_nodes(PyODictObject *od)	modelled	c-wp-Objects-odictobject-c-odict-clear-nodes-L795	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/odictobject.c	819	863	_odict_keys_equal	_odict_keys_equal(PyODictObject *a, PyODictObject *b)	modelled	c-wp-Objects-odictobject-c-odict-keys-equal-L819	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	873	879	odict_mp_ass_sub	odict_mp_ass_sub(PyObject *od, PyObject *v, PyObject *w)	modelled	c-wp-Objects-odictobject-c-odict-mp-ass-sub-L873	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/odictobject.c	897	921	odict_or	odict_or(PyObject *left, PyObject *right)	todo		changed-in-3.15:
+Objects/odictobject.c	897	921	odict_or	odict_or(PyObject *left, PyObject *right)	modelled	c-wp-Objects-odictobject-c-odict-or-L897	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	924	930	odict_inplace_or	odict_inplace_or(PyObject *self, PyObject *other)	modelled	c-wp-Objects-odictobject-c-odict-inplace-or-L924	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	958	962	OrderedDict_fromkeys_impl	OrderedDict_fromkeys_impl(PyTypeObject *type, PyObject *seq, PyObject *value) /*[clinic end generated code: output=c10390d452d78d6d input=1277ae0769083848]*/	modelled	c-wp-Objects-odictobject-c-OrderedDict-fromkeys-impl-L958	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	970	979	OrderedDict___sizeof___impl	OrderedDict___sizeof___impl(PyODictObject *self) /*[clinic end generated code: output=1a8560db8cf83ac5 input=655e989ae24daa6a]*/	modelled	c-wp-Objects-odictobject-c-OrderedDict-sizeof-impl-L970	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/odictobject.c	989	1022	OrderedDict___reduce___impl	OrderedDict___reduce___impl(PyODictObject *od) /*[clinic end generated code: output=71eeb81f760a6a8e input=b0467c7ec400fe5e]*/	todo		
-Objects/odictobject.c	1041	1075	OrderedDict_setdefault_impl	OrderedDict_setdefault_impl(PyODictObject *self, PyObject *key, PyObject *default_value) /*[clinic end generated code: output=97537cb7c28464b6 input=d7b93e92734f99b5]*/	todo		
+Objects/odictobject.c	989	1022	OrderedDict___reduce___impl	OrderedDict___reduce___impl(PyODictObject *od) /*[clinic end generated code: output=71eeb81f760a6a8e input=b0467c7ec400fe5e]*/	modelled	c-wp-Objects-odictobject-c-OrderedDict-reduce-impl-L989	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/odictobject.c	1041	1075	OrderedDict_setdefault_impl	OrderedDict_setdefault_impl(PyODictObject *self, PyObject *key, PyObject *default_value) /*[clinic end generated code: output=97537cb7c28464b6 input=d7b93e92734f99b5]*/	modelled	c-wp-Objects-odictobject-c-OrderedDict-setdefault-impl-L1041	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	1080	1113	_odict_popkey_hash	_odict_popkey_hash(PyObject *od, PyObject *key, PyObject *failobj, Py_hash_t hash)	modelled	odict-no-stale-node	
 Objects/odictobject.c	1131	1139	OrderedDict_pop_impl	OrderedDict_pop_impl(PyODictObject *self, PyObject *key, PyObject *default_value) /*[clinic end generated code: output=7a6447d104e7494b input=0742e3c9bf076a72]*/	modelled	c-wp-Objects-odictobject-c-OrderedDict-pop-impl-L1131	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	1157	1178	OrderedDict_popitem_impl	OrderedDict_popitem_impl(PyODictObject *self, int last) /*[clinic end generated code: output=98e7d986690d49eb input=ebf1cc91579c9e54]*/	modelled	odict-no-stale-node	
 Objects/odictobject.c	1222	1228	OrderedDict_clear_impl	OrderedDict_clear_impl(PyODictObject *self) /*[clinic end generated code: output=a1a76d1322f556c5 input=08b12322e74c535c]*/	modelled	c-wp-Objects-odictobject-c-OrderedDict-clear-impl-L1222	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/odictobject.c	1241	1303	OrderedDict_copy_impl	OrderedDict_copy_impl(PyObject *od) /*[clinic end generated code: output=9cdbe7394aecc576 input=e329951ae617ed48]*/	todo		
+Objects/odictobject.c	1241	1303	OrderedDict_copy_impl	OrderedDict_copy_impl(PyObject *od) /*[clinic end generated code: output=9cdbe7394aecc576 input=e329951ae617ed48]*/	modelled	c-wp-Objects-odictobject-c-OrderedDict-copy-impl-L1241	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	1318	1322	odict_reversed	odict_reversed(PyObject *op, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Objects-odictobject-c-odict-reversed-L1318	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	1340	1373	OrderedDict_move_to_end_impl	OrderedDict_move_to_end_impl(PyODictObject *self, PyObject *key, int last) /*[clinic end generated code: output=fafa4c5cc9b92f20 input=09f8bc7053c0f6d4]*/	todo		
 Objects/odictobject.c	1424	1434	odict_dealloc	odict_dealloc(PyObject *op)	excluded		no-behaviour: deallocation, runs when no reference remains
 Objects/odictobject.c	1439	1466	odict_repr	odict_repr(PyObject *op)	modelled	c-wp-Objects-odictobject-c-odict-repr-L1439	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	1476	1486	odict_traverse	odict_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal or GC clear hook, no effect on the object's Python-level behaviour
 Objects/odictobject.c	1491	1499	odict_tp_clear	odict_tp_clear(PyObject *op)	excluded		no-behaviour: GC traversal or GC clear hook, no effect on the object's Python-level behaviour
-Objects/odictobject.c	1504	1535	odict_richcompare_lock_held	odict_richcompare_lock_held(PyObject *v, PyObject *w, int op)	todo		changed-in-3.15:
+Objects/odictobject.c	1504	1535	odict_richcompare_lock_held	odict_richcompare_lock_held(PyObject *v, PyObject *w, int op)	modelled	c-wp-Objects-odictobject-c-odict-richcompare-lock-held-L1504	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	1538	1545	odict_richcompare	odict_richcompare(PyObject *v, PyObject *w, int op)	modelled	c-wp-Objects-odictobject-c-odict-richcompare-L1538	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	1550	1553	odict_iter	odict_iter(PyObject *op)	modelled	c-wp-Objects-odictobject-c-odict-iter-L1550	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	1558	1579	odict_init	odict_init(PyObject *self, PyObject *args, PyObject *kwds)	modelled	c-wp-Objects-odictobject-c-odict-init-L1558	c-wp (CPython 3.15.2 source-AST mirror)
@@ -46,7 +46,7 @@ Objects/odictobject.c	1794	1805	odictiter_nextkey	odictiter_nextkey(odictiterobj
 Objects/odictobject.c	1808	1863	odictiter_iternext_lock_held	odictiter_iternext_lock_held(PyObject *op)	modelled	odict-iter-bounded	
 Objects/odictobject.c	1866	1873	odictiter_iternext	odictiter_iternext(PyObject *op)	modelled	c-wp-Objects-odictobject-c-odictiter-iternext-L1866	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	1881	1898	odictiter_reduce	odictiter_reduce(PyObject *op, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Objects-odictobject-c-odictiter-reduce-L1881	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/odictobject.c	1939	1968	odictiter_new	odictiter_new(PyODictObject *od, int kind)	todo		changed-in-3.15: withdrawn: theorem is rfl on a thin definition
+Objects/odictobject.c	1939	1968	odictiter_new	odictiter_new(PyODictObject *od, int kind)	modelled	c-wp-Objects-odictobject-c-odictiter-new-L1939	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	1973	1981	odictkeys_iter	odictkeys_iter(PyObject *op)	modelled	c-wp-Objects-odictobject-c-odictkeys-iter-L1973	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	1984	1992	odictkeys_reversed	odictkeys_reversed(PyObject *op, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Objects-odictobject-c-odictkeys-reversed-L1984	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	2034	2037	odictkeys_new	odictkeys_new(PyObject *od, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Objects-odictobject-c-odictkeys-new-L2034	c-wp (CPython 3.15.2 source-AST mirror)
@@ -57,5 +57,5 @@ Objects/odictobject.c	2111	2119	odictvalues_iter	odictvalues_iter(PyObject *op)	
 Objects/odictobject.c	2122	2130	odictvalues_reversed	odictvalues_reversed(PyObject *op, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Objects-odictobject-c-odictvalues-reversed-L2122	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	2172	2175	odictvalues_new	odictvalues_new(PyObject *od, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Objects-odictobject-c-odictvalues-new-L2172	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/odictobject.c	2222	2281	mutablemapping_add_pairs	mutablemapping_add_pairs(PyObject *self, PyObject *pairs)	todo		
-Objects/odictobject.c	2284	2344	mutablemapping_update_arg	mutablemapping_update_arg(PyObject *self, PyObject *arg)	todo		changed-in-3.15:
-Objects/odictobject.c	2347	2383	mutablemapping_update	mutablemapping_update(PyObject *self, PyObject *args, PyObject *kwargs)	todo		changed-in-3.15:
+Objects/odictobject.c	2284	2344	mutablemapping_update_arg	mutablemapping_update_arg(PyObject *self, PyObject *arg)	modelled	c-wp-Objects-odictobject-c-mutablemapping-update-arg-L2284	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/odictobject.c	2347	2383	mutablemapping_update	mutablemapping_update(PyObject *self, PyObject *args, PyObject *kwargs)	modelled	c-wp-Objects-odictobject-c-mutablemapping-update-L2347	c-wp (CPython 3.15.2 source-AST mirror)

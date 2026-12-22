@@ -8,33 +8,33 @@ Python/tracemalloc.c	152	156	hashtable_hash_uint	hashtable_hash_uint(const void 
 Python/tracemalloc.c	160	169	hashtable_new	hashtable_new(_Py_hashtable_hash_func hash_func, _Py_hashtable_compare_func compare_func, _Py_hashtable_destroy_func key_destroy_func, _Py_hashtable_destroy_func value_destroy_func)	modelled	c-wp-Python-tracemalloc-c-hashtable-new-L160	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	173	176	raw_malloc	raw_malloc(size_t size)	modelled	c-wp-Python-tracemalloc-c-raw-malloc-L173	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	179	182	raw_free	raw_free(void *ptr)	modelled	c-wp-Python-tracemalloc-c-raw-free-L179	c-wp (CPython 3.15.2 source-AST mirror)
-Python/tracemalloc.c	188	227	tracemalloc_encode_filename	tracemalloc_encode_filename(PyObject *obj)	todo		changed-in-3.15: new function
-Python/tracemalloc.c	234	276	tracemalloc_intern_filename	tracemalloc_intern_filename(PyObject *obj)	todo		changed-in-3.15: new function
+Python/tracemalloc.c	188	227	tracemalloc_encode_filename	tracemalloc_encode_filename(PyObject *obj)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-encode-filename-L188	c-wp (CPython 3.15.2 source-AST mirror)
+Python/tracemalloc.c	234	276	tracemalloc_intern_filename	tracemalloc_intern_filename(PyObject *obj)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-intern-filename-L234	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	280	284	hashtable_hash_traceback	hashtable_hash_traceback(const void *key)	modelled	c-wp-Python-tracemalloc-c-hashtable-hash-traceback-L280	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	288	313	hashtable_compare_traceback	hashtable_compare_traceback(const void *key1, const void *key2)	modelled	c-wp-Python-tracemalloc-c-hashtable-compare-traceback-L288	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	317	360	tracemalloc_get_frame	tracemalloc_get_frame(_PyInterpreterFrame *pyframe, frame_t *frame)	todo		changed-in-3.15:
 Python/tracemalloc.c	364	387	traceback_hash	traceback_hash(traceback_t *traceback)	modelled	c-wp-Python-tracemalloc-c-traceback-hash-L364	c-wp (CPython 3.15.2 source-AST mirror)
-Python/tracemalloc.c	391	405	traceback_get_frames	traceback_get_frames(traceback_t *traceback, PyThreadState *tstate)	todo		changed-in-3.15:
-Python/tracemalloc.c	409	479	traceback_new	traceback_new(void)	todo		changed-in-3.15:
+Python/tracemalloc.c	391	405	traceback_get_frames	traceback_get_frames(traceback_t *traceback, PyThreadState *tstate)	modelled	c-wp-Python-tracemalloc-c-traceback-get-frames-L391	c-wp (CPython 3.15.2 source-AST mirror)
+Python/tracemalloc.c	409	479	traceback_new	traceback_new(void)	modelled	c-wp-Python-tracemalloc-c-traceback-new-L409	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	483	488	tracemalloc_create_traces_table	tracemalloc_create_traces_table(void)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-create-traces-table-L483	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	492	496	tracemalloc_destroy_domain	tracemalloc_destroy_domain(void *value)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-destroy-domain-L492	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	500	506	tracemalloc_create_domains_table	tracemalloc_create_domains_table(void)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-create-domains-table-L500	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	510	518	tracemalloc_get_traces_table	tracemalloc_get_traces_table(unsigned int domain)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-get-traces-table-L510	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	522	538	tracemalloc_remove_trace_unlocked	tracemalloc_remove_trace_unlocked(unsigned int domain, uintptr_t ptr)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-remove-trace-unlocked-L522	c-wp (CPython 3.15.2 source-AST mirror)
-Python/tracemalloc.c	545	598	tracemalloc_add_trace_unlocked	tracemalloc_add_trace_unlocked(unsigned int domain, uintptr_t ptr, size_t size)	todo		
+Python/tracemalloc.c	545	598	tracemalloc_add_trace_unlocked	tracemalloc_add_trace_unlocked(unsigned int domain, uintptr_t ptr, size_t size)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-add-trace-unlocked-L545	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	605	654	tracemalloc_alloc	tracemalloc_alloc(int use_calloc, void *ctx, size_t nelem, size_t elsize)	todo		changed-in-3.15:
 Python/tracemalloc.c	658	726	tracemalloc_realloc	tracemalloc_realloc(void *ctx, void *ptr, size_t new_size)	todo		changed-in-3.15:
 Python/tracemalloc.c	730	751	tracemalloc_free	tracemalloc_free(void *ctx, void *ptr)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-free-L730	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	755	758	tracemalloc_malloc	tracemalloc_malloc(void *ctx, size_t size)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-malloc-L755	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	762	765	tracemalloc_calloc	tracemalloc_calloc(void *ctx, size_t nelem, size_t elsize)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-calloc-L762	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	769	782	tracemalloc_clear_traces_unlocked	tracemalloc_clear_traces_unlocked(void)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-clear-traces-unlocked-L769	c-wp (CPython 3.15.2 source-AST mirror)
-Python/tracemalloc.c	786	827	_PyTraceMalloc_Init	_PyTraceMalloc_Init(void)	todo		changed-in-3.15:
+Python/tracemalloc.c	786	827	_PyTraceMalloc_Init	_PyTraceMalloc_Init(void)	modelled	c-wp-Python-tracemalloc-c-PyTraceMalloc-Init-L786	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	831	849	tracemalloc_deinit	tracemalloc_deinit(void)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-deinit-L831	c-wp (CPython 3.15.2 source-AST mirror)
-Python/tracemalloc.c	853	906	_PyTraceMalloc_Start	_PyTraceMalloc_Start(int max_nframe)	todo		changed-in-3.15:
+Python/tracemalloc.c	853	906	_PyTraceMalloc_Start	_PyTraceMalloc_Start(int max_nframe)	modelled	c-wp-Python-tracemalloc-c-PyTraceMalloc-Start-L853	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	910	939	_PyTraceMalloc_Stop	_PyTraceMalloc_Stop(void)	modelled	c-wp-Python-tracemalloc-c-PyTraceMalloc-Stop-L910	c-wp (CPython 3.15.2 source-AST mirror)
-Python/tracemalloc.c	946	978	filename_to_pyobject	filename_to_pyobject(const char *filename, _Py_hashtable_t *intern_filenames)	todo		changed-in-3.15: new function
-Python/tracemalloc.c	982	1008	frame_to_pyobject	frame_to_pyobject(frame_t *frame, _Py_hashtable_t *intern_filenames)	todo		changed-in-3.15:
-Python/tracemalloc.c	1012	1048	traceback_to_pyobject	traceback_to_pyobject(traceback_t *traceback, _Py_hashtable_t *intern_table, _Py_hashtable_t *intern_filenames)	todo		changed-in-3.15:
+Python/tracemalloc.c	946	978	filename_to_pyobject	filename_to_pyobject(const char *filename, _Py_hashtable_t *intern_filenames)	modelled	c-wp-Python-tracemalloc-c-filename-to-pyobject-L946	c-wp (CPython 3.15.2 source-AST mirror)
+Python/tracemalloc.c	982	1008	frame_to_pyobject	frame_to_pyobject(frame_t *frame, _Py_hashtable_t *intern_filenames)	modelled	c-wp-Python-tracemalloc-c-frame-to-pyobject-L982	c-wp (CPython 3.15.2 source-AST mirror)
+Python/tracemalloc.c	1012	1048	traceback_to_pyobject	traceback_to_pyobject(traceback_t *traceback, _Py_hashtable_t *intern_table, _Py_hashtable_t *intern_filenames)	modelled	c-wp-Python-tracemalloc-c-traceback-to-pyobject-L1012	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	1052	1093	trace_to_pyobject	trace_to_pyobject(unsigned int domain, const trace_t *trace, _Py_hashtable_t *intern_tracebacks, _Py_hashtable_t *intern_filenames)	todo		changed-in-3.15:
 Python/tracemalloc.c	1107	1124	tracemalloc_copy_trace	tracemalloc_copy_trace(_Py_hashtable_t *traces, const void *key, const void *value, void *user_data)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-copy-trace-L1107	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	1128	1143	tracemalloc_copy_traces	tracemalloc_copy_traces(_Py_hashtable_t *traces)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-copy-traces-L1128	c-wp (CPython 3.15.2 source-AST mirror)
@@ -44,14 +44,14 @@ Python/tracemalloc.c	1187	1207	tracemalloc_get_traces_fill	tracemalloc_get_trace
 Python/tracemalloc.c	1211	1223	tracemalloc_get_traces_domain	tracemalloc_get_traces_domain(_Py_hashtable_t *domains, const void *key, const void *value, void *user_data)	todo		
 Python/tracemalloc.c	1227	1231	tracemalloc_pyobject_decref	tracemalloc_pyobject_decref(void *value)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-pyobject-decref-L1227	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	1235	1251	tracemalloc_get_traceback_unlocked	tracemalloc_get_traceback_unlocked(unsigned int domain, uintptr_t ptr)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-get-traceback-unlocked-L1235	c-wp (CPython 3.15.2 source-AST mirror)
-Python/tracemalloc.c	1259	1284	_PyMem_DumpFilename	_PyMem_DumpFilename(int fd, const char *filename)	todo		changed-in-3.15: new function
+Python/tracemalloc.c	1259	1284	_PyMem_DumpFilename	_PyMem_DumpFilename(int fd, const char *filename)	modelled	c-wp-Python-tracemalloc-c-PyMem-DumpFilename-L1259	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	1287	1294	_PyMem_DumpFrame	_PyMem_DumpFrame(int fd, frame_t * frame)	modelled	c-wp-Python-tracemalloc-c-PyMem-DumpFrame-L1287	c-wp (CPython 3.15.2 source-AST mirror)
-Python/tracemalloc.c	1299	1323	_PyMem_DumpTraceback	_PyMem_DumpTraceback(int fd, const void *ptr)	todo		
+Python/tracemalloc.c	1299	1323	_PyMem_DumpTraceback	_PyMem_DumpTraceback(int fd, const void *ptr)	modelled	c-wp-Python-tracemalloc-c-PyMem-DumpTraceback-L1299	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	1329	1337	tracemalloc_get_tracemalloc_memory_cb	tracemalloc_get_tracemalloc_memory_cb(_Py_hashtable_t *domains, const void *key, const void *value, void *user_data)	modelled	c-wp-Python-tracemalloc-c-tracemalloc-get-tracemalloc-memory-cb-L1329	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	1340	1360	PyTraceMalloc_Track	PyTraceMalloc_Track(unsigned int domain, uintptr_t ptr, size_t size)	modelled	c-wp-Python-tracemalloc-c-PyTraceMalloc-Track-L1340	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	1364	1385	PyTraceMalloc_Untrack	PyTraceMalloc_Untrack(unsigned int domain, uintptr_t ptr)	modelled	c-wp-Python-tracemalloc-c-PyTraceMalloc-Untrack-L1364	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	1389	1393	_PyTraceMalloc_Fini	_PyTraceMalloc_Fini(void)	modelled	c-wp-Python-tracemalloc-c-PyTraceMalloc-Fini-L1389	c-wp (CPython 3.15.2 source-AST mirror)
-Python/tracemalloc.c	1402	1436	_PyTraceMalloc_TraceRef	_PyTraceMalloc_TraceRef(PyObject *op, PyRefTracerEvent event, void* Py_UNUSED(ignore))	todo		
+Python/tracemalloc.c	1402	1436	_PyTraceMalloc_TraceRef	_PyTraceMalloc_TraceRef(PyObject *op, PyRefTracerEvent event, void* Py_UNUSED(ignore))	modelled	c-wp-Python-tracemalloc-c-PyTraceMalloc-TraceRef-L1402	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	1440	1457	_PyTraceMalloc_GetTraceback	_PyTraceMalloc_GetTraceback(unsigned int domain, uintptr_t ptr)	modelled	c-wp-Python-tracemalloc-c-PyTraceMalloc-GetTraceback-L1440	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	1460	1466	_PyTraceMalloc_IsTracing	_PyTraceMalloc_IsTracing(void)	modelled	c-wp-Python-tracemalloc-c-PyTraceMalloc-IsTracing-L1460	c-wp (CPython 3.15.2 source-AST mirror)
 Python/tracemalloc.c	1469	1476	_PyTraceMalloc_ClearTraces	_PyTraceMalloc_ClearTraces(void)	modelled	c-wp-Python-tracemalloc-c-PyTraceMalloc-ClearTraces-L1469	c-wp (CPython 3.15.2 source-AST mirror)

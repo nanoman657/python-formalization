@@ -16,3 +16,5 @@ Python/instruction_sequence.c	347	InstructionSequenceType_get_nested_impl	FAITHF
 Python/instruction_sequence.c	425	inst_seq_dealloc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (inst_seq_dealloc)
 Python/instruction_sequence.c	434	inst_seq_traverse	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (inst_seq_traverse)
 Python/instruction_sequence.c	443	inst_seq_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (inst_seq_clear)
+Python/instruction_sequence.c	65	_PyInstructionSequence_UseLabel	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-instruction-sequence-c-PyInstructionSequence-UseLabel-L65) at Python/instruction_sequence.c:65-84 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/instruction_sequence.c	174	_PyInstructionSequence_AddNested	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-instruction-sequence-c-PyInstructionSequence-AddNested-L174) at Python/instruction_sequence.c:174-186 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

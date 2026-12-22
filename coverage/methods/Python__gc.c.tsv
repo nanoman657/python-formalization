@@ -24,14 +24,14 @@ Python/gc.c	459	470	_PyGC_VisitStackRef	_PyGC_VisitStackRef(_PyStackRef *ref, vi
 Python/gc.c	473	483	_PyGC_VisitFrameStack	_PyGC_VisitFrameStack(_PyInterpreterFrame *frame, visitproc visit, void *arg)	modelled	c-wp-Python-gc-c-PyGC-VisitFrameStack-L473	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	490	501	subtract_refs	subtract_refs(PyGC_Head *containers)	modelled	c-wp-Python-gc-c-subtract-refs-L490	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	505	564	visit_reachable	visit_reachable(PyObject *op, void *arg)	modelled	c-wp-Python-gc-c-visit-reachable-L505	c-wp (CPython 3.15.2 source-AST mirror)
-Python/gc.c	579	650	move_unreachable	move_unreachable(PyGC_Head *young, PyGC_Head *unreachable)	todo		
+Python/gc.c	579	650	move_unreachable	move_unreachable(PyGC_Head *young, PyGC_Head *unreachable)	modelled	c-wp-Python-gc-c-move-unreachable-L579	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	665	676	untrack_tuples	untrack_tuples(PyGC_Head *head)	modelled	c-wp-Python-gc-c-untrack-tuples-L665	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	680	683	has_legacy_finalizer	has_legacy_finalizer(PyObject *op)	modelled	c-wp-Python-gc-c-has-legacy-finalizer-L680	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	691	713	move_legacy_finalizers	move_legacy_finalizers(PyGC_Head *unreachable, PyGC_Head *finalizers)	modelled	c-wp-Python-gc-c-move-legacy-finalizers-L691	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	716	733	clear_unreachable_mask	clear_unreachable_mask(PyGC_Head *unreachable)	modelled	c-wp-Python-gc-c-clear-unreachable-mask-L716	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	737	749	visit_move	visit_move(PyObject *op, void *arg)	modelled	c-wp-Python-gc-c-visit-move-L737	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	755	766	move_legacy_finalizer_reachable	move_legacy_finalizer_reachable(PyGC_Head *finalizers)	modelled	c-wp-Python-gc-c-move-legacy-finalizer-reachable-L755	c-wp (CPython 3.15.2 source-AST mirror)
-Python/gc.c	808	952	handle_weakref_callbacks	handle_weakref_callbacks(PyGC_Head *unreachable, PyGC_Head *old)	todo		changed-in-3.15: new function
+Python/gc.c	808	952	handle_weakref_callbacks	handle_weakref_callbacks(PyGC_Head *unreachable, PyGC_Head *old)	modelled	c-wp-Python-gc-c-handle-weakref-callbacks-L808	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	959	1002	clear_weakrefs	clear_weakrefs(PyGC_Head *unreachable)	todo		changed-in-3.15: new function
 Python/gc.c	1005	1009	debug_cycle	debug_cycle(const char *msg, PyObject *op)	modelled	c-wp-Python-gc-c-debug-cycle-L1005	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1019	1039	handle_legacy_finalizers	handle_legacy_finalizers(PyThreadState *tstate, GCState *gcstate, PyGC_Head *finalizers, PyGC_Head *old)	modelled	c-wp-Python-gc-c-handle-legacy-finalizers-L1019	c-wp (CPython 3.15.2 source-AST mirror)
@@ -40,12 +40,12 @@ Python/gc.c	1083	1119	delete_garbage	delete_garbage(PyThreadState *tstate, GCSta
 Python/gc.c	1124	1139	show_stats_each_generations	show_stats_each_generations(GCState *gcstate)	modelled	c-wp-Python-gc-c-show-stats-each-generations-L1124	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1169	1219	deduce_unreachable	deduce_unreachable(PyGC_Head *base, PyGC_Head *unreachable) {	modelled	c-wp-Python-gc-c-deduce-unreachable-L1169	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1235	1251	handle_resurrected_objects	handle_resurrected_objects(PyGC_Head *unreachable, PyGC_Head* still_unreachable, PyGC_Head *old_generation)	modelled	c-wp-Python-gc-c-handle-resurrected-objects-L1235	c-wp (CPython 3.15.2 source-AST mirror)
-Python/gc.c	1258	1309	invoke_gc_callback	invoke_gc_callback(PyThreadState *tstate, const char *phase, int generation, struct gc_generation_stats *stats)	todo		changed-in-3.15:
+Python/gc.c	1258	1309	invoke_gc_callback	invoke_gc_callback(PyThreadState *tstate, const char *phase, int generation, struct gc_generation_stats *stats)	modelled	c-wp-Python-gc-c-invoke-gc-callback-L1258	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1316	1365	gc_select_generation	gc_select_generation(GCState *gcstate)	modelled	c-wp-Python-gc-c-gc-select-generation-L1316	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1368	1382	gc_get_stats	gc_get_stats(GCState *gcstate, int gen)	modelled	c-wp-Python-gc-c-gc-get-stats-L1368	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1385	1397	gc_get_prev_stats	gc_get_prev_stats(GCState *gcstate, int gen)	modelled	c-wp-Python-gc-c-gc-get-prev-stats-L1385	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1400	1424	add_stats	add_stats(GCState *gcstate, int gen, struct gc_generation_stats *stats)	todo		changed-in-3.15: new function
-Python/gc.c	1429	1656	gc_collect_main	gc_collect_main(PyThreadState *tstate, int generation, _PyGC_Reason reason)	todo		changed-in-3.15:
+Python/gc.c	1429	1656	gc_collect_main	gc_collect_main(PyThreadState *tstate, int generation, _PyGC_Reason reason)	modelled	c-wp-Python-gc-c-gc-collect-main-L1429	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1659	1669	referrersvisit	referrersvisit(PyObject* obj, void *arg)	modelled	c-wp-Python-gc-c-referrersvisit-L1659	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1672	1690	gc_referrers_for	gc_referrers_for(PyObject *objs, PyGC_Head *list, PyObject *resultlist)	modelled	c-wp-Python-gc-c-gc-referrers-for-L1672	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1693	1708	_PyGC_GetReferrers	_PyGC_GetReferrers(PyInterpreterState *interp, PyObject *objs)	todo		
@@ -59,7 +59,7 @@ Python/gc.c	1786	1790	PyGC_IsEnabled	PyGC_IsEnabled(void)	modelled	c-wp-Python-g
 Python/gc.c	1794	1809	PyGC_Collect	PyGC_Collect(void)	modelled	c-wp-Python-gc-c-PyGC-Collect-L1794	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1812	1815	_PyGC_Collect	_PyGC_Collect(PyThreadState *tstate, int generation, _PyGC_Reason reason)	modelled	c-wp-Python-gc-c-PyGC-Collect-L1812	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1818	1827	_PyGC_CollectNoFail	_PyGC_CollectNoFail(PyThreadState *tstate)	modelled	c-wp-Python-gc-c-PyGC-CollectNoFail-L1818	c-wp (CPython 3.15.2 source-AST mirror)
-Python/gc.c	1830	1869	_PyGC_DumpShutdownStats	_PyGC_DumpShutdownStats(PyInterpreterState *interp)	todo		
+Python/gc.c	1830	1869	_PyGC_DumpShutdownStats	_PyGC_DumpShutdownStats(PyInterpreterState *interp)	modelled	c-wp-Python-gc-c-PyGC-DumpShutdownStats-L1830	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1872	1877	finalize_unlink_gc_head	finalize_unlink_gc_head(PyGC_Head *gc) {	modelled	c-wp-Python-gc-c-finalize-unlink-gc-head-L1872	c-wp (CPython 3.15.2 source-AST mirror)
 Python/gc.c	1880	1907	_PyGC_Fini	_PyGC_Fini(PyInterpreterState *interp)	todo		changed-in-3.15:
 Python/gc.c	1911	1914	_PyGC_Dump	_PyGC_Dump(PyGC_Head *g)	modelled	c-wp-Python-gc-c-PyGC-Dump-L1911	c-wp (CPython 3.15.2 source-AST mirror)

@@ -15,3 +15,4 @@ Modules/md5module.c	336	_md5_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-
 Modules/md5module.c	344	_md5_free	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-md5module-c-md5-free-L344) at Modules/md5module.c:344-347 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Modules/md5module.c	351	md5_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (md5_exec)
 Modules/md5module.c	389	PyInit__md5	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__md5)
+Modules/md5module.c	273	_md5_md5_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-md5module-c-md5-md5-impl-L273) at Modules/md5module.c:273-317 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

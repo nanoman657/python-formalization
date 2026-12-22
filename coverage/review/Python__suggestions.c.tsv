@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/suggestions.c	17	substitution_cost	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-suggestions-c-substitution-cost-L17) at Python/suggestions.c:17-36 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/suggestions.c	40	levenshtein_distance	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-suggestions-c-levenshtein-distance-L40) at Python/suggestions.c:40-125 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/suggestions.c	128	_Py_CalculateSuggestions	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-suggestions-c-Py-CalculateSuggestions-L128) at Python/suggestions.c:128-178 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/suggestions.c	181	_Py_UTF8_Edit_Cost	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-suggestions-c-Py-UTF8-Edit-Cost-L181) at Python/suggestions.c:181-205 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

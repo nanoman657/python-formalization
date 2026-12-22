@@ -1,14 +1,14 @@
 file	line	endline	name	signature	status	entry	note
-Parser/tokenizer/file_tokenizer.c	19	55	tok_concatenate_interactive_new_line	tok_concatenate_interactive_new_line(struct tok_state *tok, const char *line) {	todo		
-Parser/tokenizer/file_tokenizer.c	58	80	tok_readline_raw	tok_readline_raw(struct tok_state *tok)	todo		
+Parser/tokenizer/file_tokenizer.c	19	55	tok_concatenate_interactive_new_line	tok_concatenate_interactive_new_line(struct tok_state *tok, const char *line) {	modelled	c-wp-Parser-tokenizer-file-tokenizer-c-tok-concatenate-interactive-new-line-L19	c-wp (CPython 3.15.2 source-AST mirror)
+Parser/tokenizer/file_tokenizer.c	58	80	tok_readline_raw	tok_readline_raw(struct tok_state *tok)	modelled	c-wp-Parser-tokenizer-file-tokenizer-c-tok-readline-raw-L58	c-wp (CPython 3.15.2 source-AST mirror)
 Parser/tokenizer/file_tokenizer.c	83	122	tok_readline_recode	tok_readline_recode(struct tok_state *tok) {	todo		
 Parser/tokenizer/file_tokenizer.c	125	127	fp_getc	static int fp_getc(struct tok_state *tok) {	modelled	c-wp-Parser-tokenizer-file-tokenizer-c-fp-getc-L125	c-wp (CPython 3.15.2 source-AST mirror)
 Parser/tokenizer/file_tokenizer.c	130	132	fp_ungetc	static void fp_ungetc(int c, struct tok_state *tok) {	modelled	c-wp-Parser-tokenizer-file-tokenizer-c-fp-ungetc-L130	c-wp (CPython 3.15.2 source-AST mirror)
-Parser/tokenizer/file_tokenizer.c	144	190	fp_setreadl	fp_setreadl(struct tok_state *tok, const char* enc)	todo		
-Parser/tokenizer/file_tokenizer.c	193	279	tok_underflow_interactive	tok_underflow_interactive(struct tok_state *tok) {	todo		changed-in-3.15:
+Parser/tokenizer/file_tokenizer.c	144	190	fp_setreadl	fp_setreadl(struct tok_state *tok, const char* enc)	modelled	c-wp-Parser-tokenizer-file-tokenizer-c-fp-setreadl-L144	c-wp (CPython 3.15.2 source-AST mirror)
+Parser/tokenizer/file_tokenizer.c	193	279	tok_underflow_interactive	tok_underflow_interactive(struct tok_state *tok) {	modelled	c-wp-Parser-tokenizer-file-tokenizer-c-tok-underflow-interactive-L193	c-wp (CPython 3.15.2 source-AST mirror)
 Parser/tokenizer/file_tokenizer.c	282	362	tok_underflow_file	tok_underflow_file(struct tok_state *tok)	todo		changed-in-3.15:
-Parser/tokenizer/file_tokenizer.c	366	398	_PyTokenizer_FromFile	_PyTokenizer_FromFile(FILE *fp, const char* enc, const char *ps1, const char *ps2)	todo		
+Parser/tokenizer/file_tokenizer.c	366	398	_PyTokenizer_FromFile	_PyTokenizer_FromFile(FILE *fp, const char* enc, const char *ps1, const char *ps2)	modelled	c-wp-Parser-tokenizer-file-tokenizer-c-PyTokenizer-FromFile-L366	c-wp (CPython 3.15.2 source-AST mirror)
 Parser/tokenizer/file_tokenizer.c	409	413	borrow_read	borrow_read(void *cookie, char *buf, size_t size)	todo		
 Parser/tokenizer/file_tokenizer.c	416	421	fdopen_borrow	fdopen_borrow(int fd) {	modelled	c-wp-Parser-tokenizer-file-tokenizer-c-fdopen-borrow-L416,c-wp-Parser-tokenizer-file-tokenizer-c-fdopen-borrow-L424	c-wp (CPython 3.15.2 source-AST mirror)
 Parser/tokenizer/file_tokenizer.c	424	430	fdopen_borrow	fdopen_borrow(int fd) {	modelled	c-wp-Parser-tokenizer-file-tokenizer-c-fdopen-borrow-L424	c-wp (CPython 3.15.2 source-AST mirror)
-Parser/tokenizer/file_tokenizer.c	443	487	_PyTokenizer_FindEncodingFilename	_PyTokenizer_FindEncodingFilename(int fd, PyObject *filename)	todo		
+Parser/tokenizer/file_tokenizer.c	443	487	_PyTokenizer_FindEncodingFilename	_PyTokenizer_FindEncodingFilename(int fd, PyObject *filename)	modelled	c-wp-Parser-tokenizer-file-tokenizer-c-PyTokenizer-FindEncodingFilename-L443	c-wp (CPython 3.15.2 source-AST mirror)

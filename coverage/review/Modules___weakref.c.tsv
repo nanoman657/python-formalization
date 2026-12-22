@@ -5,3 +5,4 @@ Modules/_weakref.c	55	_weakref__remove_dead_weakref_impl	FAITHFUL	yes	yes	yes	Ve
 Modules/_weakref.c	126	_weakref_proxy_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-weakref-c-weakref-proxy-impl-L126) at Modules/_weakref.c:126-130 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Modules/_weakref.c	143	weakref_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (weakref_exec)
 Modules/_weakref.c	185	PyInit__weakref	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__weakref)
+Modules/_weakref.c	75	_weakref_getweakrefs	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-weakref-c-weakref-getweakrefs-L75) at Modules/_weakref.c:75-109 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

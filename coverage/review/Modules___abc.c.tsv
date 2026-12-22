@@ -20,3 +20,8 @@ Modules/_abc.c	965	_abcmodule_traverse	FAITHFUL	-	-	-	Exclusion reason verified:
 Modules/_abc.c	973	_abcmodule_clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: GC/dealloc/free plumbing (_abcmodule_clear)
 Modules/_abc.c	981	_abcmodule_free	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-abcmodule-free-L981) at Modules/_abc.c:981-984 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Modules/_abc.c	1007	PyInit__abc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__abc)
+Modules/_abc.c	362	compute_abstract_methods	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-compute-abstract-methods-L362) at Modules/_abc.c:362-482 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_abc.c	497	_abc__abc_init	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-abc-abc-init-L497) at Modules/_abc.c:497-544 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_abc.c	558	_abc__abc_register_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-abc-abc-register-impl-L558) at Modules/_abc.c:558-607 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_abc.c	717	_abc__abc_subclasscheck_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-abc-abc-subclasscheck-impl-L717) at Modules/_abc.c:717-853 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_abc.c	857	subclasscheck_check_registry	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-abc-c-subclasscheck-check-registry-L857) at Modules/_abc.c:857-919 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

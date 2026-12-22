@@ -71,13 +71,13 @@ Python/pystate.c	1727	1730	_PyThreadState_New	_PyThreadState_New(PyInterpreterSt
 Python/pystate.c	1733	1737	_PyThreadState_Prealloc	PyAPI_FUNC(PyThreadState*) _PyThreadState_Prealloc(PyInterpreterState *interp)	modelled	c-wp-Python-pystate-c-PyThreadState-Prealloc-L1733	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	1741	1745	_PyThreadState_Init	PyAPI_FUNC(void) _PyThreadState_Init(PyThreadState *tstate)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (_PyThreadState_Init)
 Python/pystate.c	1749	1763	clear_datastack	clear_datastack(PyThreadState *tstate)	todo		
-Python/pystate.c	1766	1896	PyThreadState_Clear	PyThreadState_Clear(PyThreadState *tstate)	todo		changed-in-3.15:
+Python/pystate.c	1766	1896	PyThreadState_Clear	PyThreadState_Clear(PyThreadState *tstate)	modelled	c-wp-Python-pystate-c-PyThreadState-Clear-L1766	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	1904	1992	tstate_delete_common	tstate_delete_common(PyThreadState *tstate, int release_gil, int is_unlinked)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (tstate_delete_common)
 Python/pystate.c	1995	2009	zapthreads	zapthreads(PyInterpreterState *interp)	modelled	c-wp-Python-pystate-c-zapthreads-L1995	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	2013	2019	PyThreadState_Delete	PyThreadState_Delete(PyThreadState *tstate)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (PyThreadState_Delete)
 Python/pystate.c	2023	2035	_PyThreadState_DeleteCurrent	_PyThreadState_DeleteCurrent(PyThreadState *tstate)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (_PyThreadState_DeleteCurrent)
 Python/pystate.c	2038	2042	PyThreadState_DeleteCurrent	PyThreadState_DeleteCurrent(void)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (PyThreadState_DeleteCurrent)
-Python/pystate.c	2055	2083	_PyThreadState_RemoveExcept	_PyThreadState_RemoveExcept(PyThreadState *tstate)	todo		
+Python/pystate.c	2055	2083	_PyThreadState_RemoveExcept	_PyThreadState_RemoveExcept(PyThreadState *tstate)	modelled	c-wp-Python-pystate-c-PyThreadState-RemoveExcept-L2055	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	2093	2111	_PyThreadState_DeleteList	_PyThreadState_DeleteList(PyThreadState *list, int is_after_fork)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (_PyThreadState_DeleteList)
 Python/pystate.c	2125	2135	_PyThreadState_GetDict	_PyThreadState_GetDict(PyThreadState *tstate)	todo		
 Python/pystate.c	2139	2146	PyThreadState_GetDict	PyThreadState_GetDict(void)	modelled	c-wp-Python-pystate-c-PyThreadState-GetDict-L2139	c-wp (CPython 3.15.2 source-AST mirror)
@@ -93,7 +93,7 @@ Python/pystate.c	2259	2290	tstate_wait_attach	tstate_wait_attach(PyThreadState *
 Python/pystate.c	2293	2349	_PyThreadState_Attach	_PyThreadState_Attach(PyThreadState *tstate)	todo		changed-in-3.15:
 Python/pystate.c	2352	2367	detach_thread	detach_thread(PyThreadState *tstate, int detached_state)	modelled	c-wp-Python-pystate-c-detach-thread-L2352	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	2370	2373	_PyThreadState_Detach	_PyThreadState_Detach(PyThreadState *tstate)	modelled	c-wp-Python-pystate-c-PyThreadState-Detach-L2370	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pystate.c	2376	2406	_PyThreadState_Suspend	_PyThreadState_Suspend(PyThreadState *tstate)	todo		
+Python/pystate.c	2376	2406	_PyThreadState_Suspend	_PyThreadState_Suspend(PyThreadState *tstate)	modelled	c-wp-Python-pystate-c-PyThreadState-Suspend-L2376	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	2409	2415	_PyThreadState_SetShuttingDown	_PyThreadState_SetShuttingDown(PyThreadState *tstate)	modelled	c-wp-Python-pystate-c-PyThreadState-SetShuttingDown-L2409	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	2419	2425	_PyThreadState_TrySuspendDetached	_PyThreadState_TrySuspendDetached(PyThreadState *tstate)	modelled	c-wp-Python-pystate-c-PyThreadState-TrySuspendDetached-L2419	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	2428	2449	_PyThreadState_ResumeDetached	_PyThreadState_ResumeDetached(PyThreadState *tstate)	modelled	c-wp-Python-pystate-c-PyThreadState-ResumeDetached-L2428	c-wp (CPython 3.15.2 source-AST mirror)
@@ -118,8 +118,8 @@ Python/pystate.c	2762	2765	PyInterpreterState_Main	PyInterpreterState_Main(void)
 Python/pystate.c	2768	2770	PyInterpreterState_Next	PyInterpreterState_Next(PyInterpreterState *interp) {	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (PyInterpreterState_Next)
 Python/pystate.c	2773	2775	PyInterpreterState_ThreadHead	PyInterpreterState_ThreadHead(PyInterpreterState *interp) {	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (PyInterpreterState_ThreadHead)
 Python/pystate.c	2778	2780	PyThreadState_Next	PyThreadState_Next(PyThreadState *tstate) {	modelled	c-wp-Python-pystate-c-PyThreadState-Next-L2778	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pystate.c	2793	2844	_PyThread_CurrentFrames	_PyThread_CurrentFrames(void)	todo		changed-in-3.15:
-Python/pystate.c	2852	2905	_PyThread_CurrentExceptions	_PyThread_CurrentExceptions(void)	todo		changed-in-3.15:
+Python/pystate.c	2793	2844	_PyThread_CurrentFrames	_PyThread_CurrentFrames(void)	modelled	c-wp-Python-pystate-c-PyThread-CurrentFrames-L2793	c-wp (CPython 3.15.2 source-AST mirror)
+Python/pystate.c	2852	2905	_PyThread_CurrentExceptions	_PyThread_CurrentExceptions(void)	modelled	c-wp-Python-pystate-c-PyThread-CurrentExceptions-L2852	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	2916	2928	_PyGILState_Init	_PyGILState_Init(PyInterpreterState *interp)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (_PyGILState_Init)
 Python/pystate.c	2931	2939	_PyGILState_Fini	_PyGILState_Fini(PyInterpreterState *interp)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (_PyGILState_Fini)
 Python/pystate.c	2944	2963	_PyGILState_SetTstate	_PyGILState_SetTstate(PyThreadState *tstate)	modelled	c-wp-Python-pystate-c-PyGILState-SetTstate-L2944	c-wp (CPython 3.15.2 source-AST mirror)
@@ -127,8 +127,8 @@ Python/pystate.c	2966	2969	_PyGILState_GetInterpreterStateUnsafe	_PyGILState_Get
 Python/pystate.c	2974	2977	PyGILState_GetThisThreadState	PyGILState_GetThisThreadState(void)	modelled	c-wp-Python-pystate-c-PyGILState-GetThisThreadState-L2974	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	2980	2994	PyGILState_Check	PyGILState_Check(void)	modelled	c-wp-Python-pystate-c-PyGILState-Check-L2980	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	2997	3007	get_main_interp_guard	get_main_interp_guard(void)	modelled	c-wp-Python-pystate-c-get-main-interp-guard-L2997	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pystate.c	3010	3059	PyGILState_Ensure	PyGILState_Ensure(void)	todo		changed-in-3.15:
-Python/pystate.c	3062	3105	PyGILState_Release	PyGILState_Release(PyGILState_STATE oldstate)	todo		changed-in-3.15:
+Python/pystate.c	3010	3059	PyGILState_Ensure	PyGILState_Ensure(void)	modelled	c-wp-Python-pystate-c-PyGILState-Ensure-L3010	c-wp (CPython 3.15.2 source-AST mirror)
+Python/pystate.c	3062	3105	PyGILState_Release	PyGILState_Release(PyGILState_STATE oldstate)	modelled	c-wp-Python-pystate-c-PyGILState-Release-L3062	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	3113	3119	_PyInterpreterState_GetEvalFrameFunc	_PyInterpreterState_GetEvalFrameFunc(PyInterpreterState *interp)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (_PyInterpreterState_GetEvalFrameFunc)
 Python/pystate.c	3123	3143	_PyInterpreterState_SetEvalFrameFunc	_PyInterpreterState_SetEvalFrameFunc(PyInterpreterState *interp, _PyFrameEvalFunction eval_frame)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (_PyInterpreterState_SetEvalFrameFunc)
 Python/pystate.c	3146	3157	_PyInterpreterState_SetEvalFrameAllowSpecialization	_PyInterpreterState_SetEvalFrameAllowSpecialization(PyInterpreterState *interp, int allow_specialization)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (_PyInterpreterState_SetEvalFrameAllowSpecialization)
@@ -136,9 +136,9 @@ Python/pystate.c	3160	3164	_PyInterpreterState_IsSpecializationEnabled	_PyInterp
 Python/pystate.c	3168	3171	_PyInterpreterState_GetConfig	_PyInterpreterState_GetConfig(PyInterpreterState *interp)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (_PyInterpreterState_GetConfig)
 Python/pystate.c	3175	3180	_Py_GetConfig	_Py_GetConfig(void)	modelled	c-wp-Python-pystate-c-Py-GetConfig-L3175	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	3184	3187	_PyInterpreterState_HasFeature	_PyInterpreterState_HasFeature(PyInterpreterState *interp, unsigned long feature)	excluded		internal-bootstrap: thread/interpreter state lifecycle in Python/pystate.c (_PyInterpreterState_HasFeature)
-Python/pystate.c	3193	3226	push_chunk	push_chunk(PyThreadState *tstate, int size)	todo		
+Python/pystate.c	3193	3226	push_chunk	push_chunk(PyThreadState *tstate, int size)	modelled	c-wp-Python-pystate-c-push-chunk-L3193	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	3229	3238	_PyThreadState_PushFrame	_PyThreadState_PushFrame(PyThreadState *tstate, size_t size)	modelled	c-wp-Python-pystate-c-PyThreadState-PushFrame-L3229	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pystate.c	3241	3265	_PyThreadState_PopFrame	_PyThreadState_PopFrame(PyThreadState *tstate, _PyInterpreterFrame * frame)	todo		
+Python/pystate.c	3241	3265	_PyThreadState_PopFrame	_PyThreadState_PopFrame(PyThreadState *tstate, _PyInterpreterFrame * frame)	modelled	c-wp-Python-pystate-c-PyThreadState-PopFrame-L3241	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	3277	3282	_PyThreadState_CheckConsistency	_PyThreadState_CheckConsistency(PyThreadState *tstate)	modelled	c-wp-Python-pystate-c-PyThreadState-CheckConsistency-L3277	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	3295	3299	_PyThreadState_MustExit	_PyThreadState_MustExit(PyThreadState *tstate)	modelled	c-wp-Python-pystate-c-PyThreadState-MustExit-L3295	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	3302	3307	_PyThreadState_HangThread	_PyThreadState_HangThread(PyThreadState *tstate)	modelled	c-wp-Python-pystate-c-PyThreadState-HangThread-L3302	c-wp (CPython 3.15.2 source-AST mirror)
@@ -160,6 +160,6 @@ Python/pystate.c	3521	3536	PyInterpreterView_FromCurrent	PyInterpreterView_FromC
 Python/pystate.c	3539	3543	PyInterpreterView_Close	PyInterpreterView_Close(PyInterpreterView *view)	modelled	c-wp-Python-pystate-c-PyInterpreterView-Close-L3539	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	3546	3580	PyInterpreterGuard_FromView	PyInterpreterGuard_FromView(PyInterpreterView *view)	modelled	c-wp-Python-pystate-c-PyInterpreterGuard-FromView-L3546	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	3583	3594	PyInterpreterView_FromMain	PyInterpreterView_FromMain(void)	modelled	c-wp-Python-pystate-c-PyInterpreterView-FromMain-L3583	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pystate.c	3600	3635	PyThreadState_Ensure	PyThreadState_Ensure(PyInterpreterGuard *guard)	todo		changed-in-3.15: new function
+Python/pystate.c	3600	3635	PyThreadState_Ensure	PyThreadState_Ensure(PyInterpreterGuard *guard)	modelled	c-wp-Python-pystate-c-PyThreadState-Ensure-L3600	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pystate.c	3638	3665	PyThreadState_EnsureFromView	PyThreadState_EnsureFromView(PyInterpreterView *view)	modelled	c-wp-Python-pystate-c-PyThreadState-EnsureFromView-L3638	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pystate.c	3668	3716	PyThreadState_Release	PyThreadState_Release(PyThreadStateToken *token)	todo		changed-in-3.15: new function
+Python/pystate.c	3668	3716	PyThreadState_Release	PyThreadState_Release(PyThreadStateToken *token)	modelled	c-wp-Python-pystate-c-PyThreadState-Release-L3668	c-wp (CPython 3.15.2 source-AST mirror)

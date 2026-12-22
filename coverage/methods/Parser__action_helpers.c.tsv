@@ -41,10 +41,10 @@ Parser/action_helpers.c	767	777	_PyPegen_class_def_decorators	_PyPegen_class_def
 Parser/action_helpers.c	781	790	_PyPegen_keyword_or_starred	_PyPegen_keyword_or_starred(Parser *p, void *element, int is_keyword)	modelled	c-wp-Parser-action-helpers-c-PyPegen-keyword-or-starred-L781	c-wp (CPython 3.15.2 source-AST mirror)
 Parser/action_helpers.c	794	804	_seq_number_of_starred_exprs	_seq_number_of_starred_exprs(asdl_seq *seq)	modelled	c-wp-Parser-action-helpers-c-seq-number-of-starred-exprs-L794	c-wp (CPython 3.15.2 source-AST mirror)
 Parser/action_helpers.c	808	827	_PyPegen_seq_extract_starred_exprs	_PyPegen_seq_extract_starred_exprs(Parser *p, asdl_seq *kwargs)	modelled	c-wp-Parser-action-helpers-c-PyPegen-seq-extract-starred-exprs-L808	c-wp (CPython 3.15.2 source-AST mirror)
-Parser/action_helpers.c	831	851	_PyPegen_seq_delete_starred_exprs	_PyPegen_seq_delete_starred_exprs(Parser *p, asdl_seq *kwargs)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
+Parser/action_helpers.c	831	851	_PyPegen_seq_delete_starred_exprs	_PyPegen_seq_delete_starred_exprs(Parser *p, asdl_seq *kwargs)	modelled	c-wp-Parser-action-helpers-c-PyPegen-seq-delete-starred-exprs-L831	c-wp (CPython 3.15.2 source-AST mirror)
 Parser/action_helpers.c	854	861	_PyPegen_ensure_imaginary	_PyPegen_ensure_imaginary(Parser *p, expr_ty exp)	modelled	pygrammar-peg-ensure-complex	
 Parser/action_helpers.c	864	871	_PyPegen_ensure_real	_PyPegen_ensure_real(Parser *p, expr_ty exp)	modelled	pygrammar-peg-ensure-complex	
-Parser/action_helpers.c	874	897	_PyPegen_make_module	_PyPegen_make_module(Parser *p, asdl_stmt_seq *a) {	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
+Parser/action_helpers.c	874	897	_PyPegen_make_module	_PyPegen_make_module(Parser *p, asdl_stmt_seq *a) {	modelled	c-wp-Parser-action-helpers-c-PyPegen-make-module-L874	c-wp (CPython 3.15.2 source-AST mirror)
 Parser/action_helpers.c	900	911	_PyPegen_new_type_comment	_PyPegen_new_type_comment(Parser *p, const char *s)	modelled	c-wp-Parser-action-helpers-c-PyPegen-new-type-comment-L900	c-wp (CPython 3.15.2 source-AST mirror)
 Parser/action_helpers.c	914	930	_PyPegen_add_type_comment_to_arg	_PyPegen_add_type_comment_to_arg(Parser *p, arg_ty a, Token *tc)	modelled	c-wp-Parser-action-helpers-c-PyPegen-add-type-comment-to-arg-L914	c-wp (CPython 3.15.2 source-AST mirror)
 Parser/action_helpers.c	935	948	_PyPegen_check_barry_as_flufl	_PyPegen_check_barry_as_flufl(Parser *p, Token* t) {	modelled	pygrammar-peg-check-barry	

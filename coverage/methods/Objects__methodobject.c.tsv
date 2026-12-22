@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Objects/methodobject.c	35	38	PyCFunction_New	PyCFunction_New(PyMethodDef *ml, PyObject *self)	modelled	c-wp-Objects-methodobject-c-PyCFunction-New-L35	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/methodobject.c	41	44	PyCFunction_NewEx	PyCFunction_NewEx(PyMethodDef *ml, PyObject *self, PyObject *module)	modelled	c-wp-Objects-methodobject-c-PyCFunction-NewEx-L41	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/methodobject.c	47	122	PyCMethod_New	PyCMethod_New(PyMethodDef *ml, PyObject *self, PyObject *module, PyTypeObject *cls)	todo		
+Objects/methodobject.c	47	122	PyCMethod_New	PyCMethod_New(PyMethodDef *ml, PyObject *self, PyObject *module, PyTypeObject *cls)	modelled	c-wp-Objects-methodobject-c-PyCMethod-New-L47	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/methodobject.c	125	132	PyCFunction_GetFunction	PyCFunction_GetFunction(PyObject *op)	modelled	c-wp-Objects-methodobject-c-PyCFunction-GetFunction-L125	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/methodobject.c	135	142	PyCFunction_GetSelf	PyCFunction_GetSelf(PyObject *op)	modelled	c-wp-Objects-methodobject-c-PyCFunction-GetSelf-L135	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/methodobject.c	145	152	PyCFunction_GetFlags	PyCFunction_GetFlags(PyObject *op)	modelled	c-wp-Objects-methodobject-c-PyCFunction-GetFlags-L145	c-wp (CPython 3.15.2 source-AST mirror)

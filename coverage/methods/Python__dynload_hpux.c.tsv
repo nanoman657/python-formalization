@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Python/dynload_hpux.c	18	76	_PyImport_FindSharedFuncptr	dl_funcptr _PyImport_FindSharedFuncptr(const char *prefix, const char *shortname, const char *pathname, FILE *fp)	todo		
+Python/dynload_hpux.c	18	76	_PyImport_FindSharedFuncptr	dl_funcptr _PyImport_FindSharedFuncptr(const char *prefix, const char *shortname, const char *pathname, FILE *fp)	modelled	c-wp-Python-dynload-hpux-c-PyImport-FindSharedFuncptr-L18	c-wp (CPython 3.15.2 source-AST mirror)

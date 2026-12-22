@@ -5,14 +5,14 @@ Python/legacy_tracing.c	152	175	_PyEval_SetOpcodeTrace	_PyEval_SetOpcodeTrace(Py
 Python/legacy_tracing.c	178	204	call_trace_func	call_trace_func(_PyLegacyEventHandler *self, PyObject *arg)	todo		
 Python/legacy_tracing.c	423	438	set_callbacks	set_callbacks(int tool, vectorcallfunc vectorcall, int legacy_event, int event1, int event2)	modelled	c-wp-Python-legacy-tracing-c-set-callbacks-L423	c-wp (CPython 3.15.2 source-AST mirror)
 Python/legacy_tracing.c	446	451	is_tstate_valid	is_tstate_valid(PyThreadState *tstate)	modelled	c-wp-Python-legacy-tracing-c-is-tstate-valid-L446	c-wp (CPython 3.15.2 source-AST mirror)
-Python/legacy_tracing.c	455	496	setup_profile_callbacks	setup_profile_callbacks(void *Py_UNUSED(arg))	todo		
+Python/legacy_tracing.c	455	496	setup_profile_callbacks	setup_profile_callbacks(void *Py_UNUSED(arg))	modelled	c-wp-Python-legacy-tracing-c-setup-profile-callbacks-L455	c-wp (CPython 3.15.2 source-AST mirror)
 Python/legacy_tracing.c	499	508	swap_profile_func_arg	swap_profile_func_arg(PyThreadState *tstate, Py_tracefunc func, PyObject *arg)	todo		
 Python/legacy_tracing.c	511	522	set_monitoring_profile_events	set_monitoring_profile_events(PyInterpreterState *interp)	modelled	c-wp-Python-legacy-tracing-c-set-monitoring-profile-events-L511	c-wp (CPython 3.15.2 source-AST mirror)
 Python/legacy_tracing.c	525	550	_PyEval_SetProfile	_PyEval_SetProfile(PyThreadState *tstate, Py_tracefunc func, PyObject *arg)	modelled	c-wp-Python-legacy-tracing-c-PyEval-SetProfile-L525	c-wp (CPython 3.15.2 source-AST mirror)
-Python/legacy_tracing.c	553	590	_PyEval_SetProfileAllThreads	_PyEval_SetProfileAllThreads(PyInterpreterState *interp, Py_tracefunc func, PyObject *arg)	todo		
-Python/legacy_tracing.c	593	644	setup_trace_callbacks	setup_trace_callbacks(void *Py_UNUSED(arg))	todo		
+Python/legacy_tracing.c	553	590	_PyEval_SetProfileAllThreads	_PyEval_SetProfileAllThreads(PyInterpreterState *interp, Py_tracefunc func, PyObject *arg)	modelled	c-wp-Python-legacy-tracing-c-PyEval-SetProfileAllThreads-L553	c-wp (CPython 3.15.2 source-AST mirror)
+Python/legacy_tracing.c	593	644	setup_trace_callbacks	setup_trace_callbacks(void *Py_UNUSED(arg))	modelled	c-wp-Python-legacy-tracing-c-setup-trace-callbacks-L593	c-wp (CPython 3.15.2 source-AST mirror)
 Python/legacy_tracing.c	647	656	swap_trace_func_arg	swap_trace_func_arg(PyThreadState *tstate, Py_tracefunc func, PyObject *arg)	todo		
 Python/legacy_tracing.c	659	672	set_monitoring_trace_events	set_monitoring_trace_events(PyInterpreterState *interp)	modelled	c-wp-Python-legacy-tracing-c-set-monitoring-trace-events-L659	c-wp (CPython 3.15.2 source-AST mirror)
 Python/legacy_tracing.c	676	687	maybe_set_opcode_trace	maybe_set_opcode_trace(PyThreadState *tstate)	modelled	c-wp-Python-legacy-tracing-c-maybe-set-opcode-trace-L676	c-wp (CPython 3.15.2 source-AST mirror)
-Python/legacy_tracing.c	690	723	_PyEval_SetTrace	_PyEval_SetTrace(PyThreadState *tstate, Py_tracefunc func, PyObject *arg)	todo		
-Python/legacy_tracing.c	726	774	_PyEval_SetTraceAllThreads	_PyEval_SetTraceAllThreads(PyInterpreterState *interp, Py_tracefunc func, PyObject *arg)	todo		
+Python/legacy_tracing.c	690	723	_PyEval_SetTrace	_PyEval_SetTrace(PyThreadState *tstate, Py_tracefunc func, PyObject *arg)	modelled	c-wp-Python-legacy-tracing-c-PyEval-SetTrace-L690	c-wp (CPython 3.15.2 source-AST mirror)
+Python/legacy_tracing.c	726	774	_PyEval_SetTraceAllThreads	_PyEval_SetTraceAllThreads(PyInterpreterState *interp, Py_tracefunc func, PyObject *arg)	modelled	c-wp-Python-legacy-tracing-c-PyEval-SetTraceAllThreads-L726	c-wp (CPython 3.15.2 source-AST mirror)

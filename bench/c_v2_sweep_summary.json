@@ -1,0 +1,59 @@
+{
+  "total_todo_files": 210,
+  "done_files": 209,
+  "remaining_files": 1,
+  "unique_records": 1979,
+  "proven": 1439,
+  "lean_fail": 316,
+  "no_spec": 224,
+  "proven_by_area": {
+    "Python": 548,
+    "Modules": 509,
+    "Objects": 341,
+    "Parser": 41
+  },
+  "top_lean_fails": [
+    [
+      "lean_timeout:8s",
+      197
+    ],
+    [
+      "lean_timeout:12s",
+      37
+    ],
+    [
+      "lean_timeout:15s",
+      14
+    ],
+    [
+      "lean_timeout:10s",
+      14
+    ],
+    [
+      "(deterministic) timeout at `\u00abtactic execution\u00bb`, maximum number of heartbeats (3",
+      9
+    ],
+    [
+      "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (35000) has b",
+      4
+    ],
+    [
+      "(deterministic) timeout at `whnf`, maximum number of heartbeats (35000) has been",
+      4
+    ],
+    [
+      "lean_timeout:20s",
+      3
+    ],
+    [
+      "Tactic `simp` failed with a nested error: maximum recursion depth has been reach",
+      3
+    ],
+    [
+      "(deterministic) timeout at `whnf`, maximum number of heartbeats (40000) has been",
+      2
+    ]
+  ],
+  "clang_errors_count": 0,
+  "clang_errors_sample": []
+}

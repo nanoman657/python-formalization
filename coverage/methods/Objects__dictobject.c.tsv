@@ -19,7 +19,7 @@ Objects/dictobject.c	612	615	estimate_log2_keysize	estimate_log2_keysize(Py_ssiz
 Objects/dictobject.c	663	669	get_index_from_order	get_index_from_order(PyDictObject *mp, Py_ssize_t i)	modelled	c-wp-Objects-dictobject-c-get-index-from-order-L663	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	673	685	dump_entries	dump_entries(PyDictKeysObject *dk)	excluded		no-behaviour: printf under #ifdef DEBUG_PYDICT
 Objects/dictobject.c	689	790	_PyDict_CheckConsistency	_PyDict_CheckConsistency(PyObject *op, int check_content)	excluded		no-behaviour: debug-only, compiled out or only asserts in release builds
-Objects/dictobject.c	794	847	new_keys_object	new_keys_object(uint8_t log2_size, bool unicode)	todo		review: Its only entry dict-setitem-refines bounds dk_usable from above and the kind one way (WF.load/nent/strs), so a version with usable below USABLE_FRACTION, or one that always builds a general table, passes although both change sys.getsizeof and resize timing; dict-resize-refines, which pins kind and usable exactly, does not list it.
+Objects/dictobject.c	794	847	new_keys_object	new_keys_object(uint8_t log2_size, bool unicode)	modelled	c-wp-Objects-dictobject-c-new-keys-object-L794	review: Its only entry dict-setitem-refines bounds dk_usable from above and the kind one way (WF.load/nent/strs), so a version with usable below USABLE_FRACTION, or one that always builds a general table, passes although both change sys.getsizeof and resize timing; dict-resize-refines, which pins kind and usable exactly, does not list it.; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	850	864	free_keys_object	free_keys_object(PyDictKeysObject *keys, bool use_qsbr)	excluded		no-behaviour: allocator plumbing, frees memory only
 Objects/dictobject.c	867	874	values_size_from_count	values_size_from_count(size_t count)	modelled	c-wp-Objects-dictobject-c-values-size-from-count-L867	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	879	891	new_values	new_values(size_t size)	modelled	c-wp-Objects-dictobject-c-new-values-L879	c-wp (CPython 3.15.2 source-AST mirror)
@@ -29,7 +29,7 @@ Objects/dictobject.c	936	946	new_dict	new_dict(PyDictKeysObject *keys, PyDictVal
 Objects/dictobject.c	950	960	new_dict_untracked	new_dict_untracked(PyDictKeysObject *keys, PyDictValues *values, Py_ssize_t used, int free_values_on_failure)	modelled	c-wp-Objects-dictobject-c-new-dict-untracked-L950	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	964	969	new_frozendict_untracked	new_frozendict_untracked(PyDictKeysObject *keys, PyDictValues *values, Py_ssize_t used, int free_values_on_failure)	modelled	c-wp-Objects-dictobject-c-new-frozendict-untracked-L964	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	972	984	new_dict_with_shared_keys	new_dict_with_shared_keys(PyDictKeysObject *keys)	modelled	dict-split-fresh	
-Objects/dictobject.c	988	1050	clone_combined_dict_keys	clone_combined_dict_keys(PyDictObject *orig)	todo		changed-in-3.15: the C body is reference counting and allocation failure; the model is a copy with a new ident
+Objects/dictobject.c	988	1050	clone_combined_dict_keys	clone_combined_dict_keys(PyDictObject *orig)	modelled	c-wp-Objects-dictobject-c-clone-combined-dict-keys-L988	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	1053	1057	PyDict_New	PyDict_New(void)	modelled	c-wp-Objects-dictobject-c-PyDict-New-L1053	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	1061	1079	lookdict_index	lookdict_index(PyDictKeysObject *k, Py_hash_t hash, Py_ssize_t index)	modelled	dict-delitem-refines	
 Objects/dictobject.c	1082	1123	do_lookup	do_lookup(PyDictObject *mp, PyDictKeysObject *dk, PyObject *key, Py_hash_t hash, int (*check_lookup)(PyDictObject *, PyDictKeysObject *, void *, Py_ssize_t ix, PyObject *key, Py_hash_t))	modelled	dict-do-lookup-body,dict-lookup-found,dict-lookup-index-valid,dict-lookup-missing,dict-lookup-no-mutate	
@@ -67,7 +67,7 @@ Objects/dictobject.c	1813	1830	_PyDict_EnablePerThreadRefcounting	_PyDict_Enable
 Objects/dictobject.c	1833	1840	is_unusable_slot	is_unusable_slot(Py_ssize_t ix)	modelled	dict-setitem-refines	
 Objects/dictobject.c	1846	1859	find_empty_slot	find_empty_slot(PyDictKeysObject *keys, Py_hash_t hash)	modelled	dict-setitem-refines	
 Objects/dictobject.c	1862	1865	insertion_resize	insertion_resize(PyDictObject *mp, int unicode)	modelled	c-wp-Objects-dictobject-c-insertion-resize-L1862	review: SetItemRefines only needs room for one more entry, so a GROWTH_RATE of used*2 passes, yet the size chosen is this function's whole output and is visible through sys.getsizeof and later resize timing.; c-wp (CPython 3.15.2 source-AST mirror)
-Objects/dictobject.c	1868	1909	insert_combined_dict	insert_combined_dict(PyDictObject *mp, Py_hash_t hash, PyObject *key, PyObject *value)	todo		review: The resize test at :1879 is unpinned: a version that resizes when usable <= 1 (or always), or that also converts a unicode table for a str key at :1873, still yields a well-formed table with the assocSet list, though the table size visibly changes.
+Objects/dictobject.c	1868	1909	insert_combined_dict	insert_combined_dict(PyDictObject *mp, Py_hash_t hash, PyObject *key, PyObject *value)	modelled	c-wp-Objects-dictobject-c-insert-combined-dict-L1868	review: The resize test at :1879 is unpinned: a version that resizes when usable <= 1 (or always), or that also converts a unicode table for a str key at :1873, still yields a well-formed table with the assocSet list, though the table size visibly changes.; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	1912	1940	insert_split_key	insert_split_key(PyDictKeysObject *keys, PyObject *key, Py_hash_t hash)	modelled	dict-split-refines	
 Objects/dictobject.c	1943	1963	_PyDict_InsertSplitValue	_PyDict_InsertSplitValue(PyDictObject *mp, PyObject *key, PyObject *value, Py_ssize_t ix)	modelled	dict-split-refines	
 Objects/dictobject.c	1967	1992	replace_value	replace_value(PyDictObject *mp, PyObject *key, Py_ssize_t ix, PyObject *old_value, PyObject *value)	modelled	dict-setitem-refines,dict-split-refines	
@@ -94,7 +94,7 @@ Objects/dictobject.c	2616	2641	PyDict_GetItemWithError	PyDict_GetItemWithError(P
 Objects/dictobject.c	2644	2652	_PyDict_GetItemWithError	_PyDict_GetItemWithError(PyObject *dp, PyObject *kv)	modelled	c-wp-Objects-dictobject-c-PyDict-GetItemWithError-L2644	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	2655	2665	_PyDict_GetItemStringWithError	_PyDict_GetItemStringWithError(PyObject *v, const char *key)	modelled	c-wp-Objects-dictobject-c-PyDict-GetItemStringWithError-L2655	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	2668	2692	_PyDict_LoadGlobalStackRef	_PyDict_LoadGlobalStackRef(PyDictObject *globals, PyDictObject *builtins, PyObject *key, _PyStackRef *res)	modelled	c-wp-Objects-dictobject-c-PyDict-LoadGlobalStackRef-L2668	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/dictobject.c	2695	2726	_PyDict_LoadBuiltinsFromGlobals	_PyDict_LoadBuiltinsFromGlobals(PyObject *globals)	todo		changed-in-3.15:
+Objects/dictobject.c	2695	2726	_PyDict_LoadBuiltinsFromGlobals	_PyDict_LoadBuiltinsFromGlobals(PyObject *globals)	modelled	c-wp-Objects-dictobject-c-PyDict-LoadBuiltinsFromGlobals-L2695	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	2734	2746	setitem_take2_lock_held_known_hash	setitem_take2_lock_held_known_hash(PyDictObject *mp, PyObject *key, PyObject *value, Py_hash_t hash)	modelled	dict-setitem-refines	
 Objects/dictobject.c	2749	2760	setitem_take2_lock_held	setitem_take2_lock_held(PyDictObject *mp, PyObject *key, PyObject *value)	modelled	dict-hash-failure,dict-setitem-refines	
 Objects/dictobject.c	2763	2770	_PyDict_SetItem_Take2	_PyDict_SetItem_Take2(PyDictObject *mp, PyObject *key, PyObject *value)	modelled	c-wp-Objects-dictobject-c-PyDict-SetItem-Take2-L2763	c-wp (CPython 3.15.2 source-AST mirror)
@@ -116,7 +116,7 @@ Objects/dictobject.c	3066	3078	clear_embedded_values	clear_embedded_values(PyDic
 Objects/dictobject.c	3081	3124	clear_lock_held	clear_lock_held(PyObject *op)	modelled	dict-checks,dict-clear,dict-split-refines	
 Objects/dictobject.c	3127	3129	_PyDict_Clear_LockHeld	_PyDict_Clear_LockHeld(PyObject *op) {	modelled	c-wp-Objects-dictobject-c-PyDict-Clear-LockHeld-L3127	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	3132	3137	PyDict_Clear	PyDict_Clear(PyObject *op)	modelled	c-wp-Objects-dictobject-c-PyDict-Clear-L3132	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/dictobject.c	3145	3205	_PyDict_Next	_PyDict_Next(PyObject *op, Py_ssize_t *ppos, PyObject **pkey, PyObject **pvalue, Py_hash_t *phash)	todo		changed-in-3.15: withdrawn: both table shapes are proved, but its PyDict_Check return is not mirrored
+Objects/dictobject.c	3145	3205	_PyDict_Next	_PyDict_Next(PyObject *op, Py_ssize_t *ppos, PyObject **pkey, PyObject **pvalue, Py_hash_t *phash)	modelled	c-wp-Objects-dictobject-c-PyDict-Next-L3145	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	3226	3229	PyDict_Next	PyDict_Next(PyObject *op, Py_ssize_t *ppos, PyObject **pkey, PyObject **pvalue)	modelled	c-wp-Objects-dictobject-c-PyDict-Next-L3226	one-line call of _PyDict_Next; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	3234	3275	_PyDict_Pop_KnownHash	_PyDict_Pop_KnownHash(PyDictObject *mp, PyObject *key, Py_hash_t hash, PyObject **result)	modelled	dict-pop-body	
 Objects/dictobject.c	3278	3311	pop_lock_held	pop_lock_held(PyObject *op, PyObject *key, PyObject **result)	modelled	dict-checks,dict-pop-body	
@@ -136,11 +136,11 @@ Objects/dictobject.c	3750	3753	frozendict_length	frozendict_length(PyObject *sel
 Objects/dictobject.c	3756	3783	_PyDict_SubscriptKnownHash	_PyDict_SubscriptKnownHash(PyObject *self, PyObject *key, Py_hash_t hash)	modelled	dict-readers-faithful,dict-subscript-body	
 Objects/dictobject.c	3786	3794	_PyDict_Subscript	_PyDict_Subscript(PyObject *self, PyObject *key)	modelled	dict-readers-faithful,dict-subscript-body	
 Objects/dictobject.c	3797	3803	_PyDict_StoreSubscript	_PyDict_StoreSubscript(PyObject *mp, PyObject *v, PyObject *w)	modelled	c-wp-Objects-dictobject-c-PyDict-StoreSubscript-L3797	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/dictobject.c	3812	3847	keys_lock_held	keys_lock_held(PyObject *dict)	todo		changed-in-3.15: the allocation retry at the head of the body is not mirrored
+Objects/dictobject.c	3812	3847	keys_lock_held	keys_lock_held(PyObject *dict)	modelled	c-wp-Objects-dictobject-c-keys-lock-held-L3812	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	3850	3858	PyDict_Keys	PyDict_Keys(PyObject *dict)	modelled	c-wp-Objects-dictobject-c-PyDict-Keys-L3850	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/dictobject.c	3861	3896	values_lock_held	values_lock_held(PyObject *dict)	todo		changed-in-3.15: the allocation retry at the head of the body is not mirrored
+Objects/dictobject.c	3861	3896	values_lock_held	values_lock_held(PyObject *dict)	modelled	c-wp-Objects-dictobject-c-values-lock-held-L3861	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	3899	3906	PyDict_Values	PyDict_Values(PyObject *dict)	modelled	c-wp-Objects-dictobject-c-PyDict-Values-L3899	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/dictobject.c	3909	3959	items_lock_held	items_lock_held(PyObject *dict)	todo		changed-in-3.15: the allocation retry at the head of the body is not mirrored
+Objects/dictobject.c	3909	3959	items_lock_held	items_lock_held(PyObject *dict)	modelled	c-wp-Objects-dictobject-c-items-lock-held-L3909	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	3962	3970	PyDict_Items	PyDict_Items(PyObject *dict)	modelled	c-wp-Objects-dictobject-c-PyDict-Items-L3962	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	3984	3988	dict_fromkeys_impl	dict_fromkeys_impl(PyTypeObject *type, PyObject *iterable, PyObject *value) /*[clinic end generated code: output=8fb98e4b10384999 input=3903715eb48b287e]*/	modelled	dict-fromkeys-frozen-stable	
 Objects/dictobject.c	3992	4005	dict_update_arg	dict_update_arg(PyObject *self, PyObject *arg)	modelled	dict-update-arg-routes	
@@ -167,7 +167,7 @@ Objects/dictobject.c	4684	4692	dict_equal	dict_equal(PyDictObject *a, PyDictObje
 Objects/dictobject.c	4695	4712	dict_richcompare	dict_richcompare(PyObject *v, PyObject *w, int op)	modelled	dict-richcompare-body	
 Objects/dictobject.c	4726	4737	dict___contains___impl	dict___contains___impl(PyDictObject *self, PyObject *key) /*[clinic end generated code: output=1b314e6da7687dae input=fe1cb42ad831e820]*/	modelled	c-wp-Objects-dictobject-c-dict-contains-impl-L4726	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	4750	4769	dict_get_impl	dict_get_impl(PyDictObject *self, PyObject *key, PyObject *default_value) /*[clinic end generated code: output=bba707729dee05bf input=279ddb5790b6b107]*/	modelled	dict-readers-faithful	
-Objects/dictobject.c	4772	4871	dict_setdefault_ref_lock_held	dict_setdefault_ref_lock_held(PyObject *d, PyObject *key, PyObject *default_value, PyObject **result, int incref_result)	todo		review: The mirror is exact, frozendict check included, but its theorems pin only the entry checks and the one crash path; the empty-keys insert, the split-str insert_split_key branch, the insert_combined_dict branch and the already-present return satisfy no theorem, so a setdefault that never stores the default passes.
+Objects/dictobject.c	4772	4871	dict_setdefault_ref_lock_held	dict_setdefault_ref_lock_held(PyObject *d, PyObject *key, PyObject *default_value, PyObject **result, int incref_result)	modelled	c-wp-Objects-dictobject-c-dict-setdefault-ref-lock-held-L4772	review: The mirror is exact, frozendict check included, but its theorems pin only the entry checks and the one crash path; the empty-keys insert, the split-str insert_split_key branch, the insert_combined_dict branch and the already-present return satisfy no theorem, so a setdefault that never stores the default passes.; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	4874	4882	PyDict_SetDefaultRef	PyDict_SetDefaultRef(PyObject *d, PyObject *key, PyObject *default_value, PyObject **result)	modelled	dict-setdefaultref-no-crash	
 Objects/dictobject.c	4885	4892	PyDict_SetDefault	PyDict_SetDefault(PyObject *d, PyObject *key, PyObject *defaultobj)	modelled	dict-setdefault-c-contract	
 Objects/dictobject.c	4908	4915	dict_setdefault_impl	dict_setdefault_impl(PyDictObject *self, PyObject *key, PyObject *default_value) /*[clinic end generated code: output=f8c1101ebf69e220 input=9237af9a0a224302]*/	modelled	dict-setdefault-no-crash	
@@ -192,8 +192,8 @@ Objects/dictobject.c	5314	5334	anydict_new_untracked	anydict_new_untracked(PyTyp
 Objects/dictobject.c	5337	5342	dict_new_untracked	dict_new_untracked(PyTypeObject *type)	modelled	c-wp-Objects-dictobject-c-dict-new-untracked-L5337	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	5345	5354	dict_new	dict_new(PyTypeObject *type, PyObject *Py_UNUSED(args), PyObject *Py_UNUSED(kwds))	modelled	c-wp-Objects-dictobject-c-dict-new-L5345	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	5357	5360	dict_init	dict_init(PyObject *self, PyObject *args, PyObject *kwds)	modelled	c-wp-Objects-dictobject-c-dict-init-L5357	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/dictobject.c	5363	5392	dict_vectorcall	dict_vectorcall(PyObject *type, PyObject * const*args, size_t nargsf, PyObject *kwnames)	todo		changed-in-3.15:
-Objects/dictobject.c	5395	5436	frozendict_vectorcall	frozendict_vectorcall(PyObject *type, PyObject * const*args, size_t nargsf, PyObject *kwnames)	todo		changed-in-3.15: new function
+Objects/dictobject.c	5363	5392	dict_vectorcall	dict_vectorcall(PyObject *type, PyObject * const*args, size_t nargsf, PyObject *kwnames)	modelled	c-wp-Objects-dictobject-c-dict-vectorcall-L5363	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/dictobject.c	5395	5436	frozendict_vectorcall	frozendict_vectorcall(PyObject *type, PyObject * const*args, size_t nargsf, PyObject *kwnames)	modelled	c-wp-Objects-dictobject-c-frozendict-vectorcall-L5395	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	5439	5443	dict_iter	dict_iter(PyObject *self)	modelled	dict-iter-order,dict-iter-yields	
 Objects/dictobject.c	5506	5521	PyDict_GetItemString	PyDict_GetItemString(PyObject *v, const char *key)	modelled	c-wp-Objects-dictobject-c-PyDict-GetItemString-L5506	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	5524	5534	PyDict_GetItemStringRef	PyDict_GetItemStringRef(PyObject *v, const char *key, PyObject **result)	modelled	c-wp-Objects-dictobject-c-PyDict-GetItemStringRef-L5524	c-wp (CPython 3.15.2 source-AST mirror)
@@ -221,19 +221,19 @@ Objects/dictobject.c	6416	6421	dictview_traverse	dictview_traverse(PyObject *sel
 Objects/dictobject.c	6424	6431	dictview_len	dictview_len(PyObject *self)	modelled	c-wp-Objects-dictobject-c-dictview-len-L6424	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	6434	6454	_PyDictView_New	_PyDictView_New(PyObject *dict, PyTypeObject *type)	modelled	c-wp-Objects-dictobject-c-PyDictView-New-L6434	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	6457	6464	dictview_mapping	dictview_mapping(PyObject *view, void *Py_UNUSED(ignored)) {	modelled	c-wp-Objects-dictobject-c-dictview-mapping-L6457	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/dictobject.c	6483	6504	all_contained_in	all_contained_in(PyObject *self, PyObject *other)	todo		
-Objects/dictobject.c	6507	6563	dictview_richcompare	dictview_richcompare(PyObject *self, PyObject *other, int op)	todo		
+Objects/dictobject.c	6483	6504	all_contained_in	all_contained_in(PyObject *self, PyObject *other)	modelled	c-wp-Objects-dictobject-c-all-contained-in-L6483	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/dictobject.c	6507	6563	dictview_richcompare	dictview_richcompare(PyObject *self, PyObject *other, int op)	modelled	c-wp-Objects-dictobject-c-dictview-richcompare-L6507	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	6566	6587	dictview_repr	dictview_repr(PyObject *self)	modelled	c-wp-Objects-dictobject-c-dictview-repr-L6566	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	6592	6599	dictkeys_iter	dictkeys_iter(PyObject *self)	modelled	dict-view-iter-order	
 Objects/dictobject.c	6602	6608	dictkeys_contains	dictkeys_contains(PyObject *self, PyObject *obj)	modelled	c-wp-Objects-dictobject-c-dictkeys-contains-L6602	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	6625	6636	dictviews_to_set	dictviews_to_set(PyObject *self)	modelled	c-wp-Objects-dictobject-c-dictviews-to-set-L6625	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	6639	6655	dictviews_sub	dictviews_sub(PyObject *self, PyObject *other)	modelled	c-wp-Objects-dictobject-c-dictviews-sub-L6639	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/dictobject.c	6661	6743	_PyDictView_Intersect	_PyDictView_Intersect(PyObject* self, PyObject *other)	todo		
+Objects/dictobject.c	6661	6743	_PyDictView_Intersect	_PyDictView_Intersect(PyObject* self, PyObject *other)	modelled	c-wp-Objects-dictobject-c-PyDictView-Intersect-L6661	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	6746	6758	dictviews_or	dictviews_or(PyObject* self, PyObject *other)	modelled	c-wp-Objects-dictobject-c-dictviews-or-L6746	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/dictobject.c	6761	6844	dictitems_xor_lock_held	dictitems_xor_lock_held(PyObject *d1, PyObject *d2)	todo		changed-in-3.15:
+Objects/dictobject.c	6761	6844	dictitems_xor_lock_held	dictitems_xor_lock_held(PyObject *d1, PyObject *d2)	modelled	c-wp-Objects-dictobject-c-dictitems-xor-lock-held-L6761	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	6847	6860	dictitems_xor	dictitems_xor(PyObject *self, PyObject *other)	modelled	c-wp-Objects-dictobject-c-dictitems-xor-L6847	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	6863	6882	dictviews_xor	dictviews_xor(PyObject* self, PyObject *other)	modelled	c-wp-Objects-dictobject-c-dictviews-xor-L6863	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/dictobject.c	6904	6952	dictviews_isdisjoint	dictviews_isdisjoint(PyObject *self, PyObject *other)	todo		
+Objects/dictobject.c	6904	6952	dictviews_isdisjoint	dictviews_isdisjoint(PyObject *self, PyObject *other)	modelled	c-wp-Objects-dictobject-c-dictviews-isdisjoint-L6904	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	7010	7014	dict_keys_impl	dict_keys_impl(PyDictObject *self) /*[clinic end generated code: output=aac2830c62990358 input=42f48a7a771212a7]*/	modelled	c-wp-Objects-dictobject-c-dict-keys-impl-L7010	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	7017	7024	dictkeys_reversed	dictkeys_reversed(PyObject *self, PyObject *Py_UNUSED(ignored))	modelled	dict-view-iter-order	
 Objects/dictobject.c	7029	7036	dictitems_iter	dictitems_iter(PyObject *self)	modelled	dict-view-iter-order	
@@ -254,16 +254,16 @@ Objects/dictobject.c	7492	7505	store_instance_attr_dict	store_instance_attr_dict
 Objects/dictobject.c	7508	7555	_PyObject_StoreInstanceAttribute	_PyObject_StoreInstanceAttribute(PyObject *obj, PyObject *name, PyObject *value)	modelled	c-wp-Objects-dictobject-c-PyObject-StoreInstanceAttribute-L7508	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	7562	7585	_PyObject_ManagedDictValidityCheck	_PyObject_ManagedDictValidityCheck(PyObject *obj)	excluded		no-behaviour: inside #if 0, not compiled
 Objects/dictobject.c	7591	7667	_PyObject_TryGetInstanceAttribute	_PyObject_TryGetInstanceAttribute(PyObject *obj, PyObject *name, PyObject **attr)	modelled	c-wp-Objects-dictobject-c-PyObject-TryGetInstanceAttribute-L7591	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/dictobject.c	7670	7701	_PyObject_IsInstanceDictEmpty	_PyObject_IsInstanceDictEmpty(PyObject *obj)	todo		changed-in-3.15:
+Objects/dictobject.c	7670	7701	_PyObject_IsInstanceDictEmpty	_PyObject_IsInstanceDictEmpty(PyObject *obj)	modelled	c-wp-Objects-dictobject-c-PyObject-IsInstanceDictEmpty-L7670	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	7704	7726	PyObject_VisitManagedDict	PyObject_VisitManagedDict(PyObject *obj, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal or GC clear hook, no effect on the object's Python-level behaviour
-Objects/dictobject.c	7729	7737	clear_inline_values	clear_inline_values(PyDictValues *values)	todo		
+Objects/dictobject.c	7729	7737	clear_inline_values	clear_inline_values(PyDictValues *values)	modelled	c-wp-Objects-dictobject-c-clear-inline-values-L7729	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	7740	7750	set_dict_inline_values	set_dict_inline_values(PyObject *obj, PyDictObject *new_dict)	modelled	c-wp-Objects-dictobject-c-set-dict-inline-values-L7740	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	7758	7788	try_set_dict_inline_only_or_other_dict	try_set_dict_inline_only_or_other_dict(PyObject *obj, PyObject *new_dict, PyDictObject **cur_dict)	excluded		platform: free-threaded build only (Py_GIL_DISABLED); the GIL build the model covers has no such code
 Objects/dictobject.c	7794	7812	replace_dict_probably_inline_materialized	replace_dict_probably_inline_materialized(PyObject *obj, PyDictObject *inline_dict, PyDictObject *cur_dict, PyObject *new_dict)	excluded		platform: free-threaded build only (Py_GIL_DISABLED); the GIL build the model covers has no such code
 Objects/dictobject.c	7817	7825	decref_maybe_delay	decref_maybe_delay(PyObject *obj, bool delay)	excluded		no-behaviour: chooses delayed or immediate decref
 Objects/dictobject.c	7828	7907	_PyObject_SetManagedDict	_PyObject_SetManagedDict(PyObject *obj, PyObject *new_dict)	modelled	c-wp-Objects-dictobject-c-PyObject-SetManagedDict-L7828	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	7910	7939	detach_dict_from_object	detach_dict_from_object(PyDictObject *mp, PyObject *obj)	modelled	c-wp-Objects-dictobject-c-detach-dict-from-object-L7910	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/dictobject.c	7943	7984	PyObject_ClearManagedDict	PyObject_ClearManagedDict(PyObject *obj)	todo		changed-in-3.15:
+Objects/dictobject.c	7943	7984	PyObject_ClearManagedDict	PyObject_ClearManagedDict(PyObject *obj)	modelled	c-wp-Objects-dictobject-c-PyObject-ClearManagedDict-L7943	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	7987	7992	_PyDict_DetachFromObject	_PyDict_DetachFromObject(PyDictObject *mp, PyObject *obj)	modelled	c-wp-Objects-dictobject-c-PyDict-DetachFromObject-L7987	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	7995	8024	ensure_managed_dict	ensure_managed_dict(PyObject *obj)	modelled	c-wp-Objects-dictobject-c-ensure-managed-dict-L7995	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	8027	8055	ensure_nonmanaged_dict	ensure_nonmanaged_dict(PyObject *obj, PyObject **dictptr)	modelled	c-wp-Objects-dictobject-c-ensure-nonmanaged-dict-L8027	c-wp (CPython 3.15.2 source-AST mirror)
@@ -284,7 +284,7 @@ Objects/dictobject.c	8281	8297	_PyObject_InlineValuesConsistencyCheck	_PyObject_
 Objects/dictobject.c	8303	8311	frozendict_getnewargs	frozendict_getnewargs(PyObject *op, PyObject *Py_UNUSED(dummy))	modelled	c-wp-Objects-dictobject-c-frozendict-getnewargs-L8303	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	8342	8360	frozendict_repr	frozendict_repr(PyObject *self)	modelled	dict-repr-body	
 Objects/dictobject.c	8363	8366	_shuffle_bits	_shuffle_bits(Py_uhash_t h)	modelled	c-wp-Objects-dictobject-c-shuffle-bits-L8363	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/dictobject.c	8371	8398	frozendict_pair_hash	frozendict_pair_hash(Py_hash_t key_hash, PyObject *value)	todo		changed-in-3.15: new function
+Objects/dictobject.c	8371	8398	frozendict_pair_hash	frozendict_pair_hash(Py_hash_t key_hash, PyObject *value)	modelled	c-wp-Objects-dictobject-c-frozendict-pair-hash-L8371	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	8403	8449	frozendict_hash	frozendict_hash(PyObject *op)	modelled	c-wp-Objects-dictobject-c-frozendict-hash-L8403	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	8455	8466	frozendict_new_untracked	frozendict_new_untracked(PyTypeObject *type)	modelled	c-wp-Objects-dictobject-c-frozendict-new-untracked-L8455	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	8469	8488	frozendict_new	frozendict_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	modelled	c-wp-Objects-dictobject-c-frozendict-new-L8469	c-wp (CPython 3.15.2 source-AST mirror)

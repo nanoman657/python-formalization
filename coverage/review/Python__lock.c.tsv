@@ -32,3 +32,4 @@ Python/lock.c	644	_PySeqLock_AfterFork	FAITHFUL	-	-	-	Exclusion reason verified:
 Python/lock.c	658	PyMutex_Lock	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (PyMutex_Lock)
 Python/lock.c	665	PyMutex_Unlock	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (PyMutex_Unlock)
 Python/lock.c	675	PyMutex_IsLocked	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/lock.c (PyMutex_IsLocked)
+Python/lock.c	356	_PyOnceFlag_CallOnceSlow	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-lock-c-PyOnceFlag-CallOnceSlow-L356) at Python/lock.c:356-387 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

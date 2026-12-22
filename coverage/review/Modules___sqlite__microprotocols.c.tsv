@@ -1,3 +1,4 @@
 file	line	name	verdict	mirror	property	settled	reason
 Modules/_sqlite/microprotocols.c	36	pysqlite_microprotocols_init	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sqlite-microprotocols-c-pysqlite-microprotocols-init-L36) at Modules/_sqlite/microprotocols.c:36-46 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Modules/_sqlite/microprotocols.c	52	pysqlite_microprotocols_add	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sqlite-microprotocols-c-pysqlite-microprotocols-add-L52) at Modules/_sqlite/microprotocols.c:52-69 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_sqlite/microprotocols.c	74	pysqlite_microprotocols_adapt	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sqlite-microprotocols-c-pysqlite-microprotocols-adapt-L74) at Modules/_sqlite/microprotocols.c:74-143 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

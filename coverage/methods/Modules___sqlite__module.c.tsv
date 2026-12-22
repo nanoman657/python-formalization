@@ -10,7 +10,7 @@ Modules/_sqlite/module.c	223	231	load_functools_lru_cache	load_functools_lru_cac
 Modules/_sqlite/module.c	384	394	add_error_constants	add_error_constants(PyObject *module)	modelled	c-wp-Modules-sqlite-module-c-add-error-constants-L384	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/module.c	397	406	pysqlite_error_name	pysqlite_error_name(int rc)	modelled	c-wp-Modules-sqlite-module-c-pysqlite-error-name-L397	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/module.c	409	440	add_keyword_tuple	add_keyword_tuple(PyObject *module)	modelled	c-wp-Modules-sqlite-module-c-add-keyword-tuple-L409	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_sqlite/module.c	443	542	add_integer_constants	add_integer_constants(PyObject *module) {	todo		
+Modules/_sqlite/module.c	443	542	add_integer_constants	add_integer_constants(PyObject *module) {	modelled	c-wp-Modules-sqlite-module-c-add-integer-constants-L443	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/module.c	548	564	get_threadsafety	get_threadsafety(pysqlite_state *state)	modelled	c-wp-Modules-sqlite-module-c-get-threadsafety-L548	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/module.c	567	597	module_traverse	module_traverse(PyObject *module, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (module_traverse)
 Modules/_sqlite/module.c	600	640	module_clear	module_clear(PyObject *module)	excluded		no-behaviour: GC/dealloc/free plumbing (module_clear)

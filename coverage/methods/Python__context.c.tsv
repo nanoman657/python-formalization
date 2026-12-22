@@ -7,7 +7,7 @@ Python/context.c	113	116	PyContext_New	PyContext_New(void)	modelled	c-wp-Python-
 Python/context.c	120	128	PyContext_Copy	PyContext_Copy(PyObject * octx)	modelled	c-wp-Python-context-c-PyContext-Copy-L120	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	132	140	PyContext_CopyCurrent	PyContext_CopyCurrent(void)	modelled	c-wp-Python-context-c-PyContext-CopyCurrent-L132	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	143	151	context_event_name	context_event_name(PyContextEvent event) {	modelled	c-wp-Python-context-c-context-event-name-L143	c-wp (CPython 3.15.2 source-AST mirror)
-Python/context.c	154	182	notify_context_watchers	notify_context_watchers(PyThreadState *ts, PyContextEvent event, PyObject *ctx)	todo		changed-in-3.15:
+Python/context.c	154	182	notify_context_watchers	notify_context_watchers(PyThreadState *ts, PyContextEvent event, PyObject *ctx)	modelled	c-wp-Python-context-c-notify-context-watchers-L154	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	186	201	PyContext_AddWatcher	PyContext_AddWatcher(PyContext_WatchCallback callback)	modelled	c-wp-Python-context-c-PyContext-AddWatcher-L186	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	205	220	PyContext_ClearWatcher	PyContext_ClearWatcher(int watcher_id)	modelled	c-wp-Python-context-c-PyContext-ClearWatcher-L205	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	224	230	context_switched	context_switched(PyThreadState *ts)	modelled	c-wp-Python-context-c-context-switched-L224	c-wp (CPython 3.15.2 source-AST mirror)
@@ -16,9 +16,9 @@ Python/context.c	259	264	PyContext_Enter	PyContext_Enter(PyObject *octx)	modelle
 Python/context.c	268	294	_PyContext_Exit	_PyContext_Exit(PyThreadState *ts, PyObject *octx)	modelled	c-wp-Python-context-c-PyContext-Exit-L268	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	297	302	PyContext_Exit	PyContext_Exit(PyObject *octx)	modelled	c-wp-Python-context-c-PyContext-Exit-L297	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	306	315	PyContextVar_New	PyContextVar_New(const char *name, PyObject *def)	modelled	c-wp-Python-context-c-PyContextVar-New-L306	c-wp (CPython 3.15.2 source-AST mirror)
-Python/context.c	319	382	PyContextVar_Get	PyContextVar_Get(PyObject *ovar, PyObject *def, PyObject **val)	todo		changed-in-3.15:
-Python/context.c	386	416	PyContextVar_Set	PyContextVar_Set(PyObject *ovar, PyObject *val)	todo		changed-in-3.15:
-Python/context.c	420	454	PyContextVar_Reset	PyContextVar_Reset(PyObject *ovar, PyObject *otok)	todo		
+Python/context.c	319	382	PyContextVar_Get	PyContextVar_Get(PyObject *ovar, PyObject *def, PyObject **val)	modelled	c-wp-Python-context-c-PyContextVar-Get-L319	c-wp (CPython 3.15.2 source-AST mirror)
+Python/context.c	386	416	PyContextVar_Set	PyContextVar_Set(PyObject *ovar, PyObject *val)	modelled	c-wp-Python-context-c-PyContextVar-Set-L386	c-wp (CPython 3.15.2 source-AST mirror)
+Python/context.c	420	454	PyContextVar_Reset	PyContextVar_Reset(PyObject *ovar, PyObject *otok)	modelled	c-wp-Python-context-c-PyContextVar-Reset-L420	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	469	485	_context_alloc	_context_alloc(void)	modelled	c-wp-Python-context-c-context-alloc-L469	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	489	504	context_new_empty	context_new_empty(void)	modelled	c-wp-Python-context-c-context-new-empty-L489	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	508	519	context_new_from_vars	context_new_from_vars(PyHamtObject *vars)	modelled	c-wp-Python-context-c-context-new-from-vars-L508	c-wp (CPython 3.15.2 source-AST mirror)
@@ -29,7 +29,7 @@ Python/context.c	562	568	context_tp_clear	context_tp_clear(PyObject *op)	exclude
 Python/context.c	571	577	context_tp_traverse	context_tp_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (context_tp_traverse)
 Python/context.c	580	590	context_tp_dealloc	context_tp_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (context_tp_dealloc)
 Python/context.c	593	600	context_tp_iter	context_tp_iter(PyObject *op)	modelled	c-wp-Python-context-c-context-tp-iter-L593	c-wp (CPython 3.15.2 source-AST mirror)
-Python/context.c	603	630	context_tp_richcompare	context_tp_richcompare(PyObject *v, PyObject *w, int op)	todo		changed-in-3.15:
+Python/context.c	603	630	context_tp_richcompare	context_tp_richcompare(PyObject *v, PyObject *w, int op)	modelled	c-wp-Python-context-c-context-tp-richcompare-L603	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	633	640	context_tp_len	context_tp_len(PyObject *op)	modelled	c-wp-Python-context-c-context-tp-len-L633	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	643	662	context_tp_subscript	context_tp_subscript(PyObject *op, PyObject *key)	modelled	c-wp-Python-context-c-context-tp-subscript-L643	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	665	676	context_tp_contains	context_tp_contains(PyObject *op, PyObject *key)	modelled	c-wp-Python-context-c-context-tp-contains-L665	c-wp (CPython 3.15.2 source-AST mirror)
@@ -42,13 +42,13 @@ Python/context.c	787	811	context_run	context_run(PyObject *self, PyObject *const
 Python/context.c	857	883	contextvar_set	contextvar_set(PyContextVar *var, PyObject *val)	todo		changed-in-3.15:
 Python/context.c	886	911	contextvar_del	contextvar_del(PyContextVar *var)	todo		changed-in-3.15:
 Python/context.c	914	939	contextvar_generate_hash	contextvar_generate_hash(void *addr, PyObject *name)	modelled	c-wp-Python-context-c-contextvar-generate-hash-L914	c-wp (CPython 3.15.2 source-AST mirror)
-Python/context.c	942	976	contextvar_new	contextvar_new(PyObject *name, PyObject *def)	todo		
+Python/context.c	942	976	contextvar_new	contextvar_new(PyObject *name, PyObject *def)	modelled	c-wp-Python-context-c-contextvar-new-L942	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	989	1002	contextvar_tp_new	contextvar_tp_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	modelled	c-wp-Python-context-c-contextvar-tp-new-L989	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	1005	1016	contextvar_tp_clear	contextvar_tp_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (contextvar_tp_clear)
 Python/context.c	1019	1025	contextvar_tp_traverse	contextvar_tp_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (contextvar_tp_traverse)
 Python/context.c	1028	1033	contextvar_tp_dealloc	contextvar_tp_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (contextvar_tp_dealloc)
 Python/context.c	1036	1040	contextvar_tp_hash	contextvar_tp_hash(PyObject *op)	modelled	c-wp-Python-context-c-contextvar-tp-hash-L1036	c-wp (CPython 3.15.2 source-AST mirror)
-Python/context.c	1043	1080	contextvar_tp_repr	contextvar_tp_repr(PyObject *op)	todo		
+Python/context.c	1043	1080	contextvar_tp_repr	contextvar_tp_repr(PyObject *op)	modelled	c-wp-Python-context-c-contextvar-tp-repr-L1043	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	1100	1114	_contextvars_ContextVar_get_impl	_contextvars_ContextVar_get_impl(PyContextVar *self, PyObject *default_value) /*[clinic end generated code: output=0746bd0aa2ced7bf input=83814c6aef4a9fe3]*/	modelled	c-wp-Python-context-c-contextvars-ContextVar-get-impl-L1100	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	1132	1136	_contextvars_ContextVar_set_impl	_contextvars_ContextVar_set_impl(PyContextVar *self, PyObject *value) /*[clinic end generated code: output=1b562d35cc79c806 input=04ef8dcd810f5be6]*/	modelled	c-wp-Python-context-c-contextvars-ContextVar-set-impl-L1132	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	1150	1164	_contextvars_ContextVar_reset_impl	_contextvars_ContextVar_reset_impl(PyContextVar *self, PyObject *token) /*[clinic end generated code: output=3205d2bdff568521 input=dd33cfcb18c00e37]*/	modelled	c-wp-Python-context-c-contextvars-ContextVar-reset-impl-L1150	c-wp (CPython 3.15.2 source-AST mirror)
@@ -56,7 +56,7 @@ Python/context.c	1215	1220	token_tp_new	token_tp_new(PyTypeObject *type, PyObjec
 Python/context.c	1223	1230	token_tp_clear	token_tp_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (token_tp_clear)
 Python/context.c	1233	1240	token_tp_traverse	token_tp_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (token_tp_traverse)
 Python/context.c	1243	1248	token_tp_dealloc	token_tp_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (token_tp_dealloc)
-Python/context.c	1251	1280	token_tp_repr	token_tp_repr(PyObject *op)	todo		
+Python/context.c	1251	1280	token_tp_repr	token_tp_repr(PyObject *op)	modelled	c-wp-Python-context-c-token-tp-repr-L1251	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	1283	1287	token_get_var	token_get_var(PyObject *op, void *Py_UNUSED(ignored))	modelled	c-wp-Python-context-c-token-get-var-L1283	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	1290	1298	token_get_old_value	token_get_old_value(PyObject *op, void *Py_UNUSED(ignored))	modelled	c-wp-Python-context-c-token-get-old-value-L1290	c-wp (CPython 3.15.2 source-AST mirror)
 Python/context.c	1313	1317	token_enter_impl	token_enter_impl(PyContextToken *self) /*[clinic end generated code: output=9af4d2054e93fb75 input=41a3d6c4195fd47a]*/	modelled	c-wp-Python-context-c-token-enter-impl-L1313	c-wp (CPython 3.15.2 source-AST mirror)

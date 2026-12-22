@@ -30,13 +30,13 @@ Python/pytime.c	587	590	_PyTime_FromTimespec	_PyTime_FromTimespec(PyTime_t *tp, 
 Python/pytime.c	596	614	pytime_fromtimeval	pytime_fromtimeval(PyTime_t *tp, struct timeval *tv, int raise_exc)	modelled	c-wp-Python-pytime-c-pytime-fromtimeval-L596	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	618	621	_PyTime_FromTimeval	_PyTime_FromTimeval(PyTime_t *tp, struct timeval *tv)	modelled	c-wp-Python-pytime-c-PyTime-FromTimeval-L618	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	626	647	pytime_from_double	pytime_from_double(PyTime_t *tp, double value, _PyTime_round_t round, long unit_to_ns)	modelled	c-wp-Python-pytime-c-pytime-from-double-L626	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pytime.c	651	686	pytime_from_object	pytime_from_object(PyTime_t *tp, PyObject *obj, _PyTime_round_t round, long unit_to_ns)	todo		changed-in-3.15:
+Python/pytime.c	651	686	pytime_from_object	pytime_from_object(PyTime_t *tp, PyObject *obj, _PyTime_round_t round, long unit_to_ns)	modelled	c-wp-Python-pytime-c-pytime-from-object-L651	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	690	693	_PyTime_FromSecondsObject	_PyTime_FromSecondsObject(PyTime_t *tp, PyObject *obj, _PyTime_round_t round)	modelled	c-wp-Python-pytime-c-PyTime-FromSecondsObject-L690	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	697	700	_PyTime_FromMillisecondsObject	_PyTime_FromMillisecondsObject(PyTime_t *tp, PyObject *obj, _PyTime_round_t round)	modelled	c-wp-Python-pytime-c-PyTime-FromMillisecondsObject-L697	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	704	720	PyTime_AsSecondsDouble	PyTime_AsSecondsDouble(PyTime_t ns)	modelled	c-wp-Python-pytime-c-PyTime-AsSecondsDouble-L704	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	724	727	_PyTime_FromSecondsDouble	_PyTime_FromSecondsDouble(double seconds, _PyTime_round_t round, PyTime_t *result)	modelled	c-wp-Python-pytime-c-PyTime-FromSecondsDouble-L724	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	731	752	pytime_divide_round_up	pytime_divide_round_up(const PyTime_t t, const PyTime_t k)	modelled	c-wp-Python-pytime-c-pytime-divide-round-up-L731	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pytime.c	756	794	pytime_divide	pytime_divide(const PyTime_t t, const PyTime_t k, const _PyTime_round_t round)	todo		
+Python/pytime.c	756	794	pytime_divide	pytime_divide(const PyTime_t t, const PyTime_t k, const _PyTime_round_t round)	modelled	c-wp-Python-pytime-c-pytime-divide-L756	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	802	822	pytime_divmod	pytime_divmod(const PyTime_t t, const PyTime_t k, PyTime_t *pq, PyTime_t *pr)	modelled	c-wp-Python-pytime-c-pytime-divmod-L802	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	827	830	_PyTime_As100Nanoseconds	_PyTime_As100Nanoseconds(PyTime_t ns, _PyTime_round_t round)	excluded		platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Python/pytime.c); not in the Linux build this project models
 Python/pytime.c	835	838	_PyTime_AsMicroseconds	_PyTime_AsMicroseconds(PyTime_t ns, _PyTime_round_t round)	modelled	c-wp-Python-pytime-c-PyTime-AsMicroseconds-L835	c-wp (CPython 3.15.2 source-AST mirror)
@@ -49,7 +49,7 @@ Python/pytime.c	904	918	_PyTime_AsTimevalTime_t	_PyTime_AsTimevalTime_t(PyTime_t
 Python/pytime.c	923	939	pytime_as_timespec	pytime_as_timespec(PyTime_t ns, struct timespec *ts, int raise_exc)	todo		
 Python/pytime.c	942	945	_PyTime_AsTimespec_clamp	_PyTime_AsTimespec_clamp(PyTime_t t, struct timespec *ts)	modelled	c-wp-Python-pytime-c-PyTime-AsTimespec-clamp-L942	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	948	951	_PyTime_AsTimespec	_PyTime_AsTimespec(PyTime_t t, struct timespec *ts)	modelled	c-wp-Python-pytime-c-PyTime-AsTimespec-L948	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pytime.c	957	1059	py_get_system_clock	py_get_system_clock(PyTime_t *tp, _Py_clock_info_t *info, int raise_exc)	todo		changed-in-3.15:
+Python/pytime.c	957	1059	py_get_system_clock	py_get_system_clock(PyTime_t *tp, _Py_clock_info_t *info, int raise_exc)	modelled	c-wp-Python-pytime-c-py-get-system-clock-L957	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	1063	1070	PyTime_Time	PyTime_Time(PyTime_t *result)	modelled	c-wp-Python-pytime-c-PyTime-Time-L1063	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	1074	1081	PyTime_TimeRaw	PyTime_TimeRaw(PyTime_t *result)	modelled	c-wp-Python-pytime-c-PyTime-TimeRaw-L1074	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	1085	1088	_PyTime_TimeWithInfo	_PyTime_TimeWithInfo(PyTime_t *t, _Py_clock_info_t *info)	modelled	c-wp-Python-pytime-c-PyTime-TimeWithInfo-L1085	c-wp (CPython 3.15.2 source-AST mirror)
@@ -57,7 +57,7 @@ Python/pytime.c	1093	1114	py_win_perf_counter_frequency	py_win_perf_counter_freq
 Python/pytime.c	1119	1143	py_get_win_perf_counter	py_get_win_perf_counter(PyTime_t *tp, _Py_clock_info_t *info, int raise_exc)	excluded		platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Python/pytime.c); not in the Linux build this project models
 Python/pytime.c	1149	1174	py_mach_timebase_info	py_mach_timebase_info(_PyTimeFraction *base)	todo		
 Python/pytime.c	1178	1187	_PyTime_Init	_PyTime_Init(struct _Py_time_runtime_state *state)	modelled	c-wp-Python-pytime-c-PyTime-Init-L1178	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pytime.c	1191	1273	py_get_monotonic_clock	py_get_monotonic_clock(PyTime_t *tp, _Py_clock_info_t *info, int raise_exc)	todo		
+Python/pytime.c	1191	1273	py_get_monotonic_clock	py_get_monotonic_clock(PyTime_t *tp, _Py_clock_info_t *info, int raise_exc)	modelled	c-wp-Python-pytime-c-py-get-monotonic-clock-L1191	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	1277	1284	PyTime_Monotonic	PyTime_Monotonic(PyTime_t *result)	modelled	c-wp-Python-pytime-c-PyTime-Monotonic-L1277	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	1288	1295	PyTime_MonotonicRaw	PyTime_MonotonicRaw(PyTime_t *result)	modelled	c-wp-Python-pytime-c-PyTime-MonotonicRaw-L1288	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pytime.c	1299	1302	_PyTime_MonotonicWithInfo	_PyTime_MonotonicWithInfo(PyTime_t *tp, _Py_clock_info_t *info)	modelled	c-wp-Python-pytime-c-PyTime-MonotonicWithInfo-L1299	c-wp (CPython 3.15.2 source-AST mirror)

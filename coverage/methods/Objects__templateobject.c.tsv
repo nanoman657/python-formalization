@@ -3,7 +3,7 @@ Objects/templateobject.c	19	39	templateiter_next	templateiter_next(PyObject *op)
 Objects/templateobject.c	42	47	templateiter_dealloc	templateiter_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (templateiter_dealloc)
 Objects/templateobject.c	50	56	templateiter_clear	templateiter_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (templateiter_clear)
 Objects/templateobject.c	59	65	templateiter_traverse	templateiter_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (templateiter_traverse)
-Objects/templateobject.c	93	183	template_new	template_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		
+Objects/templateobject.c	93	183	template_new	template_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	modelled	c-wp-Objects-templateobject-c-template-new-L93	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/templateobject.c	186	191	template_dealloc	template_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (template_dealloc)
 Objects/templateobject.c	194	200	template_clear	template_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (template_clear)
 Objects/templateobject.c	203	209	template_traverse	template_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (template_traverse)

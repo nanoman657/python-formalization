@@ -6,3 +6,4 @@ Python/pyhash.c	215	PyHash_GetFuncDef	FAITHFUL	yes	yes	yes	Verified CFunc source
 Python/pyhash.c	472	_Py_KeyedHash	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyhash-c-Py-KeyedHash-L472) at Python/pyhash.c:472-475 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/pyhash.c	480	pysiphash	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyhash-c-pysiphash-L480) at Python/pyhash.c:480-484 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/pyhash.c	491	pysiphash	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyhash-c-pysiphash-L491) at Python/pyhash.c:491-495 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pyhash.c	87	_Py_HashDouble	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyhash-c-Py-HashDouble-L87) at Python/pyhash.c:87-130 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

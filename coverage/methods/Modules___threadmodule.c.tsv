@@ -59,16 +59,16 @@ Modules/_threadmodule.c	1288	1305	rlock_repr	rlock_repr(PyObject *op)	excluded		
 Modules/_threadmodule.c	1314	1319	_thread_RLock__at_fork_reinit_impl	_thread_RLock__at_fork_reinit_impl(rlockobject *self) /*[clinic end generated code: output=d77a4ce40351817c input=a3b625b026a8df4f]*/	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (_thread_RLock__at_fork_reinit_impl)
 Modules/_threadmodule.c	1419	1426	localdummy_dealloc	localdummy_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (localdummy_dealloc)
 Modules/_threadmodule.c	1469	1500	create_sentinel_wr	create_sentinel_wr(localobject *self)	modelled	c-wp-Modules-threadmodule-c-create-sentinel-wr-L1469	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_threadmodule.c	1503	1564	local_new	local_new(PyTypeObject *type, PyObject *args, PyObject *kw)	todo		changed-in-3.15:
+Modules/_threadmodule.c	1503	1564	local_new	local_new(PyTypeObject *type, PyObject *args, PyObject *kw)	modelled	c-wp-Modules-threadmodule-c-local-new-L1503	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_threadmodule.c	1567	1576	local_traverse	local_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (local_traverse)
 Modules/_threadmodule.c	1579	1587	local_clear	local_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (local_clear)
 Modules/_threadmodule.c	1590	1603	local_dealloc	local_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (local_dealloc)
 Modules/_threadmodule.c	1607	1628	create_localdummies	create_localdummies(thread_module_state *state)	modelled	c-wp-Modules-threadmodule-c-create-localdummies-L1607	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_threadmodule.c	1634	1690	create_localsdict	create_localsdict(localobject *self, thread_module_state *state, PyObject **localsdict, PyObject **sentinel_wr)	todo		
-Modules/_threadmodule.c	1696	1745	_ldict	_ldict(localobject *self, thread_module_state *state)	todo		
-Modules/_threadmodule.c	1748	1778	local_setattro	local_setattro(PyObject *op, PyObject *name, PyObject *v)	todo		
-Modules/_threadmodule.c	1808	1847	local_getattro	local_getattro(PyObject *op, PyObject *name)	todo		
-Modules/_threadmodule.c	1852	1878	clear_locals	clear_locals(PyObject *locals_and_key, PyObject *dummyweakref)	todo		
+Modules/_threadmodule.c	1634	1690	create_localsdict	create_localsdict(localobject *self, thread_module_state *state, PyObject **localsdict, PyObject **sentinel_wr)	modelled	c-wp-Modules-threadmodule-c-create-localsdict-L1634	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_threadmodule.c	1696	1745	_ldict	_ldict(localobject *self, thread_module_state *state)	modelled	c-wp-Modules-threadmodule-c-ldict-L1696	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_threadmodule.c	1748	1778	local_setattro	local_setattro(PyObject *op, PyObject *name, PyObject *v)	modelled	c-wp-Modules-threadmodule-c-local-setattro-L1748	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_threadmodule.c	1808	1847	local_getattro	local_getattro(PyObject *op, PyObject *name)	modelled	c-wp-Modules-threadmodule-c-local-getattro-L1808	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_threadmodule.c	1852	1878	clear_locals	clear_locals(PyObject *locals_and_key, PyObject *dummyweakref)	modelled	c-wp-Modules-threadmodule-c-clear-locals-L1852	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_threadmodule.c	1883	1892	thread_daemon_threads_allowed	thread_daemon_threads_allowed(PyObject *module, PyObject *Py_UNUSED(ignored))	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (thread_daemon_threads_allowed)
 Modules/_threadmodule.c	1902	1932	do_start_new_thread	do_start_new_thread(thread_module_state *state, PyObject *func, PyObject *args, PyObject *kwargs, ThreadHandle *handle, int daemon)	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (do_start_new_thread)
 Modules/_threadmodule.c	1935	1978	thread_PyThread_start_new_thread	thread_PyThread_start_new_thread(PyObject *module, PyObject *fargs)	excluded		platform: OS thread/synchronization primitive in Modules/_threadmodule.c (thread_PyThread_start_new_thread)

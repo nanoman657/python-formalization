@@ -162,6 +162,54 @@ import PyLean.CWP.CWave28b
 import PyLean.CWP.CWave28c
 import PyLean.CWP.CWave28d
 import PyLean.CWP.CWave28e
+import PyLean.CWP.CWave29a
+import PyLean.CWP.CWave29b
+import PyLean.CWP.CWave29c
+import PyLean.CWP.CWave29d
+import PyLean.CWP.CWave29e
+import PyLean.CWP.CWave29f
+import PyLean.CWP.CWave29g
+import PyLean.CWP.CWave29h
+import PyLean.CWP.CWave29i
+import PyLean.CWP.CWave29j
+import PyLean.CWP.CWave29k
+import PyLean.CWP.CWave29l
+import PyLean.CWP.CWave29m
+import PyLean.CWP.CWave29n
+import PyLean.CWP.CWave29o
+import PyLean.CWP.CWave29p
+import PyLean.CWP.CWave29q
+import PyLean.CWP.CWave29r
+import PyLean.CWP.CWave29s
+import PyLean.CWP.CWave29t
+import PyLean.CWP.CWave29u
+import PyLean.CWP.CWave29v
+import PyLean.CWP.CWave29w
+import PyLean.CWP.CWave29x
+import PyLean.CWP.CWave29y
+import PyLean.CWP.CWave29z
+import PyLean.CWP.CWave29aa
+import PyLean.CWP.CWave29ab
+import PyLean.CWP.CWave29ac
+import PyLean.CWP.CWave29ad
+import PyLean.CWP.CWave29ae
+import PyLean.CWP.CWave29af
+import PyLean.CWP.CWave29ag
+import PyLean.CWP.CWave29ah
+import PyLean.CWP.CWave29ai
+import PyLean.CWP.CWave29aj
+import PyLean.CWP.CWave29ak
+import PyLean.CWP.CWave29al
+import PyLean.CWP.CWave29am
+import PyLean.CWP.CWave29an
+import PyLean.CWP.CWave29ao
+import PyLean.CWP.CWave29ap
+import PyLean.CWP.CWave29aq
+import PyLean.CWP.CWave29ar
+import PyLean.CWP.CWave29as
+import PyLean.CWP.CWave29at
+import PyLean.CWP.CWave29au
+import PyLean.CWP.CWave29av
 
 /-!
 PyLean.CWP — Aggregator module for C-level formalization entries emitted by
@@ -332,6 +380,54 @@ def entries : List Entry :=
   PyLean.CWP.CWave28b.entries ++
   PyLean.CWP.CWave28c.entries ++
   PyLean.CWP.CWave28d.entries ++
-  PyLean.CWP.CWave28e.entries
+  PyLean.CWP.CWave28e.entries ++
+  PyLean.CWP.CWave29a.entries ++
+  PyLean.CWP.CWave29b.entries ++
+  PyLean.CWP.CWave29c.entries ++
+  PyLean.CWP.CWave29d.entries ++
+  PyLean.CWP.CWave29e.entries ++
+  PyLean.CWP.CWave29f.entries ++
+  PyLean.CWP.CWave29g.entries ++
+  PyLean.CWP.CWave29h.entries ++
+  PyLean.CWP.CWave29i.entries ++
+  PyLean.CWP.CWave29j.entries ++
+  PyLean.CWP.CWave29k.entries ++
+  PyLean.CWP.CWave29l.entries ++
+  PyLean.CWP.CWave29m.entries ++
+  PyLean.CWP.CWave29n.entries ++
+  PyLean.CWP.CWave29o.entries ++
+  PyLean.CWP.CWave29p.entries ++
+  PyLean.CWP.CWave29q.entries ++
+  PyLean.CWP.CWave29r.entries ++
+  PyLean.CWP.CWave29s.entries ++
+  PyLean.CWP.CWave29t.entries ++
+  PyLean.CWP.CWave29u.entries ++
+  PyLean.CWP.CWave29v.entries ++
+  PyLean.CWP.CWave29w.entries ++
+  PyLean.CWP.CWave29x.entries ++
+  PyLean.CWP.CWave29y.entries ++
+  PyLean.CWP.CWave29z.entries ++
+  PyLean.CWP.CWave29aa.entries ++
+  PyLean.CWP.CWave29ab.entries ++
+  PyLean.CWP.CWave29ac.entries ++
+  PyLean.CWP.CWave29ad.entries ++
+  PyLean.CWP.CWave29ae.entries ++
+  PyLean.CWP.CWave29af.entries ++
+  PyLean.CWP.CWave29ag.entries ++
+  PyLean.CWP.CWave29ah.entries ++
+  PyLean.CWP.CWave29ai.entries ++
+  PyLean.CWP.CWave29aj.entries ++
+  PyLean.CWP.CWave29ak.entries ++
+  PyLean.CWP.CWave29al.entries ++
+  PyLean.CWP.CWave29am.entries ++
+  PyLean.CWP.CWave29an.entries ++
+  PyLean.CWP.CWave29ao.entries ++
+  PyLean.CWP.CWave29ap.entries ++
+  PyLean.CWP.CWave29aq.entries ++
+  PyLean.CWP.CWave29ar.entries ++
+  PyLean.CWP.CWave29as.entries ++
+  PyLean.CWP.CWave29at.entries ++
+  PyLean.CWP.CWave29au.entries ++
+  PyLean.CWP.CWave29av.entries
 
 end PyLean.CWP

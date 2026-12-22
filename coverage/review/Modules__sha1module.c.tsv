@@ -15,3 +15,4 @@ Modules/sha1module.c	333	_sha1_clear	FAITHFUL	-	-	-	Exclusion reason verified: n
 Modules/sha1module.c	341	_sha1_free	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha1module-c-sha1-free-L341) at Modules/sha1module.c:341-344 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Modules/sha1module.c	347	_sha1_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (_sha1_exec)
 Modules/sha1module.c	392	PyInit__sha1	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__sha1)
+Modules/sha1module.c	271	_sha1_sha1_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha1module-c-sha1-sha1-impl-L271) at Modules/sha1module.c:271-314 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

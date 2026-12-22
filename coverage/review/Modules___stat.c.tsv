@@ -4,3 +4,5 @@ Modules/_stat.c	392	stat_S_IFMT	FAITHFUL	yes	yes	yes	Verified CFunc source-AST m
 Modules/_stat.c	453	stat_filemode	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-stat-c-stat-filemode-L453) at Modules/_stat.c:453-465 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Modules/_stat.c	564	stat_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (stat_exec)
 Modules/_stat.c	710	PyInit__stat	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__stat)
+Modules/_stat.c	293	_PyLong_AsMode_t	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-stat-c-PyLong-AsMode-t-L293) at Modules/_stat.c:293-320 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_stat.c	404	filetype	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-stat-c-filetype-L404) at Modules/_stat.c:404-421 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

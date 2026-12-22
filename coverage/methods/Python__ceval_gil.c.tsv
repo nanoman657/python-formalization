@@ -3,11 +3,11 @@ Python/ceval_gil.c	55	68	copy_eval_breaker_bits	copy_eval_breaker_bits(uintptr_t
 Python/ceval_gil.c	73	99	update_eval_breaker_for_thread	update_eval_breaker_for_thread(PyInterpreterState *interp, PyThreadState *tstate)	modelled	c-wp-Python-ceval-gil-c-update-eval-breaker-for-thread-L73	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	149	153	_gil_initialize	static void _gil_initialize(struct _gil_runtime_state *gil)	modelled	c-wp-Python-ceval-gil-c-gil-initialize-L149	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	155	161	gil_created	static int gil_created(struct _gil_runtime_state *gil)	modelled	c-wp-Python-ceval-gil-c-gil-created-L155	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ceval_gil.c	163	176	create_gil	static void create_gil(struct _gil_runtime_state *gil)	todo		
-Python/ceval_gil.c	178	191	destroy_gil	static void destroy_gil(struct _gil_runtime_state *gil)	todo		
+Python/ceval_gil.c	163	176	create_gil	static void create_gil(struct _gil_runtime_state *gil)	modelled	c-wp-Python-ceval-gil-c-create-gil-L163	c-wp (CPython 3.15.2 source-AST mirror)
+Python/ceval_gil.c	178	191	destroy_gil	static void destroy_gil(struct _gil_runtime_state *gil)	modelled	c-wp-Python-ceval-gil-c-destroy-gil-L178	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	194	199	recreate_gil	static void recreate_gil(struct _gil_runtime_state *gil)	modelled	c-wp-Python-ceval-gil-c-recreate-gil-L194	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ceval_gil.c	203	214	drop_gil_impl	drop_gil_impl(PyThreadState *tstate, struct _gil_runtime_state *gil)	todo		changed-in-3.15:
-Python/ceval_gil.c	217	276	drop_gil	drop_gil(PyInterpreterState *interp, PyThreadState *tstate, int final_release)	todo		
+Python/ceval_gil.c	203	214	drop_gil_impl	drop_gil_impl(PyThreadState *tstate, struct _gil_runtime_state *gil)	modelled	c-wp-Python-ceval-gil-c-drop-gil-impl-L203	c-wp (CPython 3.15.2 source-AST mirror)
+Python/ceval_gil.c	217	276	drop_gil	drop_gil(PyInterpreterState *interp, PyThreadState *tstate, int final_release)	modelled	c-wp-Python-ceval-gil-c-drop-gil-L217	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	286	422	take_gil	take_gil(PyThreadState *tstate)	todo		changed-in-3.15:
 Python/ceval_gil.c	424	430	_PyEval_SetSwitchInterval	void _PyEval_SetSwitchInterval(unsigned long microseconds)	modelled	c-wp-Python-ceval-gil-c-PyEval-SetSwitchInterval-L424	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	432	438	_PyEval_GetSwitchInterval	unsigned long _PyEval_GetSwitchInterval(void)	modelled	c-wp-Python-ceval-gil-c-PyEval-GetSwitchInterval-L432	c-wp (CPython 3.15.2 source-AST mirror)
@@ -30,8 +30,8 @@ Python/ceval_gil.c	623	639	_PyEval_ReInitThreads	_PyEval_ReInitThreads(PyThreadS
 Python/ceval_gil.c	643	648	PyEval_SaveThread	PyEval_SaveThread(void)	modelled	c-wp-Python-ceval-gil-c-PyEval-SaveThread-L643	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	651	663	PyEval_RestoreThread	PyEval_RestoreThread(PyThreadState *tstate)	modelled	c-wp-Python-ceval-gil-c-PyEval-RestoreThread-L651	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	667	670	_PyEval_SignalReceived	_PyEval_SignalReceived(void)	modelled	c-wp-Python-ceval-gil-c-PyEval-SignalReceived-L667	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ceval_gil.c	675	690	signal_active_thread	signal_active_thread(PyInterpreterState *interp, uintptr_t bit)	todo		
-Python/ceval_gil.c	718	741	_push_pending_call	_push_pending_call(struct _pending_calls *pending, _Py_pending_call_func func, void *arg, int flags)	todo		
+Python/ceval_gil.c	675	690	signal_active_thread	signal_active_thread(PyInterpreterState *interp, uintptr_t bit)	modelled	c-wp-Python-ceval-gil-c-signal-active-thread-L675	c-wp (CPython 3.15.2 source-AST mirror)
+Python/ceval_gil.c	718	741	_push_pending_call	_push_pending_call(struct _pending_calls *pending, _Py_pending_call_func func, void *arg, int flags)	modelled	c-wp-Python-ceval-gil-c-push-pending-call-L718	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	744	758	_next_pending_call	_next_pending_call(struct _pending_calls *pending, int (**func)(void *), void **arg, int *flags)	modelled	c-wp-Python-ceval-gil-c-next-pending-call-L744	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	762	772	_pop_pending_call	_pop_pending_call(struct _pending_calls *pending, int (**func)(void *), void **arg, int *flags)	modelled	c-wp-Python-ceval-gil-c-pop-pending-call-L762	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	780	808	_PyEval_AddPendingCall	_PyEval_AddPendingCall(PyInterpreterState *interp, _Py_pending_call_func func, void *arg, int flags)	modelled	c-wp-Python-ceval-gil-c-PyEval-AddPendingCall-L780	c-wp (CPython 3.15.2 source-AST mirror)
@@ -48,11 +48,11 @@ Python/ceval_gil.c	998	1031	_Py_FinishPendingCalls	_Py_FinishPendingCalls(PyThre
 Python/ceval_gil.c	1034	1054	_PyEval_MakePendingCalls	_PyEval_MakePendingCalls(PyThreadState *tstate)	modelled	c-wp-Python-ceval-gil-c-PyEval-MakePendingCalls-L1034	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	1059	1071	Py_MakePendingCalls	Py_MakePendingCalls(void)	modelled	c-wp-Python-ceval-gil-c-Py-MakePendingCalls-L1059	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	1074	1077	_PyEval_InitState	_PyEval_InitState(PyInterpreterState *interp)	modelled	c-wp-Python-ceval-gil-c-PyEval-InitState-L1074	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ceval_gil.c	1081	1130	_PyEval_EnableGILTransient	_PyEval_EnableGILTransient(PyThreadState *tstate)	todo		
+Python/ceval_gil.c	1081	1130	_PyEval_EnableGILTransient	_PyEval_EnableGILTransient(PyThreadState *tstate)	modelled	c-wp-Python-ceval-gil-c-PyEval-EnableGILTransient-L1081	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	1133	1150	_PyEval_EnableGILPermanent	_PyEval_EnableGILPermanent(PyThreadState *tstate)	modelled	c-wp-Python-ceval-gil-c-PyEval-EnableGILPermanent-L1133	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	1153	1192	_PyEval_DisableGIL	_PyEval_DisableGIL(PyThreadState *tstate)	modelled	c-wp-Python-ceval-gil-c-PyEval-DisableGIL-L1153	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	1198	1217	run_remote_debugger_source	static inline int run_remote_debugger_source(PyObject *source)	modelled	c-wp-Python-ceval-gil-c-run-remote-debugger-source-L1198	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ceval_gil.c	1221	1256	run_remote_debugger_script	static inline void run_remote_debugger_script(PyObject *path)	todo		
-Python/ceval_gil.c	1258	1294	_PyRunRemoteDebugger	int _PyRunRemoteDebugger(PyThreadState *tstate)	todo		
-Python/ceval_gil.c	1357	1436	_Py_HandlePending	_Py_HandlePending(PyThreadState *tstate)	todo		changed-in-3.15:
+Python/ceval_gil.c	1221	1256	run_remote_debugger_script	static inline void run_remote_debugger_script(PyObject *path)	modelled	c-wp-Python-ceval-gil-c-run-remote-debugger-script-L1221	c-wp (CPython 3.15.2 source-AST mirror)
+Python/ceval_gil.c	1258	1294	_PyRunRemoteDebugger	int _PyRunRemoteDebugger(PyThreadState *tstate)	modelled	c-wp-Python-ceval-gil-c-PyRunRemoteDebugger-L1258	c-wp (CPython 3.15.2 source-AST mirror)
+Python/ceval_gil.c	1357	1436	_Py_HandlePending	_Py_HandlePending(PyThreadState *tstate)	modelled	c-wp-Python-ceval-gil-c-Py-HandlePending-L1357	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ceval_gil.c	1439	1451	_PyEval_RaiseAsyncExc	_PyEval_RaiseAsyncExc(PyThreadState *tstate)	modelled	c-wp-Python-ceval-gil-c-PyEval-RaiseAsyncExc-L1439	c-wp (CPython 3.15.2 source-AST mirror)

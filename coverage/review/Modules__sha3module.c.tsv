@@ -23,3 +23,5 @@ Modules/sha3module.c	636	_sha3_clear	FAITHFUL	-	-	-	Exclusion reason verified: n
 Modules/sha3module.c	649	_sha3_free	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha3module-c-sha3-free-L649) at Modules/sha3module.c:649-652 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Modules/sha3module.c	655	_sha3_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (_sha3_exec)
 Modules/sha3module.c	710	PyInit__sha3	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__sha3)
+Modules/sha3module.c	143	py_sha3_new_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha3module-c-py-sha3-new-impl-L143) at Modules/sha3module.c:143-216 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/sha3module.c	354	SHA3_get_name	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sha3module-c-SHA3-get-name-L354) at Modules/sha3module.c:354-377 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

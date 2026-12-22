@@ -4,9 +4,9 @@ Python/assemble.c	39	48	instr_size	instr_size(instruction *instr)	todo
 Python/assemble.c	62	87	assemble_init	assemble_init(struct assembler *a, int firstlineno)	todo		
 Python/assemble.c	90	95	assemble_free	assemble_free(struct assembler *a)	excluded		no-behaviour: GC/dealloc/free plumbing (assemble_free)
 Python/assemble.c	98	101	write_except_byte	write_except_byte(struct assembler *a, int byte) {	modelled	c-wp-Python-assemble-c-write-except-byte-L98	c-wp (CPython 3.15.2 source-AST mirror)
-Python/assemble.c	106	127	assemble_emit_exception_table_item	assemble_emit_exception_table_item(struct assembler *a, int value, int msb)	todo		
+Python/assemble.c	106	127	assemble_emit_exception_table_item	assemble_emit_exception_table_item(struct assembler *a, int value, int msb)	modelled	c-wp-Python-assemble-c-assemble-emit-exception-table-item-L106	c-wp (CPython 3.15.2 source-AST mirror)
 Python/assemble.c	133	155	assemble_emit_exception_table_entry	assemble_emit_exception_table_entry(struct assembler *a, int start, int end, int handler_offset, _PyExceptHandlerInfo *handler)	modelled	c-wp-Python-assemble-c-assemble-emit-exception-table-entry-L133	c-wp (CPython 3.15.2 source-AST mirror)
-Python/assemble.c	158	188	assemble_exception_table	assemble_exception_table(struct assembler *a, instr_sequence *instrs)	todo		
+Python/assemble.c	158	188	assemble_exception_table	assemble_exception_table(struct assembler *a, instr_sequence *instrs)	modelled	c-wp-Python-assemble-c-assemble-exception-table-L158	c-wp (CPython 3.15.2 source-AST mirror)
 Python/assemble.c	196	200	write_location_byte	write_location_byte(struct assembler* a, int val)	modelled	c-wp-Python-assemble-c-write-location-byte-L196	c-wp (CPython 3.15.2 source-AST mirror)
 Python/assemble.c	204	208	location_pointer	location_pointer(struct assembler* a)	modelled	c-wp-Python-assemble-c-location-pointer-L204	c-wp (CPython 3.15.2 source-AST mirror)
 Python/assemble.c	211	215	write_location_first_byte	write_location_first_byte(struct assembler* a, int code, int length)	modelled	c-wp-Python-assemble-c-write-location-first-byte-L211	c-wp (CPython 3.15.2 source-AST mirror)
@@ -17,15 +17,15 @@ Python/assemble.c	246	255	write_location_info_oneline_form	write_location_info_o
 Python/assemble.c	258	267	write_location_info_long_form	write_location_info_long_form(struct assembler* a, location loc, int length)	modelled	c-wp-Python-assemble-c-write-location-info-long-form-L258	c-wp (CPython 3.15.2 source-AST mirror)
 Python/assemble.c	270	273	write_location_info_none	write_location_info_none(struct assembler* a, int length)	modelled	c-wp-Python-assemble-c-write-location-info-none-L270	c-wp (CPython 3.15.2 source-AST mirror)
 Python/assemble.c	276	280	write_location_info_no_column	write_location_info_no_column(struct assembler* a, int length, int line_delta)	modelled	c-wp-Python-assemble-c-write-location-info-no-column-L276	c-wp (CPython 3.15.2 source-AST mirror)
-Python/assemble.c	286	321	write_location_info_entry	write_location_info_entry(struct assembler* a, location loc, int isize)	todo		
+Python/assemble.c	286	321	write_location_info_entry	write_location_info_entry(struct assembler* a, location loc, int isize)	modelled	c-wp-Python-assemble-c-write-location-info-entry-L286	c-wp (CPython 3.15.2 source-AST mirror)
 Python/assemble.c	324	334	assemble_emit_location	assemble_emit_location(struct assembler* a, location loc, int isize)	modelled	c-wp-Python-assemble-c-assemble-emit-location-L324	c-wp (CPython 3.15.2 source-AST mirror)
 Python/assemble.c	337	366	assemble_location_info	assemble_location_info(struct assembler *a, instr_sequence *instrs, int firstlineno)	todo		
 Python/assemble.c	369	405	write_instr	write_instr(_Py_CODEUNIT *codestr, instruction *instr, int ilen)	todo		
 Python/assemble.c	413	430	assemble_emit_instr	assemble_emit_instr(struct assembler *a, instruction *instr)	modelled	c-wp-Python-assemble-c-assemble-emit-instr-L413	c-wp (CPython 3.15.2 source-AST mirror)
-Python/assemble.c	433	456	assemble_emit	assemble_emit(struct assembler *a, instr_sequence *instrs, int first_lineno, PyObject *const_cache)	todo		
+Python/assemble.c	433	456	assemble_emit	assemble_emit(struct assembler *a, instr_sequence *instrs, int first_lineno, PyObject *const_cache)	modelled	c-wp-Python-assemble-c-assemble-emit-L433	c-wp (CPython 3.15.2 source-AST mirror)
 Python/assemble.c	459	478	dict_keys_inorder	dict_keys_inorder(PyObject *dict, Py_ssize_t offset)	modelled	c-wp-Python-assemble-c-dict-keys-inorder-L459	c-wp (CPython 3.15.2 source-AST mirror)
 Python/assemble.c	485	573	compute_localsplus_info	compute_localsplus_info(_PyCompile_CodeUnitMetadata *umd, int nlocalsplus, int flags, PyObject *names, PyObject *kinds)	todo		
 Python/assemble.c	576	669	makecode	makecode(_PyCompile_CodeUnitMetadata *umd, struct assembler *a, PyObject *const_cache, PyObject *constslist, int maxdepth, int nlocalsplus, int code_flags, PyObject *filename)	todo		
-Python/assemble.c	676	747	resolve_jump_offsets	resolve_jump_offsets(instr_sequence *instrs)	todo		
+Python/assemble.c	676	747	resolve_jump_offsets	resolve_jump_offsets(instr_sequence *instrs)	modelled	c-wp-Python-assemble-c-resolve-jump-offsets-L676	c-wp (CPython 3.15.2 source-AST mirror)
 Python/assemble.c	750	777	resolve_unconditional_jumps	resolve_unconditional_jumps(instr_sequence *instrs)	modelled	c-wp-Python-assemble-c-resolve-unconditional-jumps-L750	c-wp (CPython 3.15.2 source-AST mirror)
 Python/assemble.c	780	803	_PyAssemble_MakeCodeObject	_PyAssemble_MakeCodeObject(_PyCompile_CodeUnitMetadata *umd, PyObject *const_cache, PyObject *consts, int maxdepth, instr_sequence *instrs, int nlocalsplus, int code_flags, PyObject *filename)	modelled	c-wp-Python-assemble-c-PyAssemble-MakeCodeObject-L780	c-wp (CPython 3.15.2 source-AST mirror)

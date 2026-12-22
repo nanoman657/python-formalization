@@ -1,70 +1,70 @@
 file	line	endline	name	signature	status	entry	note
 Python/codegen.c	110	115	_Py_CArray_Init	_Py_CArray_Init(_Py_c_array_t* array, int item_size, int initial_num_entries) {	modelled	c-wp-Python-codegen-c-Py-CArray-Init-L110	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	118	124	_Py_CArray_Fini	_Py_CArray_Fini(_Py_c_array_t* array)	modelled	c-wp-Python-codegen-c-Py-CArray-Fini-L118	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	127	170	_Py_CArray_EnsureCapacity	_Py_CArray_EnsureCapacity(_Py_c_array_t *c_array, int idx)	todo		
+Python/codegen.c	127	170	_Py_CArray_EnsureCapacity	_Py_CArray_EnsureCapacity(_Py_c_array_t *c_array, int idx)	modelled	c-wp-Python-codegen-c-Py-CArray-EnsureCapacity-L127	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	260	273	codegen_addop_i	codegen_addop_i(instr_sequence *seq, int opcode, Py_ssize_t oparg, location loc)	modelled	c-wp-Python-codegen-c-codegen-addop-i-L260	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	282	287	codegen_addop_noarg	codegen_addop_noarg(instr_sequence *seq, int opcode, location loc)	modelled	c-wp-Python-codegen-c-codegen-addop-noarg-L282	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	296	304	codegen_addop_load_const	codegen_addop_load_const(compiler *c, location loc, PyObject *o)	modelled	c-wp-Python-codegen-c-codegen-addop-load-const-L296	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	313	321	codegen_addop_load_const_new	codegen_addop_load_const_new(compiler *c, location loc, PyObject *o)	modelled	c-wp-Python-codegen-c-codegen-addop-load-const-new-L313	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	331	338	codegen_addop_o	codegen_addop_o(compiler *c, location loc, int opcode, PyObject *dict, PyObject *o)	modelled	c-wp-Python-codegen-c-codegen-addop-o-L331	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	364	378	codegen_addop_name_custom	codegen_addop_name_custom(compiler *c, location loc, int opcode, PyObject *dict, PyObject *o, int shift, int low)	modelled	c-wp-Python-codegen-c-codegen-addop-name-custom-L364	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	381	412	codegen_addop_name	codegen_addop_name(compiler *c, location loc, int opcode, PyObject *dict, PyObject *o)	todo		changed-in-3.15:
+Python/codegen.c	381	412	codegen_addop_name	codegen_addop_name(compiler *c, location loc, int opcode, PyObject *dict, PyObject *o)	modelled	c-wp-Python-codegen-c-codegen-addop-name-L381	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	421	428	codegen_addop_j	codegen_addop_j(instr_sequence *seq, location loc, int opcode, jump_target_label target)	modelled	c-wp-Python-codegen-c-codegen-addop-j-L421	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	483	490	codegen_call_exit_with_nones	codegen_call_exit_with_nones(compiler *c, location loc)	modelled	c-wp-Python-codegen-c-codegen-call-exit-with-nones-L483	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	493	515	codegen_add_yield_from	codegen_add_yield_from(compiler *c, location loc, int await)	todo		
+Python/codegen.c	493	515	codegen_add_yield_from	codegen_add_yield_from(compiler *c, location loc, int await)	modelled	c-wp-Python-codegen-c-codegen-add-yield-from-L493	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	518	531	codegen_pop_except_and_reraise	codegen_pop_except_and_reraise(compiler *c, location loc)	modelled	c-wp-Python-codegen-c-codegen-pop-except-and-reraise-L518	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	539	650	codegen_unwind_fblock	codegen_unwind_fblock(compiler *c, location *ploc, fblockinfo *info, int preserve_tos)	todo		changed-in-3.15:
-Python/codegen.c	654	678	codegen_unwind_fblock_stack	codegen_unwind_fblock_stack(compiler *c, location *ploc, int preserve_tos, fblockinfo **loop)	todo		changed-in-3.15:
-Python/codegen.c	681	709	codegen_enter_scope	codegen_enter_scope(compiler *c, identifier name, int scope_type, void *key, int lineno, PyObject *private, _PyCompile_CodeUnitMetadata *umd)	todo		changed-in-3.15:
-Python/codegen.c	712	731	codegen_emit_annotations_prologue	codegen_emit_annotations_prologue(compiler *c, location loc)	todo		changed-in-3.15: new function
+Python/codegen.c	539	650	codegen_unwind_fblock	codegen_unwind_fblock(compiler *c, location *ploc, fblockinfo *info, int preserve_tos)	modelled	c-wp-Python-codegen-c-codegen-unwind-fblock-L539	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	654	678	codegen_unwind_fblock_stack	codegen_unwind_fblock_stack(compiler *c, location *ploc, int preserve_tos, fblockinfo **loop)	modelled	c-wp-Python-codegen-c-codegen-unwind-fblock-stack-L654	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	681	709	codegen_enter_scope	codegen_enter_scope(compiler *c, identifier name, int scope_type, void *key, int lineno, PyObject *private, _PyCompile_CodeUnitMetadata *umd)	modelled	c-wp-Python-codegen-c-codegen-enter-scope-L681	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	712	731	codegen_emit_annotations_prologue	codegen_emit_annotations_prologue(compiler *c, location loc)	modelled	c-wp-Python-codegen-c-codegen-emit-annotations-prologue-L712	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	734	746	codegen_setup_annotations_scope	codegen_setup_annotations_scope(compiler *c, location loc, void *key, PyObject *name)	modelled	c-wp-Python-codegen-c-codegen-setup-annotations-scope-L734	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	749	791	codegen_finish_annotations_scope	codegen_finish_annotations_scope(compiler *c, location loc)	todo		changed-in-3.15: new function
-Python/codegen.c	794	847	codegen_deferred_annotations_body	codegen_deferred_annotations_body(compiler *c, location loc, PyObject *deferred_anno, PyObject *conditional_annotation_indices, int scope_type)	todo		
-Python/codegen.c	850	904	codegen_process_deferred_annotations	codegen_process_deferred_annotations(compiler *c, location loc)	todo		changed-in-3.15:
+Python/codegen.c	749	791	codegen_finish_annotations_scope	codegen_finish_annotations_scope(compiler *c, location loc)	modelled	c-wp-Python-codegen-c-codegen-finish-annotations-scope-L749	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	794	847	codegen_deferred_annotations_body	codegen_deferred_annotations_body(compiler *c, location loc, PyObject *deferred_anno, PyObject *conditional_annotation_indices, int scope_type)	modelled	c-wp-Python-codegen-c-codegen-deferred-annotations-body-L794	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	850	904	codegen_process_deferred_annotations	codegen_process_deferred_annotations(compiler *c, location loc)	modelled	c-wp-Python-codegen-c-codegen-process-deferred-annotations-L850	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	908	912	_PyCodegen_Expression	_PyCodegen_Expression(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-PyCodegen-Expression-L908	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	918	925	_PyCodegen_Module	_PyCodegen_Module(compiler *c, location loc, asdl_stmt_seq *stmts, bool is_interactive)	modelled	c-wp-Python-codegen-c-PyCodegen-Module-L918	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	928	970	codegen_body	codegen_body(compiler *c, location loc, asdl_stmt_seq *stmts, bool is_interactive)	todo		
+Python/codegen.c	928	970	codegen_body	codegen_body(compiler *c, location loc, asdl_stmt_seq *stmts, bool is_interactive)	modelled	c-wp-Python-codegen-c-codegen-body-L928	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	973	980	_PyCodegen_EnterAnonymousScope	_PyCodegen_EnterAnonymousScope(compiler* c, mod_ty mod)	modelled	c-wp-Python-codegen-c-PyCodegen-EnterAnonymousScope-L973	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	983	1020	codegen_make_closure	codegen_make_closure(compiler *c, location loc, PyCodeObject *co, Py_ssize_t flags)	todo		
+Python/codegen.c	983	1020	codegen_make_closure	codegen_make_closure(compiler *c, location loc, PyCodeObject *co, Py_ssize_t flags)	modelled	c-wp-Python-codegen-c-codegen-make-closure-L983	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	1023	1033	codegen_decorators	codegen_decorators(compiler *c, asdl_expr_seq* decos)	modelled	c-wp-Python-codegen-c-codegen-decorators-L1023	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	1036	1047	codegen_apply_decorators	codegen_apply_decorators(compiler *c, asdl_expr_seq* decos)	modelled	c-wp-Python-codegen-c-codegen-apply-decorators-L1036	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	1050	1078	codegen_kwonlydefaults	codegen_kwonlydefaults(compiler *c, location loc, asdl_arg_seq *kwonlyargs, asdl_expr_seq *kw_defaults)	modelled	c-wp-Python-codegen-c-codegen-kwonlydefaults-L1050	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	1081	1086	codegen_visit_annexpr	codegen_visit_annexpr(compiler *c, expr_ty annotation)	modelled	c-wp-Python-codegen-c-codegen-visit-annexpr-L1081	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	1089	1120	codegen_argannotation	codegen_argannotation(compiler *c, identifier id, expr_ty annotation, Py_ssize_t *annotations_len, location loc)	todo		
+Python/codegen.c	1089	1120	codegen_argannotation	codegen_argannotation(compiler *c, identifier id, expr_ty annotation, Py_ssize_t *annotations_len, location loc)	modelled	c-wp-Python-codegen-c-codegen-argannotation-L1089	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	1123	1138	codegen_argannotations	codegen_argannotations(compiler *c, asdl_arg_seq* args, Py_ssize_t *annotations_len, location loc)	modelled	c-wp-Python-codegen-c-codegen-argannotations-L1123	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	1141	1170	codegen_annotations_in_scope	codegen_annotations_in_scope(compiler *c, location loc, arguments_ty args, expr_ty returns, Py_ssize_t *annotations_len)	todo		changed-in-3.15:
-Python/codegen.c	1173	1203	codegen_function_annotations	codegen_function_annotations(compiler *c, location loc, arguments_ty args, expr_ty returns)	todo		changed-in-3.15:
+Python/codegen.c	1141	1170	codegen_annotations_in_scope	codegen_annotations_in_scope(compiler *c, location loc, arguments_ty args, expr_ty returns, Py_ssize_t *annotations_len)	modelled	c-wp-Python-codegen-c-codegen-annotations-in-scope-L1141	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	1173	1203	codegen_function_annotations	codegen_function_annotations(compiler *c, location loc, arguments_ty args, expr_ty returns)	modelled	c-wp-Python-codegen-c-codegen-function-annotations-L1173	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	1206	1212	codegen_defaults	codegen_defaults(compiler *c, arguments_ty args, location loc)	todo		
 Python/codegen.c	1215	1233	codegen_default_arguments	codegen_default_arguments(compiler *c, location loc, arguments_ty args)	todo		
-Python/codegen.c	1236	1262	codegen_wrap_in_stopiteration_handler	codegen_wrap_in_stopiteration_handler(compiler *c)	todo		changed-in-3.15:
-Python/codegen.c	1265	1289	codegen_type_param_bound_or_default	codegen_type_param_bound_or_default(compiler *c, expr_ty e, identifier name, void *key, bool allow_starred)	todo		
+Python/codegen.c	1236	1262	codegen_wrap_in_stopiteration_handler	codegen_wrap_in_stopiteration_handler(compiler *c)	modelled	c-wp-Python-codegen-c-codegen-wrap-in-stopiteration-handler-L1236	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	1265	1289	codegen_type_param_bound_or_default	codegen_type_param_bound_or_default(compiler *c, expr_ty e, identifier name, void *key, bool allow_starred)	modelled	c-wp-Python-codegen-c-codegen-type-param-bound-or-default-L1265	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	1292	1378	codegen_type_params	codegen_type_params(compiler *c, asdl_type_param_seq *type_params)	modelled	c-wp-Python-codegen-c-codegen-type-params-L1292	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	1381	1416	codegen_emit_function_body	codegen_emit_function_body(compiler *c, asdl_stmt_seq *body)	todo		changed-in-3.15: new function
-Python/codegen.c	1419	1463	codegen_function_body	codegen_function_body(compiler *c, stmt_ty s, int is_async, Py_ssize_t funcflags, int firstlineno)	todo		changed-in-3.15:
-Python/codegen.c	1466	1578	codegen_function	codegen_function(compiler *c, stmt_ty s, int is_async)	todo		
+Python/codegen.c	1381	1416	codegen_emit_function_body	codegen_emit_function_body(compiler *c, asdl_stmt_seq *body)	modelled	c-wp-Python-codegen-c-codegen-emit-function-body-L1381	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	1419	1463	codegen_function_body	codegen_function_body(compiler *c, stmt_ty s, int is_async, Py_ssize_t funcflags, int firstlineno)	modelled	c-wp-Python-codegen-c-codegen-function-body-L1419	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	1466	1578	codegen_function	codegen_function(compiler *c, stmt_ty s, int is_async)	modelled	c-wp-Python-codegen-c-codegen-function-L1466	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	1581	1587	codegen_set_type_params_in_class	codegen_set_type_params_in_class(compiler *c, location loc)	modelled	c-wp-Python-codegen-c-codegen-set-type-params-in-class-L1581	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	1591	1690	codegen_class_body	codegen_class_body(compiler *c, stmt_ty s, int firstlineno)	todo		changed-in-3.15:
-Python/codegen.c	1693	1767	codegen_class	codegen_class(compiler *c, stmt_ty s)	todo		
-Python/codegen.c	1770	1794	codegen_typealias_body	codegen_typealias_body(compiler *c, stmt_ty s)	todo		
+Python/codegen.c	1591	1690	codegen_class_body	codegen_class_body(compiler *c, stmt_ty s, int firstlineno)	modelled	c-wp-Python-codegen-c-codegen-class-body-L1591	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	1693	1767	codegen_class	codegen_class(compiler *c, stmt_ty s)	modelled	c-wp-Python-codegen-c-codegen-class-L1693	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	1770	1794	codegen_typealias_body	codegen_typealias_body(compiler *c, stmt_ty s)	modelled	c-wp-Python-codegen-c-codegen-typealias-body-L1770	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	1797	1843	codegen_typealias	codegen_typealias(compiler *c, stmt_ty s)	todo		
 Python/codegen.c	1846	1855	is_const_tuple	is_const_tuple(asdl_expr_seq *elts)	modelled	c-wp-Python-codegen-c-is-const-tuple-L1846	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	1860	1873	check_is_arg	check_is_arg(expr_ty e)	modelled	c-wp-Python-codegen-c-check-is-arg-L1860	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	1881	1906	codegen_check_compare	codegen_check_compare(compiler *c, expr_ty e)	todo		
-Python/codegen.c	1909	1952	codegen_addcompare	codegen_addcompare(compiler *c, location loc, cmpop_ty op)	todo		
-Python/codegen.c	1955	2046	codegen_jump_if	codegen_jump_if(compiler *c, location loc, expr_ty e, jump_target_label next, int cond)	todo		
-Python/codegen.c	2049	2066	codegen_ifexp	codegen_ifexp(compiler *c, expr_ty e)	todo		
-Python/codegen.c	2069	2110	codegen_lambda	codegen_lambda(compiler *c, expr_ty e)	todo		
+Python/codegen.c	1909	1952	codegen_addcompare	codegen_addcompare(compiler *c, location loc, cmpop_ty op)	modelled	c-wp-Python-codegen-c-codegen-addcompare-L1909	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	1955	2046	codegen_jump_if	codegen_jump_if(compiler *c, location loc, expr_ty e, jump_target_label next, int cond)	modelled	c-wp-Python-codegen-c-codegen-jump-if-L1955	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	2049	2066	codegen_ifexp	codegen_ifexp(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-codegen-ifexp-L2049	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	2069	2110	codegen_lambda	codegen_lambda(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-codegen-lambda-L2069	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	2113	2138	codegen_if	codegen_if(compiler *c, stmt_ty s)	todo		
-Python/codegen.c	2141	2184	codegen_for	codegen_for(compiler *c, stmt_ty s)	todo		changed-in-3.15:
-Python/codegen.c	2187	2233	codegen_async_for	codegen_async_for(compiler *c, stmt_ty s)	todo		changed-in-3.15:
-Python/codegen.c	2236	2259	codegen_while	codegen_while(compiler *c, stmt_ty s)	todo		
-Python/codegen.c	2262	2300	codegen_return	codegen_return(compiler *c, stmt_ty s)	todo		
+Python/codegen.c	2141	2184	codegen_for	codegen_for(compiler *c, stmt_ty s)	modelled	c-wp-Python-codegen-c-codegen-for-L2141	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	2187	2233	codegen_async_for	codegen_async_for(compiler *c, stmt_ty s)	modelled	c-wp-Python-codegen-c-codegen-async-for-L2187	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	2236	2259	codegen_while	codegen_while(compiler *c, stmt_ty s)	modelled	c-wp-Python-codegen-c-codegen-while-L2236	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	2262	2300	codegen_return	codegen_return(compiler *c, stmt_ty s)	modelled	c-wp-Python-codegen-c-codegen-return-L2262	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	2303	2316	codegen_break	codegen_break(compiler *c, location loc)	modelled	c-wp-Python-codegen-c-codegen-break-L2303	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	2319	2331	codegen_continue	codegen_continue(compiler *c, location loc)	modelled	c-wp-Python-codegen-c-codegen-continue-L2319	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	2364	2412	codegen_try_finally	codegen_try_finally(compiler *c, stmt_ty s)	todo		
-Python/codegen.c	2415	2463	codegen_try_star_finally	codegen_try_star_finally(compiler *c, stmt_ty s)	todo		
-Python/codegen.c	2495	2623	codegen_try_except	codegen_try_except(compiler *c, stmt_ty s)	todo		
-Python/codegen.c	2678	2842	codegen_try_star_except	codegen_try_star_except(compiler *c, stmt_ty s)	todo		
+Python/codegen.c	2364	2412	codegen_try_finally	codegen_try_finally(compiler *c, stmt_ty s)	modelled	c-wp-Python-codegen-c-codegen-try-finally-L2364	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	2415	2463	codegen_try_star_finally	codegen_try_star_finally(compiler *c, stmt_ty s)	modelled	c-wp-Python-codegen-c-codegen-try-star-finally-L2415	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	2495	2623	codegen_try_except	codegen_try_except(compiler *c, stmt_ty s)	modelled	c-wp-Python-codegen-c-codegen-try-except-L2495	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	2678	2842	codegen_try_star_except	codegen_try_star_except(compiler *c, stmt_ty s)	modelled	c-wp-Python-codegen-c-codegen-try-star-except-L2678	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	2845	2850	codegen_try	codegen_try(compiler *c, stmt_ty s) {	todo		
 Python/codegen.c	2853	2861	codegen_try_star	codegen_try_star(compiler *c, stmt_ty s)	todo		
 Python/codegen.c	2864	2903	codegen_import_as	codegen_import_as(compiler *c, location loc, identifier name, identifier asname)	todo		
@@ -72,14 +72,14 @@ Python/codegen.c	2906	2914	codegen_validate_lazy_import	codegen_validate_lazy_im
 Python/codegen.c	2917	2971	codegen_import	codegen_import(compiler *c, stmt_ty s)	todo		changed-in-3.15:
 Python/codegen.c	2974	3038	codegen_from_import	codegen_from_import(compiler *c, stmt_ty s)	todo		changed-in-3.15:
 Python/codegen.c	3041	3068	codegen_assert	codegen_assert(compiler *c, stmt_ty s)	todo		
-Python/codegen.c	3071	3089	codegen_stmt_expr	codegen_stmt_expr(compiler *c, location loc, expr_ty value)	todo		
-Python/codegen.c	3100	3204	codegen_visit_stmt	codegen_visit_stmt(compiler *c, stmt_ty s)	todo		
+Python/codegen.c	3071	3089	codegen_stmt_expr	codegen_stmt_expr(compiler *c, location loc, expr_ty value)	modelled	c-wp-Python-codegen-c-codegen-stmt-expr-L3071	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	3100	3204	codegen_visit_stmt	codegen_visit_stmt(compiler *c, stmt_ty s)	modelled	c-wp-Python-codegen-c-codegen-visit-stmt-L3100	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	3207	3219	unaryop	unaryop(unaryop_ty op)	modelled	c-wp-Python-codegen-c-unaryop-L3207	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	3222	3273	addop_binary	addop_binary(compiler *c, location loc, operator_ty binop, bool inplace)	todo		
-Python/codegen.c	3277	3285	codegen_addop_yield	codegen_addop_yield(compiler *c, location loc) {	todo		
+Python/codegen.c	3222	3273	addop_binary	addop_binary(compiler *c, location loc, operator_ty binop, bool inplace)	modelled	c-wp-Python-codegen-c-addop-binary-L3222	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	3277	3285	codegen_addop_yield	codegen_addop_yield(compiler *c, location loc) {	modelled	c-wp-Python-codegen-c-codegen-addop-yield-L3277	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	3288	3292	codegen_load_classdict_freevar	codegen_load_classdict_freevar(compiler *c, location loc)	modelled	c-wp-Python-codegen-c-codegen-load-classdict-freevar-L3288	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	3295	3399	codegen_nameop	codegen_nameop(compiler *c, location loc, identifier name, expr_context_ty ctx)	todo		changed-in-3.15:
-Python/codegen.c	3402	3427	codegen_boolop	codegen_boolop(compiler *c, expr_ty e)	todo		
+Python/codegen.c	3295	3399	codegen_nameop	codegen_nameop(compiler *c, location loc, identifier name, expr_context_ty ctx)	modelled	c-wp-Python-codegen-c-codegen-nameop-L3295	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	3402	3427	codegen_boolop	codegen_boolop(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-codegen-boolop-L3402	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	3430	3491	starunpack_helper_impl	starunpack_helper_impl(compiler *c, location loc, asdl_expr_seq *elts, PyObject *injected_arg, int pushed, int build, int add, int extend, int tuple)	todo		
 Python/codegen.c	3494	3500	starunpack_helper	starunpack_helper(compiler *c, location loc, asdl_expr_seq *elts, int pushed, int build, int add, int extend, int tuple)	modelled	c-wp-Python-codegen-c-starunpack-helper-L3494	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	3503	3528	unpack_helper	unpack_helper(compiler *c, location loc, asdl_expr_seq *elts)	modelled	c-wp-Python-codegen-c-unpack-helper-L3503	c-wp (CPython 3.15.2 source-AST mirror)
@@ -87,10 +87,10 @@ Python/codegen.c	3531	3540	assignment_helper	assignment_helper(compiler *c, loca
 Python/codegen.c	3543	3558	codegen_list	codegen_list(compiler *c, expr_ty e)	todo		
 Python/codegen.c	3561	3576	codegen_tuple	codegen_tuple(compiler *c, expr_ty e)	todo		
 Python/codegen.c	3579	3584	codegen_set	codegen_set(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-codegen-set-L3579	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	3587	3606	codegen_subdict	codegen_subdict(compiler *c, expr_ty e, Py_ssize_t begin, Py_ssize_t end)	todo		
+Python/codegen.c	3587	3606	codegen_subdict	codegen_subdict(compiler *c, expr_ty e, Py_ssize_t begin, Py_ssize_t end)	modelled	c-wp-Python-codegen-c-codegen-subdict-L3587	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	3609	3661	codegen_dict	codegen_dict(compiler *c, expr_ty e)	todo		
-Python/codegen.c	3664	3702	codegen_compare	codegen_compare(compiler *c, expr_ty e)	todo		
-Python/codegen.c	3705	3734	infer_type	infer_type(expr_ty e)	todo		
+Python/codegen.c	3664	3702	codegen_compare	codegen_compare(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-codegen-compare-L3664	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	3705	3734	infer_type	infer_type(expr_ty e)	modelled	c-wp-Python-codegen-c-infer-type-L3705	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	3737	3761	check_caller	check_caller(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-check-caller-L3737	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	3764	3792	check_subscripter	check_subscripter(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-check-subscripter-L3764	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	3795	3828	check_index	check_index(compiler *c, expr_ty e, expr_ty s)	modelled	c-wp-Python-codegen-c-check-index-L3795	c-wp (CPython 3.15.2 source-AST mirror)
@@ -99,53 +99,53 @@ Python/codegen.c	3849	3901	can_optimize_super_call	can_optimize_super_call(compi
 Python/codegen.c	3904	3931	load_args_for_super	load_args_for_super(compiler *c, expr_ty e) {	todo		
 Python/codegen.c	3936	3959	update_start_location_to_match_attr	update_start_location_to_match_attr(compiler *c, location loc, expr_ty attr)	todo		
 Python/codegen.c	3962	4070	maybe_optimize_function_call	maybe_optimize_function_call(compiler *c, expr_ty e, jump_target_label end)	todo		changed-in-3.15:
-Python/codegen.c	4074	4146	maybe_optimize_method_call	maybe_optimize_method_call(compiler *c, expr_ty e)	todo		
+Python/codegen.c	4074	4146	maybe_optimize_method_call	maybe_optimize_method_call(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-maybe-optimize-method-call-L4074	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	4149	4165	codegen_validate_keywords	codegen_validate_keywords(compiler *c, asdl_keyword_seq *keywords)	modelled	c-wp-Python-codegen-c-codegen-validate-keywords-L4149	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	4168	4190	codegen_call	codegen_call(compiler *c, expr_ty e)	todo		
+Python/codegen.c	4168	4190	codegen_call	codegen_call(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-codegen-call-L4168	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	4193	4233	codegen_template_str	codegen_template_str(compiler *c, expr_ty e)	todo		
 Python/codegen.c	4236	4262	codegen_joined_str	codegen_joined_str(compiler *c, expr_ty e)	todo		
-Python/codegen.c	4265	4293	codegen_interpolation	codegen_interpolation(compiler *c, expr_ty e)	todo		
-Python/codegen.c	4297	4326	codegen_formatted_value	codegen_formatted_value(compiler *c, expr_ty e)	todo		
-Python/codegen.c	4329	4352	codegen_subkwargs	codegen_subkwargs(compiler *c, location loc, asdl_keyword_seq *keywords, Py_ssize_t begin, Py_ssize_t end)	todo		
+Python/codegen.c	4265	4293	codegen_interpolation	codegen_interpolation(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-codegen-interpolation-L4265	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	4297	4326	codegen_formatted_value	codegen_formatted_value(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-codegen-formatted-value-L4297	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	4329	4352	codegen_subkwargs	codegen_subkwargs(compiler *c, location loc, asdl_keyword_seq *keywords, Py_ssize_t begin, Py_ssize_t end)	modelled	c-wp-Python-codegen-c-codegen-subkwargs-L4329	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	4358	4372	codegen_call_simple_kw_helper	codegen_call_simple_kw_helper(compiler *c, location loc, asdl_keyword_seq *keywords, Py_ssize_t nkwelts)	modelled	c-wp-Python-codegen-c-codegen-call-simple-kw-helper-L4358	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	4376	4480	codegen_call_helper_impl	codegen_call_helper_impl(compiler *c, location loc, int n, /* Args already pushed */ asdl_expr_seq *args, PyObject *injected_arg, asdl_keyword_seq *keywords)	todo		
+Python/codegen.c	4376	4480	codegen_call_helper_impl	codegen_call_helper_impl(compiler *c, location loc, int n, /* Args already pushed */ asdl_expr_seq *args, PyObject *injected_arg, asdl_keyword_seq *keywords)	modelled	c-wp-Python-codegen-c-codegen-call-helper-impl-L4376	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	4483	4489	codegen_call_helper	codegen_call_helper(compiler *c, location loc, int n, /* Args already pushed */ asdl_expr_seq *args, asdl_keyword_seq *keywords)	modelled	c-wp-Python-codegen-c-codegen-call-helper-L4483	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	4509	4526	codegen_comprehension_generator	codegen_comprehension_generator(compiler *c, location loc, asdl_comprehension_seq *generators, int gen_index, int depth, expr_ty elt, expr_ty val, int type, IterStackPosition iter_pos)	modelled	c-wp-Python-codegen-c-codegen-comprehension-generator-L4509	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	4529	4688	codegen_sync_comprehension_generator	codegen_sync_comprehension_generator(compiler *c, location loc, asdl_comprehension_seq *generators, int gen_index, int depth, expr_ty elt, expr_ty val, int type, IterStackPosition iter_pos)	todo		changed-in-3.15:
-Python/codegen.c	4691	4827	codegen_async_comprehension_generator	codegen_async_comprehension_generator(compiler *c, location loc, asdl_comprehension_seq *generators, int gen_index, int depth, expr_ty elt, expr_ty val, int type, IterStackPosition iter_pos)	todo		changed-in-3.15:
-Python/codegen.c	4830	4898	codegen_push_inlined_comprehension_locals	codegen_push_inlined_comprehension_locals(compiler *c, location loc, PySTEntryObject *comp, _PyCompile_InlinedComprehensionState *state)	todo		changed-in-3.15:
+Python/codegen.c	4529	4688	codegen_sync_comprehension_generator	codegen_sync_comprehension_generator(compiler *c, location loc, asdl_comprehension_seq *generators, int gen_index, int depth, expr_ty elt, expr_ty val, int type, IterStackPosition iter_pos)	modelled	c-wp-Python-codegen-c-codegen-sync-comprehension-generator-L4529	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	4691	4827	codegen_async_comprehension_generator	codegen_async_comprehension_generator(compiler *c, location loc, asdl_comprehension_seq *generators, int gen_index, int depth, expr_ty elt, expr_ty val, int type, IterStackPosition iter_pos)	modelled	c-wp-Python-codegen-c-codegen-async-comprehension-generator-L4691	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	4830	4898	codegen_push_inlined_comprehension_locals	codegen_push_inlined_comprehension_locals(compiler *c, location loc, PySTEntryObject *comp, _PyCompile_InlinedComprehensionState *state)	modelled	c-wp-Python-codegen-c-codegen-push-inlined-comprehension-locals-L4830	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	4901	4910	push_inlined_comprehension_state	push_inlined_comprehension_state(compiler *c, location loc, PySTEntryObject *comp, _PyCompile_InlinedComprehensionState *state)	modelled	c-wp-Python-codegen-c-push-inlined-comprehension-state-L4901	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	4913	4932	restore_inlined_comprehension_locals	restore_inlined_comprehension_locals(compiler *c, location loc, _PyCompile_InlinedComprehensionState *state)	modelled	c-wp-Python-codegen-c-restore-inlined-comprehension-locals-L4913	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	4935	4959	codegen_pop_inlined_comprehension_locals	codegen_pop_inlined_comprehension_locals(compiler *c, location loc, _PyCompile_InlinedComprehensionState *state)	todo		changed-in-3.15:
+Python/codegen.c	4935	4959	codegen_pop_inlined_comprehension_locals	codegen_pop_inlined_comprehension_locals(compiler *c, location loc, _PyCompile_InlinedComprehensionState *state)	modelled	c-wp-Python-codegen-c-codegen-pop-inlined-comprehension-locals-L4935	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	4962	4968	pop_inlined_comprehension_state	pop_inlined_comprehension_state(compiler *c, location loc, _PyCompile_InlinedComprehensionState *state)	modelled	c-wp-Python-codegen-c-pop-inlined-comprehension-state-L4962	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	4971	4996	codegen_comprehension_init_container	codegen_comprehension_init_container(compiler *c, location loc, int type, int is_inlined)	todo		changed-in-3.15: new function
-Python/codegen.c	4999	5120	codegen_comprehension	codegen_comprehension(compiler *c, expr_ty e, int type, identifier name, asdl_comprehension_seq *generators, expr_ty elt, expr_ty val)	todo		changed-in-3.15:
+Python/codegen.c	4971	4996	codegen_comprehension_init_container	codegen_comprehension_init_container(compiler *c, location loc, int type, int is_inlined)	modelled	c-wp-Python-codegen-c-codegen-comprehension-init-container-L4971	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	4999	5120	codegen_comprehension	codegen_comprehension(compiler *c, expr_ty e, int type, identifier name, asdl_comprehension_seq *generators, expr_ty elt, expr_ty val)	modelled	c-wp-Python-codegen-c-codegen-comprehension-L4999	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	5123	5130	codegen_genexp	codegen_genexp(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-codegen-genexp-L5123	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	5133	5140	codegen_listcomp	codegen_listcomp(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-codegen-listcomp-L5133	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	5143	5150	codegen_setcomp	codegen_setcomp(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-codegen-setcomp-L5143	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	5154	5161	codegen_dictcomp	codegen_dictcomp(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-codegen-dictcomp-L5154	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	5165	5169	codegen_visit_keyword	codegen_visit_keyword(compiler *c, keyword_ty k)	modelled	c-wp-Python-codegen-c-codegen-visit-keyword-L5165	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	5173	5194	codegen_with_except_finish	codegen_with_except_finish(compiler *c, jump_target_label cleanup) {	todo		
-Python/codegen.c	5221	5302	codegen_async_with_inner	codegen_async_with_inner(compiler *c, stmt_ty s, int pos)	todo		changed-in-3.15:
+Python/codegen.c	5173	5194	codegen_with_except_finish	codegen_with_except_finish(compiler *c, jump_target_label cleanup) {	modelled	c-wp-Python-codegen-c-codegen-with-except-finish-L5173	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	5221	5302	codegen_async_with_inner	codegen_async_with_inner(compiler *c, stmt_ty s, int pos)	modelled	c-wp-Python-codegen-c-codegen-async-with-inner-L5221	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	5305	5308	codegen_async_with	codegen_async_with(compiler *c, stmt_ty s)	modelled	c-wp-Python-codegen-c-codegen-async-with-L5305	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	5333	5399	codegen_with_inner	codegen_with_inner(compiler *c, stmt_ty s, int pos)	todo		
+Python/codegen.c	5333	5399	codegen_with_inner	codegen_with_inner(compiler *c, stmt_ty s, int pos)	modelled	c-wp-Python-codegen-c-codegen-with-inner-L5333	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	5402	5405	codegen_with	codegen_with(compiler *c, stmt_ty s)	modelled	c-wp-Python-codegen-c-codegen-with-L5402	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	5408	5559	codegen_visit_expr	codegen_visit_expr(compiler *c, expr_ty e)	todo		changed-in-3.15:
+Python/codegen.c	5408	5559	codegen_visit_expr	codegen_visit_expr(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-codegen-visit-expr-L5408	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	5562	5571	is_constant_slice	is_constant_slice(expr_ty s)	modelled	c-wp-Python-codegen-c-is-constant-slice-L5562	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	5574	5579	should_apply_two_element_slice_optimization	should_apply_two_element_slice_optimization(expr_ty s)	modelled	c-wp-Python-codegen-c-should-apply-two-element-slice-optimization-L5574	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	5582	5654	codegen_augassign	codegen_augassign(compiler *c, stmt_ty s)	todo		
+Python/codegen.c	5582	5654	codegen_augassign	codegen_augassign(compiler *c, stmt_ty s)	modelled	c-wp-Python-codegen-c-codegen-augassign-L5582	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	5657	5662	codegen_check_ann_expr	codegen_check_ann_expr(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-codegen-check-ann-expr-L5657	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	5665	5692	codegen_check_ann_subscr	codegen_check_ann_subscr(compiler *c, expr_ty e)	todo		
-Python/codegen.c	5695	5760	codegen_annassign	codegen_annassign(compiler *c, stmt_ty s)	todo		changed-in-3.15:
-Python/codegen.c	5763	5801	codegen_subscript	codegen_subscript(compiler *c, expr_ty e)	todo		
-Python/codegen.c	5804	5821	codegen_slice_two_parts	codegen_slice_two_parts(compiler *c, expr_ty s)	todo		
-Python/codegen.c	5824	5859	codegen_slice	codegen_slice(compiler *c, expr_ty s)	todo		
+Python/codegen.c	5695	5760	codegen_annassign	codegen_annassign(compiler *c, stmt_ty s)	modelled	c-wp-Python-codegen-c-codegen-annassign-L5695	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	5763	5801	codegen_subscript	codegen_subscript(compiler *c, expr_ty e)	modelled	c-wp-Python-codegen-c-codegen-subscript-L5763	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	5804	5821	codegen_slice_two_parts	codegen_slice_two_parts(compiler *c, expr_ty s)	modelled	c-wp-Python-codegen-c-codegen-slice-two-parts-L5804	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	5824	5859	codegen_slice	codegen_slice(compiler *c, expr_ty s)	modelled	c-wp-Python-codegen-c-codegen-slice-L5824	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	5886	5904	ensure_fail_pop	ensure_fail_pop(compiler *c, pattern_context *pc, Py_ssize_t n)	todo		
 Python/codegen.c	5908	5917	jump_to_fail_pop	jump_to_fail_pop(compiler *c, location loc, pattern_context *pc, int op)	modelled	c-wp-Python-codegen-c-jump-to-fail-pop-L5908	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	5921	5941	emit_and_reset_fail_pop	emit_and_reset_fail_pop(compiler *c, location loc, pattern_context *pc)	todo		
+Python/codegen.c	5921	5941	emit_and_reset_fail_pop	emit_and_reset_fail_pop(compiler *c, location loc, pattern_context *pc)	modelled	c-wp-Python-codegen-c-emit-and-reset-fail-pop-L5921	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	5944	5948	codegen_error_duplicate_store	codegen_error_duplicate_store(compiler *c, location loc, identifier n)	modelled	c-wp-Python-codegen-c-codegen-error-duplicate-store-L5944	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	5952	5958	codegen_pattern_helper_rotate	codegen_pattern_helper_rotate(compiler *c, location loc, Py_ssize_t count)	modelled	c-wp-Python-codegen-c-codegen-pattern-helper-rotate-L5952	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	5961	5979	codegen_pattern_helper_store_name	codegen_pattern_helper_store_name(compiler *c, location loc, identifier n, pattern_context *pc)	todo		
+Python/codegen.c	5961	5979	codegen_pattern_helper_store_name	codegen_pattern_helper_store_name(compiler *c, location loc, identifier n, pattern_context *pc)	modelled	c-wp-Python-codegen-c-codegen-pattern-helper-store-name-L5961	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	5983	6009	codegen_pattern_unpack_helper	codegen_pattern_unpack_helper(compiler *c, location loc, asdl_pattern_seq *elts)	modelled	c-wp-Python-codegen-c-codegen-pattern-unpack-helper-L5983	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	6012	6028	pattern_helper_sequence_unpack	pattern_helper_sequence_unpack(compiler *c, location loc, asdl_pattern_seq *patterns, Py_ssize_t star, pattern_context *pc)	modelled	c-wp-Python-codegen-c-pattern-helper-sequence-unpack-L6012	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	6034	6068	pattern_helper_sequence_subscr	pattern_helper_sequence_subscr(compiler *c, location loc, asdl_pattern_seq *patterns, Py_ssize_t star, pattern_context *pc)	todo		
@@ -154,13 +154,13 @@ Python/codegen.c	6083	6106	codegen_pattern_as	codegen_pattern_as(compiler *c, pa
 Python/codegen.c	6109	6115	codegen_pattern_star	codegen_pattern_star(compiler *c, pattern_ty p, pattern_context *pc)	modelled	c-wp-Python-codegen-c-codegen-pattern-star-L6109	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	6118	6135	validate_kwd_attrs	validate_kwd_attrs(compiler *c, asdl_identifier_seq *attrs, asdl_pattern_seq* patterns)	modelled	c-wp-Python-codegen-c-validate-kwd-attrs-L6118	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	6138	6199	codegen_pattern_class	codegen_pattern_class(compiler *c, pattern_ty p, pattern_context *pc)	todo		
-Python/codegen.c	6202	6229	codegen_pattern_mapping_key	codegen_pattern_mapping_key(compiler *c, PyObject *seen, pattern_ty p, Py_ssize_t i)	todo		
+Python/codegen.c	6202	6229	codegen_pattern_mapping_key	codegen_pattern_mapping_key(compiler *c, PyObject *seen, pattern_ty p, Py_ssize_t i)	modelled	c-wp-Python-codegen-c-codegen-pattern-mapping-key-L6202	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	6232	6330	codegen_pattern_mapping	codegen_pattern_mapping(compiler *c, pattern_ty p, pattern_context *pc)	todo		
 Python/codegen.c	6333	6481	codegen_pattern_or	codegen_pattern_or(compiler *c, pattern_ty p, pattern_context *pc)	todo		
 Python/codegen.c	6485	6540	codegen_pattern_sequence	codegen_pattern_sequence(compiler *c, pattern_ty p, pattern_context *pc)	todo		
-Python/codegen.c	6543	6556	codegen_pattern_value	codegen_pattern_value(compiler *c, pattern_ty p, pattern_context *pc)	todo		
+Python/codegen.c	6543	6556	codegen_pattern_value	codegen_pattern_value(compiler *c, pattern_ty p, pattern_context *pc)	modelled	c-wp-Python-codegen-c-codegen-pattern-value-L6543	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	6559	6566	codegen_pattern_singleton	codegen_pattern_singleton(compiler *c, pattern_ty p, pattern_context *pc)	modelled	c-wp-Python-codegen-c-codegen-pattern-singleton-L6559	c-wp (CPython 3.15.2 source-AST mirror)
-Python/codegen.c	6569	6593	codegen_pattern	codegen_pattern(compiler *c, pattern_ty p, pattern_context *pc)	todo		
-Python/codegen.c	6596	6671	codegen_match_inner	codegen_match_inner(compiler *c, stmt_ty s, pattern_context *pc)	todo		
+Python/codegen.c	6569	6593	codegen_pattern	codegen_pattern(compiler *c, pattern_ty p, pattern_context *pc)	modelled	c-wp-Python-codegen-c-codegen-pattern-L6569	c-wp (CPython 3.15.2 source-AST mirror)
+Python/codegen.c	6596	6671	codegen_match_inner	codegen_match_inner(compiler *c, stmt_ty s, pattern_context *pc)	modelled	c-wp-Python-codegen-c-codegen-match-inner-L6596	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	6674	6681	codegen_match	codegen_match(compiler *c, stmt_ty s)	modelled	c-wp-Python-codegen-c-codegen-match-L6674	c-wp (CPython 3.15.2 source-AST mirror)
 Python/codegen.c	6688	6698	_PyCodegen_AddReturnAtEnd	_PyCodegen_AddReturnAtEnd(compiler *c, int addNone)	modelled	c-wp-Python-codegen-c-PyCodegen-AddReturnAtEnd-L6688	c-wp (CPython 3.15.2 source-AST mirror)

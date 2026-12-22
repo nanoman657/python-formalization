@@ -16,10 +16,10 @@ Modules/timemodule.c	508	524	parse_time_t_args	parse_time_t_args(PyObject *args,
 Modules/timemodule.c	527	545	time_gmtime	time_gmtime(PyObject *module, PyObject *args)	modelled	c-wp-Modules-timemodule-c-time-gmtime-L527	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/timemodule.c	549	557	timegm	timegm(struct tm *p)	todo		candidates:calstat-calendar-timegm-ordinal,calstat-calendar-timegm-roundtrip
 Modules/timemodule.c	571	594	time_localtime	time_localtime(PyObject *module, PyObject *args)	modelled	c-wp-Modules-timemodule-c-time-localtime-L571	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/timemodule.c	611	672	gettmarg	gettmarg(time_module_state *state, PyObject *args, struct tm *p, const char *format)	todo		
-Modules/timemodule.c	679	742	checktm	checktm(struct tm* buf)	todo		
+Modules/timemodule.c	611	672	gettmarg	gettmarg(time_module_state *state, PyObject *args, struct tm *p, const char *format)	modelled	c-wp-Modules-timemodule-c-gettmarg-L611	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/timemodule.c	679	742	checktm	checktm(struct tm* buf)	modelled	c-wp-Modules-timemodule-c-checktm-L679	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/timemodule.c	784	867	time_strftime1	time_strftime1(time_char **outbuf, size_t *bufsize, time_char *format, size_t fmtlen, struct tm *tm)	modelled	c-wp-Modules-timemodule-c-time-strftime1-L784	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/timemodule.c	870	976	time_strftime	time_strftime(PyObject *module, PyObject *args)	todo		
+Modules/timemodule.c	870	976	time_strftime	time_strftime(PyObject *module, PyObject *args)	modelled	c-wp-Modules-timemodule-c-time-strftime-L870	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/timemodule.c	990	1002	time_strptime	time_strptime(PyObject *self, PyObject *args)	modelled	c-wp-Modules-timemodule-c-time-strptime-L990	candidates:strptime-methods; c-wp (CPython 3.15.2 source-AST mirror)
 Modules/timemodule.c	1014	1032	_asctime	_asctime(struct tm *timeptr)	modelled	c-wp-Modules-timemodule-c-asctime-L1014	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/timemodule.c	1035	1056	time_asctime	time_asctime(PyObject *module, PyObject *args)	modelled	c-wp-Modules-timemodule-c-time-asctime-L1035	c-wp (CPython 3.15.2 source-AST mirror)
@@ -31,16 +31,16 @@ Modules/timemodule.c	1224	1231	time_monotonic_ns	time_monotonic_ns(PyObject *sel
 Modules/timemodule.c	1240	1247	time_perf_counter	time_perf_counter(PyObject *self, PyObject *unused)	modelled	c-wp-Modules-timemodule-c-time-perf-counter-L1240	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/timemodule.c	1256	1263	time_perf_counter_ns	time_perf_counter_ns(PyObject *self, PyObject *unused)	modelled	c-wp-Modules-timemodule-c-time-perf-counter-ns-L1256	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/timemodule.c	1274	1296	process_time_times	process_time_times(time_module_state *state, PyTime_t *tp, _Py_clock_info_t *info)	modelled	c-wp-Modules-timemodule-c-process-time-times-L1274	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/timemodule.c	1301	1425	py_process_time	py_process_time(time_module_state *state, PyTime_t *tp, _Py_clock_info_t *info)	todo		
+Modules/timemodule.c	1301	1425	py_process_time	py_process_time(time_module_state *state, PyTime_t *tp, _Py_clock_info_t *info)	modelled	c-wp-Modules-timemodule-c-py-process-time-L1301	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/timemodule.c	1428	1436	time_process_time	time_process_time(PyObject *module, PyObject *unused)	modelled	c-wp-Modules-timemodule-c-time-process-time-L1428	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/timemodule.c	1444	1452	time_process_time_ns	time_process_time_ns(PyObject *module, PyObject *unused)	modelled	c-wp-Modules-timemodule-c-time-process-time-ns-L1444	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/timemodule.c	1464	1498	_PyTime_GetThreadTimeWithInfo	_PyTime_GetThreadTimeWithInfo(PyTime_t *tp, _Py_clock_info_t *info)	excluded		platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Modules/timemodule.c); not in the Linux build this project models
-Modules/timemodule.c	1503	1522	_PyTime_GetThreadTimeWithInfo	_PyTime_GetThreadTimeWithInfo(PyTime_t *tp, _Py_clock_info_t *info)	todo		
-Modules/timemodule.c	1527	1539	_PyTime_GetThreadTimeWithInfo	_PyTime_GetThreadTimeWithInfo(PyTime_t *tp, _Py_clock_info_t *info)	todo		
-Modules/timemodule.c	1563	1589	_PyTime_GetThreadTimeWithInfo	_PyTime_GetThreadTimeWithInfo(PyTime_t *tp, _Py_clock_info_t *info)	todo		
+Modules/timemodule.c	1503	1522	_PyTime_GetThreadTimeWithInfo	_PyTime_GetThreadTimeWithInfo(PyTime_t *tp, _Py_clock_info_t *info)	modelled	c-wp-Modules-timemodule-c-PyTime-GetThreadTimeWithInfo-L1503	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/timemodule.c	1527	1539	_PyTime_GetThreadTimeWithInfo	_PyTime_GetThreadTimeWithInfo(PyTime_t *tp, _Py_clock_info_t *info)	modelled	c-wp-Modules-timemodule-c-PyTime-GetThreadTimeWithInfo-L1527	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/timemodule.c	1563	1589	_PyTime_GetThreadTimeWithInfo	_PyTime_GetThreadTimeWithInfo(PyTime_t *tp, _Py_clock_info_t *info)	modelled	c-wp-Modules-timemodule-c-PyTime-GetThreadTimeWithInfo-L1563	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/timemodule.c	1603	1610	time_thread_time	time_thread_time(PyObject *self, PyObject *unused)	modelled	c-wp-Modules-timemodule-c-time-thread-time-L1603	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/timemodule.c	1618	1625	time_thread_time_ns	time_thread_time_ns(PyObject *self, PyObject *unused)	modelled	c-wp-Modules-timemodule-c-time-thread-time-ns-L1618	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/timemodule.c	1641	1761	time_get_clock_info	time_get_clock_info(PyObject *module, PyObject *args)	todo		
+Modules/timemodule.c	1641	1761	time_get_clock_info	time_get_clock_info(PyObject *module, PyObject *args)	modelled	c-wp-Modules-timemodule-c-time-get-clock-info-L1641	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/timemodule.c	1770	1778	get_zone	get_zone(char *zone, int n, struct tm *p)	modelled	c-wp-Modules-timemodule-c-get-zone-L1770	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/timemodule.c	1781	1788	get_gmtoff	get_gmtoff(time_t t, struct tm *p)	modelled	c-wp-Modules-timemodule-c-get-gmtoff-L1781	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/timemodule.c	1792	1798	init_timezone	init_timezone(PyObject *m)	todo		
@@ -49,4 +49,4 @@ Modules/timemodule.c	2173	2178	time_module_traverse	time_module_traverse(PyObjec
 Modules/timemodule.c	2182	2187	time_module_clear	time_module_clear(PyObject *module)	excluded		no-behaviour: GC/dealloc/free plumbing (time_module_clear)
 Modules/timemodule.c	2191	2194	time_module_free	time_module_free(void *module)	modelled	c-wp-Modules-timemodule-c-time-module-free-L2191	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/timemodule.c	2218	2221	PyInit_time	PyInit_time(void)	excluded		no-behaviour: module init/registration hook (PyInit_time)
-Modules/timemodule.c	2228	2407	pysleep	pysleep(PyTime_t timeout)	todo		
+Modules/timemodule.c	2228	2407	pysleep	pysleep(PyTime_t timeout)	modelled	c-wp-Modules-timemodule-c-pysleep-L2228	c-wp (CPython 3.15.2 source-AST mirror)

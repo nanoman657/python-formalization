@@ -43,45 +43,45 @@ Python/flowgraph.c	743	751	copy_except_stack	copy_except_stack(struct _PyCfgExce
 Python/flowgraph.c	754	765	make_cfg_traversal_stack	make_cfg_traversal_stack(basicblock *entryblock) {	modelled	c-wp-Python-flowgraph-c-make-cfg-traversal-stack-L754	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	781	802	get_stack_effects	Py_LOCAL(int) get_stack_effects(int opcode, int oparg, int jump, stack_effects *effects)	modelled	c-wp-Python-flowgraph-c-get-stack-effects-L781	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	804	817	stackdepth_push	Py_LOCAL_INLINE(int) stackdepth_push(basicblock ***sp, basicblock *b, int depth)	modelled	c-wp-Python-flowgraph-c-stackdepth-push-L804	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	823	897	calculate_stackdepth	calculate_stackdepth(cfg_builder *g)	todo		changed-in-3.15:
+Python/flowgraph.c	823	897	calculate_stackdepth	calculate_stackdepth(cfg_builder *g)	modelled	c-wp-Python-flowgraph-c-calculate-stackdepth-L823	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	900	1008	label_exception_targets	label_exception_targets(basicblock *entryblock) {	todo		changed-in-3.15:
 Python/flowgraph.c	1013	1058	remove_unreachable	remove_unreachable(basicblock *entryblock) {	todo		
-Python/flowgraph.c	1061	1119	basicblock_remove_redundant_nops	basicblock_remove_redundant_nops(basicblock *bb) {	todo		changed-in-3.15:
+Python/flowgraph.c	1061	1119	basicblock_remove_redundant_nops	basicblock_remove_redundant_nops(basicblock *bb) {	modelled	c-wp-Python-flowgraph-c-basicblock-remove-redundant-nops-L1061	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	1122	1130	remove_redundant_nops	remove_redundant_nops(cfg_builder *g) {	modelled	c-wp-Python-flowgraph-c-remove-redundant-nops-L1122	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	1135	1176	remove_redundant_nops_and_pairs	remove_redundant_nops_and_pairs(basicblock *entryblock)	todo		changed-in-3.15:
+Python/flowgraph.c	1135	1176	remove_redundant_nops_and_pairs	remove_redundant_nops_and_pairs(basicblock *entryblock)	modelled	c-wp-Python-flowgraph-c-remove-redundant-nops-and-pairs-L1135	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	1179	1210	remove_redundant_jumps	remove_redundant_jumps(cfg_builder *g) {	modelled	c-wp-Python-flowgraph-c-remove-redundant-jumps-L1179	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	1213	1220	basicblock_has_no_lineno	basicblock_has_no_lineno(basicblock *b) {	modelled	c-wp-Python-flowgraph-c-basicblock-has-no-lineno-L1213	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	1231	1262	basicblock_inline_small_or_no_lineno_blocks	basicblock_inline_small_or_no_lineno_blocks(basicblock *bb) {	todo		
+Python/flowgraph.c	1231	1262	basicblock_inline_small_or_no_lineno_blocks	basicblock_inline_small_or_no_lineno_blocks(basicblock *bb) {	modelled	c-wp-Python-flowgraph-c-basicblock-inline-small-or-no-lineno-blocks-L1231	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	1265	1278	inline_small_or_no_lineno_blocks	inline_small_or_no_lineno_blocks(basicblock *entryblock) {	modelled	c-wp-Python-flowgraph-c-inline-small-or-no-lineno-blocks-L1265	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	1284	1305	jump_thread	jump_thread(basicblock *bb, cfg_instr *inst, cfg_instr *target, int opcode)	todo		changed-in-3.15:
+Python/flowgraph.c	1284	1305	jump_thread	jump_thread(basicblock *bb, cfg_instr *inst, cfg_instr *target, int opcode)	modelled	c-wp-Python-flowgraph-c-jump-thread-L1284	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	1308	1313	loads_const	loads_const(int opcode)	modelled	c-wp-Python-flowgraph-c-loads-const-L1308	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	1317	1346	get_const_value	get_const_value(int opcode, int oparg, PyObject *co_consts)	todo		changed-in-3.15:
+Python/flowgraph.c	1317	1346	get_const_value	get_const_value(int opcode, int oparg, PyObject *co_consts)	modelled	c-wp-Python-flowgraph-c-get-const-value-L1317	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	1350	1384	add_const	add_const(PyObject *newconst, PyObject *consts, PyObject *const_cache, _Py_hashtable_t *consts_index)	todo		
 Python/flowgraph.c	1394	1412	get_const_loading_instrs	get_const_loading_instrs(basicblock *bb, int start, cfg_instr **instrs, int size)	modelled	c-wp-Python-flowgraph-c-get-const-loading-instrs-L1394	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	1419	1427	nop_out	nop_out(cfg_instr **instrs, int size)	modelled	c-wp-Python-flowgraph-c-nop-out-L1419	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	1435	1451	maybe_instr_make_load_smallint	maybe_instr_make_load_smallint(cfg_instr *instr, PyObject *newconst, PyObject *consts, PyObject *const_cache)	modelled	c-wp-Python-flowgraph-c-maybe-instr-make-load-smallint-L1435	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	1459	1492	maybe_instr_make_load_common_const	maybe_instr_make_load_common_const(cfg_instr *instr, PyObject *newconst)	todo		changed-in-3.15: new function
-Python/flowgraph.c	1496	1520	instr_make_load_const	instr_make_load_const(cfg_instr *instr, PyObject *newconst, PyObject *consts, PyObject *const_cache, _Py_hashtable_t *consts_index)	todo		changed-in-3.15:
-Python/flowgraph.c	1529	1568	fold_tuple_of_constants	fold_tuple_of_constants(basicblock *bb, int i, PyObject *consts, PyObject *const_cache, _Py_hashtable_t *consts_index)	todo		
-Python/flowgraph.c	1590	1682	fold_constant_seq_into_load_const	fold_constant_seq_into_load_const(basicblock *bb, int i, PyObject *consts, PyObject *const_cache, _Py_hashtable_t *consts_index)	todo		changed-in-3.15: new function
-Python/flowgraph.c	1697	1767	optimize_lists_and_sets	optimize_lists_and_sets(basicblock *bb, int i, int nextop, PyObject *consts, PyObject *const_cache, _Py_hashtable_t *consts_index)	todo		
+Python/flowgraph.c	1459	1492	maybe_instr_make_load_common_const	maybe_instr_make_load_common_const(cfg_instr *instr, PyObject *newconst)	modelled	c-wp-Python-flowgraph-c-maybe-instr-make-load-common-const-L1459	c-wp (CPython 3.15.2 source-AST mirror)
+Python/flowgraph.c	1496	1520	instr_make_load_const	instr_make_load_const(cfg_instr *instr, PyObject *newconst, PyObject *consts, PyObject *const_cache, _Py_hashtable_t *consts_index)	modelled	c-wp-Python-flowgraph-c-instr-make-load-const-L1496	c-wp (CPython 3.15.2 source-AST mirror)
+Python/flowgraph.c	1529	1568	fold_tuple_of_constants	fold_tuple_of_constants(basicblock *bb, int i, PyObject *consts, PyObject *const_cache, _Py_hashtable_t *consts_index)	modelled	c-wp-Python-flowgraph-c-fold-tuple-of-constants-L1529	c-wp (CPython 3.15.2 source-AST mirror)
+Python/flowgraph.c	1590	1682	fold_constant_seq_into_load_const	fold_constant_seq_into_load_const(basicblock *bb, int i, PyObject *consts, PyObject *const_cache, _Py_hashtable_t *consts_index)	modelled	c-wp-Python-flowgraph-c-fold-constant-seq-into-load-const-L1590	c-wp (CPython 3.15.2 source-AST mirror)
+Python/flowgraph.c	1697	1767	optimize_lists_and_sets	optimize_lists_and_sets(basicblock *bb, int i, int nextop, PyObject *consts, PyObject *const_cache, _Py_hashtable_t *consts_index)	modelled	c-wp-Python-flowgraph-c-optimize-lists-and-sets-L1697	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	1774	1787	const_folding_check_complexity	const_folding_check_complexity(PyObject *obj, Py_ssize_t limit)	modelled	c-wp-Python-flowgraph-c-const-folding-check-complexity-L1774	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	1795	1837	const_folding_safe_multiply	const_folding_safe_multiply(PyObject *v, PyObject *w)	todo		
+Python/flowgraph.c	1795	1837	const_folding_safe_multiply	const_folding_safe_multiply(PyObject *v, PyObject *w)	modelled	c-wp-Python-flowgraph-c-const-folding-safe-multiply-L1795	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	1840	1857	const_folding_safe_power	const_folding_safe_power(PyObject *v, PyObject *w)	modelled	c-wp-Python-flowgraph-c-const-folding-safe-power-L1840	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	1860	1877	const_folding_safe_lshift	const_folding_safe_lshift(PyObject *v, PyObject *w)	modelled	c-wp-Python-flowgraph-c-const-folding-safe-lshift-L1860	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	1880	1887	const_folding_safe_mod	const_folding_safe_mod(PyObject *v, PyObject *w)	modelled	c-wp-Python-flowgraph-c-const-folding-safe-mod-L1880	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	1890	1943	eval_const_binop	eval_const_binop(PyObject *left, int op, PyObject *right)	todo		
-Python/flowgraph.c	1946	1990	fold_const_binop	fold_const_binop(basicblock *bb, int i, PyObject *consts, PyObject *const_cache, _Py_hashtable_t *consts_index)	todo		
+Python/flowgraph.c	1890	1943	eval_const_binop	eval_const_binop(PyObject *left, int op, PyObject *right)	modelled	c-wp-Python-flowgraph-c-eval-const-binop-L1890	c-wp (CPython 3.15.2 source-AST mirror)
+Python/flowgraph.c	1946	1990	fold_const_binop	fold_const_binop(basicblock *bb, int i, PyObject *consts, PyObject *const_cache, _Py_hashtable_t *consts_index)	modelled	c-wp-Python-flowgraph-c-fold-const-binop-L1946	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	1993	2032	eval_const_unaryop	eval_const_unaryop(PyObject *operand, int opcode, int oparg)	modelled	c-wp-Python-flowgraph-c-eval-const-unaryop-L1993	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	2035	2074	fold_const_unaryop	fold_const_unaryop(basicblock *bb, int i, PyObject *consts, PyObject *const_cache, _Py_hashtable_t *consts_index)	todo		
-Python/flowgraph.c	2081	2174	swaptimize	swaptimize(basicblock *block, int *ix)	todo		
+Python/flowgraph.c	2035	2074	fold_const_unaryop	fold_const_unaryop(basicblock *bb, int i, PyObject *consts, PyObject *const_cache, _Py_hashtable_t *consts_index)	modelled	c-wp-Python-flowgraph-c-fold-const-unaryop-L2035	c-wp (CPython 3.15.2 source-AST mirror)
+Python/flowgraph.c	2081	2174	swaptimize	swaptimize(basicblock *block, int *ix)	modelled	c-wp-Python-flowgraph-c-swaptimize-L2081	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	2192	2210	next_swappable_instruction	next_swappable_instruction(basicblock *block, int i, int lineno)	modelled	c-wp-Python-flowgraph-c-next-swappable-instruction-L2192	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	2216	2265	apply_static_swaps	apply_static_swaps(basicblock *block, int i)	todo		
-Python/flowgraph.c	2268	2409	basicblock_optimize_load_const	basicblock_optimize_load_const(PyObject *const_cache, basicblock *bb, PyObject *consts, _Py_hashtable_t *consts_index)	todo		changed-in-3.15:
-Python/flowgraph.c	2421	2639	optimize_basic_block	optimize_basic_block(PyObject *const_cache, basicblock *bb, PyObject *consts, _Py_hashtable_t *consts_index)	todo		changed-in-3.15:
+Python/flowgraph.c	2216	2265	apply_static_swaps	apply_static_swaps(basicblock *block, int i)	modelled	c-wp-Python-flowgraph-c-apply-static-swaps-L2216	c-wp (CPython 3.15.2 source-AST mirror)
+Python/flowgraph.c	2268	2409	basicblock_optimize_load_const	basicblock_optimize_load_const(PyObject *const_cache, basicblock *bb, PyObject *consts, _Py_hashtable_t *consts_index)	modelled	c-wp-Python-flowgraph-c-basicblock-optimize-load-const-L2268	c-wp (CPython 3.15.2 source-AST mirror)
+Python/flowgraph.c	2421	2639	optimize_basic_block	optimize_basic_block(PyObject *const_cache, basicblock *bb, PyObject *consts, _Py_hashtable_t *consts_index)	modelled	c-wp-Python-flowgraph-c-optimize-basic-block-L2421	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	2644	2657	remove_redundant_nops_and_jumps	remove_redundant_nops_and_jumps(cfg_builder *g)	modelled	c-wp-Python-flowgraph-c-remove-redundant-nops-and-jumps-L2644	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	2667	2684	optimize_cfg	optimize_cfg(cfg_builder *g, PyObject *consts, PyObject *const_cache, _Py_hashtable_t *consts_index, int firstlineno)	todo		
-Python/flowgraph.c	2687	2700	make_super_instruction	make_super_instruction(cfg_instr *inst1, cfg_instr *inst2, int super_op)	todo		
+Python/flowgraph.c	2667	2684	optimize_cfg	optimize_cfg(cfg_builder *g, PyObject *consts, PyObject *const_cache, _Py_hashtable_t *consts_index, int firstlineno)	modelled	c-wp-Python-flowgraph-c-optimize-cfg-L2667	c-wp (CPython 3.15.2 source-AST mirror)
+Python/flowgraph.c	2687	2700	make_super_instruction	make_super_instruction(cfg_instr *inst1, cfg_instr *inst2, int super_op)	modelled	c-wp-Python-flowgraph-c-make-super-instruction-L2687	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	2703	2732	insert_superinstructions	insert_superinstructions(cfg_builder *g)	modelled	c-wp-Python-flowgraph-c-insert-superinstructions-L2703	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	2752	2767	ref_stack_push	ref_stack_push(ref_stack *stack, ref r)	modelled	c-wp-Python-flowgraph-c-ref-stack-push-L2752	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	2770	2776	ref_stack_pop	ref_stack_pop(ref_stack *stack)	modelled	c-wp-Python-flowgraph-c-ref-stack-pop-L2770	c-wp (CPython 3.15.2 source-AST mirror)
@@ -94,30 +94,30 @@ Python/flowgraph.c	2834	2840	store_local	store_local(uint8_t *instr_flags, ref_s
 Python/flowgraph.c	2843	2851	load_fast_push_block	load_fast_push_block(basicblock ***sp, basicblock *target, Py_ssize_t start_depth)	modelled	c-wp-Python-flowgraph-c-load-fast-push-block-L2843	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	2891	3179	optimize_load_fast	optimize_load_fast(cfg_builder *g)	todo		changed-in-3.15:
 Python/flowgraph.c	3183	3198	maybe_push	maybe_push(basicblock *b, uint64_t unsafe_mask, basicblock ***sp)	modelled	c-wp-Python-flowgraph-c-maybe-push-L3183	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	3201	3245	scan_block_for_locals	scan_block_for_locals(basicblock *b, basicblock ***sp)	todo		
+Python/flowgraph.c	3201	3245	scan_block_for_locals	scan_block_for_locals(basicblock *b, basicblock ***sp)	modelled	c-wp-Python-flowgraph-c-scan-block-for-locals-L3201	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	3248	3292	fast_scan_many_locals	fast_scan_many_locals(basicblock *entryblock, int nlocals)	modelled	c-wp-Python-flowgraph-c-fast-scan-many-locals-L3248	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	3295	3391	remove_unused_consts	remove_unused_consts(basicblock *entryblock, PyObject *consts)	todo		
-Python/flowgraph.c	3396	3442	add_checks_for_loads_of_uninitialized_variables	add_checks_for_loads_of_uninitialized_variables(basicblock *entryblock, int nlocals, int nparams)	todo		
+Python/flowgraph.c	3396	3442	add_checks_for_loads_of_uninitialized_variables	add_checks_for_loads_of_uninitialized_variables(basicblock *entryblock, int nlocals, int nparams)	modelled	c-wp-Python-flowgraph-c-add-checks-for-loads-of-uninitialized-variables-L3396	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	3446	3474	mark_warm	mark_warm(basicblock *entryblock) {	modelled	c-wp-Python-flowgraph-c-mark-warm-L3446	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	3477	3523	mark_cold	mark_cold(basicblock *entryblock) {	todo		
-Python/flowgraph.c	3527	3605	push_cold_blocks_to_end	push_cold_blocks_to_end(cfg_builder *g) {	todo		changed-in-3.15:
+Python/flowgraph.c	3477	3523	mark_cold	mark_cold(basicblock *entryblock) {	modelled	c-wp-Python-flowgraph-c-mark-cold-L3477	c-wp (CPython 3.15.2 source-AST mirror)
+Python/flowgraph.c	3527	3605	push_cold_blocks_to_end	push_cold_blocks_to_end(cfg_builder *g) {	modelled	c-wp-Python-flowgraph-c-push-cold-blocks-to-end-L3527	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	3608	3640	convert_pseudo_conditional_jumps	convert_pseudo_conditional_jumps(cfg_builder *g)	modelled	c-wp-Python-flowgraph-c-convert-pseudo-conditional-jumps-L3608	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	3643	3663	convert_pseudo_ops	convert_pseudo_ops(cfg_builder *g)	modelled	c-wp-Python-flowgraph-c-convert-pseudo-ops-L3643	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	3666	3673	is_exit_or_eval_check_without_lineno	is_exit_or_eval_check_without_lineno(basicblock *b) {	modelled	c-wp-Python-flowgraph-c-is-exit-or-eval-check-without-lineno-L3666	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	3686	3728	duplicate_exits_without_lineno	duplicate_exits_without_lineno(cfg_builder *g)	modelled	c-wp-Python-flowgraph-c-duplicate-exits-without-lineno-L3686	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	3740	3746	maybe_propagate_location	maybe_propagate_location(basicblock *b, int i, location loc)	modelled	c-wp-Python-flowgraph-c-maybe-propagate-location-L3740	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	3749	3777	propagate_line_numbers	propagate_line_numbers(basicblock *entryblock)	todo		changed-in-3.15:
+Python/flowgraph.c	3749	3777	propagate_line_numbers	propagate_line_numbers(basicblock *entryblock)	modelled	c-wp-Python-flowgraph-c-propagate-line-numbers-L3749	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	3780	3785	resolve_line_numbers	resolve_line_numbers(cfg_builder *g, int firstlineno)	modelled	c-wp-Python-flowgraph-c-resolve-line-numbers-L3780	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	3788	3838	_PyCfg_OptimizeCodeUnit	_PyCfg_OptimizeCodeUnit(cfg_builder *g, PyObject *consts, PyObject *const_cache, int nlocals, int nparams, int firstlineno)	todo		
+Python/flowgraph.c	3788	3838	_PyCfg_OptimizeCodeUnit	_PyCfg_OptimizeCodeUnit(cfg_builder *g, PyObject *consts, PyObject *const_cache, int nlocals, int nparams, int firstlineno)	modelled	c-wp-Python-flowgraph-c-PyCfg-OptimizeCodeUnit-L3788	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	3841	3885	build_cellfixedoffsets	build_cellfixedoffsets(_PyCompile_CodeUnitMetadata *umd)	modelled	c-wp-Python-flowgraph-c-build-cellfixedoffsets-L3841	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	3891	3945	insert_prefix_instructions	insert_prefix_instructions(_PyCompile_CodeUnitMetadata *umd, basicblock *entryblock, int *fixed, int nfreevars)	todo		changed-in-3.15:
+Python/flowgraph.c	3891	3945	insert_prefix_instructions	insert_prefix_instructions(_PyCompile_CodeUnitMetadata *umd, basicblock *entryblock, int *fixed, int nfreevars)	modelled	c-wp-Python-flowgraph-c-insert-prefix-instructions-L3891	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	3948	3990	fix_cell_offsets	fix_cell_offsets(_PyCompile_CodeUnitMetadata *umd, basicblock *entryblock, int *fixedmap)	modelled	c-wp-Python-flowgraph-c-fix-cell-offsets-L3948	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	3993	4024	prepare_localsplus	prepare_localsplus(_PyCompile_CodeUnitMetadata *umd, cfg_builder *g)	modelled	c-wp-Python-flowgraph-c-prepare-localsplus-L3993	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	4027	4089	_PyCfg_FromInstructionSequence	_PyCfg_FromInstructionSequence(_PyInstructionSequence *seq)	todo		
+Python/flowgraph.c	4027	4089	_PyCfg_FromInstructionSequence	_PyCfg_FromInstructionSequence(_PyInstructionSequence *seq)	modelled	c-wp-Python-flowgraph-c-PyCfg-FromInstructionSequence-L4027	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	4092	4126	_PyCfg_ToInstructionSequence	_PyCfg_ToInstructionSequence(cfg_builder *g, _PyInstructionSequence *seq)	modelled	c-wp-Python-flowgraph-c-PyCfg-ToInstructionSequence-L4092	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	4130	4165	_PyCfg_OptimizedCfgToInstructionSequence	_PyCfg_OptimizedCfgToInstructionSequence(cfg_builder *g, _PyCompile_CodeUnitMetadata *umd, int *stackdepth, int *nlocalsplus, _PyInstructionSequence *seq)	todo		changed-in-3.15:
+Python/flowgraph.c	4130	4165	_PyCfg_OptimizedCfgToInstructionSequence	_PyCfg_OptimizedCfgToInstructionSequence(cfg_builder *g, _PyCompile_CodeUnitMetadata *umd, int *stackdepth, int *nlocalsplus, _PyInstructionSequence *seq)	modelled	c-wp-Python-flowgraph-c-PyCfg-OptimizedCfgToInstructionSequence-L4130	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	4171	4176	_PyCfg_JumpLabelsToTargets	_PyCfg_JumpLabelsToTargets(cfg_builder *g)	modelled	c-wp-Python-flowgraph-c-PyCfg-JumpLabelsToTargets-L4171	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	4181	4188	PyCompile_OpcodeStackEffectWithJump	PyCompile_OpcodeStackEffectWithJump(int opcode, int oparg, int jump)	modelled	c-wp-Python-flowgraph-c-PyCompile-OpcodeStackEffectWithJump-L4181	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	4191	4198	PyCompile_OpcodeStackEffect	PyCompile_OpcodeStackEffect(int opcode, int oparg)	modelled	c-wp-Python-flowgraph-c-PyCompile-OpcodeStackEffect-L4191	c-wp (CPython 3.15.2 source-AST mirror)
 Python/flowgraph.c	4207	4218	cfg_to_instruction_sequence	cfg_to_instruction_sequence(cfg_builder *g)	modelled	c-wp-Python-flowgraph-c-cfg-to-instruction-sequence-L4207	c-wp (CPython 3.15.2 source-AST mirror)
-Python/flowgraph.c	4221	4260	_PyCompile_OptimizeCfg	_PyCompile_OptimizeCfg(PyObject *seq, PyObject *consts, int nlocals)	todo		
+Python/flowgraph.c	4221	4260	_PyCompile_OptimizeCfg	_PyCompile_OptimizeCfg(PyObject *seq, PyObject *consts, int nlocals)	modelled	c-wp-Python-flowgraph-c-PyCompile-OptimizeCfg-L4221	c-wp (CPython 3.15.2 source-AST mirror)

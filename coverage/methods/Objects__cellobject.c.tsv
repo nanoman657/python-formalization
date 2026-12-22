@@ -4,7 +4,7 @@ Objects/cellobject.c	37	53	cell_new	cell_new(PyTypeObject *type, PyObject *args,
 Objects/cellobject.c	56	63	PyCell_Get	PyCell_Get(PyObject *op)	modelled	c-wp-Objects-cellobject-c-PyCell-Get-L56	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/cellobject.c	66	74	PyCell_Set	PyCell_Set(PyObject *op, PyObject *value)	modelled	c-wp-Objects-cellobject-c-PyCell-Set-L66	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/cellobject.c	77	83	cell_dealloc	cell_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (cell_dealloc)
-Objects/cellobject.c	86	94	cell_compare_impl	cell_compare_impl(PyObject *a, PyObject *b, int op)	todo		
+Objects/cellobject.c	86	94	cell_compare_impl	cell_compare_impl(PyObject *a, PyObject *b, int op)	modelled	c-wp-Objects-cellobject-c-cell-compare-impl-L86	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/cellobject.c	97	115	cell_richcompare	cell_richcompare(PyObject *a, PyObject *b, int op)	modelled	c-wp-Objects-cellobject-c-cell-richcompare-L97	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/cellobject.c	118	128	cell_repr	cell_repr(PyObject *self)	modelled	c-wp-Objects-cellobject-c-cell-repr-L118	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/cellobject.c	131	136	cell_traverse	cell_traverse(PyObject *self, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (cell_traverse)

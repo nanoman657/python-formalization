@@ -1,2 +1,3 @@
 file	line	name	verdict	mirror	property	settled	reason
 Python/ast.c	113	expr_context_name	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-ast-c-expr-context-name-L113) at Python/ast.c:113-125 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/ast.c	157	validate_constant	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-ast-c-validate-constant-L157) at Python/ast.c:157-207 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

@@ -16,3 +16,4 @@ Modules/_sqlite/module.c	600	module_clear	FAITHFUL	-	-	-	Exclusion reason verifi
 Modules/_sqlite/module.c	643	module_free	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sqlite-module-c-module-free-L643) at Modules/_sqlite/module.c:643-646 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Modules/_sqlite/module.c	674	module_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (module_exec)
 Modules/_sqlite/module.c	800	PyInit__sqlite3	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__sqlite3)
+Modules/_sqlite/module.c	443	add_integer_constants	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sqlite-module-c-add-integer-constants-L443) at Modules/_sqlite/module.c:443-542 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

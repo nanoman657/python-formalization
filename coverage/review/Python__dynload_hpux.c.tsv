@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/dynload_hpux.c	18	_PyImport_FindSharedFuncptr	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-dynload-hpux-c-PyImport-FindSharedFuncptr-L18) at Python/dynload_hpux.c:18-76 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

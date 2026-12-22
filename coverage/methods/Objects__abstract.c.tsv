@@ -5,12 +5,12 @@ Objects/abstract.c	44	54	PyObject_Type	PyObject_Type(PyObject *o)	modelled	c-wp-
 Objects/abstract.c	57	72	PyObject_Size	PyObject_Size(PyObject *o)	modelled	typeobj-size-order	
 Objects/abstract.c	76	79	PyObject_Length	PyObject_Length(PyObject *o)	excluded		no-behaviour: same function as its PyObject_Size or PySequence_Size target, an ABI alias
 Objects/abstract.c	83	86	_PyObject_HasLen	_PyObject_HasLen(PyObject *o) {	modelled	c-wp-Objects-abstract-c-PyObject-HasLen-L83	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/abstract.c	95	152	PyObject_LengthHint	PyObject_LengthHint(PyObject *o, Py_ssize_t defaultvalue)	todo		changed-in-3.15: was typeobj-length-hint-default,typeobj-length-hint-notimpl
+Objects/abstract.c	95	152	PyObject_LengthHint	PyObject_LengthHint(PyObject *o, Py_ssize_t defaultvalue)	modelled	c-wp-Objects-abstract-c-PyObject-LengthHint-L95	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	155	206	PyObject_GetItem	PyObject_GetItem(PyObject *o, PyObject *key)	modelled	abstract-getitem-exact	
 Objects/abstract.c	209	225	PyMapping_GetOptionalItem	PyMapping_GetOptionalItem(PyObject *obj, PyObject *key, PyObject **result)	modelled	c-wp-Objects-abstract-c-PyMapping-GetOptionalItem-L209	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	228	233	_PyMapping_GetOptionalItem2	_PyMapping_GetOptionalItem2(PyObject *obj, PyObject *key, int *err)	modelled	c-wp-Objects-abstract-c-PyMapping-GetOptionalItem2-L228	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/abstract.c	236	267	PyObject_SetItem	PyObject_SetItem(PyObject *o, PyObject *key, PyObject *value)	todo		
-Objects/abstract.c	270	301	PyObject_DelItem	PyObject_DelItem(PyObject *o, PyObject *key)	todo		
+Objects/abstract.c	236	267	PyObject_SetItem	PyObject_SetItem(PyObject *o, PyObject *key, PyObject *value)	modelled	c-wp-Objects-abstract-c-PyObject-SetItem-L236	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/abstract.c	270	301	PyObject_DelItem	PyObject_DelItem(PyObject *o, PyObject *key)	modelled	c-wp-Objects-abstract-c-PyObject-DelItem-L270	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	304	319	PyObject_DelItemString	PyObject_DelItemString(PyObject *o, const char *key)	modelled	c-wp-Objects-abstract-c-PyObject-DelItemString-L304	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	324	328	PyObject_CheckBuffer	PyObject_CheckBuffer(PyObject *obj)	modelled	c-wp-Objects-abstract-c-PyObject-CheckBuffer-L324	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	341	355	PyObject_CheckReadBuffer	PyObject_CheckReadBuffer(PyObject *obj)	modelled	c-wp-Objects-abstract-c-PyObject-CheckReadBuffer-L341	c-wp (CPython 3.15.2 source-AST mirror)
@@ -25,20 +25,20 @@ Objects/abstract.c	528	540	PyBuffer_IsContiguous	PyBuffer_IsContiguous(const Py_
 Objects/abstract.c	544	556	PyBuffer_GetPointer	PyBuffer_GetPointer(const Py_buffer *view, const Py_ssize_t *indices)	modelled	c-wp-Objects-abstract-c-PyBuffer-GetPointer-L544	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	560	573	_Py_add_one_to_index_F	_Py_add_one_to_index_F(int nd, Py_ssize_t *index, const Py_ssize_t *shape)	modelled	abstract-add-one-f-exact,abstract-add-one-examples	
 Objects/abstract.c	576	589	_Py_add_one_to_index_C	_Py_add_one_to_index_C(int nd, Py_ssize_t *index, const Py_ssize_t *shape)	modelled	abstract-add-one-c-exact,abstract-add-one-examples	
-Objects/abstract.c	592	624	PyBuffer_SizeFromFormat	PyBuffer_SizeFromFormat(const char *format)	todo		
-Objects/abstract.c	627	677	PyBuffer_FromContiguous	PyBuffer_FromContiguous(const Py_buffer *view, const void *buf, Py_ssize_t len, char order)	todo		changed-in-3.15:
+Objects/abstract.c	592	624	PyBuffer_SizeFromFormat	PyBuffer_SizeFromFormat(const char *format)	modelled	c-wp-Objects-abstract-c-PyBuffer-SizeFromFormat-L592	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/abstract.c	627	677	PyBuffer_FromContiguous	PyBuffer_FromContiguous(const Py_buffer *view, const void *buf, Py_ssize_t len, char order)	modelled	c-wp-Objects-abstract-c-PyBuffer-FromContiguous-L627	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	679	747	PyObject_CopyData	int PyObject_CopyData(PyObject *dest, PyObject *src)	modelled	typeobj-copydata-bounds	
 Objects/abstract.c	750	771	PyBuffer_FillContiguousStrides	PyBuffer_FillContiguousStrides(int nd, Py_ssize_t *shape, Py_ssize_t *strides, int itemsize, char order)	modelled	typeobj-buffer-fill-strides	
-Objects/abstract.c	774	814	PyBuffer_FillInfo	PyBuffer_FillInfo(Py_buffer *view, PyObject *obj, void *buf, Py_ssize_t len, int readonly, int flags)	todo		
+Objects/abstract.c	774	814	PyBuffer_FillInfo	PyBuffer_FillInfo(Py_buffer *view, PyObject *obj, void *buf, Py_ssize_t len, int readonly, int flags)	modelled	c-wp-Objects-abstract-c-PyBuffer-FillInfo-L774	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	817	829	PyBuffer_Release	PyBuffer_Release(Py_buffer *view)	modelled	c-wp-Objects-abstract-c-PyBuffer-Release-L817	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	832	836	_buffer_release_call	_buffer_release_call(void *arg)	excluded		no-behaviour: thin interpreter-state wrapper around PyBuffer_Release
 Objects/abstract.c	839	843	_PyBuffer_ReleaseInInterpreter	_PyBuffer_ReleaseInInterpreter(PyInterpreterState *interp, Py_buffer *view)	modelled	c-wp-Objects-abstract-c-PyBuffer-ReleaseInInterpreter-L839	todo: not no-behaviour. It runs PyBuffer_Release (bf_releasebuffer, which can run __release_buffer__, then drops view->obj) through _Py_CallInInterpreter, which calls it at once when interp is the current interpreter and otherwise queues it as a pending call in that interpreter (Python/crossinterp.c:261-269). The TypeObj model has no interpreter states, pending calls or buffer release, so this is not modelled yet.; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	846	850	_PyBuffer_ReleaseInInterpreterAndRawFree	_PyBuffer_ReleaseInInterpreterAndRawFree(PyInterpreterState *interp, Py_buffer *view)	modelled	c-wp-Objects-abstract-c-PyBuffer-ReleaseInInterpreterAndRawFree-L846	todo: not no-behaviour. As _PyBuffer_ReleaseInInterpreter, through _Py_CallInInterpreterAndRawFree (Python/crossinterp.c:273-284), which also PyMem_RawFree's the view after the call, or queues the call with _Py_PENDING_RAWFREE. Needs an interpreter-state and pending-call model the TypeObj model does not have.; c-wp (CPython 3.15.2 source-AST mirror)
-Objects/abstract.c	853	909	PyObject_Format	PyObject_Format(PyObject *obj, PyObject *format_spec)	todo		changed-in-3.15:
+Objects/abstract.c	853	909	PyObject_Format	PyObject_Format(PyObject *obj, PyObject *format_spec)	modelled	c-wp-Objects-abstract-c-PyObject-Format-L853	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	913	919	PyNumber_Check	PyNumber_Check(PyObject *o)	modelled	c-wp-Objects-abstract-c-PyNumber-Check-L913	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	999	1008	binop_type_error	binop_type_error(PyObject *v, PyObject *w, const char *op_name)	modelled	abstract-binary-op-exact,abstract-add-exact	
 Objects/abstract.c	1011	1019	binary_op	binary_op(PyObject *v, PyObject *w, const int op_slot, const char *op_name)	modelled	abstract-binary-op-exact,abstract-binop-candidates	
-Objects/abstract.c	1030	1121	ternary_op	ternary_op(PyObject *v, PyObject *w, PyObject *z, const int op_slot, const char *op_name )	todo		
+Objects/abstract.c	1030	1121	ternary_op	ternary_op(PyObject *v, PyObject *w, PyObject *z, const int op_slot, const char *op_name )	modelled	c-wp-Objects-abstract-c-ternary-op-L1030	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	1138	1154	PyNumber_Add	PyNumber_Add(PyObject *v, PyObject *w)	modelled	abstract-add-exact	
 Objects/abstract.c	1157	1173	sequence_repeat	sequence_repeat(ssizeargfunc repeatfunc, PyObject *seq, PyObject *n)	modelled	abstract-multiply-exact	
 Objects/abstract.c	1176	1192	PyNumber_Multiply	PyNumber_Multiply(PyObject *v, PyObject *w)	modelled	abstract-multiply-exact	
@@ -51,19 +51,19 @@ Objects/abstract.c	1330	1356	PyNumber_InPlaceMultiply	PyNumber_InPlaceMultiply(P
 Objects/abstract.c	1359	1363	PyNumber_InPlacePower	PyNumber_InPlacePower(PyObject *v, PyObject *w, PyObject *z)	modelled	abstract-inplace-power-exact	
 Objects/abstract.c	1366	1369	_PyNumber_InPlacePowerNoMod	_PyNumber_InPlacePowerNoMod(PyObject *lhs, PyObject *rhs)	modelled	abstract-inplace-power-exact	
 Objects/abstract.c	1398	1401	PyIndex_Check	PyIndex_Check(PyObject *obj)	modelled	c-wp-Objects-abstract-c-PyIndex-Check-L1398	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/abstract.c	1410	1449	_PyNumber_Index	_PyNumber_Index(PyObject *item)	todo		changed-in-3.15: was typeobj-index-identity,typeobj-index-required,typeobj-index-result-int
+Objects/abstract.c	1410	1449	_PyNumber_Index	_PyNumber_Index(PyObject *item)	modelled	c-wp-Objects-abstract-c-PyNumber-Index-L1410	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	1456	1463	PyNumber_Index	PyNumber_Index(PyObject *item)	modelled	c-wp-Objects-abstract-c-PyNumber-Index-L1456	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	1468	1515	PyNumber_AsSsize_t	PyNumber_AsSsize_t(PyObject *item, PyObject *err)	modelled	abstract-as-ssize-exact	
-Objects/abstract.c	1519	1599	PyNumber_Long	PyNumber_Long(PyObject *o)	todo		changed-in-3.15: was typeobj-number-long
-Objects/abstract.c	1602	1658	PyNumber_Float	PyNumber_Float(PyObject *o)	todo		changed-in-3.15:
+Objects/abstract.c	1519	1599	PyNumber_Long	PyNumber_Long(PyObject *o)	modelled	c-wp-Objects-abstract-c-PyNumber-Long-L1519	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/abstract.c	1602	1658	PyNumber_Float	PyNumber_Float(PyObject *o)	modelled	c-wp-Objects-abstract-c-PyNumber-Float-L1602	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	1662	1675	PyNumber_ToBase	PyNumber_ToBase(PyObject *n, int base)	modelled	c-wp-Objects-abstract-c-PyNumber-ToBase-L1662	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	1681	1687	PySequence_Check	PySequence_Check(PyObject *s)	modelled	c-wp-Objects-abstract-c-PySequence-Check-L1681	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	1690	1710	PySequence_Size	PySequence_Size(PyObject *s)	modelled	c-wp-Objects-abstract-c-PySequence-Size-L1690	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	1714	1717	PySequence_Length	PySequence_Length(PyObject *s)	excluded		no-behaviour: same function as its PyObject_Size or PySequence_Size target, an ABI alias
 Objects/abstract.c	1721	1744	PySequence_Concat	PySequence_Concat(PyObject *s, PyObject *o)	modelled	c-wp-Objects-abstract-c-PySequence-Concat-L1721	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	1747	1775	PySequence_Repeat	PySequence_Repeat(PyObject *o, Py_ssize_t count)	modelled	c-wp-Objects-abstract-c-PySequence-Repeat-L1747	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/abstract.c	1778	1804	PySequence_InPlaceConcat	PySequence_InPlaceConcat(PyObject *s, PyObject *o)	todo		
-Objects/abstract.c	1807	1838	PySequence_InPlaceRepeat	PySequence_InPlaceRepeat(PyObject *o, Py_ssize_t count)	todo		
+Objects/abstract.c	1778	1804	PySequence_InPlaceConcat	PySequence_InPlaceConcat(PyObject *s, PyObject *o)	modelled	c-wp-Objects-abstract-c-PySequence-InPlaceConcat-L1778	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/abstract.c	1807	1838	PySequence_InPlaceRepeat	PySequence_InPlaceRepeat(PyObject *o, Py_ssize_t count)	modelled	c-wp-Objects-abstract-c-PySequence-InPlaceRepeat-L1807	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	1841	1868	PySequence_GetItem	PySequence_GetItem(PyObject *s, Py_ssize_t i)	modelled	abstract-seq-getitem-exact	
 Objects/abstract.c	1871	1890	PySequence_GetSlice	PySequence_GetSlice(PyObject *s, Py_ssize_t i1, Py_ssize_t i2)	modelled	c-wp-Objects-abstract-c-PySequence-GetSlice-L1871	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	1893	1923	PySequence_SetItem	PySequence_SetItem(PyObject *s, Py_ssize_t i, PyObject *o)	modelled	abstract-seq-setitem-exact	
@@ -99,7 +99,7 @@ Objects/abstract.c	2603	2636	object_isinstance	object_isinstance(PyObject *inst,
 Objects/abstract.c	2639	2700	object_recursive_isinstance	object_recursive_isinstance(PyThreadState *tstate, PyObject *inst, PyObject *cls)	modelled	abstract-isinstance-exact	
 Objects/abstract.c	2704	2708	PyObject_IsInstance	PyObject_IsInstance(PyObject *inst, PyObject *cls)	modelled	c-wp-Objects-abstract-c-PyObject-IsInstance-L2704	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	2712	2729	recursive_issubclass	recursive_issubclass(PyObject *derived, PyObject *cls)	modelled	abstract-recursive-issubclass-exact	
-Objects/abstract.c	2732	2788	object_issubclass	object_issubclass(PyThreadState *tstate, PyObject *derived, PyObject *cls)	todo		
+Objects/abstract.c	2732	2788	object_issubclass	object_issubclass(PyThreadState *tstate, PyObject *derived, PyObject *cls)	modelled	c-wp-Objects-abstract-c-object-issubclass-L2732	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	2792	2796	PyObject_IsSubclass	PyObject_IsSubclass(PyObject *derived, PyObject *cls)	modelled	c-wp-Objects-abstract-c-PyObject-IsSubclass-L2792	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	2800	2803	_PyObject_RealIsInstance	_PyObject_RealIsInstance(PyObject *inst, PyObject *cls)	modelled	c-wp-Objects-abstract-c-PyObject-RealIsInstance-L2800	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	2806	2809	_PyObject_RealIsSubclass	_PyObject_RealIsSubclass(PyObject *derived, PyObject *cls)	modelled	c-wp-Objects-abstract-c-PyObject-RealIsSubclass-L2806	c-wp (CPython 3.15.2 source-AST mirror)
@@ -110,5 +110,5 @@ Objects/abstract.c	2864	2870	PyAIter_Check	PyAIter_Check(PyObject *obj)	modelled
 Objects/abstract.c	2873	2893	iternext	iternext(PyObject *iter, PyObject **item)	modelled	abstract-iter-next-exact	
 Objects/abstract.c	2900	2912	PyIter_NextItem	PyIter_NextItem(PyObject *iter, PyObject **item)	modelled	c-wp-Objects-abstract-c-PyIter-NextItem-L2900	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	2923	2928	PyIter_Next	PyIter_Next(PyObject *iter)	modelled	abstract-iter-next-exact	
-Objects/abstract.c	2931	2953	PyIter_Send	PyIter_Send(PyObject *iter, PyObject *arg, PyObject **result)	todo		
+Objects/abstract.c	2931	2953	PyIter_Send	PyIter_Send(PyObject *iter, PyObject *arg, PyObject **result)	modelled	c-wp-Objects-abstract-c-PyIter-Send-L2931	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/abstract.c	2956	2961	_PyIter_Send	_PyIter_Send(PyObject *iter, PyObject *arg)	modelled	c-wp-Objects-abstract-c-PyIter-Send-L2956	c-wp (CPython 3.15.2 source-AST mirror)
