@@ -1,15 +1,15 @@
 file	line	endline	name	signature	status	entry	note
 Modules/atexitmodule.c	19	23	get_atexit_state	get_atexit_state(void)	modelled	c-wp-Modules-atexitmodule-c-get-atexit-state-L19	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/atexitmodule.c	27	55	PyUnstable_AtExit	PyUnstable_AtExit(PyInterpreterState *interp, atexit_datacallbackfunc func, void *data)	todo		
+Modules/atexitmodule.c	27	55	PyUnstable_AtExit	PyUnstable_AtExit(PyInterpreterState *interp, atexit_datacallbackfunc func, void *data)	modelled	c-wp-Modules-atexitmodule-c-PyUnstable-AtExit-L27	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/atexitmodule.c	60	63	atexit_cleanup	atexit_cleanup(struct atexit_state *state)	modelled	c-wp-Modules-atexitmodule-c-atexit-cleanup-L60	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/atexitmodule.c	67	78	_PyAtExit_Init	_PyAtExit_Init(PyInterpreterState *interp)	modelled	c-wp-Modules-atexitmodule-c-PyAtExit-Init-L67	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/atexitmodule.c	81	100	_PyAtExit_Fini	_PyAtExit_Fini(PyInterpreterState *interp)	todo		
+Modules/atexitmodule.c	81	100	_PyAtExit_Fini	_PyAtExit_Fini(PyInterpreterState *interp)	modelled	c-wp-Modules-atexitmodule-c-PyAtExit-Fini-L81	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/atexitmodule.c	103	145	atexit_callfuncs	atexit_callfuncs(struct atexit_state *state)	todo		changed-in-3.15:
 Modules/atexitmodule.c	149	153	_PyAtExit_Call	_PyAtExit_Call(PyInterpreterState *interp)	modelled	c-wp-Modules-atexitmodule-c-PyAtExit-Call-L149	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/atexitmodule.c	173	214	atexit_register	atexit_register(PyObject *module, PyObject *args, PyObject *kwargs)	todo		
 Modules/atexitmodule.c	225	230	atexit_run_exitfuncs	atexit_run_exitfuncs(PyObject *module, PyObject *Py_UNUSED(dummy))	modelled	c-wp-Modules-atexitmodule-c-atexit-run-exitfuncs-L225	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/atexitmodule.c	239	243	atexit_clear	atexit_clear(PyObject *module, PyObject *Py_UNUSED(dummy))	modelled	c-wp-Modules-atexitmodule-c-atexit-clear-L239	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/atexitmodule.c	252	258	atexit_ncallbacks	atexit_ncallbacks(PyObject *module, PyObject *Py_UNUSED(dummy))	modelled	c-wp-Modules-atexitmodule-c-atexit-ncallbacks-L252	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/atexitmodule.c	261	297	atexit_unregister_locked	atexit_unregister_locked(PyObject *callbacks, PyObject *func)	todo		
+Modules/atexitmodule.c	261	297	atexit_unregister_locked	atexit_unregister_locked(PyObject *callbacks, PyObject *func)	modelled	c-wp-Modules-atexitmodule-c-atexit-unregister-locked-L261	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/atexitmodule.c	309	317	atexit_unregister	atexit_unregister(PyObject *module, PyObject *func)	modelled	c-wp-Modules-atexitmodule-c-atexit-unregister-L309	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/atexitmodule.c	360	363	PyInit_atexit	PyInit_atexit(void)	excluded		no-behaviour: module init/registration hook (PyInit_atexit)

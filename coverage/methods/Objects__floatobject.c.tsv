@@ -9,7 +9,7 @@ Objects/floatobject.c	230	234	_PyFloat_ExactDealloc	_PyFloat_ExactDealloc(PyObje
 Objects/floatobject.c	237	244	float_dealloc	float_dealloc(PyObject *op)	excluded		no-behaviour: deallocation
 Objects/floatobject.c	247	303	PyFloat_AsDouble	PyFloat_AsDouble(PyObject *op)	modelled	float-as-double	
 Objects/floatobject.c	320	336	_Py_convert_int_to_double	_Py_convert_int_to_double(PyObject **v, double *dbl)	modelled	float-int-operand-correct,float-add-correct	
-Objects/floatobject.c	339	354	float_repr	float_repr(PyObject *op)	todo		review: ReprSpecial pins only NaNs, infinities and zeros, so a repr returning '0.0' for every other finite float passes; the round-trip entry float-repr-roundtrip that would pin finite values is open.
+Objects/floatobject.c	339	354	float_repr	float_repr(PyObject *op)	modelled	c-wp-Objects-floatobject-c-float-repr-L339	review: ReprSpecial pins only NaNs, infinities and zeros, so a repr returning '0.0' for every other finite float passes; the round-trip entry float-repr-roundtrip that would pin finite values is open.; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/floatobject.c	372	532	float_richcompare	float_richcompare(PyObject *v, PyObject *w, int op)	modelled	float-compare-floats,float-int-compare-exact	
 Objects/floatobject.c	535	539	float_hash	float_hash(PyObject *op)	modelled	c-wp-Objects-floatobject-c-float-hash-L535	review: FloatHashBasics pins infinities, NaN-by-identity, never -1 and hash(0.0) == hash(-0.0), so a version hashing every finite float to 0 passes; the exact modular rule (float-hash-numeric-tower) is open.; c-wp (CPython 3.15.2 source-AST mirror)
 Objects/floatobject.c	542	549	float_add	float_add(PyObject *v, PyObject *w)	modelled	float-add-correct	

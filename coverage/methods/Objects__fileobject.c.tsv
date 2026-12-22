@@ -5,7 +5,7 @@ Objects/fileobject.c	107	134	PyFile_WriteObject	PyFile_WriteObject(PyObject *v, 
 Objects/fileobject.c	137	157	PyFile_WriteString	PyFile_WriteString(const char *s, PyObject *f)	modelled	c-wp-Objects-fileobject-c-PyFile-WriteString-L137	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/fileobject.c	167	217	PyObject_AsFileDescriptor	PyObject_AsFileDescriptor(PyObject *o)	todo		changed-in-3.15:
 Objects/fileobject.c	220	228	_PyLong_FileDescriptor_Converter	_PyLong_FileDescriptor_Converter(PyObject *o, void *ptr)	modelled	c-wp-Objects-fileobject-c-PyLong-FileDescriptor-Converter-L220	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/fileobject.c	231	262	_Py_UniversalNewlineFgetsWithSize	_Py_UniversalNewlineFgetsWithSize(char *buf, int n, FILE *stream, PyObject *fobj, size_t* size)	todo		
+Objects/fileobject.c	231	262	_Py_UniversalNewlineFgetsWithSize	_Py_UniversalNewlineFgetsWithSize(char *buf, int n, FILE *stream, PyObject *fobj, size_t* size)	modelled	c-wp-Objects-fileobject-c-Py-UniversalNewlineFgetsWithSize-L231	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/fileobject.c	274	277	Py_UniversalNewlineFgets	Py_UniversalNewlineFgets(char *buf, int n, FILE *stream, PyObject *fobj) {	modelled	c-wp-Objects-fileobject-c-Py-UniversalNewlineFgets-L274	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/fileobject.c	290	305	PyFile_NewStdPrinter	PyFile_NewStdPrinter(int fd)	modelled	c-wp-Objects-fileobject-c-PyFile-NewStdPrinter-L290	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/fileobject.c	308	358	stdprinter_write	stdprinter_write(PyObject *op, PyObject *args)	todo		
@@ -17,6 +17,6 @@ Objects/fileobject.c	407	410	get_closed	get_closed(PyObject *self, void *Py_UNUS
 Objects/fileobject.c	413	416	get_mode	get_mode(PyObject *self, void *Py_UNUSED(closure))	modelled	c-wp-Objects-fileobject-c-get-mode-L413	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/fileobject.c	419	422	get_encoding	get_encoding(PyObject *self, void *Py_UNUSED(closure))	modelled	c-wp-Objects-fileobject-c-get-encoding-L419	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/fileobject.c	481	498	PyFile_SetOpenCodeHook	PyFile_SetOpenCodeHook(Py_OpenCodeHookFunction hook, void *userData) {	modelled	c-wp-Objects-fileobject-c-PyFile-SetOpenCodeHook-L481	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/fileobject.c	501	523	PyFile_OpenCodeObject	PyFile_OpenCodeObject(PyObject *path)	todo		
+Objects/fileobject.c	501	523	PyFile_OpenCodeObject	PyFile_OpenCodeObject(PyObject *path)	modelled	c-wp-Objects-fileobject-c-PyFile-OpenCodeObject-L501	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/fileobject.c	526	536	PyFile_OpenCode	PyFile_OpenCode(const char *utf8path)	modelled	c-wp-Objects-fileobject-c-PyFile-OpenCode-L526	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/fileobject.c	540	548	_PyFile_Flush	_PyFile_Flush(PyObject *file)	modelled	c-wp-Objects-fileobject-c-PyFile-Flush-L540	c-wp (CPython 3.15.2 source-AST mirror)

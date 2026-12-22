@@ -3,8 +3,8 @@ Objects/sliceobject.c	29	36	ellipsis_new	ellipsis_new(PyTypeObject *type, PyObje
 Objects/sliceobject.c	39	46	ellipsis_dealloc	ellipsis_dealloc(PyObject *ellipsis)	modelled	c-wp-Objects-sliceobject-c-ellipsis-dealloc-L39	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/sliceobject.c	49	52	ellipsis_repr	ellipsis_repr(PyObject *op)	modelled	c-wp-Objects-sliceobject-c-ellipsis-repr-L49	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/sliceobject.c	55	58	ellipsis_reduce	ellipsis_reduce(PyObject *op, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Objects-sliceobject-c-ellipsis-reduce-L55	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/sliceobject.c	121	142	_PyBuildSlice_Consume2	_PyBuildSlice_Consume2(PyObject *start, PyObject *stop, PyObject *step)	todo		
-Objects/sliceobject.c	145	158	PySlice_New	PySlice_New(PyObject *start, PyObject *stop, PyObject *step)	todo		
+Objects/sliceobject.c	121	142	_PyBuildSlice_Consume2	_PyBuildSlice_Consume2(PyObject *start, PyObject *stop, PyObject *step)	modelled	c-wp-Objects-sliceobject-c-PyBuildSlice-Consume2-L121	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/sliceobject.c	145	158	PySlice_New	PySlice_New(PyObject *start, PyObject *stop, PyObject *step)	modelled	c-wp-Objects-sliceobject-c-PySlice-New-L145	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/sliceobject.c	161	165	_PyBuildSlice_ConsumeRefs	_PyBuildSlice_ConsumeRefs(PyObject *start, PyObject *stop)	modelled	c-wp-Objects-sliceobject-c-PyBuildSlice-ConsumeRefs-L161	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/sliceobject.c	168	184	_PySlice_FromIndices	_PySlice_FromIndices(Py_ssize_t istart, Py_ssize_t istop)	modelled	c-wp-Objects-sliceobject-c-PySlice-FromIndices-L168	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/sliceobject.c	187	216	PySlice_GetIndices	PySlice_GetIndices(PyObject *_r, Py_ssize_t length, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t *step)	modelled	rangeslice-getindices-contract	

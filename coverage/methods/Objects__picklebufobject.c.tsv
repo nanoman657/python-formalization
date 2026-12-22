@@ -1,8 +1,8 @@
 file	line	endline	name	signature	status	entry	note
-Objects/picklebufobject.c	17	33	PyPickleBuffer_FromObject	PyPickleBuffer_FromObject(PyObject *base)	todo		
+Objects/picklebufobject.c	17	33	PyPickleBuffer_FromObject	PyPickleBuffer_FromObject(PyObject *base)	modelled	c-wp-Objects-picklebufobject-c-PyPickleBuffer-FromObject-L17	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/picklebufobject.c	36	52	PyPickleBuffer_GetBuffer	PyPickleBuffer_GetBuffer(PyObject *obj)	modelled	c-wp-Objects-picklebufobject-c-PyPickleBuffer-GetBuffer-L36	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/picklebufobject.c	55	67	PyPickleBuffer_Release	PyPickleBuffer_Release(PyObject *obj)	modelled	c-wp-Objects-picklebufobject-c-PyPickleBuffer-Release-L55	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/picklebufobject.c	70	92	picklebuf_new	picklebuf_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		
+Objects/picklebufobject.c	70	92	picklebuf_new	picklebuf_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	modelled	c-wp-Objects-picklebufobject-c-picklebuf-new-L70	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/picklebufobject.c	95	100	picklebuf_traverse	picklebuf_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (picklebuf_traverse)
 Objects/picklebufobject.c	103	108	picklebuf_clear	picklebuf_clear(PyObject *op)	modelled	c-wp-Objects-picklebufobject-c-picklebuf-clear-L103	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/picklebufobject.c	111	118	picklebuf_dealloc	picklebuf_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (picklebuf_dealloc)

@@ -1,4 +1,4 @@
 file	line	endline	name	signature	status	entry	note
-Modules/errnomodule.c	59	86	_add_errcode	_add_errcode(PyObject *module_dict, PyObject *error_dict, const char *name_str, int code_int)	todo		
+Modules/errnomodule.c	59	86	_add_errcode	_add_errcode(PyObject *module_dict, PyObject *error_dict, const char *name_str, int code_int)	modelled	c-wp-Modules-errnomodule-c-add-errcode-L59	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/errnomodule.c	89	952	errno_exec	errno_exec(PyObject *module)	excluded		no-behaviour: module init/registration hook (errno_exec)
 Modules/errnomodule.c	985	988	PyInit_errno	PyInit_errno(void)	excluded		no-behaviour: module init/registration hook (PyInit_errno)

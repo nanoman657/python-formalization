@@ -17,7 +17,7 @@ Modules/_bz2module.c	369	377	BZ2Compressor_dealloc	BZ2Compressor_dealloc(PyObjec
 Modules/_bz2module.c	411	467	decompress_buf	decompress_buf(BZ2Decompressor *d, Py_ssize_t max_length)	todo		changed-in-3.15:
 Modules/_bz2module.c	471	581	decompress	decompress(BZ2Decompressor *d, char *data, size_t len, Py_ssize_t max_length)	todo		changed-in-3.15:
 Modules/_bz2module.c	607	627	_bz2_BZ2Decompressor_decompress_impl	_bz2_BZ2Decompressor_decompress_impl(BZ2Decompressor *self, Py_buffer *data, Py_ssize_t max_length) /*[clinic end generated code: output=23e41045deb240a3 input=7f68faa9ff7a1b51]*/	modelled	c-wp-Modules-bz2module-c-bz2-BZ2Decompressor-decompress-impl-L607	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_bz2module.c	639	668	_bz2_BZ2Decompressor_impl	_bz2_BZ2Decompressor_impl(PyTypeObject *type) /*[clinic end generated code: output=5150d51ccaab220e input=b87413ce51853528]*/	todo		changed-in-3.15:
+Modules/_bz2module.c	639	668	_bz2_BZ2Decompressor_impl	_bz2_BZ2Decompressor_impl(PyTypeObject *type) /*[clinic end generated code: output=5150d51ccaab220e input=b87413ce51853528]*/	modelled	c-wp-Modules-bz2module-c-bz2-BZ2Decompressor-impl-L639	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_bz2module.c	671	685	BZ2Decompressor_dealloc	BZ2Decompressor_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (BZ2Decompressor_dealloc)
 Modules/_bz2module.c	702	713	BZ2Decompressor_unused_data_get	BZ2Decompressor_unused_data_get(PyObject *op, void *Py_UNUSED(ignored))	modelled	c-wp-Modules-bz2module-c-BZ2Decompressor-unused-data-get-L702	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_bz2module.c	753	775	_bz2_exec	_bz2_exec(PyObject *module)	excluded		no-behaviour: module init/registration hook (_bz2_exec)

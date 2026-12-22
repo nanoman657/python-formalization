@@ -1,12 +1,12 @@
 file	line	endline	name	signature	status	entry	note
 Modules/md5module.c	53	58	md5_get_state	md5_get_state(PyObject *module)	modelled	c-wp-Modules-md5module-c-md5-get-state-L53	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/md5module.c	73	84	newMD5object	newMD5object(MD5State * st)	todo		changed-in-3.15:
+Modules/md5module.c	73	84	newMD5object	newMD5object(MD5State * st)	modelled	c-wp-Modules-md5module-c-newMD5object-L73	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/md5module.c	88	99	MD5_dealloc	MD5_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (MD5_dealloc)
-Modules/md5module.c	113	131	MD5Type_copy_impl	MD5Type_copy_impl(MD5object *self, PyTypeObject *cls) /*[clinic end generated code: output=bf055e08244bf5ee input=d89087dcfb2a8620]*/	todo		changed-in-3.15:
+Modules/md5module.c	113	131	MD5Type_copy_impl	MD5Type_copy_impl(MD5object *self, PyTypeObject *cls) /*[clinic end generated code: output=bf055e08244bf5ee input=d89087dcfb2a8620]*/	modelled	c-wp-Modules-md5module-c-MD5Type-copy-impl-L113	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/md5module.c	140	148	MD5Type_digest_impl	MD5Type_digest_impl(MD5object *self) /*[clinic end generated code: output=eb691dc4190a07ec input=bc0c4397c2994be6]*/	modelled	c-wp-Modules-md5module-c-MD5Type-digest-impl-L140	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/md5module.c	157	165	MD5Type_hexdigest_impl	MD5Type_hexdigest_impl(MD5object *self) /*[clinic end generated code: output=17badced1f3ac932 input=b60b19de644798dd]*/	modelled	c-wp-Modules-md5module-c-MD5Type-hexdigest-impl-L157	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/md5module.c	168	185	update	update(Hacl_Hash_MD5_state_t *state, uint8_t *buf, Py_ssize_t len)	todo		changed-in-3.15:
-Modules/md5module.c	197	208	MD5Type_update_impl	MD5Type_update_impl(MD5object *self, PyObject *obj) /*[clinic end generated code: output=b0fed9a7ce7ad253 input=6e1efcd9ecf17032]*/	todo		changed-in-3.15:
+Modules/md5module.c	168	185	update	update(Hacl_Hash_MD5_state_t *state, uint8_t *buf, Py_ssize_t len)	modelled	c-wp-Modules-md5module-c-update-L168	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/md5module.c	197	208	MD5Type_update_impl	MD5Type_update_impl(MD5object *self, PyObject *obj) /*[clinic end generated code: output=b0fed9a7ce7ad253 input=6e1efcd9ecf17032]*/	modelled	c-wp-Modules-md5module-c-MD5Type-update-impl-L197	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/md5module.c	219	222	MD5_get_block_size	MD5_get_block_size(PyObject *Py_UNUSED(self), void *Py_UNUSED(closure))	modelled	c-wp-Modules-md5module-c-MD5-get-block-size-L219	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/md5module.c	225	228	MD5_get_name	MD5_get_name(PyObject *Py_UNUSED(self), void *Py_UNUSED(closure))	modelled	c-wp-Modules-md5module-c-MD5-get-name-L225	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/md5module.c	231	234	md5_get_digest_size	md5_get_digest_size(PyObject *Py_UNUSED(self), void *Py_UNUSED(closure))	modelled	c-wp-Modules-md5module-c-md5-get-digest-size-L231	c-wp (CPython 3.15.2 source-AST mirror)

@@ -1,4 +1,4 @@
 file	line	endline	name	signature	status	entry	note
-Modules/_ctypes/malloc_closure.c	44	100	more_core	static void more_core(void)	todo		changed-in-3.15:
+Modules/_ctypes/malloc_closure.c	44	100	more_core	static void more_core(void)	modelled	c-wp-Modules-ctypes-malloc-closure-c-more-core-L44	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/malloc_closure.c	105	126	Py_ffi_closure_free	void Py_ffi_closure_free(void *p)	todo		changed-in-3.15:
 Modules/_ctypes/malloc_closure.c	129	163	Py_ffi_closure_alloc	void *Py_ffi_closure_alloc(size_t size, void** codeloc)	todo		changed-in-3.15:

@@ -1,12 +1,12 @@
 file	line	endline	name	signature	status	entry	note
 Python/pathconfig.c	48	51	_PyPathConfig_GetGlobalModuleSearchPath	_PyPathConfig_GetGlobalModuleSearchPath(void)	modelled	c-wp-Python-pathconfig-c-PyPathConfig-GetGlobalModuleSearchPath-L48	c-wp (CPython 3.15.2 source-AST mirror)
-Python/pathconfig.c	55	74	_PyPathConfig_ClearGlobal	_PyPathConfig_ClearGlobal(void)	todo		
+Python/pathconfig.c	55	74	_PyPathConfig_ClearGlobal	_PyPathConfig_ClearGlobal(void)	modelled	c-wp-Python-pathconfig-c-PyPathConfig-ClearGlobal-L55	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pathconfig.c	77	119	_PyPathConfig_ReadGlobal	_PyPathConfig_ReadGlobal(PyConfig *config)	todo		
 Python/pathconfig.c	122	193	_PyPathConfig_UpdateGlobal	_PyPathConfig_UpdateGlobal(const PyConfig *config)	todo		
 Python/pathconfig.c	197	200	path_out_of_memory	path_out_of_memory(const char *func)	modelled	c-wp-Python-pathconfig-c-path-out-of-memory-L197	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pathconfig.c	203	236	Py_SetPath	PyAPI_FUNC(void) Py_SetPath(const wchar_t *path)	todo		
-Python/pathconfig.c	240	254	Py_SetPythonHome	Py_SetPythonHome(const wchar_t *home)	todo		
-Python/pathconfig.c	258	272	Py_SetProgramName	Py_SetProgramName(const wchar_t *program_name)	todo		
+Python/pathconfig.c	240	254	Py_SetPythonHome	Py_SetPythonHome(const wchar_t *home)	modelled	c-wp-Python-pathconfig-c-Py-SetPythonHome-L240	c-wp (CPython 3.15.2 source-AST mirror)
+Python/pathconfig.c	258	272	Py_SetProgramName	Py_SetProgramName(const wchar_t *program_name)	modelled	c-wp-Python-pathconfig-c-Py-SetProgramName-L258	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pathconfig.c	276	285	Py_GetPath	PyAPI_FUNC(wchar_t *) Py_GetPath(void)	modelled	c-wp-Python-pathconfig-c-Py-GetPath-L276	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pathconfig.c	288	296	_Py_GetStdlibDir	PyAPI_FUNC(wchar_t *) _Py_GetStdlibDir(void)	modelled	c-wp-Python-pathconfig-c-Py-GetStdlibDir-L288	c-wp (CPython 3.15.2 source-AST mirror)
 Python/pathconfig.c	300	304	Py_GetPrefix	PyAPI_FUNC(wchar_t *) Py_GetPrefix(void)	modelled	c-wp-Python-pathconfig-c-Py-GetPrefix-L300	c-wp (CPython 3.15.2 source-AST mirror)

@@ -3,9 +3,9 @@ Modules/_sqlite/blob.c	22	32	close_blob	close_blob(pysqlite_Blob *self)	modelled
 Modules/_sqlite/blob.c	35	41	blob_traverse	blob_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (blob_traverse)
 Modules/_sqlite/blob.c	44	49	blob_clear	blob_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (blob_clear)
 Modules/_sqlite/blob.c	52	64	blob_dealloc	blob_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (blob_dealloc)
-Modules/_sqlite/blob.c	68	81	check_blob	check_blob(pysqlite_Blob *self)	todo		
+Modules/_sqlite/blob.c	68	81	check_blob	check_blob(pysqlite_Blob *self)	modelled	c-wp-Modules-sqlite-blob-c-check-blob-L68	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/blob.c	91	101	blob_close_impl	blob_close_impl(pysqlite_Blob *self) /*[clinic end generated code: output=848accc20a138d1b input=7bc178a402a40bd8]*/	modelled	c-wp-Modules-sqlite-blob-c-blob-close-impl-L91	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_sqlite/blob.c	104	115	pysqlite_close_all_blobs	pysqlite_close_all_blobs(pysqlite_Connection *self)	todo		
+Modules/_sqlite/blob.c	104	115	pysqlite_close_all_blobs	pysqlite_close_all_blobs(pysqlite_Connection *self)	modelled	c-wp-Modules-sqlite-blob-c-pysqlite-close-all-blobs-L104	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/blob.c	118	124	blob_seterror	blob_seterror(pysqlite_Blob *self, int rc)	modelled	c-wp-Modules-sqlite-blob-c-blob-seterror-L118	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/blob.c	127	140	read_single	read_single(pysqlite_Blob *self, Py_ssize_t offset)	modelled	c-wp-Modules-sqlite-blob-c-read-single-L127	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/blob.c	143	159	inner_read	inner_read(pysqlite_Blob *self, char *buf, Py_ssize_t length, Py_ssize_t offset)	modelled	c-wp-Modules-sqlite-blob-c-inner-read-L143	c-wp (CPython 3.15.2 source-AST mirror)
@@ -21,7 +21,7 @@ Modules/_sqlite/blob.c	392	399	blob_length	blob_length(PyObject *op)	modelled	c-
 Modules/_sqlite/blob.c	402	417	get_subscript_index	get_subscript_index(pysqlite_Blob *self, PyObject *item)	todo		
 Modules/_sqlite/blob.c	420	427	subscript_index	subscript_index(pysqlite_Blob *self, PyObject *item)	modelled	c-wp-Modules-sqlite-blob-c-subscript-index-L420	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/blob.c	430	439	get_slice_info	get_slice_info(pysqlite_Blob *self, PyObject *item, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t *step, Py_ssize_t *slicelen)	modelled	c-wp-Modules-sqlite-blob-c-get-slice-info-L430	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_sqlite/blob.c	442	481	subscript_slice	subscript_slice(pysqlite_Blob *self, PyObject *item)	todo		changed-in-3.15:
+Modules/_sqlite/blob.c	442	481	subscript_slice	subscript_slice(pysqlite_Blob *self, PyObject *item)	modelled	c-wp-Modules-sqlite-blob-c-subscript-slice-L442	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/blob.c	484	500	blob_subscript	blob_subscript(PyObject *op, PyObject *item)	modelled	c-wp-Modules-sqlite-blob-c-blob-subscript-L484	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_sqlite/blob.c	503	533	ass_subscript_index	ass_subscript_index(pysqlite_Blob *self, PyObject *item, PyObject *value)	todo		
 Modules/_sqlite/blob.c	536	604	ass_subscript_slice	ass_subscript_slice(pysqlite_Blob *self, PyObject *item, PyObject *value)	todo		changed-in-3.15:

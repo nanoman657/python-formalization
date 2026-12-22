@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Objects/capsule.c	25	40	_is_legal_capsule	_is_legal_capsule(PyObject *op, const char *invalid_capsule)	modelled	c-wp-Objects-capsule-c-is-legal-capsule-L25	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/capsule.c	48	55	name_matches	name_matches(const char *name1, const char *name2) {	modelled	c-wp-Objects-capsule-c-name-matches-L48	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/capsule.c	60	83	PyCapsule_New	PyCapsule_New(void *pointer, const char *name, PyCapsule_Destructor destructor)	todo		
+Objects/capsule.c	60	83	PyCapsule_New	PyCapsule_New(void *pointer, const char *name, PyCapsule_Destructor destructor)	modelled	c-wp-Objects-capsule-c-PyCapsule-New-L60	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/capsule.c	87	95	PyCapsule_IsValid	PyCapsule_IsValid(PyObject *op, const char *name)	modelled	c-wp-Objects-capsule-c-PyCapsule-IsValid-L87	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/capsule.c	99	112	PyCapsule_GetPointer	PyCapsule_GetPointer(PyObject *op, const char *name)	modelled	c-wp-Objects-capsule-c-PyCapsule-GetPointer-L99	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/capsule.c	116	123	PyCapsule_GetName	PyCapsule_GetName(PyObject *op)	modelled	c-wp-Objects-capsule-c-PyCapsule-GetName-L116	c-wp (CPython 3.15.2 source-AST mirror)
@@ -11,7 +11,7 @@ Objects/capsule.c	149	163	PyCapsule_SetPointer	PyCapsule_SetPointer(PyObject *op
 Objects/capsule.c	167	176	PyCapsule_SetName	PyCapsule_SetName(PyObject *op, const char *name)	modelled	c-wp-Objects-capsule-c-PyCapsule-SetName-L167	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/capsule.c	180	189	PyCapsule_SetDestructor	PyCapsule_SetDestructor(PyObject *op, PyCapsule_Destructor destructor)	modelled	c-wp-Objects-capsule-c-PyCapsule-SetDestructor-L180	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/capsule.c	193	202	PyCapsule_SetContext	PyCapsule_SetContext(PyObject *op, void *context)	modelled	c-wp-Objects-capsule-c-PyCapsule-SetContext-L193	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/capsule.c	206	226	_PyCapsule_SetTraverse	_PyCapsule_SetTraverse(PyObject *op, traverseproc traverse_func, inquiry clear_func)	todo		
+Objects/capsule.c	206	226	_PyCapsule_SetTraverse	_PyCapsule_SetTraverse(PyObject *op, traverseproc traverse_func, inquiry clear_func)	modelled	c-wp-Objects-capsule-c-PyCapsule-SetTraverse-L206	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/capsule.c	230	283	PyCapsule_Import	PyCapsule_Import(const char *name, int no_block)	todo		
 Objects/capsule.c	287	295	capsule_dealloc	capsule_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (capsule_dealloc)
 Objects/capsule.c	299	315	capsule_repr	capsule_repr(PyObject *o)	modelled	c-wp-Objects-capsule-c-capsule-repr-L299	c-wp (CPython 3.15.2 source-AST mirror)

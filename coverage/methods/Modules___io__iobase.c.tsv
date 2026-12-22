@@ -12,7 +12,7 @@ Modules/_io/iobase.c	229	233	iobase_check_seekable	iobase_check_seekable(PyObjec
 Modules/_io/iobase.c	236	240	iobase_check_readable	iobase_check_readable(PyObject *self, PyObject *args)	modelled	pyio-base-checks	
 Modules/_io/iobase.c	243	247	iobase_check_writable	iobase_check_writable(PyObject *self, PyObject *args)	modelled	pyio-base-checks	
 Modules/_io/iobase.c	250	255	_PyIOBase_cannot_pickle	_PyIOBase_cannot_pickle(PyObject *self, PyObject *args)	modelled	c-wp-Modules-io-iobase-c-PyIOBase-cannot-pickle-L250	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_io/iobase.c	270	291	_io__IOBase_close_impl	_io__IOBase_close_impl(PyObject *self) /*[clinic end generated code: output=63c6a6f57d783d6d input=f4494d5c31dbc6b7]*/	todo		
+Modules/_io/iobase.c	270	291	_io__IOBase_close_impl	_io__IOBase_close_impl(PyObject *self) /*[clinic end generated code: output=63c6a6f57d783d6d input=f4494d5c31dbc6b7]*/	modelled	c-wp-Modules-io-iobase-c-io-IOBase-close-impl-L270	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_io/iobase.c	296	333	iobase_finalize	iobase_finalize(PyObject *self)	todo		
 Modules/_io/iobase.c	336	349	_PyIOBase_finalize	_PyIOBase_finalize(PyObject *self)	modelled	c-wp-Modules-io-iobase-c-PyIOBase-finalize-L336	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_io/iobase.c	352	358	iobase_traverse	iobase_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC traversal/clear of object references, no Python-visible result

@@ -7,8 +7,8 @@ Python/lock.c	212	249	_PyRawMutex_LockSlow	_PyRawMutex_LockSlow(_PyRawMutex *m)	
 Python/lock.c	252	274	_PyRawMutex_UnlockSlow	_PyRawMutex_UnlockSlow(_PyRawMutex *m)	excluded		platform: OS thread/synchronization primitive in Python/lock.c (_PyRawMutex_UnlockSlow)
 Python/lock.c	277	281	_PyEvent_IsSet	_PyEvent_IsSet(PyEvent *evt)	modelled	c-wp-Python-lock-c-PyEvent-IsSet-L277	c-wp (CPython 3.15.2 source-AST mirror)
 Python/lock.c	284	299	_PyEvent_Notify	_PyEvent_Notify(PyEvent *evt)	modelled	c-wp-Python-lock-c-PyEvent-Notify-L284	c-wp (CPython 3.15.2 source-AST mirror)
-Python/lock.c	302	306	PyEvent_Wait	PyEvent_Wait(PyEvent *evt)	todo		
-Python/lock.c	309	329	PyEvent_WaitTimed	PyEvent_WaitTimed(PyEvent *evt, PyTime_t timeout_ns, int detach)	todo		
+Python/lock.c	302	306	PyEvent_Wait	PyEvent_Wait(PyEvent *evt)	modelled	c-wp-Python-lock-c-PyEvent-Wait-L302	c-wp (CPython 3.15.2 source-AST mirror)
+Python/lock.c	309	329	PyEvent_WaitTimed	PyEvent_WaitTimed(PyEvent *evt, PyTime_t timeout_ns, int detach)	modelled	c-wp-Python-lock-c-PyEvent-WaitTimed-L309	c-wp (CPython 3.15.2 source-AST mirror)
 Python/lock.c	332	353	unlock_once	unlock_once(_PyOnceFlag *o, int res)	excluded		platform: OS thread/synchronization primitive in Python/lock.c (unlock_once)
 Python/lock.c	356	387	_PyOnceFlag_CallOnceSlow	_PyOnceFlag_CallOnceSlow(_PyOnceFlag *flag, _Py_once_fn_t *fn, void *arg)	todo		
 Python/lock.c	390	393	recursive_mutex_is_owned_by	recursive_mutex_is_owned_by(_PyRecursiveMutex *m, PyThread_ident_t tid)	excluded		platform: OS thread/synchronization primitive in Python/lock.c (recursive_mutex_is_owned_by)

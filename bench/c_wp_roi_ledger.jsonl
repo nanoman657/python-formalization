@@ -29,3 +29,4 @@
 {"phase": "phase4b-runC0v3-wave25", "note": "", "turns": 1, "step_iet": 3550.0, "total_iet": 633655.0, "remaining_iet": 54366345.0, "meter_source": "fallback_conservative", "files_count": 0, "ts_utc": "2026-12-22T03:34:52Z"}
 {"phase": "phase4b-runC0v3-wave26", "note": "", "turns": 1, "step_iet": 3550.0, "total_iet": 637205.0, "remaining_iet": 54362795.0, "meter_source": "fallback_conservative", "files_count": 0, "ts_utc": "2026-12-22T04:02:05Z"}
 {"phase": "phase4b-runC0v3-wave27", "note": "", "turns": 1, "step_iet": 3550.0, "total_iet": 640755.0, "remaining_iet": 54359245.0, "meter_source": "fallback_conservative", "files_count": 0, "ts_utc": "2026-12-22T04:30:30Z"}
+{"phase": "phase4b-runC0v3-wave28", "note": "", "turns": 1, "step_iet": 3550.0, "total_iet": 644305.0, "remaining_iet": 54355695.0, "meter_source": "fallback_conservative", "files_count": 0, "ts_utc": "2026-12-22T05:05:49Z"}

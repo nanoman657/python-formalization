@@ -1,12 +1,12 @@
 file	line	endline	name	signature	status	entry	note
 Modules/sha1module.c	51	56	sha1_get_state	sha1_get_state(PyObject *module)	modelled	c-wp-Modules-sha1module-c-sha1-get-state-L51	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/sha1module.c	71	82	newSHA1object	newSHA1object(SHA1State *st)	todo		changed-in-3.15:
+Modules/sha1module.c	71	82	newSHA1object	newSHA1object(SHA1State *st)	modelled	c-wp-Modules-sha1module-c-newSHA1object-L71	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/sha1module.c	87	98	SHA1_dealloc	SHA1_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (SHA1_dealloc)
-Modules/sha1module.c	112	130	SHA1Type_copy_impl	SHA1Type_copy_impl(SHA1object *self, PyTypeObject *cls) /*[clinic end generated code: output=b32d4461ce8bc7a7 input=6c22e66fcc34c58e]*/	todo		changed-in-3.15:
+Modules/sha1module.c	112	130	SHA1Type_copy_impl	SHA1Type_copy_impl(SHA1object *self, PyTypeObject *cls) /*[clinic end generated code: output=b32d4461ce8bc7a7 input=6c22e66fcc34c58e]*/	modelled	c-wp-Modules-sha1module-c-SHA1Type-copy-impl-L112	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/sha1module.c	139	147	SHA1Type_digest_impl	SHA1Type_digest_impl(SHA1object *self) /*[clinic end generated code: output=2f05302a7aa2b5cb input=13824b35407444bd]*/	modelled	c-wp-Modules-sha1module-c-SHA1Type-digest-impl-L139	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/sha1module.c	156	164	SHA1Type_hexdigest_impl	SHA1Type_hexdigest_impl(SHA1object *self) /*[clinic end generated code: output=4161fd71e68c6659 input=97691055c0c74ab0]*/	modelled	c-wp-Modules-sha1module-c-SHA1Type-hexdigest-impl-L156	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/sha1module.c	167	183	update	update(Hacl_Hash_SHA1_state_t *state, uint8_t *buf, Py_ssize_t len)	todo		
-Modules/sha1module.c	195	206	SHA1Type_update_impl	SHA1Type_update_impl(SHA1object *self, PyObject *obj) /*[clinic end generated code: output=cdc8e0e106dbec5f input=aad8e07812edbba3]*/	todo		changed-in-3.15:
+Modules/sha1module.c	167	183	update	update(Hacl_Hash_SHA1_state_t *state, uint8_t *buf, Py_ssize_t len)	modelled	c-wp-Modules-sha1module-c-update-L167	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/sha1module.c	195	206	SHA1Type_update_impl	SHA1Type_update_impl(SHA1object *self, PyObject *obj) /*[clinic end generated code: output=cdc8e0e106dbec5f input=aad8e07812edbba3]*/	modelled	c-wp-Modules-sha1module-c-SHA1Type-update-impl-L195	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/sha1module.c	217	220	SHA1_get_block_size	SHA1_get_block_size(PyObject *Py_UNUSED(self), void *Py_UNUSED(closure))	modelled	c-wp-Modules-sha1module-c-SHA1-get-block-size-L217	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/sha1module.c	223	226	SHA1_get_name	SHA1_get_name(PyObject *Py_UNUSED(self), void *Py_UNUSED(closure))	modelled	c-wp-Modules-sha1module-c-SHA1-get-name-L223	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/sha1module.c	229	232	sha1_get_digest_size	sha1_get_digest_size(PyObject *Py_UNUSED(self), void *Py_UNUSED(closure))	modelled	c-wp-Modules-sha1module-c-sha1-get-digest-size-L229	c-wp (CPython 3.15.2 source-AST mirror)
