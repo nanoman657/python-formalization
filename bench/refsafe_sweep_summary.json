@@ -1,0 +1,255 @@
+{
+  "total_cwave_fns": 4520,
+  "passing_fns": 4484,
+  "rejected_fns": 36,
+  "reasons": {
+    "pass_no_decref": 3890,
+    "pass_nonparam_decref_only": 594,
+    "rejected_decref_exceeds_incref": 34,
+    "rejected_decref_order_unverified": 2
+  },
+  "shards": [
+    {
+      "module": "RefSafeCerts1",
+      "cwave_files": 12,
+      "fns": 366
+    },
+    {
+      "module": "RefSafeCerts2",
+      "cwave_files": 12,
+      "fns": 401
+    },
+    {
+      "module": "RefSafeCerts3",
+      "cwave_files": 12,
+      "fns": 349
+    },
+    {
+      "module": "RefSafeCerts4",
+      "cwave_files": 12,
+      "fns": 368
+    },
+    {
+      "module": "RefSafeCerts5",
+      "cwave_files": 12,
+      "fns": 367
+    },
+    {
+      "module": "RefSafeCerts6",
+      "cwave_files": 12,
+      "fns": 331
+    },
+    {
+      "module": "RefSafeCerts7",
+      "cwave_files": 12,
+      "fns": 265
+    },
+    {
+      "module": "RefSafeCerts8",
+      "cwave_files": 12,
+      "fns": 268
+    },
+    {
+      "module": "RefSafeCerts9",
+      "cwave_files": 12,
+      "fns": 295
+    },
+    {
+      "module": "RefSafeCerts10",
+      "cwave_files": 12,
+      "fns": 322
+    },
+    {
+      "module": "RefSafeCerts11",
+      "cwave_files": 12,
+      "fns": 366
+    },
+    {
+      "module": "RefSafeCerts12",
+      "cwave_files": 12,
+      "fns": 407
+    },
+    {
+      "module": "RefSafeCerts13",
+      "cwave_files": 12,
+      "fns": 379
+    }
+  ],
+  "rejected_sample": [
+    {
+      "mod": "CWave12e",
+      "fn": "c_Modules__elementtree_c__elementtree_Element_makeelement_impl_L1645_fn",
+      "py_file": "Modules/_elementtree.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave12f",
+      "fn": "c_Python_errors_c_PyErr_SetExcInfo_L639_fn",
+      "py_file": "Python/errors.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave15c",
+      "fn": "c_Python_codegen_c_codegen_addop_load_const_new_L313_fn",
+      "py_file": "Python/codegen.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave16d",
+      "fn": "c_Objects_unicodeobject_c_PyUnicode_AppendAndDel_L11485_fn",
+      "py_file": "Objects/unicodeobject.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave19b",
+      "fn": "c_Python_optimizer_c_record_trace_transform_to_type_L667_fn",
+      "py_file": "Python/optimizer.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave19b",
+      "fn": "c_Python_optimizer_c_record_trace_transform_gen_func_L678_fn",
+      "py_file": "Python/optimizer.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave19b",
+      "fn": "c_Python_optimizer_c_record_trace_transform_bound_method_L695_fn",
+      "py_file": "Python/optimizer.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave19c",
+      "fn": "c_Python_optimizer_symbols_c__Py_uop_sym_new_const_steal_L651_fn",
+      "py_file": "Python/optimizer_symbols.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave19g",
+      "fn": "c_Python_import_c_switch_back_from_main_interpreter_L1713_fn",
+      "py_file": "Python/import.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave20e",
+      "fn": "c_Python_instrumentation_c_exception_event_teardown_L2847_fn",
+      "py_file": "Python/instrumentation.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave21a",
+      "fn": "c_Modules__io_textio_c_check_decoded_L301_fn",
+      "py_file": "Modules/_io/textio.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave22a",
+      "fn": "c_Objects_call_c__Py_CheckFunctionResult_L25_fn",
+      "py_file": "Objects/call.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave23e",
+      "fn": "c_Modules__ctypes__ctypes_c_KeepRef_lock_held_L2961_fn",
+      "py_file": "Modules/_ctypes/_ctypes.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave23e",
+      "fn": "c_Modules__ctypes__ctypes_c__byref_L4294_fn",
+      "py_file": "Modules/_ctypes/_ctypes.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave24c",
+      "fn": "c_Modules__decimal__decimal_c_dec_new_impl_L3280_fn",
+      "py_file": "Modules/_decimal/_decimal.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave24c",
+      "fn": "c_Modules__decimal__decimal_c__decimal_Decimal_number_class_impl_L5311_fn",
+      "py_file": "Modules/_decimal/_decimal.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave24c",
+      "fn": "c_Modules__decimal__decimal_c__decimal_Decimal_to_eng_string_impl_L5339_fn",
+      "py_file": "Modules/_decimal/_decimal.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave24g",
+      "fn": "c_Objects_dictobject_c__PyDict_GetMethodStackRef_L1752_fn",
+      "py_file": "Objects/dictobject.c",
+      "pass": false,
+      "reason": "decref_order_unverified"
+    },
+    {
+      "mod": "CWave26c",
+      "fn": "c_Python_errors_c__PyErr_ChainExceptions_L680_fn",
+      "py_file": "Python/errors.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave26d",
+      "fn": "c_Objects_descrobject_c_wrapperdescr_call_L536_fn",
+      "py_file": "Objects/descrobject.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave26d",
+      "fn": "c_Objects_typevarobject_c__Py_subscript_generic_L2363_fn",
+      "py_file": "Objects/typevarobject.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave26f",
+      "fn": "c_Objects_genericaliasobject_c_set_orig_class_L646_fn",
+      "py_file": "Objects/genericaliasobject.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave26g",
+      "fn": "c_Python_pythonrun_c__PyRun_AnyFile_L64_fn",
+      "py_file": "Python/pythonrun.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave28b",
+      "fn": "c_Objects_genobject_c_gen_new_with_qualname_L1165_fn",
+      "py_file": "Objects/genobject.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    },
+    {
+      "mod": "CWave28d",
+      "fn": "c_Objects_sliceobject_c__PyBuildSlice_Consume2_L121_fn",
+      "py_file": "Objects/sliceobject.c",
+      "pass": false,
+      "reason": "decref_exceeds_incref"
+    }
+  ]
+}

@@ -870,5 +870,2373 @@
         "width": 8
       }
     ]
+  },
+  "PyDictObject": {
+    "size": 48,
+    "fields": [
+      {
+        "name": "ob_base",
+        "offset": 0,
+        "type": "struct _object",
+        "width": 4
+      },
+      {
+        "name": "ob_overflow",
+        "offset": 4,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_flags",
+        "offset": 6,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_type",
+        "offset": 8,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "ma_used",
+        "offset": 16,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "_ma_watcher_tag",
+        "offset": 24,
+        "type": "uint64_t",
+        "width": 8
+      },
+      {
+        "name": "ma_keys",
+        "offset": 32,
+        "type": "PyDictKeysObject *",
+        "width": 8
+      },
+      {
+        "name": "ma_values",
+        "offset": 40,
+        "type": "PyDictValues *",
+        "width": 8
+      }
+    ]
+  },
+  "PyDictKeysObject": {
+    "size": 32,
+    "fields": [
+      {
+        "name": "dk_refcnt",
+        "offset": 0,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "dk_log2_size",
+        "offset": 8,
+        "type": "uint8_t",
+        "width": 1
+      },
+      {
+        "name": "dk_log2_index_bytes",
+        "offset": 9,
+        "type": "uint8_t",
+        "width": 1
+      },
+      {
+        "name": "dk_kind",
+        "offset": 10,
+        "type": "uint8_t",
+        "width": 2
+      },
+      {
+        "name": "dk_version",
+        "offset": 12,
+        "type": "uint32_t",
+        "width": 4
+      },
+      {
+        "name": "dk_usable",
+        "offset": 16,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "dk_nentries",
+        "offset": 24,
+        "type": "Py_ssize_t",
+        "width": 8
+      }
+    ]
+  },
+  "PyDictValues": {
+    "size": 16,
+    "fields": [
+      {
+        "name": "capacity",
+        "offset": 0,
+        "type": "uint8_t",
+        "width": 1
+      },
+      {
+        "name": "size",
+        "offset": 1,
+        "type": "uint8_t",
+        "width": 1
+      },
+      {
+        "name": "embedded",
+        "offset": 2,
+        "type": "uint8_t",
+        "width": 1
+      },
+      {
+        "name": "valid",
+        "offset": 3,
+        "type": "uint8_t",
+        "width": 5
+      },
+      {
+        "name": "values",
+        "offset": 8,
+        "type": "PyObject *[1]",
+        "width": 8
+      }
+    ]
+  },
+  "PyListObject": {
+    "size": 40,
+    "fields": [
+      {
+        "name": "ob_base",
+        "offset": 0,
+        "type": "struct PyVarObject",
+        "width": 4
+      },
+      {
+        "name": "ob_overflow",
+        "offset": 4,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_flags",
+        "offset": 6,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_type",
+        "offset": 8,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "ob_size",
+        "offset": 16,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "ob_item",
+        "offset": 24,
+        "type": "PyObject **",
+        "width": 8
+      },
+      {
+        "name": "allocated",
+        "offset": 32,
+        "type": "Py_ssize_t",
+        "width": 8
+      }
+    ]
+  },
+  "PyTupleObject": {
+    "size": 40,
+    "fields": [
+      {
+        "name": "ob_base",
+        "offset": 0,
+        "type": "struct PyVarObject",
+        "width": 4
+      },
+      {
+        "name": "ob_overflow",
+        "offset": 4,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_flags",
+        "offset": 6,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_type",
+        "offset": 8,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "ob_size",
+        "offset": 16,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "ob_hash",
+        "offset": 24,
+        "type": "Py_hash_t",
+        "width": 8
+      },
+      {
+        "name": "ob_item",
+        "offset": 32,
+        "type": "PyObject *[1]",
+        "width": 8
+      }
+    ]
+  },
+  "PySetEntry": {
+    "size": 16,
+    "fields": [
+      {
+        "name": "key",
+        "offset": 0,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "hash",
+        "offset": 8,
+        "type": "Py_hash_t",
+        "width": 8
+      }
+    ]
+  },
+  "PyBytesObject": {
+    "size": 40,
+    "fields": [
+      {
+        "name": "ob_base",
+        "offset": 0,
+        "type": "struct PyVarObject",
+        "width": 4
+      },
+      {
+        "name": "ob_overflow",
+        "offset": 4,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_flags",
+        "offset": 6,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_type",
+        "offset": 8,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "ob_size",
+        "offset": 16,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "ob_shash",
+        "offset": 24,
+        "type": "Py_hash_t",
+        "width": 8
+      },
+      {
+        "name": "ob_sval",
+        "offset": 32,
+        "type": "char[1]",
+        "width": 8
+      }
+    ]
+  },
+  "PyCompactUnicodeObject": {
+    "size": 56,
+    "fields": [
+      {
+        "name": "_base",
+        "offset": 0,
+        "type": "PyASCIIObject",
+        "width": 4
+      },
+      {
+        "name": "ob_overflow",
+        "offset": 4,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_flags",
+        "offset": 6,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_type",
+        "offset": 8,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "length",
+        "offset": 16,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "hash",
+        "offset": 24,
+        "type": "Py_hash_t",
+        "width": 8
+      },
+      {
+        "name": "state",
+        "offset": 32,
+        "type": "struct _PyUnicodeObject_state",
+        "width": 8
+      },
+      {
+        "name": "utf8_length",
+        "offset": 40,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "utf8",
+        "offset": 48,
+        "type": "char *",
+        "width": 8
+      }
+    ]
+  },
+  "PyCellObject": {
+    "size": 24,
+    "fields": [
+      {
+        "name": "ob_base",
+        "offset": 0,
+        "type": "struct _object",
+        "width": 4
+      },
+      {
+        "name": "ob_overflow",
+        "offset": 4,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_flags",
+        "offset": 6,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_type",
+        "offset": 8,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "ob_ref",
+        "offset": 16,
+        "type": "PyObject *",
+        "width": 8
+      }
+    ]
+  },
+  "PyCFunctionObject": {
+    "size": 56,
+    "fields": [
+      {
+        "name": "ob_base",
+        "offset": 0,
+        "type": "struct _object",
+        "width": 4
+      },
+      {
+        "name": "ob_overflow",
+        "offset": 4,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_flags",
+        "offset": 6,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_type",
+        "offset": 8,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "m_ml",
+        "offset": 16,
+        "type": "PyMethodDef *",
+        "width": 8
+      },
+      {
+        "name": "m_self",
+        "offset": 24,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "m_module",
+        "offset": 32,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "m_weakreflist",
+        "offset": 40,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "vectorcall",
+        "offset": 48,
+        "type": "vectorcallfunc",
+        "width": 8
+      }
+    ]
+  },
+  "PyDescrObject": {
+    "size": 40,
+    "fields": [
+      {
+        "name": "ob_base",
+        "offset": 0,
+        "type": "struct _object",
+        "width": 4
+      },
+      {
+        "name": "ob_overflow",
+        "offset": 4,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_flags",
+        "offset": 6,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_type",
+        "offset": 8,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "d_type",
+        "offset": 16,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "d_name",
+        "offset": 24,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "d_qualname",
+        "offset": 32,
+        "type": "PyObject *",
+        "width": 8
+      }
+    ]
+  },
+  "PyBaseExceptionObject": {
+    "size": 72,
+    "fields": [
+      {
+        "name": "ob_base",
+        "offset": 0,
+        "type": "struct _object",
+        "width": 4
+      },
+      {
+        "name": "ob_overflow",
+        "offset": 4,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_flags",
+        "offset": 6,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_type",
+        "offset": 8,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "dict",
+        "offset": 16,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "args",
+        "offset": 24,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "notes",
+        "offset": 32,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "traceback",
+        "offset": 40,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "context",
+        "offset": 48,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "cause",
+        "offset": 56,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "suppress_context",
+        "offset": 64,
+        "type": "char",
+        "width": 8
+      }
+    ]
+  },
+  "PyHamtObject": {
+    "size": 40,
+    "fields": [
+      {
+        "name": "ob_base",
+        "offset": 0,
+        "type": "struct _object",
+        "width": 4
+      },
+      {
+        "name": "ob_overflow",
+        "offset": 4,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_flags",
+        "offset": 6,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_type",
+        "offset": 8,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "h_root",
+        "offset": 16,
+        "type": "PyHamtNode *",
+        "width": 8
+      },
+      {
+        "name": "h_weakreflist",
+        "offset": 24,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "h_count",
+        "offset": 32,
+        "type": "Py_ssize_t",
+        "width": 8
+      }
+    ]
+  },
+  "PyHamtNode_Bitmap": {
+    "size": 40,
+    "fields": [
+      {
+        "name": "ob_base",
+        "offset": 0,
+        "type": "struct PyVarObject",
+        "width": 4
+      },
+      {
+        "name": "ob_overflow",
+        "offset": 4,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_flags",
+        "offset": 6,
+        "type": "uint16_t",
+        "width": 2
+      },
+      {
+        "name": "ob_type",
+        "offset": 8,
+        "type": "PyTypeObject *",
+        "width": 8
+      },
+      {
+        "name": "ob_size",
+        "offset": 16,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "b_bitmap",
+        "offset": 24,
+        "type": "uint32_t",
+        "width": 8
+      },
+      {
+        "name": "b_array",
+        "offset": 32,
+        "type": "PyObject *[1]",
+        "width": 8
+      }
+    ]
+  },
+  "PyMemAllocatorEx": {
+    "size": 40,
+    "fields": [
+      {
+        "name": "ctx",
+        "offset": 0,
+        "type": "void *",
+        "width": 8
+      },
+      {
+        "name": "malloc",
+        "offset": 8,
+        "type": "void *(*)(void *, size_t)",
+        "width": 8
+      },
+      {
+        "name": "calloc",
+        "offset": 16,
+        "type": "void *(*)(void *, size_t, size_t)",
+        "width": 8
+      },
+      {
+        "name": "realloc",
+        "offset": 24,
+        "type": "void *(*)(void *, void *, size_t)",
+        "width": 8
+      },
+      {
+        "name": "free",
+        "offset": 32,
+        "type": "void (*)(void *, void *)",
+        "width": 8
+      }
+    ]
+  },
+  "PyObjectArenaAllocator": {
+    "size": 24,
+    "fields": [
+      {
+        "name": "ctx",
+        "offset": 0,
+        "type": "void *",
+        "width": 8
+      },
+      {
+        "name": "alloc",
+        "offset": 8,
+        "type": "void *(*)(void *, size_t)",
+        "width": 8
+      },
+      {
+        "name": "free",
+        "offset": 16,
+        "type": "void (*)(void *, void *, size_t)",
+        "width": 8
+      }
+    ]
+  },
+  "PyPreConfig": {
+    "size": 40,
+    "fields": [
+      {
+        "name": "_config_init",
+        "offset": 0,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "parse_argv",
+        "offset": 4,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "isolated",
+        "offset": 8,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "use_environment",
+        "offset": 12,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "configure_locale",
+        "offset": 16,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "coerce_c_locale",
+        "offset": 20,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "coerce_c_locale_warn",
+        "offset": 24,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "utf8_mode",
+        "offset": 28,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "dev_mode",
+        "offset": 32,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "allocator",
+        "offset": 36,
+        "type": "int",
+        "width": 4
+      }
+    ]
+  },
+  "PyWideStringList": {
+    "size": 16,
+    "fields": [
+      {
+        "name": "length",
+        "offset": 0,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "items",
+        "offset": 8,
+        "type": "wchar_t **",
+        "width": 8
+      }
+    ]
+  },
+  "PyGC_Head": {
+    "size": 16,
+    "fields": [
+      {
+        "name": "_gc_next",
+        "offset": 0,
+        "type": "uintptr_t",
+        "width": 8
+      },
+      {
+        "name": "_gc_prev",
+        "offset": 8,
+        "type": "uintptr_t",
+        "width": 8
+      }
+    ]
+  },
+  "PyThreadState": {
+    "size": 888,
+    "fields": [
+      {
+        "name": "prev",
+        "offset": 0,
+        "type": "PyThreadState *",
+        "width": 8
+      },
+      {
+        "name": "next",
+        "offset": 8,
+        "type": "PyThreadState *",
+        "width": 8
+      },
+      {
+        "name": "interp",
+        "offset": 16,
+        "type": "PyInterpreterState *",
+        "width": 8
+      },
+      {
+        "name": "eval_breaker",
+        "offset": 24,
+        "type": "uintptr_t",
+        "width": 8
+      },
+      {
+        "name": "holds_gil",
+        "offset": 36,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "gil_requested",
+        "offset": 40,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "_whence",
+        "offset": 44,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "state",
+        "offset": 48,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "py_recursion_remaining",
+        "offset": 52,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "py_recursion_limit",
+        "offset": 56,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "recursion_headroom",
+        "offset": 60,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "tracing",
+        "offset": 64,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "what_event",
+        "offset": 68,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "current_frame",
+        "offset": 72,
+        "type": "struct _PyInterpreterFrame *",
+        "width": 8
+      },
+      {
+        "name": "base_frame",
+        "offset": 80,
+        "type": "struct _PyInterpreterFrame *",
+        "width": 8
+      },
+      {
+        "name": "last_profiled_frame",
+        "offset": 88,
+        "type": "struct _PyInterpreterFrame *",
+        "width": 8
+      },
+      {
+        "name": "last_profiled_frame_seq",
+        "offset": 96,
+        "type": "uintptr_t",
+        "width": 8
+      },
+      {
+        "name": "c_profilefunc",
+        "offset": 104,
+        "type": "Py_tracefunc",
+        "width": 8
+      },
+      {
+        "name": "c_tracefunc",
+        "offset": 112,
+        "type": "Py_tracefunc",
+        "width": 8
+      },
+      {
+        "name": "c_profileobj",
+        "offset": 120,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "c_traceobj",
+        "offset": 128,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "current_exception",
+        "offset": 136,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "exc_info",
+        "offset": 144,
+        "type": "_PyErr_StackItem *",
+        "width": 8
+      },
+      {
+        "name": "dict",
+        "offset": 152,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "gilstate_counter",
+        "offset": 160,
+        "type": "int",
+        "width": 8
+      },
+      {
+        "name": "async_exc",
+        "offset": 168,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "thread_id",
+        "offset": 176,
+        "type": "unsigned long",
+        "width": 8
+      },
+      {
+        "name": "native_thread_id",
+        "offset": 184,
+        "type": "unsigned long",
+        "width": 8
+      },
+      {
+        "name": "delete_later",
+        "offset": 192,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "critical_section",
+        "offset": 200,
+        "type": "uintptr_t",
+        "width": 8
+      },
+      {
+        "name": "coroutine_origin_tracking_depth",
+        "offset": 208,
+        "type": "int",
+        "width": 8
+      },
+      {
+        "name": "async_gen_firstiter",
+        "offset": 216,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "async_gen_finalizer",
+        "offset": 224,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "context",
+        "offset": 232,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "context_ver",
+        "offset": 240,
+        "type": "uint64_t",
+        "width": 8
+      },
+      {
+        "name": "id",
+        "offset": 248,
+        "type": "uint64_t",
+        "width": 8
+      },
+      {
+        "name": "datastack_chunk",
+        "offset": 256,
+        "type": "_PyStackChunk *",
+        "width": 8
+      },
+      {
+        "name": "datastack_top",
+        "offset": 264,
+        "type": "PyObject **",
+        "width": 8
+      },
+      {
+        "name": "datastack_limit",
+        "offset": 272,
+        "type": "PyObject **",
+        "width": 8
+      },
+      {
+        "name": "datastack_cached_chunk",
+        "offset": 280,
+        "type": "_PyStackChunk *",
+        "width": 8
+      },
+      {
+        "name": "exc_state",
+        "offset": 288,
+        "type": "struct _err_stackitem",
+        "width": 8
+      },
+      {
+        "name": "previous_item",
+        "offset": 296,
+        "type": "struct _err_stackitem *",
+        "width": 8
+      },
+      {
+        "name": "current_executor",
+        "offset": 304,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "jit_exit",
+        "offset": 312,
+        "type": "struct _PyExitData *",
+        "width": 8
+      },
+      {
+        "name": "dict_global_version",
+        "offset": 320,
+        "type": "uint64_t",
+        "width": 8
+      },
+      {
+        "name": "threading_local_key",
+        "offset": 328,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "threading_local_sentinel",
+        "offset": 336,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "remote_debugger_support",
+        "offset": 344,
+        "type": "_PyRemoteDebuggerSupport",
+        "width": 4
+      },
+      {
+        "name": "debugger_script_path",
+        "offset": 348,
+        "type": "char[512]",
+        "width": 8
+      },
+      {
+        "name": "counter",
+        "offset": 864,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "delete_on_release",
+        "offset": 872,
+        "type": "int",
+        "width": 8
+      },
+      {
+        "name": "owned_guard",
+        "offset": 880,
+        "type": "PyInterpreterGuard *",
+        "width": 8
+      }
+    ]
+  },
+  "PyMutex": {
+    "size": 1,
+    "fields": [
+      {
+        "name": "_bits",
+        "offset": 0,
+        "type": "uint8_t",
+        "width": 1
+      }
+    ]
+  },
+  "PyEvent": {
+    "size": 1,
+    "fields": [
+      {
+        "name": "v",
+        "offset": 0,
+        "type": "uint8_t",
+        "width": 1
+      }
+    ]
+  },
+  "PyOnceFlag": {
+    "size": 1,
+    "fields": [
+      {
+        "name": "v",
+        "offset": 0,
+        "type": "uint8_t",
+        "width": 1
+      }
+    ]
+  },
+  "PyRawMutex": {
+    "size": 8,
+    "fields": [
+      {
+        "name": "v",
+        "offset": 0,
+        "type": "uintptr_t",
+        "width": 8
+      }
+    ]
+  },
+  "PyRWMutex": {
+    "size": 8,
+    "fields": [
+      {
+        "name": "bits",
+        "offset": 0,
+        "type": "uintptr_t",
+        "width": 8
+      }
+    ]
+  },
+  "PyRecursiveMutex": {
+    "size": 24,
+    "fields": [
+      {
+        "name": "mutex",
+        "offset": 0,
+        "type": "struct PyMutex",
+        "width": 8
+      },
+      {
+        "name": "thread",
+        "offset": 8,
+        "type": "unsigned long long",
+        "width": 8
+      },
+      {
+        "name": "level",
+        "offset": 16,
+        "type": "size_t",
+        "width": 8
+      }
+    ]
+  },
+  "PyStopTheWorldState": {
+    "size": 24,
+    "fields": [
+      {
+        "name": "mutex",
+        "offset": 0,
+        "type": "struct PyMutex",
+        "width": 1
+      },
+      {
+        "name": "requested",
+        "offset": 1,
+        "type": "_Bool",
+        "width": 1
+      },
+      {
+        "name": "world_stopped",
+        "offset": 2,
+        "type": "_Bool",
+        "width": 1
+      },
+      {
+        "name": "is_global",
+        "offset": 3,
+        "type": "_Bool",
+        "width": 1
+      },
+      {
+        "name": "stop_event",
+        "offset": 4,
+        "type": "PyEvent",
+        "width": 4
+      },
+      {
+        "name": "thread_countdown",
+        "offset": 8,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "requester",
+        "offset": 16,
+        "type": "PyThreadState *",
+        "width": 8
+      }
+    ]
+  },
+  "PyQSBRShared": {
+    "size": 56,
+    "fields": [
+      {
+        "name": "wr_seq",
+        "offset": 0,
+        "type": "uint64_t",
+        "width": 8
+      },
+      {
+        "name": "rd_seq",
+        "offset": 8,
+        "type": "uint64_t",
+        "width": 8
+      },
+      {
+        "name": "array",
+        "offset": 16,
+        "type": "struct _qsbr_pad *",
+        "width": 8
+      },
+      {
+        "name": "array_raw",
+        "offset": 24,
+        "type": "void *",
+        "width": 8
+      },
+      {
+        "name": "size",
+        "offset": 32,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "mutex",
+        "offset": 40,
+        "type": "struct PyMutex",
+        "width": 8
+      },
+      {
+        "name": "freelist",
+        "offset": 48,
+        "type": "struct _qsbr_thread_state *",
+        "width": 8
+      }
+    ]
+  },
+  "PyQSBRThreadState": {
+    "size": 64,
+    "fields": [
+      {
+        "name": "seq",
+        "offset": 0,
+        "type": "uint64_t",
+        "width": 8
+      },
+      {
+        "name": "shared",
+        "offset": 8,
+        "type": "struct _qsbr_shared *",
+        "width": 8
+      },
+      {
+        "name": "tstate",
+        "offset": 16,
+        "type": "PyThreadState *",
+        "width": 8
+      },
+      {
+        "name": "deferred_count",
+        "offset": 24,
+        "type": "int",
+        "width": 8
+      },
+      {
+        "name": "deferred_memory",
+        "offset": 32,
+        "type": "size_t",
+        "width": 8
+      },
+      {
+        "name": "deferred_page_memory",
+        "offset": 40,
+        "type": "size_t",
+        "width": 8
+      },
+      {
+        "name": "should_process",
+        "offset": 48,
+        "type": "_Bool",
+        "width": 1
+      },
+      {
+        "name": "allocated",
+        "offset": 49,
+        "type": "_Bool",
+        "width": 7
+      },
+      {
+        "name": "freelist_next",
+        "offset": 56,
+        "type": "struct _qsbr_thread_state *",
+        "width": 8
+      }
+    ]
+  },
+  "PyGILRuntimeState": {
+    "size": 208,
+    "fields": [
+      {
+        "name": "interval",
+        "offset": 0,
+        "type": "unsigned long",
+        "width": 8
+      },
+      {
+        "name": "last_holder",
+        "offset": 8,
+        "type": "PyThreadState *",
+        "width": 8
+      },
+      {
+        "name": "locked",
+        "offset": 16,
+        "type": "int",
+        "width": 8
+      },
+      {
+        "name": "switch_number",
+        "offset": 24,
+        "type": "unsigned long",
+        "width": 8
+      },
+      {
+        "name": "cond",
+        "offset": 32,
+        "type": "pthread_cond_t",
+        "width": 4
+      },
+      {
+        "name": "__high",
+        "offset": 36,
+        "type": "unsigned int",
+        "width": 4
+      },
+      {
+        "name": "__g1_start",
+        "offset": 40,
+        "type": "__atomic_wide_counter",
+        "width": 4
+      },
+      {
+        "name": "__high",
+        "offset": 44,
+        "type": "unsigned int",
+        "width": 4
+      },
+      {
+        "name": "__g_refs",
+        "offset": 48,
+        "type": "unsigned int[2]",
+        "width": 8
+      },
+      {
+        "name": "__g_size",
+        "offset": 56,
+        "type": "unsigned int[2]",
+        "width": 8
+      },
+      {
+        "name": "__g1_orig_size",
+        "offset": 64,
+        "type": "unsigned int",
+        "width": 4
+      },
+      {
+        "name": "__wrefs",
+        "offset": 68,
+        "type": "unsigned int",
+        "width": 4
+      },
+      {
+        "name": "__g_signals",
+        "offset": 72,
+        "type": "unsigned int[2]",
+        "width": 8
+      },
+      {
+        "name": "mutex",
+        "offset": 80,
+        "type": "pthread_mutex_t",
+        "width": 4
+      },
+      {
+        "name": "__count",
+        "offset": 84,
+        "type": "unsigned int",
+        "width": 4
+      },
+      {
+        "name": "__owner",
+        "offset": 88,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "__nusers",
+        "offset": 92,
+        "type": "unsigned int",
+        "width": 4
+      },
+      {
+        "name": "__kind",
+        "offset": 96,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "__spins",
+        "offset": 100,
+        "type": "short",
+        "width": 2
+      },
+      {
+        "name": "__elision",
+        "offset": 102,
+        "type": "short",
+        "width": 2
+      },
+      {
+        "name": "__list",
+        "offset": 104,
+        "type": "struct __pthread_internal_list",
+        "width": 8
+      },
+      {
+        "name": "__next",
+        "offset": 112,
+        "type": "struct __pthread_internal_list *",
+        "width": 8
+      },
+      {
+        "name": "switch_cond",
+        "offset": 120,
+        "type": "pthread_cond_t",
+        "width": 4
+      },
+      {
+        "name": "__high",
+        "offset": 124,
+        "type": "unsigned int",
+        "width": 4
+      },
+      {
+        "name": "__g1_start",
+        "offset": 128,
+        "type": "__atomic_wide_counter",
+        "width": 4
+      },
+      {
+        "name": "__high",
+        "offset": 132,
+        "type": "unsigned int",
+        "width": 4
+      },
+      {
+        "name": "__g_refs",
+        "offset": 136,
+        "type": "unsigned int[2]",
+        "width": 8
+      },
+      {
+        "name": "__g_size",
+        "offset": 144,
+        "type": "unsigned int[2]",
+        "width": 8
+      },
+      {
+        "name": "__g1_orig_size",
+        "offset": 152,
+        "type": "unsigned int",
+        "width": 4
+      },
+      {
+        "name": "__wrefs",
+        "offset": 156,
+        "type": "unsigned int",
+        "width": 4
+      },
+      {
+        "name": "__g_signals",
+        "offset": 160,
+        "type": "unsigned int[2]",
+        "width": 8
+      },
+      {
+        "name": "switch_mutex",
+        "offset": 168,
+        "type": "pthread_mutex_t",
+        "width": 4
+      },
+      {
+        "name": "__count",
+        "offset": 172,
+        "type": "unsigned int",
+        "width": 4
+      },
+      {
+        "name": "__owner",
+        "offset": 176,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "__nusers",
+        "offset": 180,
+        "type": "unsigned int",
+        "width": 4
+      },
+      {
+        "name": "__kind",
+        "offset": 184,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "__spins",
+        "offset": 188,
+        "type": "short",
+        "width": 2
+      },
+      {
+        "name": "__elision",
+        "offset": 190,
+        "type": "short",
+        "width": 2
+      },
+      {
+        "name": "__list",
+        "offset": 192,
+        "type": "struct __pthread_internal_list",
+        "width": 8
+      },
+      {
+        "name": "__next",
+        "offset": 200,
+        "type": "struct __pthread_internal_list *",
+        "width": 8
+      }
+    ]
+  },
+  "PyGCGeneration": {
+    "size": 24,
+    "fields": [
+      {
+        "name": "head",
+        "offset": 0,
+        "type": "PyGC_Head",
+        "width": 8
+      },
+      {
+        "name": "_gc_prev",
+        "offset": 8,
+        "type": "uintptr_t",
+        "width": 8
+      },
+      {
+        "name": "threshold",
+        "offset": 16,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "count",
+        "offset": 20,
+        "type": "int",
+        "width": 4
+      }
+    ]
+  },
+  "PyGCGenerationStats": {
+    "size": 64,
+    "fields": [
+      {
+        "name": "ts_start",
+        "offset": 0,
+        "type": "PyTime_t",
+        "width": 8
+      },
+      {
+        "name": "ts_stop",
+        "offset": 8,
+        "type": "PyTime_t",
+        "width": 8
+      },
+      {
+        "name": "collections",
+        "offset": 16,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "collected",
+        "offset": 24,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "uncollectable",
+        "offset": 32,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "candidates",
+        "offset": 40,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "duration",
+        "offset": 48,
+        "type": "double",
+        "width": 8
+      },
+      {
+        "name": "heap_size",
+        "offset": 56,
+        "type": "Py_ssize_t",
+        "width": 8
+      }
+    ]
+  },
+  "PyGCRuntimeState": {
+    "size": 176,
+    "fields": [
+      {
+        "name": "enabled",
+        "offset": 0,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "debug",
+        "offset": 4,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "generations",
+        "offset": 8,
+        "type": "struct gc_generation[3]",
+        "width": 8
+      },
+      {
+        "name": "permanent_generation",
+        "offset": 80,
+        "type": "struct gc_generation",
+        "width": 8
+      },
+      {
+        "name": "_gc_prev",
+        "offset": 88,
+        "type": "uintptr_t",
+        "width": 8
+      },
+      {
+        "name": "threshold",
+        "offset": 96,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "count",
+        "offset": 100,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "generation_stats",
+        "offset": 104,
+        "type": "struct gc_stats *",
+        "width": 8
+      },
+      {
+        "name": "collecting",
+        "offset": 112,
+        "type": "int",
+        "width": 8
+      },
+      {
+        "name": "frame",
+        "offset": 120,
+        "type": "_PyInterpreterFrame *",
+        "width": 8
+      },
+      {
+        "name": "garbage",
+        "offset": 128,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "callbacks",
+        "offset": 136,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "heap_size",
+        "offset": 144,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "long_lived_total",
+        "offset": 152,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "long_lived_pending",
+        "offset": 160,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "generation0",
+        "offset": 168,
+        "type": "PyGC_Head *",
+        "width": 8
+      }
+    ]
+  },
+  "PyStackRef": {
+    "size": 8,
+    "fields": [
+      {
+        "name": "bits",
+        "offset": 0,
+        "type": "uintptr_t",
+        "width": 8
+      }
+    ]
+  },
+  "PyCStackRef": {
+    "size": 8,
+    "fields": [
+      {
+        "name": "ref",
+        "offset": 0,
+        "type": "union _PyStackRef",
+        "width": 8
+      }
+    ]
+  },
+  "PyObjectStackChunk": {
+    "size": 2048,
+    "fields": [
+      {
+        "name": "prev",
+        "offset": 0,
+        "type": "struct _PyObjectStackChunk *",
+        "width": 8
+      },
+      {
+        "name": "n",
+        "offset": 8,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "objs",
+        "offset": 16,
+        "type": "PyObject *[254]",
+        "width": 8
+      }
+    ]
+  },
+  "PyCodeUnit": {
+    "size": 2,
+    "fields": [
+      {
+        "name": "cache",
+        "offset": 0,
+        "type": "uint16_t",
+        "width": 1
+      },
+      {
+        "name": "arg",
+        "offset": 1,
+        "type": "uint8_t",
+        "width": 1
+      }
+    ]
+  },
+  "PyBackoffCounter": {
+    "size": 2,
+    "fields": [
+      {
+        "name": "value_and_backoff",
+        "offset": 0,
+        "type": "uint16_t",
+        "width": 2
+      }
+    ]
+  },
+  "PyErrStackItem": {
+    "size": 16,
+    "fields": [
+      {
+        "name": "exc_value",
+        "offset": 0,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "previous_item",
+        "offset": 8,
+        "type": "struct _err_stackitem *",
+        "width": 8
+      }
+    ]
+  },
+  "PyExcState": {
+    "size": 32,
+    "fields": [
+      {
+        "name": "errnomap",
+        "offset": 0,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "memerrors_freelist",
+        "offset": 8,
+        "type": "PyBaseExceptionObject *",
+        "width": 8
+      },
+      {
+        "name": "memerrors_numfree",
+        "offset": 16,
+        "type": "int",
+        "width": 8
+      },
+      {
+        "name": "PyExc_ExceptionGroup",
+        "offset": 24,
+        "type": "PyObject *",
+        "width": 8
+      }
+    ]
+  },
+  "PyDictState": {
+    "size": 72,
+    "fields": [
+      {
+        "name": "next_keys_version",
+        "offset": 0,
+        "type": "uint32_t",
+        "width": 4
+      },
+      {
+        "name": "watcher_mutex",
+        "offset": 4,
+        "type": "struct PyMutex",
+        "width": 1
+      },
+      {
+        "name": "watcher_setup_once",
+        "offset": 5,
+        "type": "_PyOnceFlag",
+        "width": 3
+      },
+      {
+        "name": "watchers",
+        "offset": 8,
+        "type": "PyDict_WatchCallback[8]",
+        "width": 8
+      }
+    ]
+  },
+  "PyUnicodeState": {
+    "size": 56,
+    "fields": [
+      {
+        "name": "fs_codec",
+        "offset": 0,
+        "type": "struct _Py_unicode_fs_codec",
+        "width": 8
+      },
+      {
+        "name": "utf8",
+        "offset": 8,
+        "type": "int",
+        "width": 8
+      },
+      {
+        "name": "errors",
+        "offset": 16,
+        "type": "char *",
+        "width": 8
+      },
+      {
+        "name": "error_handler",
+        "offset": 24,
+        "type": "_Py_error_handler",
+        "width": 8
+      },
+      {
+        "name": "ucnhash_capi",
+        "offset": 32,
+        "type": "_PyUnicode_Name_CAPI *",
+        "width": 8
+      },
+      {
+        "name": "ids",
+        "offset": 40,
+        "type": "struct _Py_unicode_ids",
+        "width": 8
+      },
+      {
+        "name": "array",
+        "offset": 48,
+        "type": "PyObject **",
+        "width": 8
+      }
+    ]
+  },
+  "PyUnicodeWriter": {
+    "size": 56,
+    "fields": [
+      {
+        "name": "buffer",
+        "offset": 0,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "data",
+        "offset": 8,
+        "type": "void *",
+        "width": 8
+      },
+      {
+        "name": "kind",
+        "offset": 16,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "maxchar",
+        "offset": 20,
+        "type": "Py_UCS4",
+        "width": 4
+      },
+      {
+        "name": "size",
+        "offset": 24,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "pos",
+        "offset": 32,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "min_length",
+        "offset": 40,
+        "type": "Py_ssize_t",
+        "width": 8
+      },
+      {
+        "name": "min_char",
+        "offset": 48,
+        "type": "Py_UCS4",
+        "width": 4
+      },
+      {
+        "name": "overallocate",
+        "offset": 52,
+        "type": "unsigned char",
+        "width": 1
+      },
+      {
+        "name": "readonly",
+        "offset": 53,
+        "type": "unsigned char",
+        "width": 3
+      }
+    ]
+  },
+  "PyCevalState": {
+    "size": 7264,
+    "fields": [
+      {
+        "name": "instrumentation_version",
+        "offset": 0,
+        "type": "uintptr_t",
+        "width": 8
+      },
+      {
+        "name": "recursion_limit",
+        "offset": 8,
+        "type": "int",
+        "width": 8
+      },
+      {
+        "name": "gil",
+        "offset": 16,
+        "type": "struct _gil_runtime_state *",
+        "width": 8
+      },
+      {
+        "name": "own_gil",
+        "offset": 24,
+        "type": "int",
+        "width": 8
+      },
+      {
+        "name": "pending",
+        "offset": 32,
+        "type": "struct _pending_calls",
+        "width": 8
+      },
+      {
+        "name": "mutex",
+        "offset": 40,
+        "type": "struct PyMutex",
+        "width": 4
+      },
+      {
+        "name": "npending",
+        "offset": 44,
+        "type": "int32_t",
+        "width": 4
+      },
+      {
+        "name": "max",
+        "offset": 48,
+        "type": "int32_t",
+        "width": 4
+      },
+      {
+        "name": "maxloop",
+        "offset": 52,
+        "type": "int32_t",
+        "width": 4
+      },
+      {
+        "name": "calls",
+        "offset": 56,
+        "type": "struct _pending_call[300]",
+        "width": 8
+      },
+      {
+        "name": "first",
+        "offset": 7256,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "next",
+        "offset": 7260,
+        "type": "int",
+        "width": 4
+      }
+    ]
+  },
+  "PyImportState": {
+    "size": 144,
+    "fields": [
+      {
+        "name": "modules",
+        "offset": 0,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "modules_by_index",
+        "offset": 8,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "importlib",
+        "offset": 16,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "override_frozen_modules",
+        "offset": 24,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "override_multi_interp_extensions_check",
+        "offset": 28,
+        "type": "int",
+        "width": 4
+      },
+      {
+        "name": "dlopenflags",
+        "offset": 32,
+        "type": "int",
+        "width": 8
+      },
+      {
+        "name": "import_func",
+        "offset": 40,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "lazy_import_func",
+        "offset": 48,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "lazy_imports_mode",
+        "offset": 56,
+        "type": "int",
+        "width": 8
+      },
+      {
+        "name": "lazy_imports_filter",
+        "offset": 64,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "lazy_modules",
+        "offset": 72,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "lazy_pending_submodules",
+        "offset": 80,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "has_lazy_submodules",
+        "offset": 88,
+        "type": "int",
+        "width": 8
+      },
+      {
+        "name": "lock",
+        "offset": 96,
+        "type": "_PyRecursiveMutex",
+        "width": 8
+      },
+      {
+        "name": "thread",
+        "offset": 104,
+        "type": "unsigned long long",
+        "width": 8
+      },
+      {
+        "name": "level",
+        "offset": 112,
+        "type": "size_t",
+        "width": 8
+      },
+      {
+        "name": "import_level",
+        "offset": 120,
+        "type": "int",
+        "width": 8
+      },
+      {
+        "name": "accumulated",
+        "offset": 128,
+        "type": "PyTime_t",
+        "width": 8
+      },
+      {
+        "name": "header",
+        "offset": 136,
+        "type": "int",
+        "width": 8
+      }
+    ]
+  },
+  "PyCodecsState": {
+    "size": 32,
+    "fields": [
+      {
+        "name": "search_path",
+        "offset": 0,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "search_cache",
+        "offset": 8,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "error_registry",
+        "offset": 16,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "initialized",
+        "offset": 24,
+        "type": "int",
+        "width": 8
+      }
+    ]
+  },
+  "PyCallableCache": {
+    "size": 32,
+    "fields": [
+      {
+        "name": "isinstance",
+        "offset": 0,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "len",
+        "offset": 8,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "list_append",
+        "offset": 16,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "object__getattribute__",
+        "offset": 24,
+        "type": "PyObject *",
+        "width": 8
+      }
+    ]
+  },
+  "PyTypeCacheEntry": {
+    "size": 24,
+    "fields": [
+      {
+        "name": "version",
+        "offset": 0,
+        "type": "unsigned int",
+        "width": 8
+      },
+      {
+        "name": "name",
+        "offset": 8,
+        "type": "PyObject *",
+        "width": 8
+      },
+      {
+        "name": "value",
+        "offset": 16,
+        "type": "PyObject *",
+        "width": 8
+      }
+    ]
+  },
+  "PyFuncVersionCacheItem": {
+    "size": 16,
+    "fields": [
+      {
+        "name": "func",
+        "offset": 0,
+        "type": "PyFunctionObject *",
+        "width": 8
+      },
+      {
+        "name": "code",
+        "offset": 8,
+        "type": "PyObject *",
+        "width": 8
+      }
+    ]
+  },
+  "PyPendingCall": {
+    "size": 24,
+    "fields": [
+      {
+        "name": "func",
+        "offset": 0,
+        "type": "_Py_pending_call_func",
+        "width": 8
+      },
+      {
+        "name": "arg",
+        "offset": 8,
+        "type": "void *",
+        "width": 8
+      },
+      {
+        "name": "flags",
+        "offset": 16,
+        "type": "int",
+        "width": 8
+      }
+    ]
   }
 }
