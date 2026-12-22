@@ -4,17 +4,17 @@ Python/symtable.c	176	181	ste_repr	ste_repr(PyObject *op)	modelled	c-wp-Python-s
 Python/symtable.c	184	198	ste_dealloc	ste_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (ste_dealloc)
 Python/symtable.c	287	375	_dump_symtable	static void _dump_symtable(PySTEntryObject* ste, PyObject* prefix)	todo		
 Python/symtable.c	377	383	dump_symtable	static void dump_symtable(PySTEntryObject* ste)	excluded		no-behaviour: diagnostic/debug dumper (dump_symtable) in Python/symtable.c
-Python/symtable.c	390	413	symtable_new	symtable_new(void)	todo		
+Python/symtable.c	390	413	symtable_new	symtable_new(void)	modelled	c-wp-Python-symtable-c-symtable-new-L390	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	416	492	_PySymtable_Build	_PySymtable_Build(mod_ty mod, PyObject *filename, _PyFutureFeatures *future)	todo		
 Python/symtable.c	496	502	_PySymtable_Free	_PySymtable_Free(struct symtable *st)	modelled	c-wp-Python-symtable-c-PySymtable-Free-L496	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	505	520	_PySymtable_Lookup	_PySymtable_Lookup(struct symtable *st, void *key)	modelled	c-wp-Python-symtable-c-PySymtable-Lookup-L505	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	523	535	_PySymtable_LookupOptional	_PySymtable_LookupOptional(struct symtable *st, void *key, PySTEntryObject **out)	modelled	c-wp-Python-symtable-c-PySymtable-LookupOptional-L523	c-wp (CPython 3.15.2 source-AST mirror)
-Python/symtable.c	538	556	_PyST_GetSymbol	_PyST_GetSymbol(PySTEntryObject *ste, PyObject *name)	todo		
+Python/symtable.c	538	556	_PyST_GetSymbol	_PyST_GetSymbol(PySTEntryObject *ste, PyObject *name)	modelled	c-wp-Python-symtable-c-PyST-GetSymbol-L538	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	559	566	_PyST_GetScope	_PyST_GetScope(PySTEntryObject *ste, PyObject *name)	modelled	c-wp-Python-symtable-c-PyST-GetScope-L559	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	569	576	_PyST_IsFunctionLike	_PyST_IsFunctionLike(PySTEntryObject *ste)	modelled	c-wp-Python-symtable-c-PyST-IsFunctionLike-L569	c-wp (CPython 3.15.2 source-AST mirror)
-Python/symtable.c	579	601	error_at_directive	error_at_directive(PySTEntryObject *ste, PyObject *name)	todo		
+Python/symtable.c	579	601	error_at_directive	error_at_directive(PySTEntryObject *ste, PyObject *name)	modelled	c-wp-Python-symtable-c-error-at-directive-L579	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	669	785	analyze_name	analyze_name(PySTEntryObject *ste, PyObject *scopes, PyObject *name, long flags, PyObject *bound, PyObject *local, PyObject *free, PyObject *global, PyObject *type_params, PySTEntryObject *class_entry)	todo		
-Python/symtable.c	788	802	is_free_in_any_child	is_free_in_any_child(PySTEntryObject *entry, PyObject *key)	todo		
+Python/symtable.c	788	802	is_free_in_any_child	is_free_in_any_child(PySTEntryObject *entry, PyObject *key)	modelled	c-wp-Python-symtable-c-is-free-in-any-child-L788	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	805	922	inline_comprehension	inline_comprehension(PySTEntryObject *ste, PySTEntryObject *comp, PyObject *scopes, PyObject *comp_free, PyObject *inlined_cells)	todo		changed-in-3.15:
 Python/symtable.c	935	977	analyze_cells	analyze_cells(PyObject *scopes, PyObject *free, PyObject *inlined_cells)	todo		
 Python/symtable.c	980	1000	drop_class_free	drop_class_free(PySTEntryObject *ste, PyObject *free)	todo		
@@ -28,16 +28,16 @@ Python/symtable.c	1480	1505	symtable_enter_block	symtable_enter_block(struct sym
 Python/symtable.c	1508	1519	symtable_lookup_entry	symtable_lookup_entry(struct symtable *st, PySTEntryObject *ste, PyObject *name)	modelled	c-wp-Python-symtable-c-symtable-lookup-entry-L1508	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	1522	1525	symtable_lookup	symtable_lookup(struct symtable *st, PyObject *name)	modelled	c-wp-Python-symtable-c-symtable-lookup-L1522	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	1528	1618	symtable_add_def_helper	symtable_add_def_helper(struct symtable *st, PyObject *name, int flag, struct _symtable_entry *ste, _Py_SourceLocation loc)	todo		changed-in-3.15:
-Python/symtable.c	1621	1635	check_name	check_name(struct symtable *st, PyObject *name, _Py_SourceLocation loc, expr_context_ty ctx)	todo		
-Python/symtable.c	1638	1647	check_keywords	check_keywords(struct symtable *st, asdl_keyword_seq *keywords)	todo		
+Python/symtable.c	1621	1635	check_name	check_name(struct symtable *st, PyObject *name, _Py_SourceLocation loc, expr_context_ty ctx)	modelled	c-wp-Python-symtable-c-check-name-L1621	c-wp (CPython 3.15.2 source-AST mirror)
+Python/symtable.c	1638	1647	check_keywords	check_keywords(struct symtable *st, asdl_keyword_seq *keywords)	modelled	c-wp-Python-symtable-c-check-keywords-L1638	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	1650	1662	check_kwd_patterns	check_kwd_patterns(struct symtable *st, pattern_ty p)	todo		
 Python/symtable.c	1665	1678	symtable_add_def_ctx	symtable_add_def_ctx(struct symtable *st, PyObject *name, int flag, _Py_SourceLocation loc, expr_context_ty ctx)	modelled	c-wp-Python-symtable-c-symtable-add-def-ctx-L1665	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	1681	1686	symtable_add_def	symtable_add_def(struct symtable *st, PyObject *name, int flag, _Py_SourceLocation loc)	modelled	c-wp-Python-symtable-c-symtable-add-def-L1681	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	1689	1738	symtable_enter_type_param_block	symtable_enter_type_param_block(struct symtable *st, identifier name, void *ast, int has_defaults, int has_kwdefaults, enum _stmt_kind kind, _Py_SourceLocation loc)	todo		changed-in-3.15:
 Python/symtable.c	1818	1837	symtable_record_directive	symtable_record_directive(struct symtable *st, identifier name, _Py_SourceLocation loc)	todo		
-Python/symtable.c	1840	1849	has_kwonlydefaults	has_kwonlydefaults(asdl_arg_seq *kwonlyargs, asdl_expr_seq *kw_defaults)	todo		
+Python/symtable.c	1840	1849	has_kwonlydefaults	has_kwonlydefaults(asdl_arg_seq *kwonlyargs, asdl_expr_seq *kw_defaults)	modelled	c-wp-Python-symtable-c-has-kwonlydefaults-L1840	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	1852	1868	check_import_from	check_import_from(struct symtable *st, stmt_ty s)	todo		
-Python/symtable.c	1871	1900	check_lazy_import_context	check_lazy_import_context(struct symtable *st, stmt_ty s, const char* import_type)	todo		changed-in-3.15: new function
+Python/symtable.c	1871	1900	check_lazy_import_context	check_lazy_import_context(struct symtable *st, stmt_ty s, const char* import_type)	modelled	c-wp-Python-symtable-c-check-lazy-import-context-L1871	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	1903	1907	allows_top_level_await	allows_top_level_await(struct symtable *st)	modelled	c-wp-Python-symtable-c-allows-top-level-await-L1903	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	1911	1916	maybe_set_ste_coroutine_for_module	maybe_set_ste_coroutine_for_module(struct symtable *st, stmt_ty s)	modelled	c-wp-Python-symtable-c-maybe-set-ste-coroutine-for-module-L1911	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	1919	2390	symtable_visit_stmt	symtable_visit_stmt(struct symtable *st, stmt_ty s)	todo		changed-in-3.15:
@@ -48,26 +48,26 @@ Python/symtable.c	2697	2734	symtable_visit_type_param_bound_or_default	symtable_
 Python/symtable.c	2737	2790	symtable_visit_type_param	symtable_visit_type_param(struct symtable *st, type_param_ty tp)	todo		
 Python/symtable.c	2793	2846	symtable_visit_pattern	symtable_visit_pattern(struct symtable *st, pattern_ty p)	todo		
 Python/symtable.c	2849	2860	symtable_implicit_arg	symtable_implicit_arg(struct symtable *st, int pos)	modelled	c-wp-Python-symtable-c-symtable-implicit-arg-L2849	c-wp (CPython 3.15.2 source-AST mirror)
-Python/symtable.c	2863	2874	symtable_visit_params	symtable_visit_params(struct symtable *st, asdl_arg_seq *args)	todo		
+Python/symtable.c	2863	2874	symtable_visit_params	symtable_visit_params(struct symtable *st, asdl_arg_seq *args)	modelled	c-wp-Python-symtable-c-symtable-visit-params-L2863	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	2877	2928	symtable_visit_annotation	symtable_visit_annotation(struct symtable *st, expr_ty annotation, void *key)	todo		
-Python/symtable.c	2931	2944	symtable_visit_argannotations	symtable_visit_argannotations(struct symtable *st, asdl_arg_seq *args)	todo		
+Python/symtable.c	2931	2944	symtable_visit_argannotations	symtable_visit_argannotations(struct symtable *st, asdl_arg_seq *args)	modelled	c-wp-Python-symtable-c-symtable-visit-argannotations-L2931	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	2947	2985	symtable_visit_annotations	symtable_visit_annotations(struct symtable *st, stmt_ty o, arguments_ty a, expr_ty returns, struct _symtable_entry *function_ste)	todo		changed-in-3.15:
 Python/symtable.c	2988	3010	symtable_visit_arguments	symtable_visit_arguments(struct symtable *st, arguments_ty a)	todo		
 Python/symtable.c	3014	3023	symtable_visit_excepthandler	symtable_visit_excepthandler(struct symtable *st, excepthandler_ty eh)	todo		
-Python/symtable.c	3026	3033	symtable_visit_withitem	symtable_visit_withitem(struct symtable *st, withitem_ty item)	todo		
+Python/symtable.c	3026	3033	symtable_visit_withitem	symtable_visit_withitem(struct symtable *st, withitem_ty item)	modelled	c-wp-Python-symtable-c-symtable-visit-withitem-L3026	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	3036	3044	symtable_visit_match_case	symtable_visit_match_case(struct symtable *st, match_case_ty m)	todo		
 Python/symtable.c	3047	3080	symtable_visit_alias	symtable_visit_alias(struct symtable *st, alias_ty a)	todo		
 Python/symtable.c	3084	3097	symtable_visit_comprehension	symtable_visit_comprehension(struct symtable *st, comprehension_ty lc)	todo		
-Python/symtable.c	3101	3105	symtable_visit_keyword	symtable_visit_keyword(struct symtable *st, keyword_ty k)	todo		
+Python/symtable.c	3101	3105	symtable_visit_keyword	symtable_visit_keyword(struct symtable *st, keyword_ty k)	modelled	c-wp-Python-symtable-c-symtable-visit-keyword-L3101	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	3109	3177	symtable_handle_comprehension	symtable_handle_comprehension(struct symtable *st, expr_ty e, identifier scope_name, asdl_comprehension_seq *generators, expr_ty elt, expr_ty value)	todo		
 Python/symtable.c	3180	3185	symtable_visit_genexp	symtable_visit_genexp(struct symtable *st, expr_ty e)	modelled	c-wp-Python-symtable-c-symtable-visit-genexp-L3180	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	3188	3193	symtable_visit_listcomp	symtable_visit_listcomp(struct symtable *st, expr_ty e)	modelled	c-wp-Python-symtable-c-symtable-visit-listcomp-L3188	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	3196	3201	symtable_visit_setcomp	symtable_visit_setcomp(struct symtable *st, expr_ty e)	modelled	c-wp-Python-symtable-c-symtable-visit-setcomp-L3196	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	3204	3210	symtable_visit_dictcomp	symtable_visit_dictcomp(struct symtable *st, expr_ty e)	modelled	c-wp-Python-symtable-c-symtable-visit-dictcomp-L3204	c-wp (CPython 3.15.2 source-AST mirror)
-Python/symtable.c	3213	3238	symtable_raise_if_annotation_block	symtable_raise_if_annotation_block(struct symtable *st, const char *name, expr_ty e)	todo		
+Python/symtable.c	3213	3238	symtable_raise_if_annotation_block	symtable_raise_if_annotation_block(struct symtable *st, const char *name, expr_ty e)	modelled	c-wp-Python-symtable-c-symtable-raise-if-annotation-block-L3213	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	3241	3250	symtable_raise_if_comprehension_block	symtable_raise_if_comprehension_block(struct symtable *st, expr_ty e) {	todo		
 Python/symtable.c	3253	3260	symtable_raise_if_not_coroutine	symtable_raise_if_not_coroutine(struct symtable *st, const char *msg, _Py_SourceLocation loc) {	todo		
-Python/symtable.c	3263	3288	_Py_SymtableStringObjectFlags	_Py_SymtableStringObjectFlags(const char *str, PyObject *filename, int start, PyCompilerFlags *flags, PyObject *module)	todo		changed-in-3.15:
+Python/symtable.c	3263	3288	_Py_SymtableStringObjectFlags	_Py_SymtableStringObjectFlags(const char *str, PyObject *filename, int start, PyCompilerFlags *flags, PyObject *module)	modelled	c-wp-Python-symtable-c-Py-SymtableStringObjectFlags-L3263	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	3291	3308	_Py_MaybeMangle	_Py_MaybeMangle(PyObject *privateobj, PySTEntryObject *ste, PyObject *name)	modelled	c-wp-Python-symtable-c-Py-MaybeMangle-L3291	c-wp (CPython 3.15.2 source-AST mirror)
-Python/symtable.c	3311	3329	_Py_IsPrivateName	_Py_IsPrivateName(PyObject *ident)	todo		changed-in-3.15: new function
+Python/symtable.c	3311	3329	_Py_IsPrivateName	_Py_IsPrivateName(PyObject *ident)	modelled	c-wp-Python-symtable-c-Py-IsPrivateName-L3311	c-wp (CPython 3.15.2 source-AST mirror)
 Python/symtable.c	3332	3391	_Py_Mangle	_Py_Mangle(PyObject *privateobj, PyObject *ident)	todo		

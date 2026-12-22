@@ -18,22 +18,22 @@ Python/import.c	290	296	_PyImport_DiscardLazyModule	_PyImport_DiscardLazyModule(
 Python/import.c	299	309	get_importtime_name	get_importtime_name(PyObject *name)	modelled	c-wp-Python-import-c-get-importtime-name-L299	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	313	358	import_ensure_initialized	import_ensure_initialized(PyInterpreterState *interp, PyObject *mod, PyObject *name)	todo		review: EnsureInitializedTwin is a field read on both sides proved by rfl; the C body's error paths (PyObject_GetOptionalAttr on __spec__ or _initializing raising, PyObject_IsTrue failing, the _lock_unlock_module call failing) and its -1 return are neither modelled nor stated.
 Python/import.c	363	397	PyImport_GetModule	PyImport_GetModule(PyObject *name)	todo		
-Python/import.c	404	423	import_add_module_lock_held	import_add_module_lock_held(PyObject *modules, PyObject *name)	todo		
+Python/import.c	404	423	import_add_module_lock_held	import_add_module_lock_held(PyObject *modules, PyObject *name)	modelled	c-wp-Python-import-c-import-add-module-lock-held-L404	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	426	438	import_add_module	import_add_module(PyThreadState *tstate, PyObject *name)	modelled	c-wp-Python-import-c-import-add-module-L426	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	441	451	PyImport_AddModuleRef	PyImport_AddModuleRef(const char *name)	modelled	c-wp-Python-import-c-PyImport-AddModuleRef-L441	c-wp (CPython 3.15.2 source-AST mirror)
-Python/import.c	455	488	PyImport_AddModuleObject	PyImport_AddModuleObject(PyObject *name)	todo		
+Python/import.c	455	488	PyImport_AddModuleObject	PyImport_AddModuleObject(PyObject *name)	modelled	c-wp-Python-import-c-PyImport-AddModuleObject-L455	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	492	501	PyImport_AddModule	PyImport_AddModule(const char *name)	modelled	c-wp-Python-import-c-PyImport-AddModule-L492	c-wp (CPython 3.15.2 source-AST mirror)
-Python/import.c	510	526	remove_module	remove_module(PyThreadState *tstate, PyObject *name)	todo		
+Python/import.c	510	526	remove_module	remove_module(PyThreadState *tstate, PyObject *name)	modelled	c-wp-Python-import-c-remove-module-L510	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	534	537	_PyImport_GetNextModuleIndex	_PyImport_GetNextModuleIndex(void)	modelled	c-wp-Python-import-c-PyImport-GetNextModuleIndex-L534	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	546	554	_get_module_index_from_def	_get_module_index_from_def(PyModuleDef *def)	modelled	c-wp-Python-import-c-get-module-index-from-def-L546	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	557	575	_set_module_index	_set_module_index(PyModuleDef *def, Py_ssize_t index)	modelled	c-wp-Python-import-c-set-module-index-L557	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	578	590	_modules_by_index_check	_modules_by_index_check(PyInterpreterState *interp, Py_ssize_t index)	modelled	c-wp-Python-import-c-modules-by-index-check-L578	c-wp (CPython 3.15.2 source-AST mirror)
-Python/import.c	593	600	_modules_by_index_get	_modules_by_index_get(PyInterpreterState *interp, Py_ssize_t index)	todo		
+Python/import.c	593	600	_modules_by_index_get	_modules_by_index_get(PyInterpreterState *interp, Py_ssize_t index)	modelled	c-wp-Python-import-c-modules-by-index-get-L593	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	603	622	_modules_by_index_set	_modules_by_index_set(PyInterpreterState *interp, Py_ssize_t index, PyObject *module)	todo		
 Python/import.c	625	633	_modules_by_index_clear_one	_modules_by_index_clear_one(PyInterpreterState *interp, Py_ssize_t index)	modelled	c-wp-Python-import-c-modules-by-index-clear-one-L625	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	637	645	PyState_FindModule	PyState_FindModule(PyModuleDef* module)	modelled	c-wp-Python-import-c-PyState-FindModule-L637	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	652	667	_PyState_AddModule	_PyState_AddModule(PyThreadState *tstate, PyObject* module, PyModuleDef* def)	modelled	c-wp-Python-import-c-PyState-AddModule-L652	c-wp (CPython 3.15.2 source-AST mirror)
-Python/import.c	670	697	PyState_AddModule	PyState_AddModule(PyObject* module, PyModuleDef* def)	todo		
+Python/import.c	670	697	PyState_AddModule	PyState_AddModule(PyObject* module, PyModuleDef* def)	modelled	c-wp-Python-import-c-PyState-AddModule-L670	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	700	711	PyState_RemoveModule	PyState_RemoveModule(PyModuleDef* def)	modelled	c-wp-Python-import-c-PyState-RemoveModule-L700	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	716	744	_PyImport_ClearModulesByIndex	_PyImport_ClearModulesByIndex(PyInterpreterState *interp)	todo		
 Python/import.c	914	924	_PyImport_ResolveNameWithPackageContext	_PyImport_ResolveNameWithPackageContext(const char *name)	modelled	c-wp-Python-import-c-PyImport-ResolveNameWithPackageContext-L914	c-wp (CPython 3.15.2 source-AST mirror)
@@ -47,22 +47,22 @@ Python/import.c	1068	1071	extensions_lock_release	extensions_lock_release(void)	
 Python/import.c	1130	1140	alloc_extensions_cache_value	alloc_extensions_cache_value(void)	modelled	c-wp-Python-import-c-alloc-extensions-cache-value-L1130	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1143	1146	free_extensions_cache_value	free_extensions_cache_value(struct extensions_cache_value *value)	modelled	c-wp-Python-import-c-free-extensions-cache-value-L1143	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1149	1153	_get_cached_module_index	_get_cached_module_index(struct extensions_cache_value *cached)	modelled	c-wp-Python-import-c-get-cached-module-index-L1149	c-wp (CPython 3.15.2 source-AST mirror)
-Python/import.c	1156	1189	fixup_cached_def	fixup_cached_def(struct extensions_cache_value *value)	todo		
+Python/import.c	1156	1189	fixup_cached_def	fixup_cached_def(struct extensions_cache_value *value)	modelled	c-wp-Python-import-c-fixup-cached-def-L1156	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1192	1195	restore_old_cached_def	restore_old_cached_def(PyModuleDef *def, PyModuleDef_Base *oldbase)	modelled	c-wp-Python-import-c-restore-old-cached-def-L1192	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1198	1201	cleanup_old_cached_def	cleanup_old_cached_def(PyModuleDef_Base *oldbase)	modelled	c-wp-Python-import-c-cleanup-old-cached-def-L1198	c-wp (CPython 3.15.2 source-AST mirror)
-Python/import.c	1204	1214	del_cached_def	del_cached_def(struct extensions_cache_value *value)	todo		
+Python/import.c	1204	1214	del_cached_def	del_cached_def(struct extensions_cache_value *value)	modelled	c-wp-Python-import-c-del-cached-def-L1204	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1217	1259	init_cached_m_dict	init_cached_m_dict(struct extensions_cache_value *value, PyObject *m_dict)	modelled	c-wp-Python-import-c-init-cached-m-dict-L1217	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1262	1272	del_cached_m_dict	del_cached_m_dict(struct extensions_cache_value *value)	todo		
 Python/import.c	1278	1293	get_cached_m_dict	get_cached_m_dict(struct extensions_cache_value *value, PyObject *name, PyObject *path)	modelled	c-wp-Python-import-c-get-cached-m-dict-L1278	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1296	1304	del_extensions_cache_value	del_extensions_cache_value(void *raw)	modelled	c-wp-Python-import-c-del-extensions-cache-value-L1296	c-wp (CPython 3.15.2 source-AST mirror)
-Python/import.c	1307	1334	hashtable_key_from_2_strings	hashtable_key_from_2_strings(PyObject *str1, PyObject *str2, const char sep)	todo		
+Python/import.c	1307	1334	hashtable_key_from_2_strings	hashtable_key_from_2_strings(PyObject *str1, PyObject *str2, const char sep)	modelled	c-wp-Python-import-c-hashtable-key-from-2-strings-L1307	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1337	1340	hashtable_hash_str	hashtable_hash_str(const void *key)	modelled	c-wp-Python-import-c-hashtable-hash-str-L1337	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1343	1346	hashtable_compare_str	hashtable_compare_str(const void *key1, const void *key2)	modelled	c-wp-Python-import-c-hashtable-compare-str-L1343	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1349	1352	hashtable_destroy_str	hashtable_destroy_str(void *ptr)	modelled	c-wp-Python-import-c-hashtable-destroy-str-L1349	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1361	1377	hashtable_next_match_def	hashtable_next_match_def(_Py_hashtable_t *ht, const void *key, const void *value, void *user_data)	modelled	c-wp-Python-import-c-hashtable-next-match-def-L1361	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1380	1386	_find_cached_def	_find_cached_def(PyModuleDef *def)	modelled	c-wp-Python-import-c-find-cached-def-L1380	c-wp (CPython 3.15.2 source-AST mirror)
-Python/import.c	1392	1407	_extensions_cache_init	_extensions_cache_init(void)	todo		
-Python/import.c	1410	1429	_extensions_cache_find_unlocked	_extensions_cache_find_unlocked(PyObject *path, PyObject *name, void **p_key)	todo		
+Python/import.c	1392	1407	_extensions_cache_init	_extensions_cache_init(void)	modelled	c-wp-Python-import-c-extensions-cache-init-L1392	c-wp (CPython 3.15.2 source-AST mirror)
+Python/import.c	1410	1429	_extensions_cache_find_unlocked	_extensions_cache_find_unlocked(PyObject *path, PyObject *name, void **p_key)	modelled	c-wp-Python-import-c-extensions-cache-find-unlocked-L1410	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1433	1449	_extensions_cache_get	_extensions_cache_get(PyObject *path, PyObject *name)	modelled	c-wp-Python-import-c-extensions-cache-get-L1433	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1453	1568	_extensions_cache_set	_extensions_cache_set(PyObject *path, PyObject *name, PyModuleDef *def, PyModInitFunction m_init, Py_ssize_t m_index, PyObject *m_dict, _Py_ext_module_origin origin, bool requires_gil)	todo		changed-in-3.15:
 Python/import.c	1571	1597	_extensions_cache_delete	_extensions_cache_delete(PyObject *path, PyObject *name)	todo		
@@ -70,27 +70,27 @@ Python/import.c	1600	1606	_extensions_cache_clear_all	_extensions_cache_clear_al
 Python/import.c	1612	1626	check_multi_interp_extensions	check_multi_interp_extensions(PyInterpreterState *interp)	modelled	c-wp-Python-import-c-check-multi-interp-extensions-L1612	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1629	1640	_PyImport_CheckSubinterpIncompatibleExtensionAllowed	_PyImport_CheckSubinterpIncompatibleExtensionAllowed(const char *name)	modelled	c-wp-Python-import-c-PyImport-CheckSubinterpIncompatibleExtensionAllowed-L1629	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1644	1667	_PyImport_CheckGILForModule	_PyImport_CheckGILForModule(PyObject* module, PyObject *module_name)	todo		changed-in-3.15:
-Python/import.c	1670	1689	_PyImport_EnableGILAndWarn	_PyImport_EnableGILAndWarn(PyThreadState *tstate, PyObject *module_name)	todo		changed-in-3.15: new function
+Python/import.c	1670	1689	_PyImport_EnableGILAndWarn	_PyImport_EnableGILAndWarn(PyThreadState *tstate, PyObject *module_name)	modelled	c-wp-Python-import-c-PyImport-EnableGILAndWarn-L1670	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1693	1710	switch_to_main_interpreter	switch_to_main_interpreter(PyThreadState *tstate)	modelled	c-wp-Python-import-c-switch-to-main-interpreter-L1693	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1713	1739	switch_back_from_main_interpreter	switch_back_from_main_interpreter(PyThreadState *tstate, PyThreadState *main_tstate, PyObject *tempobj)	modelled	c-wp-Python-import-c-switch-back-from-main-interpreter-L1713	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1742	1758	get_core_module_dict	get_core_module_dict(PyInterpreterState *interp, PyObject *name, PyObject *path)	modelled	c-wp-Python-import-c-get-core-module-dict-L1742	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1762	1775	is_core_module	is_core_module(PyInterpreterState *interp, PyObject *name, PyObject *path)	modelled	c-wp-Python-import-c-is-core-module-L1762	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1779	1802	_get_extension_kind	_get_extension_kind(PyModuleDef *def, bool check_size)	modelled	c-wp-Python-import-c-get-extension-kind-L1779	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1844	1908	update_global_state_for_extension	update_global_state_for_extension(PyThreadState *tstate, PyObject *path, PyObject *name, PyModuleDef *def, struct singlephase_global_update *singlephase)	todo		changed-in-3.15:
-Python/import.c	1913	1932	finish_singlephase_extension	finish_singlephase_extension(PyThreadState *tstate, PyObject *mod, struct extensions_cache_value *cached, PyObject *name, PyObject *modules)	todo		changed-in-3.15:
+Python/import.c	1913	1932	finish_singlephase_extension	finish_singlephase_extension(PyThreadState *tstate, PyObject *mod, struct extensions_cache_value *cached, PyObject *name, PyObject *modules)	modelled	c-wp-Python-import-c-finish-singlephase-extension-L1913	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	1936	2044	reload_singlephase_extension	reload_singlephase_extension(PyThreadState *tstate, struct extensions_cache_value *cached, struct _Py_ext_module_loader_info *info)	todo		changed-in-3.15:
-Python/import.c	2047	2082	import_find_extension	import_find_extension(PyThreadState *tstate, struct _Py_ext_module_loader_info *info, struct extensions_cache_value **p_cached)	todo		
+Python/import.c	2047	2082	import_find_extension	import_find_extension(PyThreadState *tstate, struct _Py_ext_module_loader_info *info, struct extensions_cache_value **p_cached)	modelled	c-wp-Python-import-c-import-find-extension-L2047	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	2085	2119	import_run_modexport	import_run_modexport(PyThreadState *tstate, PyModExportFunction ex0, struct _Py_ext_module_loader_info *info, PyObject *spec)	todo		changed-in-3.15: new function
 Python/import.c	2122	2357	import_run_extension	import_run_extension(PyThreadState *tstate, PyModInitFunction p0, struct _Py_ext_module_loader_info *info, PyObject *spec, PyObject *modules)	todo		changed-in-3.15:
 Python/import.c	2362	2403	clear_singlephase_extension	clear_singlephase_extension(PyInterpreterState *interp, PyObject *name, PyObject *path)	todo		
 Python/import.c	2411	2473	_PyImport_FixupBuiltin	_PyImport_FixupBuiltin(PyThreadState *tstate, PyObject *mod, const char *name, PyObject *modules)	todo		changed-in-3.15:
-Python/import.c	2478	2491	is_builtin	is_builtin(PyObject *name)	todo		
-Python/import.c	2494	2503	lookup_inittab_entry	lookup_inittab_entry(const struct _Py_ext_module_loader_info* info)	todo		changed-in-3.15: new function
+Python/import.c	2478	2491	is_builtin	is_builtin(PyObject *name)	modelled	c-wp-Python-import-c-is-builtin-L2478	c-wp (CPython 3.15.2 source-AST mirror)
+Python/import.c	2494	2503	lookup_inittab_entry	lookup_inittab_entry(const struct _Py_ext_module_loader_info* info)	modelled	c-wp-Python-import-c-lookup-inittab-entry-L2494	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	2506	2597	create_builtin	create_builtin( PyThreadState *tstate, PyObject *name, PyObject *spec, PyModInitFunction initfunc)	todo		changed-in-3.15:
-Python/import.c	2600	2625	PyImport_CreateModuleFromInitfunc	PyImport_CreateModuleFromInitfunc( PyObject *spec, PyObject *(*initfunc)(void))	todo		changed-in-3.15: new function
+Python/import.c	2600	2625	PyImport_CreateModuleFromInitfunc	PyImport_CreateModuleFromInitfunc( PyObject *spec, PyObject *(*initfunc)(void))	modelled	c-wp-Python-import-c-PyImport-CreateModuleFromInitfunc-L2600	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	2639	2679	PyImport_ExtendInittab	PyImport_ExtendInittab(struct _inittab *newtab)	todo		
-Python/import.c	2684	2698	PyImport_AppendInittab	PyImport_AppendInittab(const char *name, PyObject* (*initfunc)(void))	todo		
-Python/import.c	2704	2719	init_builtin_modules_table	init_builtin_modules_table(void)	todo		
+Python/import.c	2684	2698	PyImport_AppendInittab	PyImport_AppendInittab(const char *name, PyObject* (*initfunc)(void))	modelled	c-wp-Python-import-c-PyImport-AppendInittab-L2684	c-wp (CPython 3.15.2 source-AST mirror)
+Python/import.c	2704	2719	init_builtin_modules_table	init_builtin_modules_table(void)	modelled	c-wp-Python-import-c-init-builtin-modules-table-L2704	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	2722	2727	fini_builtin_modules_table	fini_builtin_modules_table(void)	modelled	c-wp-Python-import-c-fini-builtin-modules-table-L2722	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	2730	2751	_PyImport_GetBuiltinModuleNames	_PyImport_GetBuiltinModuleNames(void)	todo		
 Python/import.c	2761	2764	PyImport_GetMagicNumber	PyImport_GetMagicNumber(void)	modelled	c-wp-Python-import-c-PyImport-GetMagicNumber-L2761	c-wp (CPython 3.15.2 source-AST mirror)
@@ -99,11 +99,11 @@ Python/import.c	2790	2794	PyImport_ExecCodeModule	PyImport_ExecCodeModule(const 
 Python/import.c	2797	2801	PyImport_ExecCodeModuleEx	PyImport_ExecCodeModuleEx(const char *name, PyObject *co, const char *pathname)	modelled	c-wp-Python-import-c-PyImport-ExecCodeModuleEx-L2797	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	2804	2854	PyImport_ExecCodeModuleWithPathnames	PyImport_ExecCodeModuleWithPathnames(const char *name, PyObject *co, const char *pathname, const char *cpathname)	todo		
 Python/import.c	2857	2880	module_dict_for_exec	module_dict_for_exec(PyThreadState *tstate, PyObject *name)	excluded		no-behaviour: module init/registration hook (module_dict_for_exec)
-Python/import.c	2883	2903	exec_code_in_module	exec_code_in_module(PyThreadState *tstate, PyObject *name, PyObject *module_dict, PyObject *code_object)	todo		
+Python/import.c	2883	2903	exec_code_in_module	exec_code_in_module(PyThreadState *tstate, PyObject *name, PyObject *module_dict, PyObject *code_object)	modelled	c-wp-Python-import-c-exec-code-in-module-L2883	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	2906	2935	PyImport_ExecCodeModuleObject	PyImport_ExecCodeModuleObject(PyObject *name, PyObject *co, PyObject *pathname, PyObject *cpathname)	todo		
-Python/import.c	2939	2957	update_code_filenames	update_code_filenames(PyCodeObject *co, PyObject *oldname, PyObject *newname)	todo		
+Python/import.c	2939	2957	update_code_filenames	update_code_filenames(PyCodeObject *co, PyObject *oldname, PyObject *newname)	modelled	c-wp-Python-import-c-update-code-filenames-L2939	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	2960	2971	update_compiled_module	update_compiled_module(PyCodeObject *co, PyObject *newname)	modelled	c-wp-Python-import-c-update-compiled-module-L2960	c-wp (CPython 3.15.2 source-AST mirror)
-Python/import.c	2982	2998	resolve_module_alias	resolve_module_alias(const char *name, const struct _module_alias *aliases, const char **alias)	todo		
+Python/import.c	2982	2998	resolve_module_alias	resolve_module_alias(const char *name, const struct _module_alias *aliases, const char **alias)	modelled	c-wp-Python-import-c-resolve-module-alias-L2982	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	3001	3014	use_frozen	use_frozen(void)	modelled	c-wp-Python-import-c-use-frozen-L3001	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	3017	3094	list_frozen_module_names	list_frozen_module_names(void)	todo		
 Python/import.c	3108	3139	set_frozen_error	set_frozen_error(frozen_status status, PyObject *modname)	todo		
@@ -121,7 +121,7 @@ Python/import.c	3511	3523	_PyImport_BlessMyLoader	_PyImport_BlessMyLoader(PyInte
 Python/import.c	3526	3529	_PyImport_ImportlibModuleRepr	_PyImport_ImportlibModuleRepr(PyInterpreterState *interp, PyObject *m)	modelled	c-wp-Python-import-c-PyImport-ImportlibModuleRepr-L3526	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	3543	3592	get_path_importer	get_path_importer(PyThreadState *tstate, PyObject *path_importer_cache, PyObject *path_hooks, PyObject *p)	todo		
 Python/import.c	3595	3611	PyImport_GetImporter	PyImport_GetImporter(PyObject *path)	modelled	c-wp-Python-import-c-PyImport-GetImporter-L3595	c-wp (CPython 3.15.2 source-AST mirror)
-Python/import.c	3619	3635	_PyImport_InitDefaultImportFunc	_PyImport_InitDefaultImportFunc(PyInterpreterState *interp)	todo		changed-in-3.15:
+Python/import.c	3619	3635	_PyImport_InitDefaultImportFunc	_PyImport_InitDefaultImportFunc(PyInterpreterState *interp)	modelled	c-wp-Python-import-c-PyImport-InitDefaultImportFunc-L3619	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	3638	3641	_PyImport_IsDefaultImportFunc	_PyImport_IsDefaultImportFunc(PyInterpreterState *interp, PyObject *func)	modelled	c-wp-Python-import-c-PyImport-IsDefaultImportFunc-L3638	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	3644	3647	_PyImport_IsDefaultLazyImportFunc	_PyImport_IsDefaultLazyImportFunc(PyInterpreterState *interp, PyObject *func)	modelled	c-wp-Python-import-c-PyImport-IsDefaultLazyImportFunc-L3644	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	3653	3664	PyImport_ImportModule	PyImport_ImportModule(const char *name)	modelled	c-wp-Python-import-c-PyImport-ImportModule-L3653	c-wp (CPython 3.15.2 source-AST mirror)
@@ -141,7 +141,7 @@ Python/import.c	4374	4377	lazy_submodule_matches	lazy_submodule_matches(PyObject
 Python/import.c	4380	4459	_PyImport_TryLoadLazySubmodule	_PyImport_TryLoadLazySubmodule(PyObject *module, PyObject *attr_name, int suppress, int *recheck_dict)	todo		changed-in-3.15: new function
 Python/import.c	4462	4583	_PyImport_LazyImportModuleLevelObject	_PyImport_LazyImportModuleLevelObject(PyThreadState *tstate, PyObject *name, PyObject *builtins, PyObject *globals, PyObject *locals, PyObject *fromlist, int level)	todo		changed-in-3.15: new function
 Python/import.c	4586	4597	PyImport_ImportModuleLevel	PyImport_ImportModuleLevel(const char *name, PyObject *globals, PyObject *locals, PyObject *fromlist, int level)	modelled	c-wp-Python-import-c-PyImport-ImportModuleLevel-L4586	c-wp (CPython 3.15.2 source-AST mirror)
-Python/import.c	4604	4622	PyImport_ReloadModule	PyImport_ReloadModule(PyObject *m)	todo		
+Python/import.c	4604	4622	PyImport_ReloadModule	PyImport_ReloadModule(PyObject *m)	modelled	c-wp-Python-import-c-PyImport-ReloadModule-L4604	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	4635	4706	PyImport_Import	PyImport_Import(PyObject *module_name)	todo		
 Python/import.c	4714	4723	_PyImport_Init	_PyImport_Init(void)	modelled	c-wp-Python-import-c-PyImport-Init-L4714	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	4726	4735	_PyImport_Fini	_PyImport_Fini(void)	modelled	c-wp-Python-import-c-PyImport-Fini-L4726	c-wp (CPython 3.15.2 source-AST mirror)
@@ -149,20 +149,20 @@ Python/import.c	4738	4746	_PyImport_Fini2	_PyImport_Fini2(void)	modelled	c-wp-Py
 Python/import.c	4754	4767	_PyImport_InitCore	_PyImport_InitCore(PyThreadState *tstate, PyObject *sysmod, int importlib)	modelled	c-wp-Python-import-c-PyImport-InitCore-L4754	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	4774	4779	_PyImport_IsInitialized	_PyImport_IsInitialized(PyInterpreterState *interp)	modelled	c-wp-Python-import-c-PyImport-IsInitialized-L4774	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	4783	4795	_PyImport_ClearCore	_PyImport_ClearCore(PyInterpreterState *interp)	todo		changed-in-3.15:
-Python/import.c	4798	4815	_PyImport_FiniCore	_PyImport_FiniCore(PyInterpreterState *interp)	todo		
+Python/import.c	4798	4815	_PyImport_FiniCore	_PyImport_FiniCore(PyInterpreterState *interp)	modelled	c-wp-Python-import-c-PyImport-FiniCore-L4798	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	4823	4856	init_zipimport	init_zipimport(PyThreadState *tstate, int verbose)	todo		changed-in-3.15:
 Python/import.c	4859	4876	_PyImport_InitExternal	_PyImport_InitExternal(PyThreadState *tstate)	modelled	c-wp-Python-import-c-PyImport-InitExternal-L4859	c-wp (CPython 3.15.2 source-AST mirror)
-Python/import.c	4879	4893	_PyImport_FiniExternal	_PyImport_FiniExternal(PyInterpreterState *interp)	todo		
+Python/import.c	4879	4893	_PyImport_FiniExternal	_PyImport_FiniExternal(PyInterpreterState *interp)	modelled	c-wp-Python-import-c-PyImport-FiniExternal-L4879	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	4901	4910	PyImport_ImportModuleAttr	PyImport_ImportModuleAttr(PyObject *modname, PyObject *attrname)	modelled	c-wp-Python-import-c-PyImport-ImportModuleAttr-L4901	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	4913	4928	PyImport_ImportModuleAttrString	PyImport_ImportModuleAttrString(const char *modname, const char *attrname)	modelled	c-wp-Python-import-c-PyImport-ImportModuleAttrString-L4913	c-wp (CPython 3.15.2 source-AST mirror)
-Python/import.c	4931	4951	PyImport_SetLazyImportsFilter	PyImport_SetLazyImportsFilter(PyObject *filter)	todo		changed-in-3.15: new function
+Python/import.c	4931	4951	PyImport_SetLazyImportsFilter	PyImport_SetLazyImportsFilter(PyObject *filter)	modelled	c-wp-Python-import-c-PyImport-SetLazyImportsFilter-L4931	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	4957	4964	PyImport_GetLazyImportsFilter	PyImport_GetLazyImportsFilter(void)	modelled	c-wp-Python-import-c-PyImport-GetLazyImportsFilter-L4957	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	4967	4972	PyImport_SetLazyImportsMode	PyImport_SetLazyImportsMode(PyImport_LazyImportsMode mode)	modelled	c-wp-Python-import-c-PyImport-SetLazyImportsMode-L4967	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	4977	4981	PyImport_GetLazyImportsMode	PyImport_GetLazyImportsMode(void)	modelled	c-wp-Python-import-c-PyImport-GetLazyImportsMode-L4977	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	4996	5001	_imp_lock_held_impl	_imp_lock_held_impl(PyObject *module) /*[clinic end generated code: output=8b89384b5e1963fc input=9b088f9b217d9bdf]*/	modelled	c-wp-Python-import-c-imp-lock-held-impl-L4996	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	5014	5020	_imp_acquire_lock_impl	_imp_acquire_lock_impl(PyObject *module) /*[clinic end generated code: output=1aff58cb0ee1b026 input=60e9c1b4ab471ead]*/	modelled	c-wp-Python-import-c-imp-acquire-lock-impl-L5014	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	5031	5042	_imp_release_lock_impl	_imp_release_lock_impl(PyObject *module) /*[clinic end generated code: output=7faab6d0be178b0a input=934fb11516dd778b]*/	modelled	c-wp-Python-import-c-imp-release-lock-impl-L5031	c-wp (CPython 3.15.2 source-AST mirror)
-Python/import.c	5080	5107	_imp_create_builtin	_imp_create_builtin(PyObject *module, PyObject *spec) /*[clinic end generated code: output=ace7ff22271e6f39 input=37f966f890384e47]*/	todo		changed-in-3.15:
+Python/import.c	5080	5107	_imp_create_builtin	_imp_create_builtin(PyObject *module, PyObject *spec) /*[clinic end generated code: output=ace7ff22271e6f39 input=37f966f890384e47]*/	modelled	c-wp-Python-import-c-imp-create-builtin-L5080	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	5117	5145	_imp_extension_suffixes_impl	_imp_extension_suffixes_impl(PyObject *module) /*[clinic end generated code: output=0bf346e25a8f0cd3 input=ecdeeecfcb6f839e]*/	todo		
 Python/import.c	5157	5170	_imp_init_frozen_impl	_imp_init_frozen_impl(PyObject *module, PyObject *name) /*[clinic end generated code: output=fc0511ed869fd69c input=13019adfc04f3fb3]*/	modelled	c-wp-Python-import-c-imp-init-frozen-impl-L5157	c-wp (CPython 3.15.2 source-AST mirror)
 Python/import.c	5193	5232	_imp_find_frozen_impl	_imp_find_frozen_impl(PyObject *module, PyObject *name, int withdata) /*[clinic end generated code: output=8c1c3c7f925397a5 input=30a7a50da49eca97]*/	todo		
