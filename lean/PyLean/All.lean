@@ -32,4 +32,5 @@ def PyLean.allEntries : List PyLean.Registry.Entry :=
   PyLean.TextLibs.entries ++
   PyLean.CoreLibs.entries ++
   PyLean.BytecodeWP.entries ++
-  PyLean.CWP.entries
+  PyLean.CWP.entries ++
+  PyLean.Tier2.entries
