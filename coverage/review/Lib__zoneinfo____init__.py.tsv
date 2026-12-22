@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/zoneinfo/__init__.py	26	__getattr__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8e-Lib-zoneinfo---init---py---getattr-- in Wave8e) for Lib/zoneinfo/__init__.py:__getattr__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/zoneinfo/__init__.py	33	__dir__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8e-Lib-zoneinfo---init---py---dir-- in Wave8e) for Lib/zoneinfo/__init__.py:__dir__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -1,0 +1,6 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/pyclbr.py	55	_Object.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17k-Lib-pyclbr-py--Object---init-- in Wave17k) for Lib/pyclbr.py:_Object.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/pyclbr.py	70	Function.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17k-Lib-pyclbr-py-Function---init-- in Wave17k) for Lib/pyclbr.py:Function.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/pyclbr.py	89	_nest_function	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8i-Lib-pyclbr-py--nest-function in Wave8i) for Lib/pyclbr.py:_nest_function with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/pyclbr.py	100	readmodule	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17k-Lib-pyclbr-py-readmodule in Wave17k) for Lib/pyclbr.py:readmodule with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/pyclbr.py	122	_readmodule	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17k-Lib-pyclbr-py--readmodule in Wave17k) for Lib/pyclbr.py:_readmodule with E37-filtered non-hollow spec and 0-axiom Lean proof.

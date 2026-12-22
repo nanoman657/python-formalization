@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/tkinter/dialog.py	15	Dialog.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/dialog.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/dialog.py	28	Dialog.destroy	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/dialog.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/dialog.py	32	_test	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/dialog.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

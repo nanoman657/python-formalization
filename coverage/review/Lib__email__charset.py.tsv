@@ -1,0 +1,6 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/email/charset.py	139	add_charset	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w5b-Lib-email-charset-py-add-charset in Wave5b) for Lib/email/charset.py:add_charset with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/charset.py	286	Charset.__eq__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w5b-Lib-email-charset-py-Charset---eq-- in Wave5b) for Lib/email/charset.py:Charset.__eq__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/charset.py	289	Charset.get_body_encoding	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w5b-Lib-email-charset-py-Charset-get-body-encoding in Wave5b) for Lib/email/charset.py:Charset.get_body_encoding with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/charset.py	318	Charset.header_encode	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w6b-Lib-email-charset-py-Charset-header-encode in Wave6b) for Lib/email/charset.py:Charset.header_encode with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/charset.py	413	Charset.body_encode	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17d-Lib-email-charset-py-Charset-body-encode in Wave17d) for Lib/email/charset.py:Charset.body_encode with E37-filtered non-hollow spec and 0-axiom Lean proof.

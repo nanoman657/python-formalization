@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/asyncio/unix_events.py	39	41	_sighandler_noop	_sighandler_noop(signum, frame)	todo		
+Lib/asyncio/unix_events.py	39	41	_sighandler_noop	_sighandler_noop(signum, frame)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/unix_events.py:39-41 (docstring/pass/.../raise NotImplementedError only).
 Lib/asyncio/unix_events.py	44	51	waitstatus_to_exitcode	waitstatus_to_exitcode(status)	modelled	bytecode-wp-w18c-Lib-asyncio-unix-events-py-waitstatus-to-exitcode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/unix_events.py	61	68	_UnixSelectorEventLoop.__init__	__init__(self, selector=None)	modelled	bytecode-wp-w17s-Lib-asyncio-unix-events-py--UnixSelectorEventLoop---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/unix_events.py	70	82	_UnixSelectorEventLoop.close	close(self)	todo		
@@ -40,7 +40,7 @@ Lib/asyncio/unix_events.py	706	707	_UnixWritePipeTransport.get_write_buffer_size
 Lib/asyncio/unix_events.py	709	716	_UnixWritePipeTransport._read_ready	_read_ready(self)	modelled	bytecode-wp-w10e-Lib-asyncio-unix-events-py--UnixWritePipeTransport--read-ready	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/unix_events.py	718	751	_UnixWritePipeTransport.write	write(self, data)	modelled	bytecode-wp-w17s-Lib-asyncio-unix-events-py--UnixWritePipeTransport-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/unix_events.py	753	779	_UnixWritePipeTransport._write_ready	_write_ready(self)	modelled	bytecode-wp-w10e-Lib-asyncio-unix-events-py--UnixWritePipeTransport--write-ready	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/unix_events.py	781	782	_UnixWritePipeTransport.can_write_eof	can_write_eof(self)	todo		
+Lib/asyncio/unix_events.py	781	782	_UnixWritePipeTransport.can_write_eof	can_write_eof(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/asyncio/unix_events.py:781-782.
 Lib/asyncio/unix_events.py	784	791	_UnixWritePipeTransport.write_eof	write_eof(self)	modelled	bytecode-wp-w10e-Lib-asyncio-unix-events-py--UnixWritePipeTransport-write-eof	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/unix_events.py	793	794	_UnixWritePipeTransport.set_protocol	set_protocol(self, protocol)	modelled	bytecode-wp-w18c-Lib-asyncio-unix-events-py--UnixWritePipeTransport-set-protocol	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/unix_events.py	796	797	_UnixWritePipeTransport.get_protocol	get_protocol(self)	excluded		trivial: returns self._protocol (:797), one field with no branch.

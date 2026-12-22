@@ -1,0 +1,13 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/idlelib/grep.py	20	grep	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bg-Lib-idlelib-grep-py-grep in Wave17bg) for Lib/idlelib/grep.py:grep with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/grep.py	43	default_glob	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/grep.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/grep.py	57	walk_error	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18ae-Lib-idlelib-grep-py-walk-error in Wave18ae) for Lib/idlelib/grep.py:walk_error with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/grep.py	62	findfiles	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/grep.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/grep.py	85	GrepDialog.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/grep.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/grep.py	104	GrepDialog.open	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/grep.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/grep.py	122	GrepDialog.create_entries	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/grep.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/grep.py	127	GrepDialog.create_other_buttons	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/grep.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/grep.py	134	GrepDialog.create_command_buttons	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/grep.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/grep.py	139	GrepDialog.default_command	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/grep.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/grep.py	162	GrepDialog.grep_it	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/grep.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/grep.py	202	_grep_dialog	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/grep.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

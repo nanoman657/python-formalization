@@ -85,4 +85,36 @@ def ToolRoundTrip : Prop :=
     (toolMain o env input).exit = none →
     jsonLoads loadsC {} (.str (toolMain o env input).out) = .ok obj
 
+/-- Witness `"[U+110000]"`: unguarded `ToolRoundTrip` quantifies over all `PStr` without
+requiring Unicode code points `≤ 0x10FFFF`. `pyAsciiReplace 0x110000` wraps `(c - 0x10000)`
+through `& 0x3ff` into `\ud800\udc00`, which decodes back to `U+10000` (`65536 ≠ 0x110000`). -/
+theorem toolRoundTrip_refuted : ¬ ToolRoundTrip := by
+  intro h
+  have hload : jsonLoad loadsC {} (.ok (.str [34, 0x110000, 34])) = .ok (.str [0x110000]) := by
+    decide +kernel
+  have hiter :
+      iterencode
+        { ensureAscii := true, checkCircular := true, allowNan := true, sortKeys := false,
+          skipKeys := false, indent := none, itemSep := cs ",", keySep := cs ":",
+          dflt := fun _ t => .error (defaultErr t), dfltDepth := 0 }
+        (.str [0x110000]) =
+      ([pyEncodeBasestringAscii [0x110000]], none) := by
+    simp only [iterencode, encFuel, EVal.depth, pyIter, yOne, pyStrEnc, ite_true]
+  have hout :
+      toolMain { compact := true } { fl := fun _ => .none } [34, 0x110000, 34] =
+      { out := pyEncodeBasestringAscii [0x110000] ++ [10], exit := none } := by
+    unfold toolMain
+    simp only [Bool.false_eq_true, ite_false, hload, toolWrite, JVal.toE, toolArgs, ite_true,
+      encoderOf, dumpsFast, Option.isNone_some, Bool.and_false, Bool.false_and, encoderInit,
+      iterIndent, Option.getD_none, Option.isSome_none, jsonDump, dumpTo, hiter, writeAll,
+      List.cons_append, List.nil_append, List.flatten_cons, List.flatten_nil, List.append_nil,
+      Option.map_none]
+  have hr := h { compact := true } { fl := fun _ => .none } [34, 0x110000, 34] (.str [0x110000])
+    rfl rfl rfl (fun _ => rfl) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by simp [hout])
+  rw [hout] at hr
+  have hne : jsonLoads loadsC {} (.str (pyEncodeBasestringAscii [0x110000] ++ [10])) ≠
+      .ok (.str [0x110000]) := by decide +kernel
+  exact hne hr
+
 end PyLean.JsonMod

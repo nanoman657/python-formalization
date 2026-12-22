@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/asyncio/base_tasks.py	9	_task_repr_info	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17p-Lib-asyncio-base-tasks-py--task-repr-info in Wave17p) for Lib/asyncio/base_tasks.py:_task_repr_info with E37-filtered non-hollow spec and 0-axiom Lean proof.

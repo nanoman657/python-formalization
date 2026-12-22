@@ -16,10 +16,10 @@ Lib/multiprocessing/managers.py	190	198	Server.accepter	accepter(self)	modelled	
 Lib/multiprocessing/managers.py	200	228	Server._handle_request	_handle_request(self, c)	todo		
 Lib/multiprocessing/managers.py	230	240	Server.handle_request	handle_request(self, conn)	todo		
 Lib/multiprocessing/managers.py	242	321	Server.serve_client	serve_client(self, conn)	todo		
-Lib/multiprocessing/managers.py	323	324	Server.fallback_getvalue	fallback_getvalue(self, conn, ident, obj)	todo		
+Lib/multiprocessing/managers.py	323	324	Server.fallback_getvalue	fallback_getvalue(self, conn, ident, obj)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/managers.py:323-324.
 Lib/multiprocessing/managers.py	326	327	Server.fallback_str	fallback_str(self, conn, ident, obj)	modelled	bytecode-wp-w18j-Lib-multiprocessing-managers-py-Server-fallback-str	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	329	330	Server.fallback_repr	fallback_repr(self, conn, ident, obj)	modelled	bytecode-wp-w18j-Lib-multiprocessing-managers-py-Server-fallback-repr	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/managers.py	338	339	Server.dummy	dummy(self, c)	todo		
+Lib/multiprocessing/managers.py	338	339	Server.dummy	dummy(self, c)	excluded		no-behaviour: AST-verified stub in Lib/multiprocessing/managers.py:338-339 (docstring/pass/.../raise NotImplementedError only).
 Lib/multiprocessing/managers.py	341	355	Server.debug_info	debug_info(self, c)	modelled	bytecode-wp-w11o-Lib-multiprocessing-managers-py-Server-debug-info	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	357	362	Server.number_of_objects	number_of_objects(self, c)	modelled	bytecode-wp-w18j-Lib-multiprocessing-managers-py-Server-number-of-objects	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	364	375	Server.shutdown	shutdown(self, c)	todo		
@@ -65,7 +65,7 @@ Lib/multiprocessing/managers.py	1032	1033	Value.get	get(self)	excluded		trivial:
 Lib/multiprocessing/managers.py	1034	1035	Value.set	set(self, value)	modelled	bytecode-wp-w18j-Lib-multiprocessing-managers-py-Value-set	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1036	1037	Value.__repr__	__repr__(self)	modelled	bytecode-wp-w11o-Lib-multiprocessing-managers-py-Value---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1040	1041	Array	Array(typecode, sequence, lock=True)	modelled	bytecode-wp-w11p-Lib-multiprocessing-managers-py-Array	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/managers.py	1049	1050	IteratorProxy.__iter__	__iter__(self)	todo		
+Lib/multiprocessing/managers.py	1049	1050	IteratorProxy.__iter__	__iter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/managers.py:1049-1050.
 Lib/multiprocessing/managers.py	1051	1052	IteratorProxy.__next__	__next__(self, *args)	modelled	bytecode-wp-w11p-Lib-multiprocessing-managers-py-IteratorProxy---next--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1053	1054	IteratorProxy.send	send(self, *args)	modelled	bytecode-wp-w11p-Lib-multiprocessing-managers-py-IteratorProxy-send	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1055	1056	IteratorProxy.throw	throw(self, *args)	modelled	bytecode-wp-w11p-Lib-multiprocessing-managers-py-IteratorProxy-throw	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -101,7 +101,7 @@ Lib/multiprocessing/managers.py	1212	1214	SetProxy.__ior__	__ior__(self, value)	
 Lib/multiprocessing/managers.py	1215	1217	SetProxy.__iand__	__iand__(self, value)	modelled	bytecode-wp-w11q-Lib-multiprocessing-managers-py-SetProxy---iand--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1218	1220	SetProxy.__ixor__	__ixor__(self, value)	modelled	bytecode-wp-w11q-Lib-multiprocessing-managers-py-SetProxy---ixor--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1221	1223	SetProxy.__isub__	__isub__(self, value)	modelled	bytecode-wp-w11q-Lib-multiprocessing-managers-py-SetProxy---isub--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/managers.py	1247	1248	PoolProxy.__enter__	__enter__(self)	todo		
+Lib/multiprocessing/managers.py	1247	1248	PoolProxy.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/managers.py:1247-1248.
 Lib/multiprocessing/managers.py	1249	1250	PoolProxy.__exit__	__exit__(self, exc_type, exc_val, exc_tb)	modelled	bytecode-wp-w18j-Lib-multiprocessing-managers-py-PoolProxy---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1297	1299	_SharedMemoryTracker.__init__	__init__(self, name, segment_names=None)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-managers-py--SharedMemoryTracker---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1301	1304	_SharedMemoryTracker.register_segment	register_segment(self, segment_name)	modelled	bytecode-wp-w11q-Lib-multiprocessing-managers-py--SharedMemoryTracker-register-segment	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/email/mime/nonmultipart.py	16	MIMENonMultipart.attach	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w5c-Lib-email-mime-nonmultipart-py-MIMENonMultipart-attach in Wave5c) for Lib/email/mime/nonmultipart.py:MIMENonMultipart.attach with E37-filtered non-hollow spec and 0-axiom Lean proof.

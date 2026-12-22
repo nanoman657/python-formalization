@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/asyncio/__main__.py	148	REPLThread.interrupt	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17o-Lib-asyncio---main---py-REPLThread-interrupt in Wave17o) for Lib/asyncio/__main__.py:REPLThread.interrupt with E37-filtered non-hollow spec and 0-axiom Lean proof.

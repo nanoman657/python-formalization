@@ -8,7 +8,7 @@ Lib/asyncio/streams.py	135	139	FlowControlMixin.pause_writing	pause_writing(self
 Lib/asyncio/streams.py	141	149	FlowControlMixin.resume_writing	resume_writing(self)	modelled	bytecode-wp-w17r-Lib-asyncio-streams-py-FlowControlMixin-resume-writing	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/streams.py	151	162	FlowControlMixin.connection_lost	connection_lost(self, exc)	modelled	bytecode-wp-w17r-Lib-asyncio-streams-py-FlowControlMixin-connection-lost	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/streams.py	164	174	FlowControlMixin._drain_helper	_drain_helper(self)	todo		
-Lib/asyncio/streams.py	176	177	FlowControlMixin._get_close_waiter	_get_close_waiter(self, stream)	todo		
+Lib/asyncio/streams.py	176	177	FlowControlMixin._get_close_waiter	_get_close_waiter(self, stream)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/streams.py:176-177 (docstring/pass/.../raise NotImplementedError only).
 Lib/asyncio/streams.py	191	208	StreamReaderProtocol.__init__	__init__(self, stream_reader, client_connected_cb=None, loop=None)	todo		
 Lib/asyncio/streams.py	211	214	StreamReaderProtocol._stream_reader	_stream_reader(self)	modelled	bytecode-wp-w10c-Lib-asyncio-streams-py-StreamReaderProtocol--stream-reader	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/streams.py	216	221	StreamReaderProtocol._replace_transport	_replace_transport(self, transport)	modelled	bytecode-wp-w17r-Lib-asyncio-streams-py-StreamReaderProtocol--replace-transport	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -16,7 +16,7 @@ Lib/asyncio/streams.py	223	270	StreamReaderProtocol.connection_made	connection_m
 Lib/asyncio/streams.py	272	287	StreamReaderProtocol.connection_lost	connection_lost(self, exc)	modelled	bytecode-wp-w17r-Lib-asyncio-streams-py-StreamReaderProtocol-connection-lost	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/streams.py	289	292	StreamReaderProtocol.data_received	data_received(self, data)	modelled	bytecode-wp-w10c-Lib-asyncio-streams-py-StreamReaderProtocol-data-received	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/streams.py	294	303	StreamReaderProtocol.eof_received	eof_received(self)	modelled	bytecode-wp-w10c-Lib-asyncio-streams-py-StreamReaderProtocol-eof-received	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/streams.py	305	306	StreamReaderProtocol._get_close_waiter	_get_close_waiter(self, stream)	todo		
+Lib/asyncio/streams.py	305	306	StreamReaderProtocol._get_close_waiter	_get_close_waiter(self, stream)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/asyncio/streams.py:305-306.
 Lib/asyncio/streams.py	308	317	StreamReaderProtocol.__del__	__del__(self)	modelled	bytecode-wp-w17r-Lib-asyncio-streams-py-StreamReaderProtocol---del--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/streams.py	330	338	StreamWriter.__init__	__init__(self, transport, protocol, reader, loop)	modelled	bytecode-wp-w17r-Lib-asyncio-streams-py-StreamWriter---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/streams.py	340	344	StreamWriter.__repr__	__repr__(self)	modelled	bytecode-wp-w10c-Lib-asyncio-streams-py-StreamWriter---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -48,5 +48,5 @@ Lib/asyncio/streams.py	558	587	StreamReader.readline	readline(self)	todo
 Lib/asyncio/streams.py	589	699	StreamReader.readuntil	readuntil(self, separator=b'\\n')	todo		changed-in-3.15:
 Lib/asyncio/streams.py	701	746	StreamReader.read	read(self, n=-1)	todo		changed-in-3.15: candidates:pyio-bytesio-read-after-seek
 Lib/asyncio/streams.py	748	781	StreamReader.readexactly	readexactly(self, n)	todo		changed-in-3.15:
-Lib/asyncio/streams.py	783	784	StreamReader.__aiter__	__aiter__(self)	todo		
+Lib/asyncio/streams.py	783	784	StreamReader.__aiter__	__aiter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/asyncio/streams.py:783-784.
 Lib/asyncio/streams.py	786	790	StreamReader.__anext__	__anext__(self)	todo		

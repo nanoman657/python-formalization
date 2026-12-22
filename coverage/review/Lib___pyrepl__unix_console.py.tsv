@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/_pyrepl/unix_console.py	72	InvalidTerminal.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18ad-Lib--pyrepl-unix-console-py-InvalidTerminal---init-- in Wave18ad) for Lib/_pyrepl/unix_console.py:InvalidTerminal.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_pyrepl/unix_console.py	284	UnixConsole.change_encoding	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/_pyrepl/unix_console.py:284-291.
+Lib/_pyrepl/unix_console.py	588	UnixConsole.set_cursor_vis	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15d-Lib--pyrepl-unix-console-py-UnixConsole-set-cursor-vis in Wave15d) for Lib/_pyrepl/unix_console.py:UnixConsole.set_cursor_vis with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_pyrepl/unix_console.py	719	UnixConsole.clear	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15d-Lib--pyrepl-unix-console-py-UnixConsole-clear in Wave15d) for Lib/_pyrepl/unix_console.py:UnixConsole.clear with E37-filtered non-hollow spec and 0-axiom Lean proof.

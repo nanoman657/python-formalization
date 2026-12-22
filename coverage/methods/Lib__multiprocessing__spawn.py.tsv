@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Lib/multiprocessing/spawn.py	36	43	set_executable	set_executable(exe)	modelled	bytecode-wp-w12c-Lib-multiprocessing-spawn-py-set-executable	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/spawn.py	45	46	get_executable	get_executable()	todo		
+Lib/multiprocessing/spawn.py	45	46	get_executable	get_executable()	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/spawn.py:45-46.
 Lib/multiprocessing/spawn.py	57	64	is_forking	is_forking(argv)	modelled	bytecode-wp-w12c-Lib-multiprocessing-spawn-py-is-forking	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/spawn.py	67	80	freeze_support	freeze_support()	todo		
 Lib/multiprocessing/spawn.py	83	95	get_command_line	get_command_line(**kwds)	todo		

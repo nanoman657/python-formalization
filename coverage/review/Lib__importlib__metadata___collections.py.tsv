@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/importlib/metadata/_collections.py	21	FreezableDefaultDict.__missing__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17ad-Lib-importlib-metadata--collections-py-FreezableDefaultDict---missing-- in Wave17ad) for Lib/importlib/metadata/_collections.py:FreezableDefaultDict.__missing__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/importlib/metadata/_collections.py	33	Pair.parse	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w11k-Lib-importlib-metadata--collections-py-Pair-parse in Wave11k) for Lib/importlib/metadata/_collections.py:Pair.parse with E37-filtered non-hollow spec and 0-axiom Lean proof.

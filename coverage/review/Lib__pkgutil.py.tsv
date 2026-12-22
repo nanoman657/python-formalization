@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/pkgutil.py	27	read_code	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w12i-Lib-pkgutil-py-read-code in Wave12i) for Lib/pkgutil.py:read_code with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/pkgutil.py	213	get_importer	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18m-Lib-pkgutil-py-get-importer in Wave18m) for Lib/pkgutil.py:get_importer with E37-filtered non-hollow spec and 0-axiom Lean proof.

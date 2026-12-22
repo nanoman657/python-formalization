@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/xml/etree/ElementPath.py	98	get_parent_map	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17ba-Lib-xml-etree-ElementPath-py-get-parent-map in Wave17ba) for Lib/xml/etree/ElementPath.py:get_parent_map with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/xml/etree/ElementPath.py	359	_SelectorContext.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18z-Lib-xml-etree-ElementPath-py--SelectorContext---init-- in Wave18z) for Lib/xml/etree/ElementPath.py:_SelectorContext.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

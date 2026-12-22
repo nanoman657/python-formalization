@@ -1,0 +1,2 @@
+{"phase": "init", "note": "Full Python 3.15.2 formalization sweep (hard 6M IET cap, baseline b4fa785b)", "hard_cap_iet": 6000000.0, "meter_source": "fallback_conservative", "total_iet": 0.0, "ts_utc": "2026-12-22T17:06:55Z"}
+{"phase": "wave1-lib-review-excl-4-refutations", "note": "", "turns": 18, "files_count": 8, "files_bytes": 161760, "step_iet": 710940.0, "total_iet": 710940.0, "remaining_iet": 5289060.0, "meter_source": "fallback_conservative", "ts_utc": "2026-12-22T17:18:24Z"}

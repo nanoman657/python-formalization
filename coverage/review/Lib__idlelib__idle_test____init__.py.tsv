@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/idlelib/idle_test/__init__.py	16	load_tests	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15l-Lib-idlelib-idle-test---init---py-load-tests in Wave15l) for Lib/idlelib/idle_test/__init__.py:load_tests with E37-filtered non-hollow spec and 0-axiom Lean proof.

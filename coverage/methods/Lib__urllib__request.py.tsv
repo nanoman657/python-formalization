@@ -10,7 +10,7 @@ Lib/urllib/request.py	312	316	Request.full_url	full_url(self, url)	todo
 Lib/urllib/request.py	319	322	Request.full_url	full_url(self)	todo		
 Lib/urllib/request.py	325	326	Request.data	data(self)	excluded		trivial: returns self._data (:326), one field with no branch.
 Lib/urllib/request.py	329	336	Request.data	data(self, data)	todo		
-Lib/urllib/request.py	339	340	Request.data	data(self)	todo		
+Lib/urllib/request.py	339	340	Request.data	data(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/urllib/request.py:339-340.
 Lib/urllib/request.py	342	348	Request._parse	_parse(self)	modelled	bytecode-wp-w14c-Lib-urllib-request-py-Request--parse	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/request.py	350	353	Request.get_method	get_method(self)	modelled	bytecode-wp-w14c-Lib-urllib-request-py-Request-get-method	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/request.py	355	356	Request.get_full_url	get_full_url(self)	excluded		trivial: returns self.full_url (:356), one field with no branch.
@@ -24,14 +24,14 @@ Lib/urllib/request.py	386	388	Request.remove_header	remove_header(self, header_n
 Lib/urllib/request.py	390	392	Request.header_items	header_items(self)	todo		
 Lib/urllib/request.py	395	404	OpenerDirector.__init__	__init__(self)	modelled	bytecode-wp-w17av-Lib-urllib-request-py-OpenerDirector---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/request.py	406	453	OpenerDirector.add_handler	add_handler(self, handler)	todo		changed-in-3.15:
-Lib/urllib/request.py	455	457	OpenerDirector.close	close(self)	todo		
+Lib/urllib/request.py	455	457	OpenerDirector.close	close(self)	excluded		no-behaviour: AST-verified stub in Lib/urllib/request.py:455-457 (docstring/pass/.../raise NotImplementedError only).
 Lib/urllib/request.py	459	468	OpenerDirector._call_chain	_call_chain(self, chain, kind, meth_name, *args)	modelled	bytecode-wp-w17av-Lib-urllib-request-py-OpenerDirector--call-chain	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/request.py	470	497	OpenerDirector.open	open(self, fullurl, data=None, timeout=socket._GLOBAL_DEFAULT_TIMEOUT)	todo		
 Lib/urllib/request.py	499	512	OpenerDirector._open	_open(self, req, data=None)	modelled	bytecode-wp-w14c-Lib-urllib-request-py-OpenerDirector--open	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/request.py	514	533	OpenerDirector.error	error(self, proto, *args)	todo		
 Lib/urllib/request.py	539	573	build_opener	build_opener(*handlers)	todo		
 Lib/urllib/request.py	578	579	BaseHandler.add_parent	add_parent(self, parent)	modelled	bytecode-wp-w18v-Lib-urllib-request-py-BaseHandler-add-parent	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/urllib/request.py	581	583	BaseHandler.close	close(self)	todo		
+Lib/urllib/request.py	581	583	BaseHandler.close	close(self)	excluded		no-behaviour: AST-verified stub in Lib/urllib/request.py:581-583 (docstring/pass/.../raise NotImplementedError only).
 Lib/urllib/request.py	585	591	BaseHandler.__lt__	__lt__(self, other)	modelled	bytecode-wp-w14c-Lib-urllib-request-py-BaseHandler---lt--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/request.py	598	607	HTTPErrorProcessor.http_response	http_response(self, request, response)	modelled	bytecode-wp-w14c-Lib-urllib-request-py-HTTPErrorProcessor-http-response	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/request.py	612	613	HTTPDefaultErrorHandler.http_error_default	http_error_default(self, req, fp, code, msg, hdrs)	modelled	bytecode-wp-w14c-Lib-urllib-request-py-HTTPDefaultErrorHandler-http-error-default	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -67,7 +67,7 @@ Lib/urllib/request.py	1108	1118	AbstractDigestAuthHandler.retry_http_digest_auth
 Lib/urllib/request.py	1120	1129	AbstractDigestAuthHandler.get_cnonce	get_cnonce(self, nonce)	modelled	bytecode-wp-w14d-Lib-urllib-request-py-AbstractDigestAuthHandler-get-cnonce	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/request.py	1131	1191	AbstractDigestAuthHandler.get_authorization	get_authorization(self, req, chal)	todo		
 Lib/urllib/request.py	1193	1207	AbstractDigestAuthHandler.get_algorithm_impls	get_algorithm_impls(self, algorithm)	modelled	bytecode-wp-w17aw-Lib-urllib-request-py-AbstractDigestAuthHandler-get-algorithm-impls	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/urllib/request.py	1209	1211	AbstractDigestAuthHandler.get_entity_digest	get_entity_digest(self, data, chal)	todo		
+Lib/urllib/request.py	1209	1211	AbstractDigestAuthHandler.get_entity_digest	get_entity_digest(self, data, chal)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/urllib/request.py:1209-1211.
 Lib/urllib/request.py	1224	1229	HTTPDigestAuthHandler.http_error_401	http_error_401(self, req, fp, code, msg, headers)	modelled	bytecode-wp-w14d-Lib-urllib-request-py-HTTPDigestAuthHandler-http-error-401	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/request.py	1237	1242	ProxyDigestAuthHandler.http_error_407	http_error_407(self, req, fp, code, msg, headers)	modelled	bytecode-wp-w14d-Lib-urllib-request-py-ProxyDigestAuthHandler-http-error-407	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/request.py	1246	1247	AbstractHTTPHandler.__init__	__init__(self, debuglevel=None)	modelled	bytecode-wp-w17aw-Lib-urllib-request-py-AbstractHTTPHandler---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -90,8 +90,8 @@ Lib/urllib/request.py	1499	1517	_is_local_authority	_is_local_authority(authorit
 Lib/urllib/request.py	1520	1575	FTPHandler.ftp_open	ftp_open(self, req)	todo		
 Lib/urllib/request.py	1577	1579	FTPHandler.connect_ftp	connect_ftp(self, user, passwd, host, port, dirs, timeout)	modelled	bytecode-wp-w14d-Lib-urllib-request-py-FTPHandler-connect-ftp	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/request.py	1584	1589	CacheFTPHandler.__init__	__init__(self)	modelled	bytecode-wp-w17aw-Lib-urllib-request-py-CacheFTPHandler---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/urllib/request.py	1591	1592	CacheFTPHandler.setTimeout	setTimeout(self, t)	todo		
-Lib/urllib/request.py	1594	1595	CacheFTPHandler.setMaxConns	setMaxConns(self, m)	todo		
+Lib/urllib/request.py	1591	1592	CacheFTPHandler.setTimeout	setTimeout(self, t)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/urllib/request.py:1591-1592.
+Lib/urllib/request.py	1594	1595	CacheFTPHandler.setMaxConns	setMaxConns(self, m)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/urllib/request.py:1594-1595.
 Lib/urllib/request.py	1597	1607	CacheFTPHandler.connect_ftp	connect_ftp(self, user, passwd, host, port, dirs, timeout)	modelled	bytecode-wp-w17aw-Lib-urllib-request-py-CacheFTPHandler-connect-ftp	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/request.py	1609	1627	CacheFTPHandler.check_cache	check_cache(self)	modelled	bytecode-wp-w14d-Lib-urllib-request-py-CacheFTPHandler-check-cache	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/request.py	1629	1633	CacheFTPHandler.clear_cache	clear_cache(self)	todo		

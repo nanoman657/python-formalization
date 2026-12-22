@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/profiling/sampling/_css_utils.py	4	get_combined_css	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w12l-Lib-profiling-sampling--css-utils-py-get-combined-css in Wave12l) for Lib/profiling/sampling/_css_utils.py:get_combined_css with E37-filtered non-hollow spec and 0-axiom Lean proof.

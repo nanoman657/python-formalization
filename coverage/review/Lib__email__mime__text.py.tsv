@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/email/mime/text.py	15	MIMEText.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17e-Lib-email-mime-text-py-MIMEText---init-- in Wave17e) for Lib/email/mime/text.py:MIMEText.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

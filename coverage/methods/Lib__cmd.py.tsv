@@ -1,10 +1,10 @@
 file	line	endline	name	signature	status	entry	note
 Lib/cmd.py	79	99	Cmd.__init__	__init__(self, completekey='tab', stdin=None, stdout=None)	modelled	bytecode-wp-w17t-Lib-cmd-py-Cmd---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/cmd.py	101	158	Cmd.cmdloop	cmdloop(self, intro=None)	todo		
-Lib/cmd.py	161	166	Cmd.precmd	precmd(self, line)	todo		
-Lib/cmd.py	168	170	Cmd.postcmd	postcmd(self, stop, line)	todo		
-Lib/cmd.py	172	174	Cmd.preloop	preloop(self)	todo		
-Lib/cmd.py	176	181	Cmd.postloop	postloop(self)	todo		
+Lib/cmd.py	161	166	Cmd.precmd	precmd(self, line)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/cmd.py:161-166.
+Lib/cmd.py	168	170	Cmd.postcmd	postcmd(self, stop, line)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/cmd.py:168-170.
+Lib/cmd.py	172	174	Cmd.preloop	preloop(self)	excluded		no-behaviour: AST-verified stub in Lib/cmd.py:172-174 (docstring/pass/.../raise NotImplementedError only).
+Lib/cmd.py	176	181	Cmd.postloop	postloop(self)	excluded		no-behaviour: AST-verified stub in Lib/cmd.py:176-181 (docstring/pass/.../raise NotImplementedError only).
 Lib/cmd.py	183	201	Cmd.parseline	parseline(self, line)	modelled	bytecode-wp-w17t-Lib-cmd-py-Cmd-parseline	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/cmd.py	203	227	Cmd.onecmd	onecmd(self, line)	modelled	bytecode-wp-w10f-Lib-cmd-py-Cmd-onecmd	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/cmd.py	229	237	Cmd.emptyline	emptyline(self)	modelled	bytecode-wp-w10f-Lib-cmd-py-Cmd-emptyline	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -15,7 +15,7 @@ Lib/asyncio/subprocess.py	139	140	Process.send_signal	send_signal(self, signal)	
 Lib/asyncio/subprocess.py	142	143	Process.terminate	terminate(self)	modelled	bytecode-wp-w18b-Lib-asyncio-subprocess-py-Process-terminate	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/subprocess.py	145	146	Process.kill	kill(self)	modelled	bytecode-wp-w18b-Lib-asyncio-subprocess-py-Process-kill	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/subprocess.py	148	166	Process._feed_stdin	_feed_stdin(self, input)	todo		
-Lib/asyncio/subprocess.py	168	169	Process._noop	_noop(self)	todo		
+Lib/asyncio/subprocess.py	168	169	Process._noop	_noop(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/asyncio/subprocess.py:168-169.
 Lib/asyncio/subprocess.py	171	186	Process._read_stream	_read_stream(self, fd)	todo		
 Lib/asyncio/subprocess.py	188	203	Process.communicate	communicate(self, input=None)	todo		
 Lib/asyncio/subprocess.py	206	215	create_subprocess_shell	create_subprocess_shell(cmd, stdin=None, stdout=None, stderr=None, limit=streams._DEFAULT_LIMIT, **kwds)	todo		

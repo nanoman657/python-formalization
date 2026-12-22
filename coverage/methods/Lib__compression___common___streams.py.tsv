@@ -3,7 +3,7 @@ Lib/compression/_common/_streams.py	12	14	BaseStream._check_not_closed	_check_no
 Lib/compression/_common/_streams.py	16	18	BaseStream._check_can_read	_check_can_read(self)	modelled	bytecode-wp-w10g-Lib-compression--common--streams-py-BaseStream--check-can-read	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/compression/_common/_streams.py	20	22	BaseStream._check_can_write	_check_can_write(self)	modelled	bytecode-wp-w10g-Lib-compression--common--streams-py-BaseStream--check-can-write	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/compression/_common/_streams.py	24	30	BaseStream._check_can_seek	_check_can_seek(self)	modelled	bytecode-wp-w10g-Lib-compression--common--streams-py-BaseStream--check-can-seek	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/compression/_common/_streams.py	36	37	DecompressReader.readable	readable(self)	todo		
+Lib/compression/_common/_streams.py	36	37	DecompressReader.readable	readable(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/compression/_common/_streams.py:36-37.
 Lib/compression/_common/_streams.py	39	57	DecompressReader.__init__	__init__(self, fp, decomp_factory, trailing_error=(), **decomp_args)	todo		
 Lib/compression/_common/_streams.py	59	61	DecompressReader.close	close(self)	todo		
 Lib/compression/_common/_streams.py	63	64	DecompressReader.seekable	seekable(self)	todo		

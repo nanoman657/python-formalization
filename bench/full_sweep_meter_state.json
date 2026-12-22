@@ -1,0 +1,9 @@
+{
+  "hard_cap_iet": 6000000.0,
+  "meter_source": "fallback_conservative",
+  "transcript_path": "",
+  "start_usage": null,
+  "total_iet": 710940.0,
+  "last_phase": "wave1-lib-review-excl-4-refutations",
+  "init_utc": "2026-12-22T17:06:55Z"
+}

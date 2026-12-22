@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/profiling/sampling/__main__.py	51	handle_permission_error	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w12l-Lib-profiling-sampling---main---py-handle-permission-error in Wave12l) for Lib/profiling/sampling/__main__.py:handle_permission_error with E37-filtered non-hollow spec and 0-axiom Lean proof.

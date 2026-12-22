@@ -1,0 +1,6 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/ctypes/_aix.py	74	get_ld_header	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17u-Lib-ctypes--aix-py-get-ld-header in Wave17u) for Lib/ctypes/_aix.py:get_ld_header with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ctypes/_aix.py	84	get_ld_header_info	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17u-Lib-ctypes--aix-py-get-ld-header-info in Wave17u) for Lib/ctypes/_aix.py:get_ld_header_info with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ctypes/_aix.py	147	get_legacy	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10i-Lib-ctypes--aix-py-get-legacy in Wave10i) for Lib/ctypes/_aix.py:get_legacy with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ctypes/_aix.py	262	find_shared	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17u-Lib-ctypes--aix-py-find-shared in Wave17u) for Lib/ctypes/_aix.py:find_shared with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ctypes/_aix.py	287	find_library	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17u-Lib-ctypes--aix-py-find-library in Wave17u) for Lib/ctypes/_aix.py:find_library with E37-filtered non-hollow spec and 0-axiom Lean proof.

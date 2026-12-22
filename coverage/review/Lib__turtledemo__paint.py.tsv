@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/turtledemo/paint.py	18	switchupdown	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16y-Lib-turtledemo-paint-py-switchupdown in Wave16y) for Lib/turtledemo/paint.py:switchupdown with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/paint.py	26	changecolor	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16y-Lib-turtledemo-paint-py-changecolor in Wave16y) for Lib/turtledemo/paint.py:changecolor with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/paint.py	31	main	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/paint.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

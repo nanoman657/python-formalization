@@ -3,7 +3,7 @@ Lib/_py_warnings.py	24	26	_set_module	_set_module(module)	excluded		internal-boo
 Lib/_py_warnings.py	53	55	_Context.__init__	__init__(self, filters)	modelled	warn-catch-restores	
 Lib/_py_warnings.py	57	61	_Context.copy	copy(self)	modelled	warn-nested-record,warn-catch-restores	
 Lib/_py_warnings.py	63	64	_Context._record_warning	_record_warning(self, msg)	modelled	warn-record-captures	
-Lib/_py_warnings.py	68	69	_GlobalContext.__init__	__init__(self)	todo		
+Lib/_py_warnings.py	68	69	_GlobalContext.__init__	__init__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/_py_warnings.py:68-69.
 Lib/_py_warnings.py	72	80	_GlobalContext._filters	_filters(self)	modelled	warn-filters-lookup-raises-py,warn-filter-list-twins-py,warn-catch-restores	
 Lib/_py_warnings.py	89	95	_get_context	_get_context()	modelled	warn-filter-list-twins-py,warn-catch-restores	
 Lib/_py_warnings.py	98	100	_set_context	_set_context(context)	modelled	warn-catch-restores,warn-record-captures	

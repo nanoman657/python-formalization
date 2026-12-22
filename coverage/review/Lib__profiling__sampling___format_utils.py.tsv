@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/profiling/sampling/_format_utils.py	4	fmt	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w12l-Lib-profiling-sampling--format-utils-py-fmt in Wave12l) for Lib/profiling/sampling/_format_utils.py:fmt with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -70,7 +70,7 @@ Lib/pydoc.py	1517	1519	TextDoc.formatvalue	formatvalue(self, object)	modelled	by
 Lib/pydoc.py	1521	1593	TextDoc.docroutine	docroutine(self, object, name=None, mod=None, cl=None, homecls=None)	modelled	bytecode-wp-w13a-Lib-pydoc-py-TextDoc-docroutine	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pydoc.py	1595	1607	TextDoc.docdata	docdata(self, object, name=None, mod=None, cl=None, *ignored)	todo		
 Lib/pydoc.py	1611	1624	TextDoc.docother	docother(self, object, name=None, mod=None, parent=None, *ignored, maxlen=None, doc=None)	todo		
-Lib/pydoc.py	1628	1629	_PlainTextDoc.bold	bold(self, text)	todo		
+Lib/pydoc.py	1628	1629	_PlainTextDoc.bold	bold(self, text)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/pydoc.py:1628-1629.
 Lib/pydoc.py	1633	1637	pager	pager(text, title='')	modelled	bytecode-wp-w13a-Lib-pydoc-py-pager	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pydoc.py	1639	1671	describe	describe(thing)	todo		
 Lib/pydoc.py	1673	1690	locate	locate(path, forceload=0)	modelled	bytecode-wp-w13a-Lib-pydoc-py-locate	bytecode-wp (CPython 3.15.2, E37 external spec)

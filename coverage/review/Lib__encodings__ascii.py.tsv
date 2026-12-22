@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/encodings/ascii.py	21	IncrementalEncoder.encode	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10l-Lib-encodings-ascii-py-IncrementalEncoder-encode in Wave10l) for Lib/encodings/ascii.py:IncrementalEncoder.encode with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/encodings/ascii.py	25	IncrementalDecoder.decode	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10l-Lib-encodings-ascii-py-IncrementalDecoder-decode in Wave10l) for Lib/encodings/ascii.py:IncrementalDecoder.decode with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/encodings/ascii.py	41	getregentry	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17w-Lib-encodings-ascii-py-getregentry in Wave17w) for Lib/encodings/ascii.py:getregentry with E37-filtered non-hollow spec and 0-axiom Lean proof.

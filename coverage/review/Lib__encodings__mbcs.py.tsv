@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/encodings/mbcs.py	20	decode	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/encodings/mbcs.py	24	IncrementalEncoder.encode	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/encodings/mbcs.py	38	getregentry	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only

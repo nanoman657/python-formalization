@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/turtledemo/fractalcurves.py	19	CurvesTurtle.hilbert	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16y-Lib-turtledemo-fractalcurves-py-CurvesTurtle-hilbert in Wave16y) for Lib/turtledemo/fractalcurves.py:CurvesTurtle.hilbert with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/fractalcurves.py	44	CurvesTurtle.fractalgon	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bn-Lib-turtledemo-fractalcurves-py-CurvesTurtle-fractalgon in Wave17bn) for Lib/turtledemo/fractalcurves.py:CurvesTurtle.fractalgon with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/fractalcurves.py	63	CurvesTurtle.fractal	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16y-Lib-turtledemo-fractalcurves-py-CurvesTurtle-fractal in Wave16y) for Lib/turtledemo/fractalcurves.py:CurvesTurtle.fractal with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/fractalcurves.py	75	main	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/fractalcurves.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

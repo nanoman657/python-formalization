@@ -1,20 +1,20 @@
 file	line	endline	name	signature	status	entry	note
 Lib/socketserver.py	200	205	BaseServer.__init__	__init__(self, server_address, RequestHandlerClass)	modelled	bytecode-wp-w17ao-Lib-socketserver-py-BaseServer---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/socketserver.py	207	213	BaseServer.server_activate	server_activate(self)	todo		
+Lib/socketserver.py	207	213	BaseServer.server_activate	server_activate(self)	excluded		no-behaviour: AST-verified stub in Lib/socketserver.py:207-213 (docstring/pass/.../raise NotImplementedError only).
 Lib/socketserver.py	215	242	BaseServer.serve_forever	serve_forever(self, poll_interval=0.5)	modelled	bytecode-wp-w17ao-Lib-socketserver-py-BaseServer-serve-forever	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	244	252	BaseServer.shutdown	shutdown(self)	modelled	bytecode-wp-w17ao-Lib-socketserver-py-BaseServer-shutdown	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/socketserver.py	254	260	BaseServer.service_actions	service_actions(self)	todo		
+Lib/socketserver.py	254	260	BaseServer.service_actions	service_actions(self)	excluded		no-behaviour: AST-verified stub in Lib/socketserver.py:254-260 (docstring/pass/.../raise NotImplementedError only).
 Lib/socketserver.py	273	300	BaseServer.handle_request	handle_request(self)	todo		
 Lib/socketserver.py	302	323	BaseServer._handle_request_noblock	_handle_request_noblock(self)	modelled	bytecode-wp-w17ao-Lib-socketserver-py-BaseServer--handle-request-noblock	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/socketserver.py	325	330	BaseServer.handle_timeout	handle_timeout(self)	todo		
+Lib/socketserver.py	325	330	BaseServer.handle_timeout	handle_timeout(self)	excluded		no-behaviour: AST-verified stub in Lib/socketserver.py:325-330 (docstring/pass/.../raise NotImplementedError only).
 Lib/socketserver.py	332	338	BaseServer.verify_request	verify_request(self, request, client_address)	modelled	bytecode-wp-w13e-Lib-socketserver-py-BaseServer-verify-request	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	340	347	BaseServer.process_request	process_request(self, request, client_address)	modelled	bytecode-wp-w18p-Lib-socketserver-py-BaseServer-process-request	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/socketserver.py	349	355	BaseServer.server_close	server_close(self)	todo		
+Lib/socketserver.py	349	355	BaseServer.server_close	server_close(self)	excluded		no-behaviour: AST-verified stub in Lib/socketserver.py:349-355 (docstring/pass/.../raise NotImplementedError only).
 Lib/socketserver.py	357	359	BaseServer.finish_request	finish_request(self, request, client_address)	modelled	bytecode-wp-w18p-Lib-socketserver-py-BaseServer-finish-request	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	361	363	BaseServer.shutdown_request	shutdown_request(self, request)	modelled	bytecode-wp-w18p-Lib-socketserver-py-BaseServer-shutdown-request	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/socketserver.py	365	367	BaseServer.close_request	close_request(self, request)	todo		
+Lib/socketserver.py	365	367	BaseServer.close_request	close_request(self, request)	excluded		no-behaviour: AST-verified stub in Lib/socketserver.py:365-367 (docstring/pass/.../raise NotImplementedError only).
 Lib/socketserver.py	369	380	BaseServer.handle_error	handle_error(self, request, client_address)	modelled	bytecode-wp-w13e-Lib-socketserver-py-BaseServer-handle-error	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/socketserver.py	382	383	BaseServer.__enter__	__enter__(self)	todo		
+Lib/socketserver.py	382	383	BaseServer.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/socketserver.py:382-383.
 Lib/socketserver.py	385	386	BaseServer.__exit__	__exit__(self, *args)	modelled	bytecode-wp-w18p-Lib-socketserver-py-BaseServer---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	447	458	TCPServer.__init__	__init__(self, server_address, RequestHandlerClass, bind_and_activate=True)	modelled	bytecode-wp-w13e-Lib-socketserver-py-TCPServer---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	460	476	TCPServer.server_bind	server_bind(self)	modelled	bytecode-wp-w17ao-Lib-socketserver-py-TCPServer-server-bind	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -25,9 +25,9 @@ Lib/socketserver.py	502	508	TCPServer.get_request	get_request(self)	modelled	byt
 Lib/socketserver.py	510	518	TCPServer.shutdown_request	shutdown_request(self, request)	modelled	bytecode-wp-w18p-Lib-socketserver-py-TCPServer-shutdown-request	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	520	522	TCPServer.close_request	close_request(self, request)	modelled	bytecode-wp-w18p-Lib-socketserver-py-TCPServer-close-request	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	537	539	UDPServer.get_request	get_request(self)	modelled	bytecode-wp-w18p-Lib-socketserver-py-UDPServer-get-request	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/socketserver.py	541	543	UDPServer.server_activate	server_activate(self)	todo		
+Lib/socketserver.py	541	543	UDPServer.server_activate	server_activate(self)	excluded		no-behaviour: AST-verified stub in Lib/socketserver.py:541-543 (docstring/pass/.../raise NotImplementedError only).
 Lib/socketserver.py	545	547	UDPServer.shutdown_request	shutdown_request(self, request)	modelled	bytecode-wp-w18q-Lib-socketserver-py-UDPServer-shutdown-request	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/socketserver.py	549	551	UDPServer.close_request	close_request(self, request)	todo		
+Lib/socketserver.py	549	551	UDPServer.close_request	close_request(self, request)	excluded		no-behaviour: AST-verified stub in Lib/socketserver.py:549-551 (docstring/pass/.../raise NotImplementedError only).
 Lib/socketserver.py	563	596	ForkingMixIn.collect_children	collect_children(self, *, blocking=False)	modelled	bytecode-wp-w13e-Lib-socketserver-py-ForkingMixIn-collect-children	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	598	603	ForkingMixIn.handle_timeout	handle_timeout(self)	modelled	bytecode-wp-w18q-Lib-socketserver-py-ForkingMixIn-handle-timeout	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	605	610	ForkingMixIn.service_actions	service_actions(self)	modelled	bytecode-wp-w18q-Lib-socketserver-py-ForkingMixIn-service-actions	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -37,15 +37,15 @@ Lib/socketserver.py	646	650	_Threads.append	append(self, thread)	modelled	byteco
 Lib/socketserver.py	652	654	_Threads.pop_all	pop_all(self)	todo		
 Lib/socketserver.py	656	658	_Threads.join	join(self)	todo		
 Lib/socketserver.py	660	661	_Threads.reap	reap(self)	todo		
-Lib/socketserver.py	668	669	_NoThreads.append	append(self, thread)	todo		
-Lib/socketserver.py	671	672	_NoThreads.join	join(self)	todo		
+Lib/socketserver.py	668	669	_NoThreads.append	append(self, thread)	excluded		no-behaviour: AST-verified stub in Lib/socketserver.py:668-669 (docstring/pass/.../raise NotImplementedError only).
+Lib/socketserver.py	671	672	_NoThreads.join	join(self)	excluded		no-behaviour: AST-verified stub in Lib/socketserver.py:671-672 (docstring/pass/.../raise NotImplementedError only).
 Lib/socketserver.py	687	698	ThreadingMixIn.process_request_thread	process_request_thread(self, request, client_address)	modelled	bytecode-wp-w18q-Lib-socketserver-py-ThreadingMixIn-process-request-thread	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	700	708	ThreadingMixIn.process_request	process_request(self, request, client_address)	modelled	bytecode-wp-w17ao-Lib-socketserver-py-ThreadingMixIn-process-request	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	710	712	ThreadingMixIn.server_close	server_close(self)	modelled	bytecode-wp-w18q-Lib-socketserver-py-ThreadingMixIn-server-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	757	765	BaseRequestHandler.__init__	__init__(self, request, client_address, server)	modelled	bytecode-wp-w18q-Lib-socketserver-py-BaseRequestHandler---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/socketserver.py	767	768	BaseRequestHandler.setup	setup(self)	todo		
-Lib/socketserver.py	770	771	BaseRequestHandler.handle	handle(self)	todo		
-Lib/socketserver.py	773	774	BaseRequestHandler.finish	finish(self)	todo		
+Lib/socketserver.py	767	768	BaseRequestHandler.setup	setup(self)	excluded		no-behaviour: AST-verified stub in Lib/socketserver.py:767-768 (docstring/pass/.../raise NotImplementedError only).
+Lib/socketserver.py	770	771	BaseRequestHandler.handle	handle(self)	excluded		no-behaviour: AST-verified stub in Lib/socketserver.py:770-771 (docstring/pass/.../raise NotImplementedError only).
+Lib/socketserver.py	773	774	BaseRequestHandler.finish	finish(self)	excluded		no-behaviour: AST-verified stub in Lib/socketserver.py:773-774 (docstring/pass/.../raise NotImplementedError only).
 Lib/socketserver.py	806	817	StreamRequestHandler.setup	setup(self)	modelled	bytecode-wp-w13e-Lib-socketserver-py-StreamRequestHandler-setup	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	819	828	StreamRequestHandler.finish	finish(self)	modelled	bytecode-wp-w13e-Lib-socketserver-py-StreamRequestHandler-finish	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	835	836	_SocketWriter.__init__	__init__(self, sock)	modelled	bytecode-wp-w18q-Lib-socketserver-py--SocketWriter---init--	bytecode-wp (CPython 3.15.2, E37 external spec)

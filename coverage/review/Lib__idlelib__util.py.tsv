@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/idlelib/util.py	25	fix_scaling	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16d-Lib-idlelib-util-py-fix-scaling in Wave16d) for Lib/idlelib/util.py:fix_scaling with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/util.py	41	fix_win_hidpi	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/util.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/util.py	49	fix_word_breaks	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16d-Lib-idlelib-util-py-fix-word-breaks in Wave16d) for Lib/idlelib/util.py:fix_word_breaks with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/util.py	58	fix_x11_paste	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16d-Lib-idlelib-util-py-fix-x11-paste in Wave16d) for Lib/idlelib/util.py:fix_x11_paste with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/util.py	71	x11_buttons	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bj-Lib-idlelib-util-py-x11-buttons in Wave17bj) for Lib/idlelib/util.py:x11_buttons with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/util.py	84	bind_wheel	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16d-Lib-idlelib-util-py-bind-wheel in Wave16d) for Lib/idlelib/util.py:bind_wheel with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/util.py	93	wheel_event	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bj-Lib-idlelib-util-py-wheel-event in Wave17bj) for Lib/idlelib/util.py:wheel_event with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/util.py	125	_split_windows	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/util.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/util.py	155	split_cli_args	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16d-Lib-idlelib-util-py-split-cli-args in Wave16d) for Lib/idlelib/util.py:split_cli_args with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/util.py	163	join_cli_args	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16d-Lib-idlelib-util-py-join-cli-args in Wave16d) for Lib/idlelib/util.py:join_cli_args with E37-filtered non-hollow spec and 0-axiom Lean proof.

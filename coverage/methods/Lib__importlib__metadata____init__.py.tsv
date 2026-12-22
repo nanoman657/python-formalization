@@ -31,8 +31,8 @@ Lib/importlib/metadata/__init__.py	383	384	PackagePath.read_binary	read_binary(s
 Lib/importlib/metadata/__init__.py	386	388	PackagePath.locate	locate(self)	modelled	bytecode-wp-w18g-Lib-importlib-metadata---init---py-PackagePath-locate	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	392	393	FileHash.__init__	__init__(self, spec: str)	modelled	bytecode-wp-w17ac-Lib-importlib-metadata---init---py-FileHash---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	395	396	FileHash.__repr__	__repr__(self)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-FileHash---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/metadata/__init__.py	411	431	Distribution.read_text	read_text(self, filename)	todo		changed-in-3.15:
-Lib/importlib/metadata/__init__.py	434	449	Distribution.locate_file	locate_file(self, path: str | os.PathLike[str])	todo		
+Lib/importlib/metadata/__init__.py	411	431	Distribution.read_text	read_text(self, filename)	excluded		no-behaviour: AST-verified stub in Lib/importlib/metadata/__init__.py:411-431 (docstring/pass/.../raise NotImplementedError only).
+Lib/importlib/metadata/__init__.py	434	449	Distribution.locate_file	locate_file(self, path: str | os.PathLike[str])	excluded		no-behaviour: AST-verified stub in Lib/importlib/metadata/__init__.py:434-449 (docstring/pass/.../raise NotImplementedError only).
 Lib/importlib/metadata/__init__.py	452	467	Distribution.from_name	from_name(cls, name: str)	modelled	bytecode-wp-w17ac-Lib-importlib-metadata---init---py-Distribution-from-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	470	487	Distribution.discover	discover(cls, *, context: DistributionFinder.Context | None=None, **kwargs)	todo		changed-in-3.15:
 Lib/importlib/metadata/__init__.py	490	502	Distribution._prefer_valid	_prefer_valid(dists: Iterable[Distribution])	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-Distribution--prefer-valid	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -58,10 +58,10 @@ Lib/importlib/metadata/__init__.py	729	730	Distribution.origin	origin(self)	mode
 Lib/importlib/metadata/__init__.py	732	739	Distribution._load_json	_load_json(self, filename)	todo		changed-in-3.15:
 Lib/importlib/metadata/__init__.py	779	780	DistributionFinder.Context.__init__	__init__(self, **kwargs)	modelled	bytecode-wp-w18h-Lib-importlib-metadata---init---py-DistributionFinder-Context---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	783	791	DistributionFinder.Context.path	path(self)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-DistributionFinder-Context-path	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/metadata/__init__.py	794	801	DistributionFinder.find_distributions	find_distributions(self, context=Context())	todo		
+Lib/importlib/metadata/__init__.py	794	801	DistributionFinder.find_distributions	find_distributions(self, context=Context())	excluded		no-behaviour: AST-verified stub in Lib/importlib/metadata/__init__.py:794-801 (docstring/pass/.../raise NotImplementedError only).
 Lib/importlib/metadata/__init__.py	805	815	_clear_after_fork	_clear_after_fork(cached)	todo		changed-in-3.15: new function
 Lib/importlib/metadata/__init__.py	836	837	FastPath.__new__	__new__(cls, root)	todo		
-Lib/importlib/metadata/__init__.py	839	840	FastPath.__init__	__init__(self, root)	todo		
+Lib/importlib/metadata/__init__.py	839	840	FastPath.__init__	__init__(self, root)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/importlib/metadata/__init__.py:839-840.
 Lib/importlib/metadata/__init__.py	842	843	FastPath.joinpath	joinpath(self, child)	todo		
 Lib/importlib/metadata/__init__.py	845	850	FastPath.children	children(self)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-FastPath-children	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	852	860	FastPath.zip_children	zip_children(self)	todo		changed-in-3.15:

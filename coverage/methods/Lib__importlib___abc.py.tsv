@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Lib/importlib/_abc.py	10	18	Loader.create_module	create_module(self, spec)	todo		
+Lib/importlib/_abc.py	10	18	Loader.create_module	create_module(self, spec)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/importlib/_abc.py:10-18.

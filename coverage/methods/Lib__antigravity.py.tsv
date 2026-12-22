@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Lib/antigravity.py	7	17	geohash	geohash(latitude, longitude, datedow)	todo		
+Lib/antigravity.py	7	17	geohash	geohash(latitude, longitude, datedow)	excluded		platform: Lib/antigravity.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

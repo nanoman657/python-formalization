@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/encodings/_win_cp_codecs.py	3	create_win32_code_page_codec	FAITHFUL	-	-	-	Exclusion reason verified: platform: wraps codecs.code_page_encode/decode, which exist only on Windows (Lib/encodings/_win_cp_codecs.py:4)

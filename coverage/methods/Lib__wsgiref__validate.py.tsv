@@ -18,7 +18,7 @@ Lib/wsgiref/validate.py	247	249	WriteWrapper.__call__	__call__(self, s)	modelled
 Lib/wsgiref/validate.py	253	254	PartialIteratorWrapper.__init__	__init__(self, wsgi_iterator)	modelled	bytecode-wp-w18w-Lib-wsgiref-validate-py-PartialIteratorWrapper---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	256	258	PartialIteratorWrapper.__iter__	__iter__(self)	modelled	bytecode-wp-w18w-Lib-wsgiref-validate-py-PartialIteratorWrapper---iter--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	262	266	IteratorWrapper.__init__	__init__(self, wsgi_iterator, check_start_response)	modelled	bytecode-wp-w17ay-Lib-wsgiref-validate-py-IteratorWrapper---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/wsgiref/validate.py	268	269	IteratorWrapper.__iter__	__iter__(self)	todo		
+Lib/wsgiref/validate.py	268	269	IteratorWrapper.__iter__	__iter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/wsgiref/validate.py:268-269.
 Lib/wsgiref/validate.py	271	281	IteratorWrapper.__next__	__next__(self)	modelled	bytecode-wp-w17ay-Lib-wsgiref-validate-py-IteratorWrapper---next--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	283	286	IteratorWrapper.close	close(self)	modelled	bytecode-wp-w17ay-Lib-wsgiref-validate-py-IteratorWrapper-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	288	293	IteratorWrapper.__del__	__del__(self)	modelled	bytecode-wp-w14g-Lib-wsgiref-validate-py-IteratorWrapper---del--	bytecode-wp (CPython 3.15.2, E37 external spec)

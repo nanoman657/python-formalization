@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/ensurepip/__init__.py	26	_find_wheel_pkg_dir_pip	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/ensurepip/__init__.py	42	_get_pip_whl_path_ctx	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/ensurepip/__init__.py	54	_get_pip_version	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/ensurepip/__init__.py	65	_run_pip	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/ensurepip/__init__.py	91	version	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/ensurepip/__init__.py	98	_disable_pip_configuration_settings	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/ensurepip/__init__.py	110	bootstrap	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/ensurepip/__init__.py	125	_bootstrap	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/ensurepip/__init__.py	187	_uninstall_helper	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/ensurepip/__init__.py	218	_main	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments

@@ -1,0 +1,9 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/ntpath.py	50	normcase	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17a-Lib-ntpath-py-normcase in Wave17a) for Lib/ntpath.py:normcase with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ntpath.py	256	basename	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w1b-Lib-ntpath-py-basename in Wave1b) for Lib/ntpath.py:basename with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ntpath.py	263	dirname	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w1b-Lib-ntpath-py-dirname in Wave1b) for Lib/ntpath.py:dirname with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ntpath.py	345	expanduser	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17a-Lib-ntpath-py-expanduser in Wave17a) for Lib/ntpath.py:expanduser with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ntpath.py	531	abspath	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17a-Lib-ntpath-py-abspath in Wave17a) for Lib/ntpath.py:abspath with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ntpath.py	763	relpath	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w4a-Lib-ntpath-py-relpath in Wave4a) for Lib/ntpath.py:relpath with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ntpath.py	820	commonpath	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17a-Lib-ntpath-py-commonpath in Wave17a) for Lib/ntpath.py:commonpath with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ntpath.py	888	isdevdrive	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w1b-Lib-ntpath-py-isdevdrive in Wave1b) for Lib/ntpath.py:isdevdrive with E37-filtered non-hollow spec and 0-axiom Lean proof.

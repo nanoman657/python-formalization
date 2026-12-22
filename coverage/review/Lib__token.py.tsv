@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/token.py	137	ISTERMINAL	FAITHFUL	-	-	-	Exclusion reason verified: generated: emitted by Tools/build/generate_token.py from Grammar/Tokens
+Lib/token.py	140	ISNONTERMINAL	FAITHFUL	-	-	-	Exclusion reason verified: generated: emitted by Tools/build/generate_token.py from Grammar/Tokens
+Lib/token.py	143	ISEOF	FAITHFUL	-	-	-	Exclusion reason verified: generated: emitted by Tools/build/generate_token.py from Grammar/Tokens

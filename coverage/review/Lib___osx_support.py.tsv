@@ -1,0 +1,20 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/_osx_support.py	30	_find_executable	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_osx_support.py	56	_read_output	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_osx_support.py	78	_find_build_tool	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_osx_support.py	87	_get_system_version	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_osx_support.py	118	_get_system_version_tuple	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_osx_support.py	137	_remove_original_values	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_osx_support.py	144	_save_modified_value	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_osx_support.py	154	_default_sysroot	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_osx_support.py	179	_supports_universal_builds	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_osx_support.py	189	_supports_arm64_builds	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_osx_support.py	199	_find_appropriate_compiler	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_osx_support.py	261	_remove_universal_flags	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_osx_support.py	275	_remove_unsupported_archs	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_osx_support.py	315	_override_all_archs	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_osx_support.py	332	_check_for_unavailable_sdk	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_osx_support.py	359	compiler_fixup	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_osx_support.py	439	customize_config_vars	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_osx_support.py	480	customize_compiler	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_osx_support.py	500	get_platform_osx	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support

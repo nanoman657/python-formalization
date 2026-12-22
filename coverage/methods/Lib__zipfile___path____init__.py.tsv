@@ -12,9 +12,9 @@ Lib/zipfile/_path/__init__.py	125	133	CompleteDirs.resolve_dir	resolve_dir(self,
 Lib/zipfile/_path/__init__.py	135	144	CompleteDirs.getinfo	getinfo(self, name)	todo		
 Lib/zipfile/_path/__init__.py	147	163	CompleteDirs.make	make(cls, source)	todo		
 Lib/zipfile/_path/__init__.py	166	173	CompleteDirs.inject	inject(cls, zf: zipfile.ZipFile)	modelled	bytecode-wp-w17g-Lib-zipfile--path---init---py-CompleteDirs-inject	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/_path/__init__.py	182	183	FastLookup.namelist	namelist(self)	todo		changed-in-3.15:
+Lib/zipfile/_path/__init__.py	182	183	FastLookup.namelist	namelist(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/zipfile/_path/__init__.py:182-183.
 Lib/zipfile/_path/__init__.py	186	187	FastLookup._namelist	_namelist(self)	todo		changed-in-3.15: new function
-Lib/zipfile/_path/__init__.py	189	190	FastLookup._name_set	_name_set(self)	todo		changed-in-3.15:
+Lib/zipfile/_path/__init__.py	189	190	FastLookup._name_set	_name_set(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/zipfile/_path/__init__.py:189-190.
 Lib/zipfile/_path/__init__.py	193	194	FastLookup._name_set_prop	_name_set_prop(self)	todo		changed-in-3.15: new function
 Lib/zipfile/_path/__init__.py	197	204	_extract_text_encoding	_extract_text_encoding(encoding=None, *args, **kwargs)	todo		
 Lib/zipfile/_path/__init__.py	312	323	Path.__init__	__init__(self, root, at='')	modelled	bytecode-wp-w7g-Lib-zipfile--path---init---py-Path---init--	bytecode-wp (CPython 3.15.2, E37 external spec)

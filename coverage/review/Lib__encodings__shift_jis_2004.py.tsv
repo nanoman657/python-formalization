@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/encodings/shift_jis_2004.py	30	getregentry	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17x-Lib-encodings-shift-jis-2004-py-getregentry in Wave17x) for Lib/encodings/shift_jis_2004.py:getregentry with E37-filtered non-hollow spec and 0-axiom Lean proof.

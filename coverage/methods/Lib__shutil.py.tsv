@@ -11,7 +11,7 @@ Lib/shutil.py	280	281	_islink	_islink(fn)	todo
 Lib/shutil.py	283	353	copyfile	copyfile(src, dst, *, follow_symlinks=True)	todo		
 Lib/shutil.py	355	379	copymode	copymode(src, dst, *, follow_symlinks=True)	modelled	bytecode-wp-w17an-Lib-shutil-py-copymode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	382	404	_copyxattr	_copyxattr(src, dst, *, follow_symlinks=True)	todo		
-Lib/shutil.py	406	407	_copyxattr	_copyxattr(*args, **kwargs)	todo		
+Lib/shutil.py	406	407	_copyxattr	_copyxattr(*args, **kwargs)	excluded		no-behaviour: AST-verified stub in Lib/shutil.py:406-407 (docstring/pass/.../raise NotImplementedError only).
 Lib/shutil.py	409	473	copystat	copystat(src, dst, *, follow_symlinks=True)	todo		
 Lib/shutil.py	475	491	copy	copy(src, dst, *, follow_symlinks=True)	modelled	bytecode-wp-w17an-Lib-shutil-py-copy	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	493	531	copy2	copy2(src, dst, *, follow_symlinks=True)	todo		

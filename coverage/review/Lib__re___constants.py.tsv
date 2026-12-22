@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/re/_constants.py	60	_NamedIntConstant.__new__	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: module start-up
+Lib/re/_constants.py	65	_NamedIntConstant.__repr__	FAITHFUL	-	-	-	Exclusion reason verified: test-support: debugging aid; opcodes compare as ints
+Lib/re/_constants.py	72	_makecodes	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: module start-up

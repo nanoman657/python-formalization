@@ -35,8 +35,8 @@ Lib/xml/dom/xmlbuilder.py	298	299	DOMInputSource._set_systemId	_set_systemId(sel
 Lib/xml/dom/xmlbuilder.py	301	302	DOMInputSource._get_baseURI	_get_baseURI(self)	excluded		trivial: returns self.baseURI (:302), one field with no branch.
 Lib/xml/dom/xmlbuilder.py	303	304	DOMInputSource._set_baseURI	_set_baseURI(self, uri)	modelled	bytecode-wp-w18z-Lib-xml-dom-xmlbuilder-py-DOMInputSource--set-baseURI	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/xmlbuilder.py	324	325	DOMBuilderFilter._get_whatToShow	_get_whatToShow(self)	excluded		trivial: returns self.whatToShow (:325), one field with no branch.
-Lib/xml/dom/xmlbuilder.py	327	328	DOMBuilderFilter.acceptNode	acceptNode(self, element)	todo		
-Lib/xml/dom/xmlbuilder.py	330	331	DOMBuilderFilter.startContainer	startContainer(self, element)	todo		
+Lib/xml/dom/xmlbuilder.py	327	328	DOMBuilderFilter.acceptNode	acceptNode(self, element)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/dom/xmlbuilder.py:327-328.
+Lib/xml/dom/xmlbuilder.py	330	331	DOMBuilderFilter.startContainer	startContainer(self, element)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/dom/xmlbuilder.py:330-331.
 Lib/xml/dom/xmlbuilder.py	341	342	DocumentLS._get_async	_get_async(self)	modelled	bytecode-wp-w14l-Lib-xml-dom-xmlbuilder-py-DocumentLS--get-async	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/xmlbuilder.py	344	347	DocumentLS._set_async	_set_async(self, flag)	modelled	bytecode-wp-w14l-Lib-xml-dom-xmlbuilder-py-DocumentLS--set-async	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/xmlbuilder.py	349	353	DocumentLS.abort	abort(self)	modelled	bytecode-wp-w14l-Lib-xml-dom-xmlbuilder-py-DocumentLS-abort	bytecode-wp (CPython 3.15.2, E37 external spec)

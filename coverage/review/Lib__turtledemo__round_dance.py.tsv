@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/turtledemo/round_dance.py	22	stop	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/round_dance.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/round_dance.py	26	main	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/round_dance.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

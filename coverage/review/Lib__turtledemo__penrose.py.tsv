@@ -1,0 +1,13 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/turtledemo/penrose.py	22	kite	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bn-Lib-turtledemo-penrose-py-kite in Wave17bn) for Lib/turtledemo/penrose.py:kite with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/penrose.py	34	dart	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bn-Lib-turtledemo-penrose-py-dart in Wave17bn) for Lib/turtledemo/penrose.py:dart with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/penrose.py	46	inflatekite	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16y-Lib-turtledemo-penrose-py-inflatekite in Wave16y) for Lib/turtledemo/penrose.py:inflatekite with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/penrose.py	68	inflatedart	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16y-Lib-turtledemo-penrose-py-inflatedart in Wave16y) for Lib/turtledemo/penrose.py:inflatedart with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/penrose.py	87	draw	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/penrose.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/penrose.py	103	sun	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bo-Lib-turtledemo-penrose-py-sun in Wave17bo) for Lib/turtledemo/penrose.py:sun with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/penrose.py	108	star	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bo-Lib-turtledemo-penrose-py-star in Wave17bo) for Lib/turtledemo/penrose.py:star with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/penrose.py	113	makeshapes	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bo-Lib-turtledemo-penrose-py-makeshapes in Wave17bo) for Lib/turtledemo/penrose.py:makeshapes with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/penrose.py	125	start	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16y-Lib-turtledemo-penrose-py-start in Wave16y) for Lib/turtledemo/penrose.py:start with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/penrose.py	132	test	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/penrose.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/penrose.py	145	demo	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/penrose.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/penrose.py	155	main	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/penrose.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

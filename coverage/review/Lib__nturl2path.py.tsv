@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/nturl2path.py	16	url2pathname	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w12d-Lib-nturl2path-py-url2pathname in Wave12d) for Lib/nturl2path.py:url2pathname with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/nturl2path.py	49	pathname2url	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w12d-Lib-nturl2path-py-pathname2url in Wave12d) for Lib/nturl2path.py:pathname2url with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/tty.py	18	cfmakeraw	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17ar-Lib-tty-py-cfmakeraw in Wave17ar) for Lib/tty.py:cfmakeraw with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tty.py	46	cfmakecbreak	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17ar-Lib-tty-py-cfmakecbreak in Wave17ar) for Lib/tty.py:cfmakecbreak with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tty.py	59	setraw	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tty.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tty.py	67	setcbreak	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tty.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/profiling/tracing/_utils.py	7	_Utils.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18n-Lib-profiling-tracing--utils-py--Utils---init-- in Wave18n) for Lib/profiling/tracing/_utils.py:_Utils.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/profiling/tracing/_utils.py	10	_Utils.run	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18n-Lib-profiling-tracing--utils-py--Utils-run in Wave18n) for Lib/profiling/tracing/_utils.py:_Utils.run with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/profiling/tracing/_utils.py	19	_Utils.runctx	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18n-Lib-profiling-tracing--utils-py--Utils-runctx in Wave18n) for Lib/profiling/tracing/_utils.py:_Utils.runctx with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/profiling/tracing/_utils.py	28	_Utils._show	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w12p-Lib-profiling-tracing--utils-py--Utils--show in Wave12p) for Lib/profiling/tracing/_utils.py:_Utils._show with E37-filtered non-hollow spec and 0-axiom Lean proof.

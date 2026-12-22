@@ -1,0 +1,14 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/idlelib/help.py	57	HelpParser.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15l-Lib-idlelib-help-py-HelpParser---init-- in Wave15l) for Lib/idlelib/help.py:HelpParser.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/help.py	72	HelpParser.indent	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15l-Lib-idlelib-help-py-HelpParser-indent in Wave15l) for Lib/idlelib/help.py:HelpParser.indent with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/help.py	77	HelpParser.handle_starttag	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bg-Lib-idlelib-help-py-HelpParser-handle-starttag in Wave17bg) for Lib/idlelib/help.py:HelpParser.handle_starttag with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/help.py	128	HelpParser.handle_endtag	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/help.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/help.py	148	HelpParser.handle_data	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/help.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/help.py	169	HelpText.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/help.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/help.py	200	HelpText.findfont	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/help.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/help.py	213	HelpFrame.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/help.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/help.py	229	HelpFrame.toc_menu	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/help.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/help.py	241	HelpWindow.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/help.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/help.py	251	copy_strip	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/help.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/help.py	288	show_idlehelp	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/help.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/help.py	297	_get_dochome	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/help.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

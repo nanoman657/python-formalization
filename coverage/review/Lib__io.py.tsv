@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/io.py	116	Reader.read	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/io.py:116-121 (docstring/pass/.../raise NotImplementedError only).
+Lib/io.py	124	Reader.__subclasshook__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w11l-Lib-io-py-Reader---subclasshook-- in Wave11l) for Lib/io.py:Reader.__subclasshook__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/io.py	141	Writer.write	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/io.py:141-142 (docstring/pass/.../raise NotImplementedError only).
+Lib/io.py	145	Writer.__subclasshook__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w11l-Lib-io-py-Writer---subclasshook-- in Wave11l) for Lib/io.py:Writer.__subclasshook__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

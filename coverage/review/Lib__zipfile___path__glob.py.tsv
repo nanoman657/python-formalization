@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/zipfile/_path/glob.py	22	Translator.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8a-Lib-zipfile--path-glob-py-Translator---init-- in Wave8a) for Lib/zipfile/_path/glob.py:Translator.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/zipfile/_path/glob.py	51	Translator.translate_core	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8a-Lib-zipfile--path-glob-py-Translator-translate-core in Wave8a) for Lib/zipfile/_path/glob.py:Translator.translate_core with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/zipfile/_path/glob.py	66	Translator.replace	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8a-Lib-zipfile--path-glob-py-Translator-replace in Wave8a) for Lib/zipfile/_path/glob.py:Translator.replace with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/zipfile/_path/glob.py	104	separate	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8a-Lib-zipfile--path-glob-py-separate in Wave8a) for Lib/zipfile/_path/glob.py:separate with E37-filtered non-hollow spec and 0-axiom Lean proof.

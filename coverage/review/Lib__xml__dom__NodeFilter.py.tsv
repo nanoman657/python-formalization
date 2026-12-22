@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/xml/dom/NodeFilter.py	26	NodeFilter.acceptNode	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w14g-Lib-xml-dom-NodeFilter-py-NodeFilter-acceptNode in Wave14g) for Lib/xml/dom/NodeFilter.py:NodeFilter.acceptNode with E37-filtered non-hollow spec and 0-axiom Lean proof.

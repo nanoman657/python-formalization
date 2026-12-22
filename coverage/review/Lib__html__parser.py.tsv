@@ -1,0 +1,15 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/html/parser.py	137	HTMLParser.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17a-Lib-html-parser-py-HTMLParser---init-- in Wave17a) for Lib/html/parser.py:HTMLParser.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/html/parser.py	152	HTMLParser.reset	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17a-Lib-html-parser-py-HTMLParser-reset in Wave17a) for Lib/html/parser.py:HTMLParser.reset with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/html/parser.py	165	HTMLParser.feed	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w4a-Lib-html-parser-py-HTMLParser-feed in Wave4a) for Lib/html/parser.py:HTMLParser.feed with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/html/parser.py	205	HTMLParser.get_starttag_text	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self.__starttag_text (:207), one field with no branch.
+Lib/html/parser.py	226	HTMLParser._set_support_cdata	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/html/parser.py:226-237.
+Lib/html/parser.py	551	HTMLParser.handle_starttag	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/html/parser.py:551-552 (docstring/pass/.../raise NotImplementedError only).
+Lib/html/parser.py	555	HTMLParser.handle_endtag	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/html/parser.py:555-556 (docstring/pass/.../raise NotImplementedError only).
+Lib/html/parser.py	559	HTMLParser.handle_charref	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/html/parser.py:559-560 (docstring/pass/.../raise NotImplementedError only).
+Lib/html/parser.py	563	HTMLParser.handle_entityref	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/html/parser.py:563-564 (docstring/pass/.../raise NotImplementedError only).
+Lib/html/parser.py	567	HTMLParser.handle_data	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/html/parser.py:567-568 (docstring/pass/.../raise NotImplementedError only).
+Lib/html/parser.py	571	HTMLParser.handle_comment	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/html/parser.py:571-572 (docstring/pass/.../raise NotImplementedError only).
+Lib/html/parser.py	575	HTMLParser.handle_decl	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/html/parser.py:575-576 (docstring/pass/.../raise NotImplementedError only).
+Lib/html/parser.py	579	HTMLParser.handle_pi	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/html/parser.py:579-580 (docstring/pass/.../raise NotImplementedError only).
+Lib/html/parser.py	582	HTMLParser.unknown_decl	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/html/parser.py:582-583 (docstring/pass/.../raise NotImplementedError only).

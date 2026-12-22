@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/_pyrepl/render.py	24	24	_ThemeSyntax.__getitem__	__getitem__(self, key: str, /)	todo		changed-in-3.15: new function
+Lib/_pyrepl/render.py	24	24	_ThemeSyntax.__getitem__	__getitem__(self, key: str, /)	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/render.py:24-24 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/render.py	43	44	RenderCell.terminal_text	terminal_text(self)	todo		changed-in-3.15: new function
 Lib/_pyrepl/render.py	47	48	_theme_style	_theme_style(theme: _ThemeSyntax, tag: str)	todo		changed-in-3.15: new function
 Lib/_pyrepl/render.py	51	56	_style_escape	_style_escape(style: StyleRef)	modelled	bytecode-wp-w15d-Lib--pyrepl-render-py--style-escape	bytecode-wp (CPython 3.15.2, E37 external spec)

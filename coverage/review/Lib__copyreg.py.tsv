@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/copyreg.py	12	pickle	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10i-Lib-copyreg-py-pickle in Wave10i) for Lib/copyreg.py:pickle with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/copyreg.py	22	constructor	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10i-Lib-copyreg-py-constructor in Wave10i) for Lib/copyreg.py:constructor with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/copyreg.py	28	pickle_complex	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18d-Lib-copyreg-py-pickle-complex in Wave18d) for Lib/copyreg.py:pickle_complex with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/copyreg.py	33	pickle_union	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18d-Lib-copyreg-py-pickle-union in Wave18d) for Lib/copyreg.py:pickle_union with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/copyreg.py	39	pickle_super	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18d-Lib-copyreg-py-pickle-super in Wave18d) for Lib/copyreg.py:pickle_super with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/copyreg.py	46	_reconstructor	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10i-Lib-copyreg-py--reconstructor in Wave10i) for Lib/copyreg.py:_reconstructor with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/copyreg.py	60	_reduce_ex	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10i-Lib-copyreg-py--reduce-ex in Wave10i) for Lib/copyreg.py:_reduce_ex with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/copyreg.py	178	add_extension	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10i-Lib-copyreg-py-add-extension in Wave10i) for Lib/copyreg.py:add_extension with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/copyreg.py	196	remove_extension	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10i-Lib-copyreg-py-remove-extension in Wave10i) for Lib/copyreg.py:remove_extension with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/copyreg.py	208	clear_extension_cache	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18d-Lib-copyreg-py-clear-extension-cache in Wave18d) for Lib/copyreg.py:clear_extension_cache with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -1,0 +1,13 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/locale.py	32	_strcoll	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8e-Lib-locale-py--strcoll in Wave8e) for Lib/locale.py:_strcoll with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/locale.py	38	_strxfrm	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/locale.py:38-42.
+Lib/locale.py	137	_group	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17h-Lib-locale-py--group in Wave17h) for Lib/locale.py:_group with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/locale.py	181	_format	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8e-Lib-locale-py--format in Wave8e) for Lib/locale.py:_format with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/locale.py	255	currency	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8e-Lib-locale-py-currency in Wave8e) for Lib/locale.py:currency with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/locale.py	302	str	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8e-Lib-locale-py-str in Wave8e) for Lib/locale.py:str with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/locale.py	322	localize	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8e-Lib-locale-py-localize in Wave8e) for Lib/locale.py:localize with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/locale.py	375	_append_modifier	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8e-Lib-locale-py--append-modifier in Wave8e) for Lib/locale.py:_append_modifier with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/locale.py	538	getdefaultlocale	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8e-Lib-locale-py-getdefaultlocale in Wave8e) for Lib/locale.py:getdefaultlocale with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/locale.py	591	getlocale	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8e-Lib-locale-py-getlocale in Wave8e) for Lib/locale.py:getlocale with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/locale.py	609	setlocale	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17h-Lib-locale-py-setlocale in Wave17h) for Lib/locale.py:setlocale with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/locale.py	651	getpreferredencoding	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17h-Lib-locale-py-getpreferredencoding in Wave17h) for Lib/locale.py:getpreferredencoding with E37-filtered non-hollow spec and 0-axiom Lean proof.

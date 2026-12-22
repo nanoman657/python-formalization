@@ -1,0 +1,6 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/tkinter/commondialog.py	22	Dialog.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bl-Lib-tkinter-commondialog-py-Dialog---init-- in Wave17bl) for Lib/tkinter/commondialog.py:Dialog.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/commondialog.py	28	Dialog._fixoptions	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/commondialog.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/commondialog.py	31	Dialog._fixresult	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/commondialog.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/commondialog.py	34	Dialog.show	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/commondialog.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/commondialog.py	54	Dialog._test_callback	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/commondialog.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

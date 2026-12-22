@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/fnmatch.py	95	translate	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w1a-Lib-fnmatch-py-translate in Wave1a) for Lib/fnmatch.py:translate with E37-filtered non-hollow spec and 0-axiom Lean proof.

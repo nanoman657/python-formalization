@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/tabnanny.py	28	errprint	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17aq-Lib-tabnanny-py-errprint in Wave17aq) for Lib/tabnanny.py:errprint with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tabnanny.py	61	NannyNag.get_lineno	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self.lineno (:62), one field with no branch.
+Lib/tabnanny.py	63	NannyNag.get_msg	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self.msg (:64), one field with no branch.
+Lib/tabnanny.py	65	NannyNag.get_line	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self.line (:66), one field with no branch.
+Lib/tabnanny.py	181	Whitespace.longest_run_of_spaces	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w13i-Lib-tabnanny-py-Whitespace-longest-run-of-spaces in Wave13i) for Lib/tabnanny.py:Whitespace.longest_run_of_spaces with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tabnanny.py	208	Whitespace.equal	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w13i-Lib-tabnanny-py-Whitespace-equal in Wave13i) for Lib/tabnanny.py:Whitespace.equal with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tabnanny.py	215	Whitespace.not_equal_witness	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17aq-Lib-tabnanny-py-Whitespace-not-equal-witness in Wave17aq) for Lib/tabnanny.py:Whitespace.not_equal_witness with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tabnanny.py	239	Whitespace.less	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w13i-Lib-tabnanny-py-Whitespace-less in Wave13i) for Lib/tabnanny.py:Whitespace.less with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tabnanny.py	256	Whitespace.not_less_witness	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17aq-Lib-tabnanny-py-Whitespace-not-less-witness in Wave17aq) for Lib/tabnanny.py:Whitespace.not_less_witness with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tabnanny.py	335	__getattr__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w13i-Lib-tabnanny-py---getattr-- in Wave13i) for Lib/tabnanny.py:__getattr__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

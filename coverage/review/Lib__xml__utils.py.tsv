@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/xml/utils.py	4	is_valid_name	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w14o-Lib-xml-utils-py-is-valid-name in Wave14o) for Lib/xml/utils.py:is_valid_name with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/xml/utils.py	35	is_valid_text	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w14o-Lib-xml-utils-py-is-valid-text in Wave14o) for Lib/xml/utils.py:is_valid_text with E37-filtered non-hollow spec and 0-axiom Lean proof.

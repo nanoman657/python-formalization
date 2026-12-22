@@ -1,10 +1,10 @@
 file	line	endline	name	signature	status	entry	note
 Lib/threading.py	77	84	setprofile	setprofile(func)	todo		
 Lib/threading.py	86	94	setprofile_all_threads	setprofile_all_threads(func)	modelled	bytecode-wp-w18r-Lib-threading-py-setprofile-all-threads	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/threading.py	96	98	getprofile	getprofile()	todo		
+Lib/threading.py	96	98	getprofile	getprofile()	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/threading.py:96-98.
 Lib/threading.py	100	107	settrace	settrace(func)	todo		
 Lib/threading.py	109	117	settrace_all_threads	settrace_all_threads(func)	modelled	bytecode-wp-w18r-Lib-threading-py-settrace-all-threads	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/threading.py	119	121	gettrace	gettrace()	todo		
+Lib/threading.py	119	121	gettrace	gettrace()	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/threading.py:119-121.
 Lib/threading.py	127	138	RLock	RLock()	modelled	bytecode-wp-w13i-Lib-threading-py-RLock	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	150	153	_RLock.__init__	__init__(self)	modelled	bytecode-wp-w13i-Lib-threading-py--RLock---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	155	168	_RLock.__repr__	__repr__(self)	modelled	bytecode-wp-w13j-Lib-threading-py--RLock---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -60,7 +60,7 @@ Lib/threading.py	824	826	Barrier.parties	parties(self)	excluded		trivial: the pr
 Lib/threading.py	829	835	Barrier.n_waiting	n_waiting(self)	modelled	bytecode-wp-w13j-Lib-threading-py-Barrier-n-waiting	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	838	840	Barrier.broken	broken(self)	modelled	bytecode-wp-w13j-Lib-threading-py-Barrier-broken	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	868	870	serialize_iterator.__init__	__init__(self, iterable)	modelled	bytecode-wp-w18s-Lib-threading-py-serialize-iterator---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/threading.py	872	873	serialize_iterator.__iter__	__iter__(self)	todo		changed-in-3.15: new function
+Lib/threading.py	872	873	serialize_iterator.__iter__	__iter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/threading.py:872-873.
 Lib/threading.py	875	877	serialize_iterator.__next__	__next__(self)	modelled	bytecode-wp-w18s-Lib-threading-py-serialize-iterator---next--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	879	885	serialize_iterator.send	send(self, value, /)	modelled	bytecode-wp-w18s-Lib-threading-py-serialize-iterator-send	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	887	893	serialize_iterator.throw	throw(self, *args)	modelled	bytecode-wp-w18s-Lib-threading-py-serialize-iterator-throw	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -68,7 +68,7 @@ Lib/threading.py	895	901	serialize_iterator.close	close(self)	modelled	bytecode-
 Lib/threading.py	904	934	synchronized_iterator	synchronized_iterator(func)	todo		changed-in-3.15: new function
 Lib/threading.py	937	957	concurrent_tee	concurrent_tee(iterable, n=2)	modelled	bytecode-wp-w13j-Lib-threading-py-concurrent-tee	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	963	971	_concurrent_tee.__init__	__init__(self, iterable)	modelled	bytecode-wp-w13j-Lib-threading-py--concurrent-tee---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/threading.py	973	974	_concurrent_tee.__iter__	__iter__(self)	todo		changed-in-3.15: new function
+Lib/threading.py	973	974	_concurrent_tee.__iter__	__iter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/threading.py:973-974.
 Lib/threading.py	976	984	_concurrent_tee.__next__	__next__(self)	modelled	bytecode-wp-w17aq-Lib-threading-py--concurrent-tee---next--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	991	992	_newname	_newname(name_template)	modelled	bytecode-wp-w13j-Lib-threading-py--newname	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	1017	1083	Thread.__init__	__init__(self, group=None, target=None, name=None, args=(), kwargs=None, *, daemon=None, context=None)	todo		
@@ -113,5 +113,5 @@ Lib/threading.py	1653	1655	_enumerate	_enumerate()	modelled	bytecode-wp-w13k-Lib
 Lib/threading.py	1657	1666	enumerate	enumerate()	modelled	bytecode-wp-w13k-Lib-threading-py-enumerate	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	1672	1685	_register_atexit	_register_atexit(func, *arg, **kwargs)	todo		
 Lib/threading.py	1696	1721	_shutdown	_shutdown()	modelled	bytecode-wp-w17ar-Lib-threading-py--shutdown	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/threading.py	1724	1731	main_thread	main_thread()	todo		
+Lib/threading.py	1724	1731	main_thread	main_thread()	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/threading.py:1724-1731.
 Lib/threading.py	1734	1776	_after_fork	_after_fork()	modelled	bytecode-wp-w13k-Lib-threading-py--after-fork	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Lib/_pyrepl/readline.py	121	126	ReadlineAlikeReader.__post_init__	__post_init__(self)	modelled	bytecode-wp-w17bd-Lib--pyrepl-readline-py-ReadlineAlikeReader---post-init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/readline.py	128	129	ReadlineAlikeReader.error	error(self, msg: str='none')	todo		
+Lib/_pyrepl/readline.py	128	129	ReadlineAlikeReader.error	error(self, msg: str='none')	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/readline.py:128-129 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/readline.py	131	137	ReadlineAlikeReader.get_stem	get_stem(self)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py-ReadlineAlikeReader-get-stem	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	139	170	ReadlineAlikeReader.get_completions	get_completions(self, stem: str)	todo		changed-in-3.15:
 Lib/_pyrepl/readline.py	172	183	ReadlineAlikeReader.get_module_completions	get_module_completions(self)	todo		changed-in-3.15:
@@ -19,7 +19,7 @@ Lib/_pyrepl/readline.py	367	371	_ReadlineWrapper.__post_init__	__post_init__(sel
 Lib/_pyrepl/readline.py	373	377	_ReadlineWrapper.get_reader	get_reader(self)	modelled	bytecode-wp-w17bd-Lib--pyrepl-readline-py--ReadlineWrapper-get-reader	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	379	391	_ReadlineWrapper.input	input(self, prompt: object='')	todo		changed-in-3.15:
 Lib/_pyrepl/readline.py	393	410	_ReadlineWrapper.multiline_input	multiline_input(self, more_lines: MoreLinesCallable, ps1: str, ps2: str)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-multiline-input	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/readline.py	412	413	_ReadlineWrapper.parse_and_bind	parse_and_bind(self, string: str)	todo		
+Lib/_pyrepl/readline.py	412	413	_ReadlineWrapper.parse_and_bind	parse_and_bind(self, string: str)	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/readline.py:412-413 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/readline.py	415	416	_ReadlineWrapper.set_completer	set_completer(self, function: Completer | None=None)	todo		
 Lib/_pyrepl/readline.py	418	419	_ReadlineWrapper.get_completer	get_completer(self)	todo		
 Lib/_pyrepl/readline.py	421	422	_ReadlineWrapper.set_completer_delims	set_completer_delims(self, delimiters: Collection[str])	modelled	bytecode-wp-w18ad-Lib--pyrepl-readline-py--ReadlineWrapper-set-completer-delims	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -36,7 +36,7 @@ Lib/_pyrepl/readline.py	502	507	_ReadlineWrapper.get_history_item	get_history_it
 Lib/_pyrepl/readline.py	509	514	_ReadlineWrapper.remove_history_item	remove_history_item(self, index: int)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-remove-history-item	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	517	522	_ReadlineWrapper.replace_history_item	replace_history_item(self, index: int, line: str)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-replace-history-item	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	525	526	_ReadlineWrapper.add_history	add_history(self, line: str)	todo		
-Lib/_pyrepl/readline.py	528	529	_ReadlineWrapper.set_startup_hook	set_startup_hook(self, function: Callback | None=None)	todo		
+Lib/_pyrepl/readline.py	528	529	_ReadlineWrapper.set_startup_hook	set_startup_hook(self, function: Callback | None=None)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/_pyrepl/readline.py:528-529.
 Lib/_pyrepl/readline.py	531	532	_ReadlineWrapper.get_line_buffer	get_line_buffer(self)	todo		
 Lib/_pyrepl/readline.py	534	541	_ReadlineWrapper._get_idxs	_get_idxs(self)	todo		
 Lib/_pyrepl/readline.py	543	544	_ReadlineWrapper.get_begidx	get_begidx(self)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-get-begidx	bytecode-wp (CPython 3.15.2, E37 external spec)

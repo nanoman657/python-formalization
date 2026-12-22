@@ -45,9 +45,9 @@ Lib/os.py	1003	1012	spawnle	spawnle(mode, file, *args)	todo
 Lib/os.py	1021	1029	spawnlp	spawnlp(mode, file, *args)	modelled	bytecode-wp-w18m-Lib-os-py-spawnlp	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	1031	1040	spawnlpe	spawnlpe(mode, file, *args)	todo		
 Lib/os.py	1049	1068	popen	popen(cmd, mode='r', buffering=-1)	modelled	bytecode-wp-w17ag-Lib-os-py-popen	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/os.py	1072	1074	_wrap_close.__init__	__init__(self, stream, proc)	todo		
+Lib/os.py	1072	1074	_wrap_close.__init__	__init__(self, stream, proc)	excluded		trivial: AST-verified field-only __init__ in Lib/os.py:1072-1074.
 Lib/os.py	1075	1083	_wrap_close.close	close(self)	modelled	bytecode-wp-w12f-Lib-os-py--wrap-close-close	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/os.py	1084	1085	_wrap_close.__enter__	__enter__(self)	todo		
+Lib/os.py	1084	1085	_wrap_close.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/os.py:1084-1085.
 Lib/os.py	1086	1087	_wrap_close.__exit__	__exit__(self, *args)	todo		
 Lib/os.py	1088	1089	_wrap_close.__getattr__	__getattr__(self, name)	todo		candidates:calstat-calendar-module-getattr
 Lib/os.py	1090	1091	_wrap_close.__iter__	__iter__(self)	todo		

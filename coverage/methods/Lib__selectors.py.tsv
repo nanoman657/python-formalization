@@ -9,10 +9,10 @@ Lib/selectors.py	100	120	BaseSelector.register	register(self, fileobj, events, d
 Lib/selectors.py	123	139	BaseSelector.unregister	unregister(self, fileobj)	modelled	bytecode-wp-w13b-Lib-selectors-py-BaseSelector-unregister	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/selectors.py	141	156	BaseSelector.modify	modify(self, fileobj, events, data=None)	modelled	bytecode-wp-w18o-Lib-selectors-py-BaseSelector-modify	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/selectors.py	159	175	BaseSelector.select	select(self, timeout=None)	modelled	bytecode-wp-w13b-Lib-selectors-py-BaseSelector-select	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/selectors.py	177	182	BaseSelector.close	close(self)	todo		
+Lib/selectors.py	177	182	BaseSelector.close	close(self)	excluded		no-behaviour: AST-verified stub in Lib/selectors.py:177-182 (docstring/pass/.../raise NotImplementedError only).
 Lib/selectors.py	184	196	BaseSelector.get_key	get_key(self, fileobj)	modelled	bytecode-wp-w13b-Lib-selectors-py-BaseSelector-get-key	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/selectors.py	199	201	BaseSelector.get_map	get_map(self)	modelled	bytecode-wp-w13b-Lib-selectors-py-BaseSelector-get-map	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/selectors.py	203	204	BaseSelector.__enter__	__enter__(self)	todo		
+Lib/selectors.py	203	204	BaseSelector.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/selectors.py:203-204.
 Lib/selectors.py	206	207	BaseSelector.__exit__	__exit__(self, *args)	modelled	bytecode-wp-w18o-Lib-selectors-py-BaseSelector---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/selectors.py	213	217	_BaseSelectorImpl.__init__	__init__(self)	modelled	bytecode-wp-w18o-Lib-selectors-py--BaseSelectorImpl---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/selectors.py	219	236	_BaseSelectorImpl._fileobj_lookup	_fileobj_lookup(self, fileobj)	todo		

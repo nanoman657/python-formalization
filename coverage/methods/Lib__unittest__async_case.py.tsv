@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Lib/unittest/async_case.py	39	42	IsolatedAsyncioTestCase.__init__	__init__(self, methodName='runTest')	modelled	bytecode-wp-w17as-Lib-unittest-async-case-py-IsolatedAsyncioTestCase---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/async_case.py	44	45	IsolatedAsyncioTestCase.asyncSetUp	asyncSetUp(self)	todo		
-Lib/unittest/async_case.py	47	48	IsolatedAsyncioTestCase.asyncTearDown	asyncTearDown(self)	todo		
+Lib/unittest/async_case.py	44	45	IsolatedAsyncioTestCase.asyncSetUp	asyncSetUp(self)	excluded		no-behaviour: AST-verified stub in Lib/unittest/async_case.py:44-45 (docstring/pass/.../raise NotImplementedError only).
+Lib/unittest/async_case.py	47	48	IsolatedAsyncioTestCase.asyncTearDown	asyncTearDown(self)	excluded		no-behaviour: AST-verified stub in Lib/unittest/async_case.py:47-48 (docstring/pass/.../raise NotImplementedError only).
 Lib/unittest/async_case.py	50	63	IsolatedAsyncioTestCase.addAsyncCleanup	addAsyncCleanup(self, func, /, *args, **kwargs)	todo		
 Lib/unittest/async_case.py	65	91	IsolatedAsyncioTestCase.enterAsyncContext	enterAsyncContext(self, cm)	todo		
 Lib/unittest/async_case.py	93	99	IsolatedAsyncioTestCase._callSetUp	_callSetUp(self)	modelled	bytecode-wp-w18t-Lib-unittest-async-case-py-IsolatedAsyncioTestCase--callSetUp	bytecode-wp (CPython 3.15.2, E37 external spec)

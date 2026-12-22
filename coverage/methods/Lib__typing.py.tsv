@@ -26,7 +26,7 @@ Lib/typing.py	567	568	_SpecialForm.__instancecheck__	__instancecheck__(self, obj
 Lib/typing.py	570	571	_SpecialForm.__subclasscheck__	__subclasscheck__(self, cls)	modelled	bytecode-wp-w13m-Lib-typing-py--SpecialForm---subclasscheck--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	574	575	_SpecialForm.__getitem__	__getitem__(self, parameters)	todo		
 Lib/typing.py	579	582	_TypedCacheSpecialForm.__getitem__	__getitem__(self, parameters)	todo		
-Lib/typing.py	588	589	_TypeFormForm.__call__	__call__(self, obj, /)	todo		changed-in-3.15: new function
+Lib/typing.py	588	589	_TypeFormForm.__call__	__call__(self, obj, /)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/typing.py:588-589.
 Lib/typing.py	593	596	_AnyMeta.__instancecheck__	__instancecheck__(self, obj)	modelled	bytecode-wp-w17as-Lib-typing-py--AnyMeta---instancecheck--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	598	601	_AnyMeta.__repr__	__repr__(self)	modelled	bytecode-wp-w17as-Lib-typing-py--AnyMeta---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	616	619	Any.__new__	__new__(cls, *args, **kwargs)	modelled	bytecode-wp-w17as-Lib-typing-py-Any---new--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -127,8 +127,8 @@ Lib/typing.py	2253	2256	_AnnotatedAlias.__getattr__	__getattr__(self, attr)	todo
 Lib/typing.py	2258	2259	_AnnotatedAlias.__mro_entries__	__mro_entries__(self, bases)	todo		
 Lib/typing.py	2264	2321	Annotated	Annotated(self, *params)	todo		
 Lib/typing.py	2324	2366	runtime_checkable	runtime_checkable(cls)	modelled	bytecode-wp-w17as-Lib-typing-py-runtime-checkable	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/typing.py	2369	2377	cast	cast(typ, val)	todo		
-Lib/typing.py	2380	2393	assert_type	assert_type(val, typ, /)	todo		
+Lib/typing.py	2369	2377	cast	cast(typ, val)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/typing.py:2369-2377.
+Lib/typing.py	2380	2393	assert_type	assert_type(val, typ, /)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/typing.py:2380-2393.
 Lib/typing.py	2396	2514	get_type_hints	get_type_hints(obj, globalns=None, localns=None, include_extras=False, *, format=None)	todo		changed-in-3.15:
 Lib/typing.py	2519	2528	_add_type_params_to_scope	_add_type_params_to_scope(type_params, globalns, localns, is_class)	modelled	bytecode-wp-w17as-Lib-typing-py--add-type-params-to-scope	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	2531	2553	_strip_annotations	_strip_annotations(t)	modelled	bytecode-wp-w17as-Lib-typing-py--strip-annotations	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -143,12 +143,12 @@ Lib/typing.py	2747	2756	get_overloads	get_overloads(func)	modelled	bytecode-wp-w
 Lib/typing.py	2759	2761	clear_overloads	clear_overloads()	modelled	bytecode-wp-w18t-Lib-typing-py-clear-overloads	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	2764	2797	final	final(f)	modelled	bytecode-wp-w17as-Lib-typing-py-final	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	2800	2820	disjoint_base	disjoint_base(cls)	modelled	bytecode-wp-w17as-Lib-typing-py-disjoint-base	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/typing.py	2939	2940	SupportsInt.__int__	__int__(self)	todo		
-Lib/typing.py	2950	2951	SupportsFloat.__float__	__float__(self)	todo		
-Lib/typing.py	2961	2962	SupportsComplex.__complex__	__complex__(self)	todo		
-Lib/typing.py	2972	2973	SupportsBytes.__bytes__	__bytes__(self)	todo		
-Lib/typing.py	2983	2984	SupportsIndex.__index__	__index__(self)	todo		
-Lib/typing.py	2994	2995	SupportsAbs.__abs__	__abs__(self)	todo		
+Lib/typing.py	2939	2940	SupportsInt.__int__	__int__(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:2939-2940 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	2950	2951	SupportsFloat.__float__	__float__(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:2950-2951 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	2961	2962	SupportsComplex.__complex__	__complex__(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:2961-2962 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	2972	2973	SupportsBytes.__bytes__	__bytes__(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:2972-2973 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	2983	2984	SupportsIndex.__index__	__index__(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:2983-2984 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	2994	2995	SupportsAbs.__abs__	__abs__(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:2994-2995 (docstring/pass/.../raise NotImplementedError only).
 Lib/typing.py	3005	3006	SupportsRound.__round__	__round__(self, ndigits: int=0)	modelled	bytecode-wp-w13n-Lib-typing-py-SupportsRound---round--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	3009	3013	_make_nmtuple	_make_nmtuple(name, fields, annotate_func, module, defaults=())	todo		
 Lib/typing.py	3016	3027	_make_eager_annotate	_make_eager_annotate(types)	todo		changed-in-3.15:
@@ -168,36 +168,36 @@ Lib/typing.py	3525	3526	NewType.__repr__	__repr__(self)	modelled	bytecode-wp-w13
 Lib/typing.py	3528	3529	NewType.__reduce__	__reduce__(self)	excluded		trivial: returns self.__qualname__ (:3529), one field with no branch.
 Lib/typing.py	3531	3532	NewType.__or__	__or__(self, other)	todo		
 Lib/typing.py	3534	3535	NewType.__ror__	__ror__(self, other)	todo		
-Lib/typing.py	3563	3564	IO.mode	mode(self)	todo		candidates:calstat-statistics-mode-spec
-Lib/typing.py	3568	3569	IO.name	name(self)	todo		
-Lib/typing.py	3572	3573	IO.close	close(self)	todo		
-Lib/typing.py	3577	3578	IO.closed	closed(self)	todo		
-Lib/typing.py	3581	3582	IO.fileno	fileno(self)	todo		
-Lib/typing.py	3585	3586	IO.flush	flush(self)	todo		
-Lib/typing.py	3589	3590	IO.isatty	isatty(self)	todo		
+Lib/typing.py	3563	3564	IO.mode	mode(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3563-3564 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	3568	3569	IO.name	name(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3568-3569 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	3572	3573	IO.close	close(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3572-3573 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	3577	3578	IO.closed	closed(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3577-3578 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	3581	3582	IO.fileno	fileno(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3581-3582 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	3585	3586	IO.flush	flush(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3585-3586 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	3589	3590	IO.isatty	isatty(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3589-3590 (docstring/pass/.../raise NotImplementedError only).
 Lib/typing.py	3593	3594	IO.read	read(self, n: int=-1, /)	modelled	bytecode-wp-w13n-Lib-typing-py-IO-read	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/typing.py	3597	3598	IO.readable	readable(self)	todo		
+Lib/typing.py	3597	3598	IO.readable	readable(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3597-3598 (docstring/pass/.../raise NotImplementedError only).
 Lib/typing.py	3601	3602	IO.readline	readline(self, limit: int=-1, /)	modelled	bytecode-wp-w13n-Lib-typing-py-IO-readline	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	3605	3606	IO.readlines	readlines(self, hint: int=-1, /)	modelled	bytecode-wp-w13n-Lib-typing-py-IO-readlines	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	3609	3610	IO.seek	seek(self, offset: int, whence: int=0, /)	modelled	bytecode-wp-w13n-Lib-typing-py-IO-seek	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/typing.py	3613	3614	IO.seekable	seekable(self)	todo		
-Lib/typing.py	3617	3618	IO.tell	tell(self)	todo		
+Lib/typing.py	3613	3614	IO.seekable	seekable(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3613-3614 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	3617	3618	IO.tell	tell(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3617-3618 (docstring/pass/.../raise NotImplementedError only).
 Lib/typing.py	3621	3622	IO.truncate	truncate(self, size: int | None=None, /)	modelled	bytecode-wp-w13n-Lib-typing-py-IO-truncate	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/typing.py	3625	3626	IO.writable	writable(self)	todo		
-Lib/typing.py	3629	3630	IO.write	write(self, s: AnyStr, /)	todo		changed-in-3.15: candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
-Lib/typing.py	3633	3634	IO.writelines	writelines(self, lines: list[AnyStr], /)	todo		changed-in-3.15:
-Lib/typing.py	3637	3638	IO.__enter__	__enter__(self)	todo		
-Lib/typing.py	3641	3642	IO.__exit__	__exit__(self, type, value, traceback, /)	todo		changed-in-3.15:
+Lib/typing.py	3625	3626	IO.writable	writable(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3625-3626 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	3629	3630	IO.write	write(self, s: AnyStr, /)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3629-3630 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	3633	3634	IO.writelines	writelines(self, lines: list[AnyStr], /)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3633-3634 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	3637	3638	IO.__enter__	__enter__(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3637-3638 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	3641	3642	IO.__exit__	__exit__(self, type, value, traceback, /)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3641-3642 (docstring/pass/.../raise NotImplementedError only).
 Lib/typing.py	3651	3652	BinaryIO.write	write(self, s: bytes | bytearray, /)	modelled	bytecode-wp-w13o-Lib-typing-py-BinaryIO-write	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/typing.py	3655	3656	BinaryIO.__enter__	__enter__(self)	todo		
-Lib/typing.py	3666	3667	TextIO.buffer	buffer(self)	todo		
-Lib/typing.py	3671	3672	TextIO.encoding	encoding(self)	todo		
+Lib/typing.py	3655	3656	BinaryIO.__enter__	__enter__(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3655-3656 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	3666	3667	TextIO.buffer	buffer(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3666-3667 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	3671	3672	TextIO.encoding	encoding(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3671-3672 (docstring/pass/.../raise NotImplementedError only).
 Lib/typing.py	3676	3677	TextIO.errors	errors(self)	modelled	bytecode-wp-w13o-Lib-typing-py-TextIO-errors	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/typing.py	3681	3682	TextIO.line_buffering	line_buffering(self)	todo		
-Lib/typing.py	3686	3687	TextIO.newlines	newlines(self)	todo		
-Lib/typing.py	3690	3691	TextIO.__enter__	__enter__(self)	todo		
+Lib/typing.py	3681	3682	TextIO.line_buffering	line_buffering(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3681-3682 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	3686	3687	TextIO.newlines	newlines(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3686-3687 (docstring/pass/.../raise NotImplementedError only).
+Lib/typing.py	3690	3691	TextIO.__enter__	__enter__(self)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3690-3691 (docstring/pass/.../raise NotImplementedError only).
 Lib/typing.py	3694	3710	reveal_type	reveal_type(obj: T, /)	modelled	bytecode-wp-w13o-Lib-typing-py-reveal-type	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/typing.py	3714	3715	_IdentityCallable.__call__	__call__(self, arg: T, /)	todo		
+Lib/typing.py	3714	3715	_IdentityCallable.__call__	__call__(self, arg: T, /)	excluded		no-behaviour: AST-verified stub in Lib/typing.py:3714-3715 (docstring/pass/.../raise NotImplementedError only).
 Lib/typing.py	3718	3799	dataclass_transform	dataclass_transform(*, eq_default: bool=True, order_default: bool=False, kw_only_default: bool=False, frozen_default: bool=False, field_specifiers: tuple[type[Any] | Callable[..., Any], ...]=(), **kwargs: Any)	todo		
 Lib/typing.py	3805	3837	override	override(method: F, /)	modelled	bytecode-wp-w17as-Lib-typing-py-override	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	3840	3858	is_protocol	is_protocol(tp: type, /)	modelled	bytecode-wp-w13o-Lib-typing-py-is-protocol	bytecode-wp (CPython 3.15.2, E37 external spec)

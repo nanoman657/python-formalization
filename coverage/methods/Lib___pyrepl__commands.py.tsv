@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Lib/_pyrepl/commands.py	48	57	Command.__init__	__init__(self, reader: HistoricalReader, event_name: str, event: list[str])	modelled	bytecode-wp-w18ac-Lib--pyrepl-commands-py-Command---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/commands.py	59	60	Command.do	do(self)	todo		
+Lib/_pyrepl/commands.py	59	60	Command.do	do(self)	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/commands.py:59-60 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/commands.py	64	79	KillCommand.kill_range	kill_range(self, start: int, end: int)	modelled	bytecode-wp-w14q-Lib--pyrepl-commands-py-KillCommand-kill-range	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/commands.py	99	100	is_kill	is_kill(command: type[Command] | None)	modelled	bytecode-wp-w14q-Lib--pyrepl-commands-py-is-kill	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/commands.py	103	104	is_yank	is_yank(command: type[Command] | None)	modelled	bytecode-wp-w14q-Lib--pyrepl-commands-py-is-yank	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -33,7 +33,7 @@ Lib/_pyrepl/commands.py	391	393	insert_nl.do	do(self)	modelled	bytecode-wp-w15a-
 Lib/_pyrepl/commands.py	397	411	transpose_characters.do	do(self)	modelled	bytecode-wp-w15a-Lib--pyrepl-commands-py-transpose-characters-do	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/commands.py	415	427	backspace.do	do(self)	modelled	bytecode-wp-w17bc-Lib--pyrepl-commands-py-backspace-do	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/commands.py	431	453	delete.do	do(self)	modelled	bytecode-wp-w15a-Lib--pyrepl-commands-py-delete-do	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/commands.py	457	458	accept.do	do(self)	todo		
+Lib/_pyrepl/commands.py	457	458	accept.do	do(self)	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/commands.py:457-458 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/commands.py	462	467	help.do	do(self)	todo		changed-in-3.15:
 Lib/_pyrepl/commands.py	471	474	invalid_key.do	do(self)	modelled	bytecode-wp-w15a-Lib--pyrepl-commands-py-invalid-key-do	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/commands.py	478	480	invalid_command.do	do(self)	modelled	bytecode-wp-w15a-Lib--pyrepl-commands-py-invalid-command-do	bytecode-wp (CPython 3.15.2, E37 external spec)

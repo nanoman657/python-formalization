@@ -27,7 +27,7 @@ Lib/unittest/mock.py	390	391	_CallList.__repr__	__repr__(self)	modelled	bytecode
 Lib/unittest/mock.py	394	418	_check_and_set_parent	_check_and_set_parent(parent, value, name, new_name)	todo		
 Lib/unittest/mock.py	422	423	_MockIter.__init__	__init__(self, obj)	modelled	bytecode-wp-w18u-Lib-unittest-mock-py--MockIter---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	424	425	_MockIter.__next__	__next__(self)	modelled	bytecode-wp-w18u-Lib-unittest-mock-py--MockIter---next--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/mock.py	430	431	Base.__init__	__init__(self, /, *args, **kwargs)	todo		
+Lib/unittest/mock.py	430	431	Base.__init__	__init__(self, /, *args, **kwargs)	excluded		no-behaviour: AST-verified stub in Lib/unittest/mock.py:430-431 (docstring/pass/.../raise NotImplementedError only).
 Lib/unittest/mock.py	446	462	NonCallableMock.__new__	__new__(cls, spec=None, wraps=None, name=None, spec_set=None, parent=None, _spec_state=None, _new_name='', _new_parent=None, _spec_as_instance=False, _eat_self=None, unsafe=False, **kwargs)	todo		
 Lib/unittest/mock.py	465	507	NonCallableMock.__init__	__init__(self, spec=None, wraps=None, name=None, spec_set=None, parent=None, _spec_state=None, _new_name='', _new_parent=None, _spec_as_instance=False, _eat_self=None, unsafe=False, **kwargs)	todo		
 Lib/unittest/mock.py	510	522	NonCallableMock.attach_mock	attach_mock(self, mock, attribute)	modelled	bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock-attach-mock	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -63,7 +63,7 @@ Lib/unittest/mock.py	1100	1110	NonCallableMock._calls_repr	_calls_repr(self)	mod
 Lib/unittest/mock.py	1126	1134	_AnyComparer.__contains__	__contains__(self, item)	modelled	bytecode-wp-w17at-Lib-unittest-mock-py--AnyComparer---contains--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	1137	1149	_try_iter	_try_iter(obj)	modelled	bytecode-wp-w14a-Lib-unittest-mock-py--try-iter	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	1154	1163	CallableMixin.__init__	__init__(self, spec=None, side_effect=None, return_value=DEFAULT, wraps=None, name=None, spec_set=None, parent=None, _spec_state=None, _new_name='', _new_parent=None, **kwargs)	todo		
-Lib/unittest/mock.py	1166	1168	CallableMixin._mock_check_sig	_mock_check_sig(self, /, *args, **kwargs)	todo		
+Lib/unittest/mock.py	1166	1168	CallableMixin._mock_check_sig	_mock_check_sig(self, /, *args, **kwargs)	excluded		no-behaviour: AST-verified stub in Lib/unittest/mock.py:1166-1168 (docstring/pass/.../raise NotImplementedError only).
 Lib/unittest/mock.py	1171	1176	CallableMixin.__call__	__call__(self, /, *args, **kwargs)	todo		
 Lib/unittest/mock.py	1179	1180	CallableMixin._mock_call	_mock_call(self, /, *args, **kwargs)	todo		
 Lib/unittest/mock.py	1182	1232	CallableMixin._increment_mock_call	_increment_mock_call(self, /, *args, **kwargs)	todo		

@@ -45,7 +45,7 @@ Lib/xmlrpc/client.py	593	601	Marshaller.dump_instance	dump_instance(self, value,
 Lib/xmlrpc/client.py	625	635	Unmarshaller.__init__	__init__(self, use_datetime=False, use_builtin_types=False)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-client-py-Unmarshaller---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	637	643	Unmarshaller.close	close(self)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-client-py-Unmarshaller-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	645	646	Unmarshaller.getmethodname	getmethodname(self)	excluded		trivial: returns self._methodname (:646), one field with no branch.
-Lib/xmlrpc/client.py	651	652	Unmarshaller.xml	xml(self, encoding, standalone)	todo		
+Lib/xmlrpc/client.py	651	652	Unmarshaller.xml	xml(self, encoding, standalone)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xmlrpc/client.py:651-652.
 Lib/xmlrpc/client.py	655	664	Unmarshaller.start	start(self, tag, attrs)	todo		
 Lib/xmlrpc/client.py	666	667	Unmarshaller.data	data(self, text)	todo		
 Lib/xmlrpc/client.py	669	680	Unmarshaller.end	end(self, tag)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-client-py-Unmarshaller-end	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -102,5 +102,5 @@ Lib/xmlrpc/client.py	1429	1445	ServerProxy.__request	__request(self, methodname,
 Lib/xmlrpc/client.py	1447	1451	ServerProxy.__repr__	__repr__(self)	modelled	bytecode-wp-w14p-Lib-xmlrpc-client-py-ServerProxy---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	1453	1455	ServerProxy.__getattr__	__getattr__(self, name)	modelled	bytecode-wp-w18ac-Lib-xmlrpc-client-py-ServerProxy---getattr--	candidates:calstat-calendar-module-getattr; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	1460	1468	ServerProxy.__call__	__call__(self, attr)	modelled	bytecode-wp-w14p-Lib-xmlrpc-client-py-ServerProxy---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xmlrpc/client.py	1470	1471	ServerProxy.__enter__	__enter__(self)	todo		
+Lib/xmlrpc/client.py	1470	1471	ServerProxy.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xmlrpc/client.py:1470-1471.
 Lib/xmlrpc/client.py	1473	1474	ServerProxy.__exit__	__exit__(self, *args)	modelled	bytecode-wp-w18ac-Lib-xmlrpc-client-py-ServerProxy---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)

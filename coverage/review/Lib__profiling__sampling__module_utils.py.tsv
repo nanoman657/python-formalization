@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/profiling/sampling/module_utils.py	87	_path_to_module	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w12o-Lib-profiling-sampling-module-utils-py--path-to-module in Wave12o) for Lib/profiling/sampling/module_utils.py:_path_to_module with E37-filtered non-hollow spec and 0-axiom Lean proof.

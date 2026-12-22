@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/turtledemo/colormixer.py	6	ColorTurtle.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/colormixer.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/colormixer.py	27	ColorTurtle.shift	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16y-Lib-turtledemo-colormixer-py-ColorTurtle-shift in Wave16y) for Lib/turtledemo/colormixer.py:ColorTurtle.shift with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/colormixer.py	33	setbgcolor	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/colormixer.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/colormixer.py	36	main	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/colormixer.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/profiling/sampling/_sync_coordinator.py	38	_validate_arguments	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w12l-Lib-profiling-sampling--sync-coordinator-py--validate-arguments in Wave12l) for Lib/profiling/sampling/_sync_coordinator.py:_validate_arguments with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/profiling/sampling/_sync_coordinator.py	129	_execute_module	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17ak-Lib-profiling-sampling--sync-coordinator-py--execute-module in Wave17ak) for Lib/profiling/sampling/_sync_coordinator.py:_execute_module with E37-filtered non-hollow spec and 0-axiom Lean proof.

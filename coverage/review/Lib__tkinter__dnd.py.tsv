@@ -1,0 +1,23 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/tkinter/dnd.py	109	dnd_start	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16r-Lib-tkinter-dnd-py-dnd-start in Wave16r) for Lib/tkinter/dnd.py:dnd_start with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/dnd.py	123	DndHandler.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16r-Lib-tkinter-dnd-py-DndHandler---init-- in Wave16r) for Lib/tkinter/dnd.py:DndHandler.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/dnd.py	143	DndHandler.__del__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/dnd.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/dnd.py	152	DndHandler.on_motion	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/dnd.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/dnd.py	179	DndHandler.on_release	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16r-Lib-tkinter-dnd-py-DndHandler-on-release in Wave16r) for Lib/tkinter/dnd.py:DndHandler.on_release with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/dnd.py	182	DndHandler.cancel	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16r-Lib-tkinter-dnd-py-DndHandler-cancel in Wave16r) for Lib/tkinter/dnd.py:DndHandler.cancel with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/dnd.py	185	DndHandler.finish	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/dnd.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/dnd.py	210	Icon.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/dnd.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/dnd.py	214	Icon.attach	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bl-Lib-tkinter-dnd-py-Icon-attach in Wave17bl) for Lib/tkinter/dnd.py:Icon.attach with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/dnd.py	230	Icon.detach	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16r-Lib-tkinter-dnd-py-Icon-detach in Wave16r) for Lib/tkinter/dnd.py:Icon.detach with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/dnd.py	240	Icon.press	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16r-Lib-tkinter-dnd-py-Icon-press in Wave16r) for Lib/tkinter/dnd.py:Icon.press with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/dnd.py	248	Icon.move	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/dnd.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/dnd.py	252	Icon.putback	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/dnd.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/dnd.py	255	Icon.where	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16r-Lib-tkinter-dnd-py-Icon-where in Wave16r) for Lib/tkinter/dnd.py:Icon.where with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/dnd.py	265	Icon.dnd_end	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/dnd.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/dnd.py	271	Tester.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16r-Lib-tkinter-dnd-py-Tester---init-- in Wave16r) for Lib/tkinter/dnd.py:Tester.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/dnd.py	277	Tester.dnd_accept	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/dnd.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/dnd.py	280	Tester.dnd_enter	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/dnd.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/dnd.py	288	Tester.dnd_motion	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/dnd.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/dnd.py	293	Tester.dnd_leave	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/dnd.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/dnd.py	298	Tester.dnd_commit	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/dnd.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/dnd.py	304	test	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/dnd.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

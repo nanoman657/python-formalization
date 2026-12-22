@@ -410,9 +410,10 @@ def entries : List Entry := [
   { id := "json-tool-roundtrip", pyFile := "Lib/json/tool.py"
     pyFns := ["main"]
     statement := "python -m json.tool keeps the document: a value without floats on which json-roundtrip applies comes back from the text written, for every indent option and --compact."
-    source := "json.tool docs: validate and pretty-print", status := .open
-    prop := ``ToolRoundTrip
-    notes := "Missing: json-roundtrip with the trailing newline, and toE/toJ for decoded values." },
+    source := "json.tool docs: validate and pretty-print", status := .refuted
+    prop := ``ToolRoundTrip, thm := some ``toolRoundTrip_refuted
+    bug := some "json-tool-unvalidated-codepoint"
+    notes := "Refuted by witness [34, 0x110000, 34] (toolRoundTrip_refuted in ToolProps.lean): unguarded PStr allows >0x10FFFF which pyAsciiReplace wraps into U+10000 (65536)." },
   { id := "json-loads-bytes", pyFile := "Lib/json/__init__.py"
     pyFns := ["loads", "detect_encoding"]
     statement := "json.loads on the bytes of a str in any of the five encodings gives the result of json.loads on the str, when its first two characters are ASCII and not NUL and, in UTF-16, no high surrogate is followed by a low surrogate."

@@ -45,5 +45,5 @@ Lib/annotationlib.py	1150	1158	annotations_to_string	annotations_to_string(annot
 Lib/annotationlib.py	1161	1168	_rewrite_star_unpack	_rewrite_star_unpack(arg)	modelled	bytecode-wp-w9h-Lib-annotationlib-py--rewrite-star-unpack	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/annotationlib.py	1171	1182	_get_and_call_annotate	_get_and_call_annotate(obj, format)	modelled	bytecode-wp-w17n-Lib-annotationlib-py--get-and-call-annotate	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/annotationlib.py	1188	1209	_get_dunder_annotations	_get_dunder_annotations(obj)	modelled	bytecode-wp-w17o-Lib-annotationlib-py--get-dunder-annotations	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/annotationlib.py	1214	1215	_ExtraNameFixer.__init__	__init__(self, extra_names)	todo		
+Lib/annotationlib.py	1214	1215	_ExtraNameFixer.__init__	__init__(self, extra_names)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/annotationlib.py:1214-1215.
 Lib/annotationlib.py	1217	1220	_ExtraNameFixer.visit_Name	visit_Name(self, node: ast.Name)	modelled	bytecode-wp-w17o-Lib-annotationlib-py--ExtraNameFixer-visit-Name	bytecode-wp (CPython 3.15.2, E37 external spec)

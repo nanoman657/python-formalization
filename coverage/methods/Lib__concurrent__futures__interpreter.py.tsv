@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Lib/concurrent/futures/interpreter.py	9	22	do_call	do_call(results, func, args, kwargs)	todo		
 Lib/concurrent/futures/interpreter.py	28	48	WorkerContext.prepare	prepare(cls, initializer, initargs)	todo		
-Lib/concurrent/futures/interpreter.py	50	53	WorkerContext.__init__	__init__(self, initdata)	todo		
+Lib/concurrent/futures/interpreter.py	50	53	WorkerContext.__init__	__init__(self, initdata)	excluded		trivial: AST-verified field-only __init__ in Lib/concurrent/futures/interpreter.py:50-53.
 Lib/concurrent/futures/interpreter.py	55	57	WorkerContext.__del__	__del__(self)	modelled	bytecode-wp-w10h-Lib-concurrent-futures-interpreter-py-WorkerContext---del--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/interpreter.py	59	70	WorkerContext.initialize	initialize(self)	modelled	bytecode-wp-w10h-Lib-concurrent-futures-interpreter-py-WorkerContext-initialize	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/interpreter.py	72	80	WorkerContext.finalize	finalize(self)	modelled	bytecode-wp-w17t-Lib-concurrent-futures-interpreter-py-WorkerContext-finalize	bytecode-wp (CPython 3.15.2, E37 external spec)

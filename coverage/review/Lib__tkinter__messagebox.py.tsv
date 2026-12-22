@@ -1,0 +1,10 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/tkinter/messagebox.py	73	_show	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/messagebox.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/messagebox.py	88	showinfo	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/messagebox.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/messagebox.py	93	showwarning	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/messagebox.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/messagebox.py	98	showerror	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/messagebox.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/messagebox.py	103	askquestion	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/messagebox.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/messagebox.py	108	askokcancel	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/messagebox.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/messagebox.py	114	askyesno	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/messagebox.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/messagebox.py	120	askyesnocancel	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16s-Lib-tkinter-messagebox-py-askyesnocancel in Wave16s) for Lib/tkinter/messagebox.py:askyesnocancel with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/messagebox.py	130	askretrycancel	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/messagebox.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

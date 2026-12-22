@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/importlib/machinery.py	22	all_suffixes	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w11i-Lib-importlib-machinery-py-all-suffixes in Wave11i) for Lib/importlib/machinery.py:all_suffixes with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/importlib/machinery.py	35	__getattr__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w11i-Lib-importlib-machinery-py---getattr-- in Wave11i) for Lib/importlib/machinery.py:__getattr__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

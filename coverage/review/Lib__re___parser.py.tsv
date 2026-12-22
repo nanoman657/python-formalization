@@ -1,0 +1,10 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/re/_parser.py	113	SubPattern.__init__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: one-line delegate to the underlying list; the parser's uses are the model's list operations
+Lib/re/_parser.py	120	SubPattern.dump	FAITHFUL	-	-	-	Exclusion reason verified: test-support: debug dump, printed only under re.DEBUG
+Lib/re/_parser.py	162	SubPattern.__repr__	FAITHFUL	-	-	-	Exclusion reason verified: test-support: debugging aid; the parser and compiler never call it
+Lib/re/_parser.py	164	SubPattern.__len__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: one-line delegate to the underlying list; the parser's uses are the model's list operations
+Lib/re/_parser.py	166	SubPattern.__delitem__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: one-line delegate to the underlying list; the parser's uses are the model's list operations
+Lib/re/_parser.py	168	SubPattern.__getitem__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: one-line delegate to the underlying list; the parser's uses are the model's list operations
+Lib/re/_parser.py	172	SubPattern.__setitem__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: one-line delegate to the underlying list; the parser's uses are the model's list operations
+Lib/re/_parser.py	174	SubPattern.insert	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: one-line delegate to the underlying list; the parser's uses are the model's list operations
+Lib/re/_parser.py	176	SubPattern.append	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: one-line delegate to the underlying list; the parser's uses are the model's list operations

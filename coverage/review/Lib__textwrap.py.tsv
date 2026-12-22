@@ -1,0 +1,6 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/textwrap.py	112	TextWrapper.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17a-Lib-textwrap-py-TextWrapper---init-- in Wave17a) for Lib/textwrap.py:TextWrapper.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/textwrap.py	143	TextWrapper._munge_whitespace	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w1a-Lib-textwrap-py-TextWrapper--munge-whitespace in Wave1a) for Lib/textwrap.py:TextWrapper._munge_whitespace with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/textwrap.py	179	TextWrapper._fix_sentence_endings	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w4a-Lib-textwrap-py-TextWrapper--fix-sentence-endings in Wave4a) for Lib/textwrap.py:TextWrapper._fix_sentence_endings with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/textwrap.py	361	TextWrapper.fill	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w1a-Lib-textwrap-py-TextWrapper-fill in Wave1a) for Lib/textwrap.py:TextWrapper.fill with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/textwrap.py	447	indent	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17a-Lib-textwrap-py-indent in Wave17a) for Lib/textwrap.py:indent with E37-filtered non-hollow spec and 0-axiom Lean proof.

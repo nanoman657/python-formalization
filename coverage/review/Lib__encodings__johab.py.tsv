@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/encodings/johab.py	30	getregentry	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17x-Lib-encodings-johab-py-getregentry in Wave17x) for Lib/encodings/johab.py:getregentry with E37-filtered non-hollow spec and 0-axiom Lean proof.

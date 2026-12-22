@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/email/policy.py	137	EmailPolicy.header_store_parse	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w7a-Lib-email-policy-py-EmailPolicy-header-store-parse in Wave7a) for Lib/email/policy.py:EmailPolicy.header_store_parse with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/policy.py	157	EmailPolicy.header_fetch_parse	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w7a-Lib-email-policy-py-EmailPolicy-header-fetch-parse in Wave7a) for Lib/email/policy.py:EmailPolicy.header_fetch_parse with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/policy.py	172	EmailPolicy.fold	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w7a-Lib-email-policy-py-EmailPolicy-fold in Wave7a) for Lib/email/policy.py:EmailPolicy.fold with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/policy.py	193	EmailPolicy.fold_binary	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17e-Lib-email-policy-py-EmailPolicy-fold-binary in Wave17e) for Lib/email/policy.py:EmailPolicy.fold_binary with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/asyncio/taskgroups.py	29	TaskGroup.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17r-Lib-asyncio-taskgroups-py-TaskGroup---init-- in Wave17r) for Lib/asyncio/taskgroups.py:TaskGroup.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/asyncio/taskgroups.py	42	TaskGroup.__repr__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17r-Lib-asyncio-taskgroups-py-TaskGroup---repr-- in Wave17r) for Lib/asyncio/taskgroups.py:TaskGroup.__repr__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/asyncio/taskgroups.py	248	TaskGroup._abort	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17r-Lib-asyncio-taskgroups-py-TaskGroup--abort in Wave17r) for Lib/asyncio/taskgroups.py:TaskGroup._abort with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/asyncio/taskgroups.py	309	TaskGroup.cancel	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10d-Lib-asyncio-taskgroups-py-TaskGroup-cancel in Wave10d) for Lib/asyncio/taskgroups.py:TaskGroup.cancel with E37-filtered non-hollow spec and 0-axiom Lean proof.

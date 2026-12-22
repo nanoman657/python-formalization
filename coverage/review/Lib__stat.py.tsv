@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/stat.py	82	S_ISPORT	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/stat.py:82-84.
+Lib/stat.py	86	S_ISWHT	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/stat.py:86-88.
+Lib/stat.py	21	S_IMODE	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-phase3-stat-concrete-bridge in DomainBridges) for Lib/stat.py:S_IMODE with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/stat.py	27	S_IFMT	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-phase3-stat-concrete-bridge in DomainBridges) for Lib/stat.py:S_IFMT with E37-filtered non-hollow spec and 0-axiom Lean proof.

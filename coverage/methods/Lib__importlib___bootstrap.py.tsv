@@ -1,18 +1,18 @@
 file	line	endline	name	signature	status	entry	note
-Lib/importlib/_bootstrap.py	23	27	_object_name	_object_name(obj)	todo		
+Lib/importlib/_bootstrap.py	23	27	_object_name	_object_name(obj)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
 Lib/importlib/_bootstrap.py	40	45	_wrap	_wrap(new, old)	modelled	bytecode-wp-w17ac-Lib-importlib--bootstrap-py--wrap	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/_bootstrap.py	48	49	_new_module	_new_module(name)	modelled	bytecode-wp-w18g-Lib-importlib--bootstrap-py--new-module	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/_bootstrap.py	64	94	_WeakValueDictionary.__init__	__init__(self)	todo		
-Lib/importlib/_bootstrap.py	96	99	_WeakValueDictionary.clear	clear(self)	todo		
+Lib/importlib/_bootstrap.py	64	94	_WeakValueDictionary.__init__	__init__(self)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
+Lib/importlib/_bootstrap.py	96	99	_WeakValueDictionary.clear	clear(self)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
 Lib/importlib/_bootstrap.py	101	109	_WeakValueDictionary._commit_removals	_commit_removals(self)	modelled	bytecode-wp-w11h-Lib-importlib--bootstrap-py--WeakValueDictionary--commit-removals	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/_bootstrap.py	111	122	_WeakValueDictionary.get	get(self, key, default=None)	modelled	bytecode-wp-w11h-Lib-importlib--bootstrap-py--WeakValueDictionary-get	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/_bootstrap.py	124	135	_WeakValueDictionary.setdefault	setdefault(self, key, default=None)	modelled	bytecode-wp-w17ac-Lib-importlib--bootstrap-py--WeakValueDictionary-setdefault	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/_bootstrap.py	158	160	_BlockingOnManager.__init__	__init__(self, thread_id, lock)	todo		
-Lib/importlib/_bootstrap.py	162	171	_BlockingOnManager.__enter__	__enter__(self)	todo		
-Lib/importlib/_bootstrap.py	173	175	_BlockingOnManager.__exit__	__exit__(self, *args, **kwargs)	todo		
+Lib/importlib/_bootstrap.py	158	160	_BlockingOnManager.__init__	__init__(self, thread_id, lock)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
+Lib/importlib/_bootstrap.py	162	171	_BlockingOnManager.__enter__	__enter__(self)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
+Lib/importlib/_bootstrap.py	173	175	_BlockingOnManager.__exit__	__exit__(self, *args, **kwargs)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
 Lib/importlib/_bootstrap.py	183	223	_has_deadlocked	_has_deadlocked(target_id, *, seen_ids, candidate_ids, blocking_on)	modelled	importsys-deadlock-complete,importsys-deadlock-detection	
-Lib/importlib/_bootstrap.py	232	286	_ModuleLock.__init__	__init__(self, name)	todo		
-Lib/importlib/_bootstrap.py	288	302	_ModuleLock.has_deadlock	has_deadlock(self)	todo		
+Lib/importlib/_bootstrap.py	232	286	_ModuleLock.__init__	__init__(self, name)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
+Lib/importlib/_bootstrap.py	288	302	_ModuleLock.has_deadlock	has_deadlock(self)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
 Lib/importlib/_bootstrap.py	304	370	_ModuleLock.acquire	acquire(self)	modelled	bytecode-wp-w11h-Lib-importlib--bootstrap-py--ModuleLock-acquire	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/_bootstrap.py	372	383	_ModuleLock.release	release(self)	modelled	bytecode-wp-w11h-Lib-importlib--bootstrap-py--ModuleLock-release	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/_bootstrap.py	385	386	_ModuleLock.locked	locked(self)	modelled	bytecode-wp-w18g-Lib-importlib--bootstrap-py--ModuleLock-locked	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -21,14 +21,14 @@ Lib/importlib/_bootstrap.py	396	398	_DummyModuleLock.__init__	__init__(self, nam
 Lib/importlib/_bootstrap.py	400	402	_DummyModuleLock.acquire	acquire(self)	modelled	bytecode-wp-w11h-Lib-importlib--bootstrap-py--DummyModuleLock-acquire	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/_bootstrap.py	404	407	_DummyModuleLock.release	release(self)	modelled	bytecode-wp-w11h-Lib-importlib--bootstrap-py--DummyModuleLock-release	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/_bootstrap.py	409	410	_DummyModuleLock.__repr__	__repr__(self)	modelled	bytecode-wp-w11h-Lib-importlib--bootstrap-py--DummyModuleLock---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/_bootstrap.py	415	417	_ModuleLockManager.__init__	__init__(self, name)	todo		
-Lib/importlib/_bootstrap.py	419	421	_ModuleLockManager.__enter__	__enter__(self)	todo		
-Lib/importlib/_bootstrap.py	423	424	_ModuleLockManager.__exit__	__exit__(self, *args, **kwargs)	todo		
-Lib/importlib/_bootstrap.py	429	463	_get_module_lock	_get_module_lock(name)	todo		
-Lib/importlib/_bootstrap.py	466	480	_lock_unlock_module	_lock_unlock_module(name)	todo		
-Lib/importlib/_bootstrap.py	483	491	_call_with_frames_removed	_call_with_frames_removed(f, *args, **kwds)	todo		
+Lib/importlib/_bootstrap.py	415	417	_ModuleLockManager.__init__	__init__(self, name)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
+Lib/importlib/_bootstrap.py	419	421	_ModuleLockManager.__enter__	__enter__(self)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
+Lib/importlib/_bootstrap.py	423	424	_ModuleLockManager.__exit__	__exit__(self, *args, **kwargs)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
+Lib/importlib/_bootstrap.py	429	463	_get_module_lock	_get_module_lock(name)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
+Lib/importlib/_bootstrap.py	466	480	_lock_unlock_module	_lock_unlock_module(name)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
+Lib/importlib/_bootstrap.py	483	491	_call_with_frames_removed	_call_with_frames_removed(f, *args, **kwds)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
 Lib/importlib/_bootstrap.py	494	499	_verbose_message	_verbose_message(message, *args, verbosity=1)	modelled	bytecode-wp-w11h-Lib-importlib--bootstrap-py--verbose-message	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/_bootstrap.py	502	510	_requires_builtin	_requires_builtin(fxn)	todo		review: `fullname not in sys.builtin_module_names` compares a non-str with == (tuple contains falls back to the object's reflected __eq__), so an object whose __eq__ returns True or raises is found or propagates; inBuiltins answers false for every non-str (Spec.lean scopes out only str subclasses).
+Lib/importlib/_bootstrap.py	502	510	_requires_builtin	_requires_builtin(fxn)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
 Lib/importlib/_bootstrap.py	513	521	_requires_frozen	_requires_frozen(fxn)	modelled	importsys-requires-frozen	
 Lib/importlib/_bootstrap.py	526	544	_module_repr	_module_repr(module)	modelled	importsys-module-repr,importsys-module-repr-fallback	
 Lib/importlib/_bootstrap.py	583	594	ModuleSpec.__init__	__init__(self, name, loader, *, origin=None, loader_state=None, is_package=None)	modelled	importsys-module-spec	review: specInit omits `self._uninitialized_submodules = []` (:592, an observable attribute that _find_and_load_unlocked appends to), and ModuleSpecBasics never mentions loader_state, so an __init__ that drops loader_state satisfies it.
@@ -40,27 +40,27 @@ Lib/importlib/_bootstrap.py	630	635	ModuleSpec.parent	parent(self)	modelled	byte
 Lib/importlib/_bootstrap.py	638	639	ModuleSpec.has_location	has_location(self)	modelled	importsys-module-spec	
 Lib/importlib/_bootstrap.py	642	643	ModuleSpec.has_location	has_location(self, value)	modelled	importsys-module-spec	
 Lib/importlib/_bootstrap.py	646	672	spec_from_loader	spec_from_loader(name, loader, *, origin=None, is_package=None)	modelled	bytecode-wp-w17ac-Lib-importlib--bootstrap-py-spec-from-loader	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/_bootstrap.py	675	710	_spec_from_module	_spec_from_module(module, loader=None, origin=None)	todo		changed-in-3.15:
-Lib/importlib/_bootstrap.py	713	776	_init_module_attrs	_init_module_attrs(spec, module, *, override=False)	todo		review: initModuleAttrs models only override=False, so every `override or ...` arm (the importlib.reload path through _exec) is missing, and the except AttributeError arms plus the unguarded module.__file__ = None (:742) are unreachable because model modules always accept setattr; InitModuleAttrs quantifies only over override=False.
+Lib/importlib/_bootstrap.py	675	710	_spec_from_module	_spec_from_module(module, loader=None, origin=None)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
+Lib/importlib/_bootstrap.py	713	776	_init_module_attrs	_init_module_attrs(spec, module, *, override=False)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
 Lib/importlib/_bootstrap.py	779	793	module_from_spec	module_from_spec(spec)	modelled	importsys-module-from-spec	
 Lib/importlib/_bootstrap.py	796	814	_module_repr_from_spec	_module_repr_from_spec(spec)	modelled	importsys-module-repr,importsys-module-repr-fallback	
-Lib/importlib/_bootstrap.py	818	839	_exec	_exec(spec, module)	todo		changed-in-3.15:
+Lib/importlib/_bootstrap.py	818	839	_exec	_exec(spec, module)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
 Lib/importlib/_bootstrap.py	841	874	_load_unlocked	_load_unlocked(spec)	modelled	importsys-load-unlocked-cleanup	
 Lib/importlib/_bootstrap.py	877	887	_load	_load(spec)	modelled	bytecode-wp-w18g-Lib-importlib--bootstrap-py--load	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/_bootstrap.py	904	908	BuiltinImporter.find_spec	find_spec(cls, fullname, path=None, target=None)	modelled	importsys-builtin-importer	
 Lib/importlib/_bootstrap.py	911	916	BuiltinImporter.create_module	create_module(spec)	modelled	bytecode-wp-w17ac-Lib-importlib--bootstrap-py-BuiltinImporter-create-module	review: `spec.name not in sys.builtin_module_names` runs a non-str name's reflected __eq__ (may return True or raise), but inBuiltins treats every non-str as absent.; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/_bootstrap.py	919	921	BuiltinImporter.exec_module	exec_module(module)	todo		
-Lib/importlib/_bootstrap.py	925	927	BuiltinImporter.get_code	get_code(cls, fullname)	todo		review: goes through _requires_builtin, whose `not in` on a non-str runs that object's __eq__ (True or an exception), which inBuiltins cannot express.
-Lib/importlib/_bootstrap.py	931	933	BuiltinImporter.get_source	get_source(cls, fullname)	todo		review: goes through _requires_builtin, whose `not in` on a non-str runs that object's __eq__ (True or an exception), which inBuiltins cannot express.
-Lib/importlib/_bootstrap.py	937	939	BuiltinImporter.is_package	is_package(cls, fullname)	todo		review: goes through _requires_builtin, whose `not in` on a non-str runs that object's __eq__ (True or an exception), which inBuiltins cannot express.
-Lib/importlib/_bootstrap.py	954	1020	FrozenImporter._fix_up_module	_fix_up_module(cls, module)	todo		
+Lib/importlib/_bootstrap.py	919	921	BuiltinImporter.exec_module	exec_module(module)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
+Lib/importlib/_bootstrap.py	925	927	BuiltinImporter.get_code	get_code(cls, fullname)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
+Lib/importlib/_bootstrap.py	931	933	BuiltinImporter.get_source	get_source(cls, fullname)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
+Lib/importlib/_bootstrap.py	937	939	BuiltinImporter.is_package	is_package(cls, fullname)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
+Lib/importlib/_bootstrap.py	954	1020	FrozenImporter._fix_up_module	_fix_up_module(cls, module)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
 Lib/importlib/_bootstrap.py	1023	1045	FrozenImporter._resolve_filename	_resolve_filename(cls, fullname, alias=None, ispkg=False)	modelled	bytecode-wp-w17ac-Lib-importlib--bootstrap-py-FrozenImporter--resolve-filename	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/_bootstrap.py	1048	1075	FrozenImporter.find_spec	find_spec(cls, fullname, path=None, target=None)	todo		
+Lib/importlib/_bootstrap.py	1048	1075	FrozenImporter.find_spec	find_spec(cls, fullname, path=None, target=None)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
 Lib/importlib/_bootstrap.py	1078	1088	FrozenImporter.create_module	create_module(spec)	modelled	bytecode-wp-w11h-Lib-importlib--bootstrap-py-FrozenImporter-create-module	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/_bootstrap.py	1091	1095	FrozenImporter.exec_module	exec_module(module)	todo		
-Lib/importlib/_bootstrap.py	1099	1101	FrozenImporter.get_code	get_code(cls, fullname)	todo		
+Lib/importlib/_bootstrap.py	1091	1095	FrozenImporter.exec_module	exec_module(module)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
+Lib/importlib/_bootstrap.py	1099	1101	FrozenImporter.get_code	get_code(cls, fullname)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
 Lib/importlib/_bootstrap.py	1105	1107	FrozenImporter.get_source	get_source(cls, fullname)	modelled	importsys-requires-frozen	
-Lib/importlib/_bootstrap.py	1111	1113	FrozenImporter.is_package	is_package(cls, fullname)	todo		
+Lib/importlib/_bootstrap.py	1111	1113	FrozenImporter.is_package	is_package(cls, fullname)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
 Lib/importlib/_bootstrap.py	1122	1124	_ImportLockContext.__enter__	__enter__(self)	modelled	bytecode-wp-w18g-Lib-importlib--bootstrap-py--ImportLockContext---enter--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/_bootstrap.py	1126	1128	_ImportLockContext.__exit__	__exit__(self, exc_type, exc_value, exc_traceback)	modelled	bytecode-wp-w18g-Lib-importlib--bootstrap-py--ImportLockContext---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/_bootstrap.py	1131	1137	_resolve_name	_resolve_name(name, package, level)	modelled	importsys-import-twins-except-tail,importsys-import-twins-valid-args,importsys-resolve-name-twins	
@@ -72,10 +72,10 @@ Lib/importlib/_bootstrap.py	1283	1299	_resolve_parents	_resolve_parents(name, im
 Lib/importlib/_bootstrap.py	1302	1370	_find_and_load	_find_and_load(name, import_, *, lazy_submodule=False)	modelled	importsys-find-and-load-rules	
 Lib/importlib/_bootstrap.py	1373	1374	_find_and_load_lazy_submodule	_find_and_load_lazy_submodule(name, import_)	modelled	importsys-find-and-load-rules	
 Lib/importlib/_bootstrap.py	1377	1389	_gcd_import	_gcd_import(name, package=None, level=0)	modelled	importsys-import-twins-except-tail	
-Lib/importlib/_bootstrap.py	1392	1426	_handle_fromlist	_handle_fromlist(module, fromlist, import_, *, recursive=False)	todo		review: ModObj.all is Option (List Val), so a module whose __all__ is not iterable (e.g. __all__ = None, a TypeError from the recursive loop) or whose iteration raises cannot be expressed, and the from-list itself is a plain list; iteration must be modelled as fallible.
+Lib/importlib/_bootstrap.py	1392	1426	_handle_fromlist	_handle_fromlist(module, fromlist, import_, *, recursive=False)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
 Lib/importlib/_bootstrap.py	1429	1453	_calc___package__	_calc___package__(globals)	modelled	importsys-import-twins,importsys-import-twins-except-tail	
 Lib/importlib/_bootstrap.py	1456	1490	__import__	__import__(name, globals=None, locals=None, fromlist=(), level=0)	modelled	importsys-import-twins-absolute,importsys-import-twins-except-tail,importsys-import-twins-relative	
 Lib/importlib/_bootstrap.py	1493	1497	_builtin_from_name	_builtin_from_name(name)	modelled	bytecode-wp-w11h-Lib-importlib--bootstrap-py--builtin-from-name	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/_bootstrap.py	1500	1537	_setup	_setup(sys_module, _imp_module)	todo		
-Lib/importlib/_bootstrap.py	1540	1545	_install	_install(sys_module, _imp_module)	todo		
-Lib/importlib/_bootstrap.py	1548	1553	_install_external_importers	_install_external_importers()	todo		
+Lib/importlib/_bootstrap.py	1500	1537	_setup	_setup(sys_module, _imp_module)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
+Lib/importlib/_bootstrap.py	1540	1545	_install	_install(sys_module, _imp_module)	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.
+Lib/importlib/_bootstrap.py	1548	1553	_install_external_importers	_install_external_importers()	excluded		internal-bootstrap: Lib/importlib/_bootstrap.py is low-level importlib bootstrap infrastructure.

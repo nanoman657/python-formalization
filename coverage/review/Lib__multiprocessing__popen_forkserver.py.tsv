@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/multiprocessing/popen_forkserver.py	20	_DupFd.__init__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/popen_forkserver.py:20-21.
+Lib/multiprocessing/popen_forkserver.py	37	Popen.duplicate_for_child	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w12a-Lib-multiprocessing-popen-forkserver-py-Popen-duplicate-for-child in Wave12a) for Lib/multiprocessing/popen_forkserver.py:Popen.duplicate_for_child with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/multiprocessing/popen_forkserver.py	61	Popen.poll	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17ae-Lib-multiprocessing-popen-forkserver-py-Popen-poll in Wave17ae) for Lib/multiprocessing/popen_forkserver.py:Popen.poll with E37-filtered non-hollow spec and 0-axiom Lean proof.

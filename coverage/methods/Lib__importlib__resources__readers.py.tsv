@@ -11,8 +11,8 @@ Lib/importlib/resources/readers.py	71	77	MultiplexedPath.__init__	__init__(self,
 Lib/importlib/resources/readers.py	79	83	MultiplexedPath.iterdir	iterdir(self)	todo		
 Lib/importlib/resources/readers.py	85	86	MultiplexedPath.read_bytes	read_bytes(self)	modelled	bytecode-wp-w11l-Lib-importlib-resources-readers-py-MultiplexedPath-read-bytes	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/readers.py	88	89	MultiplexedPath.read_text	read_text(self, *args, **kwargs)	modelled	bytecode-wp-w11l-Lib-importlib-resources-readers-py-MultiplexedPath-read-text	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/resources/readers.py	91	92	MultiplexedPath.is_dir	is_dir(self)	todo		
-Lib/importlib/resources/readers.py	94	95	MultiplexedPath.is_file	is_file(self)	todo		
+Lib/importlib/resources/readers.py	91	92	MultiplexedPath.is_dir	is_dir(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/importlib/resources/readers.py:91-92.
+Lib/importlib/resources/readers.py	94	95	MultiplexedPath.is_file	is_file(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/importlib/resources/readers.py:94-95.
 Lib/importlib/resources/readers.py	97	103	MultiplexedPath.joinpath	joinpath(self, *descendants)	modelled	bytecode-wp-w17ad-Lib-importlib-resources-readers-py-MultiplexedPath-joinpath	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/readers.py	106	122	MultiplexedPath._follow	_follow(cls, children)	modelled	bytecode-wp-w11l-Lib-importlib-resources-readers-py-MultiplexedPath--follow	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/readers.py	124	125	MultiplexedPath.open	open(self, *args, **kwargs)	modelled	bytecode-wp-w11l-Lib-importlib-resources-readers-py-MultiplexedPath-open	bytecode-wp (CPython 3.15.2, E37 external spec)

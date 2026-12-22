@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/idlelib/textview.py	17	AutoHideScrollbar.set	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bj-Lib-idlelib-textview-py-AutoHideScrollbar-set in Wave17bj) for Lib/idlelib/textview.py:AutoHideScrollbar.set with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/textview.py	24	AutoHideScrollbar.pack	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16b-Lib-idlelib-textview-py-AutoHideScrollbar-pack in Wave16b) for Lib/idlelib/textview.py:AutoHideScrollbar.pack with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/textview.py	27	AutoHideScrollbar.place	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16b-Lib-idlelib-textview-py-AutoHideScrollbar-place in Wave16b) for Lib/idlelib/textview.py:AutoHideScrollbar.place with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/textview.py	34	ScrollableTextFrame.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/textview.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/textview.py	74	ViewFrame.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/textview.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/textview.py	100	ViewFrame.ok	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/textview.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/textview.py	108	ViewWindow.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/textview.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/textview.py	141	ViewWindow.ok	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16c-Lib-idlelib-textview-py-ViewWindow-ok in Wave16c) for Lib/idlelib/textview.py:ViewWindow.ok with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/textview.py	148	view_text	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16c-Lib-idlelib-textview-py-view-text in Wave16c) for Lib/idlelib/textview.py:view_text with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/textview.py	162	view_file	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/textview.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

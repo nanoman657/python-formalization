@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/ctypes/macholib/__init__.py	9	__getattr__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10j-Lib-ctypes-macholib---init---py---getattr-- in Wave10j) for Lib/ctypes/macholib/__init__.py:__getattr__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

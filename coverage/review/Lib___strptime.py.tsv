@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/_strptime.py	29	_getlang	FAITHFUL	-	-	-	Exclusion reason verified: platform: reads the current LC_TIME locale
+Lib/_strptime.py	87	LocaleTime.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w7a-Lib--strptime-py-LocaleTime---init-- in Wave7a) for Lib/_strptime.py:LocaleTime.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -9,7 +9,7 @@ Lib/email/_policybase.py	103	106	_append_doc	_append_doc(doc, added_doc)	todo
 Lib/email/_policybase.py	108	118	_extend_docstrings	_extend_docstrings(cls)	todo		
 Lib/email/_policybase.py	186	203	Policy.handle_defect	handle_defect(self, obj, defect)	modelled	bytecode-wp-w5b-Lib-email--policybase-py-Policy-handle-defect	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_policybase.py	205	216	Policy.register_defect	register_defect(self, obj, defect)	todo		
-Lib/email/_policybase.py	218	235	Policy.header_max_count	header_max_count(self, name)	todo		
+Lib/email/_policybase.py	218	235	Policy.header_max_count	header_max_count(self, name)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/email/_policybase.py:218-235.
 Lib/email/_policybase.py	238	245	Policy.header_source_parse	header_source_parse(self, sourcelines)	modelled	bytecode-wp-w5b-Lib-email--policybase-py-Policy-header-source-parse	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_policybase.py	248	252	Policy.header_store_parse	header_store_parse(self, name, value)	modelled	bytecode-wp-w5b-Lib-email--policybase-py-Policy-header-store-parse	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_policybase.py	255	263	Policy.header_fetch_parse	header_fetch_parse(self, name, value)	modelled	bytecode-wp-w5b-Lib-email--policybase-py-Policy-header-fetch-parse	bytecode-wp (CPython 3.15.2, E37 external spec)

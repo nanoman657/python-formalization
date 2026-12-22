@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Lib/webbrowser.py	25	38	register	register(name, klass, instance=None, *, preferred=False)	modelled	bytecode-wp-w17ax-Lib-webbrowser-py-register	candidates:calstat-statistics-kernels-centred; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/webbrowser.py	41	69	get	get(using=None)	todo		
+Lib/webbrowser.py	41	69	get	get(using=None)	excluded		platform: Lib/webbrowser.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/webbrowser.py	76	96	open	open(url, new=0, autoraise=True)	modelled	bytecode-wp-w17ax-Lib-webbrowser-py-open	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/webbrowser.py	99	104	open_new	open_new(url)	modelled	bytecode-wp-w14e-Lib-webbrowser-py-open-new	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/webbrowser.py	107	112	open_new_tab	open_new_tab(url)	modelled	bytecode-wp-w14e-Lib-webbrowser-py-open-new-tab	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -13,16 +13,16 @@ Lib/webbrowser.py	168	171	BaseBrowser._check_url	_check_url(url)	modelled	byteco
 Lib/webbrowser.py	178	186	GenericBrowser.__init__	__init__(self, name)	modelled	bytecode-wp-w17ax-Lib-webbrowser-py-GenericBrowser---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/webbrowser.py	188	200	GenericBrowser.open	open(self, url, new=0, autoraise=True)	modelled	bytecode-wp-w14e-Lib-webbrowser-py-GenericBrowser-open	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/webbrowser.py	207	220	BackgroundBrowser.open	open(self, url, new=0, autoraise=True)	modelled	bytecode-wp-w14e-Lib-webbrowser-py-BackgroundBrowser-open	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/webbrowser.py	240	274	UnixBrowser._invoke	_invoke(self, args, remote, autoraise, url=None)	todo		
+Lib/webbrowser.py	240	274	UnixBrowser._invoke	_invoke(self, args, remote, autoraise, url=None)	excluded		platform: Lib/webbrowser.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/webbrowser.py	276	302	UnixBrowser.open	open(self, url, new=0, autoraise=True)	modelled	bytecode-wp-w14e-Lib-webbrowser-py-UnixBrowser-open	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/webbrowser.py	369	413	Konqueror.open	open(self, url, new=0, autoraise=True)	modelled	bytecode-wp-w14e-Lib-webbrowser-py-Konqueror-open	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/webbrowser.py	433	488	register_X_browsers	register_X_browsers()	todo		
-Lib/webbrowser.py	491	595	register_standard_browsers	register_standard_browsers()	todo		changed-in-3.15:
-Lib/webbrowser.py	606	616	WindowsDefault.open	open(self, url, new=0, autoraise=True)	todo		
-Lib/webbrowser.py	623	646	_macos_default_browser_bundle_id	_macos_default_browser_bundle_id()	todo		changed-in-3.15: new function
-Lib/webbrowser.py	674	691	MacOS.open	open(self, url, new=0, autoraise=True)	todo		changed-in-3.15: new function
-Lib/webbrowser.py	694	697	MacOSXOSAScript.__init__	__init__(self, name='default')	todo		changed-in-3.15:
-Lib/webbrowser.py	699	744	MacOSXOSAScript.open	open(self, url, new=0, autoraise=True)	todo		
-Lib/webbrowser.py	756	809	IOSBrowser.open	open(self, url, new=0, autoraise=True)	todo		
+Lib/webbrowser.py	433	488	register_X_browsers	register_X_browsers()	excluded		platform: Lib/webbrowser.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/webbrowser.py	491	595	register_standard_browsers	register_standard_browsers()	excluded		platform: Lib/webbrowser.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/webbrowser.py	606	616	WindowsDefault.open	open(self, url, new=0, autoraise=True)	excluded		platform: Lib/webbrowser.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/webbrowser.py	623	646	_macos_default_browser_bundle_id	_macos_default_browser_bundle_id()	excluded		platform: Lib/webbrowser.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/webbrowser.py	674	691	MacOS.open	open(self, url, new=0, autoraise=True)	excluded		platform: Lib/webbrowser.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/webbrowser.py	694	697	MacOSXOSAScript.__init__	__init__(self, name='default')	excluded		platform: Lib/webbrowser.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/webbrowser.py	699	744	MacOSXOSAScript.open	open(self, url, new=0, autoraise=True)	excluded		platform: Lib/webbrowser.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/webbrowser.py	756	809	IOSBrowser.open	open(self, url, new=0, autoraise=True)	excluded		platform: Lib/webbrowser.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/webbrowser.py	812	829	parse_args	parse_args(arg_list: list[str] | None)	modelled	bytecode-wp-w14e-Lib-webbrowser-py-parse-args	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/webbrowser.py	832	837	main	main(arg_list: list[str] | None=None)	modelled	bytecode-wp-w14f-Lib-webbrowser-py-main	candidates:calstat-calendar-main-checks,calstat-calendar-main-month-output; bytecode-wp (CPython 3.15.2, E37 external spec)

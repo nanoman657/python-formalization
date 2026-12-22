@@ -22,7 +22,7 @@ Lib/multiprocessing/connection.py	219	230	_ConnectionBase.recv_bytes	recv_bytes(
 Lib/multiprocessing/connection.py	232	255	_ConnectionBase.recv_bytes_into	recv_bytes_into(self, buf, offset=0)	modelled	bytecode-wp-w11m-Lib-multiprocessing-connection-py--ConnectionBase-recv-bytes-into	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	257	262	_ConnectionBase.recv	recv(self)	modelled	bytecode-wp-w18i-Lib-multiprocessing-connection-py--ConnectionBase-recv	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	264	268	_ConnectionBase.poll	poll(self, timeout=0.0)	modelled	bytecode-wp-w11m-Lib-multiprocessing-connection-py--ConnectionBase-poll	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/connection.py	270	271	_ConnectionBase.__enter__	__enter__(self)	todo		
+Lib/multiprocessing/connection.py	270	271	_ConnectionBase.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/connection.py:270-271.
 Lib/multiprocessing/connection.py	273	274	_ConnectionBase.__exit__	__exit__(self, exc_type, exc_value, exc_tb)	modelled	bytecode-wp-w18i-Lib-multiprocessing-connection-py--ConnectionBase---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	288	293	PipeConnection._close	_close(self, _CloseHandle=_winapi.CloseHandle)	todo		
 Lib/multiprocessing/connection.py	295	319	PipeConnection._send_bytes	_send_bytes(self, buf)	todo		
@@ -41,7 +41,7 @@ Lib/multiprocessing/connection.py	505	518	Listener.accept	accept(self)	modelled	
 Lib/multiprocessing/connection.py	520	527	Listener.close	close(self)	modelled	bytecode-wp-w11m-Lib-multiprocessing-connection-py-Listener-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	530	531	Listener.address	address(self)	todo		
 Lib/multiprocessing/connection.py	534	535	Listener.last_accepted	last_accepted(self)	todo		
-Lib/multiprocessing/connection.py	537	538	Listener.__enter__	__enter__(self)	todo		
+Lib/multiprocessing/connection.py	537	538	Listener.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/connection.py:537-538.
 Lib/multiprocessing/connection.py	540	541	Listener.__exit__	__exit__(self, exc_type, exc_value, exc_tb)	modelled	bytecode-wp-w18i-Lib-multiprocessing-connection-py-Listener---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	544	562	Client	Client(address, family=None, authkey=None)	modelled	bytecode-wp-w11m-Lib-multiprocessing-connection-py-Client	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	567	582	Pipe	Pipe(duplex=True)	modelled	bytecode-wp-w17ad-Lib-multiprocessing-connection-py-Pipe	bytecode-wp (CPython 3.15.2, E37 external spec)

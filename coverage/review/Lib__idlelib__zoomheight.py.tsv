@@ -1,0 +1,7 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/idlelib/zoomheight.py	17	ZoomHeight.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/zoomheight.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/zoomheight.py	21	ZoomHeight.zoom_height_event	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/zoomheight.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/zoomheight.py	33	ZoomHeight.zoom_height	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16d-Lib-idlelib-zoomheight-py-ZoomHeight-zoom-height in Wave16d) for Lib/idlelib/zoomheight.py:ZoomHeight.zoom_height with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/zoomheight.py	60	ZoomHeight.get_max_height_and_y_coord	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/zoomheight.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/zoomheight.py	110	get_window_geometry	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16d-Lib-idlelib-zoomheight-py-get-window-geometry in Wave16d) for Lib/idlelib/zoomheight.py:get_window_geometry with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/zoomheight.py	116	set_window_geometry	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16d-Lib-idlelib-zoomheight-py-set-window-geometry in Wave16d) for Lib/idlelib/zoomheight.py:set_window_geometry with E37-filtered non-hollow spec and 0-axiom Lean proof.

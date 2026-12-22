@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/_py_abc.py	54	ABCMeta.register	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17m-Lib--py-abc-py-ABCMeta-register in Wave17m) for Lib/_py_abc.py:ABCMeta.register with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_py_abc.py	72	ABCMeta._dump_registry	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17m-Lib--py-abc-py-ABCMeta--dump-registry in Wave17m) for Lib/_py_abc.py:ABCMeta._dump_registry with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_py_abc.py	113	ABCMeta.__subclasscheck__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17m-Lib--py-abc-py-ABCMeta---subclasscheck-- in Wave17m) for Lib/_py_abc.py:ABCMeta.__subclasscheck__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -59,7 +59,7 @@ Lib/xml/etree/ElementTree.py	1030	1044	_escape_cdata	_escape_cdata(text)	todo
 Lib/xml/etree/ElementTree.py	1046	1072	_escape_attrib	_escape_attrib(text)	todo		
 Lib/xml/etree/ElementTree.py	1074	1085	_escape_attrib_html	_escape_attrib_html(text)	todo		
 Lib/xml/etree/ElementTree.py	1089	1111	tostring	tostring(element, encoding=None, method=None, *, xml_declaration=None, default_namespace=None, short_empty_elements=True)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-tostring	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/etree/ElementTree.py	1115	1116	_ListDataStream.__init__	__init__(self, lst)	todo		
+Lib/xml/etree/ElementTree.py	1115	1116	_ListDataStream.__init__	__init__(self, lst)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/etree/ElementTree.py:1115-1116.
 Lib/xml/etree/ElementTree.py	1118	1119	_ListDataStream.writable	writable(self)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py--ListDataStream-writable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	1121	1122	_ListDataStream.seekable	seekable(self)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py--ListDataStream-seekable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	1124	1125	_ListDataStream.write	write(self, b)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none

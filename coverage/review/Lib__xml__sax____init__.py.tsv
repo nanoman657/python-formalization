@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/xml/sax/__init__.py	29	parse	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18z-Lib-xml-sax---init---py-parse in Wave18z) for Lib/xml/sax/__init__.py:parse with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/xml/sax/__init__.py	75	make_parser	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17ba-Lib-xml-sax---init---py-make-parser in Wave17ba) for Lib/xml/sax/__init__.py:make_parser with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/xml/sax/__init__.py	101	_create_parser	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17ba-Lib-xml-sax---init---py--create-parser in Wave17ba) for Lib/xml/sax/__init__.py:_create_parser with E37-filtered non-hollow spec and 0-axiom Lean proof.

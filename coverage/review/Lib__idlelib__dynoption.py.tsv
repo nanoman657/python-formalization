@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/idlelib/dynoption.py	12	DynOptionMenu.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/dynoption.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/dynoption.py	19	DynOptionMenu.SetMenu	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bf-Lib-idlelib-dynoption-py-DynOptionMenu-SetMenu in Wave17bf) for Lib/idlelib/dynoption.py:DynOptionMenu.SetMenu with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/dynoption.py	33	_dyn_option_menu	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/dynoption.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

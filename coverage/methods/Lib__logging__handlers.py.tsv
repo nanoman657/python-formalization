@@ -34,12 +34,12 @@ Lib/logging/handlers.py	977	986	SysLogHandler.close	close(self)	modelled	bytecod
 Lib/logging/handlers.py	988	996	SysLogHandler.mapPriority	mapPriority(self, levelName)	modelled	bytecode-wp-w9b-Lib-logging-handlers-py-SysLogHandler-mapPriority	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	1001	1039	SysLogHandler.emit	emit(self, record)	todo		
 Lib/logging/handlers.py	1045	1079	SMTPHandler.__init__	__init__(self, mailhost, fromaddr, toaddrs, subject, credentials=None, secure=None, timeout=5.0)	modelled	bytecode-wp-w17l-Lib-logging-handlers-py-SMTPHandler---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/handlers.py	1081	1088	SMTPHandler.getSubject	getSubject(self, record)	todo		
+Lib/logging/handlers.py	1081	1088	SMTPHandler.getSubject	getSubject(self, record)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/handlers.py:1081-1088.
 Lib/logging/handlers.py	1090	1135	SMTPHandler.emit	emit(self, record)	todo		
 Lib/logging/handlers.py	1147	1177	NTEventLogHandler.__init__	__init__(self, appname, dllname=None, logtype='Application')	todo		changed-in-3.15:
 Lib/logging/handlers.py	1180	1188	NTEventLogHandler._add_source_to_registry	_add_source_to_registry(appname, dllname, logtype)	todo		changed-in-3.15: new function
-Lib/logging/handlers.py	1190	1198	NTEventLogHandler.getMessageID	getMessageID(self, record)	todo		
-Lib/logging/handlers.py	1200	1207	NTEventLogHandler.getEventCategory	getEventCategory(self, record)	todo		
+Lib/logging/handlers.py	1190	1198	NTEventLogHandler.getMessageID	getMessageID(self, record)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/handlers.py:1190-1198.
+Lib/logging/handlers.py	1200	1207	NTEventLogHandler.getEventCategory	getEventCategory(self, record)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/handlers.py:1200-1207.
 Lib/logging/handlers.py	1209	1220	NTEventLogHandler.getEventType	getEventType(self, record)	todo		
 Lib/logging/handlers.py	1222	1242	NTEventLogHandler.emit	emit(self, record)	todo		changed-in-3.15:
 Lib/logging/handlers.py	1244	1255	NTEventLogHandler.close	close(self)	todo		
@@ -66,7 +66,7 @@ Lib/logging/handlers.py	1561	1566	QueueListener.__enter__	__enter__(self)	todo
 Lib/logging/handlers.py	1568	1572	QueueListener.__exit__	__exit__(self, *args)	todo		
 Lib/logging/handlers.py	1574	1581	QueueListener.dequeue	dequeue(self, block)	todo		
 Lib/logging/handlers.py	1583	1595	QueueListener.start	start(self)	modelled	bytecode-wp-w17l-Lib-logging-handlers-py-QueueListener-start	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/handlers.py	1597	1605	QueueListener.prepare	prepare(self, record)	todo		
+Lib/logging/handlers.py	1597	1605	QueueListener.prepare	prepare(self, record)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/handlers.py:1597-1605.
 Lib/logging/handlers.py	1607	1621	QueueListener.handle	handle(self, record)	modelled	bytecode-wp-w17l-Lib-logging-handlers-py-QueueListener-handle	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	1623	1644	QueueListener._monitor	_monitor(self)	todo		
 Lib/logging/handlers.py	1646	1654	QueueListener.enqueue_sentinel	enqueue_sentinel(self)	todo		

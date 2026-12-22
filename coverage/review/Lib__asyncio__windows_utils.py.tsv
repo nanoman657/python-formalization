@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/asyncio/windows_utils.py	32	pipe	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/asyncio/windows_utils.py	93	PipeHandle.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/asyncio/windows_utils.py	96	PipeHandle.__repr__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/asyncio/windows_utils.py	104	PipeHandle.handle	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/asyncio/windows_utils.py	107	PipeHandle.fileno	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/asyncio/windows_utils.py	112	PipeHandle.close	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/asyncio/windows_utils.py	118	PipeHandle.__del__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/asyncio/windows_utils.py	123	PipeHandle.__enter__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/asyncio/windows_utils.py	126	PipeHandle.__exit__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/asyncio/windows_utils.py	138	Popen.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only

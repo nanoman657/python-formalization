@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/email/base64mime.py	49	header_length	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w5b-Lib-email-base64mime-py-header-length in Wave5b) for Lib/email/base64mime.py:header_length with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/base64mime.py	59	header_encode	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w5b-Lib-email-base64mime-py-header-encode in Wave5b) for Lib/email/base64mime.py:header_encode with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/base64mime.py	73	body_encode	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17d-Lib-email-base64mime-py-body-encode in Wave17d) for Lib/email/base64mime.py:body_encode with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/base64mime.py	97	decode	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w5b-Lib-email-base64mime-py-decode in Wave5b) for Lib/email/base64mime.py:decode with E37-filtered non-hollow spec and 0-axiom Lean proof.

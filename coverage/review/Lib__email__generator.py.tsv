@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/email/generator.py	38	Generator.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17d-Lib-email-generator-py-Generator---init-- in Wave17d) for Lib/email/generator.py:Generator.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/generator.py	147	Generator._encode	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/email/generator.py:147-149.
+Lib/email/generator.py	420	BytesGenerator.write	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w5b-Lib-email-generator-py-BytesGenerator-write in Wave5b) for Lib/email/generator.py:BytesGenerator.write with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/generator.py	474	DecodedGenerator.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17d-Lib-email-generator-py-DecodedGenerator---init-- in Wave17d) for Lib/email/generator.py:DecodedGenerator.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

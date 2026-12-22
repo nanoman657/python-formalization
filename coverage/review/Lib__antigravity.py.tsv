@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/antigravity.py	7	geohash	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/antigravity.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

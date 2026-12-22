@@ -20,8 +20,8 @@ Lib/asyncio/sslproto.py	202	204	_SSLProtocolTransport.get_read_buffer_size	get_r
 Lib/asyncio/sslproto.py	207	209	_SSLProtocolTransport._protocol_paused	_protocol_paused(self)	todo		
 Lib/asyncio/sslproto.py	211	222	_SSLProtocolTransport.write	write(self, data)	modelled	bytecode-wp-w17q-Lib-asyncio-sslproto-py--SSLProtocolTransport-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	224	230	_SSLProtocolTransport.writelines	writelines(self, list_of_data)	modelled	bytecode-wp-w18b-Lib-asyncio-sslproto-py--SSLProtocolTransport-writelines	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/sslproto.py	232	237	_SSLProtocolTransport.write_eof	write_eof(self)	todo		
-Lib/asyncio/sslproto.py	239	241	_SSLProtocolTransport.can_write_eof	can_write_eof(self)	todo		
+Lib/asyncio/sslproto.py	232	237	_SSLProtocolTransport.write_eof	write_eof(self)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/sslproto.py:232-237 (docstring/pass/.../raise NotImplementedError only).
+Lib/asyncio/sslproto.py	239	241	_SSLProtocolTransport.can_write_eof	can_write_eof(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/asyncio/sslproto.py:239-241.
 Lib/asyncio/sslproto.py	243	250	_SSLProtocolTransport.abort	abort(self)	modelled	bytecode-wp-w18b-Lib-asyncio-sslproto-py--SSLProtocolTransport-abort	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	252	255	_SSLProtocolTransport._force_close	_force_close(self, exc)	modelled	bytecode-wp-w17r-Lib-asyncio-sslproto-py--SSLProtocolTransport--force-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	257	260	_SSLProtocolTransport._test__append_write_backlog	_test__append_write_backlog(self, data)	todo		

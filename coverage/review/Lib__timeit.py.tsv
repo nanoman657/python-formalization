@@ -1,0 +1,7 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/timeit.py	50	reindent	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w13k-Lib-timeit-py-reindent in Wave13k) for Lib/timeit.py:reindent with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/timeit.py	141	Timer.timeit	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w13k-Lib-timeit-py-Timer-timeit in Wave13k) for Lib/timeit.py:Timer.timeit with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/timeit.py	161	Timer.repeat	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18s-Lib-timeit-py-Timer-repeat in Wave18s) for Lib/timeit.py:Timer.repeat with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/timeit.py	187	Timer.autorange	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17ar-Lib-timeit-py-Timer-autorange in Wave17ar) for Lib/timeit.py:Timer.autorange with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/timeit.py	210	timeit	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w13k-Lib-timeit-py-timeit in Wave13k) for Lib/timeit.py:timeit with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/timeit.py	216	repeat	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w13k-Lib-timeit-py-repeat in Wave13k) for Lib/timeit.py:repeat with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -15,7 +15,7 @@ Lib/multiprocessing/reduction.py	181	184	send_handle	send_handle(conn, handle, d
 Lib/multiprocessing/reduction.py	186	189	recv_handle	recv_handle(conn)	modelled	bytecode-wp-w12b-Lib-multiprocessing-reduction-py-recv-handle	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/reduction.py	191	200	DupFd	DupFd(fd)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-reduction-py-DupFd	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/reduction.py	206	210	_reduce_method	_reduce_method(m)	modelled	bytecode-wp-w12b-Lib-multiprocessing-reduction-py--reduce-method	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/reduction.py	212	213	_C.f	f(self)	todo		
+Lib/multiprocessing/reduction.py	212	213	_C.f	f(self)	excluded		no-behaviour: AST-verified stub in Lib/multiprocessing/reduction.py:212-213 (docstring/pass/.../raise NotImplementedError only).
 Lib/multiprocessing/reduction.py	217	218	_reduce_method_descriptor	_reduce_method_descriptor(m)	todo		
 Lib/multiprocessing/reduction.py	223	224	_reduce_partial	_reduce_partial(p)	todo		
 Lib/multiprocessing/reduction.py	225	226	_rebuild_partial	_rebuild_partial(func, args, keywords)	todo		

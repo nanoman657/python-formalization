@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/encodings/latin_1.py	21	IncrementalEncoder.encode	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10m-Lib-encodings-latin-1-py-IncrementalEncoder-encode in Wave10m) for Lib/encodings/latin_1.py:IncrementalEncoder.encode with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/encodings/latin_1.py	25	IncrementalDecoder.decode	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10m-Lib-encodings-latin-1-py-IncrementalDecoder-decode in Wave10m) for Lib/encodings/latin_1.py:IncrementalDecoder.decode with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/encodings/latin_1.py	41	getregentry	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17x-Lib-encodings-latin-1-py-getregentry in Wave17x) for Lib/encodings/latin_1.py:getregentry with E37-filtered non-hollow spec and 0-axiom Lean proof.

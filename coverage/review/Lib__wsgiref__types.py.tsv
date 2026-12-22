@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/wsgiref/types.py	21	StartResponse.__call__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/wsgiref/types.py:21-27 (docstring/pass/.../raise NotImplementedError only).
+Lib/wsgiref/types.py	35	InputStream.read	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/wsgiref/types.py:35-35 (docstring/pass/.../raise NotImplementedError only).
+Lib/wsgiref/types.py	36	InputStream.readline	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/wsgiref/types.py:36-36 (docstring/pass/.../raise NotImplementedError only).
+Lib/wsgiref/types.py	37	InputStream.readlines	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/wsgiref/types.py:37-37 (docstring/pass/.../raise NotImplementedError only).
+Lib/wsgiref/types.py	38	InputStream.__iter__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/wsgiref/types.py:38-38 (docstring/pass/.../raise NotImplementedError only).
+Lib/wsgiref/types.py	42	ErrorStream.flush	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/wsgiref/types.py:42-42 (docstring/pass/.../raise NotImplementedError only).
+Lib/wsgiref/types.py	43	ErrorStream.write	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/wsgiref/types.py:43-43 (docstring/pass/.../raise NotImplementedError only).
+Lib/wsgiref/types.py	44	ErrorStream.writelines	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/wsgiref/types.py:44-44 (docstring/pass/.../raise NotImplementedError only).
+Lib/wsgiref/types.py	47	_Readable.read	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/wsgiref/types.py:47-47 (docstring/pass/.../raise NotImplementedError only).
+Lib/wsgiref/types.py	52	FileWrapper.__call__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/wsgiref/types.py:52-54 (docstring/pass/.../raise NotImplementedError only).

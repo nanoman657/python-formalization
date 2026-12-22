@@ -1,0 +1,14 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/bz2.py	37	BZ2File.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17h-Lib-bz2-py-BZ2File---init-- in Wave17h) for Lib/bz2.py:BZ2File.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/bz2.py	97	BZ2File.close	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8b-Lib-bz2-py-BZ2File-close in Wave8b) for Lib/bz2.py:BZ2File.close with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/bz2.py	121	BZ2File.closed	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8b-Lib-bz2-py-BZ2File-closed in Wave8b) for Lib/bz2.py:BZ2File.closed with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/bz2.py	131	BZ2File.mode	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8b-Lib-bz2-py-BZ2File-mode in Wave8b) for Lib/bz2.py:BZ2File.mode with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/bz2.py	143	BZ2File.readable	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8b-Lib-bz2-py-BZ2File-readable in Wave8b) for Lib/bz2.py:BZ2File.readable with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/bz2.py	148	BZ2File.writable	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8b-Lib-bz2-py-BZ2File-writable in Wave8b) for Lib/bz2.py:BZ2File.writable with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/bz2.py	165	BZ2File.read	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8b-Lib-bz2-py-BZ2File-read in Wave8b) for Lib/bz2.py:BZ2File.read with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/bz2.py	174	BZ2File.read1	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8b-Lib-bz2-py-BZ2File-read1 in Wave8b) for Lib/bz2.py:BZ2File.read1 with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/bz2.py	194	BZ2File.readline	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17h-Lib-bz2-py-BZ2File-readline in Wave17h) for Lib/bz2.py:BZ2File.readline with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/bz2.py	208	BZ2File.readlines	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17h-Lib-bz2-py-BZ2File-readlines in Wave17h) for Lib/bz2.py:BZ2File.readlines with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/bz2.py	222	BZ2File.write	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17h-Lib-bz2-py-BZ2File-write in Wave17h) for Lib/bz2.py:BZ2File.write with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/bz2.py	271	BZ2File.tell	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8b-Lib-bz2-py-BZ2File-tell in Wave8b) for Lib/bz2.py:BZ2File.tell with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/bz2.py	321	compress	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8b-Lib-bz2-py-compress in Wave8b) for Lib/bz2.py:compress with E37-filtered non-hollow spec and 0-axiom Lean proof.

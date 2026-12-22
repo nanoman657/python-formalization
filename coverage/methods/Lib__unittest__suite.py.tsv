@@ -20,12 +20,12 @@ Lib/unittest/suite.py	238	241	TestSuite._createClassOrModuleLevelException	_crea
 Lib/unittest/suite.py	243	253	TestSuite._addClassOrModuleLevelException	_addClassOrModuleLevelException(self, result, exc, errorName, info=None)	modelled	bytecode-wp-w17av-Lib-unittest-suite-py-TestSuite--addClassOrModuleLevelException	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/suite.py	255	295	TestSuite._handleModuleTearDown	_handleModuleTearDown(self, result)	modelled	bytecode-wp-w17av-Lib-unittest-suite-py-TestSuite--handleModuleTearDown	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/suite.py	297	337	TestSuite._tearDownPreviousClass	_tearDownPreviousClass(self, test, result)	modelled	bytecode-wp-w14c-Lib-unittest-suite-py-TestSuite--tearDownPreviousClass	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/suite.py	352	353	_ErrorHolder.__init__	__init__(self, description)	todo		
+Lib/unittest/suite.py	352	353	_ErrorHolder.__init__	__init__(self, description)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/unittest/suite.py:352-353.
 Lib/unittest/suite.py	355	356	_ErrorHolder.id	id(self)	excluded		trivial: returns self.description (:356), one field with no branch.
-Lib/unittest/suite.py	358	359	_ErrorHolder.shortDescription	shortDescription(self)	todo		
+Lib/unittest/suite.py	358	359	_ErrorHolder.shortDescription	shortDescription(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/unittest/suite.py:358-359.
 Lib/unittest/suite.py	361	362	_ErrorHolder.__repr__	__repr__(self)	modelled	bytecode-wp-w14c-Lib-unittest-suite-py--ErrorHolder---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/suite.py	364	365	_ErrorHolder.__str__	__str__(self)	todo		
-Lib/unittest/suite.py	367	370	_ErrorHolder.run	run(self, result)	todo		
+Lib/unittest/suite.py	367	370	_ErrorHolder.run	run(self, result)	excluded		no-behaviour: AST-verified stub in Lib/unittest/suite.py:367-370 (docstring/pass/.../raise NotImplementedError only).
 Lib/unittest/suite.py	372	373	_ErrorHolder.__call__	__call__(self, result)	todo		
 Lib/unittest/suite.py	375	376	_ErrorHolder.countTestCases	countTestCases(self)	modelled	bytecode-wp-w14c-Lib-unittest-suite-py--ErrorHolder-countTestCases	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/suite.py	378	384	_isnotsuite	_isnotsuite(test)	modelled	bytecode-wp-w17av-Lib-unittest-suite-py--isnotsuite	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/encodings/utf_32_le.py	10	decode	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10o-Lib-encodings-utf-32-le-py-decode in Wave10o) for Lib/encodings/utf_32_le.py:decode with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/encodings/utf_32_le.py	14	IncrementalEncoder.encode	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10o-Lib-encodings-utf-32-le-py-IncrementalEncoder-encode in Wave10o) for Lib/encodings/utf_32_le.py:IncrementalEncoder.encode with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/encodings/utf_32_le.py	28	getregentry	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17x-Lib-encodings-utf-32-le-py-getregentry in Wave17x) for Lib/encodings/utf_32_le.py:getregentry with E37-filtered non-hollow spec and 0-axiom Lean proof.

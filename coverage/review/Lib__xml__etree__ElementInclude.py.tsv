@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/xml/etree/ElementInclude.py	87	default_loader	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w14l-Lib-xml-etree-ElementInclude-py-default-loader in Wave14l) for Lib/xml/etree/ElementInclude.py:default_loader with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/xml/etree/ElementInclude.py	117	include	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17ba-Lib-xml-etree-ElementInclude-py-include in Wave17ba) for Lib/xml/etree/ElementInclude.py:include with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/xml/etree/ElementInclude.py	132	_include	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w14l-Lib-xml-etree-ElementInclude-py--include in Wave14l) for Lib/xml/etree/ElementInclude.py:_include with E37-filtered non-hollow spec and 0-axiom Lean proof.

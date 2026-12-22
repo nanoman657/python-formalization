@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/importlib/metadata/_functools.py	110	noop	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/importlib/metadata/_functools.py:110-115 (docstring/pass/.../raise NotImplementedError only).

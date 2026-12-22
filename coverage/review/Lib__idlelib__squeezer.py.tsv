@@ -1,0 +1,12 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/idlelib/squeezer.py	28	count_lines_with_wrapping	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16b-Lib-idlelib-squeezer-py-count-lines-with-wrapping in Wave16b) for Lib/idlelib/squeezer.py:count_lines_with_wrapping with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/squeezer.py	95	ExpandingButton.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/squeezer.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/squeezer.py	127	ExpandingButton.set_is_dangerous	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/squeezer.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/squeezer.py	138	ExpandingButton.expand	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/squeezer.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/squeezer.py	169	ExpandingButton.copy	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/squeezer.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/squeezer.py	177	ExpandingButton.view	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16b-Lib-idlelib-squeezer-py-ExpandingButton-view in Wave16b) for Lib/idlelib/squeezer.py:ExpandingButton.view with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/squeezer.py	191	ExpandingButton.context_menu_event	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/squeezer.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/squeezer.py	207	Squeezer.reload	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16b-Lib-idlelib-squeezer-py-Squeezer-reload in Wave16b) for Lib/idlelib/squeezer.py:Squeezer.reload with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/squeezer.py	214	Squeezer.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/squeezer.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/squeezer.py	277	Squeezer.count_lines	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/squeezer.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/squeezer.py	290	Squeezer.squeeze_current_text	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bi-Lib-idlelib-squeezer-py-Squeezer-squeeze-current-text in Wave17bi) for Lib/idlelib/squeezer.py:Squeezer.squeeze_current_text with E37-filtered non-hollow spec and 0-axiom Lean proof.

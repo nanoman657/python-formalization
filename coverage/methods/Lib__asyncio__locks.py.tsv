@@ -31,7 +31,7 @@ Lib/asyncio/locks.py	462	465	BoundedSemaphore.release	release(self)	modelled	asy
 Lib/asyncio/locks.py	485	494	Barrier.__init__	__init__(self, parties)	modelled	bytecode-wp-w10a-Lib-asyncio-locks-py-Barrier---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/locks.py	496	501	Barrier.__repr__	__repr__(self)	todo		
 Lib/asyncio/locks.py	503	506	Barrier.__aenter__	__aenter__(self)	todo		
-Lib/asyncio/locks.py	508	509	Barrier.__aexit__	__aexit__(self, *args)	todo		
+Lib/asyncio/locks.py	508	509	Barrier.__aexit__	__aexit__(self, *args)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/locks.py:508-509 (docstring/pass/.../raise NotImplementedError only).
 Lib/asyncio/locks.py	511	532	Barrier.wait	wait(self)	todo		
 Lib/asyncio/locks.py	534	548	Barrier._block	_block(self)	todo		
 Lib/asyncio/locks.py	550	556	Barrier._release	_release(self)	todo		

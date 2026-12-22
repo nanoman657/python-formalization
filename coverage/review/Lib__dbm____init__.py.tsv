@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/dbm/__init__.py	98	whichdb	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10j-Lib-dbm---init---py-whichdb in Wave10j) for Lib/dbm/__init__.py:whichdb with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/_pyrepl/pager.py	13	14	Pager.__call__	__call__(self, text: str, title: str='')	todo		
+Lib/_pyrepl/pager.py	13	14	Pager.__call__	__call__(self, text: str, title: str='')	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/pager.py:13-14 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/pager.py	17	53	get_pager	get_pager()	modelled	bytecode-wp-w17bc-Lib--pyrepl-pager-py-get-pager	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/pager.py	56	59	escape_stdout	escape_stdout(text: str)	modelled	bytecode-wp-w15b-Lib--pyrepl-pager-py-escape-stdout	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/pager.py	62	63	escape_less	escape_less(s: str)	modelled	bytecode-wp-w15b-Lib--pyrepl-pager-py-escape-less	bytecode-wp (CPython 3.15.2, E37 external spec)

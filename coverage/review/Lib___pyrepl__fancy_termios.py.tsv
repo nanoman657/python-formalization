@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/_pyrepl/fancy_termios.py	32	TermState.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bc-Lib--pyrepl-fancy-termios-py-TermState---init-- in Wave17bc) for Lib/_pyrepl/fancy_termios.py:TermState.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_pyrepl/fancy_termios.py	69	Term.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15a-Lib--pyrepl-fancy-termios-py-Term---init-- in Wave15a) for Lib/_pyrepl/fancy_termios.py:Term.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

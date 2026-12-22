@@ -20,7 +20,7 @@ Lib/getpass.py	345	357	_PasswordLineEditor.handle_erase_word	handle_erase_word(s
 Lib/getpass.py	359	362	_PasswordLineEditor.handle_literal_next	handle_literal_next(self)	modelled	bytecode-wp-w11b-Lib-getpass-py--PasswordLineEditor-handle-literal-next	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/getpass.py	364	367	_PasswordLineEditor.handle_eof	handle_eof(self)	modelled	bytecode-wp-w11b-Lib-getpass-py--PasswordLineEditor-handle-eof	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/getpass.py	369	371	_PasswordLineEditor.handle_interrupt	handle_interrupt(self)	modelled	bytecode-wp-w11b-Lib-getpass-py--PasswordLineEditor-handle-interrupt	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/getpass.py	373	374	_PasswordLineEditor.handle_nop	handle_nop(self)	todo		changed-in-3.15: new function
+Lib/getpass.py	373	374	_PasswordLineEditor.handle_nop	handle_nop(self)	excluded		no-behaviour: AST-verified stub in Lib/getpass.py:373-374 (docstring/pass/.../raise NotImplementedError only).
 Lib/getpass.py	376	382	_PasswordLineEditor.handle	handle(self, char)	modelled	bytecode-wp-w11b-Lib-getpass-py--PasswordLineEditor-handle	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/getpass.py	384	409	_PasswordLineEditor.readline	readline(self, input)	modelled	bytecode-wp-w11b-Lib-getpass-py--PasswordLineEditor-readline	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/getpass.py	412	433	getuser	getuser()	modelled	bytecode-wp-w17z-Lib-getpass-py-getuser	bytecode-wp (CPython 3.15.2, E37 external spec)

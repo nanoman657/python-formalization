@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/tkinter/scrolledtext.py	21	ScrolledText.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/scrolledtext.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/scrolledtext.py	41	ScrolledText.__str__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/scrolledtext.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/scrolledtext.py	45	example	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/scrolledtext.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

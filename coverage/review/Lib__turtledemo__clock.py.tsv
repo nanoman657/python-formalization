@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/turtledemo/clock.py	12	jump	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16y-Lib-turtledemo-clock-py-jump in Wave16y) for Lib/turtledemo/clock.py:jump with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/clock.py	19	hand	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bn-Lib-turtledemo-clock-py-hand in Wave17bn) for Lib/turtledemo/clock.py:hand with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/clock.py	30	make_hand_shape	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bn-Lib-turtledemo-clock-py-make-hand-shape in Wave17bn) for Lib/turtledemo/clock.py:make_hand_shape with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/clock.py	39	clockface	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bn-Lib-turtledemo-clock-py-clockface in Wave17bn) for Lib/turtledemo/clock.py:clockface with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/clock.py	52	display_date_time	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bn-Lib-turtledemo-clock-py-display-date-time in Wave17bn) for Lib/turtledemo/clock.py:display_date_time with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/clock.py	64	setup	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/clock.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/clock.py	91	wochentag	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/clock.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/clock.py	96	datum	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/clock.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/clock.py	104	tick	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16y-Lib-turtledemo-clock-py-tick in Wave16y) for Lib/turtledemo/clock.py:tick with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/clock.py	121	main	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/clock.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

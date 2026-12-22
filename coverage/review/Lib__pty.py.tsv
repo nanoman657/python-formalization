@@ -1,0 +1,7 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/pty.py	26	openpty	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/pty.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/pty.py	48	_open_terminal	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17am-Lib-pty-py--open-terminal in Wave17am) for Lib/pty.py:_open_terminal with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/pty.py	61	fork	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17am-Lib-pty-py-fork in Wave17am) for Lib/pty.py:fork with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/pty.py	89	_read	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w13a-Lib-pty-py--read in Wave13a) for Lib/pty.py:_read with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/pty.py	93	_copy	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17am-Lib-pty-py--copy in Wave17am) for Lib/pty.py:_copy with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/pty.py	158	spawn	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w13a-Lib-pty-py-spawn in Wave13a) for Lib/pty.py:spawn with E37-filtered non-hollow spec and 0-axiom Lean proof.

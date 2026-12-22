@@ -17,9 +17,9 @@ Lib/ast.py	436	515	compare	compare(a, b, /, *, compare_attributes=False)	todo
 Lib/ast.py	538	542	NodeVisitor.visit	visit(self, node)	modelled	bytecode-wp-w7c-Lib-ast-py-NodeVisitor-visit	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ast.py	544	552	NodeVisitor.generic_visit	generic_visit(self, node)	modelled	bytecode-wp-w17f-Lib-ast-py-NodeVisitor-generic-visit	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ast.py	591	611	NodeTransformer.generic_visit	generic_visit(self, node)	todo		
-Lib/ast.py	618	619	Index.__new__	__new__(cls, value, **kwargs)	todo		
+Lib/ast.py	618	619	Index.__new__	__new__(cls, value, **kwargs)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/ast.py:618-619.
 Lib/ast.py	623	624	ExtSlice.__new__	__new__(cls, dims=(), **kwargs)	todo		
 Lib/ast.py	631	633	_dims_getter	_dims_getter(self)	excluded		trivial: returns self.elts (:633), one field with no branch.
-Lib/ast.py	635	636	_dims_setter	_dims_setter(self, value)	todo		
+Lib/ast.py	635	636	_dims_setter	_dims_setter(self, value)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/ast.py:635-636.
 Lib/ast.py	653	660	unparse	unparse(ast_obj)	modelled	pygrammar-unparse-roundtrip	
 Lib/ast.py	663	715	main	main(args=None)	modelled	bytecode-wp-w7c-Lib-ast-py-main	bytecode-wp (CPython 3.15.2, E37 external spec)

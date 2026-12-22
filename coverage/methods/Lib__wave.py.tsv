@@ -10,7 +10,7 @@ Lib/wave.py	201	225	_Chunk.skip	skip(self)	modelled	bytecode-wp-w14e-Lib-wave-py
 Lib/wave.py	263	292	Wave_read.initfp	initfp(self, file)	modelled	bytecode-wp-w17aw-Lib-wave-py-Wave-read-initfp	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wave.py	294	305	Wave_read.__init__	__init__(self, f)	modelled	bytecode-wp-w17aw-Lib-wave-py-Wave-read---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wave.py	307	308	Wave_read.__del__	__del__(self)	modelled	bytecode-wp-w18v-Lib-wave-py-Wave-read---del--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/wave.py	310	311	Wave_read.__enter__	__enter__(self)	todo		
+Lib/wave.py	310	311	Wave_read.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/wave.py:310-311.
 Lib/wave.py	313	314	Wave_read.__exit__	__exit__(self, *args)	modelled	bytecode-wp-w18w-Lib-wave-py-Wave-read---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wave.py	319	320	Wave_read.getfp	getfp(self)	excluded		trivial: returns self._file (:320), one field with no branch.
 Lib/wave.py	322	324	Wave_read.rewind	rewind(self)	modelled	bytecode-wp-w17ax-Lib-wave-py-Wave-read-rewind	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -20,7 +20,7 @@ Lib/wave.py	336	337	Wave_read.getnchannels	getnchannels(self)	excluded		trivial:
 Lib/wave.py	339	340	Wave_read.getnframes	getnframes(self)	excluded		trivial: returns self._nframes (:340), one field with no branch.
 Lib/wave.py	342	343	Wave_read.getsampwidth	getsampwidth(self)	excluded		trivial: returns self._sampwidth (:343), one field with no branch.
 Lib/wave.py	345	346	Wave_read.getframerate	getframerate(self)	excluded		trivial: returns self._framerate (:346), one field with no branch.
-Lib/wave.py	348	349	Wave_read.getformat	getformat(self)	todo		changed-in-3.15: new function
+Lib/wave.py	348	349	Wave_read.getformat	getformat(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/wave.py:348-349.
 Lib/wave.py	351	352	Wave_read.getcomptype	getcomptype(self)	excluded		trivial: returns self._comptype (:352), one field with no branch.
 Lib/wave.py	354	355	Wave_read.getcompname	getcompname(self)	excluded		trivial: returns self._compname (:355), one field with no branch.
 Lib/wave.py	357	360	Wave_read.getparams	getparams(self)	modelled	bytecode-wp-w18w-Lib-wave-py-Wave-read-getparams	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -30,7 +30,7 @@ Lib/wave.py	389	423	Wave_read._read_fmt_chunk	_read_fmt_chunk(self, chunk)	todo	
 Lib/wave.py	456	466	Wave_write.__init__	__init__(self, f)	modelled	bytecode-wp-w17ax-Lib-wave-py-Wave-write---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wave.py	468	480	Wave_write.initfp	initfp(self, file)	modelled	bytecode-wp-w17ax-Lib-wave-py-Wave-write-initfp	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wave.py	482	483	Wave_write.__del__	__del__(self)	modelled	bytecode-wp-w18w-Lib-wave-py-Wave-write---del--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/wave.py	485	486	Wave_write.__enter__	__enter__(self)	todo		
+Lib/wave.py	485	486	Wave_write.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/wave.py:485-486.
 Lib/wave.py	488	489	Wave_write.__exit__	__exit__(self, *args)	modelled	bytecode-wp-w18w-Lib-wave-py-Wave-write---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wave.py	494	499	Wave_write.setnchannels	setnchannels(self, nchannels)	modelled	bytecode-wp-w14e-Lib-wave-py-Wave-write-setnchannels	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wave.py	501	504	Wave_write.getnchannels	getnchannels(self)	modelled	bytecode-wp-w14e-Lib-wave-py-Wave-write-getnchannels	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -42,7 +42,7 @@ Lib/wave.py	534	537	Wave_write.setnframes	setnframes(self, nframes)	modelled	byt
 Lib/wave.py	539	540	Wave_write.getnframes	getnframes(self)	excluded		trivial: returns self._nframeswritten (:540), one field with no branch.
 Lib/wave.py	542	548	Wave_write.setcomptype	setcomptype(self, comptype, compname)	modelled	bytecode-wp-w17ax-Lib-wave-py-Wave-write-setcomptype	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wave.py	550	557	Wave_write.setformat	setformat(self, format)	modelled	bytecode-wp-w17ax-Lib-wave-py-Wave-write-setformat	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/wave.py	559	560	Wave_write.getformat	getformat(self)	todo		changed-in-3.15: new function
+Lib/wave.py	559	560	Wave_write.getformat	getformat(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/wave.py:559-560.
 Lib/wave.py	562	563	Wave_write.getcomptype	getcomptype(self)	excluded		trivial: returns self._comptype (:563), one field with no branch.
 Lib/wave.py	565	566	Wave_write.getcompname	getcompname(self)	excluded		trivial: returns self._compname (:566), one field with no branch.
 Lib/wave.py	568	581	Wave_write.setparams	setparams(self, params)	modelled	bytecode-wp-w14e-Lib-wave-py-Wave-write-setparams	bytecode-wp (CPython 3.15.2, E37 external spec)

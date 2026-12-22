@@ -1,0 +1,20 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/_pyrepl/console.py	64	Console.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bc-Lib--pyrepl-console-py-Console---init-- in Wave17bc) for Lib/_pyrepl/console.py:Console.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_pyrepl/console.py	93	Console.sync_rendered_screen	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bc-Lib--pyrepl-console-py-Console-sync-rendered-screen in Wave17bc) for Lib/_pyrepl/console.py:Console.sync_rendered_screen with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_pyrepl/console.py	128	Console.refresh	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:128-128 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/console.py	131	Console.prepare	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:131-131 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/console.py	134	Console.restore	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:134-134 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/console.py	137	Console.move_cursor	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:137-137 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/console.py	140	Console.set_cursor_vis	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:140-140 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/console.py	143	Console.getheightwidth	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:143-146 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/console.py	149	Console.get_event	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:149-153 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/console.py	156	Console.push_char	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:156-160 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/console.py	163	Console.beep	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:163-163 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/console.py	166	Console.clear	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:166-168 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/console.py	171	Console.finish	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:171-174 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/console.py	177	Console.flushoutput	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:177-180 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/console.py	183	Console.forgetinput	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:183-185 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/console.py	188	Console.getpending	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:188-191 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/console.py	194	Console.wait	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:194-198 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/console.py	201	Console.input_hook	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:201-203 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/console.py	206	Console.repaint	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:206-206 (docstring/pass/.../raise NotImplementedError only).

@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/pty.py	26	46	openpty	openpty()	todo		
+Lib/pty.py	26	46	openpty	openpty()	excluded		platform: Lib/pty.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/pty.py	48	58	_open_terminal	_open_terminal()	modelled	bytecode-wp-w17am-Lib-pty-py--open-terminal	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pty.py	61	87	fork	fork()	modelled	bytecode-wp-w17am-Lib-pty-py-fork	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pty.py	89	91	_read	_read(fd)	modelled	bytecode-wp-w13a-Lib-pty-py--read	bytecode-wp (CPython 3.15.2, E37 external spec)

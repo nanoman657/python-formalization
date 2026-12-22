@@ -1,0 +1,7 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/genericpath.py	71	isjunction	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w1b-Lib-genericpath-py-isjunction in Wave1b) for Lib/genericpath.py:isjunction with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/genericpath.py	78	isdevdrive	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w1b-Lib-genericpath-py-isdevdrive in Wave1b) for Lib/genericpath.py:isdevdrive with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/genericpath.py	133	samestat	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w1b-Lib-genericpath-py-samestat in Wave1b) for Lib/genericpath.py:samestat with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/genericpath.py	167	_splitext	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w4a-Lib-genericpath-py--splitext in Wave4a) for Lib/genericpath.py:_splitext with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/genericpath.py	209	ALL_BUT_LAST.__repr__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/genericpath.py:209-210.
+Lib/genericpath.py	217	ALLOW_MISSING.__repr__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/genericpath.py:217-218.

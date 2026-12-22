@@ -1,0 +1,9 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/shlex.py	67	shlex.punctuation_chars	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self._punctuation_chars (:68), one field with no branch.
+Lib/shlex.py	70	shlex.push_token	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w2b-Lib-shlex-py-shlex-push-token in Wave2b) for Lib/shlex.py:shlex.push_token with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/shlex.py	76	shlex.push_source	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17b-Lib-shlex-py-shlex-push-source in Wave17b) for Lib/shlex.py:shlex.push_source with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/shlex.py	90	shlex.pop_source	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w4a-Lib-shlex-py-shlex-pop-source in Wave4a) for Lib/shlex.py:shlex.pop_source with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/shlex.py	99	shlex.get_token	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w4a-Lib-shlex-py-shlex-get-token in Wave4a) for Lib/shlex.py:shlex.get_token with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/shlex.py	277	shlex.sourcehook	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w6a-Lib-shlex-py-shlex-sourcehook in Wave6a) for Lib/shlex.py:shlex.sourcehook with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/shlex.py	287	shlex.error_leader	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w6a-Lib-shlex-py-shlex-error-leader in Wave6a) for Lib/shlex.py:shlex.error_leader with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/shlex.py	295	shlex.__iter__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/shlex.py:295-296.

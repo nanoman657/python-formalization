@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/concurrent/futures/__init__.py	50	__dir__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10g-Lib-concurrent-futures---init---py---dir-- in Wave10g) for Lib/concurrent/futures/__init__.py:__dir__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

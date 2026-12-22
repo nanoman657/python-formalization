@@ -19,7 +19,7 @@ Lib/_pyrepl/reader.py	340	377	Reader.RefreshCache.get_cached_location	get_cached
 Lib/_pyrepl/reader.py	381	399	Reader.__post_init__	__post_init__(self)	todo		changed-in-3.15:
 Lib/_pyrepl/reader.py	402	403	Reader.screen	screen(self)	todo		changed-in-3.15: new function
 Lib/_pyrepl/reader.py	406	407	Reader.screeninfo	screeninfo(self)	todo		changed-in-3.15: new function
-Lib/_pyrepl/reader.py	409	410	Reader.collect_keymap	collect_keymap(self)	todo		changed-in-3.15:
+Lib/_pyrepl/reader.py	409	410	Reader.collect_keymap	collect_keymap(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/_pyrepl/reader.py:409-410.
 Lib/_pyrepl/reader.py	412	467	Reader.calc_screen	calc_screen(self)	todo		changed-in-3.15:
 Lib/_pyrepl/reader.py	469	477	Reader._buffer_refresh_from_pos	_buffer_refresh_from_pos(self)	modelled	bytecode-wp-w15b-Lib--pyrepl-reader-py-Reader--buffer-refresh-from-pos	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/reader.py	479	487	Reader._compute_lxy	_compute_lxy(self)	todo		changed-in-3.15: new function
@@ -61,7 +61,7 @@ Lib/_pyrepl/reader.py	845	848	Reader.last_command_is	last_command_is(self, cls: 
 Lib/_pyrepl/reader.py	850	852	Reader.restore	restore(self)	todo		
 Lib/_pyrepl/reader.py	855	864	Reader.suspend	suspend(self)	modelled	bytecode-wp-w17bd-Lib--pyrepl-reader-py-Reader-suspend	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/reader.py	867	873	Reader.suspend_colorization	suspend_colorization(self)	modelled	bytecode-wp-w17bd-Lib--pyrepl-reader-py-Reader-suspend-colorization	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/reader.py	875	877	Reader.finish	finish(self)	todo		
+Lib/_pyrepl/reader.py	875	877	Reader.finish	finish(self)	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/reader.py:875-877 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/reader.py	879	882	Reader.error	error(self, msg: str='none')	modelled	bytecode-wp-w15c-Lib--pyrepl-reader-py-Reader-error	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/reader.py	884	889	Reader.update_screen	update_screen(self)	modelled	bytecode-wp-w15c-Lib--pyrepl-reader-py-Reader-update-screen	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/reader.py	891	908	Reader.refresh	refresh(self)	todo		changed-in-3.15:

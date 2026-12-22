@@ -15,12 +15,12 @@ Lib/configparser.py	330	336	ParsingError._raise_all	_raise_all(exceptions: Itera
 Lib/configparser.py	343	351	MissingSectionHeaderError.__init__	__init__(self, filename, lineno, line)	modelled	bytecode-wp-w2a-Lib-configparser-py-MissingSectionHeaderError---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/configparser.py	356	365	MultilineContinuationError.__init__	__init__(self, filename, lineno, line)	modelled	bytecode-wp-w2a-Lib-configparser-py-MultilineContinuationError---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/configparser.py	371	372	UnnamedSectionDisabledError.__init__	__init__(self)	todo		
-Lib/configparser.py	377	378	_UnnamedSection.__repr__	__repr__(self)	todo		
+Lib/configparser.py	377	378	_UnnamedSection.__repr__	__repr__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/configparser.py:377-378.
 Lib/configparser.py	385	386	InvalidWriteError.__init__	__init__(self, msg='')	modelled	bytecode-wp-w2a-Lib-configparser-py-InvalidWriteError---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/configparser.py	401	402	Interpolation.before_get	before_get(self, parser, section, option, value, defaults)	todo		
-Lib/configparser.py	404	405	Interpolation.before_set	before_set(self, parser, section, option, value)	todo		
-Lib/configparser.py	407	408	Interpolation.before_read	before_read(self, parser, section, option, value)	todo		
-Lib/configparser.py	410	411	Interpolation.before_write	before_write(self, parser, section, option, value)	todo		
+Lib/configparser.py	401	402	Interpolation.before_get	before_get(self, parser, section, option, value, defaults)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/configparser.py:401-402.
+Lib/configparser.py	404	405	Interpolation.before_set	before_set(self, parser, section, option, value)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/configparser.py:404-405.
+Lib/configparser.py	407	408	Interpolation.before_read	before_read(self, parser, section, option, value)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/configparser.py:407-408.
+Lib/configparser.py	410	411	Interpolation.before_write	before_write(self, parser, section, option, value)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/configparser.py:410-411.
 Lib/configparser.py	431	434	BasicInterpolation.before_get	before_get(self, parser, section, option, value, defaults)	modelled	bytecode-wp-w2a-Lib-configparser-py-BasicInterpolation-before-get	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/configparser.py	436	442	BasicInterpolation.before_set	before_set(self, parser, section, option, value)	modelled	bytecode-wp-w2a-Lib-configparser-py-BasicInterpolation-before-set	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/configparser.py	444	483	BasicInterpolation._interpolate_some	_interpolate_some(self, parser, option, accum, rest, section, map, depth)	todo		

@@ -1123,8 +1123,10 @@ def entries : List Entry := [
   { id := "rand-binomial-range", pyFile := "Lib/random.py"
     pyFns := ["Random.binomialvariate"]
     statement := "binomialvariate(n, p) lies in [0, n] for valid arguments."
-    source := "docstring, Lib/random.py:797-799", status := .open, prop := ``BinomialInRange
-    notes := "The BTRS branch rejects k outside [0, n], but the BG branch needs the float reasoning on its loop." }
+    source := "docstring, Lib/random.py:797-799", status := .refuted
+    prop := ``BinomialInRange, thm := some ``binomialInRange_refuted
+    bug := some "rand-binomial-unconstrained-libm"
+    notes := "Refuted by badBinomLibm/badBinomGen (binomialInRange_refuted in Rand/OpenProps.lean): unconstrained ∀ [RandLibm] lets log2 return values producing binomialvariate = 3 > n = 2." }
 ]
 
 end PyLean.CoreLibs.Rand

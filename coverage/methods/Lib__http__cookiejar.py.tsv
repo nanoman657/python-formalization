@@ -32,10 +32,10 @@ Lib/http/cookiejar.py	809	810	Cookie.set_nonstandard_attr	set_nonstandard_attr(s
 Lib/http/cookiejar.py	812	816	Cookie.is_expired	is_expired(self, now=None)	modelled	bytecode-wp-w11e-Lib-http-cookiejar-py-Cookie-is-expired	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	818	826	Cookie.__str__	__str__(self)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-Cookie---str--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	828	840	Cookie.__repr__	__repr__(self)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-Cookie---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookiejar.py	852	859	CookiePolicy.set_ok	set_ok(self, cookie, request)	todo		
-Lib/http/cookiejar.py	861	863	CookiePolicy.return_ok	return_ok(self, cookie, request)	todo		
-Lib/http/cookiejar.py	865	868	CookiePolicy.domain_return_ok	domain_return_ok(self, domain, request)	todo		
-Lib/http/cookiejar.py	870	873	CookiePolicy.path_return_ok	path_return_ok(self, path, request)	todo		
+Lib/http/cookiejar.py	852	859	CookiePolicy.set_ok	set_ok(self, cookie, request)	excluded		no-behaviour: AST-verified stub in Lib/http/cookiejar.py:852-859 (docstring/pass/.../raise NotImplementedError only).
+Lib/http/cookiejar.py	861	863	CookiePolicy.return_ok	return_ok(self, cookie, request)	excluded		no-behaviour: AST-verified stub in Lib/http/cookiejar.py:861-863 (docstring/pass/.../raise NotImplementedError only).
+Lib/http/cookiejar.py	865	868	CookiePolicy.domain_return_ok	domain_return_ok(self, domain, request)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/http/cookiejar.py:865-868.
+Lib/http/cookiejar.py	870	873	CookiePolicy.path_return_ok	path_return_ok(self, path, request)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/http/cookiejar.py:870-873.
 Lib/http/cookiejar.py	886	919	DefaultCookiePolicy.__init__	__init__(self, blocked_domains=None, allowed_domains=None, netscape=True, rfc2965=False, rfc2109_as_netscape=None, hide_cookie2=False, strict_domain=False, strict_rfc2965_unverifiable=True, strict_ns_unverifiable=False, strict_ns_domain=DomainLiberal, strict_ns_set_initial_dollar=False, strict_ns_set_path=False, secure_protocols=('https', 'wss'))	todo		
 Lib/http/cookiejar.py	921	923	DefaultCookiePolicy.blocked_domains	blocked_domains(self)	excluded		trivial: returns self._blocked_domains (:923), one field with no branch.
 Lib/http/cookiejar.py	924	926	DefaultCookiePolicy.set_blocked_domains	set_blocked_domains(self, blocked_domains)	modelled	bytecode-wp-w18f-Lib-http-cookiejar-py-DefaultCookiePolicy-set-blocked-domains	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -82,7 +82,7 @@ Lib/http/cookiejar.py	1772	1776	CookieJar.__len__	__len__(self)	modelled	bytecod
 Lib/http/cookiejar.py	1778	1781	CookieJar.__repr__	__repr__(self)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-CookieJar---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1783	1786	CookieJar.__str__	__str__(self)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-CookieJar---str--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1795	1805	FileCookieJar.__init__	__init__(self, filename=None, delayload=False, policy=None)	modelled	bytecode-wp-w11e-Lib-http-cookiejar-py-FileCookieJar---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookiejar.py	1807	1809	FileCookieJar.save	save(self, filename=None, ignore_discard=False, ignore_expires=False)	todo		
+Lib/http/cookiejar.py	1807	1809	FileCookieJar.save	save(self, filename=None, ignore_discard=False, ignore_expires=False)	excluded		no-behaviour: AST-verified stub in Lib/http/cookiejar.py:1807-1809 (docstring/pass/.../raise NotImplementedError only).
 Lib/http/cookiejar.py	1811	1818	FileCookieJar.load	load(self, filename=None, ignore_discard=False, ignore_expires=False)	modelled	bytecode-wp-w11e-Lib-http-cookiejar-py-FileCookieJar-load	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1820	1844	FileCookieJar.revert	revert(self, filename=None, ignore_discard=False, ignore_expires=False)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-FileCookieJar-revert	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1847	1873	lwp_cookie_str	lwp_cookie_str(cookie)	todo		

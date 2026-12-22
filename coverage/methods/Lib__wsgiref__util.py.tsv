@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Lib/wsgiref/util.py	14	18	FileWrapper.__init__	__init__(self, filelike, blksize=8192)	modelled	bytecode-wp-w17ax-Lib-wsgiref-util-py-FileWrapper---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/wsgiref/util.py	20	21	FileWrapper.__iter__	__iter__(self)	todo		
+Lib/wsgiref/util.py	20	21	FileWrapper.__iter__	__iter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/wsgiref/util.py:20-21.
 Lib/wsgiref/util.py	23	27	FileWrapper.__next__	__next__(self)	modelled	bytecode-wp-w14f-Lib-wsgiref-util-py-FileWrapper---next--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/util.py	29	35	guess_scheme	guess_scheme(environ)	modelled	bytecode-wp-w17ax-Lib-wsgiref-util-py-guess-scheme	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/util.py	37	55	application_uri	application_uri(environ)	modelled	bytecode-wp-w17ay-Lib-wsgiref-util-py-application-uri	bytecode-wp (CPython 3.15.2, E37 external spec)

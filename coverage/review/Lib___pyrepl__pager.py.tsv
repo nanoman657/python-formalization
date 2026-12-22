@@ -1,0 +1,7 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/_pyrepl/pager.py	13	Pager.__call__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/pager.py:13-14 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/pager.py	17	get_pager	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bc-Lib--pyrepl-pager-py-get-pager in Wave17bc) for Lib/_pyrepl/pager.py:get_pager with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_pyrepl/pager.py	56	escape_stdout	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15b-Lib--pyrepl-pager-py-escape-stdout in Wave15b) for Lib/_pyrepl/pager.py:escape_stdout with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_pyrepl/pager.py	62	escape_less	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15b-Lib--pyrepl-pager-py-escape-less in Wave15b) for Lib/_pyrepl/pager.py:escape_less with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_pyrepl/pager.py	66	plain	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15b-Lib--pyrepl-pager-py-plain in Wave15b) for Lib/_pyrepl/pager.py:plain with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_pyrepl/pager.py	165	tempfile_pager	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15b-Lib--pyrepl-pager-py-tempfile-pager in Wave15b) for Lib/_pyrepl/pager.py:tempfile_pager with E37-filtered non-hollow spec and 0-axiom Lean proof.

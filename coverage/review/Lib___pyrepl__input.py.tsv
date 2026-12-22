@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/_pyrepl/input.py	51	InputTranslator.push	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/input.py:51-52 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/input.py	55	InputTranslator.get	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/_pyrepl/input.py:55-56.
+Lib/_pyrepl/input.py	59	InputTranslator.empty	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/_pyrepl/input.py:59-60.
+Lib/_pyrepl/input.py	108	KeymapTranslator.get	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15b-Lib--pyrepl-input-py-KeymapTranslator-get in Wave15b) for Lib/_pyrepl/input.py:KeymapTranslator.get with E37-filtered non-hollow spec and 0-axiom Lean proof.

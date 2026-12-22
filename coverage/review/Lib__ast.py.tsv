@@ -1,0 +1,14 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/ast.py	26	parse	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w7c-Lib-ast-py-parse in Wave7c) for Lib/ast.py:parse with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ast.py	51	literal_eval	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17e-Lib-ast-py-literal-eval in Wave17e) for Lib/ast.py:literal_eval with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ast.py	229	copy_location	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17e-Lib-ast-py-copy-location in Wave17e) for Lib/ast.py:copy_location with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ast.py	281	increment_lineno	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17e-Lib-ast-py-increment-lineno in Wave17e) for Lib/ast.py:increment_lineno with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ast.py	330	get_docstring	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17e-Lib-ast-py-get-docstring in Wave17e) for Lib/ast.py:get_docstring with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ast.py	355	_splitlines_no_ff	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17f-Lib-ast-py--splitlines-no-ff in Wave17f) for Lib/ast.py:_splitlines_no_ff with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ast.py	385	get_source_segment	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17f-Lib-ast-py-get-source-segment in Wave17f) for Lib/ast.py:get_source_segment with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ast.py	538	NodeVisitor.visit	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w7c-Lib-ast-py-NodeVisitor-visit in Wave7c) for Lib/ast.py:NodeVisitor.visit with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ast.py	544	NodeVisitor.generic_visit	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17f-Lib-ast-py-NodeVisitor-generic-visit in Wave17f) for Lib/ast.py:NodeVisitor.generic_visit with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ast.py	618	Index.__new__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/ast.py:618-619.
+Lib/ast.py	631	_dims_getter	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self.elts (:633), one field with no branch.
+Lib/ast.py	635	_dims_setter	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/ast.py:635-636.
+Lib/ast.py	663	main	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w7c-Lib-ast-py-main in Wave7c) for Lib/ast.py:main with E37-filtered non-hollow spec and 0-axiom Lean proof.

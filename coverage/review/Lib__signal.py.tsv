@@ -1,0 +1,6 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/signal.py	24	_int_to_enum	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w13c-Lib-signal-py--int-to-enum in Wave13c) for Lib/signal.py:_int_to_enum with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/signal.py	36	_enum_to_int	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18o-Lib-signal-py--enum-to-int in Wave18o) for Lib/signal.py:_enum_to_int with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/signal.py	57	signal	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18o-Lib-signal-py-signal in Wave18o) for Lib/signal.py:signal with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/signal.py	63	getsignal	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18p-Lib-signal-py-getsignal in Wave18p) for Lib/signal.py:getsignal with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/signal.py	83	sigwait	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18p-Lib-signal-py-sigwait in Wave18p) for Lib/signal.py:sigwait with E37-filtered non-hollow spec and 0-axiom Lean proof.

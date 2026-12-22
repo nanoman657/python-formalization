@@ -1,18 +1,18 @@
 file	line	endline	name	signature	status	entry	note
 Lib/pathlib/types.py	22	34	_explode_path	_explode_path(path, split)	todo		
-Lib/pathlib/types.py	48	48	_PathParser.split	split(self, path: str)	todo		candidates:strsearch-split-char-fast-path,strsearch-split-rsplit-agree
-Lib/pathlib/types.py	49	49	_PathParser.splitext	splitext(self, path: str)	todo		
-Lib/pathlib/types.py	50	50	_PathParser.normcase	normcase(self, path: str)	todo		
-Lib/pathlib/types.py	58	58	PathInfo.exists	exists(self, *, follow_symlinks: bool=True)	todo		
-Lib/pathlib/types.py	59	59	PathInfo.is_dir	is_dir(self, *, follow_symlinks: bool=True)	todo		
-Lib/pathlib/types.py	60	60	PathInfo.is_file	is_file(self, *, follow_symlinks: bool=True)	todo		
-Lib/pathlib/types.py	61	61	PathInfo.is_symlink	is_symlink(self)	todo		changed-in-3.15:
+Lib/pathlib/types.py	48	48	_PathParser.split	split(self, path: str)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:48-48 (docstring/pass/.../raise NotImplementedError only).
+Lib/pathlib/types.py	49	49	_PathParser.splitext	splitext(self, path: str)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:49-49 (docstring/pass/.../raise NotImplementedError only).
+Lib/pathlib/types.py	50	50	_PathParser.normcase	normcase(self, path: str)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:50-50 (docstring/pass/.../raise NotImplementedError only).
+Lib/pathlib/types.py	58	58	PathInfo.exists	exists(self, *, follow_symlinks: bool=True)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:58-58 (docstring/pass/.../raise NotImplementedError only).
+Lib/pathlib/types.py	59	59	PathInfo.is_dir	is_dir(self, *, follow_symlinks: bool=True)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:59-59 (docstring/pass/.../raise NotImplementedError only).
+Lib/pathlib/types.py	60	60	PathInfo.is_file	is_file(self, *, follow_symlinks: bool=True)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:60-60 (docstring/pass/.../raise NotImplementedError only).
+Lib/pathlib/types.py	61	61	PathInfo.is_symlink	is_symlink(self)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:61-61 (docstring/pass/.../raise NotImplementedError only).
 Lib/pathlib/types.py	69	70	_PathGlobber.lexists	lexists(path)	modelled	bytecode-wp-w5a-Lib-pathlib-types-py--PathGlobber-lexists	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/types.py	73	74	_PathGlobber.scandir	scandir(path)	todo		
 Lib/pathlib/types.py	77	78	_PathGlobber.concat_path	concat_path(path, text)	modelled	bytecode-wp-w5a-Lib-pathlib-types-py--PathGlobber-concat-path	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pathlib/types.py	94	98	_JoinablePath.parser	parser(self)	todo		
-Lib/pathlib/types.py	101	106	_JoinablePath.with_segments	with_segments(self, *pathsegments)	todo		
-Lib/pathlib/types.py	109	111	_JoinablePath.__vfspath__	__vfspath__(self)	todo		changed-in-3.15: new function
+Lib/pathlib/types.py	94	98	_JoinablePath.parser	parser(self)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:94-98 (docstring/pass/.../raise NotImplementedError only).
+Lib/pathlib/types.py	101	106	_JoinablePath.with_segments	with_segments(self, *pathsegments)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:101-106 (docstring/pass/.../raise NotImplementedError only).
+Lib/pathlib/types.py	109	111	_JoinablePath.__vfspath__	__vfspath__(self)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:109-111 (docstring/pass/.../raise NotImplementedError only).
 Lib/pathlib/types.py	114	116	_JoinablePath.anchor	anchor(self)	modelled	bytecode-wp-w5a-Lib-pathlib-types-py--JoinablePath-anchor	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/types.py	119	121	_JoinablePath.name	name(self)	modelled	bytecode-wp-w5a-Lib-pathlib-types-py--JoinablePath-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/types.py	124	130	_JoinablePath.suffix	suffix(self)	modelled	bytecode-wp-w5a-Lib-pathlib-types-py--JoinablePath-suffix	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -30,19 +30,19 @@ Lib/pathlib/types.py	225	235	_JoinablePath.parents	parents(self)	modelled	byteco
 Lib/pathlib/types.py	237	257	_JoinablePath.relative_to	relative_to(self, other, *, walk_up=False)	todo		changed-in-3.15: new function
 Lib/pathlib/types.py	259	262	_JoinablePath.is_relative_to	is_relative_to(self, other)	modelled	bytecode-wp-w5a-Lib-pathlib-types-py--JoinablePath-is-relative-to	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/types.py	264	272	_JoinablePath.full_match	full_match(self, pattern)	modelled	bytecode-wp-w5a-Lib-pathlib-types-py--JoinablePath-full-match	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pathlib/types.py	286	291	_ReadablePath.info	info(self)	todo		
-Lib/pathlib/types.py	294	299	_ReadablePath.__open_reader__	__open_reader__(self)	todo		changed-in-3.15: new function
+Lib/pathlib/types.py	286	291	_ReadablePath.info	info(self)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:286-291 (docstring/pass/.../raise NotImplementedError only).
+Lib/pathlib/types.py	294	299	_ReadablePath.__open_reader__	__open_reader__(self)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:294-299 (docstring/pass/.../raise NotImplementedError only).
 Lib/pathlib/types.py	301	306	_ReadablePath.read_bytes	read_bytes(self)	modelled	bytecode-wp-w6b-Lib-pathlib-types-py--ReadablePath-read-bytes	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/types.py	308	316	_ReadablePath.read_text	read_text(self, encoding=None, errors=None, newline=None)	modelled	bytecode-wp-w6b-Lib-pathlib-types-py--ReadablePath-read-text	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pathlib/types.py	319	325	_ReadablePath.iterdir	iterdir(self)	todo		
+Lib/pathlib/types.py	319	325	_ReadablePath.iterdir	iterdir(self)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:319-325 (docstring/pass/.../raise NotImplementedError only).
 Lib/pathlib/types.py	327	341	_ReadablePath.glob	glob(self, pattern, *, recurse_symlinks=True)	todo		
 Lib/pathlib/types.py	343	372	_ReadablePath.walk	walk(self, top_down=True, on_error=None, follow_symlinks=False)	todo		
-Lib/pathlib/types.py	375	379	_ReadablePath.readlink	readlink(self)	todo		
+Lib/pathlib/types.py	375	379	_ReadablePath.readlink	readlink(self)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:375-379 (docstring/pass/.../raise NotImplementedError only).
 Lib/pathlib/types.py	381	387	_ReadablePath.copy	copy(self, target, **kwargs)	todo		
 Lib/pathlib/types.py	389	396	_ReadablePath.copy_into	copy_into(self, target_dir, **kwargs)	todo		
-Lib/pathlib/types.py	409	414	_WritablePath.symlink_to	symlink_to(self, target, target_is_directory=False)	todo		
-Lib/pathlib/types.py	417	421	_WritablePath.mkdir	mkdir(self)	todo		
-Lib/pathlib/types.py	424	429	_WritablePath.__open_writer__	__open_writer__(self, mode)	todo		changed-in-3.15: new function
+Lib/pathlib/types.py	409	414	_WritablePath.symlink_to	symlink_to(self, target, target_is_directory=False)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:409-414 (docstring/pass/.../raise NotImplementedError only).
+Lib/pathlib/types.py	417	421	_WritablePath.mkdir	mkdir(self)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:417-421 (docstring/pass/.../raise NotImplementedError only).
+Lib/pathlib/types.py	424	429	_WritablePath.__open_writer__	__open_writer__(self, mode)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:424-429 (docstring/pass/.../raise NotImplementedError only).
 Lib/pathlib/types.py	431	438	_WritablePath.write_bytes	write_bytes(self, data)	modelled	bytecode-wp-w6b-Lib-pathlib-types-py--WritablePath-write-bytes	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/types.py	440	451	_WritablePath.write_text	write_text(self, data, encoding=None, errors=None, newline=None)	modelled	bytecode-wp-w17c-Lib-pathlib-types-py--WritablePath-write-text	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/types.py	453	471	_WritablePath._copy_from	_copy_from(self, source, follow_symlinks=True)	todo		changed-in-3.15:

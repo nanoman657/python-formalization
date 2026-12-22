@@ -1,0 +1,15 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/_android_support.py	26	init_streams	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_android_support.py	37	TextLogStream.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_android_support.py	56	TextLogStream.__repr__	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_android_support.py	59	TextLogStream.write	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_android_support.py	82	TextLogStream._write_chunk	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_android_support.py	96	TextLogStream.flush	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_android_support.py	105	TextLogStream.line_buffering	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_android_support.py	110	BinaryLogStream.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_android_support.py	115	BinaryLogStream.__repr__	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_android_support.py	118	BinaryLogStream.writable	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_android_support.py	121	BinaryLogStream.write	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_android_support.py	136	BinaryLogStream.fileno	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_android_support.py	160	Logcat.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_android_support.py	166	Logcat.write	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support

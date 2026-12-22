@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/encodings/euc_kr.py	30	getregentry	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17w-Lib-encodings-euc-kr-py-getregentry in Wave17w) for Lib/encodings/euc_kr.py:getregentry with E37-filtered non-hollow spec and 0-axiom Lean proof.

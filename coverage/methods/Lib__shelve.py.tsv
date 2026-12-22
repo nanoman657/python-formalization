@@ -9,7 +9,7 @@ Lib/shelve.py	118	121	Shelf.get	get(self, key, default=None)	modelled	bytecode-w
 Lib/shelve.py	123	131	Shelf.__getitem__	__getitem__(self, key)	modelled	bytecode-wp-w17an-Lib-shelve-py-Shelf---getitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shelve.py	133	137	Shelf.__setitem__	__setitem__(self, key, value)	modelled	bytecode-wp-w13b-Lib-shelve-py-Shelf---setitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shelve.py	139	144	Shelf.__delitem__	__delitem__(self, key)	modelled	bytecode-wp-w18o-Lib-shelve-py-Shelf---delitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/shelve.py	146	147	Shelf.__enter__	__enter__(self)	todo		
+Lib/shelve.py	146	147	Shelf.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/shelve.py:146-147.
 Lib/shelve.py	149	150	Shelf.__exit__	__exit__(self, type, value, traceback)	modelled	bytecode-wp-w18o-Lib-shelve-py-Shelf---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shelve.py	152	167	Shelf.close	close(self)	modelled	bytecode-wp-w13b-Lib-shelve-py-Shelf-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shelve.py	169	174	Shelf.__del__	__del__(self)	modelled	bytecode-wp-w13c-Lib-shelve-py-Shelf---del--	bytecode-wp (CPython 3.15.2, E37 external spec)

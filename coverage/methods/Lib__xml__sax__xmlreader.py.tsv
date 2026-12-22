@@ -22,8 +22,8 @@ Lib/xml/sax/xmlreader.py	141	152	IncrementalParser.close	close(self)	modelled	by
 Lib/xml/sax/xmlreader.py	154	159	IncrementalParser.reset	reset(self)	modelled	bytecode-wp-w14o-Lib-xml-sax-xmlreader-py-IncrementalParser-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	169	171	Locator.getColumnNumber	getColumnNumber(self)	modelled	bytecode-wp-w14o-Lib-xml-sax-xmlreader-py-Locator-getColumnNumber	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	173	175	Locator.getLineNumber	getLineNumber(self)	modelled	bytecode-wp-w14o-Lib-xml-sax-xmlreader-py-Locator-getLineNumber	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/sax/xmlreader.py	177	179	Locator.getPublicId	getPublicId(self)	todo		
-Lib/xml/sax/xmlreader.py	181	183	Locator.getSystemId	getSystemId(self)	todo		
+Lib/xml/sax/xmlreader.py	177	179	Locator.getPublicId	getPublicId(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/sax/xmlreader.py:177-179.
+Lib/xml/sax/xmlreader.py	181	183	Locator.getSystemId	getSystemId(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/sax/xmlreader.py:181-183.
 Lib/xml/sax/xmlreader.py	203	208	InputSource.__init__	__init__(self, system_id=None)	modelled	bytecode-wp-w18ab-Lib-xml-sax-xmlreader-py-InputSource---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	210	212	InputSource.setPublicId	setPublicId(self, public_id)	modelled	bytecode-wp-w18ab-Lib-xml-sax-xmlreader-py-InputSource-setPublicId	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	214	216	InputSource.getPublicId	getPublicId(self)	excluded		trivial: returns self.__public_id (:216), one field with no branch.

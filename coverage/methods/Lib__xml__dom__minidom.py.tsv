@@ -13,14 +13,14 @@ Lib/xml/dom/minidom.py	166	180	Node.removeChild	removeChild(self, oldChild)	mode
 Lib/xml/dom/minidom.py	182	207	Node.normalize	normalize(self)	todo		
 Lib/xml/dom/minidom.py	209	210	Node.cloneNode	cloneNode(self, deep)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-Node-cloneNode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	212	213	Node.isSupported	isSupported(self, feature, version)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-Node-isSupported	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minidom.py	215	217	Node._get_localName	_get_localName(self)	todo		
+Lib/xml/dom/minidom.py	215	217	Node._get_localName	_get_localName(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/dom/minidom.py:215-217.
 Lib/xml/dom/minidom.py	221	222	Node.isSameNode	isSameNode(self, other)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-Node-isSameNode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	224	228	Node.getInterface	getInterface(self, feature)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-Node-getInterface	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	234	238	Node.getUserData	getUserData(self, key)	modelled	bytecode-wp-w17ay-Lib-xml-dom-minidom-py-Node-getUserData	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	240	256	Node.setUserData	setUserData(self, key, data, handler)	todo		
 Lib/xml/dom/minidom.py	258	262	Node._call_user_data_handler	_call_user_data_handler(self, operation, src, dst)	modelled	bytecode-wp-w17ay-Lib-xml-dom-minidom-py-Node--call-user-data-handler	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	266	273	Node.unlink	unlink(self)	modelled	bytecode-wp-w17ay-Lib-xml-dom-minidom-py-Node-unlink	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minidom.py	277	278	Node.__enter__	__enter__(self)	todo		
+Lib/xml/dom/minidom.py	277	278	Node.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/dom/minidom.py:277-278.
 Lib/xml/dom/minidom.py	280	281	Node.__exit__	__exit__(self, et, ev, tb)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-Node---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	288	296	_append_child	_append_child(self, node)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py--append-child	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	299	320	_write_data	_write_data(writer, text, attr)	todo		
@@ -97,13 +97,13 @@ Lib/xml/dom/minidom.py	929	931	Element.setIdAttribute	setIdAttribute(self, name)
 Lib/xml/dom/minidom.py	933	935	Element.setIdAttributeNS	setIdAttributeNS(self, namespaceURI, localName)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-Element-setIdAttributeNS	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	937	946	Element.setIdAttributeNode	setIdAttributeNode(self, idAttr)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-Element-setIdAttributeNode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	954	963	_set_attribute_node	_set_attribute_node(element, attr)	todo		
-Lib/xml/dom/minidom.py	976	977	Childless._get_firstChild	_get_firstChild(self)	todo		
-Lib/xml/dom/minidom.py	979	980	Childless._get_lastChild	_get_lastChild(self)	todo		
+Lib/xml/dom/minidom.py	976	977	Childless._get_firstChild	_get_firstChild(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/dom/minidom.py:976-977.
+Lib/xml/dom/minidom.py	979	980	Childless._get_lastChild	_get_lastChild(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/dom/minidom.py:979-980.
 Lib/xml/dom/minidom.py	982	984	Childless.appendChild	appendChild(self, node)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-Childless-appendChild	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	986	987	Childless.hasChildNodes	hasChildNodes(self)	modelled	bytecode-wp-w14j-Lib-xml-dom-minidom-py-Childless-hasChildNodes	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	989	991	Childless.insertBefore	insertBefore(self, newChild, refChild)	modelled	bytecode-wp-w14j-Lib-xml-dom-minidom-py-Childless-insertBefore	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	993	995	Childless.removeChild	removeChild(self, oldChild)	modelled	bytecode-wp-w14j-Lib-xml-dom-minidom-py-Childless-removeChild	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minidom.py	997	999	Childless.normalize	normalize(self)	todo		
+Lib/xml/dom/minidom.py	997	999	Childless.normalize	normalize(self)	excluded		no-behaviour: AST-verified stub in Lib/xml/dom/minidom.py:997-999 (docstring/pass/.../raise NotImplementedError only).
 Lib/xml/dom/minidom.py	1001	1003	Childless.replaceChild	replaceChild(self, newChild, oldChild)	modelled	bytecode-wp-w14j-Lib-xml-dom-minidom-py-Childless-replaceChild	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1010	1012	ProcessingInstruction.__init__	__init__(self, target, data)	modelled	bytecode-wp-w18y-Lib-xml-dom-minidom-py-ProcessingInstruction---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1015	1016	ProcessingInstruction._get_nodeValue	_get_nodeValue(self)	excluded		trivial: returns self.data (:1016), one field with no branch.
@@ -166,8 +166,8 @@ Lib/xml/dom/minidom.py	1492	1496	DOMImplementation.createDocumentType	createDocu
 Lib/xml/dom/minidom.py	1500	1504	DOMImplementation.getInterface	getInterface(self, feature)	modelled	bytecode-wp-w14k-Lib-xml-dom-minidom-py-DOMImplementation-getInterface	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1507	1508	DOMImplementation._create_document	_create_document(self)	todo		
 Lib/xml/dom/minidom.py	1521	1522	ElementInfo.__init__	__init__(self, name)	modelled	bytecode-wp-w18y-Lib-xml-dom-minidom-py-ElementInfo---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minidom.py	1524	1525	ElementInfo.getAttributeType	getAttributeType(self, aname)	todo		
-Lib/xml/dom/minidom.py	1527	1528	ElementInfo.getAttributeTypeNS	getAttributeTypeNS(self, namespaceURI, localName)	todo		
+Lib/xml/dom/minidom.py	1524	1525	ElementInfo.getAttributeType	getAttributeType(self, aname)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/dom/minidom.py:1524-1525.
+Lib/xml/dom/minidom.py	1527	1528	ElementInfo.getAttributeTypeNS	getAttributeTypeNS(self, namespaceURI, localName)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/dom/minidom.py:1527-1528.
 Lib/xml/dom/minidom.py	1530	1531	ElementInfo.isElementContent	isElementContent(self)	modelled	bytecode-wp-w14k-Lib-xml-dom-minidom-py-ElementInfo-isElementContent	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1533	1536	ElementInfo.isEmpty	isEmpty(self)	modelled	bytecode-wp-w14k-Lib-xml-dom-minidom-py-ElementInfo-isEmpty	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1538	1540	ElementInfo.isId	isId(self, aname)	modelled	bytecode-wp-w14k-Lib-xml-dom-minidom-py-ElementInfo-isId	bytecode-wp (CPython 3.15.2, E37 external spec)

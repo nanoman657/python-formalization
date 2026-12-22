@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/_ios_support.py	28	get_platform_ios	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support

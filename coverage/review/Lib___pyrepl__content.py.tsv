@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/_pyrepl/content.py	74	SourceLine.cursor_on_line	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15a-Lib--pyrepl-content-py-SourceLine-cursor-on-line in Wave15a) for Lib/_pyrepl/content.py:SourceLine.cursor_on_line with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/idlelib/idle_test/htest.py	370	run	FAITHFUL	-	-	-	Exclusion reason verified: test-support: Lib/idlelib/idle_test/htest.py is part of CPython's test suite/idle_test, not runtime stdlib behaviour.

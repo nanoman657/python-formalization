@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/posixpath.py	132	splitdrive	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w1b-Lib-posixpath-py-splitdrive in Wave1b) for Lib/posixpath.py:splitdrive with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/posixpath.py	230	expanduser	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17a-Lib-posixpath-py-expanduser in Wave17a) for Lib/posixpath.py:expanduser with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/posixpath.py	374	abspath	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17a-Lib-posixpath-py-abspath in Wave17a) for Lib/posixpath.py:abspath with E37-filtered non-hollow spec and 0-axiom Lean proof.

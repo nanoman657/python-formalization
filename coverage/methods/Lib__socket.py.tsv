@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Lib/socket.py	103	111	_intenum_converter	_intenum_converter(value, enum_klass)	todo		
 Lib/socket.py	225	239	socket.__init__	__init__(self, family=-1, type=-1, proto=-1, fileno=None)	modelled	bytecode-wp-w13d-Lib-socket-py-socket---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/socket.py	241	242	socket.__enter__	__enter__(self)	todo		
+Lib/socket.py	241	242	socket.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/socket.py:241-242.
 Lib/socket.py	244	246	socket.__exit__	__exit__(self, *args)	modelled	bytecode-wp-w13d-Lib-socket-py-socket---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socket.py	248	276	socket.__repr__	__repr__(self)	todo		
 Lib/socket.py	278	279	socket.__getstate__	__getstate__(self)	modelled	bytecode-wp-w13d-Lib-socket-py-socket---getstate--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -38,7 +38,7 @@ Lib/socket.py	770	775	SocketIO.writable	writable(self)	modelled	bytecode-wp-w13e
 Lib/socket.py	777	782	SocketIO.seekable	seekable(self)	modelled	bytecode-wp-w17ao-Lib-socket-py-SocketIO-seekable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socket.py	784	788	SocketIO.fileno	fileno(self)	modelled	bytecode-wp-w18p-Lib-socket-py-SocketIO-fileno	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socket.py	791	795	SocketIO.name	name(self)	modelled	bytecode-wp-w13e-Lib-socket-py-SocketIO-name	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/socket.py	798	799	SocketIO.mode	mode(self)	todo		candidates:calstat-statistics-mode-spec
+Lib/socket.py	798	799	SocketIO.mode	mode(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/socket.py:798-799.
 Lib/socket.py	801	809	SocketIO.close	close(self)	modelled	bytecode-wp-w13e-Lib-socket-py-SocketIO-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socket.py	812	836	getfqdn	getfqdn(name='')	todo		
 Lib/socket.py	841	889	create_connection	create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT, source_address=None, *, all_errors=False)	todo		

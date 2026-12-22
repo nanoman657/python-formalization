@@ -1,0 +1,45 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/numbers.py	71	Complex.__complex__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:71-72 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	80	Complex.real	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:80-85 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	89	Complex.imag	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:89-94 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	97	Complex.__add__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:97-99 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	102	Complex.__radd__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:102-104 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	107	Complex.__neg__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:107-109 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	112	Complex.__pos__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:112-114 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	125	Complex.__mul__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:125-127 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	130	Complex.__rmul__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:130-132 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	135	Complex.__truediv__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:135-137 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	140	Complex.__rtruediv__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:140-142 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	145	Complex.__pow__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:145-147 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	150	Complex.__rpow__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:150-152 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	155	Complex.__abs__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:155-157 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	160	Complex.conjugate	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:160-162 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	165	Complex.__eq__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:165-167 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	184	Real.__float__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:184-188 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	191	Real.__trunc__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:191-201 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	204	Real.__floor__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:204-206 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	209	Real.__ceil__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:209-211 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	214	Real.__round__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:214-220 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	239	Real.__floordiv__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:239-241 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	244	Real.__rfloordiv__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:244-246 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	249	Real.__mod__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:249-251 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	254	Real.__rmod__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:254-256 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	259	Real.__lt__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:259-263 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	266	Real.__le__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:266-268 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	281	Real.imag	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/numbers.py:281-283.
+Lib/numbers.py	303	Rational.numerator	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:303-305 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	309	Rational.denominator	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:309-314 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	338	Integral.__int__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:338-340 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	347	Integral.__pow__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:347-355 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	358	Integral.__lshift__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:358-360 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	363	Integral.__rlshift__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:363-365 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	368	Integral.__rshift__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:368-370 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	373	Integral.__rrshift__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:373-375 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	378	Integral.__and__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:378-380 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	383	Integral.__rand__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:383-385 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	388	Integral.__xor__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:388-390 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	393	Integral.__rxor__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:393-395 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	398	Integral.__or__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:398-400 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	403	Integral.__ror__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:403-405 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	408	Integral.__invert__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/numbers.py:408-410 (docstring/pass/.../raise NotImplementedError only).
+Lib/numbers.py	423	Integral.denominator	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/numbers.py:423-425.

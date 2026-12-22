@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/zipapp.py	38	_maybe_open	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bc-Lib-zipapp-py--maybe-open in Wave17bc) for Lib/zipapp.py:_maybe_open with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/zipapp.py	46	_write_file_prefix	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w14q-Lib-zipapp-py--write-file-prefix in Wave14q) for Lib/zipapp.py:_write_file_prefix with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/zipapp.py	53	_copy_archive	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w14q-Lib-zipapp-py--copy-archive in Wave14q) for Lib/zipapp.py:_copy_archive with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/zipapp.py	175	get_interpreter	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w14q-Lib-zipapp-py-get-interpreter in Wave14q) for Lib/zipapp.py:get_interpreter with E37-filtered non-hollow spec and 0-axiom Lean proof.

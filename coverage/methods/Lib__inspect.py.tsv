@@ -6,9 +6,9 @@ Lib/inspect.py	192	194	ispackage	ispackage(object)	modelled	bytecode-wp-w8h-Lib-
 Lib/inspect.py	196	217	ismethoddescriptor	ismethoddescriptor(object)	modelled	bytecode-wp-w17j-Lib-inspect-py-ismethoddescriptor	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	219	236	isdatadescriptor	isdatadescriptor(object)	modelled	bytecode-wp-w17j-Lib-inspect-py-isdatadescriptor	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	240	245	ismemberdescriptor	ismemberdescriptor(object)	todo		
-Lib/inspect.py	248	253	ismemberdescriptor	ismemberdescriptor(object)	todo		
+Lib/inspect.py	248	253	ismemberdescriptor	ismemberdescriptor(object)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/inspect.py:248-253.
 Lib/inspect.py	257	262	isgetsetdescriptor	isgetsetdescriptor(object)	todo		
-Lib/inspect.py	265	270	isgetsetdescriptor	isgetsetdescriptor(object)	todo		
+Lib/inspect.py	265	270	isgetsetdescriptor	isgetsetdescriptor(object)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/inspect.py:265-270.
 Lib/inspect.py	272	288	isfunction	isfunction(object)	todo		
 Lib/inspect.py	290	303	_has_code_flag	_has_code_flag(f, flag)	modelled	bytecode-wp-w17j-Lib-inspect-py--has-code-flag	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	305	310	isgeneratorfunction	isgeneratorfunction(obj)	todo		
@@ -113,7 +113,7 @@ Lib/inspect.py	2791	2812	Parameter._format	_format(self, *, quote_annotation_str
 Lib/inspect.py	2816	2817	Parameter.__repr__	__repr__(self)	modelled	bytecode-wp-w8h-Lib-inspect-py-Parameter---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	2819	2820	Parameter.__hash__	__hash__(self)	todo		
 Lib/inspect.py	2822	2830	Parameter.__eq__	__eq__(self, other)	modelled	bytecode-wp-w17k-Lib-inspect-py-Parameter---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/inspect.py	2852	2854	BoundArguments.__init__	__init__(self, signature, arguments)	todo		
+Lib/inspect.py	2852	2854	BoundArguments.__init__	__init__(self, signature, arguments)	excluded		trivial: AST-verified field-only __init__ in Lib/inspect.py:2852-2854.
 Lib/inspect.py	2857	2858	BoundArguments.signature	signature(self)	excluded		trivial: returns self._signature (:2858), one field with no branch.
 Lib/inspect.py	2861	2881	BoundArguments.args	args(self)	modelled	bytecode-wp-w17k-Lib-inspect-py-BoundArguments-args	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	2884	2911	BoundArguments.kwargs	kwargs(self)	todo		

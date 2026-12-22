@@ -7,14 +7,14 @@ Lib/logging/__init__.py	194	199	_is_internal_frame	_is_internal_frame(frame)	mod
 Lib/logging/__init__.py	202	212	_checkLevel	_checkLevel(level)	modelled	bytecode-wp-w8i-Lib-logging---init---py--checkLevel	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	228	240	_prepareFork	_prepareFork()	todo		
 Lib/logging/__init__.py	242	248	_afterFork	_afterFork()	todo		
-Lib/logging/__init__.py	254	255	_register_at_fork_reinit_lock	_register_at_fork_reinit_lock(instance)	todo		
+Lib/logging/__init__.py	254	255	_register_at_fork_reinit_lock	_register_at_fork_reinit_lock(instance)	excluded		no-behaviour: AST-verified stub in Lib/logging/__init__.py:254-255 (docstring/pass/.../raise NotImplementedError only).
 Lib/logging/__init__.py	262	264	_register_at_fork_reinit_lock	_register_at_fork_reinit_lock(instance)	todo		
 Lib/logging/__init__.py	266	272	_after_at_fork_child_reinit_locks	_after_at_fork_child_reinit_locks()	todo		
 Lib/logging/__init__.py	295	382	LogRecord.__init__	__init__(self, name, level, pathname, lineno, msg, args, exc_info, func=None, sinfo=None, **kwargs)	modelled	bytecode-wp-w8i-Lib-logging---init---py-LogRecord---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	384	386	LogRecord.__repr__	__repr__(self)	modelled	bytecode-wp-w8i-Lib-logging---init---py-LogRecord---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	388	398	LogRecord.getMessage	getMessage(self)	modelled	bytecode-wp-w8i-Lib-logging---init---py-LogRecord-getMessage	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	405	413	setLogRecordFactory	setLogRecordFactory(factory)	todo		
-Lib/logging/__init__.py	415	420	getLogRecordFactory	getLogRecordFactory()	todo		
+Lib/logging/__init__.py	415	420	getLogRecordFactory	getLogRecordFactory()	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/__init__.py:415-420.
 Lib/logging/__init__.py	422	431	makeLogRecord	makeLogRecord(dict)	modelled	bytecode-wp-w8i-Lib-logging---init---py-makeLogRecord	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	448	450	PercentStyle.__init__	__init__(self, fmt, *, defaults=None)	todo		
 Lib/logging/__init__.py	452	453	PercentStyle.usesTime	usesTime(self)	modelled	bytecode-wp-w8i-Lib-logging---init---py-PercentStyle-usesTime	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -33,11 +33,11 @@ Lib/logging/__init__.py	631	656	Formatter.formatTime	formatTime(self, record, da
 Lib/logging/__init__.py	658	675	Formatter.formatException	formatException(self, ei)	modelled	bytecode-wp-w8i-Lib-logging---init---py-Formatter-formatException	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	677	681	Formatter.usesTime	usesTime(self)	todo		
 Lib/logging/__init__.py	683	684	Formatter.formatMessage	formatMessage(self, record)	todo		
-Lib/logging/__init__.py	686	697	Formatter.formatStack	formatStack(self, stack_info)	todo		
+Lib/logging/__init__.py	686	697	Formatter.formatStack	formatStack(self, stack_info)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/__init__.py:686-697.
 Lib/logging/__init__.py	699	729	Formatter.format	format(self, record)	modelled	bytecode-wp-w8i-Lib-logging---init---py-Formatter-format	candidates:calstat-calendar-formatstring-width; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	740	748	BufferingFormatter.__init__	__init__(self, linefmt=None)	modelled	bytecode-wp-w8i-Lib-logging---init---py-BufferingFormatter---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	750	754	BufferingFormatter.formatHeader	formatHeader(self, records)	todo		
-Lib/logging/__init__.py	756	760	BufferingFormatter.formatFooter	formatFooter(self, records)	todo		
+Lib/logging/__init__.py	750	754	BufferingFormatter.formatHeader	formatHeader(self, records)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/__init__.py:750-754.
+Lib/logging/__init__.py	756	760	BufferingFormatter.formatFooter	formatFooter(self, records)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/__init__.py:756-760.
 Lib/logging/__init__.py	762	772	BufferingFormatter.format	format(self, records)	modelled	bytecode-wp-w8i-Lib-logging---init---py-BufferingFormatter-format	candidates:calstat-calendar-formatstring-width; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	789	798	Filter.__init__	__init__(self, name='')	modelled	bytecode-wp-w17k-Lib-logging---init---py-Filter---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	800	801	Filter.__repr__	__repr__(self)	modelled	bytecode-wp-w8i-Lib-logging---init---py-Filter---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -51,7 +51,7 @@ Lib/logging/__init__.py	902	907	_addHandlerRef	_addHandlerRef(handler)	todo
 Lib/logging/__init__.py	910	915	getHandlerByName	getHandlerByName(name)	todo		
 Lib/logging/__init__.py	918	922	getHandlerNames	getHandlerNames()	todo		
 Lib/logging/__init__.py	934	946	Handler.__init__	__init__(self, level=NOTSET)	modelled	bytecode-wp-w8i-Lib-logging---init---py-Handler---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	948	949	Handler.get_name	get_name(self)	todo		
+Lib/logging/__init__.py	948	949	Handler.get_name	get_name(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/__init__.py:948-949.
 Lib/logging/__init__.py	951	957	Handler.set_name	set_name(self, name)	modelled	bytecode-wp-w17k-Lib-logging---init---py-Handler-set-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	961	966	Handler.createLock	createLock(self)	todo		
 Lib/logging/__init__.py	968	969	Handler._at_fork_reinit	_at_fork_reinit(self)	todo		
@@ -61,8 +61,8 @@ Lib/logging/__init__.py	985	989	Handler.setLevel	setLevel(self, level)	todo
 Lib/logging/__init__.py	991	1002	Handler.format	format(self, record)	modelled	bytecode-wp-w8j-Lib-logging---init---py-Handler-format	candidates:calstat-calendar-formatstring-width; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1004	1012	Handler.emit	emit(self, record)	modelled	bytecode-wp-w8j-Lib-logging---init---py-Handler-emit	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1014	1031	Handler.handle	handle(self, record)	modelled	bytecode-wp-w8j-Lib-logging---init---py-Handler-handle	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	1033	1037	Handler.setFormatter	setFormatter(self, fmt)	todo		
-Lib/logging/__init__.py	1039	1046	Handler.flush	flush(self)	todo		
+Lib/logging/__init__.py	1033	1037	Handler.setFormatter	setFormatter(self, fmt)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/__init__.py:1033-1037.
+Lib/logging/__init__.py	1039	1046	Handler.flush	flush(self)	excluded		no-behaviour: AST-verified stub in Lib/logging/__init__.py:1039-1046 (docstring/pass/.../raise NotImplementedError only).
 Lib/logging/__init__.py	1048	1061	Handler.close	close(self)	modelled	bytecode-wp-w17k-Lib-logging---init---py-Handler-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1063	1108	Handler.handleError	handleError(self, record)	todo		
 Lib/logging/__init__.py	1110	1112	Handler.__repr__	__repr__(self)	modelled	bytecode-wp-w8j-Lib-logging---init---py-Handler---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -81,13 +81,13 @@ Lib/logging/__init__.py	1293	1294	_StderrHandler.stream	stream(self)	todo
 Lib/logging/__init__.py	1310	1314	PlaceHolder.__init__	__init__(self, alogger)	todo		
 Lib/logging/__init__.py	1316	1321	PlaceHolder.append	append(self, alogger)	modelled	bytecode-wp-w8j-Lib-logging---init---py-PlaceHolder-append	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1327	1338	setLoggerClass	setLoggerClass(klass)	modelled	bytecode-wp-w8j-Lib-logging---init---py-setLoggerClass	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	1340	1344	getLoggerClass	getLoggerClass()	todo		
+Lib/logging/__init__.py	1340	1344	getLoggerClass	getLoggerClass()	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/__init__.py:1340-1344.
 Lib/logging/__init__.py	1351	1360	Manager.__init__	__init__(self, rootnode)	modelled	bytecode-wp-w17k-Lib-logging---init---py-Manager---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	1363	1364	Manager.disable	disable(self)	todo		
+Lib/logging/__init__.py	1363	1364	Manager.disable	disable(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/__init__.py:1363-1364.
 Lib/logging/__init__.py	1367	1368	Manager.disable	disable(self, value)	todo		
 Lib/logging/__init__.py	1370	1399	Manager.getLogger	getLogger(self, name)	todo		
 Lib/logging/__init__.py	1401	1409	Manager.setLoggerClass	setLoggerClass(self, klass)	modelled	bytecode-wp-w8j-Lib-logging---init---py-Manager-setLoggerClass	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	1411	1416	Manager.setLogRecordFactory	setLogRecordFactory(self, factory)	todo		
+Lib/logging/__init__.py	1411	1416	Manager.setLogRecordFactory	setLogRecordFactory(self, factory)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/__init__.py:1411-1416.
 Lib/logging/__init__.py	1418	1440	Manager._fixupParents	_fixupParents(self, alogger)	modelled	bytecode-wp-w8j-Lib-logging---init---py-Manager--fixupParents	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1442	1453	Manager._fixupChildren	_fixupChildren(self, ph, alogger)	modelled	bytecode-wp-w17k-Lib-logging---init---py-Manager--fixupChildren	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1455	1465	Manager._clear_cache	_clear_cache(self)	modelled	bytecode-wp-w8j-Lib-logging---init---py-Manager--clear-cache	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -150,10 +150,10 @@ Lib/logging/__init__.py	2229	2237	debug	debug(msg, *args, **kwargs)	modelled	byt
 Lib/logging/__init__.py	2239	2247	log	log(level, msg, *args, **kwargs)	modelled	bytecode-wp-w9a-Lib-logging---init---py-log	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	2249	2254	disable	disable(level=CRITICAL)	todo		
 Lib/logging/__init__.py	2256	2287	shutdown	shutdown(handlerList=_handlerList)	modelled	bytecode-wp-w17k-Lib-logging---init---py-shutdown	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	2306	2307	NullHandler.handle	handle(self, record)	todo		
-Lib/logging/__init__.py	2309	2310	NullHandler.emit	emit(self, record)	todo		
-Lib/logging/__init__.py	2312	2313	NullHandler.createLock	createLock(self)	todo		
-Lib/logging/__init__.py	2315	2316	NullHandler._at_fork_reinit	_at_fork_reinit(self)	todo		
+Lib/logging/__init__.py	2306	2307	NullHandler.handle	handle(self, record)	excluded		no-behaviour: AST-verified stub in Lib/logging/__init__.py:2306-2307 (docstring/pass/.../raise NotImplementedError only).
+Lib/logging/__init__.py	2309	2310	NullHandler.emit	emit(self, record)	excluded		no-behaviour: AST-verified stub in Lib/logging/__init__.py:2309-2310 (docstring/pass/.../raise NotImplementedError only).
+Lib/logging/__init__.py	2312	2313	NullHandler.createLock	createLock(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/__init__.py:2312-2313.
+Lib/logging/__init__.py	2315	2316	NullHandler._at_fork_reinit	_at_fork_reinit(self)	excluded		no-behaviour: AST-verified stub in Lib/logging/__init__.py:2315-2316 (docstring/pass/.../raise NotImplementedError only).
 Lib/logging/__init__.py	2322	2340	_showwarning	_showwarning(message, category, filename, lineno, file=None, line=None)	modelled	bytecode-wp-w17k-Lib-logging---init---py--showwarning	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	2342	2356	captureWarnings	captureWarnings(capture)	modelled	bytecode-wp-w9a-Lib-logging---init---py-captureWarnings	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	2359	2369	__getattr__	__getattr__(name)	todo		changed-in-3.15: new function

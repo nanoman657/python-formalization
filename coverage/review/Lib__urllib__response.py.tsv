@@ -1,0 +1,12 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/urllib/response.py	24	addbase.__repr__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w14d-Lib-urllib-response-py-addbase---repr-- in Wave14d) for Lib/urllib/response.py:addbase.__repr__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/urllib/response.py	28	addbase.__enter__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w14d-Lib-urllib-response-py-addbase---enter-- in Wave14d) for Lib/urllib/response.py:addbase.__enter__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/urllib/response.py	33	addbase.__exit__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18v-Lib-urllib-response-py-addbase---exit-- in Wave18v) for Lib/urllib/response.py:addbase.__exit__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/urllib/response.py	40	addclosehook.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18v-Lib-urllib-response-py-addclosehook---init-- in Wave18v) for Lib/urllib/response.py:addclosehook.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/urllib/response.py	45	addclosehook.close	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17aw-Lib-urllib-response-py-addclosehook-close in Wave17aw) for Lib/urllib/response.py:addclosehook.close with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/urllib/response.py	60	addinfo.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18v-Lib-urllib-response-py-addinfo---init-- in Wave18v) for Lib/urllib/response.py:addinfo.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/urllib/response.py	64	addinfo.info	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self.headers (:65), one field with no branch.
+Lib/urllib/response.py	71	addinfourl.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18v-Lib-urllib-response-py-addinfourl---init-- in Wave18v) for Lib/urllib/response.py:addinfourl.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/urllib/response.py	77	addinfourl.status	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self.code (:78), one field with no branch.
+Lib/urllib/response.py	80	addinfourl.getcode	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self.code (:81), one field with no branch.
+Lib/urllib/response.py	83	addinfourl.geturl	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self.url (:84), one field with no branch.

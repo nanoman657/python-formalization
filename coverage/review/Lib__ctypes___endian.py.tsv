@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/ctypes/_endian.py	6	_other_endian	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17u-Lib-ctypes--endian-py--other-endian in Wave17u) for Lib/ctypes/_endian.py:_other_endian with E37-filtered non-hollow spec and 0-axiom Lean proof.

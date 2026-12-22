@@ -7,10 +7,10 @@ Lib/email/feedparser.py	79	95	BufferedSubFile.readline	readline(self)	todo
 Lib/email/feedparser.py	97	100	BufferedSubFile.unreadline	unreadline(self, line)	todo		
 Lib/email/feedparser.py	102	121	BufferedSubFile.push	push(self, data)	todo		
 Lib/email/feedparser.py	123	124	BufferedSubFile.pushlines	pushlines(self, lines)	todo		
-Lib/email/feedparser.py	126	127	BufferedSubFile.__iter__	__iter__(self)	todo		
+Lib/email/feedparser.py	126	127	BufferedSubFile.__iter__	__iter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/email/feedparser.py:126-127.
 Lib/email/feedparser.py	129	133	BufferedSubFile.__next__	__next__(self)	todo		
 Lib/email/feedparser.py	139	167	FeedParser.__init__	__init__(self, _factory=None, *, policy=compat32)	modelled	bytecode-wp-w17d-Lib-email-feedparser-py-FeedParser---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/feedparser.py	170	171	FeedParser._set_headersonly	_set_headersonly(self)	todo		
+Lib/email/feedparser.py	170	171	FeedParser._set_headersonly	_set_headersonly(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/email/feedparser.py:170-171.
 Lib/email/feedparser.py	173	176	FeedParser.feed	feed(self, data)	todo		
 Lib/email/feedparser.py	178	182	FeedParser._call_parse	_call_parse(self)	todo		
 Lib/email/feedparser.py	184	195	FeedParser.close	close(self)	modelled	bytecode-wp-w5b-Lib-email-feedparser-py-FeedParser-close	bytecode-wp (CPython 3.15.2, E37 external spec)

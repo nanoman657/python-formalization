@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/__future__.py	83	_Feature.__init__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified field-only __init__ in Lib/__future__.py:83-86.
+Lib/__future__.py	88	_Feature.getOptionalRelease	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/__future__.py:88-93.
+Lib/__future__.py	95	_Feature.getMandatoryRelease	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/__future__.py:95-101.
+Lib/__future__.py	103	_Feature.__repr__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w9b-Lib---future---py--Feature---repr-- in Wave9b) for Lib/__future__.py:_Feature.__repr__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

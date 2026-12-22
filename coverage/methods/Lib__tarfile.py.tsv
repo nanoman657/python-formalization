@@ -28,7 +28,7 @@ Lib/tarfile.py	639	641	_StreamProxy.read	read(self, size)	todo		candidates:pyio-
 Lib/tarfile.py	643	653	_StreamProxy.getcomptype	getcomptype(self)	todo		
 Lib/tarfile.py	655	656	_StreamProxy.close	close(self)	todo		
 Lib/tarfile.py	668	691	_FileInFile.__init__	__init__(self, fileobj, offset, size, name, blockinfo=None)	todo		
-Lib/tarfile.py	693	694	_FileInFile.flush	flush(self)	todo		
+Lib/tarfile.py	693	694	_FileInFile.flush	flush(self)	excluded		no-behaviour: AST-verified stub in Lib/tarfile.py:693-694 (docstring/pass/.../raise NotImplementedError only).
 Lib/tarfile.py	697	698	_FileInFile.mode	mode(self)	modelled	bytecode-wp-w7d-Lib-tarfile-py--FileInFile-mode	candidates:calstat-statistics-mode-spec; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	700	701	_FileInFile.readable	readable(self)	modelled	bytecode-wp-w7d-Lib-tarfile-py--FileInFile-readable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	703	704	_FileInFile.writable	writable(self)	modelled	bytecode-wp-w7d-Lib-tarfile-py--FileInFile-writable	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -46,16 +46,16 @@ Lib/tarfile.py	804	806	AbsoluteLinkError.__init__	__init__(self, tarinfo)	modell
 Lib/tarfile.py	809	813	LinkOutsideDestinationError.__init__	__init__(self, tarinfo, path)	modelled	bytecode-wp-w17f-Lib-tarfile-py-LinkOutsideDestinationError---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	816	820	LinkFallbackError.__init__	__init__(self, tarinfo, path)	modelled	bytecode-wp-w17f-Lib-tarfile-py-LinkFallbackError---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	827	907	_get_filtered_attrs	_get_filtered_attrs(member, dest_path, for_data=True)	todo		changed-in-3.15:
-Lib/tarfile.py	909	910	fully_trusted_filter	fully_trusted_filter(member, dest_path)	todo		
+Lib/tarfile.py	909	910	fully_trusted_filter	fully_trusted_filter(member, dest_path)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/tarfile.py:909-910.
 Lib/tarfile.py	912	916	tar_filter	tar_filter(member, dest_path)	todo		
 Lib/tarfile.py	918	922	data_filter	data_filter(member, dest_path)	todo		
 Lib/tarfile.py	979	1001	TarInfo.__init__	__init__(self, name='')	modelled	bytecode-wp-w17f-Lib-tarfile-py-TarInfo---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	1004	1010	TarInfo.tarfile	tarfile(self)	modelled	bytecode-wp-w7e-Lib-tarfile-py-TarInfo-tarfile	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	1013	1019	TarInfo.tarfile	tarfile(self, tarfile)	todo		
 Lib/tarfile.py	1022	1024	TarInfo.path	path(self)	excluded		trivial: returns self.name (:1024), one field with no branch.
-Lib/tarfile.py	1027	1028	TarInfo.path	path(self, name)	todo		
+Lib/tarfile.py	1027	1028	TarInfo.path	path(self, name)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/tarfile.py:1027-1028.
 Lib/tarfile.py	1031	1033	TarInfo.linkpath	linkpath(self)	excluded		trivial: returns self.linkname (:1033), one field with no branch.
-Lib/tarfile.py	1036	1037	TarInfo.linkpath	linkpath(self, linkname)	todo		
+Lib/tarfile.py	1036	1037	TarInfo.linkpath	linkpath(self, linkname)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/tarfile.py:1036-1037.
 Lib/tarfile.py	1039	1040	TarInfo.__repr__	__repr__(self)	modelled	bytecode-wp-w7e-Lib-tarfile-py-TarInfo---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	1042	1068	TarInfo.replace	replace(self, *, name=_KEEP, mtime=_KEEP, mode=_KEEP, linkname=_KEEP, uid=_KEEP, gid=_KEEP, uname=_KEEP, gname=_KEEP, deep=True, _KEEP=_KEEP)	todo		candidates:strsearch-replace-str-bytes
 Lib/tarfile.py	1070	1096	TarInfo.get_info	get_info(self)	modelled	bytecode-wp-w7e-Lib-tarfile-py-TarInfo-get-info	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -38,8 +38,8 @@ Lib/concurrent/futures/_base.py	495	534	Future.set_running_or_notify_cancel	set_
 Lib/concurrent/futures/_base.py	536	549	Future.set_result	set_result(self, result)	todo		
 Lib/concurrent/futures/_base.py	551	564	Future.set_exception	set_exception(self, exception)	todo		
 Lib/concurrent/futures/_base.py	566	591	Future._get_snapshot	_get_snapshot(self)	modelled	bytecode-wp-w10h-Lib-concurrent-futures--base-py-Future--get-snapshot	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/concurrent/futures/_base.py	598	608	Executor.submit	submit(self, fn, /, *args, **kwargs)	todo		
+Lib/concurrent/futures/_base.py	598	608	Executor.submit	submit(self, fn, /, *args, **kwargs)	excluded		no-behaviour: AST-verified stub in Lib/concurrent/futures/_base.py:598-608 (docstring/pass/.../raise NotImplementedError only).
 Lib/concurrent/futures/_base.py	610	678	Executor.map	map(self, fn, *iterables, timeout=None, chunksize=1, buffersize=None)	todo		
-Lib/concurrent/futures/_base.py	680	694	Executor.shutdown	shutdown(self, wait=True, *, cancel_futures=False)	todo		
-Lib/concurrent/futures/_base.py	696	697	Executor.__enter__	__enter__(self)	todo		
+Lib/concurrent/futures/_base.py	680	694	Executor.shutdown	shutdown(self, wait=True, *, cancel_futures=False)	excluded		no-behaviour: AST-verified stub in Lib/concurrent/futures/_base.py:680-694 (docstring/pass/.../raise NotImplementedError only).
+Lib/concurrent/futures/_base.py	696	697	Executor.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/concurrent/futures/_base.py:696-697.
 Lib/concurrent/futures/_base.py	699	701	Executor.__exit__	__exit__(self, exc_type, exc_val, exc_tb)	modelled	bytecode-wp-w10h-Lib-concurrent-futures--base-py-Executor---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)

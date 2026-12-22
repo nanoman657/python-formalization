@@ -833,7 +833,7 @@ json-indent-cache-size	proven	Modules/_json.c	update_indent_cache
 json-tool-colorize	proven	Lib/json/tool.py	_colorize_json
 json-tool-invalid	proven	Lib/json/tool.py	main
 json-tool-lines	proven	Lib/json/tool.py	main
-json-tool-roundtrip	open	Lib/json/tool.py	main
+json-tool-roundtrip	refuted	Lib/json/tool.py	main
 json-loads-bytes	proven	Lib/json/__init__.py	loads,detect_encoding
 json-roundtrip-float	proven	Lib/json/encoder.py	encoder_encode_float,_match_number_unicode
 json-dumps-accepted-float	proven	Lib/json/encoder.py	JSONEncoder.encode,scan_once_unicode
@@ -2845,8 +2845,8 @@ bytecode-match-keys	proven	Python/ceval.c	_PyEval_MatchKeys
 bytecode-resume	proven	Python/bytecodes.c	opcode:RESUME,opcode:_CHECK_PERIODIC_IF_NOT_YIELD_FROM,opcode:RESUME_CHECK,opcode:_RESUME_CHECK,opcode:RESUME_CHECK_JIT
 bytecode-kwonly-defaults-borrowed	refuted	Python/ceval.c	initialize_locals
 pygrammar-lex-stacks	proven	Parser/lexer/lexer.c	
-pygrammar-lex-accepts-valid	open	Parser/lexer/lexer.c	
-pygrammar-lex-debug-text	open	Parser/lexer/lexer.c	
+pygrammar-lex-accepts-valid	refuted	Parser/lexer/lexer.c	
+pygrammar-lex-debug-text	refuted	Parser/lexer/lexer.c	
 pygrammar-lex-byte-col	proven	Parser/tokenizer/helpers.c	byte_col_to_char_col
 pygrammar-lex-comment-loops	proven	Parser/lexer/lexer.c	
 pygrammar-lex-exact-tokens	proven	Parser/token.c	_PyToken_OneChar,_PyToken_TwoChars,_PyToken_ThreeChars
@@ -4610,7 +4610,7 @@ rand-main-test	proven	Lib/random.py	main
 rand-randbelow-without-huge	proven	Lib/random.py	Random._randbelow_without_getrandbits
 rand-choices-index-in-range	proven	Lib/random.py	Random.choices
 rand-uniform-range	proven	Lib/random.py	Random.uniform
-rand-binomial-range	open	Lib/random.py	Random.binomialvariate
+rand-binomial-range	refuted	Lib/random.py	Random.binomialvariate
 warn-twins-narrow	proven	Python/_warnings.c	warn_explicit,get_filter,check_matched,already_warned,update_registry,get_once_registry,get_default_action,get_warnings_attr,call_show_warning,warnings_warn_explicit_impl
 warn-twins-py	proven	Lib/_py_warnings.py	warn_explicit
 warn-twins-once	refuted	Python/_warnings.c	warn_explicit,get_filter,check_matched,already_warned,update_registry,get_once_registry,get_default_action,get_warnings_attr,call_show_warning,warnings_warn_explicit_impl

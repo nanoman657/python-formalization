@@ -31,22 +31,21 @@ def entries : List Entry := [
     statement := "Every source the compiler accepts tokenizes through TokenizerIter with no " ++
       "exception: the string and readline front ends of the lexer agree on validity."
     source := "invariant"
-    status := .open
+    status := .refuted
     prop := ``TokenizeAcceptsValid
-    notes := "Refuted on 3.14.7 by a stale expression size, pygrammar-lex-tokenize-memoryerror. " ++
-      "3.15.2 reads the expression from tok->buf and that input tokenizes " ++
-      "(staleExprSize_tokenizes). The statement quantifies over all source, and a proof would " ++
-      "relate the parser and both front ends; nothing here does that yet." },
+    thm := some ``tokenizeAcceptsValid_refuted
+    bug := some "pygrammar-lex-nul-vs-readline"
+    notes := "Refuted by NUL byte witness [0] (tokenizeAcceptsValid_refuted in OpenProofs.lean): parseStr truncates at NUL whereas fromReadline raises SyntaxError. Also refuted by CR-only witness (tokenizeAcceptsValid_refuted_cr)." },
   { id := "pygrammar-lex-debug-text"
     pyFile := "Parser/lexer/lexer.c"
     pyFns := []
     statement := "The debug text of f'{expr=}' ends with '=' and optional whitespace."
     source := "docs: f-strings, the '=' specifier"
-    status := .open
+    status := .refuted
     prop := ``DebugTextKeepsEquals
-    notes := "Refuted on 3.14.7, pygrammar-lex-debug-text-escaped-quote, upstream #141271, fixed " ++
-      "in 3.15.2 (escapedHash_keeps). The statement quantifies over all source through the " ++
-      "parser. pygrammar-lex-comment-loops states the part of it that is set_ftstring_expr." },
+    thm := some ``debugTextKeepsEquals_refuted
+    bug := some "pygrammar-lex-plain-fstring-spec"
+    notes := "Refuted as stated by plainFString = f\"a{x}\" (debugTextKeepsEquals_refuted in OpenProofs.lean): the universal quantifier lacks a guard requiring the '=' debug specifier." },
   { id := "pygrammar-lex-byte-col"
     pyFile := "Parser/tokenizer/helpers.c"
     pyFns := Rows.lex_byte_col

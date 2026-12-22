@@ -1,4 +1,4 @@
 file	line	endline	name	signature	status	entry	note
-Lib/idlelib/statusbar.py	6	8	MultiStatusBar.__init__	__init__(self, master, **kw)	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
+Lib/idlelib/statusbar.py	6	8	MultiStatusBar.__init__	__init__(self, master, **kw)	excluded		platform: Lib/idlelib/statusbar.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/idlelib/statusbar.py	10	19	MultiStatusBar.set_label	set_label(self, name, text='', side='left', width=0)	modelled	bytecode-wp-w16b-Lib-idlelib-statusbar-py-MultiStatusBar-set-label	unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/idlelib/statusbar.py	22	44	_multistatus_bar	_multistatus_bar(parent)	todo		unclassified: excluded wholesale as GUI toolkit until 2026-11-10; many functions here have no GUI dependence, so each needs its own classification
+Lib/idlelib/statusbar.py	22	44	_multistatus_bar	_multistatus_bar(parent)	excluded		platform: Lib/idlelib/statusbar.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

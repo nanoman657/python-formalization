@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/multiprocessing/popen_spawn_posix.py	17	_DupFd.__init__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/popen_spawn_posix.py:17-18.
+Lib/multiprocessing/popen_spawn_posix.py	19	_DupFd.detach	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self.fd (:20), one field with no branch.

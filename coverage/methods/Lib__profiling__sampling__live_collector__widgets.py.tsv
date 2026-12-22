@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
-Lib/profiling/sampling/live_collector/widgets.py	40	49	Widget.__init__	__init__(self, display, colors)	todo		changed-in-3.15: new function
-Lib/profiling/sampling/live_collector/widgets.py	52	64	Widget.render	render(self, line, width, **kwargs)	todo		changed-in-3.15: new function
+Lib/profiling/sampling/live_collector/widgets.py	40	49	Widget.__init__	__init__(self, display, colors)	excluded		trivial: AST-verified field-only __init__ in Lib/profiling/sampling/live_collector/widgets.py:40-49.
+Lib/profiling/sampling/live_collector/widgets.py	52	64	Widget.render	render(self, line, width, **kwargs)	excluded		no-behaviour: AST-verified stub in Lib/profiling/sampling/live_collector/widgets.py:52-64 (docstring/pass/.../raise NotImplementedError only).
 Lib/profiling/sampling/live_collector/widgets.py	66	68	Widget.add_str	add_str(self, line, col, text, attr=0)	modelled	bytecode-wp-w12o-Lib-profiling-sampling-live-collector-widgets-py-Widget-add-str	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/live_collector/widgets.py	74	76	ProgressBarWidget.render	render(self, line, width, **kwargs)	modelled	bytecode-wp-w12o-Lib-profiling-sampling-live-collector-widgets-py-ProgressBarWidget-render	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/live_collector/widgets.py	78	105	ProgressBarWidget.render_bar	render_bar(self, filled, total, max_width, fill_char='█', empty_char='░')	todo		changed-in-3.15: new function

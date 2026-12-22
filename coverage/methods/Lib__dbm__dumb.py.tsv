@@ -17,7 +17,7 @@ Lib/dbm/dumb.py	260	264	_Database.iterkeys	iterkeys(self)	todo
 Lib/dbm/dumb.py	267	271	_Database.__len__	__len__(self)	todo		
 Lib/dbm/dumb.py	273	277	_Database.close	close(self)	modelled	bytecode-wp-w18d-Lib-dbm-dumb-py--Database-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/dumb.py	281	282	_Database._chmod	_chmod(self, file)	todo		
-Lib/dbm/dumb.py	284	285	_Database.__enter__	__enter__(self)	todo		
+Lib/dbm/dumb.py	284	285	_Database.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/dbm/dumb.py:284-285.
 Lib/dbm/dumb.py	287	288	_Database.__exit__	__exit__(self, *args)	modelled	bytecode-wp-w18d-Lib-dbm-dumb-py--Database---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/dumb.py	290	316	_Database.reorganize	reorganize(self)	todo		changed-in-3.15: new function
 Lib/dbm/dumb.py	320	346	open	open(file, flag='c', mode=438)	modelled	bytecode-wp-w17u-Lib-dbm-dumb-py-open	bytecode-wp (CPython 3.15.2, E37 external spec)

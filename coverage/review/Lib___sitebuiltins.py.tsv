@@ -1,0 +1,7 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/_sitebuiltins.py	14	Quitter.__init__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified field-only __init__ in Lib/_sitebuiltins.py:14-16.
+Lib/_sitebuiltins.py	17	Quitter.__repr__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w9h-Lib--sitebuiltins-py-Quitter---repr-- in Wave9h) for Lib/_sitebuiltins.py:Quitter.__repr__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_sitebuiltins.py	19	Quitter.__call__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17n-Lib--sitebuiltins-py-Quitter---call-- in Wave17n) for Lib/_sitebuiltins.py:Quitter.__call__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_sitebuiltins.py	60	_Printer.__repr__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w9h-Lib--sitebuiltins-py--Printer---repr-- in Wave9h) for Lib/_sitebuiltins.py:_Printer.__repr__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_sitebuiltins.py	67	_Printer.__call__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w9h-Lib--sitebuiltins-py--Printer---call-- in Wave9h) for Lib/_sitebuiltins.py:_Printer.__call__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_sitebuiltins.py	96	_Helper.__repr__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w9h-Lib--sitebuiltins-py--Helper---repr-- in Wave9h) for Lib/_sitebuiltins.py:_Helper.__repr__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

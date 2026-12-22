@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/ensurepip/_uninstall.py	8	_main	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments

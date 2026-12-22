@@ -67,3 +67,4 @@ Lib/urllib/parse.py	1383	splitattr	FAITHFUL	-	-	-	Deprecated wrapper that warns 
 Lib/urllib/parse.py	1390	_splitattr	FAITHFUL	yes	yes	yes	LegacySplit requires the words to rejoin with ';' to the input and contain no ';', which determines url.split(';').
 Lib/urllib/parse.py	1397	splitvalue	FAITHFUL	-	-	-	Deprecated wrapper that warns and returns _splitvalue(attr), which legacy-split pins.
 Lib/urllib/parse.py	1404	_splitvalue	FAITHFUL	yes	yes	yes	LegacySplit's CutFirst fixes the cut at the first '=' uniquely.
+Lib/urllib/parse.py	697	urljoin	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17a-Lib-urllib-parse-py-urljoin in Wave17a) for Lib/urllib/parse.py:urljoin with E37-filtered non-hollow spec and 0-axiom Lean proof.

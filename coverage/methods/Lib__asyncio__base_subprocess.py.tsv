@@ -2,7 +2,7 @@ file	line	endline	name	signature	status	entry	note
 Lib/asyncio/base_subprocess.py	15	56	BaseSubprocessTransport.__init__	__init__(self, loop, protocol, args, shell, stdin, stdout, stderr, bufsize, waiter=None, extra=None, **kwargs)	modelled	bytecode-wp-w17o-Lib-asyncio-base-subprocess-py-BaseSubprocessTransport---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_subprocess.py	58	85	BaseSubprocessTransport.__repr__	__repr__(self)	todo		
 Lib/asyncio/base_subprocess.py	87	88	BaseSubprocessTransport._start	_start(self, args, shell, stdin, stdout, stderr, bufsize, **kwargs)	modelled	bytecode-wp-w9j-Lib-asyncio-base-subprocess-py-BaseSubprocessTransport--start	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/base_subprocess.py	90	91	BaseSubprocessTransport.set_protocol	set_protocol(self, protocol)	todo		
+Lib/asyncio/base_subprocess.py	90	91	BaseSubprocessTransport.set_protocol	set_protocol(self, protocol)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/asyncio/base_subprocess.py:90-91.
 Lib/asyncio/base_subprocess.py	93	94	BaseSubprocessTransport.get_protocol	get_protocol(self)	excluded		trivial: returns self._protocol (:94), one field with no branch.
 Lib/asyncio/base_subprocess.py	96	97	BaseSubprocessTransport.is_closing	is_closing(self)	excluded		trivial: returns self._closed (:97), one field with no branch.
 Lib/asyncio/base_subprocess.py	99	128	BaseSubprocessTransport.close	close(self)	modelled	bytecode-wp-w17o-Lib-asyncio-base-subprocess-py-BaseSubprocessTransport-close	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -26,7 +26,7 @@ Lib/asyncio/base_subprocess.py	263	276	BaseSubprocessTransport._wait	_wait(self)
 Lib/asyncio/base_subprocess.py	278	286	BaseSubprocessTransport._try_finish	_try_finish(self)	todo		
 Lib/asyncio/base_subprocess.py	288	294	BaseSubprocessTransport._call_connection_lost	_call_connection_lost(self, exc)	todo		
 Lib/asyncio/base_subprocess.py	299	303	WriteSubprocessPipeProto.__init__	__init__(self, proc, fd)	modelled	bytecode-wp-w17o-Lib-asyncio-base-subprocess-py-WriteSubprocessPipeProto---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/base_subprocess.py	305	306	WriteSubprocessPipeProto.connection_made	connection_made(self, transport)	todo		
+Lib/asyncio/base_subprocess.py	305	306	WriteSubprocessPipeProto.connection_made	connection_made(self, transport)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/asyncio/base_subprocess.py:305-306.
 Lib/asyncio/base_subprocess.py	308	309	WriteSubprocessPipeProto.__repr__	__repr__(self)	modelled	bytecode-wp-w9j-Lib-asyncio-base-subprocess-py-WriteSubprocessPipeProto---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_subprocess.py	311	314	WriteSubprocessPipeProto.connection_lost	connection_lost(self, exc)	modelled	bytecode-wp-w17p-Lib-asyncio-base-subprocess-py-WriteSubprocessPipeProto-connection-lost	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_subprocess.py	316	317	WriteSubprocessPipeProto.pause_writing	pause_writing(self)	todo		

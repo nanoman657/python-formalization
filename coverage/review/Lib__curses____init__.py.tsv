@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/curses/__init__.py	26	initscr	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/curses/__init__.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/curses/__init__.py	43	start_color	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/curses/__init__.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/curses/__init__.py	62	wrapper	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/curses/__init__.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

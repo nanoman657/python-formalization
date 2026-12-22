@@ -40,7 +40,7 @@ Lib/multiprocessing/pool.py	507	525	Pool._handle_workers	_handle_workers(cls, ca
 Lib/multiprocessing/pool.py	528	571	Pool._handle_tasks	_handle_tasks(taskqueue, put, outqueue, pool, cache)	todo		
 Lib/multiprocessing/pool.py	574	631	Pool._handle_results	_handle_results(outqueue, get, cache)	modelled	bytecode-wp-w11q-Lib-multiprocessing-pool-py-Pool--handle-results	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/pool.py	634	640	Pool._get_tasks	_get_tasks(func, it, size)	todo		
-Lib/multiprocessing/pool.py	642	645	Pool.__reduce__	__reduce__(self)	todo		
+Lib/multiprocessing/pool.py	642	645	Pool.__reduce__	__reduce__(self)	excluded		no-behaviour: AST-verified stub in Lib/multiprocessing/pool.py:642-645 (docstring/pass/.../raise NotImplementedError only).
 Lib/multiprocessing/pool.py	647	652	Pool.close	close(self)	modelled	bytecode-wp-w11q-Lib-multiprocessing-pool-py-Pool-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/pool.py	654	657	Pool.terminate	terminate(self)	modelled	bytecode-wp-w11q-Lib-multiprocessing-pool-py-Pool-terminate	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/pool.py	659	669	Pool.join	join(self)	modelled	bytecode-wp-w11q-Lib-multiprocessing-pool-py-Pool-join	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -57,7 +57,7 @@ Lib/multiprocessing/pool.py	776	784	ApplyResult._set	_set(self, i, obj)	todo
 Lib/multiprocessing/pool.py	796	807	MapResult.__init__	__init__(self, pool, chunksize, length, callback, error_callback)	modelled	bytecode-wp-w11r-Lib-multiprocessing-pool-py-MapResult---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/pool.py	809	831	MapResult._set	_set(self, i, success_result)	modelled	bytecode-wp-w11r-Lib-multiprocessing-pool-py-MapResult--set	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/pool.py	839	848	IMapIterator.__init__	__init__(self, pool)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-pool-py-IMapIterator---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/pool.py	850	851	IMapIterator.__iter__	__iter__(self)	todo		
+Lib/multiprocessing/pool.py	850	851	IMapIterator.__iter__	__iter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/pool.py:850-851.
 Lib/multiprocessing/pool.py	853	873	IMapIterator.next	next(self, timeout=None)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-pool-py-IMapIterator-next	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/pool.py	877	892	IMapIterator._set	_set(self, i, obj)	modelled	bytecode-wp-w11r-Lib-multiprocessing-pool-py-IMapIterator--set	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/pool.py	894	900	IMapIterator._set_length	_set_length(self, length)	modelled	bytecode-wp-w11r-Lib-multiprocessing-pool-py-IMapIterator--set-length	bytecode-wp (CPython 3.15.2, E37 external spec)

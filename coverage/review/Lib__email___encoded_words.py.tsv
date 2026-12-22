@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/email/_encoded_words.py	204	encode	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w5a-Lib-email--encoded-words-py-encode in Wave5a) for Lib/email/_encoded_words.py:encode with E37-filtered non-hollow spec and 0-axiom Lean proof.

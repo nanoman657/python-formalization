@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/idlelib/idle_test/tkinter_testing_utils.py	5	run_in_tk_mainloop	FAITHFUL	-	-	-	Exclusion reason verified: test-support: Lib/idlelib/idle_test/tkinter_testing_utils.py is part of CPython's test suite/idle_test, not runtime stdlib behaviour.

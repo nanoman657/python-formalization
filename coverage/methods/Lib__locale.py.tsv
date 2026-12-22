@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Lib/locale.py	32	36	_strcoll	_strcoll(a, b)	modelled	bytecode-wp-w8e-Lib-locale-py--strcoll	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/locale.py	38	42	_strxfrm	_strxfrm(s)	todo		
+Lib/locale.py	38	42	_strxfrm	_strxfrm(s)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/locale.py:38-42.
 Lib/locale.py	108	112	localeconv	localeconv()	todo		
 Lib/locale.py	121	134	_grouping_intervals	_grouping_intervals(grouping)	todo		
 Lib/locale.py	137	165	_group	_group(s, monetary=False)	modelled	bytecode-wp-w17h-Lib-locale-py--group	bytecode-wp (CPython 3.15.2, E37 external spec)

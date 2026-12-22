@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/idlelib/autoexpand.py	22	AutoExpand.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/autoexpand.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/autoexpand.py	27	AutoExpand.expand_word_event	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15f-Lib-idlelib-autoexpand-py-AutoExpand-expand-word-event in Wave15f) for Lib/idlelib/autoexpand.py:AutoExpand.expand_word_event with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/autoexpand.py	54	AutoExpand.getwords	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/autoexpand.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/autoexpand.py	85	AutoExpand.getprevword	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15f-Lib-idlelib-autoexpand-py-AutoExpand-getprevword in Wave15f) for Lib/idlelib/autoexpand.py:AutoExpand.getprevword with E37-filtered non-hollow spec and 0-axiom Lean proof.

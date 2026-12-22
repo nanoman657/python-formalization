@@ -29,14 +29,14 @@ Lib/bdb.py	403	416	Bdb.dispatch_opcode	dispatch_opcode(self, frame, arg)	modelle
 Lib/bdb.py	422	429	Bdb.is_skipped_module	is_skipped_module(self, module_name)	modelled	bytecode-wp-w17s-Lib-bdb-py-Bdb-is-skipped-module	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	431	444	Bdb.stop_here	stop_here(self, frame)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-stop-here	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	446	471	Bdb.break_here	break_here(self, frame)	todo		
-Lib/bdb.py	473	478	Bdb.do_clear	do_clear(self, arg)	todo		
+Lib/bdb.py	473	478	Bdb.do_clear	do_clear(self, arg)	excluded		no-behaviour: AST-verified stub in Lib/bdb.py:473-478 (docstring/pass/.../raise NotImplementedError only).
 Lib/bdb.py	480	489	Bdb.break_anywhere	break_anywhere(self, frame)	modelled	bytecode-wp-w17s-Lib-bdb-py-Bdb-break-anywhere	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	491	499	Bdb._lineno_in_frame	_lineno_in_frame(self, lineno, frame)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb--lineno-in-frame	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/bdb.py	504	506	Bdb.user_call	user_call(self, frame, argument_list)	todo		
-Lib/bdb.py	508	510	Bdb.user_line	user_line(self, frame)	todo		
-Lib/bdb.py	512	514	Bdb.user_return	user_return(self, frame, return_value)	todo		
-Lib/bdb.py	516	518	Bdb.user_exception	user_exception(self, frame, exc_info)	todo		
-Lib/bdb.py	520	522	Bdb.user_opcode	user_opcode(self, frame)	todo		
+Lib/bdb.py	504	506	Bdb.user_call	user_call(self, frame, argument_list)	excluded		no-behaviour: AST-verified stub in Lib/bdb.py:504-506 (docstring/pass/.../raise NotImplementedError only).
+Lib/bdb.py	508	510	Bdb.user_line	user_line(self, frame)	excluded		no-behaviour: AST-verified stub in Lib/bdb.py:508-510 (docstring/pass/.../raise NotImplementedError only).
+Lib/bdb.py	512	514	Bdb.user_return	user_return(self, frame, return_value)	excluded		no-behaviour: AST-verified stub in Lib/bdb.py:512-514 (docstring/pass/.../raise NotImplementedError only).
+Lib/bdb.py	516	518	Bdb.user_exception	user_exception(self, frame, exc_info)	excluded		no-behaviour: AST-verified stub in Lib/bdb.py:516-518 (docstring/pass/.../raise NotImplementedError only).
+Lib/bdb.py	520	522	Bdb.user_opcode	user_opcode(self, frame)	excluded		no-behaviour: AST-verified stub in Lib/bdb.py:520-522 (docstring/pass/.../raise NotImplementedError only).
 Lib/bdb.py	524	534	Bdb._set_trace_opcodes	_set_trace_opcodes(self, trace_opcodes)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb--set-trace-opcodes	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	536	554	Bdb._set_stopinfo	_set_stopinfo(self, stopframe, returnframe, stoplineno=0, opcode=False, cmdframe=None, cmdlineno=None)	modelled	bytecode-wp-w17s-Lib-bdb-py-Bdb--set-stopinfo	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	556	564	Bdb._set_caller_tracefunc	_set_caller_tracefunc(self, current_frame)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb--set-caller-tracefunc	bytecode-wp (CPython 3.15.2, E37 external spec)

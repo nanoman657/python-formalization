@@ -3,7 +3,7 @@ Lib/string/__init__.py	37	48	capwords	capwords(s, sep=None)	modelled	bytecode-wp
 Lib/string/__init__.py	57	60	_TemplatePattern.__get__	__get__(self, instance, cls=None)	todo		
 Lib/string/__init__.py	78	80	Template.__init_subclass__	__init_subclass__(cls)	todo		
 Lib/string/__init__.py	83	109	Template._compile_pattern	_compile_pattern(cls)	todo		
-Lib/string/__init__.py	111	112	Template.__init__	__init__(self, template)	todo		
+Lib/string/__init__.py	111	112	Template.__init__	__init__(self, template)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/string/__init__.py:111-112.
 Lib/string/__init__.py	116	126	Template._invalid	_invalid(self, mo)	todo		
 Lib/string/__init__.py	128	146	Template.substitute	substitute(self, mapping=_sentinel_dict, /, **kws)	todo		
 Lib/string/__init__.py	148	168	Template.safe_substitute	safe_substitute(self, mapping=_sentinel_dict, /, **kws)	todo		
@@ -13,7 +13,7 @@ Lib/string/__init__.py	209	210	Formatter.format	format(self, format_string, /, *
 Lib/string/__init__.py	212	216	Formatter.vformat	vformat(self, format_string, args, kwargs)	modelled	bytecode-wp-w2a-Lib-string---init---py-Formatter-vformat	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/string/__init__.py	218	270	Formatter._vformat	_vformat(self, format_string, args, kwargs, used_args, recursion_depth, auto_arg_index=0)	todo		
 Lib/string/__init__.py	272	276	Formatter.get_value	get_value(self, key, args, kwargs)	modelled	bytecode-wp-w2a-Lib-string---init---py-Formatter-get-value	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/string/__init__.py	278	279	Formatter.check_unused_args	check_unused_args(self, used_args, args, kwargs)	todo		
+Lib/string/__init__.py	278	279	Formatter.check_unused_args	check_unused_args(self, used_args, args, kwargs)	excluded		no-behaviour: AST-verified stub in Lib/string/__init__.py:278-279 (docstring/pass/.../raise NotImplementedError only).
 Lib/string/__init__.py	281	282	Formatter.format_field	format_field(self, value, format_spec)	todo		
 Lib/string/__init__.py	284	294	Formatter.convert_field	convert_field(self, value, conversion)	modelled	bytecode-wp-w6a-Lib-string---init---py-Formatter-convert-field	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/string/__init__.py	296	305	Formatter.parse	parse(self, format_string)	todo		

@@ -1,0 +1,7 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/codeop.py	50	_maybe_compile	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10g-Lib-codeop-py--maybe-compile in Wave10g) for Lib/codeop.py:_maybe_compile with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/codeop.py	77	_compile	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10g-Lib-codeop-py--compile in Wave10g) for Lib/codeop.py:_compile with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/codeop.py	83	compile_command	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10g-Lib-codeop-py-compile-command in Wave10g) for Lib/codeop.py:compile_command with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/codeop.py	109	Compile.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10g-Lib-codeop-py-Compile---init-- in Wave10g) for Lib/codeop.py:Compile.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/codeop.py	132	CommandCompiler.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18c-Lib-codeop-py-CommandCompiler---init-- in Wave18c) for Lib/codeop.py:CommandCompiler.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/codeop.py	135	CommandCompiler.__call__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10g-Lib-codeop-py-CommandCompiler---call-- in Wave10g) for Lib/codeop.py:CommandCompiler.__call__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

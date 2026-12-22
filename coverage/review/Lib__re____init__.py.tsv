@@ -1,0 +1,9 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/re/__init__.py	163	prefixmatch	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w2b-Lib-re---init---py-prefixmatch in Wave2b) for Lib/re/__init__.py:prefixmatch with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/re/__init__.py	171	fullmatch	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w2b-Lib-re---init---py-fullmatch in Wave2b) for Lib/re/__init__.py:fullmatch with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/re/__init__.py	176	search	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w2b-Lib-re---init---py-search in Wave2b) for Lib/re/__init__.py:search with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/re/__init__.py	272	findall	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w2b-Lib-re---init---py-findall in Wave2b) for Lib/re/__init__.py:findall with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/re/__init__.py	282	finditer	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w2b-Lib-re---init---py-finditer in Wave2b) for Lib/re/__init__.py:finditer with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/re/__init__.py	289	compile	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w2b-Lib-re---init---py-compile in Wave2b) for Lib/re/__init__.py:compile with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/re/__init__.py	307	escape	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w2b-Lib-re---init---py-escape in Wave2b) for Lib/re/__init__.py:escape with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/re/__init__.py	436	__getattr__	FAITHFUL	-	-	-	Exclusion reason verified: deprecated: module __getattr__ for re.__version__, removed in 3.20; it warns, returns a constant and raises AttributeError for anything else

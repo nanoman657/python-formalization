@@ -1,0 +1,6 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/idlelib/history.py	14	History.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bg-Lib-idlelib-history-py-History---init-- in Wave17bg) for Lib/idlelib/history.py:History.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/history.py	31	History.history_next	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15l-Lib-idlelib-history-py-History-history-next in Wave15l) for Lib/idlelib/history.py:History.history_next with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/history.py	36	History.history_prev	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15l-Lib-idlelib-history-py-History-history-prev in Wave15l) for Lib/idlelib/history.py:History.history_prev with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/history.py	41	History.fetch	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/history.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/history.py	90	History.store	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15l-Lib-idlelib-history-py-History-store in Wave15l) for Lib/idlelib/history.py:History.store with E37-filtered non-hollow spec and 0-axiom Lean proof.

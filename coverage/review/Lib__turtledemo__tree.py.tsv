@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/turtledemo/tree.py	18	tree	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/tree.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/tree.py	36	maketree	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bo-Lib-turtledemo-tree-py-maketree in Wave17bo) for Lib/turtledemo/tree.py:maketree with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/tree.py	50	main	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/tree.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

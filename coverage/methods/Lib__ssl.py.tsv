@@ -24,7 +24,7 @@ Lib/ssl.py	570	571	SSLContext.options	options(self)	modelled	bytecode-wp-w18q-Li
 Lib/ssl.py	574	575	SSLContext.options	options(self, value)	todo		
 Lib/ssl.py	579	581	SSLContext.hostname_checks_common_name	hostname_checks_common_name(self)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLContext-hostname-checks-common-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	584	588	SSLContext.hostname_checks_common_name	hostname_checks_common_name(self, value)	todo		
-Lib/ssl.py	591	592	SSLContext.hostname_checks_common_name	hostname_checks_common_name(self)	todo		
+Lib/ssl.py	591	592	SSLContext.hostname_checks_common_name	hostname_checks_common_name(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/ssl.py:591-592.
 Lib/ssl.py	595	631	SSLContext._msg_callback	_msg_callback(self)	modelled	bytecode-wp-w17ap-Lib-ssl-py-SSLContext--msg-callback	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	634	669	SSLContext._msg_callback	_msg_callback(self, callback)	todo		
 Lib/ssl.py	672	673	SSLContext.protocol	protocol(self)	modelled	bytecode-wp-w18q-Lib-ssl-py-SSLContext-protocol	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -65,13 +65,13 @@ Lib/ssl.py	998	999	SSLObject.verify_client_post_handshake	verify_client_post_han
 Lib/ssl.py	1002	1005	_sslcopydoc	_sslcopydoc(func)	modelled	bytecode-wp-w18q-Lib-ssl-py--sslcopydoc	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	1017	1022	SSLSocket.__init__	__init__(self, *args, **kwargs)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLSocket---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	1025	1110	SSLSocket._create	_create(cls, sock, server_side=False, do_handshake_on_connect=True, suppress_ragged_eofs=True, server_hostname=None, context=None, session=None)	todo		changed-in-3.15:
-Lib/ssl.py	1114	1115	SSLSocket.context	context(self)	todo		
+Lib/ssl.py	1114	1115	SSLSocket.context	context(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/ssl.py:1114-1115.
 Lib/ssl.py	1118	1120	SSLSocket.context	context(self, ctx)	todo		
 Lib/ssl.py	1124	1126	SSLSocket.session	session(self)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLSocket-session	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	1129	1132	SSLSocket.session	session(self, session)	todo		
 Lib/ssl.py	1136	1138	SSLSocket.session_reused	session_reused(self)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLSocket-session-reused	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	1140	1142	SSLSocket.dup	dup(self)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLSocket-dup	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ssl.py	1144	1146	SSLSocket._checkClosed	_checkClosed(self, msg=None)	todo		
+Lib/ssl.py	1144	1146	SSLSocket._checkClosed	_checkClosed(self, msg=None)	excluded		no-behaviour: AST-verified stub in Lib/ssl.py:1144-1146 (docstring/pass/.../raise NotImplementedError only).
 Lib/ssl.py	1148	1154	SSLSocket._check_connected	_check_connected(self)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLSocket--check-connected	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	1156	1175	SSLSocket.read	read(self, len=1024, buffer=None)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLSocket-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	1177	1184	SSLSocket.write	write(self, data)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLSocket-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)

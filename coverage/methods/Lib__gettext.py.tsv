@@ -7,7 +7,7 @@ Lib/gettext.py	180	196	_as_int2	_as_int2(n)	modelled	bytecode-wp-w17z-Lib-gettex
 Lib/gettext.py	199	232	c2py	c2py(plural)	modelled	bytecode-wp-w11b-Lib-gettext-py-c2py	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gettext.py	235	274	_expand_lang	_expand_lang(loc)	modelled	bytecode-wp-w11b-Lib-gettext-py--expand-lang	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gettext.py	278	283	NullTranslations.__init__	__init__(self, fp=None)	modelled	bytecode-wp-w17z-Lib-gettext-py-NullTranslations---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/gettext.py	285	286	NullTranslations._parse	_parse(self, fp)	todo		
+Lib/gettext.py	285	286	NullTranslations._parse	_parse(self, fp)	excluded		no-behaviour: AST-verified stub in Lib/gettext.py:285-286 (docstring/pass/.../raise NotImplementedError only).
 Lib/gettext.py	288	292	NullTranslations.add_fallback	add_fallback(self, fallback)	modelled	bytecode-wp-w11b-Lib-gettext-py-NullTranslations-add-fallback	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gettext.py	294	297	NullTranslations.gettext	gettext(self, message)	modelled	bytecode-wp-w11b-Lib-gettext-py-NullTranslations-gettext	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gettext.py	299	306	NullTranslations.ngettext	ngettext(self, msgid1, msgid2, n)	modelled	bytecode-wp-w11b-Lib-gettext-py-NullTranslations-ngettext	bytecode-wp (CPython 3.15.2, E37 external spec)

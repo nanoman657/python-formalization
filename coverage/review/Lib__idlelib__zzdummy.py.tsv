@@ -1,0 +1,6 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/idlelib/zzdummy.py	11	format_selection	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/zzdummy.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/zzdummy.py	37	ZzDummy.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/zzdummy.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/zzdummy.py	44	ZzDummy.reload	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16d-Lib-idlelib-zzdummy-py-ZzDummy-reload in Wave16d) for Lib/idlelib/zzdummy.py:ZzDummy.reload with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/zzdummy.py	49	ZzDummy.z_in_event	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/zzdummy.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/zzdummy.py	58	ZzDummy.z_out_event	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/zzdummy.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

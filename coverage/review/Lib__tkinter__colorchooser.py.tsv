@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/tkinter/colorchooser.py	37	Chooser._fixoptions	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bl-Lib-tkinter-colorchooser-py-Chooser--fixoptions in Wave17bl) for Lib/tkinter/colorchooser.py:Chooser._fixoptions with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/colorchooser.py	50	Chooser._fixresult	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bl-Lib-tkinter-colorchooser-py-Chooser--fixresult in Wave17bl) for Lib/tkinter/colorchooser.py:Chooser._fixresult with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/colorchooser.py	70	askcolor	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/colorchooser.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

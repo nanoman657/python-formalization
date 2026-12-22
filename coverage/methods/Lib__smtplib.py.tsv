@@ -8,7 +8,7 @@ Lib/smtplib.py	165	172	quotedata	quotedata(data)	modelled	bytecode-wp-w13d-Lib-s
 Lib/smtplib.py	174	175	_quote_periods	_quote_periods(bindata)	modelled	bytecode-wp-w13d-Lib-smtplib-py--quote-periods	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/smtplib.py	177	178	_fix_eols	_fix_eols(data)	modelled	bytecode-wp-w13d-Lib-smtplib-py--fix-eols	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/smtplib.py	236	281	SMTP.__init__	__init__(self, host='', port=0, local_hostname=None, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, source_address=None)	modelled	bytecode-wp-w17ao-Lib-smtplib-py-SMTP---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/smtplib.py	283	284	SMTP.__enter__	__enter__(self)	todo		
+Lib/smtplib.py	283	284	SMTP.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/smtplib.py:283-284.
 Lib/smtplib.py	286	294	SMTP.__exit__	__exit__(self, *args)	modelled	bytecode-wp-w17ao-Lib-smtplib-py-SMTP---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/smtplib.py	296	303	SMTP.set_debuglevel	set_debuglevel(self, debuglevel)	modelled	bytecode-wp-w18p-Lib-smtplib-py-SMTP-set-debuglevel	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/smtplib.py	305	309	SMTP._print_debug	_print_debug(self, *args)	modelled	bytecode-wp-w13d-Lib-smtplib-py-SMTP--print-debug	bytecode-wp (CPython 3.15.2, E37 external spec)

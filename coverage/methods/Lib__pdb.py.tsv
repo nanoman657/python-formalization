@@ -2,7 +2,7 @@ file	line	endline	name	signature	status	entry	note
 Lib/pdb.py	119	134	find_first_executable_line	find_first_executable_line(code)	modelled	bytecode-wp-w17ag-Lib-pdb-py-find-first-executable-line	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	136	165	find_function	find_function(funcname, filename)	todo		changed-in-3.15:
 Lib/pdb.py	167	173	lasti2lineno	lasti2lineno(code, lasti)	modelled	bytecode-wp-w17ag-Lib-pdb-py-lasti2lineno	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pdb.py	178	179	_rstr.__repr__	__repr__(self)	todo		
+Lib/pdb.py	178	179	_rstr.__repr__	__repr__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/pdb.py:178-179.
 Lib/pdb.py	189	196	_ScriptTarget.__init__	__init__(self, target)	modelled	bytecode-wp-w12f-Lib-pdb-py--ScriptTarget---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	199	208	_ScriptTarget._check	_check(target)	todo		
 Lib/pdb.py	211	220	_ScriptTarget._safe_realpath	_safe_realpath(path)	modelled	bytecode-wp-w18m-Lib-pdb-py--ScriptTarget--safe-realpath	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -24,7 +24,7 @@ Lib/pdb.py	321	323	_PdbInteractiveConsole.__init__	__init__(self, ns=None, messa
 Lib/pdb.py	325	329	_PdbInteractiveConsole.write	write(self, data)	todo		changed-in-3.15: candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
 Lib/pdb.py	331	348	_PdbInteractiveConsole.more_lines	more_lines(self, text)	modelled	bytecode-wp-w12f-Lib-pdb-py--PdbInteractiveConsole-more-lines	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	364	369	set_default_backend	set_default_backend(backend)	todo		
-Lib/pdb.py	372	374	get_default_backend	get_default_backend()	todo		
+Lib/pdb.py	372	374	get_default_backend	get_default_backend()	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/pdb.py:372-374.
 Lib/pdb.py	377	386	_pyrepl_available	_pyrepl_available()	modelled	bytecode-wp-w17ag-Lib-pdb-py--pyrepl-available	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	390	405	PdbPyReplInput.__init__	__init__(self, pdb_instance, stdin, stdout, prompt)	modelled	bytecode-wp-w17ah-Lib-pdb-py-PdbPyReplInput---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	407	436	PdbPyReplInput.readline	readline(self)	todo		changed-in-3.15: new function
@@ -38,7 +38,7 @@ Lib/pdb.py	641	643	Pdb.reset	reset(self)	modelled	bytecode-wp-w18m-Lib-pdb-py-Pd
 Lib/pdb.py	645	652	Pdb.forget	forget(self)	modelled	bytecode-wp-w17ah-Lib-pdb-py-Pdb-forget	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	654	682	Pdb.setup	setup(self, f, tb)	todo		
 Lib/pdb.py	686	687	Pdb.curframe_locals	curframe_locals(self)	todo		
-Lib/pdb.py	691	692	Pdb.curframe_locals	curframe_locals(self, value)	todo		
+Lib/pdb.py	691	692	Pdb.curframe_locals	curframe_locals(self, value)	excluded		no-behaviour: AST-verified stub in Lib/pdb.py:691-692 (docstring/pass/.../raise NotImplementedError only).
 Lib/pdb.py	696	703	Pdb.user_call	user_call(self, frame, argument_list)	modelled	bytecode-wp-w12f-Lib-pdb-py-Pdb-user-call	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	705	719	Pdb.user_line	user_line(self, frame)	modelled	bytecode-wp-w12f-Lib-pdb-py-Pdb-user-line	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	723	736	Pdb.bp_commands	bp_commands(self, frame)	modelled	bytecode-wp-w17ah-Lib-pdb-py-Pdb-bp-commands	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -79,7 +79,7 @@ Lib/pdb.py	1406	1418	Pdb.completedefault	completedefault(self, text, line, begid
 Lib/pdb.py	1421	1434	Pdb._enable_rlcompleter	_enable_rlcompleter(self, ns)	todo		
 Lib/pdb.py	1438	1441	Pdb._pdbcmd_print_frame_status	_pdbcmd_print_frame_status(self, arg)	modelled	bytecode-wp-w12f-Lib-pdb-py-Pdb--pdbcmd-print-frame-status	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	1443	1445	Pdb._pdbcmd_silence_frame_status	_pdbcmd_silence_frame_status(self, arg)	modelled	bytecode-wp-w12f-Lib-pdb-py-Pdb--pdbcmd-silence-frame-status	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pdb.py	1447	1448	Pdb._pdbcmd_restore_lastcmd	_pdbcmd_restore_lastcmd(self, arg)	todo		
+Lib/pdb.py	1447	1448	Pdb._pdbcmd_restore_lastcmd	_pdbcmd_restore_lastcmd(self, arg)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/pdb.py:1447-1448.
 Lib/pdb.py	1454	1534	Pdb.do_commands	do_commands(self, arg)	todo		changed-in-3.15:
 Lib/pdb.py	1538	1635	Pdb.do_break	do_break(self, arg, temporary=False)	modelled	bytecode-wp-w17ah-Lib-pdb-py-Pdb-do-break	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	1638	1643	Pdb.defaultFile	defaultFile(self)	modelled	bytecode-wp-w12f-Lib-pdb-py-Pdb-defaultFile	bytecode-wp (CPython 3.15.2, E37 external spec)

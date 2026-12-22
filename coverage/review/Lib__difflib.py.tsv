@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/difflib.py	40	_calculate_ratio	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w1a-Lib-difflib-py--calculate-ratio in Wave1a) for Lib/difflib.py:_calculate_ratio with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/difflib.py	667	get_close_matches	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w4a-Lib-difflib-py-get-close-matches in Wave4a) for Lib/difflib.py:get_close_matches with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/difflib.py	813	Differ.__init__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: stores its two arguments
+Lib/difflib.py	1740	HtmlDiff.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17a-Lib-difflib-py-HtmlDiff---init-- in Wave17a) for Lib/difflib.py:HtmlDiff.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

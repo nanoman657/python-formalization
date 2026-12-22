@@ -34,8 +34,8 @@ Lib/pstats.py	605	610	add_func_stats	add_func_stats(target, source)	todo
 Lib/pstats.py	612	627	add_callers	add_callers(target, source)	todo		
 Lib/pstats.py	629	634	count_calls	count_calls(callers)	modelled	bytecode-wp-w17am-Lib-pstats-py-count-calls	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	640	641	f8	f8(x)	modelled	bytecode-wp-w12p-Lib-pstats-py-f8	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pstats.py	650	651	StatsLoaderShim.__init__	__init__(self, raw_stats)	todo		changed-in-3.15: new function
-Lib/pstats.py	653	654	StatsLoaderShim.create_stats	create_stats(self)	todo		changed-in-3.15: new function
+Lib/pstats.py	650	651	StatsLoaderShim.__init__	__init__(self, raw_stats)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/pstats.py:650-651.
+Lib/pstats.py	653	654	StatsLoaderShim.create_stats	create_stats(self)	excluded		no-behaviour: AST-verified stub in Lib/pstats.py:653-654 (docstring/pass/.../raise NotImplementedError only).
 Lib/pstats.py	656	663	stats_factory	stats_factory(raw_stats)	todo		changed-in-3.15: new function
 Lib/pstats.py	673	679	ProfileBrowser.__init__	__init__(self, profile=None)	todo		
 Lib/pstats.py	681	704	ProfileBrowser.generic	generic(self, fn, line)	todo		
@@ -48,7 +48,7 @@ Lib/pstats.py	731	732	ProfileBrowser.do_callers	do_callers(self, line)	todo
 Lib/pstats.py	733	735	ProfileBrowser.help_callers	help_callers(self)	todo		
 Lib/pstats.py	737	739	ProfileBrowser.do_EOF	do_EOF(self, line)	todo		
 Lib/pstats.py	740	741	ProfileBrowser.help_EOF	help_EOF(self)	todo		
-Lib/pstats.py	743	744	ProfileBrowser.do_quit	do_quit(self, line)	todo		
+Lib/pstats.py	743	744	ProfileBrowser.do_quit	do_quit(self, line)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/pstats.py:743-744.
 Lib/pstats.py	745	746	ProfileBrowser.help_quit	help_quit(self)	todo		
 Lib/pstats.py	748	772	ProfileBrowser.do_read	do_read(self, line)	todo		changed-in-3.15:
 Lib/pstats.py	773	775	ProfileBrowser.help_read	help_read(self)	todo		

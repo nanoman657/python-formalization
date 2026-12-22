@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/ctypes/util.py	206	_is_elf	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17u-Lib-ctypes-util-py--is-elf in Wave17u) for Lib/ctypes/util.py:_is_elf with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ctypes/util.py	383	_findSoname_ldconfig	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10j-Lib-ctypes-util-py--findSoname-ldconfig in Wave10j) for Lib/ctypes/util.py:_findSoname_ldconfig with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ctypes/util.py	455	test	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10j-Lib-ctypes-util-py-test in Wave10j) for Lib/ctypes/util.py:test with E37-filtered non-hollow spec and 0-axiom Lean proof.

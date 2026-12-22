@@ -1,0 +1,8 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/_aix_support.py	8	_read_cmd_output	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_aix_support.py	26	_aix_tag	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_aix_support.py	36	_aix_vrtl	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_aix_support.py	42	_aix_bos_rte	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_aix_support.py	63	aix_platform	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_aix_support.py	87	_aix_bgt	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support
+Lib/_aix_support.py	95	aix_buildtag	FAITHFUL	-	-	-	Exclusion reason verified: platform: single-OS support

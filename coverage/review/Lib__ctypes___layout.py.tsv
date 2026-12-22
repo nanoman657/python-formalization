@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/ctypes/_layout.py	14	round_down	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10i-Lib-ctypes--layout-py-round-down in Wave10i) for Lib/ctypes/_layout.py:round_down with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ctypes/_layout.py	19	round_up	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10j-Lib-ctypes--layout-py-round-up in Wave10j) for Lib/ctypes/_layout.py:round_up with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ctypes/_layout.py	28	StructUnionLayout.__init__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified field-only __init__ in Lib/ctypes/_layout.py:28-40.
+Lib/ctypes/_layout.py	326	padding_spec	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10j-Lib-ctypes--layout-py-padding-spec in Wave10j) for Lib/ctypes/_layout.py:padding_spec with E37-filtered non-hollow spec and 0-axiom Lean proof.

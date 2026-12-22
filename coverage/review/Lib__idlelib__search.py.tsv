@@ -1,0 +1,10 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/idlelib/search.py	12	_setup	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16a-Lib-idlelib-search-py--setup in Wave16a) for Lib/idlelib/search.py:_setup with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/search.py	27	find	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16a-Lib-idlelib-search-py-find in Wave16a) for Lib/idlelib/search.py:find with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/search.py	38	find_again	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/search.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/search.py	49	find_selection	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/search.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/search.py	65	SearchDialog.create_widgets	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/search.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/search.py	71	SearchDialog.default_command	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16a-Lib-idlelib-search-py-SearchDialog-default-command in Wave16a) for Lib/idlelib/search.py:SearchDialog.default_command with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/search.py	77	SearchDialog.find_again	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16a-Lib-idlelib-search-py-SearchDialog-find-again in Wave16a) for Lib/idlelib/search.py:SearchDialog.find_again with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/search.py	121	SearchDialog.find_selection	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16a-Lib-idlelib-search-py-SearchDialog-find-selection in Wave16a) for Lib/idlelib/search.py:SearchDialog.find_selection with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/search.py	135	_search_dialog	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/search.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

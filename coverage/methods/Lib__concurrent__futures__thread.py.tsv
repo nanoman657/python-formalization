@@ -1,11 +1,11 @@
 file	line	endline	name	signature	status	entry	note
 Lib/concurrent/futures/thread.py	23	31	_python_exit	_python_exit()	todo		
 Lib/concurrent/futures/thread.py	50	58	WorkerContext.prepare	prepare(cls, initializer, initargs)	todo		
-Lib/concurrent/futures/thread.py	60	62	WorkerContext.__init__	__init__(self, initializer, initargs)	todo		
+Lib/concurrent/futures/thread.py	60	62	WorkerContext.__init__	__init__(self, initializer, initargs)	excluded		trivial: AST-verified field-only __init__ in Lib/concurrent/futures/thread.py:60-62.
 Lib/concurrent/futures/thread.py	64	66	WorkerContext.initialize	initialize(self)	modelled	bytecode-wp-w10h-Lib-concurrent-futures-thread-py-WorkerContext-initialize	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/concurrent/futures/thread.py	68	69	WorkerContext.finalize	finalize(self)	todo		
+Lib/concurrent/futures/thread.py	68	69	WorkerContext.finalize	finalize(self)	excluded		no-behaviour: AST-verified stub in Lib/concurrent/futures/thread.py:68-69 (docstring/pass/.../raise NotImplementedError only).
 Lib/concurrent/futures/thread.py	71	73	WorkerContext.run	run(self, task)	todo		
-Lib/concurrent/futures/thread.py	77	79	_WorkItem.__init__	__init__(self, future, task)	todo		
+Lib/concurrent/futures/thread.py	77	79	_WorkItem.__init__	__init__(self, future, task)	excluded		trivial: AST-verified field-only __init__ in Lib/concurrent/futures/thread.py:77-79.
 Lib/concurrent/futures/thread.py	81	92	_WorkItem.run	run(self, ctx)	modelled	bytecode-wp-w10h-Lib-concurrent-futures-thread-py--WorkItem-run	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/thread.py	97	141	_worker	_worker(executor_reference, ctx, work_queue)	todo		
 Lib/concurrent/futures/thread.py	158	159	ThreadPoolExecutor.prepare_context	prepare_context(cls, initializer, initargs)	todo		

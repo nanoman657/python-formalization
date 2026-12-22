@@ -1,0 +1,11 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/xml/sax/_exceptions.py	15	SAXException.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18z-Lib-xml-sax--exceptions-py-SAXException---init-- in Wave18z) for Lib/xml/sax/_exceptions.py:SAXException.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/xml/sax/_exceptions.py	22	SAXException.getMessage	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self._msg (:24), one field with no branch.
+Lib/xml/sax/_exceptions.py	26	SAXException.getException	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self._exception (:28), one field with no branch.
+Lib/xml/sax/_exceptions.py	30	SAXException.__str__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self._msg (:32), one field with no branch.
+Lib/xml/sax/_exceptions.py	34	SAXException.__getitem__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w14m-Lib-xml-sax--exceptions-py-SAXException---getitem-- in Wave14m) for Lib/xml/sax/_exceptions.py:SAXException.__getitem__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/xml/sax/_exceptions.py	55	SAXParseException.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18z-Lib-xml-sax--exceptions-py-SAXParseException---init-- in Wave18z) for Lib/xml/sax/_exceptions.py:SAXParseException.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/xml/sax/_exceptions.py	68	SAXParseException.getColumnNumber	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self._colnum (:71), one field with no branch.
+Lib/xml/sax/_exceptions.py	73	SAXParseException.getLineNumber	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self._linenum (:75), one field with no branch.
+Lib/xml/sax/_exceptions.py	77	SAXParseException.getPublicId	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18z-Lib-xml-sax--exceptions-py-SAXParseException-getPublicId in Wave18z) for Lib/xml/sax/_exceptions.py:SAXParseException.getPublicId with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/xml/sax/_exceptions.py	81	SAXParseException.getSystemId	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self._systemId (:83), one field with no branch.

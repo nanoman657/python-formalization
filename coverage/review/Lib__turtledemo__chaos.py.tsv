@@ -1,0 +1,9 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/turtledemo/chaos.py	9	f	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16x-Lib-turtledemo-chaos-py-f in Wave16x) for Lib/turtledemo/chaos.py:f with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/chaos.py	12	g	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16x-Lib-turtledemo-chaos-py-g in Wave16x) for Lib/turtledemo/chaos.py:g with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/chaos.py	15	h	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16x-Lib-turtledemo-chaos-py-h in Wave16x) for Lib/turtledemo/chaos.py:h with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/chaos.py	18	jumpto	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/chaos.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/chaos.py	21	line	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/chaos.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/chaos.py	26	coosys	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16y-Lib-turtledemo-chaos-py-coosys in Wave16y) for Lib/turtledemo/chaos.py:coosys with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/chaos.py	30	plot	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bn-Lib-turtledemo-chaos-py-plot in Wave17bn) for Lib/turtledemo/chaos.py:plot with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/chaos.py	41	main	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/chaos.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

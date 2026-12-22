@@ -1,0 +1,7 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/abc.py	7	abstractmethod	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17n-Lib-abc-py-abstractmethod in Wave17n) for Lib/abc.py:abstractmethod with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/abc.py	43	abstractclassmethod.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17n-Lib-abc-py-abstractclassmethod---init-- in Wave17n) for Lib/abc.py:abstractclassmethod.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/abc.py	63	abstractstaticmethod.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17n-Lib-abc-py-abstractstaticmethod---init-- in Wave17n) for Lib/abc.py:abstractstaticmethod.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/abc.py	125	ABCMeta._dump_registry	FAITHFUL	-	-	-	Exclusion reason verified: test-support: its docstring calls it a debug helper; it prints internal caches
+Lib/abc.py	137	ABCMeta._abc_registry_clear	FAITHFUL	-	-	-	Exclusion reason verified: test-support: its docstring says for debugging or testing
+Lib/abc.py	141	ABCMeta._abc_caches_clear	FAITHFUL	-	-	-	Exclusion reason verified: test-support: its docstring says for debugging or testing

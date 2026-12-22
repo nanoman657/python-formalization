@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/io.py	116	121	Reader.read	read(self, size=..., /)	todo		candidates:pyio-bytesio-read-after-seek
+Lib/io.py	116	121	Reader.read	read(self, size=..., /)	excluded		no-behaviour: AST-verified stub in Lib/io.py:116-121 (docstring/pass/.../raise NotImplementedError only).
 Lib/io.py	124	127	Reader.__subclasshook__	__subclasshook__(cls, C)	modelled	bytecode-wp-w11l-Lib-io-py-Reader---subclasshook--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/io.py	141	142	Writer.write	write(self, data, /)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
+Lib/io.py	141	142	Writer.write	write(self, data, /)	excluded		no-behaviour: AST-verified stub in Lib/io.py:141-142 (docstring/pass/.../raise NotImplementedError only).
 Lib/io.py	145	148	Writer.__subclasshook__	__subclasshook__(cls, C)	modelled	bytecode-wp-w11l-Lib-io-py-Writer---subclasshook--	bytecode-wp (CPython 3.15.2, E37 external spec)

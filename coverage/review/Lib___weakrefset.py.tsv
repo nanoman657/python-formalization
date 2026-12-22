@@ -1,0 +1,6 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/_weakrefset.py	35	WeakSet.__contains__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17n-Lib--weakrefset-py-WeakSet---contains-- in Wave17n) for Lib/_weakrefset.py:WeakSet.__contains__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_weakrefset.py	107	WeakSet.__lt__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w9h-Lib--weakrefset-py-WeakSet---lt-- in Wave9h) for Lib/_weakrefset.py:WeakSet.__lt__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_weakrefset.py	114	WeakSet.__gt__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w9h-Lib--weakrefset-py-WeakSet---gt-- in Wave9h) for Lib/_weakrefset.py:WeakSet.__gt__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_weakrefset.py	117	WeakSet.__eq__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17n-Lib--weakrefset-py-WeakSet---eq-- in Wave17n) for Lib/_weakrefset.py:WeakSet.__eq__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_weakrefset.py	141	WeakSet.isdisjoint	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w9h-Lib--weakrefset-py-WeakSet-isdisjoint in Wave9h) for Lib/_weakrefset.py:WeakSet.isdisjoint with E37-filtered non-hollow spec and 0-axiom Lean proof.

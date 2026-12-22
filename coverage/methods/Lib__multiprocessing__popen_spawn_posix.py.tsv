@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/multiprocessing/popen_spawn_posix.py	17	18	_DupFd.__init__	__init__(self, fd)	todo		
+Lib/multiprocessing/popen_spawn_posix.py	17	18	_DupFd.__init__	__init__(self, fd)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/popen_spawn_posix.py:17-18.
 Lib/multiprocessing/popen_spawn_posix.py	19	20	_DupFd.detach	detach(self)	excluded		trivial: returns self.fd (:20), one field with no branch.
 Lib/multiprocessing/popen_spawn_posix.py	30	32	Popen.__init__	__init__(self, process_obj)	todo		
 Lib/multiprocessing/popen_spawn_posix.py	34	36	Popen.duplicate_for_child	duplicate_for_child(self, fd)	todo		

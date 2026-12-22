@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/unittest/__init__.py	75	__getattr__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w13o-Lib-unittest---init---py---getattr-- in Wave13o) for Lib/unittest/__init__.py:__getattr__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

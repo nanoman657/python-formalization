@@ -19,13 +19,13 @@ Lib/sysconfig/__init__.py	384	421	_init_non_posix	_init_non_posix(vars)	todo		ch
 Lib/sysconfig/__init__.py	428	463	parse_config_h	parse_config_h(fp, vars=None)	todo		changed-in-3.15:
 Lib/sysconfig/__init__.py	466	475	get_config_h_filename	get_config_h_filename()	modelled	bytecode-wp-w13i-Lib-sysconfig---init---py-get-config-h-filename	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/sysconfig/__init__.py	478	480	get_scheme_names	get_scheme_names()	modelled	bytecode-wp-w18r-Lib-sysconfig---init---py-get-scheme-names	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/sysconfig/__init__.py	483	485	get_path_names	get_path_names()	todo		
+Lib/sysconfig/__init__.py	483	485	get_path_names	get_path_names()	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/sysconfig/__init__.py:483-485.
 Lib/sysconfig/__init__.py	488	497	get_paths	get_paths(scheme=get_default_scheme(), vars=None, expand=True)	modelled	bytecode-wp-w13i-Lib-sysconfig---init---py-get-paths	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/sysconfig/__init__.py	500	505	get_path	get_path(name, scheme=get_default_scheme(), vars=None, expand=True)	modelled	bytecode-wp-w13i-Lib-sysconfig---init---py-get-path	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/sysconfig/__init__.py	508	590	_init_config_vars	_init_config_vars()	modelled	bytecode-wp-w17aq-Lib-sysconfig---init---py--init-config-vars	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/sysconfig/__init__.py	593	630	get_config_vars	get_config_vars(*args)	modelled	bytecode-wp-w17aq-Lib-sysconfig---init---py-get-config-vars	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/sysconfig/__init__.py	633	639	get_config_var	get_config_var(name)	modelled	bytecode-wp-w18r-Lib-sysconfig---init---py-get-config-var	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/sysconfig/__init__.py	642	751	get_platform	get_platform()	modelled	bytecode-wp-w13i-Lib-sysconfig---init---py-get-platform	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/sysconfig/__init__.py	754	755	get_python_version	get_python_version()	todo		
+Lib/sysconfig/__init__.py	754	755	get_python_version	get_python_version()	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/sysconfig/__init__.py:754-755.
 Lib/sysconfig/__init__.py	758	759	_get_python_version_abi	_get_python_version_abi()	modelled	bytecode-wp-w13i-Lib-sysconfig---init---py--get-python-version-abi	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/sysconfig/__init__.py	762	797	expand_makefile_vars	expand_makefile_vars(s, vars)	todo		

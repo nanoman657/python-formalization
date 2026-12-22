@@ -5,7 +5,7 @@ Lib/pprint.py	66	68	pp	pp(object, *args, sort_dicts=False, **kwargs)	todo
 Lib/pprint.py	71	73	saferepr	saferepr(object)	modelled	bytecode-wp-w17e-Lib-pprint-py-saferepr	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pprint.py	76	78	isreadable	isreadable(object)	modelled	bytecode-wp-w17e-Lib-pprint-py-isreadable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pprint.py	81	83	isrecursive	isrecursive(object)	modelled	bytecode-wp-w17e-Lib-pprint-py-isrecursive	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pprint.py	98	99	_safe_key.__init__	__init__(self, obj)	todo		
+Lib/pprint.py	98	99	_safe_key.__init__	__init__(self, obj)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/pprint.py:98-99.
 Lib/pprint.py	101	106	_safe_key.__lt__	__lt__(self, other)	modelled	bytecode-wp-w17e-Lib-pprint-py--safe-key---lt--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pprint.py	109	111	_safe_tuple	_safe_tuple(t)	modelled	bytecode-wp-w7c-Lib-pprint-py--safe-tuple	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pprint.py	115	170	PrettyPrinter.__init__	__init__(self, indent=1, width=80, depth=None, stream=None, *, compact=False, expand=False, sort_dicts=True, underscore_numbers=False)	modelled	bytecode-wp-w7c-Lib-pprint-py-PrettyPrinter---init--	bytecode-wp (CPython 3.15.2, E37 external spec)

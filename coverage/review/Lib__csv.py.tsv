@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/csv.py	154	DictReader.__iter__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/csv.py:154-155.
+Lib/csv.py	530	__getattr__	FAITHFUL	-	-	-	Exclusion reason verified: deprecated: module __getattr__ for csv.__version__, removed in 3.20; it warns, returns a constant and raises AttributeError for anything else

@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
-Lib/enum.py	27	28	nonmember.__init__	__init__(self, value)	todo		
-Lib/enum.py	34	35	member.__init__	__init__(self, value)	todo		
+Lib/enum.py	27	28	nonmember.__init__	__init__(self, value)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/enum.py:27-28.
+Lib/enum.py	34	35	member.__init__	__init__(self, value)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/enum.py:34-35.
 Lib/enum.py	37	45	_is_descriptor	_is_descriptor(obj)	modelled	bytecode-wp-w7a-Lib-enum-py--is-descriptor	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/enum.py	47	56	_is_dunder	_is_dunder(name)	modelled	corelibs-enum-names	
 Lib/enum.py	58	67	_is_sunder	_is_sunder(name)	modelled	corelibs-enum-names	
@@ -11,15 +11,15 @@ Lib/enum.py	100	113	_make_class_unpicklable	_make_class_unpicklable(obj)	todo
 Lib/enum.py	115	125	_iter_bits_lsb	_iter_bits_lsb(num)	modelled	corelibs-enum-iter-bits	
 Lib/enum.py	127	128	show_flag_values	show_flag_values(value)	todo		withdrawn: holds of any function, or a refutation that does not run it
 Lib/enum.py	130	153	bin	bin(num, max_bits=None)	modelled	bytecode-wp-w7a-Lib-enum-py-bin	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/enum.py	156	157	_not_given.__repr__	__repr__(self)	todo		
-Lib/enum.py	161	162	_auto_null.__repr__	__repr__(self)	todo		
-Lib/enum.py	169	170	auto.__init__	__init__(self, value=_auto_null)	todo		
+Lib/enum.py	156	157	_not_given.__repr__	__repr__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/enum.py:156-157.
+Lib/enum.py	161	162	_auto_null.__repr__	__repr__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/enum.py:161-162.
+Lib/enum.py	169	170	auto.__init__	__init__(self, value=_auto_null)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/enum.py:169-170.
 Lib/enum.py	172	173	auto.__repr__	__repr__(self)	modelled	bytecode-wp-w7b-Lib-enum-py-auto---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/enum.py	188	211	property.__get__	__get__(self, instance, ownerclass=None)	modelled	bytecode-wp-w7b-Lib-enum-py-property---get--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/enum.py	213	218	property.__set__	__set__(self, instance, value)	modelled	bytecode-wp-w7b-Lib-enum-py-property---set--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/enum.py	220	225	property.__delete__	__delete__(self, instance)	modelled	bytecode-wp-w7b-Lib-enum-py-property---delete--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/enum.py	227	229	property.__set_name__	__set_name__(self, ownerclass, name)	todo		
-Lib/enum.py	237	238	_proto_member.__init__	__init__(self, value)	todo		
+Lib/enum.py	237	238	_proto_member.__init__	__init__(self, value)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/enum.py:237-238.
 Lib/enum.py	240	325	_proto_member.__set_name__	__set_name__(self, enum_class, member_name)	modelled	corelibs-enum-set-name	
 Lib/enum.py	335	341	EnumDict.__init__	__init__(self, cls_name=None)	modelled	corelibs-enum-functional-class,corelibs-enum-dict-auto	
 Lib/enum.py	343	443	EnumDict.__setitem__	__setitem__(self, key, value)	modelled	corelibs-enum-dict-branches,corelibs-enum-dict-names-new,corelibs-enum-dict-sunders,corelibs-enum-functional-class,corelibs-enum-dict-auto,corelibs-enum-ignore-tuple	
@@ -52,20 +52,20 @@ Lib/enum.py	1175	1234	Enum.__new__	__new__(cls, value)	modelled	corelibs-enum-lo
 Lib/enum.py	1236	1237	Enum._add_alias_	_add_alias_(self, name)	modelled	corelibs-enum-add-alias	
 Lib/enum.py	1239	1262	Enum._add_value_alias_	_add_value_alias_(self, value)	modelled	corelibs-enum-value-alias-paths,corelibs-enum-value-alias-linked-raises,corelibs-enum-value-alias-exclusive,corelibs-enum-value-alias-bound,corelibs-enum-value-alias-found	
 Lib/enum.py	1265	1283	Enum._generate_next_value_	_generate_next_value_(name, start, count, last_values)	modelled	bytecode-wp-w7b-Lib-enum-py-Enum--generate-next-value-	todo: sorted(last_values).pop() at :1276 decides the result through the comparison order of list.sort (Objects/listobject.c count_run and binarysort) whenever < raises or is not a total order; the atom model of EnumClass.lean (corelibs-enum-generate) has no float and no raising <, and the generic mirror is not written. Earlier review: works over a fixed atom set, not an abstract ordered type with + 1.; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/enum.py	1286	1287	Enum._missing_	_missing_(cls, value)	todo		
+Lib/enum.py	1286	1287	Enum._missing_	_missing_(cls, value)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/enum.py:1286-1287.
 Lib/enum.py	1289	1291	Enum.__repr__	__repr__(self)	modelled	bytecode-wp-w7b-Lib-enum-py-Enum---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/enum.py	1293	1294	Enum.__str__	__str__(self)	modelled	bytecode-wp-w7b-Lib-enum-py-Enum---str--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/enum.py	1296	1323	Enum.__dir__	__dir__(self)	todo		
 Lib/enum.py	1325	1326	Enum.__format__	__format__(self, format_spec)	todo		candidates:coll-userstring-format-spec
 Lib/enum.py	1328	1329	Enum.__hash__	__hash__(self)	todo		
 Lib/enum.py	1331	1332	Enum.__reduce_ex__	__reduce_ex__(self, proto)	todo		
-Lib/enum.py	1334	1335	Enum.__deepcopy__	__deepcopy__(self, memo)	todo		
-Lib/enum.py	1337	1338	Enum.__copy__	__copy__(self)	todo		
+Lib/enum.py	1334	1335	Enum.__deepcopy__	__deepcopy__(self, memo)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/enum.py:1334-1335.
+Lib/enum.py	1337	1338	Enum.__copy__	__copy__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/enum.py:1337-1338.
 Lib/enum.py	1349	1351	Enum.name	name(self)	excluded		trivial: returns self._name_ (:1351), one field with no branch.
 Lib/enum.py	1354	1356	Enum.value	value(self)	excluded		trivial: returns self._value_ (:1356), one field with no branch.
 Lib/enum.py	1376	1395	StrEnum.__new__	__new__(cls, *values)	modelled	corelibs-enum-strenum-rules	review: The fallible repr at :1379, :1383 and :1387 is right (probes on 3.15.2: R(), (b'x', R()), (b'x', 'ascii', R()) and four arguments raise the repr's exception; class S2(StrEnum): A = R() too), but :1391 is `% (values[2])`, not a 1-tuple, so a tuple errors argument is formatted item by item: S._new_member_(S, b'x', 'ascii', (1, R())) and class S3(StrEnum): A = b'x', 'ascii', (1, R()) raise TypeError('not all arguments converted during string formatting (required 1, got 2)'), where withRepr (c.repr reprA) gives the repr's KeyError ((R(),) and () agree by luck). StrEnumNewRules still holds, as its error clause allows a TypeError, but the mirror is wrong at :1391.
 Lib/enum.py	1398	1402	StrEnum._generate_next_value_	_generate_next_value_(name, start, count, last_values)	todo		
-Lib/enum.py	1405	1407	pickle_by_global_name	pickle_by_global_name(self, proto)	todo		
+Lib/enum.py	1405	1407	pickle_by_global_name	pickle_by_global_name(self, proto)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/enum.py:1405-1407.
 Lib/enum.py	1410	1412	pickle_by_enum_name	pickle_by_enum_name(self, proto)	todo		
 Lib/enum.py	1437	1453	Flag._generate_next_value_	_generate_next_value_(name, start, count, last_values)	modelled	corelibs-enum-flag-generate-g	review: :1452 is `'invalid flag value %r' % last_value`, with no tuple around last_value, so a tuple last value is formatted item by item rather than by repr, and FlagGenerateG's new clause (repr m raises e' -> e' goes out) is false: Flag._generate_next_value_('n', 1, 1, [(1, R())]) and class F(Flag): A = (1, R()); B = auto() raise TypeError('not all arguments converted during string formatting (required 1, got 2)') on 3.15.2, while repr((1, R())) raises KeyError. The rest holds (probes: [R(ValueError)] raises ValueError('repr'); [(R(),)] KeyError; [()] and [(1, 2)] TypeError; a bit_length raising SystemExit goes out with no repr).
 Lib/enum.py	1456	1461	Flag._iter_member_by_value_	_iter_member_by_value_(cls, value)	modelled	corelibs-enum-flag-iter,corelibs-enum-flag-iter-members,corelibs-enum-len-iter	
@@ -90,7 +90,7 @@ Lib/enum.py	1708	1729	global_flag_repr	global_flag_repr(self)	todo
 Lib/enum.py	1731	1739	global_str	global_str(self)	modelled	bytecode-wp-w7b-Lib-enum-py-global-str	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/enum.py	1741	1754	global_enum	global_enum(cls, update_str=False)	modelled	bytecode-wp-w17e-Lib-enum-py-global-enum	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/enum.py	1756	1949	_simple_enum	_simple_enum(etype=Enum, *, boundary=None, use_args=None)	todo		todo: not internal bootstrap: the decorator behind the enums of re, ssl, uuid, http, tkinter and pstats, rebuilding EnumType.__new__ and __set_name__ inline (:1756-1949) without EnumDict: members, aliases, Flag masks, boundary, _iter_member_by_def_. Not modelled yet; the generic EClassG.setName of EnumObj.lean is the piece to reuse, and _test_simple_enum the twin to state it against.
-Lib/enum.py	1966	1967	verify.__init__	__init__(self, *checks)	todo		
+Lib/enum.py	1966	1967	verify.__init__	__init__(self, *checks)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/enum.py:1966-1967.
 Lib/enum.py	1968	2046	verify.__call__	__call__(self, enumeration)	modelled	corelibs-enum-verify-rules,corelibs-enum-continuous-ints,corelibs-enum-continuous-errors,corelibs-enum-verify-named,corelibs-enum-verify,corelibs-enum-unique-aliases	
 Lib/enum.py	2048	2168	_test_simple_enum	_test_simple_enum(checked_enum, simple_enum)	excluded		test-support: compares a hand-written enum with a _simple_enum one in the test suite
 Lib/enum.py	2170	2198	_old_convert_	_old_convert_(etype, name, module, filter, source=None, *, boundary=None)	todo		

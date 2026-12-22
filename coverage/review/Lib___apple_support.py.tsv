@@ -1,0 +1,6 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/_apple_support.py	19	SystemLog.__repr__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w9b-Lib--apple-support-py-SystemLog---repr-- in Wave9b) for Lib/_apple_support.py:SystemLog.__repr__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_apple_support.py	40	LogStream.__init__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified field-only __init__ in Lib/_apple_support.py:40-42.
+Lib/_apple_support.py	44	LogStream.__repr__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w9b-Lib--apple-support-py-LogStream---repr-- in Wave9b) for Lib/_apple_support.py:LogStream.__repr__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_apple_support.py	47	LogStream.writable	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/_apple_support.py:47-48.
+Lib/_apple_support.py	50	LogStream.write	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17l-Lib--apple-support-py-LogStream-write in Wave17l) for Lib/_apple_support.py:LogStream.write with E37-filtered non-hollow spec and 0-axiom Lean proof.

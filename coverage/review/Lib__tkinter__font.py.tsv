@@ -1,0 +1,21 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/tkinter/font.py	21	nametofont	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16r-Lib-tkinter-font-py-nametofont in Wave16r) for Lib/tkinter/font.py:nametofont with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/font.py	51	Font._set	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bl-Lib-tkinter-font-py-Font--set in Wave17bl) for Lib/tkinter/font.py:Font._set with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/font.py	58	Font._get	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bl-Lib-tkinter-font-py-Font--get in Wave17bl) for Lib/tkinter/font.py:Font._get with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/font.py	64	Font._mkdict	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bl-Lib-tkinter-font-py-Font--mkdict in Wave17bl) for Lib/tkinter/font.py:Font._mkdict with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/font.py	70	Font.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/font.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/font.py	109	Font.__str__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/font.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/font.py	112	Font.__repr__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16r-Lib-tkinter-font-py-Font---repr-- in Wave16r) for Lib/tkinter/font.py:Font.__repr__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/font.py	116	Font.__eq__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/font.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/font.py	127	Font.__getitem__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/font.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/font.py	130	Font.__setitem__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/font.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/font.py	135	Font.__del__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bl-Lib-tkinter-font-py-Font---del-- in Wave17bl) for Lib/tkinter/font.py:Font.__del__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/font.py	142	Font.copy	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/font.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/font.py	146	Font.actual	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/font.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/font.py	158	Font.cget	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16r-Lib-tkinter-font-py-Font-cget in Wave16r) for Lib/tkinter/font.py:Font.cget with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/font.py	162	Font.config	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/font.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/font.py	173	Font.measure	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/font.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/font.py	180	Font.metrics	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/font.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/font.py	201	families	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/tkinter/font.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/tkinter/font.py	211	names	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16s-Lib-tkinter-font-py-names in Wave16s) for Lib/tkinter/font.py:names with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/tkinter/font.py	218	__getattr__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16s-Lib-tkinter-font-py---getattr-- in Wave16s) for Lib/tkinter/font.py:__getattr__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

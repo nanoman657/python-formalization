@@ -49,10 +49,10 @@ Lib/mailbox.py	448	453	Maildir.remove_flag	remove_flag(self, key, flag: str)	mod
 Lib/mailbox.py	455	463	Maildir.iterkeys	iterkeys(self)	todo		
 Lib/mailbox.py	465	468	Maildir.__contains__	__contains__(self, key)	modelled	bytecode-wp-w8f-Lib-mailbox-py-Maildir---contains--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	470	473	Maildir.__len__	__len__(self)	todo		
-Lib/mailbox.py	475	479	Maildir.flush	flush(self)	todo		
-Lib/mailbox.py	481	483	Maildir.lock	lock(self)	todo		
-Lib/mailbox.py	485	487	Maildir.unlock	unlock(self)	todo		
-Lib/mailbox.py	489	491	Maildir.close	close(self)	todo		
+Lib/mailbox.py	475	479	Maildir.flush	flush(self)	excluded		no-behaviour: AST-verified stub in Lib/mailbox.py:475-479 (docstring/pass/.../raise NotImplementedError only).
+Lib/mailbox.py	481	483	Maildir.lock	lock(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/mailbox.py:481-483.
+Lib/mailbox.py	485	487	Maildir.unlock	unlock(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/mailbox.py:485-487.
+Lib/mailbox.py	489	491	Maildir.close	close(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/mailbox.py:489-491.
 Lib/mailbox.py	493	500	Maildir.list_folders	list_folders(self)	modelled	bytecode-wp-w17i-Lib-mailbox-py-Maildir-list-folders	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	502	506	Maildir.get_folder	get_folder(self, folder)	modelled	bytecode-wp-w8f-Lib-mailbox-py-Maildir-get-folder	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	508	516	Maildir.add_folder	add_folder(self, folder)	modelled	bytecode-wp-w17i-Lib-mailbox-py-Maildir-add-folder	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -72,9 +72,9 @@ Lib/mailbox.py	694	697	_singlefileMailbox.__len__	__len__(self)	todo
 Lib/mailbox.py	699	703	_singlefileMailbox.lock	lock(self)	modelled	bytecode-wp-w8f-Lib-mailbox-py--singlefileMailbox-lock	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	705	709	_singlefileMailbox.unlock	unlock(self)	modelled	bytecode-wp-w8f-Lib-mailbox-py--singlefileMailbox-unlock	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	711	777	_singlefileMailbox.flush	flush(self)	modelled	bytecode-wp-w17i-Lib-mailbox-py--singlefileMailbox-flush	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/mailbox.py	779	781	_singlefileMailbox._pre_mailbox_hook	_pre_mailbox_hook(self, f)	todo		
-Lib/mailbox.py	783	785	_singlefileMailbox._pre_message_hook	_pre_message_hook(self, f)	todo		
-Lib/mailbox.py	787	789	_singlefileMailbox._post_message_hook	_post_message_hook(self, f)	todo		
+Lib/mailbox.py	779	781	_singlefileMailbox._pre_mailbox_hook	_pre_mailbox_hook(self, f)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/mailbox.py:779-781.
+Lib/mailbox.py	783	785	_singlefileMailbox._pre_message_hook	_pre_message_hook(self, f)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/mailbox.py:783-785.
+Lib/mailbox.py	787	789	_singlefileMailbox._post_message_hook	_post_message_hook(self, f)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/mailbox.py:787-789.
 Lib/mailbox.py	791	800	_singlefileMailbox.close	close(self)	modelled	bytecode-wp-w17i-Lib-mailbox-py--singlefileMailbox-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	802	810	_singlefileMailbox._lookup	_lookup(self, key=None)	modelled	bytecode-wp-w8g-Lib-mailbox-py--singlefileMailbox--lookup	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	812	831	_singlefileMailbox._append_message	_append_message(self, message)	modelled	bytecode-wp-w8g-Lib-mailbox-py--singlefileMailbox--append-message	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -103,7 +103,7 @@ Lib/mailbox.py	1152	1154	MH.__len__	__len__(self)	todo
 Lib/mailbox.py	1156	1168	MH._open_mh_sequences_file	_open_mh_sequences_file(self, text)	todo		
 Lib/mailbox.py	1170	1175	MH.lock	lock(self)	modelled	bytecode-wp-w17i-Lib-mailbox-py-MH-lock	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1177	1183	MH.unlock	unlock(self)	todo		
-Lib/mailbox.py	1185	1187	MH.flush	flush(self)	todo		
+Lib/mailbox.py	1185	1187	MH.flush	flush(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/mailbox.py:1185-1187.
 Lib/mailbox.py	1189	1192	MH.close	close(self)	modelled	bytecode-wp-w8g-Lib-mailbox-py-MH-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1194	1200	MH.list_folders	list_folders(self)	modelled	bytecode-wp-w17i-Lib-mailbox-py-MH-list-folders	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1202	1205	MH.get_folder	get_folder(self, folder)	modelled	bytecode-wp-w8g-Lib-mailbox-py-MH-get-folder	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -174,7 +174,7 @@ Lib/mailbox.py	2045	2047	_ProxyFile.tell	tell(self)	excluded		trivial: returns s
 Lib/mailbox.py	2049	2054	_ProxyFile.seek	seek(self, offset, whence=0)	modelled	bytecode-wp-w8h-Lib-mailbox-py--ProxyFile-seek	candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	2056	2063	_ProxyFile.close	close(self)	todo		
 Lib/mailbox.py	2065	2072	_ProxyFile._read	_read(self, size, read_method)	modelled	bytecode-wp-w8h-Lib-mailbox-py--ProxyFile--read	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/mailbox.py	2074	2076	_ProxyFile.__enter__	__enter__(self)	todo		
+Lib/mailbox.py	2074	2076	_ProxyFile.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/mailbox.py:2074-2076.
 Lib/mailbox.py	2078	2079	_ProxyFile.__exit__	__exit__(self, *exc)	todo		
 Lib/mailbox.py	2081	2082	_ProxyFile.readable	readable(self)	todo		
 Lib/mailbox.py	2084	2085	_ProxyFile.writable	writable(self)	todo		

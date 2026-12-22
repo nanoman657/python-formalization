@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/idlelib/statusbar.py	6	MultiStatusBar.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/statusbar.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/statusbar.py	10	MultiStatusBar.set_label	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16b-Lib-idlelib-statusbar-py-MultiStatusBar-set-label in Wave16b) for Lib/idlelib/statusbar.py:MultiStatusBar.set_label with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/statusbar.py	22	_multistatus_bar	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/statusbar.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

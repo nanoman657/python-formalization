@@ -1,0 +1,10 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/turtledemo/forest.py	14	symRandom	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16y-Lib-turtledemo-forest-py-symRandom in Wave16y) for Lib/turtledemo/forest.py:symRandom with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/forest.py	17	randomize	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/forest.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/forest.py	22	randomfd	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bn-Lib-turtledemo-forest-py-randomfd in Wave17bn) for Lib/turtledemo/forest.py:randomfd with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/forest.py	27	tree	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/forest.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/forest.py	51	start	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16y-Lib-turtledemo-forest-py-start in Wave16y) for Lib/turtledemo/forest.py:start with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/turtledemo/forest.py	61	doit1	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/forest.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/forest.py	67	doit2	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/forest.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/forest.py	73	doit3	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/forest.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/forest.py	80	main	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/forest.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

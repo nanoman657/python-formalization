@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/sqlite3/_completer.py	14	_complete	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17ap-Lib-sqlite3--completer-py--complete in Wave17ap) for Lib/sqlite3/_completer.py:_complete with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/sqlite3/_completer.py	91	completer	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17ap-Lib-sqlite3--completer-py-completer in Wave17ap) for Lib/sqlite3/_completer.py:completer with E37-filtered non-hollow spec and 0-axiom Lean proof.

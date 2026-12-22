@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/encodings/iso2022_kr.py	30	getregentry	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17x-Lib-encodings-iso2022-kr-py-getregentry in Wave17x) for Lib/encodings/iso2022_kr.py:getregentry with E37-filtered non-hollow spec and 0-axiom Lean proof.

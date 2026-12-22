@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/encodings/oem.py	14	decode	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/encodings/oem.py	18	IncrementalEncoder.encode	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/encodings/oem.py	32	getregentry	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only

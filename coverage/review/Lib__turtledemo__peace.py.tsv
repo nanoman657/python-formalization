@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/turtledemo/peace.py	11	main	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/peace.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Lib/ftplib.py	109	123	FTP.__init__	__init__(self, host='', user='', passwd='', acct='', timeout=_GLOBAL_DEFAULT_TIMEOUT, source_address=None, *, encoding='utf-8')	modelled	bytecode-wp-w17y-Lib-ftplib-py-FTP---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ftplib.py	125	126	FTP.__enter__	__enter__(self)	todo		
+Lib/ftplib.py	125	126	FTP.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/ftplib.py:125-126.
 Lib/ftplib.py	129	137	FTP.__exit__	__exit__(self, *args)	modelled	bytecode-wp-w11a-Lib-ftplib-py-FTP---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ftplib.py	139	163	FTP.connect	connect(self, host='', port=0, timeout=-999, source_address=None)	modelled	bytecode-wp-w11a-Lib-ftplib-py-FTP-connect	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ftplib.py	165	170	FTP.getwelcome	getwelcome(self)	modelled	bytecode-wp-w11a-Lib-ftplib-py-FTP-getwelcome	bytecode-wp (CPython 3.15.2, E37 external spec)

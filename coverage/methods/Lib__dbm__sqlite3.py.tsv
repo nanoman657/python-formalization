@@ -9,7 +9,7 @@ Lib/dbm/sqlite3.py	103	106	_Database.__delitem__	__delitem__(self, key)	todo
 Lib/dbm/sqlite3.py	108	114	_Database.__iter__	__iter__(self)	todo		
 Lib/dbm/sqlite3.py	116	119	_Database.close	close(self)	modelled	bytecode-wp-w10j-Lib-dbm-sqlite3-py--Database-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/sqlite3.py	121	122	_Database.keys	keys(self)	modelled	bytecode-wp-w18d-Lib-dbm-sqlite3-py--Database-keys	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dbm/sqlite3.py	124	125	_Database.__enter__	__enter__(self)	todo		
+Lib/dbm/sqlite3.py	124	125	_Database.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/dbm/sqlite3.py:124-125.
 Lib/dbm/sqlite3.py	127	128	_Database.__exit__	__exit__(self, *args)	modelled	bytecode-wp-w18d-Lib-dbm-sqlite3-py--Database---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/sqlite3.py	130	131	_Database.reorganize	reorganize(self)	modelled	bytecode-wp-w18d-Lib-dbm-sqlite3-py--Database-reorganize	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/sqlite3.py	134	148	open	open(filename, /, flag='r', mode=438)	modelled	bytecode-wp-w10j-Lib-dbm-sqlite3-py-open	bytecode-wp (CPython 3.15.2, E37 external spec)

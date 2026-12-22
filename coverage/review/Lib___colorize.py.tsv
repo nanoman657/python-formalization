@@ -1,0 +1,6 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/_colorize.py	138	ThemeSection.__post_init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17m-Lib--colorize-py-ThemeSection---post-init-- in Wave17m) for Lib/_colorize.py:ThemeSection.__post_init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_colorize.py	547	get_colors	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17m-Lib--colorize-py-get-colors in Wave17m) for Lib/_colorize.py:get_colors with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_colorize.py	556	decolor	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17m-Lib--colorize-py-decolor in Wave17m) for Lib/_colorize.py:decolor with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_colorize.py	614	get_theme	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17m-Lib--colorize-py-get-theme in Wave17m) for Lib/_colorize.py:get_theme with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_colorize.py	638	set_theme	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w9d-Lib--colorize-py-set-theme in Wave9d) for Lib/_colorize.py:set_theme with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/ctypes/wintypes.py	22	VARIANT_BOOL.__repr__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10j-Lib-ctypes-wintypes-py-VARIANT-BOOL---repr-- in Wave10j) for Lib/ctypes/wintypes.py:VARIANT_BOOL.__repr__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ctypes/wintypes.py	133	RGB	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10j-Lib-ctypes-wintypes-py-RGB in Wave10j) for Lib/ctypes/wintypes.py:RGB with E37-filtered non-hollow spec and 0-axiom Lean proof.

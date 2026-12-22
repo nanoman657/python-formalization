@@ -1,0 +1,9 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/multiprocessing/popen_spawn_win32.py	24	_path_eq	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/multiprocessing/popen_spawn_win32.py	30	_close_handles	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/multiprocessing/popen_spawn_win32.py	46	Popen.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/multiprocessing/popen_spawn_win32.py	101	Popen.duplicate_for_child	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/multiprocessing/popen_spawn_win32.py	105	Popen.wait	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/multiprocessing/popen_spawn_win32.py	123	Popen.poll	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/multiprocessing/popen_spawn_win32.py	126	Popen.terminate	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only
+Lib/multiprocessing/popen_spawn_win32.py	146	Popen.close	FAITHFUL	-	-	-	Exclusion reason verified: platform: Windows only

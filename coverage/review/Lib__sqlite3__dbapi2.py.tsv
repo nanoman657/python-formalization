@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/sqlite3/dbapi2.py	39	DateFromTicks	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w13e-Lib-sqlite3-dbapi2-py-DateFromTicks in Wave13e) for Lib/sqlite3/dbapi2.py:DateFromTicks with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/sqlite3/dbapi2.py	42	TimeFromTicks	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w13e-Lib-sqlite3-dbapi2-py-TimeFromTicks in Wave13e) for Lib/sqlite3/dbapi2.py:TimeFromTicks with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/sqlite3/dbapi2.py	45	TimestampFromTicks	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w13e-Lib-sqlite3-dbapi2-py-TimestampFromTicks in Wave13e) for Lib/sqlite3/dbapi2.py:TimestampFromTicks with E37-filtered non-hollow spec and 0-axiom Lean proof.

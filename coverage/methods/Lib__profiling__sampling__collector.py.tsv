@@ -7,9 +7,9 @@ Lib/profiling/sampling/collector.py	71	91	_build_task_graph	_build_task_graph(aw
 Lib/profiling/sampling/collector.py	94	95	_find_leaf_tasks	_find_leaf_tasks(all_task_ids, all_parent_ids)	modelled	bytecode-wp-w12m-Lib-profiling-sampling-collector-py--find-leaf-tasks	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/collector.py	98	136	_build_linear_stacks	_build_linear_stacks(leaf_task_ids, task_map, child_to_parent)	todo		changed-in-3.15: new function
 Lib/profiling/sampling/collector.py	139	142	iter_async_frames	iter_async_frames(awaited_info_list)	todo		changed-in-3.15: new function
-Lib/profiling/sampling/collector.py	149	159	Collector.collect	collect(self, stack_frames, timestamps_us=None)	todo		changed-in-3.15: new function
-Lib/profiling/sampling/collector.py	161	162	Collector.collect_failed_sample	collect_failed_sample(self)	todo		changed-in-3.15: new function
-Lib/profiling/sampling/collector.py	165	170	Collector.export	export(self, filename)	todo		changed-in-3.15: new function
+Lib/profiling/sampling/collector.py	149	159	Collector.collect	collect(self, stack_frames, timestamps_us=None)	excluded		no-behaviour: AST-verified stub in Lib/profiling/sampling/collector.py:149-159 (docstring/pass/.../raise NotImplementedError only).
+Lib/profiling/sampling/collector.py	161	162	Collector.collect_failed_sample	collect_failed_sample(self)	excluded		no-behaviour: AST-verified stub in Lib/profiling/sampling/collector.py:161-162 (docstring/pass/.../raise NotImplementedError only).
+Lib/profiling/sampling/collector.py	165	170	Collector.export	export(self, filename)	excluded		no-behaviour: AST-verified stub in Lib/profiling/sampling/collector.py:165-170 (docstring/pass/.../raise NotImplementedError only).
 Lib/profiling/sampling/collector.py	173	174	Collector._filter_internal_frames	_filter_internal_frames(frames)	todo		changed-in-3.15: new function
 Lib/profiling/sampling/collector.py	176	192	Collector._iter_all_frames	_iter_all_frames(self, stack_frames, skip_idle=False)	todo		changed-in-3.15: new function
 Lib/profiling/sampling/collector.py	194	195	Collector._iter_async_frames	_iter_async_frames(self, awaited_info_list)	todo		changed-in-3.15: new function

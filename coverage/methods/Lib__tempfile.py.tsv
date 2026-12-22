@@ -3,7 +3,7 @@ Lib/tempfile.py	78	84	_exists	_exists(fn)	modelled	bytecode-wp-w17aq-Lib-tempfil
 Lib/tempfile.py	87	113	_infer_return_type	_infer_return_type(*args)	todo		
 Lib/tempfile.py	116	131	_sanitize_params	_sanitize_params(prefix, suffix, dir)	todo		
 Lib/tempfile.py	145	150	_RandomNameSequence.rng	rng(self)	modelled	bytecode-wp-w13i-Lib-tempfile-py--RandomNameSequence-rng	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/tempfile.py	152	153	_RandomNameSequence.__iter__	__iter__(self)	todo		
+Lib/tempfile.py	152	153	_RandomNameSequence.__iter__	__iter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/tempfile.py:152-153.
 Lib/tempfile.py	155	156	_RandomNameSequence.__next__	__next__(self)	modelled	bytecode-wp-w13i-Lib-tempfile-py--RandomNameSequence---next--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tempfile.py	158	183	_candidate_tempdir_list	_candidate_tempdir_list()	modelled	bytecode-wp-w17aq-Lib-tempfile-py--candidate-tempdir-list	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tempfile.py	185	225	_get_default_tempdir	_get_default_tempdir(dirlist=None)	modelled	bytecode-wp-w17aq-Lib-tempfile-py--get-default-tempdir	bytecode-wp (CPython 3.15.2, E37 external spec)

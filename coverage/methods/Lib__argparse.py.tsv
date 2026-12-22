@@ -3,7 +3,7 @@ Lib/argparse.py	119	132	_AttributeHolder.__repr__	__repr__(self)	todo
 Lib/argparse.py	134	135	_AttributeHolder._get_kwargs	_get_kwargs(self)	todo		
 Lib/argparse.py	137	138	_AttributeHolder._get_args	_get_args(self)	todo		
 Lib/argparse.py	141	150	_copy_items	_copy_items(items)	todo		
-Lib/argparse.py	153	154	_identity	_identity(value)	todo		
+Lib/argparse.py	153	154	_identity	_identity(value)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/argparse.py:153-154.
 Lib/argparse.py	163	168	_ColorlessTheme.__getattr__	__getattr__(self, name)	todo		changed-in-3.15: new function
 Lib/argparse.py	180	209	HelpFormatter.__init__	__init__(self, prog, indent_increment=2, max_help_position=24, width=None)	todo		changed-in-3.15:
 Lib/argparse.py	211	216	HelpFormatter._set_color	_set_color(self, color, *, file=None)	todo		changed-in-3.15:

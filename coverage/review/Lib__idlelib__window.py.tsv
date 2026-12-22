@@ -1,0 +1,13 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/idlelib/window.py	7	WindowList.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/window.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/window.py	11	WindowList.add	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/window.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/window.py	15	WindowList.delete	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/window.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/window.py	23	WindowList.add_windows_to_menu	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/window.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/window.py	36	WindowList.register_callback	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/window.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/window.py	39	WindowList.unregister_callback	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/window.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/window.py	45	WindowList.call_callbacks	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bj-Lib-idlelib-window-py-WindowList-call-callbacks in Wave17bj) for Lib/idlelib/window.py:WindowList.call_callbacks with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/window.py	63	ListedToplevel.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/window.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/window.py	72	ListedToplevel.destroy	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w16d-Lib-idlelib-window-py-ListedToplevel-destroy in Wave16d) for Lib/idlelib/window.py:ListedToplevel.destroy with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/idlelib/window.py	80	ListedToplevel.update_windowlist_registry	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/window.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/window.py	83	ListedToplevel.get_title	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/window.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/window.py	87	ListedToplevel.wakeup	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bj-Lib-idlelib-window-py-ListedToplevel-wakeup in Wave17bj) for Lib/idlelib/window.py:ListedToplevel.wakeup with E37-filtered non-hollow spec and 0-axiom Lean proof.

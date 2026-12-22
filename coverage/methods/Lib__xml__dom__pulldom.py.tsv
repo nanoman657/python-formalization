@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Lib/xml/dom/pulldom.py	23	37	PullDOM.__init__	__init__(self, documentFactory=None)	modelled	bytecode-wp-w17az-Lib-xml-dom-pulldom-py-PullDOM---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/pulldom.py	39	42	PullDOM.pop	pop(self)	modelled	bytecode-wp-w17az-Lib-xml-dom-pulldom-py-PullDOM-pop	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/pulldom.py	44	45	PullDOM.setDocumentLocator	setDocumentLocator(self, locator)	todo		
+Lib/xml/dom/pulldom.py	44	45	PullDOM.setDocumentLocator	setDocumentLocator(self, locator)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/dom/pulldom.py:44-45.
 Lib/xml/dom/pulldom.py	47	52	PullDOM.startPrefixMapping	startPrefixMapping(self, prefix, uri)	modelled	bytecode-wp-w14k-Lib-xml-dom-pulldom-py-PullDOM-startPrefixMapping	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/pulldom.py	54	55	PullDOM.endPrefixMapping	endPrefixMapping(self, prefix)	modelled	bytecode-wp-w18y-Lib-xml-dom-pulldom-py-PullDOM-endPrefixMapping	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/pulldom.py	57	112	PullDOM.startElementNS	startElementNS(self, name, tagName, attrs)	todo		
@@ -22,7 +22,7 @@ Lib/xml/dom/pulldom.py	207	208	ErrorHandler.fatalError	fatalError(self, exceptio
 Lib/xml/dom/pulldom.py	213	219	DOMEventStream.__init__	__init__(self, stream, parser, bufsize)	modelled	bytecode-wp-w17ba-Lib-xml-dom-pulldom-py-DOMEventStream---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/pulldom.py	221	226	DOMEventStream.reset	reset(self)	modelled	bytecode-wp-w14k-Lib-xml-dom-pulldom-py-DOMEventStream-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/pulldom.py	228	232	DOMEventStream.__next__	__next__(self)	modelled	bytecode-wp-w14k-Lib-xml-dom-pulldom-py-DOMEventStream---next--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/pulldom.py	234	235	DOMEventStream.__iter__	__iter__(self)	todo		
+Lib/xml/dom/pulldom.py	234	235	DOMEventStream.__iter__	__iter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/dom/pulldom.py:234-235.
 Lib/xml/dom/pulldom.py	237	251	DOMEventStream.expandNode	expandNode(self, node)	modelled	bytecode-wp-w14k-Lib-xml-dom-pulldom-py-DOMEventStream-expandNode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/pulldom.py	253	267	DOMEventStream.getEvent	getEvent(self)	modelled	bytecode-wp-w14k-Lib-xml-dom-pulldom-py-DOMEventStream-getEvent	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/pulldom.py	269	277	DOMEventStream._slurp	_slurp(self)	modelled	bytecode-wp-w18z-Lib-xml-dom-pulldom-py-DOMEventStream--slurp	bytecode-wp (CPython 3.15.2, E37 external spec)

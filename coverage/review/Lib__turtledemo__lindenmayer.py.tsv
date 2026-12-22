@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/turtledemo/lindenmayer.py	27	replace	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/lindenmayer.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/lindenmayer.py	35	draw	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/lindenmayer.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/turtledemo/lindenmayer.py	46	main	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/turtledemo/lindenmayer.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

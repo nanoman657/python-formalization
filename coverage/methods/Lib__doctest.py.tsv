@@ -41,7 +41,7 @@ Lib/doctest.py	1012	1071	DocTestFinder._find	_find(self, tests, obj, name, modul
 Lib/doctest.py	1073	1109	DocTestFinder._get_test	_get_test(self, obj, name, module, globs, source_lines)	todo		
 Lib/doctest.py	1111	1198	DocTestFinder._find_lineno	_find_lineno(self, obj, source_lines)	todo		changed-in-3.15:
 Lib/doctest.py	1270	1301	DocTestRunner.__init__	__init__(self, checker=None, verbose=None, optionflags=0)	modelled	bytecode-wp-w17v-Lib-doctest-py-DocTestRunner---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/doctest.py	1307	1310	DocTestRunner.report_skip	report_skip(self, out, test, example)	todo		changed-in-3.15: new function
+Lib/doctest.py	1307	1310	DocTestRunner.report_skip	report_skip(self, out, test, example)	excluded		no-behaviour: AST-verified stub in Lib/doctest.py:1307-1310 (docstring/pass/.../raise NotImplementedError only).
 Lib/doctest.py	1312	1323	DocTestRunner.report_start	report_start(self, out, test, example)	modelled	bytecode-wp-w10k-Lib-doctest-py-DocTestRunner-report-start	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	1325	1331	DocTestRunner.report_success	report_success(self, out, test, example, got)	modelled	bytecode-wp-w10k-Lib-doctest-py-DocTestRunner-report-success	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	1333	1338	DocTestRunner.report_failure	report_failure(self, out, test, example, got)	modelled	bytecode-wp-w10k-Lib-doctest-py-DocTestRunner-report-failure	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -90,9 +90,9 @@ Lib/doctest.py	2512	2514	DocTestCase.__repr__	__repr__(self)	todo
 Lib/doctest.py	2518	2519	DocTestCase.shortDescription	shortDescription(self)	modelled	bytecode-wp-w10l-Lib-doctest-py-DocTestCase-shortDescription	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	2522	2524	SkipDocTestCase.__init__	__init__(self, module)	modelled	bytecode-wp-w18e-Lib-doctest-py-SkipDocTestCase---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	2526	2527	SkipDocTestCase.setUp	setUp(self)	modelled	bytecode-wp-w10l-Lib-doctest-py-SkipDocTestCase-setUp	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/doctest.py	2529	2530	SkipDocTestCase.test_skip	test_skip(self)	todo		
+Lib/doctest.py	2529	2530	SkipDocTestCase.test_skip	test_skip(self)	excluded		no-behaviour: AST-verified stub in Lib/doctest.py:2529-2530 (docstring/pass/.../raise NotImplementedError only).
 Lib/doctest.py	2532	2533	SkipDocTestCase.shortDescription	shortDescription(self)	modelled	bytecode-wp-w10l-Lib-doctest-py-SkipDocTestCase-shortDescription	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/doctest.py	2540	2541	_DocTestSuite._removeTestAtIndex	_removeTestAtIndex(self, index)	todo		
+Lib/doctest.py	2540	2541	_DocTestSuite._removeTestAtIndex	_removeTestAtIndex(self, index)	excluded		no-behaviour: AST-verified stub in Lib/doctest.py:2540-2541 (docstring/pass/.../raise NotImplementedError only).
 Lib/doctest.py	2544	2606	DocTestSuite	DocTestSuite(module=None, globs=None, extraglobs=None, test_finder=None, **options)	modelled	bytecode-wp-w17v-Lib-doctest-py-DocTestSuite	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	2610	2611	DocFileCase.id	id(self)	modelled	bytecode-wp-w10l-Lib-doctest-py-DocFileCase-id	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	2613	2614	DocFileCase.__repr__	__repr__(self)	todo		

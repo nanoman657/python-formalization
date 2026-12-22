@@ -1,0 +1,21 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/venv/__init__.py	49	EnvBuilder.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	64	EnvBuilder.create	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	94	EnvBuilder.clear_directory	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	102	EnvBuilder._venv_path	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	110	EnvBuilder._same_path	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	136	EnvBuilder.ensure_directories	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	217	EnvBuilder.create_configuration	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	263	EnvBuilder.symlink_or_copy	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	285	EnvBuilder.create_git_ignore_file	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	299	EnvBuilder.setup_python	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	323	EnvBuilder.setup_python	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	437	EnvBuilder._call_new_python	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	452	EnvBuilder._setup_pip	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	457	EnvBuilder.setup_scripts	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	472	EnvBuilder.post_setup	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	482	EnvBuilder.replace_variables	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	530	EnvBuilder.install_scripts	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	593	EnvBuilder.upgrade_dependencies	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	601	create	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments
+Lib/venv/__init__.py	612	main	FAITHFUL	-	-	-	Exclusion reason verified: platform: installs pip and creates environments

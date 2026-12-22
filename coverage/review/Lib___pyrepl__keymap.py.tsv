@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/_pyrepl/keymap.py	108	parse_keys	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15b-Lib--pyrepl-keymap-py-parse-keys in Wave15b) for Lib/_pyrepl/keymap.py:parse_keys with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -1,0 +1,8 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/idlelib/debugobj_r.py	3	remote_object_tree_item	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/debugobj_r.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/debugobj_r.py	12	WrappedObjectTreeItem.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/debugobj_r.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/debugobj_r.py	15	WrappedObjectTreeItem.__getattr__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/debugobj_r.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/debugobj_r.py	19	WrappedObjectTreeItem._GetSubList	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/debugobj_r.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/debugobj_r.py	26	StubObjectTreeItem.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/debugobj_r.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/debugobj_r.py	30	StubObjectTreeItem.__getattr__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/debugobj_r.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/idlelib/debugobj_r.py	34	StubObjectTreeItem._GetSubList	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/idlelib/debugobj_r.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

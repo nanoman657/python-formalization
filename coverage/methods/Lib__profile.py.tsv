@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/profile.py	57	58	_Utils.__init__	__init__(self, profiler)	todo		
+Lib/profile.py	57	58	_Utils.__init__	__init__(self, profiler)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/profile.py:57-58.
 Lib/profile.py	60	67	_Utils.run	run(self, statement, filename, sort)	todo		
 Lib/profile.py	69	76	_Utils.runctx	runctx(self, statement, globals, locals, filename, sort)	modelled	bytecode-wp-w18m-Lib-profile-py--Utils-runctx	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profile.py	78	82	_Utils._show	_show(self, prof, filename, sort)	modelled	bytecode-wp-w12k-Lib-profile-py--Utils--show	bytecode-wp (CPython 3.15.2, E37 external spec)

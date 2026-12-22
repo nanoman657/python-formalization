@@ -1,14 +1,14 @@
 file	line	endline	name	signature	status	entry	note
 Lib/dataclasses.py	176	177	_HAS_DEFAULT_FACTORY_CLASS.__repr__	__repr__(self)	modelled	bytecode-wp-w7b-Lib-dataclasses-py--HAS-DEFAULT-FACTORY-CLASS---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dataclasses.py	193	194	_FIELD_BASE.__init__	__init__(self, name)	todo		
+Lib/dataclasses.py	193	194	_FIELD_BASE.__init__	__init__(self, name)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/dataclasses.py:193-194.
 Lib/dataclasses.py	195	196	_FIELD_BASE.__repr__	__repr__(self)	excluded		trivial: returns self.name (:196), one field with no branch.
-Lib/dataclasses.py	248	249	InitVar.__init__	__init__(self, type)	todo		
+Lib/dataclasses.py	248	249	InitVar.__init__	__init__(self, type)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/dataclasses.py:248-249.
 Lib/dataclasses.py	251	257	InitVar.__repr__	__repr__(self)	modelled	bytecode-wp-w7b-Lib-dataclasses-py-InitVar---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dataclasses.py	259	260	InitVar.__class_getitem__	__class_getitem__(cls, type)	todo		
 Lib/dataclasses.py	287	302	Field.__init__	__init__(self, default, default_factory, init, repr, hash, compare, metadata, kw_only, doc)	modelled	bytecode-wp-w17e-Lib-dataclasses-py-Field---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dataclasses.py	305	319	Field.__repr__	__repr__(self)	todo		
 Lib/dataclasses.py	329	334	Field.__set_name__	__set_name__(self, owner, name)	modelled	bytecode-wp-w7b-Lib-dataclasses-py-Field---set-name--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dataclasses.py	352	364	_DataclassParams.__init__	__init__(self, init, repr, eq, order, unsafe_hash, frozen, match_args, kw_only, slots, weakref_slot)	todo		
+Lib/dataclasses.py	352	364	_DataclassParams.__init__	__init__(self, init, repr, eq, order, unsafe_hash, frozen, match_args, kw_only, slots, weakref_slot)	excluded		trivial: AST-verified field-only __init__ in Lib/dataclasses.py:352-364.
 Lib/dataclasses.py	366	378	_DataclassParams.__repr__	__repr__(self)	modelled	bytecode-wp-w7b-Lib-dataclasses-py--DataclassParams---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dataclasses.py	384	405	field	field(*, default=MISSING, default_factory=MISSING, init=True, repr=True, hash=None, compare=True, metadata=None, kw_only=MISSING, doc=None)	modelled	corelibs-dc-get-field	
 Lib/dataclasses.py	408	414	_fields_in_init_order	_fields_in_init_order(fields)	modelled	corelibs-dataclasses-init-order,corelibs-dc-process-accepted	

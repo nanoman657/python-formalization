@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/colorsys.py	75	rgb_to_hls	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w4a-Lib-colorsys-py-rgb-to-hls in Wave4a) for Lib/colorsys.py:rgb_to_hls with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/colorsys.py	99	hls_to_rgb	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w4a-Lib-colorsys-py-hls-to-rgb in Wave4a) for Lib/colorsys.py:hls_to_rgb with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/colorsys.py	125	rgb_to_hsv	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w4a-Lib-colorsys-py-rgb-to-hsv in Wave4a) for Lib/colorsys.py:rgb_to_hsv with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/colorsys.py	145	hsv_to_rgb	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w4a-Lib-colorsys-py-hsv-to-rgb in Wave4a) for Lib/colorsys.py:hsv_to_rgb with E37-filtered non-hollow spec and 0-axiom Lean proof.
