@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/email/mime/image.py	16	MIMEImage.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19b-Lib-email-mime-image-py-MIMEImage---init-- in Wave19b) for Lib/email/mime/image.py:MIMEImage.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -3,7 +3,7 @@ Lib/sysconfig/__init__.py	109	110	_get_implementation	_get_implementation()	mode
 Lib/sysconfig/__init__.py	114	136	_getuserbase	_getuserbase()	modelled	bytecode-wp-w17ap-Lib-sysconfig---init---py--getuserbase	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/sysconfig/__init__.py	188	192	_safe_realpath	_safe_realpath(path)	todo		
 Lib/sysconfig/__init__.py	222	226	is_python_build	is_python_build()	modelled	bytecode-wp-w17ap-Lib-sysconfig---init---py-is-python-build	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/sysconfig/__init__.py	243	250	_subst_vars	_subst_vars(s, local_vars)	todo		
+Lib/sysconfig/__init__.py	243	250	_subst_vars	_subst_vars(s, local_vars)	modelled	bytecode-wp-w19l-Lib-sysconfig---init---py--subst-vars	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/sysconfig/__init__.py	252	257	_extend_dict	_extend_dict(target_dict, other_dict)	modelled	bytecode-wp-w17ap-Lib-sysconfig---init---py--extend-dict	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/sysconfig/__init__.py	260	275	_expand_vars	_expand_vars(scheme, vars)	todo		
 Lib/sysconfig/__init__.py	278	296	_get_preferred_schemes	_get_preferred_schemes()	modelled	bytecode-wp-w13h-Lib-sysconfig---init---py--get-preferred-schemes	bytecode-wp (CPython 3.15.2, E37 external spec)

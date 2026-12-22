@@ -76,7 +76,7 @@ Lib/xml/etree/ElementTree.py	1328	1334	XMLPullParser.close	close(self)	modelled	
 Lib/xml/etree/ElementTree.py	1336	1348	XMLPullParser.read_events	read_events(self)	todo		
 Lib/xml/etree/ElementTree.py	1350	1353	XMLPullParser.flush	flush(self)	modelled	bytecode-wp-w14m-Lib-xml-etree-ElementTree-py-XMLPullParser-flush	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	1356	1370	XML	XML(text, parser=None)	modelled	bytecode-wp-w17ba-Lib-xml-etree-ElementTree-py-XML	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/etree/ElementTree.py	1373	1392	XMLID	XMLID(text, parser=None)	todo		
+Lib/xml/etree/ElementTree.py	1373	1392	XMLID	XMLID(text, parser=None)	modelled	bytecode-wp-w19n-Lib-xml-etree-ElementTree-py-XMLID	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	1397	1410	fromstringlist	fromstringlist(sequence, parser=None)	modelled	bytecode-wp-w17ba-Lib-xml-etree-ElementTree-py-fromstringlist	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	1435	1453	TreeBuilder.__init__	__init__(self, element_factory=None, *, comment_factory=None, pi_factory=None, insert_comments=False, insert_pis=False)	todo		
 Lib/xml/etree/ElementTree.py	1455	1459	TreeBuilder.close	close(self)	todo		
@@ -100,7 +100,7 @@ Lib/xml/etree/ElementTree.py	1705	1712	XMLParser._start_doctype	_start_doctype(s
 Lib/xml/etree/ElementTree.py	1714	1719	XMLParser.feed	feed(self, data)	todo		
 Lib/xml/etree/ElementTree.py	1721	1736	XMLParser.close	close(self)	todo		
 Lib/xml/etree/ElementTree.py	1738	1746	XMLParser.flush	flush(self)	todo		
-Lib/xml/etree/ElementTree.py	1751	1779	canonicalize	canonicalize(xml_data=None, *, out=None, from_file=None, **options)	todo		
+Lib/xml/etree/ElementTree.py	1751	1779	canonicalize	canonicalize(xml_data=None, *, out=None, from_file=None, **options)	modelled	bytecode-wp-w19n-Lib-xml-etree-ElementTree-py-canonicalize	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/etree/ElementTree.py	1810	1845	C14NWriterTarget.__init__	__init__(self, write, *, with_comments=False, strip_text=False, rewrite_prefixes=False, qname_aware_tags=None, qname_aware_attrs=None, exclude_attrs=None, exclude_tags=None)	todo		
 Lib/xml/etree/ElementTree.py	1847	1850	C14NWriterTarget._iter_namespaces	_iter_namespaces(self, ns_stack, _reversed=reversed)	todo		
 Lib/xml/etree/ElementTree.py	1852	1857	C14NWriterTarget._resolve_prefix_name	_resolve_prefix_name(self, prefixed_name)	modelled	bytecode-wp-w17ba-Lib-xml-etree-ElementTree-py-C14NWriterTarget--resolve-prefix-name	bytecode-wp (CPython 3.15.2, E37 external spec)

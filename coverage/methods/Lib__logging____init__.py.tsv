@@ -20,13 +20,13 @@ Lib/logging/__init__.py	448	450	PercentStyle.__init__	__init__(self, fmt, *, def
 Lib/logging/__init__.py	452	453	PercentStyle.usesTime	usesTime(self)	modelled	bytecode-wp-w8i-Lib-logging---init---py-PercentStyle-usesTime	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	455	458	PercentStyle.validate	validate(self)	modelled	bytecode-wp-w8i-Lib-logging---init---py-PercentStyle-validate	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	460	465	PercentStyle._format	_format(self, record)	modelled	bytecode-wp-w8i-Lib-logging---init---py-PercentStyle--format	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	467	471	PercentStyle.format	format(self, record)	todo		candidates:calstat-calendar-formatstring-width
-Lib/logging/__init__.py	482	487	StrFormatStyle._format	_format(self, record)	todo		
-Lib/logging/__init__.py	489	505	StrFormatStyle.validate	validate(self)	todo		
+Lib/logging/__init__.py	467	471	PercentStyle.format	format(self, record)	modelled	bytecode-wp-w19c-Lib-logging---init---py-PercentStyle-format	candidates:calstat-calendar-formatstring-width; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/__init__.py	482	487	StrFormatStyle._format	_format(self, record)	modelled	bytecode-wp-w19c-Lib-logging---init---py-StrFormatStyle--format	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/__init__.py	489	505	StrFormatStyle.validate	validate(self)	modelled	bytecode-wp-w19c-Lib-logging---init---py-StrFormatStyle-validate	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	513	515	StringTemplateStyle.__init__	__init__(self, *args, **kwargs)	todo		
 Lib/logging/__init__.py	517	519	StringTemplateStyle.usesTime	usesTime(self)	modelled	bytecode-wp-w8i-Lib-logging---init---py-StringTemplateStyle-usesTime	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	521	533	StringTemplateStyle.validate	validate(self)	todo		
-Lib/logging/__init__.py	535	540	StringTemplateStyle._format	_format(self, record)	todo		
+Lib/logging/__init__.py	535	540	StringTemplateStyle._format	_format(self, record)	modelled	bytecode-wp-w19c-Lib-logging---init---py-StringTemplateStyle--format	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	598	623	Formatter.__init__	__init__(self, fmt=None, datefmt=None, style='%', validate=True, *, defaults=None)	modelled	bytecode-wp-w17k-Lib-logging---init---py-Formatter---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	625	626	Formatter.__repr__	__repr__(self)	modelled	bytecode-wp-w8i-Lib-logging---init---py-Formatter---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	631	656	Formatter.formatTime	formatTime(self, record, datefmt=None)	modelled	bytecode-wp-w8i-Lib-logging---init---py-Formatter-formatTime	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -93,15 +93,15 @@ Lib/logging/__init__.py	1442	1453	Manager._fixupChildren	_fixupChildren(self, ph
 Lib/logging/__init__.py	1455	1465	Manager._clear_cache	_clear_cache(self)	modelled	bytecode-wp-w8j-Lib-logging---init---py-Manager--clear-cache	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1486	1497	Logger.__init__	__init__(self, name, level=NOTSET)	modelled	bytecode-wp-w17k-Lib-logging---init---py-Logger---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1499	1504	Logger.setLevel	setLevel(self, level)	todo		
-Lib/logging/__init__.py	1506	1516	Logger.debug	debug(self, msg, *args, **kwargs)	todo		
-Lib/logging/__init__.py	1518	1528	Logger.info	info(self, msg, *args, **kwargs)	todo		
-Lib/logging/__init__.py	1530	1540	Logger.warning	warning(self, msg, *args, **kwargs)	todo		
-Lib/logging/__init__.py	1542	1545	Logger.warn	warn(self, msg, *args, **kwargs)	todo		
-Lib/logging/__init__.py	1547	1557	Logger.error	error(self, msg, *args, **kwargs)	todo		
-Lib/logging/__init__.py	1559	1563	Logger.exception	exception(self, msg, *args, exc_info=True, **kwargs)	todo		
-Lib/logging/__init__.py	1565	1575	Logger.critical	critical(self, msg, *args, **kwargs)	todo		
+Lib/logging/__init__.py	1506	1516	Logger.debug	debug(self, msg, *args, **kwargs)	modelled	bytecode-wp-w19c-Lib-logging---init---py-Logger-debug	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/__init__.py	1518	1528	Logger.info	info(self, msg, *args, **kwargs)	modelled	bytecode-wp-w19c-Lib-logging---init---py-Logger-info	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/__init__.py	1530	1540	Logger.warning	warning(self, msg, *args, **kwargs)	modelled	bytecode-wp-w19c-Lib-logging---init---py-Logger-warning	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/__init__.py	1542	1545	Logger.warn	warn(self, msg, *args, **kwargs)	modelled	bytecode-wp-w19c-Lib-logging---init---py-Logger-warn	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/__init__.py	1547	1557	Logger.error	error(self, msg, *args, **kwargs)	modelled	bytecode-wp-w19c-Lib-logging---init---py-Logger-error	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/__init__.py	1559	1563	Logger.exception	exception(self, msg, *args, exc_info=True, **kwargs)	modelled	bytecode-wp-w19c-Lib-logging---init---py-Logger-exception	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/__init__.py	1565	1575	Logger.critical	critical(self, msg, *args, **kwargs)	modelled	bytecode-wp-w19c-Lib-logging---init---py-Logger-critical	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1577	1581	Logger.fatal	fatal(self, msg, *args, **kwargs)	todo		
-Lib/logging/__init__.py	1583	1598	Logger.log	log(self, level, msg, *args, **kwargs)	todo		
+Lib/logging/__init__.py	1583	1598	Logger.log	log(self, level, msg, *args, **kwargs)	modelled	bytecode-wp-w19d-Lib-logging---init---py-Logger-log	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1600	1632	Logger.findCaller	findCaller(self, stack_info=False, stacklevel=1)	modelled	bytecode-wp-w17k-Lib-logging---init---py-Logger-findCaller	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1634	1647	Logger.makeRecord	makeRecord(self, name, level, fn, lno, msg, args, exc_info, func=None, extra=None, sinfo=None)	modelled	bytecode-wp-w17k-Lib-logging---init---py-Logger-makeRecord	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1649	1673	Logger._log	_log(self, level, msg, args, exc_info=None, extra=None, stack_info=False, stacklevel=1)	todo		
@@ -119,15 +119,15 @@ Lib/logging/__init__.py	1835	1839	Logger.__reduce__	__reduce__(self)	modelled	by
 Lib/logging/__init__.py	1848	1852	RootLogger.__init__	__init__(self, level)	modelled	bytecode-wp-w8j-Lib-logging---init---py-RootLogger---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1854	1855	RootLogger.__reduce__	__reduce__(self)	todo		
 Lib/logging/__init__.py	1865	1888	LoggerAdapter.__init__	__init__(self, logger, extra=None, merge_extra=False)	modelled	bytecode-wp-w17k-Lib-logging---init---py-LoggerAdapter---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	1890	1905	LoggerAdapter.process	process(self, msg, kwargs)	todo		
+Lib/logging/__init__.py	1890	1905	LoggerAdapter.process	process(self, msg, kwargs)	modelled	bytecode-wp-w19d-Lib-logging---init---py-LoggerAdapter-process	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1910	1914	LoggerAdapter.debug	debug(self, msg, *args, **kwargs)	todo		
 Lib/logging/__init__.py	1916	1920	LoggerAdapter.info	info(self, msg, *args, **kwargs)	todo		
 Lib/logging/__init__.py	1922	1926	LoggerAdapter.warning	warning(self, msg, *args, **kwargs)	todo		
-Lib/logging/__init__.py	1928	1931	LoggerAdapter.warn	warn(self, msg, *args, **kwargs)	todo		
+Lib/logging/__init__.py	1928	1931	LoggerAdapter.warn	warn(self, msg, *args, **kwargs)	modelled	bytecode-wp-w19d-Lib-logging---init---py-LoggerAdapter-warn	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1933	1937	LoggerAdapter.error	error(self, msg, *args, **kwargs)	todo		
-Lib/logging/__init__.py	1939	1943	LoggerAdapter.exception	exception(self, msg, *args, exc_info=True, **kwargs)	todo		
+Lib/logging/__init__.py	1939	1943	LoggerAdapter.exception	exception(self, msg, *args, exc_info=True, **kwargs)	modelled	bytecode-wp-w19d-Lib-logging---init---py-LoggerAdapter-exception	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1945	1949	LoggerAdapter.critical	critical(self, msg, *args, **kwargs)	todo		
-Lib/logging/__init__.py	1951	1958	LoggerAdapter.log	log(self, level, msg, *args, **kwargs)	todo		
+Lib/logging/__init__.py	1951	1958	LoggerAdapter.log	log(self, level, msg, *args, **kwargs)	modelled	bytecode-wp-w19d-Lib-logging---init---py-LoggerAdapter-log	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1960	1964	LoggerAdapter.isEnabledFor	isEnabledFor(self, level)	todo		
 Lib/logging/__init__.py	1966	1970	LoggerAdapter.setLevel	setLevel(self, level)	todo		
 Lib/logging/__init__.py	1972	1976	LoggerAdapter.getEffectiveLevel	getEffectiveLevel(self)	todo		
@@ -142,9 +142,9 @@ Lib/logging/__init__.py	2160	2168	getLogger	getLogger(name=None)	modelled	byteco
 Lib/logging/__init__.py	2170	2178	critical	critical(msg, *args, **kwargs)	modelled	bytecode-wp-w9a-Lib-logging---init---py-critical	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	2180	2184	fatal	fatal(msg, *args, **kwargs)	todo		
 Lib/logging/__init__.py	2186	2194	error	error(msg, *args, **kwargs)	modelled	bytecode-wp-w9a-Lib-logging---init---py-error	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	2196	2202	exception	exception(msg, *args, exc_info=True, **kwargs)	todo		
+Lib/logging/__init__.py	2196	2202	exception	exception(msg, *args, exc_info=True, **kwargs)	modelled	bytecode-wp-w19d-Lib-logging---init---py-exception	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	2204	2212	warning	warning(msg, *args, **kwargs)	modelled	bytecode-wp-w9a-Lib-logging---init---py-warning	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	2214	2217	warn	warn(msg, *args, **kwargs)	todo		
+Lib/logging/__init__.py	2214	2217	warn	warn(msg, *args, **kwargs)	modelled	bytecode-wp-w19d-Lib-logging---init---py-warn	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	2219	2227	info	info(msg, *args, **kwargs)	modelled	bytecode-wp-w9a-Lib-logging---init---py-info	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	2229	2237	debug	debug(msg, *args, **kwargs)	modelled	bytecode-wp-w9a-Lib-logging---init---py-debug	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	2239	2247	log	log(level, msg, *args, **kwargs)	modelled	bytecode-wp-w9a-Lib-logging---init---py-log	bytecode-wp (CPython 3.15.2, E37 external spec)

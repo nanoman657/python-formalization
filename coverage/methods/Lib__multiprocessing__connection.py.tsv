@@ -66,7 +66,7 @@ Lib/multiprocessing/connection.py	1023	1025	ConnectionWrapper.recv	recv(self)	mo
 Lib/multiprocessing/connection.py	1027	1028	_xml_dumps	_xml_dumps(obj)	modelled	bytecode-wp-w11n-Lib-multiprocessing-connection-py--xml-dumps	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	1030	1032	_xml_loads	_xml_loads(s)	modelled	bytecode-wp-w11n-Lib-multiprocessing-connection-py--xml-loads	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	1035	1039	XmlListener.accept	accept(self)	modelled	bytecode-wp-w18i-Lib-multiprocessing-connection-py-XmlListener-accept	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/connection.py	1041	1044	XmlClient	XmlClient(*args, **kwds)	todo		
+Lib/multiprocessing/connection.py	1041	1044	XmlClient	XmlClient(*args, **kwds)	modelled	bytecode-wp-w19i-Lib-multiprocessing-connection-py-XmlClient	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	1052	1082	_exhaustive_wait	_exhaustive_wait(handles, timeout)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/connection.py; never defined on the Linux build this project models
 Lib/multiprocessing/connection.py	1086	1170	wait	wait(object_list, timeout=None)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/connection.py; never defined on the Linux build this project models
 Lib/multiprocessing/connection.py	1184	1205	wait	wait(object_list, timeout=None)	todo		

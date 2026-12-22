@@ -5,8 +5,8 @@ Lib/string/__init__.py	78	80	Template.__init_subclass__	__init_subclass__(cls)	t
 Lib/string/__init__.py	83	109	Template._compile_pattern	_compile_pattern(cls)	todo		
 Lib/string/__init__.py	111	112	Template.__init__	__init__(self, template)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/string/__init__.py:111-112.
 Lib/string/__init__.py	116	126	Template._invalid	_invalid(self, mo)	todo		
-Lib/string/__init__.py	128	146	Template.substitute	substitute(self, mapping=_sentinel_dict, /, **kws)	todo		
-Lib/string/__init__.py	148	168	Template.safe_substitute	safe_substitute(self, mapping=_sentinel_dict, /, **kws)	todo		
+Lib/string/__init__.py	128	146	Template.substitute	substitute(self, mapping=_sentinel_dict, /, **kws)	modelled	bytecode-wp-w19a-Lib-string---init---py-Template-substitute	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/string/__init__.py	148	168	Template.safe_substitute	safe_substitute(self, mapping=_sentinel_dict, /, **kws)	modelled	bytecode-wp-w19a-Lib-string---init---py-Template-safe-substitute	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/string/__init__.py	170	181	Template.is_valid	is_valid(self)	modelled	bytecode-wp-w17a-Lib-string---init---py-Template-is-valid	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/string/__init__.py	183	197	Template.get_identifiers	get_identifiers(self)	todo		
 Lib/string/__init__.py	209	210	Formatter.format	format(self, format_string, /, *args, **kwargs)	todo		candidates:calstat-calendar-formatstring-width

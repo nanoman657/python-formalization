@@ -32,7 +32,7 @@ Lib/inspect.py	527	530	getmembers	getmembers(object, predicate=None)	todo
 Lib/inspect.py	532	544	getmembers_static	getmembers_static(object, predicate=None)	todo		
 Lib/inspect.py	548	660	classify_class_attrs	classify_class_attrs(cls)	todo		
 Lib/inspect.py	664	666	getmro	getmro(cls)	todo		
-Lib/inspect.py	670	699	unwrap	unwrap(func, *, stop=None)	todo		
+Lib/inspect.py	670	699	unwrap	unwrap(func, *, stop=None)	modelled	bytecode-wp-w19c-Lib-inspect-py-unwrap	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	702	705	indentsize	indentsize(line)	modelled	bytecode-wp-w8h-Lib-inspect-py-indentsize	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	707	715	_findclass	_findclass(func)	todo		
 Lib/inspect.py	717	782	_finddoc	_finddoc(obj, *, search_in_class=True)	todo		changed-in-3.15:
@@ -57,8 +57,8 @@ Lib/inspect.py	1235	1259	getargs	getargs(co)	todo
 Lib/inspect.py	1265	1358	getfullargspec	getfullargspec(func, *, annotation_format=Format.VALUE)	todo		changed-in-3.15:
 Lib/inspect.py	1363	1371	getargvalues	getargvalues(frame)	todo		
 Lib/inspect.py	1373	1389	formatannotation	formatannotation(annotation, base_module=None, *, quote_annotation_strings=True)	modelled	bytecode-wp-w17j-Lib-inspect-py-formatannotation	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/inspect.py	1391	1395	formatannotationrelativeto	formatannotationrelativeto(object)	todo		
-Lib/inspect.py	1398	1419	formatargvalues	formatargvalues(args, varargs, varkw, locals, formatarg=str, formatvarargs=lambda name: '*' + name, formatvarkw=lambda name: '**' + name, formatvalue=lambda value: '=' + repr(value))	todo		
+Lib/inspect.py	1391	1395	formatannotationrelativeto	formatannotationrelativeto(object)	modelled	bytecode-wp-w19c-Lib-inspect-py-formatannotationrelativeto	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/inspect.py	1398	1419	formatargvalues	formatargvalues(args, varargs, varkw, locals, formatarg=str, formatvarargs=lambda name: '*' + name, formatvarkw=lambda name: '**' + name, formatvalue=lambda value: '=' + repr(value))	modelled	bytecode-wp-w19c-Lib-inspect-py-formatargvalues	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	1421	1435	_missing_arguments	_missing_arguments(f_name, argnames, pos, values)	todo		
 Lib/inspect.py	1437	1456	_too_many	_too_many(f_name, args, kwonly, varargs, defcount, given, values)	todo		
 Lib/inspect.py	1458	1516	getcallargs	getcallargs(func, /, *positional, **named)	todo		
@@ -107,7 +107,7 @@ Lib/inspect.py	2755	2756	Parameter.name	name(self)	excluded		trivial: returns se
 Lib/inspect.py	2759	2760	Parameter.default	default(self)	excluded		trivial: returns self._default (:2760), one field with no branch.
 Lib/inspect.py	2763	2764	Parameter.annotation	annotation(self)	excluded		trivial: returns self._annotation (:2764), one field with no branch.
 Lib/inspect.py	2767	2768	Parameter.kind	kind(self)	excluded		trivial: returns self._kind (:2768), one field with no branch.
-Lib/inspect.py	2770	2786	Parameter.replace	replace(self, *, name=_void, kind=_void, annotation=_void, default=_void)	todo		candidates:strsearch-replace-str-bytes
+Lib/inspect.py	2770	2786	Parameter.replace	replace(self, *, name=_void, kind=_void, annotation=_void, default=_void)	modelled	bytecode-wp-w19c-Lib-inspect-py-Parameter-replace	candidates:strsearch-replace-str-bytes; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	2788	2789	Parameter.__str__	__str__(self)	todo		
 Lib/inspect.py	2791	2812	Parameter._format	_format(self, *, quote_annotation_strings=True)	modelled	bytecode-wp-w8h-Lib-inspect-py-Parameter--format	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	2816	2817	Parameter.__repr__	__repr__(self)	modelled	bytecode-wp-w8h-Lib-inspect-py-Parameter---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)

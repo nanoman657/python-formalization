@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Lib/xmlrpc/server.py	124	146	resolve_dotted_attribute	resolve_dotted_attribute(obj, attr, allow_dotted_names=True)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-server-py-resolve-dotted-attribute	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xmlrpc/server.py	148	154	list_public_methods	list_public_methods(obj)	todo		
+Lib/xmlrpc/server.py	148	154	list_public_methods	list_public_methods(obj)	modelled	bytecode-wp-w19n-Lib-xmlrpc-server-py-list-public-methods	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/server.py	165	171	SimpleXMLRPCDispatcher.__init__	__init__(self, allow_none=False, encoding=None, use_builtin_types=False)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-server-py-SimpleXMLRPCDispatcher---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/server.py	173	207	SimpleXMLRPCDispatcher.register_instance	register_instance(self, instance, allow_dotted_names=False)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-server-py-SimpleXMLRPCDispatcher-register-instance	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/server.py	209	223	SimpleXMLRPCDispatcher.register_function	register_function(self, function=None, name=None)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-server-py-SimpleXMLRPCDispatcher-register-function	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -12,7 +12,7 @@ Lib/xmlrpc/server.py	297	308	SimpleXMLRPCDispatcher.system_methodSignature	syste
 Lib/xmlrpc/server.py	310	339	SimpleXMLRPCDispatcher.system_methodHelp	system_methodHelp(self, method_name)	modelled	bytecode-wp-w14p-Lib-xmlrpc-server-py-SimpleXMLRPCDispatcher-system-methodHelp	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/server.py	341	370	SimpleXMLRPCDispatcher.system_multicall	system_multicall(self, call_list)	modelled	bytecode-wp-w18ac-Lib-xmlrpc-server-py-SimpleXMLRPCDispatcher-system-multicall	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/server.py	372	421	SimpleXMLRPCDispatcher._dispatch	_dispatch(self, method, params)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-server-py-SimpleXMLRPCDispatcher--dispatch	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xmlrpc/server.py	448	457	SimpleXMLRPCRequestHandler.accept_encodings	accept_encodings(self)	todo		
+Lib/xmlrpc/server.py	448	457	SimpleXMLRPCRequestHandler.accept_encodings	accept_encodings(self)	modelled	bytecode-wp-w19n-Lib-xmlrpc-server-py-SimpleXMLRPCRequestHandler-accept-encodings	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/server.py	459	464	SimpleXMLRPCRequestHandler.is_rpc_path_valid	is_rpc_path_valid(self)	modelled	bytecode-wp-w14p-Lib-xmlrpc-server-py-SimpleXMLRPCRequestHandler-is-rpc-path-valid	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/server.py	466	535	SimpleXMLRPCRequestHandler.do_POST	do_POST(self)	todo		
 Lib/xmlrpc/server.py	537	552	SimpleXMLRPCRequestHandler.decode_request_content	decode_request_content(self, data)	modelled	bytecode-wp-w14p-Lib-xmlrpc-server-py-SimpleXMLRPCRequestHandler-decode-request-content	bytecode-wp (CPython 3.15.2, E37 external spec)

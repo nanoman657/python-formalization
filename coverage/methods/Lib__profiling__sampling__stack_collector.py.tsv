@@ -3,7 +3,7 @@ Lib/profiling/sampling/stack_collector.py	21	23	StackTraceCollector.__init__	__i
 Lib/profiling/sampling/stack_collector.py	25	28	StackTraceCollector.collect	collect(self, stack_frames, timestamps_us=None)	modelled	bytecode-wp-w17am-Lib-profiling-sampling-stack-collector-py-StackTraceCollector-collect	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/stack_collector.py	30	31	StackTraceCollector.process_frames	process_frames(self, frames, thread_id, weight=1)	modelled	bytecode-wp-w12p-Lib-profiling-sampling-stack-collector-py-StackTraceCollector-process-frames	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/stack_collector.py	35	37	CollapsedStackCollector.__init__	__init__(self, *args, **kwargs)	todo		changed-in-3.15: new function
-Lib/profiling/sampling/stack_collector.py	39	45	CollapsedStackCollector.process_frames	process_frames(self, frames, thread_id, weight=1)	todo		changed-in-3.15: new function
+Lib/profiling/sampling/stack_collector.py	39	45	CollapsedStackCollector.process_frames	process_frames(self, frames, thread_id, weight=1)	modelled	bytecode-wp-w19j-Lib-profiling-sampling-stack-collector-py-CollapsedStackCollector-process-frames	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/stack_collector.py	47	68	CollapsedStackCollector.export	export(self, filename)	todo		changed-in-3.15: new function
 Lib/profiling/sampling/stack_collector.py	76	105	FlamegraphCollector.__init__	__init__(self, *args, **kwargs)	todo		changed-in-3.15: new function
 Lib/profiling/sampling/stack_collector.py	107	141	FlamegraphCollector.collect	collect(self, stack_frames, timestamps_us=None)	todo		changed-in-3.15: new function

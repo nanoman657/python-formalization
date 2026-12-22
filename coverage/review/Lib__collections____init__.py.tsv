@@ -190,3 +190,4 @@ Lib/collections/__init__.py	1660	UserString.translate	FAITHFUL	yes	yes	yes	"`*ar
 Lib/collections/__init__.py	1663	UserString.upper	FAITHFUL	yes	yes	yes	As `capitalize`, with `upper`.
 Lib/collections/__init__.py	1666	UserString.zfill	FAITHFUL	yes	yes	yes	`self.__class__(self.data.zfill(width))` through `strZfill`, pinned by UserStringSimulatesStr and UserStringResultClass.
 Lib/collections/__init__.py	666	Counter.fromkeys	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w2a-Lib-collections---init---py-Counter-fromkeys in Wave2a) for Lib/collections/__init__.py:Counter.fromkeys with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/collections/__init__.py	910	Counter.__xor__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19a-Lib-collections---init---py-Counter---xor-- in Wave19a) for Lib/collections/__init__.py:Counter.__xor__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

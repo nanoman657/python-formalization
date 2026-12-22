@@ -13,6 +13,6 @@ Lib/encodings/utf_32.py	84	97	IncrementalDecoder.setstate	setstate(self, state)	
 Lib/encodings/utf_32.py	100	102	StreamWriter.__init__	__init__(self, stream, errors='strict')	modelled	bytecode-wp-w17x-Lib-encodings-utf-32-py-StreamWriter---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/utf_32.py	104	106	StreamWriter.reset	reset(self)	modelled	bytecode-wp-w18e-Lib-encodings-utf-32-py-StreamWriter-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/utf_32.py	108	117	StreamWriter.encode	encode(self, input, errors='strict')	modelled	bytecode-wp-w10o-Lib-encodings-utf-32-py-StreamWriter-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/encodings/utf_32.py	121	126	StreamReader.reset	reset(self)	todo		
+Lib/encodings/utf_32.py	121	126	StreamReader.reset	reset(self)	modelled	bytecode-wp-w19g-Lib-encodings-utf-32-py-StreamReader-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/utf_32.py	128	137	StreamReader.decode	decode(self, input, errors='strict')	modelled	bytecode-wp-w10o-Lib-encodings-utf-32-py-StreamReader-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/utf_32.py	141	150	getregentry	getregentry()	modelled	bytecode-wp-w17x-Lib-encodings-utf-32-py-getregentry	bytecode-wp (CPython 3.15.2, E37 external spec)

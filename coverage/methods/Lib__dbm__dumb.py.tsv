@@ -11,7 +11,7 @@ Lib/dbm/dumb.py	181	185	_Database._addkey	_addkey(self, key, pos_and_siz_pair)	m
 Lib/dbm/dumb.py	187	214	_Database.__setitem__	__setitem__(self, key, val)	modelled	bytecode-wp-w17u-Lib-dbm-dumb-py--Database---setitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/dumb.py	224	237	_Database.__delitem__	__delitem__(self, key)	modelled	bytecode-wp-w17u-Lib-dbm-dumb-py--Database---delitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/dumb.py	239	243	_Database.keys	keys(self)	todo		
-Lib/dbm/dumb.py	245	247	_Database.items	items(self)	todo		
+Lib/dbm/dumb.py	245	247	_Database.items	items(self)	modelled	bytecode-wp-w19g-Lib-dbm-dumb-py--Database-items	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/dumb.py	249	258	_Database.__contains__	__contains__(self, key)	modelled	bytecode-wp-w10j-Lib-dbm-dumb-py--Database---contains--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/dumb.py	260	264	_Database.iterkeys	iterkeys(self)	todo		
 Lib/dbm/dumb.py	267	271	_Database.__len__	__len__(self)	todo		

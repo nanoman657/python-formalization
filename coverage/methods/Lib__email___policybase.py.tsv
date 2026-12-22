@@ -16,7 +16,7 @@ Lib/email/_policybase.py	255	263	Policy.header_fetch_parse	header_fetch_parse(se
 Lib/email/_policybase.py	266	275	Policy.fold	fold(self, name, value)	modelled	bytecode-wp-w5b-Lib-email--policybase-py-Policy-fold	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_policybase.py	278	285	Policy.fold_binary	fold_binary(self, name, value)	modelled	bytecode-wp-w5b-Lib-email--policybase-py-Policy-fold-binary	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_policybase.py	298	308	Compat32._sanitize_header	_sanitize_header(self, name, value)	todo		
-Lib/email/_policybase.py	310	320	Compat32.header_source_parse	header_source_parse(self, sourcelines)	todo		
+Lib/email/_policybase.py	310	320	Compat32.header_source_parse	header_source_parse(self, sourcelines)	modelled	bytecode-wp-w19a-Lib-email--policybase-py-Compat32-header-source-parse	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_policybase.py	322	327	Compat32.header_store_parse	header_store_parse(self, name, value)	todo		
 Lib/email/_policybase.py	329	334	Compat32.header_fetch_parse	header_fetch_parse(self, name, value)	todo		
 Lib/email/_policybase.py	336	344	Compat32.fold	fold(self, name, value)	modelled	bytecode-wp-w5b-Lib-email--policybase-py-Compat32-fold	bytecode-wp (CPython 3.15.2, E37 external spec)

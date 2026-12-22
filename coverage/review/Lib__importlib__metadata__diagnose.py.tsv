@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/importlib/metadata/diagnose.py	6	inspect	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19h-Lib-importlib-metadata-diagnose-py-inspect in Wave19h) for Lib/importlib/metadata/diagnose.py:inspect with E37-filtered non-hollow spec and 0-axiom Lean proof.

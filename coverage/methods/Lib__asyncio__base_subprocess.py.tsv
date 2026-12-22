@@ -18,7 +18,7 @@ Lib/asyncio/base_subprocess.py	166	174	BaseSubprocessTransport.send_signal	send_
 Lib/asyncio/base_subprocess.py	176	177	BaseSubprocessTransport.terminate	terminate(self)	todo		
 Lib/asyncio/base_subprocess.py	179	180	BaseSubprocessTransport.kill	kill(self)	todo		
 Lib/asyncio/base_subprocess.py	182	226	BaseSubprocessTransport._connect_pipes	_connect_pipes(self, waiter)	todo		
-Lib/asyncio/base_subprocess.py	228	232	BaseSubprocessTransport._call	_call(self, cb, *data)	todo		
+Lib/asyncio/base_subprocess.py	228	232	BaseSubprocessTransport._call	_call(self, cb, *data)	modelled	bytecode-wp-w19e-Lib-asyncio-base-subprocess-py-BaseSubprocessTransport--call	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_subprocess.py	234	236	BaseSubprocessTransport._pipe_connection_lost	_pipe_connection_lost(self, fd, exc)	todo		
 Lib/asyncio/base_subprocess.py	238	239	BaseSubprocessTransport._pipe_data_received	_pipe_data_received(self, fd, data)	todo		
 Lib/asyncio/base_subprocess.py	241	261	BaseSubprocessTransport._process_exited	_process_exited(self, returncode)	todo		

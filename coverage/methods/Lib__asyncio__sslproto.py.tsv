@@ -58,7 +58,7 @@ Lib/asyncio/sslproto.py	831	858	SSLProtocol._control_app_writing	_control_app_wr
 Lib/asyncio/sslproto.py	860	861	SSLProtocol._get_write_buffer_size	_get_write_buffer_size(self)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol--get-write-buffer-size	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	863	867	SSLProtocol._set_write_buffer_limits	_set_write_buffer_limits(self, high=None, low=None)	todo		
 Lib/asyncio/sslproto.py	871	872	SSLProtocol._pause_reading	_pause_reading(self)	modelled	bytecode-wp-w17r-Lib-asyncio-sslproto-py-SSLProtocol--pause-reading	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/sslproto.py	874	885	SSLProtocol._resume_reading	_resume_reading(self)	todo		
+Lib/asyncio/sslproto.py	874	885	SSLProtocol._resume_reading	_resume_reading(self)	modelled	bytecode-wp-w19e-Lib-asyncio-sslproto-py-SSLProtocol--resume-reading	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	889	896	SSLProtocol._control_ssl_reading	_control_ssl_reading(self)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol--control-ssl-reading	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	898	902	SSLProtocol._set_read_buffer_limits	_set_read_buffer_limits(self, high=None, low=None)	todo		
 Lib/asyncio/sslproto.py	904	905	SSLProtocol._get_read_buffer_size	_get_read_buffer_size(self)	todo		

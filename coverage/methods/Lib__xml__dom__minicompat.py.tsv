@@ -8,4 +8,4 @@ Lib/xml/dom/minicompat.py	82	85	EmptyNodeList.__radd__	__radd__(self, other)	mod
 Lib/xml/dom/minicompat.py	87	88	EmptyNodeList.item	item(self, index)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/dom/minicompat.py:87-88.
 Lib/xml/dom/minicompat.py	90	91	EmptyNodeList._get_length	_get_length(self)	modelled	bytecode-wp-w14h-Lib-xml-dom-minicompat-py-EmptyNodeList--get-length	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minicompat.py	93	95	EmptyNodeList._set_length	_set_length(self, value)	modelled	bytecode-wp-w14h-Lib-xml-dom-minicompat-py-EmptyNodeList--set-length	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minicompat.py	101	109	defproperty	defproperty(klass, name, doc)	todo		
+Lib/xml/dom/minicompat.py	101	109	defproperty	defproperty(klass, name, doc)	modelled	bytecode-wp-w19n-Lib-xml-dom-minicompat-py-defproperty	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -10,7 +10,7 @@ Lib/cmd.py	203	227	Cmd.onecmd	onecmd(self, line)	modelled	bytecode-wp-w10f-Lib-c
 Lib/cmd.py	229	237	Cmd.emptyline	emptyline(self)	modelled	bytecode-wp-w10f-Lib-cmd-py-Cmd-emptyline	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/cmd.py	239	246	Cmd.default	default(self, line)	modelled	bytecode-wp-w10g-Lib-cmd-py-Cmd-default	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/cmd.py	248	255	Cmd.completedefault	completedefault(self, *ignored)	modelled	bytecode-wp-w18c-Lib-cmd-py-Cmd-completedefault	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/cmd.py	257	259	Cmd.completenames	completenames(self, text, *ignored)	todo		
+Lib/cmd.py	257	259	Cmd.completenames	completenames(self, text, *ignored)	modelled	bytecode-wp-w19e-Lib-cmd-py-Cmd-completenames	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/cmd.py	261	289	Cmd.complete	complete(self, text, state)	modelled	bytecode-wp-w10g-Lib-cmd-py-Cmd-complete	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/cmd.py	291	294	Cmd.get_names	get_names(self)	modelled	bytecode-wp-w18c-Lib-cmd-py-Cmd-get-names	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/cmd.py	296	300	Cmd.complete_help	complete_help(self, *args)	todo		

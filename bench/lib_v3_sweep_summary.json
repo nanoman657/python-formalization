@@ -1,0 +1,36 @@
+{
+  "total_deferred_in_ckpt": 2281,
+  "processed_unique": 1211,
+  "remaining": 1070,
+  "proven": 541,
+  "fail": 670,
+  "pass_rate_pct": 44.67,
+  "fail_cats": {
+    "lean_timeout": 387,
+    "unsolved_goals": 276,
+    "other": 4,
+    "emit_err": 3
+  },
+  "fail_samples": {
+    "lean_timeout": [
+      "Lib/_pyrepl/simple_interact.py::check: lean_timeout:8s",
+      "Lib/asyncio/selector_events.py::_SelectorSocketTransport._read_ready__get_buffer: lean_timeout:8s",
+      "Lib/asyncio/sslproto.py::SSLProtocol._call_eof_received: lean_timeout:8s"
+    ],
+    "unsolved_goals": [
+      "Lib/asyncio/events.py::Handle._run: unsolved goals P\u271d : Program om\u271d : ObjModel f\u271d : Frame rt\u271d rt2\u271d rt4\u271d rt6\u271d rt7\u271d rt9\u271d rt11\u271d : Rt k_0\u271d arg0\u271d ev1\u271d g3\u271d g5\u271d ev",
+      "Lib/asyncio/proactor_events.py::BaseProactorEventLoop._loop_self_reading: unsolved goals P\u271d : Program om\u271d : ObjModel f\u271d : Frame rt\u271d rt2\u271d rt4\u271d rt5\u271d rt7\u271d rt9\u271d rt11\u271d rt13\u271d rt14\u271d rt16\u271d rt18\u271d : Rt ar",
+      "Lib/concurrent/futures/interpreter.py::WorkerContext.run: unsolved goals P\u271d : Program om\u271d : ObjModel f\u271d : Frame rt\u271d rt2\u271d rt4\u271d rt5\u271d rt7\u271d rt9\u271d rt10\u271d rt12\u271d rt16\u271d rt18\u271d : Rt arg0\u271d ev"
+    ],
+    "other": [
+      "Lib/asyncio/timeouts.py::Timeout.__repr__: Invalid dotted identifier notation: The expected type of `.none` could not be determined  Hint: Using one of these would",
+      "Lib/idlelib/redirector.py::OriginalCommand.__repr__: Invalid dotted identifier notation: The expected type of `.ref` could not be determined  Hint: Using one of these would ",
+      "Lib/idlelib/redirector.py::WidgetRedirector.__repr__: Invalid dotted identifier notation: The expected type of `.ref` could not be determined  Hint: Using one of these would "
+    ],
+    "emit_err": [
+      "Lib/concurrent/futures/interpreter.py::do_call: emit_err:ValueError:Lib/concurrent/futures/interpreter.py::do_call failed gate: hollow: effectful callee(s) assumed to s",
+      "Lib/unittest/case.py::TestCase._callCleanup: emit_err:ValueError:Lib/unittest/case.py::TestCase._callCleanup failed gate: hollow: effectful callee(s) assumed to succ",
+      "Lib/importlib/metadata/__init__.py::_clear_after_fork: emit_err:ValueError:Lib/importlib/metadata/__init__.py::_clear_after_fork failed gate: hollow: effectful callee(s) assum"
+    ]
+  }
+}

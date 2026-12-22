@@ -27,7 +27,7 @@ Lib/http/client.py	705	722	HTTPResponse.read1	read1(self, n=-1)	modelled	bytecod
 Lib/http/client.py	724	731	HTTPResponse.peek	peek(self, n=-1)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPResponse-peek	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	733	748	HTTPResponse.readline	readline(self, limit=-1)	modelled	bytecode-wp-w17z-Lib-http-client-py-HTTPResponse-readline	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	750	762	HTTPResponse._read1_chunked	_read1_chunked(self, n)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPResponse--read1-chunked	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/client.py	764	775	HTTPResponse._peek_chunked	_peek_chunked(self, n)	todo		
+Lib/http/client.py	764	775	HTTPResponse._peek_chunked	_peek_chunked(self, n)	modelled	bytecode-wp-w19g-Lib-http-client-py-HTTPResponse--peek-chunked	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	777	778	HTTPResponse.fileno	fileno(self)	modelled	bytecode-wp-w18f-Lib-http-client-py-HTTPResponse-fileno	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	780	798	HTTPResponse.getheader	getheader(self, name, default=None)	modelled	bytecode-wp-w17z-Lib-http-client-py-HTTPResponse-getheader	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	800	804	HTTPResponse.getheaders	getheaders(self)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPResponse-getheaders	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -68,4 +68,4 @@ Lib/http/client.py	1571	1574	IncompleteRead.__init__	__init__(self, partial, exp
 Lib/http/client.py	1575	1581	IncompleteRead.__repr__	__repr__(self)	modelled	bytecode-wp-w11d-Lib-http-client-py-IncompleteRead---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	1597	1601	BadStatusLine.__init__	__init__(self, line)	modelled	bytecode-wp-w11d-Lib-http-client-py-BadStatusLine---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	1604	1606	LineTooLong.__init__	__init__(self, line_type)	modelled	bytecode-wp-w11d-Lib-http-client-py-LineTooLong---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/client.py	1609	1611	RemoteDisconnected.__init__	__init__(self, *pos, **kw)	todo		
+Lib/http/client.py	1609	1611	RemoteDisconnected.__init__	__init__(self, *pos, **kw)	modelled	bytecode-wp-w19g-Lib-http-client-py-RemoteDisconnected---init--	bytecode-wp (CPython 3.15.2, E37 external spec)

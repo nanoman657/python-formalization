@@ -22,7 +22,7 @@ Lib/asyncio/futures.py	311	320	_get_loop	_get_loop(fut)	todo
 Lib/asyncio/futures.py	323	327	_set_result_unless_cancelled	_set_result_unless_cancelled(fut, result)	modelled	bytecode-wp-w10a-Lib-asyncio-futures-py--set-result-unless-cancelled	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/futures.py	330	337	_convert_future_exc	_convert_future_exc(exc)	modelled	bytecode-wp-w17p-Lib-asyncio-futures-py--convert-future-exc	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/futures.py	340	352	_set_concurrent_future_state	_set_concurrent_future_state(concurrent, source)	modelled	bytecode-wp-w10a-Lib-asyncio-futures-py--set-concurrent-future-state	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/futures.py	355	370	_copy_future_state	_copy_future_state(source, dest)	todo		changed-in-3.15:
+Lib/asyncio/futures.py	355	370	_copy_future_state	_copy_future_state(source, dest)	modelled	bytecode-wp-w19e-Lib-asyncio-futures-py--copy-future-state	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/futures.py	372	413	_chain_future	_chain_future(source, destination)	todo		
 Lib/asyncio/futures.py	416	426	wrap_future	wrap_future(future, *, loop=None)	modelled	bytecode-wp-w17p-Lib-asyncio-futures-py-wrap-future	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/futures.py	429	454	future_add_to_awaited_by	future_add_to_awaited_by(fut, waiter, /)	todo		

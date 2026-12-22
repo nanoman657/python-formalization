@@ -39,7 +39,7 @@ Lib/pathlib/types.py	327	341	_ReadablePath.glob	glob(self, pattern, *, recurse_s
 Lib/pathlib/types.py	343	372	_ReadablePath.walk	walk(self, top_down=True, on_error=None, follow_symlinks=False)	todo		
 Lib/pathlib/types.py	375	379	_ReadablePath.readlink	readlink(self)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:375-379 (docstring/pass/.../raise NotImplementedError only).
 Lib/pathlib/types.py	381	387	_ReadablePath.copy	copy(self, target, **kwargs)	todo		
-Lib/pathlib/types.py	389	396	_ReadablePath.copy_into	copy_into(self, target_dir, **kwargs)	todo		
+Lib/pathlib/types.py	389	396	_ReadablePath.copy_into	copy_into(self, target_dir, **kwargs)	modelled	bytecode-wp-w19a-Lib-pathlib-types-py--ReadablePath-copy-into	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/types.py	409	414	_WritablePath.symlink_to	symlink_to(self, target, target_is_directory=False)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:409-414 (docstring/pass/.../raise NotImplementedError only).
 Lib/pathlib/types.py	417	421	_WritablePath.mkdir	mkdir(self)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:417-421 (docstring/pass/.../raise NotImplementedError only).
 Lib/pathlib/types.py	424	429	_WritablePath.__open_writer__	__open_writer__(self, mode)	excluded		no-behaviour: AST-verified stub in Lib/pathlib/types.py:424-429 (docstring/pass/.../raise NotImplementedError only).

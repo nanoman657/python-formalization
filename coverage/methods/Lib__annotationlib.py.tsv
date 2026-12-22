@@ -4,7 +4,7 @@ Lib/annotationlib.py	100	101	ForwardRef.__init_subclass__	__init_subclass__(cls,
 Lib/annotationlib.py	103	242	ForwardRef.evaluate	evaluate(self, *, globals=None, locals=None, type_params=None, owner=None, format=Format.VALUE)	todo		changed-in-3.15:
 Lib/annotationlib.py	244	265	ForwardRef._evaluate	_evaluate(self, globalns, localns, type_params=_sentinel, *, recursive_guard)	todo		
 Lib/annotationlib.py	268	276	ForwardRef.__forward_arg__	__forward_arg__(self)	modelled	bytecode-wp-w9h-Lib-annotationlib-py-ForwardRef---forward-arg--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/annotationlib.py	279	294	ForwardRef.__resolved_str__	__resolved_str__(self)	todo		
+Lib/annotationlib.py	279	294	ForwardRef.__resolved_str__	__resolved_str__(self)	modelled	bytecode-wp-w19e-Lib-annotationlib-py-ForwardRef---resolved-str--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/annotationlib.py	297	305	ForwardRef.__forward_code__	__forward_code__(self)	modelled	bytecode-wp-w9h-Lib-annotationlib-py-ForwardRef---forward-code--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/annotationlib.py	307	329	ForwardRef.__eq__	__eq__(self, other)	todo		
 Lib/annotationlib.py	331	343	ForwardRef.__hash__	__hash__(self)	todo		
@@ -29,7 +29,7 @@ Lib/annotationlib.py	587	599	_Stringifier._make_compare	_make_compare(op)	todo
 Lib/annotationlib.py	610	614	_Stringifier._make_unary_op	_make_unary_op(op)	todo		
 Lib/annotationlib.py	623	641	_template_to_ast_constructor	_template_to_ast_constructor(template)	todo		
 Lib/annotationlib.py	644	663	_template_to_ast_literal	_template_to_ast_literal(template, parsed)	todo		
-Lib/annotationlib.py	666	684	_template_to_ast	_template_to_ast(template)	todo		
+Lib/annotationlib.py	666	684	_template_to_ast	_template_to_ast(template)	modelled	bytecode-wp-w19e-Lib-annotationlib-py--template-to-ast	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/annotationlib.py	688	696	_StringifierDict.__init__	__init__(self, namespace, *, globals=None, owner=None, is_class=False, format)	modelled	bytecode-wp-w17n-Lib-annotationlib-py--StringifierDict---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/annotationlib.py	698	707	_StringifierDict.__missing__	__missing__(self, key)	todo		
 Lib/annotationlib.py	709	717	_StringifierDict.transmogrify	transmogrify(self, cell_dict)	modelled	bytecode-wp-w17n-Lib-annotationlib-py--StringifierDict-transmogrify	bytecode-wp (CPython 3.15.2, E37 external spec)

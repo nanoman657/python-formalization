@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Lib/wsgiref/validate.py	126	128	assert_	assert_(cond, *args)	modelled	bytecode-wp-w14f-Lib-wsgiref-validate-py-assert-	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	130	134	check_string_type	check_string_type(value, title)	modelled	bytecode-wp-w14f-Lib-wsgiref-validate-py-check-string-type	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/wsgiref/validate.py	136	189	validator	validator(application)	todo		
+Lib/wsgiref/validate.py	136	189	validator	validator(application)	modelled	bytecode-wp-w19n-Lib-wsgiref-validate-py-validator	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	193	194	InputWrapper.__init__	__init__(self, wsgi_input)	modelled	bytecode-wp-w18w-Lib-wsgiref-validate-py-InputWrapper---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	196	200	InputWrapper.read	read(self, *args)	modelled	bytecode-wp-w14g-Lib-wsgiref-validate-py-InputWrapper-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	202	206	InputWrapper.readline	readline(self, *args)	modelled	bytecode-wp-w14g-Lib-wsgiref-validate-py-InputWrapper-readline	bytecode-wp (CPython 3.15.2, E37 external spec)

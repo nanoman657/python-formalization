@@ -38,7 +38,7 @@ Lib/statistics.py	1251	1257	NormalDist.samples	samples(self, n, *, seed=None)	to
 Lib/statistics.py	1259	1265	NormalDist.pdf	pdf(self, x)	modelled	calstat-statistics-pdf-one-sigma,calstat-statistics-pdf-shape	
 Lib/statistics.py	1267	1271	NormalDist.cdf	cdf(self, x)	modelled	bytecode-wp-w2a-Lib-statistics-py-NormalDist-cdf	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/statistics.py	1273	1285	NormalDist.inv_cdf	inv_cdf(self, p)	modelled	bytecode-wp-w2a-Lib-statistics-py-NormalDist-inv-cdf	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/statistics.py	1287	1296	NormalDist.quantiles	quantiles(self, n=4)	todo		withdrawn: the sigma-zero error or a length, no value: an always-raising method passes
+Lib/statistics.py	1287	1296	NormalDist.quantiles	quantiles(self, n=4)	modelled	bytecode-wp-w19a-Lib-statistics-py-NormalDist-quantiles	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/statistics.py	1298	1330	NormalDist.overlap	overlap(self, other)	modelled	bytecode-wp-w4a-Lib-statistics-py-NormalDist-overlap	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/statistics.py	1332	1341	NormalDist.zscore	zscore(self, x)	modelled	bytecode-wp-w2a-Lib-statistics-py-NormalDist-zscore	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/statistics.py	1344	1346	NormalDist.mean	mean(self)	excluded		trivial: the property returns self._mu, one field, no branch

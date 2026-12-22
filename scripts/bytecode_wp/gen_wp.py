@@ -395,13 +395,13 @@ def explore_paths(
                 st.pc = next_pc
             elif op_name == "LOAD_FAST_CHECK":
                 v = st.read_fast(arg)
-                st.hyps.append((f"hnn{st.counter}", f"({v} == .null) = false"))
+                st.hyps.append((f"hnn{st.counter}", f"(({v} : Val) == Val.null) = false"))
                 st.stack.append(v)
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "LOAD_FAST_AND_CLEAR":
-                st.stack.append(st.fast.get(arg, ".null"))
-                st.fast[arg] = ".null"
+                st.stack.append(st.read_fast(arg))
+                st.fast[arg] = "Val.null"
                 st.steps += 1
                 st.pc = next_pc
             elif op_name in ("LOAD_FAST_LOAD_FAST", "LOAD_FAST_BORROW_LOAD_FAST_BORROW"):
@@ -445,7 +445,7 @@ def explore_paths(
                 v = st.fresh_val("dv")
                 rt_new = st.fresh_rt()
                 st.hyps.append((f"hcell{st.counter}", f"cellGet ({cell}) ({st.rt_expr}) = .ok {v} {rt_new}"))
-                st.hyps.append((f"hcellnn{st.counter}", f"{v} ≠ .null"))
+                st.hyps.append((f"hcellnn{st.counter}", f"({v} : Val) ≠ Val.null"))
                 st.stack.append(v)
                 st.rt_expr = rt_new
                 st.steps += 1
@@ -461,10 +461,15 @@ def explore_paths(
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "LIST_APPEND":
-                if len(st.stack) < arg + 1:
+                if arg < 1 or len(st.stack) < arg + 1:
                     break
-                _item = st.stack.pop()
+                item = st.stack.pop()
+                lst = st.stack[-arg]
                 rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hlapp{st.counter}",
+                    f"(listAppend ({lst}) ({item}) : RM Unit) ({st.rt_expr}) = .ok () {rt_new}",
+                ))
                 st.rt_expr = rt_new
                 st.steps += 1
                 st.pc = next_pc
@@ -485,10 +490,17 @@ def explore_paths(
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "WITH_EXCEPT_START":
-                if len(st.stack) < 4:
+                if len(st.stack) < 5:
                     break
+                val_e = st.stack[-1]
+                exit_self = st.stack[-4]
+                exit_func = st.stack[-5]
                 res = st.fresh_val("wex")
                 rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hwex{st.counter}",
+                    f"∀ ctx, (withExceptStartBody om ctx ({exit_func}) ({exit_self}) ({val_e}) : RM Val) ({st.rt_expr}) = .ok {res} {rt_new}",
+                ))
                 st.stack.append(res)
                 st.rt_expr = rt_new
                 st.steps += 1
@@ -654,9 +666,9 @@ def explore_paths(
                     break
                 top = st.stack.pop()
                 st.steps += 1
-                known_none = (top == ".none" or top == "Val.none") or any(ht == f"{top} = .none" for _, ht in st.hyps)
+                known_none = (top == ".none" or top == "Val.none") or any(ht in (f"{top} = .none", f"({top} : Val) = Val.none") for _, ht in st.hyps)
                 known_not_none = (
-                    any(ht == f"{top} ≠ .none" for _, ht in st.hyps)
+                    any(ht in (f"{top} ≠ .none", f"({top} : Val) ≠ Val.none") for _, ht in st.hyps)
                     or top.startswith((
                         "Val.int", "Val.bool", "Val.str", "Val.bytes", "Val.float", "Val.ref",
                         ".int", ".bool", ".str", ".bytes", ".float", ".ref",
@@ -669,12 +681,12 @@ def explore_paths(
                 else:
                     if len(worklist) + len(completed) + 2 <= max_paths:
                         st_n = st.clone()
-                        st_n.hyps.append((f"hnone{st_n.counter}", f"{top} = .none"))
+                        st_n.hyps.append((f"hnone{st_n.counter}", f"({top} : Val) = Val.none"))
                         st_n.pc = (next_pc + arg) if op_name == "POP_JUMP_IF_NONE" else next_pc
                         worklist.append(st_n)
 
                         st_nn = st.clone()
-                        st_nn.hyps.append((f"hnn{st_nn.counter}", f"{top} ≠ .none"))
+                        st_nn.hyps.append((f"hnn{st_nn.counter}", f"({top} : Val) ≠ Val.none"))
                         st_nn.pc = (next_pc + arg) if op_name == "POP_JUMP_IF_NOT_NONE" else next_pc
                         worklist.append(st_nn)
                     break
@@ -1004,7 +1016,7 @@ def explore_paths(
                     rt_new = st.fresh_rt()
                     st.hyps.append((
                         f"hns{st.counter}",
-                        f"∀ sv, ({v}) ≠ .str sv",
+                        f"∀ sv, ({v} : Val) ≠ Val.str sv",
                     ))
                     st.hyps.append((
                         f"hfmt{st.counter}",
@@ -1064,20 +1076,14 @@ def explore_paths(
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "DICT_MERGE":
-                if len(st.stack) < arg + 2:
+                if arg < 1 or len(st.stack) < arg + 4:
                     break
                 mapping = st.stack.pop()
-                target_d = st.stack[-arg - 1]
-                _fork_err(
-                    st, st.pc, "hdmerge",
-                    lambda ev, rt_err, _d=target_d, _m=mapping, _rt=st.rt_expr: (
-                        f"∀ ctx, om.dictUpdate ctx ({_d}) ({_m}) ({_rt}) = .error (.exc {ev}) {rt_err}"
-                    ),
-                )
+                target_d = st.stack[-arg]
                 rt_new = st.fresh_rt()
                 st.hyps.append((
                     f"hdmerge{st.counter}",
-                    f"∀ ctx, om.dictUpdate ctx ({target_d}) ({mapping}) ({st.rt_expr}) = .ok () {rt_new}",
+                    f"∀ ctx, om.dictMerge ctx ({target_d}) ({mapping}) ({st.rt_expr}) = .ok none {rt_new}",
                 ))
                 st.rt_expr = rt_new
                 st.steps += 1
@@ -1088,6 +1094,10 @@ def explore_paths(
                 code_v = st.stack.pop()
                 fn_v = st.fresh_val("fn")
                 rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hmkfn{st.counter}",
+                    f"(makeFuncBody P f.globals f.builtins ({code_v}) : RM Val) ({st.rt_expr}) = .ok {fn_v} {rt_new}",
+                ))
                 st.stack.append(fn_v)
                 st.rt_expr = rt_new
                 st.steps += 1
@@ -1096,8 +1106,12 @@ def explore_paths(
                 if len(st.stack) < 2:
                     break
                 fn_v = st.stack.pop()
-                _attr_v = st.stack.pop()
+                attr_v = st.stack.pop()
                 rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hsfnattr{st.counter}",
+                    f"(setFuncAttrBody {arg} ({attr_v}) ({fn_v}) : RM Unit) ({st.rt_expr}) = .ok () {rt_new}",
+                ))
                 st.stack.append(fn_v)
                 st.rt_expr = rt_new
                 st.steps += 1
@@ -1224,7 +1238,7 @@ def explore_paths(
                 st.pc = next_pc
             elif op_name == "DELETE_FAST":
                 v = st.read_fast(arg)
-                st.hyps.append((f"hnn{st.counter}", f"({v} == .null) = false"))
+                st.hyps.append((f"hnn{st.counter}", f"(({v} : Val) == Val.null) = false"))
                 st.hyps.append((f"hfsz{arg}_{st.counter}", f"{arg} < f.fast.size"))
                 st.fast[arg] = ".null"
                 st.stored_fast_slots.add(arg)
@@ -1265,20 +1279,73 @@ def explore_paths(
                 st.rt_expr = rt_new
                 st.steps += 1
                 st.pc = next_pc
-            elif op_name in ("LIST_EXTEND", "SET_ADD", "SET_UPDATE", "DICT_UPDATE"):
-                if len(st.stack) < arg + 1:
+            elif op_name == "LIST_EXTEND":
+                if arg < 1 or len(st.stack) < arg + 1:
                     break
-                st.stack.pop()
+                it = st.stack.pop()
+                lst = st.stack[-arg]
                 rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hlext{st.counter}",
+                    f"∀ ctx, om.listExtend ctx ({lst}) ({it}) ({st.rt_expr}) = .ok () {rt_new}",
+                ))
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "DICT_UPDATE":
+                if arg < 1 or len(st.stack) < arg + 1:
+                    break
+                upd = st.stack.pop()
+                d_v = st.stack[-arg]
+                rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hdupd{st.counter}",
+                    f"∀ ctx, om.dictUpdate ctx ({d_v}) ({upd}) ({st.rt_expr}) = .ok () {rt_new}",
+                ))
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "SET_UPDATE":
+                if arg < 1 or len(st.stack) < arg + 1:
+                    break
+                it = st.stack.pop()
+                s0 = st.stack[-arg]
+                rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hsupd{st.counter}",
+                    f"∀ ctx, om.setUpdate ctx ({s0}) ({it}) ({st.rt_expr}) = .ok () {rt_new}",
+                ))
+                st.rt_expr = rt_new
+                st.steps += 1
+                st.pc = next_pc
+            elif op_name == "SET_ADD":
+                if arg < 1 or len(st.stack) < arg + 1:
+                    break
+                item = st.stack.pop()
+                s0 = st.stack[-arg]
+                rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hexs{st.counter}",
+                    f"(isExactSet ({s0}) : RM Bool) ({st.rt_expr}) = .ok true ({st.rt_expr})",
+                ))
+                st.hyps.append((
+                    f"hsadd{st.counter}",
+                    f"∀ ctx, (setAdd om ctx ({s0}) ({item}) : RM Unit) ({st.rt_expr}) = .ok () {rt_new}",
+                ))
                 st.rt_expr = rt_new
                 st.steps += 1
                 st.pc = next_pc
             elif op_name == "MAP_ADD":
-                if len(st.stack) < arg + 2:
+                if arg < 1 or len(st.stack) < arg + 2:
                     break
-                st.stack.pop()
-                st.stack.pop()
+                val_e = st.stack.pop()
+                key_e = st.stack.pop()
+                d_v = st.stack[-arg]
                 rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hmadd{st.counter}",
+                    f"∀ ctx, (dictSet om ctx ({d_v}) ({key_e}) ({val_e}) : RM Unit) ({st.rt_expr}) = .ok () {rt_new}",
+                ))
                 st.rt_expr = rt_new
                 st.steps += 1
                 st.pc = next_pc
@@ -1312,6 +1379,10 @@ def explore_paths(
                 v = st.stack.pop()
                 res = st.fresh_val("intr")
                 rt_new = st.fresh_rt()
+                st.hyps.append((
+                    f"hintr{st.counter}",
+                    f"∀ ctx fr, om.intrinsic1 ctx fr {arg} ({v}) ({st.rt_expr}) = .ok {res} {rt_new}",
+                ))
                 st.stack.append(res)
                 st.rt_expr = rt_new
                 st.steps += 1
@@ -1794,6 +1865,33 @@ def validate_paths_for_review(paths: List[PathSpec]) -> Optional[str]:
     return None
 
 
+def compact_paths(paths: List[PathSpec], max_paths: int = 3, max_tot_hyps: int = 45) -> List[PathSpec]:
+    """Keep all paths if compact; otherwise keep shortest err + ok seed plus shortest paths within budgets."""
+    if len(paths) <= max_paths and sum(len(p.hyps) for p in paths) <= max_tot_hyps:
+        return paths
+    ok_ps = sorted((p for p in paths if p.kind == "ok"), key=lambda p: (len(p.hyps), p.steps))
+    err_ps = sorted((p for p in paths if p.kind in ("err", "unwind")), key=lambda p: (len(p.hyps), p.steps))
+    picked: List[PathSpec] = []
+    used_ids: set = set()
+    if err_ps:
+        picked.append(err_ps[0])
+        used_ids.add(id(err_ps[0]))
+    if ok_ps:
+        picked.append(ok_ps[0])
+        used_ids.add(id(ok_ps[0]))
+    for p in sorted(paths, key=lambda p: (len(p.hyps), p.steps)):
+        if len(picked) >= max_paths:
+            break
+        if id(p) in used_ids:
+            continue
+        if sum(len(x.hyps) for x in picked) + len(p.hyps) <= max_tot_hyps:
+            picked.append(p)
+            used_ids.add(id(p))
+    if not picked or validate_paths_for_review(picked) is not None:
+        return paths
+    return picked
+
+
 def render_wp_spec_and_proof(
     spec_name: str,
     thm_name: str,
@@ -1801,6 +1899,7 @@ def render_wp_spec_and_proof(
     heap_params: List[str],
     paths: List[PathSpec],
     trampoline: str = "WPDemo.trampolineCode",
+    tactic: str = "bytecode_wp",
 ) -> str:
     reason = validate_paths_for_review(paths)
     if reason is not None:
@@ -1812,12 +1911,12 @@ def render_wp_spec_and_proof(
             f"theorem {thm_name} : {spec_name} := by\n"
             f"  unfold {spec_name}\n"
             f"  intros\n"
-            f"  bytecode_wp\n"
+            f"  {tactic}\n"
         )
     else:
         joined = " ∧\n  ".join(f"({pr})" for pr in props)
         spec = f"def {spec_name} : Prop :=\n  {joined}\n"
-        subproofs = ",\n   ".join("by intros; bytecode_wp" for _ in props)
+        subproofs = ",\n   ".join(f"by intros; {tactic}" for _ in props)
         proof = (
             f"theorem {thm_name} : {spec_name} := by\n"
             f"  unfold {spec_name}\n"

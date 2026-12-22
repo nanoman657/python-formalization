@@ -27,7 +27,7 @@ Lib/xml/dom/pulldom.py	237	251	DOMEventStream.expandNode	expandNode(self, node)	
 Lib/xml/dom/pulldom.py	253	267	DOMEventStream.getEvent	getEvent(self)	modelled	bytecode-wp-w14k-Lib-xml-dom-pulldom-py-DOMEventStream-getEvent	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/pulldom.py	269	277	DOMEventStream._slurp	_slurp(self)	modelled	bytecode-wp-w18z-Lib-xml-dom-pulldom-py-DOMEventStream--slurp	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/pulldom.py	279	285	DOMEventStream._emit	_emit(self)	modelled	bytecode-wp-w14k-Lib-xml-dom-pulldom-py-DOMEventStream--emit	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/pulldom.py	287	292	DOMEventStream.clear	clear(self)	todo		
+Lib/xml/dom/pulldom.py	287	292	DOMEventStream.clear	clear(self)	modelled	bytecode-wp-w19o-Lib-xml-dom-pulldom-py-DOMEventStream-clear	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/pulldom.py	297	301	SAX2DOM.startElementNS	startElementNS(self, name, tagName, attrs)	modelled	bytecode-wp-w14k-Lib-xml-dom-pulldom-py-SAX2DOM-startElementNS	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/pulldom.py	303	307	SAX2DOM.startElement	startElement(self, name, attrs)	modelled	bytecode-wp-w14k-Lib-xml-dom-pulldom-py-SAX2DOM-startElement	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/pulldom.py	309	313	SAX2DOM.processingInstruction	processingInstruction(self, target, data)	modelled	bytecode-wp-w14k-Lib-xml-dom-pulldom-py-SAX2DOM-processingInstruction	bytecode-wp (CPython 3.15.2, E37 external spec)

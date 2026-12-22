@@ -21,3 +21,4 @@ Lib/fileinput.py	380	FileInput.filelineno	FAITHFUL	-	-	-	Exclusion reason verifi
 Lib/fileinput.py	383	FileInput.fileno	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w11a-Lib-fileinput-py-FileInput-fileno in Wave11a) for Lib/fileinput.py:FileInput.fileno with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/fileinput.py	392	FileInput.isfirstline	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w11a-Lib-fileinput-py-FileInput-isfirstline in Wave11a) for Lib/fileinput.py:FileInput.isfirstline with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/fileinput.py	395	FileInput.isstdin	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self._isstdin (:396), one field with no branch.
+Lib/fileinput.py	420	hook_encoded	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19i-Lib-fileinput-py-hook-encoded in Wave19i) for Lib/fileinput.py:hook_encoded with E37-filtered non-hollow spec and 0-axiom Lean proof.

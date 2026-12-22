@@ -2,7 +2,7 @@ file	line	endline	name	signature	status	entry	note
 Lib/multiprocessing/sharedctypes.py	39	47	_new_value	_new_value(type_)	todo		changed-in-3.15:
 Lib/multiprocessing/sharedctypes.py	49	57	RawValue	RawValue(typecode_or_type, *args)	modelled	bytecode-wp-w17af-Lib-multiprocessing-sharedctypes-py-RawValue	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/sharedctypes.py	59	73	RawArray	RawArray(typecode_or_type, size_or_initializer)	modelled	bytecode-wp-w17af-Lib-multiprocessing-sharedctypes-py-RawArray	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/sharedctypes.py	75	87	Value	Value(typecode_or_type, *args, lock=True, ctx=None)	todo		
+Lib/multiprocessing/sharedctypes.py	75	87	Value	Value(typecode_or_type, *args, lock=True, ctx=None)	modelled	bytecode-wp-w19i-Lib-multiprocessing-sharedctypes-py-Value	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/sharedctypes.py	89	101	Array	Array(typecode_or_type, size_or_initializer, *, lock=True, ctx=None)	modelled	bytecode-wp-w17af-Lib-multiprocessing-sharedctypes-py-Array	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/sharedctypes.py	103	106	copy	copy(obj)	modelled	bytecode-wp-w17af-Lib-multiprocessing-sharedctypes-py-copy	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/sharedctypes.py	108	127	synchronized	synchronized(obj, lock=None, ctx=None)	modelled	bytecode-wp-w17af-Lib-multiprocessing-sharedctypes-py-synchronized	bytecode-wp (CPython 3.15.2, E37 external spec)

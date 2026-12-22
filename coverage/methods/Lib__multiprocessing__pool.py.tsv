@@ -11,14 +11,14 @@ Lib/multiprocessing/pool.py	89	91	MaybeEncodingError.__str__	__str__(self)	model
 Lib/multiprocessing/pool.py	93	94	MaybeEncodingError.__repr__	__repr__(self)	modelled	bytecode-wp-w11q-Lib-multiprocessing-pool-py-MaybeEncodingError---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/pool.py	97	140	worker	worker(inqueue, outqueue, initializer=None, initargs=(), maxtasks=None, wrap_exception=False)	todo		
 Lib/multiprocessing/pool.py	142	144	_helper_reraises_exception	_helper_reraises_exception(ex)	modelled	bytecode-wp-w11q-Lib-multiprocessing-pool-py--helper-reraises-exception	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/pool.py	157	159	_PoolCache.__init__	__init__(self, /, *args, notifier=None, **kwds)	todo		
+Lib/multiprocessing/pool.py	157	159	_PoolCache.__init__	__init__(self, /, *args, notifier=None, **kwds)	modelled	bytecode-wp-w19i-Lib-multiprocessing-pool-py--PoolCache---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/pool.py	161	171	_PoolCache.__delitem__	__delitem__(self, item)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-pool-py--PoolCache---delitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/pool.py	180	181	Pool.Process	Process(ctx, *args, **kwds)	todo		
+Lib/multiprocessing/pool.py	180	181	Pool.Process	Process(ctx, *args, **kwds)	modelled	bytecode-wp-w19i-Lib-multiprocessing-pool-py-Pool-Process	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/pool.py	183	262	Pool.__init__	__init__(self, processes=None, initializer=None, initargs=(), maxtasksperchild=None, context=None)	todo		
 Lib/multiprocessing/pool.py	266	271	Pool.__del__	__del__(self, _warn=warnings.warn, RUN=RUN)	modelled	bytecode-wp-w11q-Lib-multiprocessing-pool-py-Pool---del--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/pool.py	273	277	Pool.__repr__	__repr__(self)	modelled	bytecode-wp-w11q-Lib-multiprocessing-pool-py-Pool---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/pool.py	279	282	Pool._get_sentinels	_get_sentinels(self)	todo		
-Lib/multiprocessing/pool.py	285	287	Pool._get_worker_sentinels	_get_worker_sentinels(workers)	todo		
+Lib/multiprocessing/pool.py	285	287	Pool._get_worker_sentinels	_get_worker_sentinels(workers)	modelled	bytecode-wp-w19h-Lib-multiprocessing-pool-py-Pool--get-worker-sentinels	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/pool.py	290	303	Pool._join_exited_workers	_join_exited_workers(pool)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-pool-py-Pool--join-exited-workers	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/pool.py	305	312	Pool._repopulate_pool	_repopulate_pool(self)	todo		
 Lib/multiprocessing/pool.py	315	331	Pool._repopulate_pool_static	_repopulate_pool_static(ctx, Process, processes, pool, inqueue, outqueue, initializer, initargs, maxtasksperchild, wrap_exception)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-pool-py-Pool--repopulate-pool-static	bytecode-wp (CPython 3.15.2, E37 external spec)

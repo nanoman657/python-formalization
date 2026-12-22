@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/platform.py	142	153	_comparable_version	_comparable_version(version)	todo		
+Lib/platform.py	142	153	_comparable_version	_comparable_version(version)	modelled	bytecode-wp-w19j-Lib-platform-py--comparable-version	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	158	254	libc_ver	libc_ver(executable=None, lib='', version='', chunksize=16384)	modelled	bytecode-wp-w12i-Lib-platform-py-libc-ver	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	256	269	_norm_version	_norm_version(version, build='')	modelled	bytecode-wp-w17ai-Lib-platform-py--norm-version	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	281	332	_syscmd_ver	_syscmd_ver(system='', release='', version='', supported_platforms=('win32', 'win16', 'dos'))	todo		changed-in-3.15:
@@ -47,7 +47,7 @@ Lib/platform.py	1227	1238	python_revision	python_revision()	modelled	bytecode-wp
 Lib/platform.py	1240	1246	python_build	python_build()	modelled	bytecode-wp-w12j-Lib-platform-py-python-build	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	1248	1254	python_compiler	python_compiler()	modelled	bytecode-wp-w12j-Lib-platform-py-python-compiler	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	1260	1326	platform	platform(aliased=False, terse=False)	modelled	bytecode-wp-w12j-Lib-platform-py-platform	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/platform.py	1336	1360	_parse_os_release	_parse_os_release(lines)	todo		
+Lib/platform.py	1336	1360	_parse_os_release	_parse_os_release(lines)	modelled	bytecode-wp-w19j-Lib-platform-py--parse-os-release	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	1363	1383	freedesktop_os_release	freedesktop_os_release()	modelled	bytecode-wp-w17aj-Lib-platform-py-freedesktop-os-release	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	1386	1395	invalidate_caches	invalidate_caches()	modelled	bytecode-wp-w18m-Lib-platform-py-invalidate-caches	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	1400	1424	_parse_args	_parse_args(args: list[str] | None)	modelled	bytecode-wp-w12j-Lib-platform-py--parse-args	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/unittest/result.py	12	18	failfast	failfast(method)	todo		
+Lib/unittest/result.py	12	18	failfast	failfast(method)	modelled	bytecode-wp-w19n-Lib-unittest-result-py-failfast	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/result.py	38	54	TestResult.__init__	__init__(self, stream=None, descriptions=None, verbosity=None)	modelled	bytecode-wp-w17au-Lib-unittest-result-py-TestResult---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/result.py	56	57	TestResult.printErrors	printErrors(self)	excluded		no-behaviour: AST-verified stub in Lib/unittest/result.py:56-57 (docstring/pass/.../raise NotImplementedError only).
 Lib/unittest/result.py	59	63	TestResult.startTest	startTest(self, test)	modelled	bytecode-wp-w14b-Lib-unittest-result-py-TestResult-startTest	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -8,13 +8,13 @@ Lib/unittest/result.py	73	77	TestResult.startTestRun	startTestRun(self)	excluded
 Lib/unittest/result.py	79	82	TestResult.stopTest	stopTest(self, test)	modelled	bytecode-wp-w14b-Lib-unittest-result-py-TestResult-stopTest	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/result.py	84	103	TestResult._restoreStdout	_restoreStdout(self)	todo		
 Lib/unittest/result.py	105	109	TestResult.stopTestRun	stopTestRun(self)	excluded		no-behaviour: AST-verified stub in Lib/unittest/result.py:105-109 (docstring/pass/.../raise NotImplementedError only).
-Lib/unittest/result.py	112	117	TestResult.addError	addError(self, test, err)	todo		
-Lib/unittest/result.py	120	124	TestResult.addFailure	addFailure(self, test, err)	todo		
+Lib/unittest/result.py	112	117	TestResult.addError	addError(self, test, err)	modelled	bytecode-wp-w19n-Lib-unittest-result-py-TestResult-addError	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/result.py	120	124	TestResult.addFailure	addFailure(self, test, err)	modelled	bytecode-wp-w19n-Lib-unittest-result-py-TestResult-addFailure	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/result.py	126	141	TestResult.addSubTest	addSubTest(self, test, subtest, err)	modelled	bytecode-wp-w14b-Lib-unittest-result-py-TestResult-addSubTest	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/result.py	143	145	TestResult.addSuccess	addSuccess(self, test)	excluded		no-behaviour: AST-verified stub in Lib/unittest/result.py:143-145 (docstring/pass/.../raise NotImplementedError only).
 Lib/unittest/result.py	147	149	TestResult.addSkip	addSkip(self, test, reason)	modelled	bytecode-wp-w18v-Lib-unittest-result-py-TestResult-addSkip	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/result.py	151	154	TestResult.addExpectedFailure	addExpectedFailure(self, test, err)	modelled	bytecode-wp-w18v-Lib-unittest-result-py-TestResult-addExpectedFailure	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/result.py	157	159	TestResult.addUnexpectedSuccess	addUnexpectedSuccess(self, test)	todo		
+Lib/unittest/result.py	157	159	TestResult.addUnexpectedSuccess	addUnexpectedSuccess(self, test)	modelled	bytecode-wp-w19o-Lib-unittest-result-py-TestResult-addUnexpectedSuccess	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/result.py	161	170	TestResult.addDuration	addDuration(self, test, elapsed)	modelled	bytecode-wp-w14b-Lib-unittest-result-py-TestResult-addDuration	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/result.py	172	179	TestResult.wasSuccessful	wasSuccessful(self)	modelled	bytecode-wp-w14b-Lib-unittest-result-py-TestResult-wasSuccessful	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/result.py	181	183	TestResult.stop	stop(self)	modelled	bytecode-wp-w17au-Lib-unittest-result-py-TestResult-stop	bytecode-wp (CPython 3.15.2, E37 external spec)

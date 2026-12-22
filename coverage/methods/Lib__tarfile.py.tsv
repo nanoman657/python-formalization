@@ -47,8 +47,8 @@ Lib/tarfile.py	809	813	LinkOutsideDestinationError.__init__	__init__(self, tarin
 Lib/tarfile.py	816	820	LinkFallbackError.__init__	__init__(self, tarinfo, path)	modelled	bytecode-wp-w17f-Lib-tarfile-py-LinkFallbackError---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	827	907	_get_filtered_attrs	_get_filtered_attrs(member, dest_path, for_data=True)	todo		changed-in-3.15:
 Lib/tarfile.py	909	910	fully_trusted_filter	fully_trusted_filter(member, dest_path)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/tarfile.py:909-910.
-Lib/tarfile.py	912	916	tar_filter	tar_filter(member, dest_path)	todo		
-Lib/tarfile.py	918	922	data_filter	data_filter(member, dest_path)	todo		
+Lib/tarfile.py	912	916	tar_filter	tar_filter(member, dest_path)	modelled	bytecode-wp-w19c-Lib-tarfile-py-tar-filter	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/tarfile.py	918	922	data_filter	data_filter(member, dest_path)	modelled	bytecode-wp-w19c-Lib-tarfile-py-data-filter	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	979	1001	TarInfo.__init__	__init__(self, name='')	modelled	bytecode-wp-w17f-Lib-tarfile-py-TarInfo---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	1004	1010	TarInfo.tarfile	tarfile(self)	modelled	bytecode-wp-w7e-Lib-tarfile-py-TarInfo-tarfile	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	1013	1019	TarInfo.tarfile	tarfile(self, tarfile)	todo		
@@ -119,7 +119,7 @@ Lib/tarfile.py	2629	2634	TarFile._handle_nonfatal_error	_handle_nonfatal_error(s
 Lib/tarfile.py	2636	2646	TarFile._handle_fatal_error	_handle_fatal_error(self, e)	modelled	bytecode-wp-w7f-Lib-tarfile-py-TarFile--handle-fatal-error	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	2648	2678	TarFile.extractfile	extractfile(self, member)	modelled	bytecode-wp-w17g-Lib-tarfile-py-TarFile-extractfile	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	2680	2729	TarFile._extract_member	_extract_member(self, tarinfo, targetpath, set_attrs=True, numeric_owner=False, *, filter_function=None, extraction_root=None)	todo		
-Lib/tarfile.py	2736	2749	TarFile.makedir	makedir(self, tarinfo, targetpath)	todo		
+Lib/tarfile.py	2736	2749	TarFile.makedir	makedir(self, tarinfo, targetpath)	modelled	bytecode-wp-w19c-Lib-tarfile-py-TarFile-makedir	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	2751	2765	TarFile.makefile	makefile(self, tarinfo, targetpath)	todo		
 Lib/tarfile.py	2767	2773	TarFile.makeunknown	makeunknown(self, tarinfo, targetpath)	modelled	bytecode-wp-w7f-Lib-tarfile-py-TarFile-makeunknown	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	2775	2781	TarFile.makefifo	makefifo(self, tarinfo, targetpath)	modelled	bytecode-wp-w7f-Lib-tarfile-py-TarFile-makefifo	bytecode-wp (CPython 3.15.2, E37 external spec)

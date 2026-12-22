@@ -33,7 +33,7 @@ Lib/concurrent/futures/_base.py	388	391	Future.done	done(self)	modelled	bytecode
 Lib/concurrent/futures/_base.py	393	401	Future.__get_result	__get_result(self)	todo		
 Lib/concurrent/futures/_base.py	403	422	Future.add_done_callback	add_done_callback(self, fn)	modelled	bytecode-wp-w17t-Lib-concurrent-futures--base-py-Future-add-done-callback	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/_base.py	424	459	Future.result	result(self, timeout=None)	todo		
-Lib/concurrent/futures/_base.py	461	492	Future.exception	exception(self, timeout=None)	todo		
+Lib/concurrent/futures/_base.py	461	492	Future.exception	exception(self, timeout=None)	modelled	bytecode-wp-w19e-Lib-concurrent-futures--base-py-Future-exception	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/_base.py	495	534	Future.set_running_or_notify_cancel	set_running_or_notify_cancel(self)	modelled	bytecode-wp-w10g-Lib-concurrent-futures--base-py-Future-set-running-or-notify-cancel	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/_base.py	536	549	Future.set_result	set_result(self, result)	todo		
 Lib/concurrent/futures/_base.py	551	564	Future.set_exception	set_exception(self, exception)	todo		

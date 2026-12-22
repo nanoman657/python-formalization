@@ -49,12 +49,12 @@ Lib/bdb.py	599	625	Bdb.set_trace	set_trace(self, frame=None)	modelled	bytecode-w
 Lib/bdb.py	627	645	Bdb.set_continue	set_continue(self)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-set-continue	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	647	655	Bdb.set_quit	set_quit(self)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-set-quit	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	664	668	Bdb._add_to_breaks	_add_to_breaks(self, filename, lineno)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb--add-to-breaks	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/bdb.py	670	692	Bdb.set_break	set_break(self, filename, lineno, temporary=False, cond=None, funcname=None)	todo		
+Lib/bdb.py	670	692	Bdb.set_break	set_break(self, filename, lineno, temporary=False, cond=None, funcname=None)	modelled	bytecode-wp-w19e-Lib-bdb-py-Bdb-set-break	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	694	703	Bdb._load_breaks	_load_breaks(self)	modelled	bytecode-wp-w18c-Lib-bdb-py-Bdb--load-breaks	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	705	716	Bdb._prune_breaks	_prune_breaks(self, filename, lineno)	modelled	bytecode-wp-w17s-Lib-bdb-py-Bdb--prune-breaks	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	718	733	Bdb.clear_break	clear_break(self, filename, lineno)	modelled	bytecode-wp-w17s-Lib-bdb-py-Bdb-clear-break	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/bdb.py	735	746	Bdb.clear_bpbynumber	clear_bpbynumber(self, arg)	todo		
-Lib/bdb.py	748	761	Bdb.clear_all_file_breaks	clear_all_file_breaks(self, filename)	todo		changed-in-3.15:
+Lib/bdb.py	735	746	Bdb.clear_bpbynumber	clear_bpbynumber(self, arg)	modelled	bytecode-wp-w19f-Lib-bdb-py-Bdb-clear-bpbynumber	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/bdb.py	748	761	Bdb.clear_all_file_breaks	clear_all_file_breaks(self, filename)	modelled	bytecode-wp-w19e-Lib-bdb-py-Bdb-clear-all-file-breaks	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	763	774	Bdb.clear_all_breaks	clear_all_breaks(self)	modelled	bytecode-wp-w17s-Lib-bdb-py-Bdb-clear-all-breaks	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	776	794	Bdb.get_bpbynumber	get_bpbynumber(self, arg)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-get-bpbynumber	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	796	800	Bdb.get_break	get_break(self, filename, lineno)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-get-break	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -65,10 +65,10 @@ Lib/bdb.py	830	851	Bdb.get_stack	get_stack(self, f, t)	todo
 Lib/bdb.py	853	881	Bdb.format_stack_entry	format_stack_entry(self, frame_lineno, lprefix=': ')	todo		
 Lib/bdb.py	883	886	Bdb.disable_current_event	disable_current_event(self)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-disable-current-event	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	888	891	Bdb.restart_events	restart_events(self)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-restart-events	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/bdb.py	897	917	Bdb.run	run(self, cmd, globals=None, locals=None)	todo		
+Lib/bdb.py	897	917	Bdb.run	run(self, cmd, globals=None, locals=None)	modelled	bytecode-wp-w19e-Lib-bdb-py-Bdb-run	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	919	937	Bdb.runeval	runeval(self, expr, globals=None, locals=None)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-runeval	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	939	942	Bdb.runctx	runctx(self, cmd, globals, locals)	modelled	bytecode-wp-w18c-Lib-bdb-py-Bdb-runctx	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/bdb.py	946	961	Bdb.runcall	runcall(self, func, /, *args, **kwds)	todo		
+Lib/bdb.py	946	961	Bdb.runcall	runcall(self, func, /, *args, **kwds)	modelled	bytecode-wp-w19e-Lib-bdb-py-Bdb-runcall	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	964	966	set_trace	set_trace()	todo		
 Lib/bdb.py	996	1014	Breakpoint.__init__	__init__(self, file, line, temporary=False, cond=None, funcname=None)	modelled	bytecode-wp-w17t-Lib-bdb-py-Breakpoint---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	1017	1020	Breakpoint.clearBreakpoints	clearBreakpoints()	modelled	bytecode-wp-w17t-Lib-bdb-py-Breakpoint-clearBreakpoints	bytecode-wp (CPython 3.15.2, E37 external spec)

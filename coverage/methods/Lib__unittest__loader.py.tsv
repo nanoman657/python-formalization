@@ -4,7 +4,7 @@ Lib/unittest/loader.py	30	35	_FailedTest.__getattr__	__getattr__(self, name)	tod
 Lib/unittest/loader.py	38	41	_make_failed_import_test	_make_failed_import_test(name, suiteClass)	modelled	bytecode-wp-w17at-Lib-unittest-loader-py--make-failed-import-test	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/loader.py	43	46	_make_failed_load_tests	_make_failed_load_tests(name, exception, suiteClass)	modelled	bytecode-wp-w14a-Lib-unittest-loader-py--make-failed-load-tests	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/loader.py	48	50	_make_failed_test	_make_failed_test(methodname, exception, suiteClass, message)	modelled	bytecode-wp-w18u-Lib-unittest-loader-py--make-failed-test	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/loader.py	52	58	_make_skipped_test	_make_skipped_test(methodname, exception, suiteClass)	todo		
+Lib/unittest/loader.py	52	58	_make_skipped_test	_make_skipped_test(methodname, exception, suiteClass)	modelled	bytecode-wp-w19m-Lib-unittest-loader-py--make-skipped-test	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/loader.py	60	61	_splitext	_splitext(path)	modelled	bytecode-wp-w14a-Lib-unittest-loader-py--splitext	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/loader.py	75	80	TestLoader.__init__	__init__(self)	modelled	bytecode-wp-w18u-Lib-unittest-loader-py-TestLoader---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/loader.py	82	98	TestLoader.loadTestsFromTestCase	loadTestsFromTestCase(self, testCaseClass)	modelled	bytecode-wp-w17at-Lib-unittest-loader-py-TestLoader-loadTestsFromTestCase	bytecode-wp (CPython 3.15.2, E37 external spec)

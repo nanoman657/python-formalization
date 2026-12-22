@@ -11,8 +11,8 @@ Lib/encodings/utf_8_sig.py	54	69	IncrementalDecoder._buffer_decode	_buffer_decod
 Lib/encodings/utf_8_sig.py	71	73	IncrementalDecoder.reset	reset(self)	modelled	bytecode-wp-w10p-Lib-encodings-utf-8-sig-py-IncrementalDecoder-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/utf_8_sig.py	75	78	IncrementalDecoder.getstate	getstate(self)	modelled	bytecode-wp-w10p-Lib-encodings-utf-8-sig-py-IncrementalDecoder-getstate	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/utf_8_sig.py	80	83	IncrementalDecoder.setstate	setstate(self, state)	modelled	bytecode-wp-w10p-Lib-encodings-utf-8-sig-py-IncrementalDecoder-setstate	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/encodings/utf_8_sig.py	86	91	StreamWriter.reset	reset(self)	todo		
+Lib/encodings/utf_8_sig.py	86	91	StreamWriter.reset	reset(self)	modelled	bytecode-wp-w19g-Lib-encodings-utf-8-sig-py-StreamWriter-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/utf_8_sig.py	93	95	StreamWriter.encode	encode(self, input, errors='strict')	modelled	bytecode-wp-w10p-Lib-encodings-utf-8-sig-py-StreamWriter-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/encodings/utf_8_sig.py	98	103	StreamReader.reset	reset(self)	todo		
+Lib/encodings/utf_8_sig.py	98	103	StreamReader.reset	reset(self)	modelled	bytecode-wp-w19g-Lib-encodings-utf-8-sig-py-StreamReader-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/utf_8_sig.py	105	117	StreamReader.decode	decode(self, input, errors='strict')	modelled	bytecode-wp-w10p-Lib-encodings-utf-8-sig-py-StreamReader-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/utf_8_sig.py	121	130	getregentry	getregentry()	modelled	bytecode-wp-w17x-Lib-encodings-utf-8-sig-py-getregentry	bytecode-wp (CPython 3.15.2, E37 external spec)

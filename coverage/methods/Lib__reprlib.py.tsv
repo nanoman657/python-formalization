@@ -1,8 +1,8 @@
 file	line	endline	name	signature	status	entry	note
-Lib/reprlib.py	9	36	recursive_repr	recursive_repr(fillvalue='...')	todo		
+Lib/reprlib.py	9	36	recursive_repr	recursive_repr(fillvalue='...')	modelled	bytecode-wp-w19b-Lib-reprlib-py-recursive-repr	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/reprlib.py	51	68	Repr.__init__	__init__(self, *, maxlevel=6, maxtuple=6, maxlist=6, maxarray=5, maxdict=4, maxset=6, maxfrozenset=6, maxdeque=6, maxstring=30, maxlong=40, maxother=30, fillvalue='...', indent=None)	modelled	bytecode-wp-w17e-Lib-reprlib-py-Repr---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/reprlib.py	70	71	Repr.repr	repr(self, x)	todo		
-Lib/reprlib.py	73	91	Repr.repr1	repr1(self, x, level)	todo		
+Lib/reprlib.py	73	91	Repr.repr1	repr1(self, x, level)	modelled	bytecode-wp-w19b-Lib-reprlib-py-Repr-repr1	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/reprlib.py	93	111	Repr._join	_join(self, pieces, level)	todo		
 Lib/reprlib.py	113	126	Repr._repr_iterable	_repr_iterable(self, x, level, left, right, maxiter, trail='')	todo		
 Lib/reprlib.py	128	129	Repr.repr_tuple	repr_tuple(self, x, level)	modelled	bytecode-wp-w7c-Lib-reprlib-py-Repr-repr-tuple	bytecode-wp (CPython 3.15.2, E37 external spec)

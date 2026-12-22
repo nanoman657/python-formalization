@@ -5,7 +5,7 @@ Lib/multiprocessing/dummy/__init__.py	54	58	DummyProcess.exitcode	exitcode(self)
 Lib/multiprocessing/dummy/__init__.py	68	73	active_children	active_children()	modelled	bytecode-wp-w17ad-Lib-multiprocessing-dummy---init---py-active-children	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/dummy/__init__.py	75	76	freeze_support	freeze_support()	excluded		no-behaviour: AST-verified stub in Lib/multiprocessing/dummy/__init__.py:75-76 (docstring/pass/.../raise NotImplementedError only).
 Lib/multiprocessing/dummy/__init__.py	83	84	Namespace.__init__	__init__(self, /, **kwds)	modelled	bytecode-wp-w18i-Lib-multiprocessing-dummy---init---py-Namespace---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/dummy/__init__.py	85	92	Namespace.__repr__	__repr__(self)	todo		
+Lib/multiprocessing/dummy/__init__.py	85	92	Namespace.__repr__	__repr__(self)	modelled	bytecode-wp-w19h-Lib-multiprocessing-dummy---init---py-Namespace---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/dummy/__init__.py	97	98	Array	Array(typecode, sequence, lock=True)	modelled	bytecode-wp-w11n-Lib-multiprocessing-dummy---init---py-Array	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/dummy/__init__.py	101	103	Value.__init__	__init__(self, typecode, value, lock=True)	modelled	bytecode-wp-w17ad-Lib-multiprocessing-dummy---init---py-Value---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/dummy/__init__.py	106	107	Value.value	value(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/dummy/__init__.py:106-107.

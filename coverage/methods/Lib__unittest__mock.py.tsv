@@ -5,15 +5,15 @@ Lib/unittest/mock.py	72	75	_is_instance_mock	_is_instance_mock(obj)	modelled	byt
 Lib/unittest/mock.py	78	82	_is_exception	_is_exception(obj)	modelled	bytecode-wp-w18u-Lib-unittest-mock-py--is-exception	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	85	91	_extract_mock	_extract_mock(obj)	modelled	bytecode-wp-w14a-Lib-unittest-mock-py--extract-mock	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	94	126	_get_signature_object	_get_signature_object(func, as_instance, eat_self)	todo		
-Lib/unittest/mock.py	129	138	_check_signature	_check_signature(func, mock, skipfirst, instance=False)	todo		
+Lib/unittest/mock.py	129	138	_check_signature	_check_signature(func, mock, skipfirst, instance=False)	modelled	bytecode-wp-w19m-Lib-unittest-mock-py--check-signature	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	141	151	_copy_func_details	_copy_func_details(func, funcopy)	modelled	bytecode-wp-w17at-Lib-unittest-mock-py--copy-func-details	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	154	161	_callable	_callable(obj)	modelled	bytecode-wp-w17at-Lib-unittest-mock-py--callable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	164	167	_is_list	_is_list(obj)	modelled	bytecode-wp-w14a-Lib-unittest-mock-py--is-list	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	170	182	_instance_callable	_instance_callable(obj)	modelled	bytecode-wp-w17at-Lib-unittest-mock-py--instance-callable	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/mock.py	185	209	_set_signature	_set_signature(mock, original, instance=False)	todo		
+Lib/unittest/mock.py	185	209	_set_signature	_set_signature(mock, original, instance=False)	modelled	bytecode-wp-w19m-Lib-unittest-mock-py--set-signature	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	211	231	_set_async_signature	_set_async_signature(mock, original, instance=False, is_async_mock=False)	todo		
 Lib/unittest/mock.py	234	280	_setup_func	_setup_func(funcopy, mock, sig)	todo		
-Lib/unittest/mock.py	283	307	_setup_async_mock	_setup_async_mock(mock)	todo		
+Lib/unittest/mock.py	283	307	_setup_async_mock	_setup_async_mock(mock)	modelled	bytecode-wp-w19m-Lib-unittest-mock-py--setup-async-mock	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	310	311	_is_magic	_is_magic(name)	todo		
 Lib/unittest/mock.py	316	317	_SentinelObject.__init__	__init__(self, name)	modelled	bytecode-wp-w18u-Lib-unittest-mock-py--SentinelObject---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	319	320	_SentinelObject.__repr__	__repr__(self)	modelled	bytecode-wp-w14a-Lib-unittest-mock-py--SentinelObject---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -21,10 +21,10 @@ Lib/unittest/mock.py	322	323	_SentinelObject.__reduce__	__reduce__(self)	modelle
 Lib/unittest/mock.py	328	329	_Sentinel.__init__	__init__(self)	modelled	bytecode-wp-w18u-Lib-unittest-mock-py--Sentinel---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	331	335	_Sentinel.__getattr__	__getattr__(self, name)	modelled	bytecode-wp-w14a-Lib-unittest-mock-py--Sentinel---getattr--	candidates:calstat-calendar-module-getattr; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	337	338	_Sentinel.__reduce__	__reduce__(self)	modelled	bytecode-wp-w14a-Lib-unittest-mock-py--Sentinel---reduce--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/mock.py	355	370	_delegating_property	_delegating_property(name)	todo		
+Lib/unittest/mock.py	355	370	_delegating_property	_delegating_property(name)	modelled	bytecode-wp-w19m-Lib-unittest-mock-py--delegating-property	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	376	388	_CallList.__contains__	__contains__(self, value)	modelled	bytecode-wp-w14a-Lib-unittest-mock-py--CallList---contains--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	390	391	_CallList.__repr__	__repr__(self)	modelled	bytecode-wp-w18u-Lib-unittest-mock-py--CallList---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/mock.py	394	418	_check_and_set_parent	_check_and_set_parent(parent, value, name, new_name)	todo		
+Lib/unittest/mock.py	394	418	_check_and_set_parent	_check_and_set_parent(parent, value, name, new_name)	modelled	bytecode-wp-w19m-Lib-unittest-mock-py--check-and-set-parent	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	422	423	_MockIter.__init__	__init__(self, obj)	modelled	bytecode-wp-w18u-Lib-unittest-mock-py--MockIter---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	424	425	_MockIter.__next__	__next__(self)	modelled	bytecode-wp-w18u-Lib-unittest-mock-py--MockIter---next--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	430	431	Base.__init__	__init__(self, /, *args, **kwargs)	excluded		no-behaviour: AST-verified stub in Lib/unittest/mock.py:430-431 (docstring/pass/.../raise NotImplementedError only).
@@ -40,7 +40,7 @@ Lib/unittest/mock.py	604	607	NonCallableMock.__class__	__class__(self)	modelled	
 Lib/unittest/mock.py	616	625	NonCallableMock.__get_side_effect	__get_side_effect(self)	todo		
 Lib/unittest/mock.py	627	633	NonCallableMock.__set_side_effect	__set_side_effect(self, value)	todo		
 Lib/unittest/mock.py	638	667	NonCallableMock.reset_mock	reset_mock(self, visited=None, *, return_value: bool=False, side_effect: bool=False)	todo		
-Lib/unittest/mock.py	670	689	NonCallableMock.configure_mock	configure_mock(self, /, **kwargs)	todo		
+Lib/unittest/mock.py	670	689	NonCallableMock.configure_mock	configure_mock(self, /, **kwargs)	modelled	bytecode-wp-w19m-Lib-unittest-mock-py-NonCallableMock-configure-mock	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	692	737	NonCallableMock.__getattr__	__getattr__(self, name)	todo		changed-in-3.15: candidates:calstat-calendar-module-getattr
 Lib/unittest/mock.py	740	765	NonCallableMock._extract_mock_name	_extract_mock_name(self)	modelled	bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock--extract-mock-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	767	785	NonCallableMock.__repr__	__repr__(self)	todo		
@@ -49,7 +49,7 @@ Lib/unittest/mock.py	806	845	NonCallableMock.__setattr__	__setattr__(self, name,
 Lib/unittest/mock.py	848	863	NonCallableMock.__delattr__	__delattr__(self, name)	modelled	bytecode-wp-w17at-Lib-unittest-mock-py-NonCallableMock---delattr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	866	868	NonCallableMock._format_mock_call_signature	_format_mock_call_signature(self, args, kwargs)	modelled	bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock--format-mock-call-signature	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	871	876	NonCallableMock._format_mock_failure_message	_format_mock_failure_message(self, args, kwargs, action='call')	modelled	bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock--format-mock-failure-message	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/mock.py	879	909	NonCallableMock._get_call_signature_from_name	_get_call_signature_from_name(self, name)	todo		
+Lib/unittest/mock.py	879	909	NonCallableMock._get_call_signature_from_name	_get_call_signature_from_name(self, name)	modelled	bytecode-wp-w19m-Lib-unittest-mock-py-NonCallableMock--get-call-signature-from-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	912	937	NonCallableMock._call_matcher	_call_matcher(self, _call)	modelled	bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock--call-matcher	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	939	947	NonCallableMock.assert_not_called	assert_not_called(self)	modelled	bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock-assert-not-called	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	949	955	NonCallableMock.assert_called	assert_called(self)	modelled	bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock-assert-called	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -62,15 +62,15 @@ Lib/unittest/mock.py	1062	1097	NonCallableMock._get_child_mock	_get_child_mock(s
 Lib/unittest/mock.py	1100	1110	NonCallableMock._calls_repr	_calls_repr(self)	modelled	bytecode-wp-w14a-Lib-unittest-mock-py-NonCallableMock--calls-repr	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	1126	1134	_AnyComparer.__contains__	__contains__(self, item)	modelled	bytecode-wp-w17at-Lib-unittest-mock-py--AnyComparer---contains--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	1137	1149	_try_iter	_try_iter(obj)	modelled	bytecode-wp-w14a-Lib-unittest-mock-py--try-iter	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/mock.py	1154	1163	CallableMixin.__init__	__init__(self, spec=None, side_effect=None, return_value=DEFAULT, wraps=None, name=None, spec_set=None, parent=None, _spec_state=None, _new_name='', _new_parent=None, **kwargs)	todo		
+Lib/unittest/mock.py	1154	1163	CallableMixin.__init__	__init__(self, spec=None, side_effect=None, return_value=DEFAULT, wraps=None, name=None, spec_set=None, parent=None, _spec_state=None, _new_name='', _new_parent=None, **kwargs)	modelled	bytecode-wp-w19m-Lib-unittest-mock-py-CallableMixin---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	1166	1168	CallableMixin._mock_check_sig	_mock_check_sig(self, /, *args, **kwargs)	excluded		no-behaviour: AST-verified stub in Lib/unittest/mock.py:1166-1168 (docstring/pass/.../raise NotImplementedError only).
-Lib/unittest/mock.py	1171	1176	CallableMixin.__call__	__call__(self, /, *args, **kwargs)	todo		
+Lib/unittest/mock.py	1171	1176	CallableMixin.__call__	__call__(self, /, *args, **kwargs)	modelled	bytecode-wp-w19n-Lib-unittest-mock-py-CallableMixin---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	1179	1180	CallableMixin._mock_call	_mock_call(self, /, *args, **kwargs)	todo		
 Lib/unittest/mock.py	1182	1232	CallableMixin._increment_mock_call	_increment_mock_call(self, /, *args, **kwargs)	todo		
-Lib/unittest/mock.py	1234	1261	CallableMixin._execute_mock_call	_execute_mock_call(self, /, *args, **kwargs)	todo		
+Lib/unittest/mock.py	1234	1261	CallableMixin._execute_mock_call	_execute_mock_call(self, /, *args, **kwargs)	modelled	bytecode-wp-w19m-Lib-unittest-mock-py-CallableMixin--execute-mock-call	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	1326	1332	_check_spec_arg_typos	_check_spec_arg_typos(kwargs_to_check)	modelled	bytecode-wp-w17at-Lib-unittest-mock-py--check-spec-arg-typos	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	1340	1375	_patch.__init__	__init__(self, getter, attribute, new, spec, create, spec_set, autospec, new_callable, kwargs, *, unsafe=False)	modelled	bytecode-wp-w17at-Lib-unittest-mock-py--patch---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/mock.py	1378	1388	_patch.copy	copy(self)	todo		
+Lib/unittest/mock.py	1378	1388	_patch.copy	copy(self)	modelled	bytecode-wp-w19o-Lib-unittest-mock-py--patch-copy	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	1391	1396	_patch.__call__	__call__(self, func)	modelled	bytecode-wp-w14b-Lib-unittest-mock-py--patch---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	1399	1410	_patch.decorate_class	decorate_class(self, klass)	modelled	bytecode-wp-w17at-Lib-unittest-mock-py--patch-decorate-class	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	1414	1425	_patch.decoration_helper	decoration_helper(self, patched, args, keywargs)	modelled	bytecode-wp-w17at-Lib-unittest-mock-py--patch-decoration-helper	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -82,13 +82,13 @@ Lib/unittest/mock.py	1644	1666	_patch.__exit__	__exit__(self, *exc_info)	todo
 Lib/unittest/mock.py	1669	1673	_patch.start	start(self)	modelled	bytecode-wp-w18u-Lib-unittest-mock-py--patch-start	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	1676	1684	_patch.stop	stop(self)	todo		
 Lib/unittest/mock.py	1688	1694	_get_target	_get_target(target)	modelled	bytecode-wp-w17au-Lib-unittest-mock-py--get-target	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/mock.py	1697	1723	_patch_object	_patch_object(target, attribute, new=DEFAULT, spec=None, create=False, spec_set=None, autospec=None, new_callable=None, *, unsafe=False, **kwargs)	todo		
+Lib/unittest/mock.py	1697	1723	_patch_object	_patch_object(target, attribute, new=DEFAULT, spec=None, create=False, spec_set=None, autospec=None, new_callable=None, *, unsafe=False, **kwargs)	modelled	bytecode-wp-w19m-Lib-unittest-mock-py--patch-object	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	1726	1772	_patch_multiple	_patch_multiple(target, spec=None, create=False, spec_set=None, autospec=None, new_callable=None, **kwargs)	todo		
 Lib/unittest/mock.py	1775	1854	patch	patch(target, new=DEFAULT, spec=None, create=False, spec_set=None, autospec=None, new_callable=None, *, unsafe=False, **kwargs)	modelled	bytecode-wp-w14b-Lib-unittest-mock-py-patch	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	1887	1893	_patch_dict.__init__	__init__(self, in_dict, values=(), clear=False, **kwargs)	modelled	bytecode-wp-w17au-Lib-unittest-mock-py--patch-dict---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	1896	1901	_patch_dict.__call__	__call__(self, f)	modelled	bytecode-wp-w14b-Lib-unittest-mock-py--patch-dict---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/mock.py	1904	1913	_patch_dict.decorate_callable	decorate_callable(self, f)	todo		
-Lib/unittest/mock.py	1916	1925	_patch_dict.decorate_async_callable	decorate_async_callable(self, f)	todo		
+Lib/unittest/mock.py	1904	1913	_patch_dict.decorate_callable	decorate_callable(self, f)	modelled	bytecode-wp-w19o-Lib-unittest-mock-py--patch-dict-decorate-callable	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/mock.py	1916	1925	_patch_dict.decorate_async_callable	decorate_async_callable(self, f)	modelled	bytecode-wp-w19o-Lib-unittest-mock-py--patch-dict-decorate-async-callable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	1928	1936	_patch_dict.decorate_class	decorate_class(self, klass)	modelled	bytecode-wp-w17au-Lib-unittest-mock-py--patch-dict-decorate-class	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	1939	1942	_patch_dict.__enter__	__enter__(self)	modelled	bytecode-wp-w18v-Lib-unittest-mock-py--patch-dict---enter--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	1945	1970	_patch_dict._patch_dict	_patch_dict(self)	todo		
@@ -98,17 +98,17 @@ Lib/unittest/mock.py	1993	1997	_patch_dict.start	start(self)	modelled	bytecode-w
 Lib/unittest/mock.py	2000	2008	_patch_dict.stop	stop(self)	modelled	bytecode-wp-w18v-Lib-unittest-mock-py--patch-dict-stop	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	2011	2017	_clear_dict	_clear_dict(in_dict)	todo		
 Lib/unittest/mock.py	2020	2023	_patch_stopall	_patch_stopall()	modelled	bytecode-wp-w18v-Lib-unittest-mock-py--patch-stopall	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/mock.py	2067	2072	_get_method	_get_method(name, func)	todo		
-Lib/unittest/mock.py	2120	2128	_get_eq	_get_eq(self)	todo		
-Lib/unittest/mock.py	2130	2137	_get_ne	_get_ne(self)	todo		
-Lib/unittest/mock.py	2139	2147	_get_iter	_get_iter(self)	todo		
-Lib/unittest/mock.py	2149	2155	_get_async_iter	_get_async_iter(self)	todo		
+Lib/unittest/mock.py	2067	2072	_get_method	_get_method(name, func)	modelled	bytecode-wp-w19o-Lib-unittest-mock-py--get-method	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/mock.py	2120	2128	_get_eq	_get_eq(self)	modelled	bytecode-wp-w19m-Lib-unittest-mock-py--get-eq	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/mock.py	2130	2137	_get_ne	_get_ne(self)	modelled	bytecode-wp-w19m-Lib-unittest-mock-py--get-ne	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/mock.py	2139	2147	_get_iter	_get_iter(self)	modelled	bytecode-wp-w19m-Lib-unittest-mock-py--get-iter	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/mock.py	2149	2155	_get_async_iter	_get_async_iter(self)	modelled	bytecode-wp-w19m-Lib-unittest-mock-py--get-async-iter	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	2166	2180	_set_return_value	_set_return_value(mock, method, name)	modelled	bytecode-wp-w17au-Lib-unittest-mock-py--set-return-value	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	2185	2188	MagicMixin.__init__	__init__(self, /, *args, **kw)	todo		
 Lib/unittest/mock.py	2191	2209	MagicMixin._mock_set_magics	_mock_set_magics(self)	todo		
 Lib/unittest/mock.py	2215	2222	NonCallableMagicMock.mock_add_spec	mock_add_spec(self, spec, spec_set=False)	modelled	bytecode-wp-w14b-Lib-unittest-mock-py-NonCallableMagicMock-mock-add-spec	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	2240	2247	MagicMock.mock_add_spec	mock_add_spec(self, spec, spec_set=False)	modelled	bytecode-wp-w14b-Lib-unittest-mock-py-MagicMock-mock-add-spec	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/mock.py	2249	2259	MagicMock.reset_mock	reset_mock(self, /, *args, return_value: bool=False, **kwargs)	todo		
+Lib/unittest/mock.py	2249	2259	MagicMock.reset_mock	reset_mock(self, /, *args, return_value: bool=False, **kwargs)	modelled	bytecode-wp-w19n-Lib-unittest-mock-py-MagicMock-reset-mock	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	2263	2265	MagicProxy.__init__	__init__(self, name, parent)	modelled	bytecode-wp-w18v-Lib-unittest-mock-py-MagicProxy---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	2267	2274	MagicProxy.create_mock	create_mock(self)	todo		
 Lib/unittest/mock.py	2276	2277	MagicProxy.__get__	__get__(self, obj, _type=None)	todo		
@@ -121,7 +121,7 @@ Lib/unittest/mock.py	2400	2409	AsyncMockMixin.assert_awaited_once_with	assert_aw
 Lib/unittest/mock.py	2411	2422	AsyncMockMixin.assert_any_await	assert_any_await(self, /, *args, **kwargs)	todo		
 Lib/unittest/mock.py	2424	2466	AsyncMockMixin.assert_has_awaits	assert_has_awaits(self, calls, any_order=False)	todo		
 Lib/unittest/mock.py	2468	2475	AsyncMockMixin.assert_not_awaited	assert_not_awaited(self)	modelled	bytecode-wp-w14b-Lib-unittest-mock-py-AsyncMockMixin-assert-not-awaited	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/mock.py	2477	2484	AsyncMockMixin.reset_mock	reset_mock(self, /, *args, **kwargs)	todo		
+Lib/unittest/mock.py	2477	2484	AsyncMockMixin.reset_mock	reset_mock(self, /, *args, **kwargs)	modelled	bytecode-wp-w19n-Lib-unittest-mock-py-AsyncMockMixin-reset-mock	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	2533	2534	_ANY.__eq__	__eq__(self, other)	modelled	bytecode-wp-w14b-Lib-unittest-mock-py--ANY---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	2536	2537	_ANY.__ne__	__ne__(self, other)	modelled	bytecode-wp-w14b-Lib-unittest-mock-py--ANY---ne--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	2539	2540	_ANY.__repr__	__repr__(self)	modelled	bytecode-wp-w14b-Lib-unittest-mock-py--ANY---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -146,12 +146,12 @@ Lib/unittest/mock.py	3070	3071	PropertyMock._get_child_mock	_get_child_mock(self
 Lib/unittest/mock.py	3073	3074	PropertyMock.__get__	__get__(self, obj, obj_type=None)	todo		
 Lib/unittest/mock.py	3075	3076	PropertyMock.__set__	__set__(self, obj, val)	todo		
 Lib/unittest/mock.py	3085	3090	ThreadingMixin._get_child_mock	_get_child_mock(self, /, **kw)	todo		
-Lib/unittest/mock.py	3092	3099	ThreadingMixin.__init__	__init__(self, *args, timeout=_timeout_unset, **kwargs)	todo		
-Lib/unittest/mock.py	3101	3107	ThreadingMixin.reset_mock	reset_mock(self, /, *args, **kwargs)	todo		
+Lib/unittest/mock.py	3092	3099	ThreadingMixin.__init__	__init__(self, *args, timeout=_timeout_unset, **kwargs)	modelled	bytecode-wp-w19n-Lib-unittest-mock-py-ThreadingMixin---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/unittest/mock.py	3101	3107	ThreadingMixin.reset_mock	reset_mock(self, /, *args, **kwargs)	modelled	bytecode-wp-w19n-Lib-unittest-mock-py-ThreadingMixin-reset-mock	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	3109	3116	ThreadingMixin.__get_event	__get_event(self, expected_args, expected_kwargs)	todo		
 Lib/unittest/mock.py	3118	3126	ThreadingMixin._mock_call	_mock_call(self, *args, **kwargs)	todo		
 Lib/unittest/mock.py	3128	3130	ThreadingMixin._increment_mock_call	_increment_mock_call(self, /, *args, **kwargs)	todo		
-Lib/unittest/mock.py	3132	3144	ThreadingMixin.wait_until_called	wait_until_called(self, *, timeout=_timeout_unset)	todo		
+Lib/unittest/mock.py	3132	3144	ThreadingMixin.wait_until_called	wait_until_called(self, *, timeout=_timeout_unset)	modelled	bytecode-wp-w19n-Lib-unittest-mock-py-ThreadingMixin-wait-until-called	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	3146	3154	ThreadingMixin.wait_until_any_call_with	wait_until_any_call_with(self, *args, **kwargs)	modelled	bytecode-wp-w17au-Lib-unittest-mock-py-ThreadingMixin-wait-until-any-call-with	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	3173	3194	seal	seal(mock)	modelled	bytecode-wp-w17au-Lib-unittest-mock-py-seal	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	3201	3205	_AsyncIterator.__init__	__init__(self, iterator)	modelled	bytecode-wp-w17au-Lib-unittest-mock-py--AsyncIterator---init--	bytecode-wp (CPython 3.15.2, E37 external spec)

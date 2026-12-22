@@ -15,7 +15,7 @@ Lib/concurrent/interpreters/__init__.py	173	174	Interpreter.id	id(self)	excluded
 Lib/concurrent/interpreters/__init__.py	177	178	Interpreter.whence	whence(self)	todo		
 Lib/concurrent/interpreters/__init__.py	180	182	Interpreter.is_running	is_running(self)	modelled	bytecode-wp-w18c-Lib-concurrent-interpreters---init---py-Interpreter-is-running	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/interpreters/__init__.py	187	193	Interpreter.close	close(self)	modelled	bytecode-wp-w10h-Lib-concurrent-interpreters---init---py-Interpreter-close	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/concurrent/interpreters/__init__.py	195	201	Interpreter.prepare_main	prepare_main(self, ns=None, /, **kwargs)	todo		
+Lib/concurrent/interpreters/__init__.py	195	201	Interpreter.prepare_main	prepare_main(self, ns=None, /, **kwargs)	modelled	bytecode-wp-w19f-Lib-concurrent-interpreters---init---py-Interpreter-prepare-main	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/interpreters/__init__.py	203	223	Interpreter.exec	exec(self, code, /)	modelled	bytecode-wp-w17u-Lib-concurrent-interpreters---init---py-Interpreter-exec	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/interpreters/__init__.py	225	229	Interpreter._call	_call(self, callable, args, kwargs)	modelled	bytecode-wp-w17u-Lib-concurrent-interpreters---init---py-Interpreter--call	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/interpreters/__init__.py	231	244	Interpreter.call	call(self, callable, /, *args, **kwargs)	modelled	bytecode-wp-w18c-Lib-concurrent-interpreters---init---py-Interpreter-call	bytecode-wp (CPython 3.15.2, E37 external spec)

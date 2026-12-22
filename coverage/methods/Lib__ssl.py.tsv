@@ -5,14 +5,14 @@ Lib/ssl.py	364	373	_ipaddress_match	_ipaddress_match(cert_ipaddress, host_ip)	mo
 Lib/ssl.py	376	387	_check_sslobject_params	_check_sslobject_params(server_side, context=None, server_hostname=None, session=None)	modelled	bytecode-wp-w13f-Lib-ssl-py--check-sslobject-params	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	394	405	get_default_verify_paths	get_default_verify_paths()	todo		
 Lib/ssl.py	413	414	_ASN1Object.__new__	__new__(cls, oid)	todo		
-Lib/ssl.py	417	420	_ASN1Object.fromnid	fromnid(cls, nid)	todo		
+Lib/ssl.py	417	420	_ASN1Object.fromnid	fromnid(cls, nid)	modelled	bytecode-wp-w19m-Lib-ssl-py--ASN1Object-fromnid	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	423	426	_ASN1Object.fromname	fromname(cls, name)	todo		
 Lib/ssl.py	444	453	SSLContext.__new__	__new__(cls, protocol=None, *args, **kwargs)	modelled	bytecode-wp-w17ap-Lib-ssl-py-SSLContext---new--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	455	461	SSLContext._encode_hostname	_encode_hostname(self, hostname)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLContext--encode-hostname	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	463	477	SSLContext.wrap_socket	wrap_socket(self, sock, server_side=False, do_handshake_on_connect=True, suppress_ragged_eofs=True, server_hostname=None, session=None)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLContext-wrap-socket	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	479	487	SSLContext.wrap_bio	wrap_bio(self, incoming, outgoing, server_side=False, server_hostname=None, session=None)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLContext-wrap-bio	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	489	503	SSLContext.set_npn_protocols	set_npn_protocols(self, npn_protocols)	modelled	bytecode-wp-w17ap-Lib-ssl-py-SSLContext-set-npn-protocols	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ssl.py	505	516	SSLContext.set_servername_callback	set_servername_callback(self, server_name_callback)	todo		
+Lib/ssl.py	505	516	SSLContext.set_servername_callback	set_servername_callback(self, server_name_callback)	modelled	bytecode-wp-w19k-Lib-ssl-py-SSLContext-set-servername-callback	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	518	527	SSLContext.set_alpn_protocols	set_alpn_protocols(self, alpn_protocols)	modelled	bytecode-wp-w17ap-Lib-ssl-py-SSLContext-set-alpn-protocols	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	529	540	SSLContext._load_windows_store_certs	_load_windows_store_certs(self, storename, purpose)	modelled	bytecode-wp-w17ap-Lib-ssl-py-SSLContext--load-windows-store-certs	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	542	548	SSLContext.load_default_certs	load_default_certs(self, purpose=Purpose.SERVER_AUTH)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLContext-load-default-certs	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -46,8 +46,8 @@ Lib/ssl.py	872	875	SSLObject.server_hostname	server_hostname(self)	todo
 Lib/ssl.py	877	887	SSLObject.read	read(self, len=1024, buffer=None)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLObject-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	889	895	SSLObject.write	write(self, data)	modelled	bytecode-wp-w18q-Lib-ssl-py-SSLObject-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	897	904	SSLObject.getpeercert	getpeercert(self, binary_form=False)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLObject-getpeercert	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ssl.py	906	918	SSLObject.get_verified_chain	get_verified_chain(self)	todo		
-Lib/ssl.py	920	929	SSLObject.get_unverified_chain	get_unverified_chain(self)	todo		
+Lib/ssl.py	906	918	SSLObject.get_verified_chain	get_verified_chain(self)	modelled	bytecode-wp-w19k-Lib-ssl-py-SSLObject-get-verified-chain	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ssl.py	920	929	SSLObject.get_unverified_chain	get_unverified_chain(self)	modelled	bytecode-wp-w19k-Lib-ssl-py-SSLObject-get-unverified-chain	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	931	939	SSLObject.selected_npn_protocol	selected_npn_protocol(self)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLObject-selected-npn-protocol	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	941	945	SSLObject.selected_alpn_protocol	selected_alpn_protocol(self)	modelled	bytecode-wp-w18q-Lib-ssl-py-SSLObject-selected-alpn-protocol	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	947	950	SSLObject.cipher	cipher(self)	todo		
@@ -76,8 +76,8 @@ Lib/ssl.py	1148	1154	SSLSocket._check_connected	_check_connected(self)	modelled	
 Lib/ssl.py	1156	1175	SSLSocket.read	read(self, len=1024, buffer=None)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLSocket-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	1177	1184	SSLSocket.write	write(self, data)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLSocket-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	1187	1190	SSLSocket.getpeercert	getpeercert(self, binary_form=False)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLSocket-getpeercert	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ssl.py	1193	1199	SSLSocket.get_verified_chain	get_verified_chain(self)	todo		
-Lib/ssl.py	1202	1208	SSLSocket.get_unverified_chain	get_unverified_chain(self)	todo		
+Lib/ssl.py	1193	1199	SSLSocket.get_verified_chain	get_verified_chain(self)	modelled	bytecode-wp-w19k-Lib-ssl-py-SSLSocket-get-verified-chain	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ssl.py	1202	1208	SSLSocket.get_unverified_chain	get_unverified_chain(self)	modelled	bytecode-wp-w19k-Lib-ssl-py-SSLSocket-get-unverified-chain	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	1211	1218	SSLSocket.selected_npn_protocol	selected_npn_protocol(self)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLSocket-selected-npn-protocol	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	1221	1226	SSLSocket.selected_alpn_protocol	selected_alpn_protocol(self)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLSocket-selected-alpn-protocol	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ssl.py	1229	1234	SSLSocket.cipher	cipher(self)	modelled	bytecode-wp-w13f-Lib-ssl-py-SSLSocket-cipher	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -12,7 +12,7 @@ Lib/site.py	259	288	StartupState.__init__	__init__(self, known_paths=None)	model
 Lib/site.py	290	305	StartupState.addsitedir	addsitedir(self, sitedir)	modelled	bytecode-wp-w13c-Lib-site-py-StartupState-addsitedir	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/site.py	307	317	StartupState.addusersitepackages	addusersitepackages(self)	modelled	bytecode-wp-w17an-Lib-site-py-StartupState-addusersitepackages	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/site.py	319	329	StartupState.addsitepackages	addsitepackages(self, prefixes=None)	modelled	bytecode-wp-w17an-Lib-site-py-StartupState-addsitepackages	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/site.py	331	365	StartupState._addsitedir	_addsitedir(self, sitedir, *, process_known_sitedirs)	todo		changed-in-3.15: new function
+Lib/site.py	331	365	StartupState._addsitedir	_addsitedir(self, sitedir, *, process_known_sitedirs)	modelled	bytecode-wp-w19k-Lib-site-py-StartupState--addsitedir	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/site.py	367	389	StartupState._record_sitedir	_record_sitedir(self, sitedir, *, process_known_sitedirs=True)	modelled	bytecode-wp-w13c-Lib-site-py-StartupState--record-sitedir	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/site.py	391	440	StartupState._read_pth_file	_read_pth_file(self, sitedir, name)	todo		changed-in-3.15: new function
 Lib/site.py	442	461	StartupState._read_start_file	_read_start_file(self, sitedir, name)	todo		changed-in-3.15: new function

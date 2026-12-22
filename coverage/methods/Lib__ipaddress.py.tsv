@@ -63,7 +63,7 @@ Lib/ipaddress.py	1039	1041	_BaseNetwork.subnet_of	subnet_of(self, other)	modelle
 Lib/ipaddress.py	1043	1045	_BaseNetwork.supernet_of	supernet_of(self, other)	modelled	ipaddress-supernet-of-mem	
 Lib/ipaddress.py	1048	1057	_BaseNetwork.is_reserved	is_reserved(self)	todo		
 Lib/ipaddress.py	1060	1068	_BaseNetwork.is_link_local	is_link_local(self)	todo		
-Lib/ipaddress.py	1071	1085	_BaseNetwork.is_private	is_private(self)	todo		
+Lib/ipaddress.py	1071	1085	_BaseNetwork.is_private	is_private(self)	modelled	bytecode-wp-w19a-Lib-ipaddress-py--BaseNetwork-is-private	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1088	1096	_BaseNetwork.is_global	is_global(self)	todo		
 Lib/ipaddress.py	1099	1108	_BaseNetwork.is_unspecified	is_unspecified(self)	todo		
 Lib/ipaddress.py	1111	1120	_BaseNetwork.is_loopback	is_loopback(self)	todo		
@@ -106,7 +106,7 @@ Lib/ipaddress.py	1886	1893	_BaseV6._reverse_pointer	_reverse_pointer(self)	model
 Lib/ipaddress.py	1896	1913	_BaseV6._split_scope_id	_split_scope_id(ip_str)	modelled	ipaddress-v6-split-scope,ipaddress-v6-text-roundtrip	
 Lib/ipaddress.py	1921	1959	IPv6Address.__init__	__init__(self, address)	modelled	ipaddress-v6-init-int-bytes,ipaddress-v6-init-str,ipaddress-v6-split-scope,ipaddress-v6-text-roundtrip	
 Lib/ipaddress.py	1961	1967	IPv6Address._explode_shorthand_ip_string	_explode_shorthand_ip_string(self)	modelled	ipaddress-exploded-by-case,ipaddress-exploded-keeps-suffix	
-Lib/ipaddress.py	1969	1978	IPv6Address._reverse_pointer	_reverse_pointer(self)	todo		
+Lib/ipaddress.py	1969	1978	IPv6Address._reverse_pointer	_reverse_pointer(self)	modelled	bytecode-wp-w19a-Lib-ipaddress-py-IPv6Address--reverse-pointer	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1980	1996	IPv6Address._ipv4_mapped_ipv6_to_str	_ipv4_mapped_ipv6_to_str(self)	modelled	ipaddress-v6-str-form,ipaddress-v6-text-roundtrip	
 Lib/ipaddress.py	1998	2004	IPv6Address.__str__	__str__(self)	modelled	ipaddress-exploded-by-case,ipaddress-v6-str-form,ipaddress-v6-text-roundtrip	
 Lib/ipaddress.py	2006	2007	IPv6Address.__hash__	__hash__(self)	todo		

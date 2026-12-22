@@ -14,7 +14,7 @@ Lib/pydoc.py	218	228	_is_bound_method	_is_bound_method(fn)	modelled	bytecode-wp-
 Lib/pydoc.py	231	239	allmethods	allmethods(cl)	todo		
 Lib/pydoc.py	241	256	_split_list	_split_list(s, predicate)	modelled	bytecode-wp-w17am-Lib-pydoc-py--split-list	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pydoc.py	260	284	visiblename	visiblename(name, all=None, obj=None)	todo		changed-in-3.15:
-Lib/pydoc.py	286	297	classify_class_attrs	classify_class_attrs(object)	todo		
+Lib/pydoc.py	286	297	classify_class_attrs	classify_class_attrs(object)	modelled	bytecode-wp-w19k-Lib-pydoc-py-classify-class-attrs	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pydoc.py	299	309	sort_attributes	sort_attributes(attrs, object)	todo		
 Lib/pydoc.py	313	321	ispackage	ispackage(path)	modelled	bytecode-wp-w17am-Lib-pydoc-py-ispackage	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pydoc.py	323	346	source_synopsis	source_synopsis(file)	todo		
@@ -37,9 +37,9 @@ Lib/pydoc.py	590	594	HTMLRepr.repr_instance	repr_instance(self, x, level)	todo
 Lib/pydoc.py	607	617	HTMLDoc.page	page(self, title, contents)	modelled	bytecode-wp-w18n-Lib-pydoc-py-HTMLDoc-page	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pydoc.py	619	626	HTMLDoc.heading	heading(self, title, extras='')	modelled	bytecode-wp-w18n-Lib-pydoc-py-HTMLDoc-heading	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pydoc.py	628	647	HTMLDoc.section	section(self, title, cls, contents, width=6, prelude='', marginalia=None, gap='&nbsp;')	modelled	bytecode-wp-w18n-Lib-pydoc-py-HTMLDoc-section	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pydoc.py	649	652	HTMLDoc.bigsection	bigsection(self, title, *args)	todo		
+Lib/pydoc.py	649	652	HTMLDoc.bigsection	bigsection(self, title, *args)	modelled	bytecode-wp-w19k-Lib-pydoc-py-HTMLDoc-bigsection	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pydoc.py	654	658	HTMLDoc.preformat	preformat(self, text)	modelled	bytecode-wp-w13a-Lib-pydoc-py-HTMLDoc-preformat	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pydoc.py	660	670	HTMLDoc.multicolumn	multicolumn(self, list, format)	todo		
+Lib/pydoc.py	660	670	HTMLDoc.multicolumn	multicolumn(self, list, format)	modelled	bytecode-wp-w19k-Lib-pydoc-py-HTMLDoc-multicolumn	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pydoc.py	672	672	HTMLDoc.grey	grey(self, text)	modelled	bytecode-wp-w13a-Lib-pydoc-py-HTMLDoc-grey	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pydoc.py	674	679	HTMLDoc.namelink	namelink(self, name, *dicts)	modelled	bytecode-wp-w17am-Lib-pydoc-py-HTMLDoc-namelink	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pydoc.py	681	687	HTMLDoc.classlink	classlink(self, object, modname)	modelled	bytecode-wp-w17am-Lib-pydoc-py-HTMLDoc-classlink	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -60,8 +60,8 @@ Lib/pydoc.py	1195	1199	TextRepr.__init__	__init__(self)	modelled	bytecode-wp-w13
 Lib/pydoc.py	1201	1206	TextRepr.repr1	repr1(self, x, level)	modelled	bytecode-wp-w17am-Lib-pydoc-py-TextRepr-repr1	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pydoc.py	1208	1215	TextRepr.repr_string	repr_string(self, x, level)	todo		
 Lib/pydoc.py	1219	1223	TextRepr.repr_instance	repr_instance(self, x, level)	todo		
-Lib/pydoc.py	1233	1235	TextDoc.bold	bold(self, text)	todo		
-Lib/pydoc.py	1237	1241	TextDoc.indent	indent(self, text, prefix=' ')	todo		
+Lib/pydoc.py	1233	1235	TextDoc.bold	bold(self, text)	modelled	bytecode-wp-w19k-Lib-pydoc-py-TextDoc-bold	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pydoc.py	1237	1241	TextDoc.indent	indent(self, text, prefix=' ')	modelled	bytecode-wp-w19k-Lib-pydoc-py-TextDoc-indent	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pydoc.py	1243	1246	TextDoc.section	section(self, title, contents)	modelled	bytecode-wp-w13a-Lib-pydoc-py-TextDoc-section	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pydoc.py	1250	1264	TextDoc.formattree	formattree(self, tree, modname, parent=None, prefix='')	todo		
 Lib/pydoc.py	1266	1365	TextDoc.docmodule	docmodule(self, object, name=None, mod=None, *ignored)	todo		changed-in-3.15:
@@ -98,7 +98,7 @@ Lib/pydoc.py	2152	2177	Helper._gettopic	_gettopic(self, topic, more_xrefs='')	to
 Lib/pydoc.py	2179	2182	Helper.showsymbol	showsymbol(self, symbol)	modelled	bytecode-wp-w13b-Lib-pydoc-py-Helper-showsymbol	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pydoc.py	2184	2210	Helper.listmodules	listmodules(self, key='')	todo		
 Lib/pydoc.py	2217	2273	ModuleScanner.run	run(self, callback, key=None, completer=None, onerror=None)	todo		
-Lib/pydoc.py	2275	2285	apropos	apropos(key)	todo		
+Lib/pydoc.py	2275	2285	apropos	apropos(key)	modelled	bytecode-wp-w19k-Lib-pydoc-py-apropos	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pydoc.py	2289	2439	_start_server	_start_server(urlhandler, hostname, port)	todo		changed-in-3.15:
 Lib/pydoc.py	2442	2675	_url_handler	_url_handler(url, content_type='text/html')	todo		
 Lib/pydoc.py	2678	2710	browse	browse(port=0, *, open_browser=True, hostname='localhost')	todo		

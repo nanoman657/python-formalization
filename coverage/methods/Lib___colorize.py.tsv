@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Lib/_colorize.py	138	142	ThemeSection.__post_init__	__post_init__(self)	modelled	bytecode-wp-w17m-Lib--colorize-py-ThemeSection---post-init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_colorize.py	144	149	ThemeSection.copy_with	copy_with(self, **kwargs: str)	todo		
-Lib/_colorize.py	152	156	ThemeSection.no_colors	no_colors(cls)	todo		
+Lib/_colorize.py	152	156	ThemeSection.no_colors	no_colors(cls)	modelled	bytecode-wp-w19d-Lib--colorize-py-ThemeSection-no-colors	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_colorize.py	158	159	ThemeSection.__getitem__	__getitem__(self, key: str)	todo		
 Lib/_colorize.py	161	162	ThemeSection.__len__	__len__(self)	todo		
 Lib/_colorize.py	164	165	ThemeSection.__iter__	__iter__(self)	todo		
@@ -9,6 +9,6 @@ Lib/_colorize.py	481	519	Theme.copy_with	copy_with(self, *, argparse: Argparse |
 Lib/_colorize.py	522	544	Theme.no_colors	no_colors(cls)	todo		changed-in-3.15:
 Lib/_colorize.py	547	553	get_colors	get_colors(colorize: bool=False, *, file: IO[str] | IO[bytes] | None=None)	modelled	bytecode-wp-w17m-Lib--colorize-py-get-colors	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_colorize.py	556	560	decolor	decolor(text: str)	modelled	bytecode-wp-w17m-Lib--colorize-py-decolor	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_colorize.py	563	604	can_colorize	can_colorize(*, file: IO[str] | IO[bytes] | None=None)	todo		
+Lib/_colorize.py	563	604	can_colorize	can_colorize(*, file: IO[str] | IO[bytes] | None=None)	modelled	bytecode-wp-w19d-Lib--colorize-py-can-colorize	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_colorize.py	614	635	get_theme	get_theme(*, tty_file: IO[str] | IO[bytes] | None=None, force_color: bool=False, force_no_color: bool=False)	modelled	bytecode-wp-w17m-Lib--colorize-py-get-theme	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_colorize.py	638	644	set_theme	set_theme(t: Theme)	modelled	bytecode-wp-w9d-Lib--colorize-py-set-theme	bytecode-wp (CPython 3.15.2, E37 external spec)

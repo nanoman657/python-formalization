@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Lib/pprint.py	46	54	pprint	pprint(object, stream=None, indent=1, width=80, depth=None, *, compact=False, expand=False, sort_dicts=True, underscore_numbers=False)	modelled	bytecode-wp-w7b-Lib-pprint-py-pprint	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pprint.py	57	63	pformat	pformat(object, indent=1, width=80, depth=None, *, compact=False, expand=False, sort_dicts=True, underscore_numbers=False)	modelled	bytecode-wp-w7b-Lib-pprint-py-pformat	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pprint.py	66	68	pp	pp(object, *args, sort_dicts=False, **kwargs)	todo		
+Lib/pprint.py	66	68	pp	pp(object, *args, sort_dicts=False, **kwargs)	modelled	bytecode-wp-w19b-Lib-pprint-py-pp	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pprint.py	71	73	saferepr	saferepr(object)	modelled	bytecode-wp-w17e-Lib-pprint-py-saferepr	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pprint.py	76	78	isreadable	isreadable(object)	modelled	bytecode-wp-w17e-Lib-pprint-py-isreadable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pprint.py	81	83	isrecursive	isrecursive(object)	modelled	bytecode-wp-w17e-Lib-pprint-py-isrecursive	bytecode-wp (CPython 3.15.2, E37 external spec)

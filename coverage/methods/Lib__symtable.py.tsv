@@ -19,12 +19,12 @@ Lib/symtable.py	163	166	SymbolTable.__check_children	__check_children(self, name
 Lib/symtable.py	168	172	SymbolTable.get_children	get_children(self)	todo		
 Lib/symtable.py	175	176	_get_scope	_get_scope(flags)	modelled	bytecode-wp-w7c-Lib-symtable-py--get-scope	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/symtable.py	189	191	Function.__idents_matching	__idents_matching(self, test_func)	todo		
-Lib/symtable.py	193	198	Function.get_parameters	get_parameters(self)	todo		
-Lib/symtable.py	200	207	Function.get_locals	get_locals(self)	todo		
-Lib/symtable.py	209	216	Function.get_globals	get_globals(self)	todo		
-Lib/symtable.py	218	223	Function.get_nonlocals	get_nonlocals(self)	todo		
-Lib/symtable.py	225	231	Function.get_frees	get_frees(self)	todo		
-Lib/symtable.py	233	239	Function.get_cells	get_cells(self)	todo		changed-in-3.15: new function
+Lib/symtable.py	193	198	Function.get_parameters	get_parameters(self)	modelled	bytecode-wp-w19b-Lib-symtable-py-Function-get-parameters	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/symtable.py	200	207	Function.get_locals	get_locals(self)	modelled	bytecode-wp-w19b-Lib-symtable-py-Function-get-locals	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/symtable.py	209	216	Function.get_globals	get_globals(self)	modelled	bytecode-wp-w19b-Lib-symtable-py-Function-get-globals	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/symtable.py	218	223	Function.get_nonlocals	get_nonlocals(self)	modelled	bytecode-wp-w19b-Lib-symtable-py-Function-get-nonlocals	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/symtable.py	225	231	Function.get_frees	get_frees(self)	modelled	bytecode-wp-w19b-Lib-symtable-py-Function-get-frees	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/symtable.py	233	239	Function.get_cells	get_cells(self)	modelled	bytecode-wp-w19b-Lib-symtable-py-Function-get-cells	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/symtable.py	246	277	Class.get_methods	get_methods(self)	todo		changed-in-3.15:
 Lib/symtable.py	282	287	Symbol.__init__	__init__(self, name, flags, namespaces=None, *, module_scope=False)	modelled	bytecode-wp-w17f-Lib-symtable-py-Symbol---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/symtable.py	289	291	Symbol.__repr__	__repr__(self)	modelled	bytecode-wp-w7c-Lib-symtable-py-Symbol---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)

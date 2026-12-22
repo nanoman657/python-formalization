@@ -12,3 +12,4 @@ Lib/dbm/dumb.py	273	_Database.close	FAITHFUL	yes	yes	yes	Verified bytecode-wp pr
 Lib/dbm/dumb.py	284	_Database.__enter__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/dbm/dumb.py:284-285.
 Lib/dbm/dumb.py	287	_Database.__exit__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18d-Lib-dbm-dumb-py--Database---exit-- in Wave18d) for Lib/dbm/dumb.py:_Database.__exit__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/dbm/dumb.py	320	open	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17u-Lib-dbm-dumb-py-open in Wave17u) for Lib/dbm/dumb.py:open with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/dbm/dumb.py	245	_Database.items	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19g-Lib-dbm-dumb-py--Database-items in Wave19g) for Lib/dbm/dumb.py:_Database.items with E37-filtered non-hollow spec and 0-axiom Lean proof.

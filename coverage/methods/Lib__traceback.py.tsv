@@ -19,14 +19,14 @@ Lib/traceback.py	188	201	format_exception	format_exception(exc, /, value=_sentin
 Lib/traceback.py	204	223	format_exception_only	format_exception_only(exc, /, value=_sentinel, *, show_group=False, **kwargs)	modelled	bytecode-wp-w17ar-Lib-traceback-py-format-exception-only	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	228	239	_format_final_exc_line	_format_final_exc_line(etype, value, *, insert_final_newline=True, colorize=False)	todo		changed-in-3.15:
 Lib/traceback.py	242	246	_safe_string	_safe_string(value, what, func=str)	todo		
-Lib/traceback.py	250	252	print_exc	print_exc(limit=None, file=None, chain=True, **kwargs)	todo		changed-in-3.15:
+Lib/traceback.py	250	252	print_exc	print_exc(limit=None, file=None, chain=True, **kwargs)	modelled	bytecode-wp-w19l-Lib-traceback-py-print-exc	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	254	256	format_exc	format_exc(limit=None, chain=True)	modelled	bytecode-wp-w13k-Lib-traceback-py-format-exc	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	258	267	print_last	print_last(limit=None, file=None, chain=True)	modelled	bytecode-wp-w17ar-Lib-traceback-py-print-last	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	274	283	print_stack	print_stack(f=None, limit=None, file=None)	modelled	bytecode-wp-w17ar-Lib-traceback-py-print-stack	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	286	290	format_stack	format_stack(f=None, limit=None)	modelled	bytecode-wp-w17ar-Lib-traceback-py-format-stack	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	293	305	extract_stack	extract_stack(f=None, limit=None)	modelled	bytecode-wp-w17ar-Lib-traceback-py-extract-stack	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	308	316	clear_frames	clear_frames(tb)	modelled	bytecode-wp-w17ar-Lib-traceback-py-clear-frames	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/traceback.py	342	366	FrameSummary.__init__	__init__(self, filename, lineno, name, *, lookup_line=True, locals=None, line=None, end_lineno=None, colno=None, end_colno=None, **kwargs)	todo		
+Lib/traceback.py	342	366	FrameSummary.__init__	__init__(self, filename, lineno, name, *, lookup_line=True, locals=None, line=None, end_lineno=None, colno=None, end_colno=None, **kwargs)	modelled	bytecode-wp-w19l-Lib-traceback-py-FrameSummary---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	368	376	FrameSummary.__eq__	__eq__(self, other)	modelled	bytecode-wp-w17ar-Lib-traceback-py-FrameSummary---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	378	379	FrameSummary.__getitem__	__getitem__(self, pos)	todo		
 Lib/traceback.py	381	382	FrameSummary.__iter__	__iter__(self)	modelled	bytecode-wp-w18s-Lib-traceback-py-FrameSummary---iter--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -40,9 +40,9 @@ Lib/traceback.py	429	443	walk_stack	walk_stack(f)	todo
 Lib/traceback.py	446	454	walk_tb	walk_tb(tb)	todo		
 Lib/traceback.py	457	468	_walk_tb_with_full_positions	_walk_tb_with_full_positions(tb)	todo		
 Lib/traceback.py	471	475	_get_code_position	_get_code_position(code, instruction_index)	modelled	bytecode-wp-w13l-Lib-traceback-py--get-code-position	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/traceback.py	485	504	StackSummary.extract	extract(klass, frame_gen, *, limit=None, lookup_lines=True, capture_locals=False)	todo		
+Lib/traceback.py	485	504	StackSummary.extract	extract(klass, frame_gen, *, limit=None, lookup_lines=True, capture_locals=False)	modelled	bytecode-wp-w19l-Lib-traceback-py-StackSummary-extract	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	507	554	StackSummary._extract_from_extended_frame_gen	_extract_from_extended_frame_gen(klass, frame_gen, *, limit=None, lookup_lines=True, capture_locals=False)	todo		
-Lib/traceback.py	557	573	StackSummary.from_list	from_list(klass, a_list)	todo		
+Lib/traceback.py	557	573	StackSummary.from_list	from_list(klass, a_list)	modelled	bytecode-wp-w19l-Lib-traceback-py-StackSummary-from-list	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	575	757	StackSummary.format_frame_summary	format_frame_summary(self, frame_summary, **kwargs)	todo		changed-in-3.15:
 Lib/traceback.py	759	790	StackSummary._should_show_carets	_should_show_carets(self, start_offset, end_offset, all_lines, anchors)	todo		
 Lib/traceback.py	792	838	StackSummary.format	format(self, **kwargs)	modelled	bytecode-wp-w13l-Lib-traceback-py-StackSummary-format	candidates:calstat-calendar-formatstring-width; bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -51,13 +51,13 @@ Lib/traceback.py	859	1003	_extract_caret_anchors_from_line_segment	_extract_care
 Lib/traceback.py	1006	1017	_zip_display_width	_zip_display_width(line, carets)	todo		changed-in-3.15: new function
 Lib/traceback.py	1021	1036	_str_width	_str_width(c: str)	todo		changed-in-3.15: new function
 Lib/traceback.py	1042	1051	_wlen	_wlen(s: str)	modelled	bytecode-wp-w13l-Lib-traceback-py--wlen	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/traceback.py	1054	1062	_display_width	_display_width(line, offset=None)	todo		changed-in-3.15:
+Lib/traceback.py	1054	1062	_display_width	_display_width(line, offset=None)	modelled	bytecode-wp-w19l-Lib-traceback-py--display-width	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	1065	1067	_format_note	_format_note(note, indent, theme)	todo		changed-in-3.15: new function
 Lib/traceback.py	1071	1074	_ExceptionPrintContext.__init__	__init__(self)	modelled	bytecode-wp-w13l-Lib-traceback-py--ExceptionPrintContext---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	1076	1077	_ExceptionPrintContext.indent	indent(self)	modelled	bytecode-wp-w13l-Lib-traceback-py--ExceptionPrintContext-indent	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	1079	1090	_ExceptionPrintContext.emit	emit(self, text_gen, margin_char=None)	todo		
 Lib/traceback.py	1133	1319	TracebackException.__init__	__init__(self, exc_type, exc_value, exc_traceback, *, limit=None, lookup_lines=True, capture_locals=False, compact=False, max_group_width=15, max_group_depth=10, save_exc_type=True, _seen=None)	todo		changed-in-3.15:
-Lib/traceback.py	1322	1324	TracebackException.from_exception	from_exception(cls, exc, *args, **kwargs)	todo		
+Lib/traceback.py	1322	1324	TracebackException.from_exception	from_exception(cls, exc, *args, **kwargs)	modelled	bytecode-wp-w19m-Lib-traceback-py-TracebackException-from-exception	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	1327	1330	TracebackException.exc_type	exc_type(self)	modelled	bytecode-wp-w13l-Lib-traceback-py-TracebackException-exc-type	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	1333	1342	TracebackException.exc_type_str	exc_type_str(self)	modelled	bytecode-wp-w17ar-Lib-traceback-py-TracebackException-exc-type-str	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	1344	1347	TracebackException._load_lines	_load_lines(self)	todo		
@@ -71,7 +71,7 @@ Lib/traceback.py	1719	1725	TracebackException.print	print(self, *, file=None, ch
 Lib/traceback.py	1790	1795	_substitution_cost	_substitution_cost(ch_a, ch_b)	modelled	bytecode-wp-w13l-Lib-traceback-py--substitution-cost	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	1798	1811	_is_lazy_import	_is_lazy_import(obj, attr_name)	modelled	bytecode-wp-w13l-Lib-traceback-py--is-lazy-import	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	1814	1848	_check_for_nested_attribute	_check_for_nested_attribute(obj, wrong_name, attrs)	todo		changed-in-3.15: new function
-Lib/traceback.py	1851	1866	_get_cross_language_hint	_get_cross_language_hint(obj, wrong_name)	todo		changed-in-3.15: new function
+Lib/traceback.py	1851	1866	_get_cross_language_hint	_get_cross_language_hint(obj, wrong_name)	modelled	bytecode-wp-w19l-Lib-traceback-py--get-cross-language-hint	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/traceback.py	1869	1879	_get_safe___dir__	_get_safe___dir__(obj)	todo		changed-in-3.15:
 Lib/traceback.py	1882	2000	_compute_suggestion_error	_compute_suggestion_error(exc_value, tb, wrong_name)	todo		changed-in-3.15:
 Lib/traceback.py	2003	2061	_levenshtein_distance	_levenshtein_distance(a, b, max_cost)	modelled	bytecode-wp-w13l-Lib-traceback-py--levenshtein-distance	bytecode-wp (CPython 3.15.2, E37 external spec)

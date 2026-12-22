@@ -23,10 +23,10 @@ Lib/profile.py	385	393	Profile.simulate_cmd_complete	simulate_cmd_complete(self)
 Lib/profile.py	396	400	Profile.print_stats	print_stats(self, sort=-1)	modelled	bytecode-wp-w12l-Lib-profile-py-Profile-print-stats	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profile.py	402	405	Profile.dump_stats	dump_stats(self, file)	modelled	bytecode-wp-w12l-Lib-profile-py-Profile-dump-stats	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profile.py	407	409	Profile.create_stats	create_stats(self)	modelled	bytecode-wp-w18n-Lib-profile-py-Profile-create-stats	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/profile.py	411	418	Profile.snapshot_stats	snapshot_stats(self)	todo		
+Lib/profile.py	411	418	Profile.snapshot_stats	snapshot_stats(self)	modelled	bytecode-wp-w19j-Lib-profile-py-Profile-snapshot-stats	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profile.py	424	427	Profile.run	run(self, cmd)	modelled	bytecode-wp-w18n-Lib-profile-py-Profile-run	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profile.py	429	436	Profile.runctx	runctx(self, cmd, globals, locals)	modelled	bytecode-wp-w18n-Lib-profile-py-Profile-runctx	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/profile.py	439	445	Profile.runcall	runcall(self, func, /, *args, **kw)	todo		
+Lib/profile.py	439	445	Profile.runcall	runcall(self, func, /, *args, **kw)	modelled	bytecode-wp-w19k-Lib-profile-py-Profile-runcall	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profile.py	488	497	Profile.calibrate	calibrate(self, m, verbose=0)	modelled	bytecode-wp-w12l-Lib-profile-py-Profile-calibrate	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profile.py	499	559	Profile._calibrate_inner	_calibrate_inner(self, m, verbose)	modelled	bytecode-wp-w12l-Lib-profile-py-Profile--calibrate-inner	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profile.py	563	619	main	main()	modelled	bytecode-wp-w12l-Lib-profile-py-main	bytecode-wp (CPython 3.15.2, E37 external spec)

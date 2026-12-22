@@ -15,7 +15,7 @@ Lib/multiprocessing/context.py	111	114	BaseContext.SimpleQueue	SimpleQueue(self)
 Lib/multiprocessing/context.py	116	121	BaseContext.Pool	Pool(self, processes=None, initializer=None, initargs=(), maxtasksperchild=None)	modelled	bytecode-wp-w18i-Lib-multiprocessing-context-py-BaseContext-Pool	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/context.py	123	126	BaseContext.RawValue	RawValue(self, typecode_or_type, *args)	todo		
 Lib/multiprocessing/context.py	128	131	BaseContext.RawArray	RawArray(self, typecode_or_type, size_or_initializer)	todo		
-Lib/multiprocessing/context.py	133	137	BaseContext.Value	Value(self, typecode_or_type, *args, lock=True)	todo		
+Lib/multiprocessing/context.py	133	137	BaseContext.Value	Value(self, typecode_or_type, *args, lock=True)	modelled	bytecode-wp-w19h-Lib-multiprocessing-context-py-BaseContext-Value	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/context.py	139	143	BaseContext.Array	Array(self, typecode_or_type, size_or_initializer, *, lock=True)	modelled	bytecode-wp-w11n-Lib-multiprocessing-context-py-BaseContext-Array	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/context.py	145	157	BaseContext.freeze_support	freeze_support(self)	modelled	bytecode-wp-w17ad-Lib-multiprocessing-context-py-BaseContext-freeze-support	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/context.py	159	164	BaseContext.get_logger	get_logger(self)	todo		
@@ -23,7 +23,7 @@ Lib/multiprocessing/context.py	166	169	BaseContext.log_to_stderr	log_to_stderr(s
 Lib/multiprocessing/context.py	171	177	BaseContext.allow_connection_pickling	allow_connection_pickling(self)	todo		
 Lib/multiprocessing/context.py	179	185	BaseContext.set_executable	set_executable(self, executable)	todo		
 Lib/multiprocessing/context.py	187	195	BaseContext.set_forkserver_preload	set_forkserver_preload(self, module_names, *, on_error='ignore')	modelled	bytecode-wp-w11n-Lib-multiprocessing-context-py-BaseContext-set-forkserver-preload	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/context.py	197	205	BaseContext.get_context	get_context(self, method=None)	todo		
+Lib/multiprocessing/context.py	197	205	BaseContext.get_context	get_context(self, method=None)	modelled	bytecode-wp-w19h-Lib-multiprocessing-context-py-BaseContext-get-context	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/context.py	207	208	BaseContext.get_start_method	get_start_method(self, allow_none=False)	modelled	bytecode-wp-w11n-Lib-multiprocessing-context-py-BaseContext-get-start-method	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/context.py	210	211	BaseContext.set_start_method	set_start_method(self, method, force=False)	modelled	bytecode-wp-w11n-Lib-multiprocessing-context-py-BaseContext-set-start-method	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/context.py	214	217	BaseContext.reducer	reducer(self)	modelled	bytecode-wp-w11n-Lib-multiprocessing-context-py-BaseContext-reducer	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -36,7 +36,7 @@ Lib/multiprocessing/context.py	253	254	DefaultContext._default_context	_default_
 Lib/multiprocessing/context.py	256	262	DefaultContext.get_context	get_context(self, method=None)	modelled	bytecode-wp-w17ad-Lib-multiprocessing-context-py-DefaultContext-get-context	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/context.py	264	270	DefaultContext.set_start_method	set_start_method(self, method, force=False)	modelled	bytecode-wp-w11n-Lib-multiprocessing-context-py-DefaultContext-set-start-method	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/context.py	272	277	DefaultContext.get_start_method	get_start_method(self, allow_none=False)	modelled	bytecode-wp-w11n-Lib-multiprocessing-context-py-DefaultContext-get-start-method	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/context.py	279	286	DefaultContext.get_all_start_methods	get_all_start_methods(self)	todo		
+Lib/multiprocessing/context.py	279	286	DefaultContext.get_all_start_methods	get_all_start_methods(self)	modelled	bytecode-wp-w19h-Lib-multiprocessing-context-py-DefaultContext-get-all-start-methods	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/context.py	298	300	ForkProcess._Popen	_Popen(process_obj)	todo		
 Lib/multiprocessing/context.py	305	307	SpawnProcess._Popen	_Popen(process_obj)	todo		
 Lib/multiprocessing/context.py	310	312	SpawnProcess._after_fork	_after_fork()	excluded		no-behaviour: AST-verified stub in Lib/multiprocessing/context.py:310-312 (docstring/pass/.../raise NotImplementedError only).

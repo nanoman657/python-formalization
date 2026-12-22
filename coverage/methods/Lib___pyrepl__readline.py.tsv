@@ -3,7 +3,7 @@ Lib/_pyrepl/readline.py	121	126	ReadlineAlikeReader.__post_init__	__post_init__(
 Lib/_pyrepl/readline.py	128	129	ReadlineAlikeReader.error	error(self, msg: str='none')	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/readline.py:128-129 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/readline.py	131	137	ReadlineAlikeReader.get_stem	get_stem(self)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py-ReadlineAlikeReader-get-stem	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	139	170	ReadlineAlikeReader.get_completions	get_completions(self, stem: str)	todo		changed-in-3.15:
-Lib/_pyrepl/readline.py	172	183	ReadlineAlikeReader.get_module_completions	get_module_completions(self)	todo		changed-in-3.15:
+Lib/_pyrepl/readline.py	172	183	ReadlineAlikeReader.get_module_completions	get_module_completions(self)	modelled	bytecode-wp-w19o-Lib--pyrepl-readline-py-ReadlineAlikeReader-get-module-completions	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	185	192	ReadlineAlikeReader.get_trimmed_history	get_trimmed_history(self, maxlength: int)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py-ReadlineAlikeReader-get-trimmed-history	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	194	197	ReadlineAlikeReader.update_last_used_indentation	update_last_used_indentation(self)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py-ReadlineAlikeReader-update-last-used-indentation	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	201	205	ReadlineAlikeReader.collect_keymap	collect_keymap(self)	todo		
@@ -38,9 +38,9 @@ Lib/_pyrepl/readline.py	517	522	_ReadlineWrapper.replace_history_item	replace_hi
 Lib/_pyrepl/readline.py	525	526	_ReadlineWrapper.add_history	add_history(self, line: str)	todo		
 Lib/_pyrepl/readline.py	528	529	_ReadlineWrapper.set_startup_hook	set_startup_hook(self, function: Callback | None=None)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/_pyrepl/readline.py:528-529.
 Lib/_pyrepl/readline.py	531	532	_ReadlineWrapper.get_line_buffer	get_line_buffer(self)	todo		
-Lib/_pyrepl/readline.py	534	541	_ReadlineWrapper._get_idxs	_get_idxs(self)	todo		
+Lib/_pyrepl/readline.py	534	541	_ReadlineWrapper._get_idxs	_get_idxs(self)	modelled	bytecode-wp-w19o-Lib--pyrepl-readline-py--ReadlineWrapper--get-idxs	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	543	544	_ReadlineWrapper.get_begidx	get_begidx(self)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-get-begidx	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	546	547	_ReadlineWrapper.get_endidx	get_endidx(self)	modelled	bytecode-wp-w15d-Lib--pyrepl-readline-py--ReadlineWrapper-get-endidx	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	549	550	_ReadlineWrapper.insert_text	insert_text(self, text: str)	todo		
-Lib/_pyrepl/readline.py	590	597	_make_stub	_make_stub(_name: str, _ret: object)	todo		
+Lib/_pyrepl/readline.py	590	597	_make_stub	_make_stub(_name: str, _ret: object)	modelled	bytecode-wp-w19o-Lib--pyrepl-readline-py--make-stub	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	611	647	_setup	_setup(namespace: Mapping[str, Any])	todo		changed-in-3.15:

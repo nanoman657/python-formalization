@@ -7,7 +7,7 @@ Lib/enum.py	58	67	_is_sunder	_is_sunder(name)	modelled	corelibs-enum-names
 Lib/enum.py	69	76	_is_internal_class	_is_internal_class(cls_name, obj)	todo		
 Lib/enum.py	78	89	_is_private	_is_private(cls_name, name)	todo		
 Lib/enum.py	91	98	_is_single_bit	_is_single_bit(num)	modelled	corelibs-enum-single-bit	
-Lib/enum.py	100	113	_make_class_unpicklable	_make_class_unpicklable(obj)	todo		
+Lib/enum.py	100	113	_make_class_unpicklable	_make_class_unpicklable(obj)	modelled	bytecode-wp-w19b-Lib-enum-py--make-class-unpicklable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/enum.py	115	125	_iter_bits_lsb	_iter_bits_lsb(num)	modelled	corelibs-enum-iter-bits	
 Lib/enum.py	127	128	show_flag_values	show_flag_values(value)	todo		withdrawn: holds of any function, or a refutation that does not run it
 Lib/enum.py	130	153	bin	bin(num, max_bits=None)	modelled	bytecode-wp-w7a-Lib-enum-py-bin	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -84,7 +84,7 @@ Lib/enum.py	1637	1646	Flag.__xor__	__xor__(self, other)	modelled	corelibs-enum-f
 Lib/enum.py	1648	1657	Flag.__invert__	__invert__(self)	modelled	corelibs-enum-flag-operands,corelibs-enum-invert-bits	
 Lib/enum.py	1670	1674	_high_bit	_high_bit(value)	modelled	bytecode-wp-w7b-Lib-enum-py--high-bit	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/enum.py	1676	1689	unique	unique(enumeration)	modelled	corelibs-enum-unique-distinct,corelibs-enum-unique-named,corelibs-enum-unique-aliases	
-Lib/enum.py	1691	1697	_dataclass_repr	_dataclass_repr(self)	todo		
+Lib/enum.py	1691	1697	_dataclass_repr	_dataclass_repr(self)	modelled	bytecode-wp-w19b-Lib-enum-py--dataclass-repr	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/enum.py	1699	1706	global_enum_repr	global_enum_repr(self)	modelled	bytecode-wp-w7b-Lib-enum-py-global-enum-repr	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/enum.py	1708	1729	global_flag_repr	global_flag_repr(self)	todo		
 Lib/enum.py	1731	1739	global_str	global_str(self)	modelled	bytecode-wp-w7b-Lib-enum-py-global-str	bytecode-wp (CPython 3.15.2, E37 external spec)

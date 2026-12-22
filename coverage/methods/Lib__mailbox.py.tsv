@@ -25,7 +25,7 @@ Lib/mailbox.py	146	148	Mailbox.__len__	__len__(self)	modelled	bytecode-wp-w8f-Li
 Lib/mailbox.py	150	153	Mailbox.clear	clear(self)	todo		
 Lib/mailbox.py	155	162	Mailbox.pop	pop(self, key, default=None)	todo		
 Lib/mailbox.py	164	169	Mailbox.popitem	popitem(self)	modelled	bytecode-wp-w17i-Lib-mailbox-py-Mailbox-popitem	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/mailbox.py	171	186	Mailbox.update	update(self, arg=None)	todo		
+Lib/mailbox.py	171	186	Mailbox.update	update(self, arg=None)	modelled	bytecode-wp-w19c-Lib-mailbox-py-Mailbox-update	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	188	190	Mailbox.flush	flush(self)	modelled	bytecode-wp-w8f-Lib-mailbox-py-Mailbox-flush	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	192	194	Mailbox.lock	lock(self)	modelled	bytecode-wp-w8f-Lib-mailbox-py-Mailbox-lock	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	196	198	Mailbox.unlock	unlock(self)	modelled	bytecode-wp-w8f-Lib-mailbox-py-Mailbox-unlock	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -102,7 +102,7 @@ Lib/mailbox.py	1148	1150	MH.__contains__	__contains__(self, key)	todo
 Lib/mailbox.py	1152	1154	MH.__len__	__len__(self)	todo		
 Lib/mailbox.py	1156	1168	MH._open_mh_sequences_file	_open_mh_sequences_file(self, text)	todo		
 Lib/mailbox.py	1170	1175	MH.lock	lock(self)	modelled	bytecode-wp-w17i-Lib-mailbox-py-MH-lock	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/mailbox.py	1177	1183	MH.unlock	unlock(self)	todo		
+Lib/mailbox.py	1177	1183	MH.unlock	unlock(self)	modelled	bytecode-wp-w19c-Lib-mailbox-py-MH-unlock	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1185	1187	MH.flush	flush(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/mailbox.py:1185-1187.
 Lib/mailbox.py	1189	1192	MH.close	close(self)	modelled	bytecode-wp-w8g-Lib-mailbox-py-MH-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1194	1200	MH.list_folders	list_folders(self)	modelled	bytecode-wp-w17i-Lib-mailbox-py-MH-list-folders	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -112,7 +112,7 @@ Lib/mailbox.py	1212	1222	MH.remove_folder	remove_folder(self, folder)	modelled	b
 Lib/mailbox.py	1224	1250	MH.get_sequences	get_sequences(self)	modelled	bytecode-wp-w17i-Lib-mailbox-py-MH-get-sequences	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1252	1279	MH.set_sequences	set_sequences(self, sequences)	modelled	bytecode-wp-w17i-Lib-mailbox-py-MH-set-sequences	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1281	1305	MH.pack	pack(self)	modelled	bytecode-wp-w8g-Lib-mailbox-py-MH-pack	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/mailbox.py	1307	1319	MH._dump_sequences	_dump_sequences(self, message, key)	todo		
+Lib/mailbox.py	1307	1319	MH._dump_sequences	_dump_sequences(self, message, key)	modelled	bytecode-wp-w19c-Lib-mailbox-py-MH--dump-sequences	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1328	1331	Babyl.__init__	__init__(self, path, factory=None, create=True)	modelled	bytecode-wp-w17i-Lib-mailbox-py-Babyl---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1333	1338	Babyl.add	add(self, message)	modelled	bytecode-wp-w8g-Lib-mailbox-py-Babyl-add	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1340	1344	Babyl.remove	remove(self, key)	modelled	bytecode-wp-w17i-Lib-mailbox-py-Babyl-remove	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -172,7 +172,7 @@ Lib/mailbox.py	2029	2038	_ProxyFile.readlines	readlines(self, sizehint=None)	mod
 Lib/mailbox.py	2040	2043	_ProxyFile.__iter__	__iter__(self)	todo		
 Lib/mailbox.py	2045	2047	_ProxyFile.tell	tell(self)	excluded		trivial: returns self._pos (:2047), one field with no branch.
 Lib/mailbox.py	2049	2054	_ProxyFile.seek	seek(self, offset, whence=0)	modelled	bytecode-wp-w8h-Lib-mailbox-py--ProxyFile-seek	candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/mailbox.py	2056	2063	_ProxyFile.close	close(self)	todo		
+Lib/mailbox.py	2056	2063	_ProxyFile.close	close(self)	modelled	bytecode-wp-w19c-Lib-mailbox-py--ProxyFile-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	2065	2072	_ProxyFile._read	_read(self, size, read_method)	modelled	bytecode-wp-w8h-Lib-mailbox-py--ProxyFile--read	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	2074	2076	_ProxyFile.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/mailbox.py:2074-2076.
 Lib/mailbox.py	2078	2079	_ProxyFile.__exit__	__exit__(self, *exc)	todo		
@@ -185,7 +185,7 @@ Lib/mailbox.py	2105	2109	_PartialFile.__init__	__init__(self, f, start=None, sto
 Lib/mailbox.py	2111	2113	_PartialFile.tell	tell(self)	modelled	bytecode-wp-w8h-Lib-mailbox-py--PartialFile-tell	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	2115	2123	_PartialFile.seek	seek(self, offset, whence=0)	modelled	bytecode-wp-w8h-Lib-mailbox-py--PartialFile-seek	candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	2125	2132	_PartialFile._read	_read(self, size, read_method)	modelled	bytecode-wp-w8h-Lib-mailbox-py--PartialFile--read	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/mailbox.py	2134	2138	_PartialFile.close	close(self)	todo		
+Lib/mailbox.py	2134	2138	_PartialFile.close	close(self)	modelled	bytecode-wp-w19c-Lib-mailbox-py--PartialFile-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	2141	2181	_lock_file	_lock_file(f, dotlock=True)	todo		
 Lib/mailbox.py	2183	2188	_unlock_file	_unlock_file(f)	modelled	bytecode-wp-w17j-Lib-mailbox-py--unlock-file	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	2190	2192	_create_carefully	_create_carefully(path)	modelled	bytecode-wp-w8h-Lib-mailbox-py--create-carefully	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -30,7 +30,7 @@ Lib/email/message.py	506	516	Message.get	get(self, name, failobj=None)	modelled	
 Lib/email/message.py	523	528	Message.set_raw	set_raw(self, name, value)	todo		
 Lib/email/message.py	530	535	Message.raw_items	raw_items(self)	todo		
 Lib/email/message.py	541	557	Message.get_all	get_all(self, name, failobj=None)	modelled	bytecode-wp-w17d-Lib-email-message-py-Message-get-all	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/message.py	559	587	Message.add_header	add_header(self, _name, _value, **_params)	todo		
+Lib/email/message.py	559	587	Message.add_header	add_header(self, _name, _value, **_params)	modelled	bytecode-wp-w19b-Lib-email-message-py-Message-add-header	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	589	602	Message.replace_header	replace_header(self, _name, _value)	modelled	bytecode-wp-w17d-Lib-email-message-py-Message-replace-header	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	608	630	Message.get_content_type	get_content_type(self)	modelled	bytecode-wp-w6b-Lib-email-message-py-Message-get-content-type	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	632	639	Message.get_content_maintype	get_content_maintype(self)	modelled	bytecode-wp-w5c-Lib-email-message-py-Message-get-content-maintype	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -38,7 +38,7 @@ Lib/email/message.py	641	648	Message.get_content_subtype	get_content_subtype(sel
 Lib/email/message.py	650	657	Message.get_default_type	get_default_type(self)	excluded		trivial: returns self._default_type (:657), one field with no branch.
 Lib/email/message.py	659	666	Message.set_default_type	set_default_type(self, ctype)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/email/message.py:659-666.
 Lib/email/message.py	668	687	Message._get_params_preserve	_get_params_preserve(self, failobj, header)	todo		
-Lib/email/message.py	689	709	Message.get_params	get_params(self, failobj=None, header='content-type', unquote=True)	todo		
+Lib/email/message.py	689	709	Message.get_params	get_params(self, failobj=None, header='content-type', unquote=True)	modelled	bytecode-wp-w19b-Lib-email-message-py-Message-get-params	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	711	743	Message.get_param	get_param(self, param, failobj=None, header='content-type', unquote=True)	todo		
 Lib/email/message.py	745	794	Message.set_param	set_param(self, param, value, header='Content-Type', requote=True, charset=None, language='', replace=False)	modelled	bytecode-wp-w5c-Lib-email-message-py-Message-set-param	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	796	816	Message.del_param	del_param(self, param, header='content-type', requote=True)	todo		
@@ -57,16 +57,16 @@ Lib/email/message.py	1021	1048	MIMEPart._find_body	_find_body(self, part, prefer
 Lib/email/message.py	1050	1068	MIMEPart.get_body	get_body(self, preferencelist=('related', 'html', 'plain'))	modelled	bytecode-wp-w17e-Lib-email-message-py-MIMEPart-get-body	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	1074	1127	MIMEPart.iter_attachments	iter_attachments(self)	todo		
 Lib/email/message.py	1129	1135	MIMEPart.iter_parts	iter_parts(self)	todo		
-Lib/email/message.py	1137	1140	MIMEPart.get_content	get_content(self, *args, content_manager=None, **kw)	todo		
-Lib/email/message.py	1142	1145	MIMEPart.set_content	set_content(self, *args, content_manager=None, **kw)	todo		
+Lib/email/message.py	1137	1140	MIMEPart.get_content	get_content(self, *args, content_manager=None, **kw)	modelled	bytecode-wp-w19b-Lib-email-message-py-MIMEPart-get-content	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/message.py	1142	1145	MIMEPart.set_content	set_content(self, *args, content_manager=None, **kw)	modelled	bytecode-wp-w19b-Lib-email-message-py-MIMEPart-set-content	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	1147	1172	MIMEPart._make_multipart	_make_multipart(self, subtype, disallowed_subtypes, boundary)	todo		
 Lib/email/message.py	1174	1175	MIMEPart.make_related	make_related(self, boundary=None)	modelled	bytecode-wp-w5c-Lib-email-message-py-MIMEPart-make-related	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	1177	1178	MIMEPart.make_alternative	make_alternative(self, boundary=None)	modelled	bytecode-wp-w5c-Lib-email-message-py-MIMEPart-make-alternative	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	1180	1181	MIMEPart.make_mixed	make_mixed(self, boundary=None)	modelled	bytecode-wp-w5c-Lib-email-message-py-MIMEPart-make-mixed	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	1183	1191	MIMEPart._add_multipart	_add_multipart(self, _subtype, *args, _disp=None, **kw)	todo		
-Lib/email/message.py	1193	1194	MIMEPart.add_related	add_related(self, *args, **kw)	todo		
-Lib/email/message.py	1196	1197	MIMEPart.add_alternative	add_alternative(self, *args, **kw)	todo		
-Lib/email/message.py	1199	1200	MIMEPart.add_attachment	add_attachment(self, *args, **kw)	todo		
+Lib/email/message.py	1193	1194	MIMEPart.add_related	add_related(self, *args, **kw)	modelled	bytecode-wp-w19b-Lib-email-message-py-MIMEPart-add-related	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/message.py	1196	1197	MIMEPart.add_alternative	add_alternative(self, *args, **kw)	modelled	bytecode-wp-w19b-Lib-email-message-py-MIMEPart-add-alternative	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/message.py	1199	1200	MIMEPart.add_attachment	add_attachment(self, *args, **kw)	modelled	bytecode-wp-w19b-Lib-email-message-py-MIMEPart-add-attachment	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	1202	1204	MIMEPart.clear	clear(self)	todo		
 Lib/email/message.py	1206	1209	MIMEPart.clear_content	clear_content(self)	todo		
-Lib/email/message.py	1214	1217	EmailMessage.set_content	set_content(self, *args, **kw)	todo		
+Lib/email/message.py	1214	1217	EmailMessage.set_content	set_content(self, *args, **kw)	modelled	bytecode-wp-w19b-Lib-email-message-py-EmailMessage-set-content	bytecode-wp (CPython 3.15.2, E37 external spec)

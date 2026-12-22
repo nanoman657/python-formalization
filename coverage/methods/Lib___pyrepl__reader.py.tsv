@@ -65,7 +65,7 @@ Lib/_pyrepl/reader.py	875	877	Reader.finish	finish(self)	excluded		no-behaviour:
 Lib/_pyrepl/reader.py	879	882	Reader.error	error(self, msg: str='none')	modelled	bytecode-wp-w15c-Lib--pyrepl-reader-py-Reader-error	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/reader.py	884	889	Reader.update_screen	update_screen(self)	modelled	bytecode-wp-w15c-Lib--pyrepl-reader-py-Reader-update-screen	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/reader.py	891	908	Reader.refresh	refresh(self)	todo		changed-in-3.15:
-Lib/_pyrepl/reader.py	910	940	Reader.do_cmd	do_cmd(self, cmd: CommandInput)	todo		changed-in-3.15:
+Lib/_pyrepl/reader.py	910	940	Reader.do_cmd	do_cmd(self, cmd: CommandInput)	modelled	bytecode-wp-w19o-Lib--pyrepl-reader-py-Reader-do-cmd	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/reader.py	942	958	Reader.run_hooks	run_hooks(self)	modelled	bytecode-wp-w17bd-Lib--pyrepl-reader-py-Reader-run-hooks	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/reader.py	960	1005	Reader.handle1	handle1(self, block: bool=True)	modelled	bytecode-wp-w17bd-Lib--pyrepl-reader-py-Reader-handle1	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/reader.py	1007	1009	Reader.push_char	push_char(self, char: int | bytes)	modelled	bytecode-wp-w15c-Lib--pyrepl-reader-py-Reader-push-char	bytecode-wp (CPython 3.15.2, E37 external spec)

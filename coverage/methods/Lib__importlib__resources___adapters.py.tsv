@@ -5,22 +5,22 @@ Lib/importlib/resources/_adapters.py	25	26	TraversableResourcesLoader.__init__	_
 Lib/importlib/resources/_adapters.py	28	29	TraversableResourcesLoader.get_resource_reader	get_resource_reader(self, name)	todo		
 Lib/importlib/resources/_adapters.py	32	37	_io_wrapper	_io_wrapper(file, mode='r', *args, **kwargs)	modelled	bytecode-wp-w11k-Lib-importlib-resources--adapters-py--io-wrapper	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/_adapters.py	52	54	CompatibilityFiles.SpecPath.__init__	__init__(self, spec, reader)	excluded		trivial: AST-verified field-only __init__ in Lib/importlib/resources/_adapters.py:52-54.
-Lib/importlib/resources/_adapters.py	56	62	CompatibilityFiles.SpecPath.iterdir	iterdir(self)	todo		
+Lib/importlib/resources/_adapters.py	56	62	CompatibilityFiles.SpecPath.iterdir	iterdir(self)	modelled	bytecode-wp-w19h-Lib-importlib-resources--adapters-py-CompatibilityFiles-SpecPath-iterdir	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/_adapters.py	64	65	CompatibilityFiles.SpecPath.is_file	is_file(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/importlib/resources/_adapters.py:64-65.
 Lib/importlib/resources/_adapters.py	69	72	CompatibilityFiles.SpecPath.joinpath	joinpath(self, other)	modelled	bytecode-wp-w11k-Lib-importlib-resources--adapters-py-CompatibilityFiles-SpecPath-joinpath	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/_adapters.py	75	76	CompatibilityFiles.SpecPath.name	name(self)	todo		
-Lib/importlib/resources/_adapters.py	78	79	CompatibilityFiles.SpecPath.open	open(self, mode='r', *args, **kwargs)	todo		
+Lib/importlib/resources/_adapters.py	78	79	CompatibilityFiles.SpecPath.open	open(self, mode='r', *args, **kwargs)	modelled	bytecode-wp-w19h-Lib-importlib-resources--adapters-py-CompatibilityFiles-SpecPath-open	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/_adapters.py	87	89	CompatibilityFiles.ChildPath.__init__	__init__(self, reader, name)	excluded		trivial: AST-verified field-only __init__ in Lib/importlib/resources/_adapters.py:87-89.
 Lib/importlib/resources/_adapters.py	91	92	CompatibilityFiles.ChildPath.iterdir	iterdir(self)	modelled	bytecode-wp-w18h-Lib-importlib-resources--adapters-py-CompatibilityFiles-ChildPath-iterdir	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/_adapters.py	94	95	CompatibilityFiles.ChildPath.is_file	is_file(self)	todo		
 Lib/importlib/resources/_adapters.py	97	98	CompatibilityFiles.ChildPath.is_dir	is_dir(self)	todo		
 Lib/importlib/resources/_adapters.py	100	101	CompatibilityFiles.ChildPath.joinpath	joinpath(self, other)	todo		
 Lib/importlib/resources/_adapters.py	104	105	CompatibilityFiles.ChildPath.name	name(self)	excluded		trivial: returns self._name (:105), one field with no branch.
-Lib/importlib/resources/_adapters.py	107	110	CompatibilityFiles.ChildPath.open	open(self, mode='r', *args, **kwargs)	todo		
+Lib/importlib/resources/_adapters.py	107	110	CompatibilityFiles.ChildPath.open	open(self, mode='r', *args, **kwargs)	modelled	bytecode-wp-w19h-Lib-importlib-resources--adapters-py-CompatibilityFiles-ChildPath-open	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/_adapters.py	118	121	CompatibilityFiles.OrphanPath.__init__	__init__(self, *path_parts)	modelled	bytecode-wp-w11k-Lib-importlib-resources--adapters-py-CompatibilityFiles-OrphanPath---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/_adapters.py	123	124	CompatibilityFiles.OrphanPath.iterdir	iterdir(self)	modelled	bytecode-wp-w18h-Lib-importlib-resources--adapters-py-CompatibilityFiles-OrphanPath-iterdir	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/_adapters.py	126	127	CompatibilityFiles.OrphanPath.is_file	is_file(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/importlib/resources/_adapters.py:126-127.
-Lib/importlib/resources/_adapters.py	131	132	CompatibilityFiles.OrphanPath.joinpath	joinpath(self, other)	todo		
+Lib/importlib/resources/_adapters.py	131	132	CompatibilityFiles.OrphanPath.joinpath	joinpath(self, other)	modelled	bytecode-wp-w19i-Lib-importlib-resources--adapters-py-CompatibilityFiles-OrphanPath-joinpath	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/_adapters.py	135	136	CompatibilityFiles.OrphanPath.name	name(self)	modelled	bytecode-wp-w11k-Lib-importlib-resources--adapters-py-CompatibilityFiles-OrphanPath-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/_adapters.py	138	139	CompatibilityFiles.OrphanPath.open	open(self, mode='r', *args, **kwargs)	modelled	bytecode-wp-w11k-Lib-importlib-resources--adapters-py-CompatibilityFiles-OrphanPath-open	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/_adapters.py	141	142	CompatibilityFiles.__init__	__init__(self, spec)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/importlib/resources/_adapters.py:141-142.

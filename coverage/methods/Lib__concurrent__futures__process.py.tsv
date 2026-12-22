@@ -3,7 +3,7 @@ Lib/concurrent/futures/process.py	69	72	_ThreadWakeup.__init__	__init__(self)	mo
 Lib/concurrent/futures/process.py	74	84	_ThreadWakeup.close	close(self)	modelled	bytecode-wp-w10h-Lib-concurrent-futures-process-py--ThreadWakeup-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/process.py	86	89	_ThreadWakeup.wakeup	wakeup(self)	modelled	bytecode-wp-w10h-Lib-concurrent-futures-process-py--ThreadWakeup-wakeup	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/process.py	91	95	_ThreadWakeup.clear	clear(self)	modelled	bytecode-wp-w10h-Lib-concurrent-futures-process-py--ThreadWakeup-clear	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/concurrent/futures/process.py	98	106	_python_exit	_python_exit()	todo		
+Lib/concurrent/futures/process.py	98	106	_python_exit	_python_exit()	modelled	bytecode-wp-w19e-Lib-concurrent-futures-process-py--python-exit	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/process.py	131	132	_RemoteTraceback.__init__	__init__(self, tb)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/concurrent/futures/process.py:131-132.
 Lib/concurrent/futures/process.py	133	134	_RemoteTraceback.__str__	__str__(self)	excluded		trivial: returns self.tb (:134), one field with no branch.
 Lib/concurrent/futures/process.py	137	143	_ExceptionWithTraceback.__init__	__init__(self, exc, tb)	modelled	bytecode-wp-w10h-Lib-concurrent-futures-process-py--ExceptionWithTraceback---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -14,7 +14,7 @@ Lib/concurrent/futures/process.py	159	163	_ResultItem.__init__	__init__(self, wo
 Lib/concurrent/futures/process.py	166	170	_CallItem.__init__	__init__(self, work_id, fn, args, kwargs)	excluded		trivial: AST-verified field-only __init__ in Lib/concurrent/futures/process.py:166-170.
 Lib/concurrent/futures/process.py	175	178	_SafeQueue.__init__	__init__(self, max_size=0, *, ctx, pending_work_items, thread_wakeup)	todo		
 Lib/concurrent/futures/process.py	180	192	_SafeQueue._on_queue_feeder_error	_on_queue_feeder_error(self, e, obj)	modelled	bytecode-wp-w17t-Lib-concurrent-futures-process-py--SafeQueue--on-queue-feeder-error	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/concurrent/futures/process.py	195	204	_process_chunk	_process_chunk(fn, chunk)	todo		
+Lib/concurrent/futures/process.py	195	204	_process_chunk	_process_chunk(fn, chunk)	modelled	bytecode-wp-w19f-Lib-concurrent-futures-process-py--process-chunk	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/process.py	207	216	_sendback_result	_sendback_result(result_queue, work_id, result=None, exception=None, exit_pid=None)	todo		
 Lib/concurrent/futures/process.py	219	270	_process_worker	_process_worker(call_queue, result_queue, initializer, initargs, max_tasks=None)	todo		
 Lib/concurrent/futures/process.py	273	284	_spawn_worker	_spawn_worker(mp_context, call_queue, result_queue, initializer, initargs, max_tasks_per_child, processes)	todo		

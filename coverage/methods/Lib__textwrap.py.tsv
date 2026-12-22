@@ -8,8 +8,8 @@ Lib/textwrap.py	238	339	TextWrapper._wrap_chunks	_wrap_chunks(self, chunks)	mode
 Lib/textwrap.py	341	343	TextWrapper._split_chunks	_split_chunks(self, text)	todo		
 Lib/textwrap.py	347	359	TextWrapper.wrap	wrap(self, text)	todo		
 Lib/textwrap.py	361	368	TextWrapper.fill	fill(self, text)	modelled	bytecode-wp-w1a-Lib-textwrap-py-TextWrapper-fill	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/textwrap.py	373	384	wrap	wrap(text, width=70, **kwargs)	todo		
-Lib/textwrap.py	386	396	fill	fill(text, width=70, **kwargs)	todo		
-Lib/textwrap.py	398	411	shorten	shorten(text, width, **kwargs)	todo		
+Lib/textwrap.py	373	384	wrap	wrap(text, width=70, **kwargs)	modelled	bytecode-wp-w19a-Lib-textwrap-py-wrap	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/textwrap.py	386	396	fill	fill(text, width=70, **kwargs)	modelled	bytecode-wp-w19a-Lib-textwrap-py-fill	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/textwrap.py	398	411	shorten	shorten(text, width, **kwargs)	modelled	bytecode-wp-w19a-Lib-textwrap-py-shorten	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/textwrap.py	416	444	dedent	dedent(text)	todo		
 Lib/textwrap.py	447	469	indent	indent(text, prefix, predicate=None)	modelled	bytecode-wp-w17a-Lib-textwrap-py-indent	bytecode-wp (CPython 3.15.2, E37 external spec)

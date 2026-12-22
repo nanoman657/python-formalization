@@ -25,7 +25,7 @@ Lib/asyncio/base_events.py	308	313	Server._wakeup	_wakeup(self)	modelled	bytecod
 Lib/asyncio/base_events.py	315	324	Server._start_serving	_start_serving(self)	modelled	bytecode-wp-w17o-Lib-asyncio-base-events-py-Server--start-serving	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	326	327	Server.get_loop	get_loop(self)	excluded		trivial: returns self._loop (:327), one field with no branch.
 Lib/asyncio/base_events.py	329	330	Server.is_serving	is_serving(self)	excluded		trivial: returns self._serving (:330), one field with no branch.
-Lib/asyncio/base_events.py	333	336	Server.sockets	sockets(self)	todo		
+Lib/asyncio/base_events.py	333	336	Server.sockets	sockets(self)	modelled	bytecode-wp-w19e-Lib-asyncio-base-events-py-Server-sockets	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	338	355	Server.close	close(self)	modelled	bytecode-wp-w9i-Lib-asyncio-base-events-py-Server-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	357	359	Server.close_clients	close_clients(self)	todo		
 Lib/asyncio/base_events.py	361	363	Server.abort_clients	abort_clients(self)	todo		
@@ -35,7 +35,7 @@ Lib/asyncio/base_events.py	393	418	Server.wait_closed	wait_closed(self)	todo
 Lib/asyncio/base_events.py	423	453	BaseEventLoop.__init__	__init__(self)	modelled	bytecode-wp-w17o-Lib-asyncio-base-events-py-BaseEventLoop---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	455	459	BaseEventLoop.__repr__	__repr__(self)	modelled	bytecode-wp-w9i-Lib-asyncio-base-events-py-BaseEventLoop---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	461	463	BaseEventLoop.create_future	create_future(self)	todo		
-Lib/asyncio/base_events.py	465	482	BaseEventLoop.create_task	create_task(self, coro, **kwargs)	todo		
+Lib/asyncio/base_events.py	465	482	BaseEventLoop.create_task	create_task(self, coro, **kwargs)	modelled	bytecode-wp-w19e-Lib-asyncio-base-events-py-BaseEventLoop-create-task	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	484	497	BaseEventLoop.set_task_factory	set_task_factory(self, factory)	modelled	bytecode-wp-w17o-Lib-asyncio-base-events-py-BaseEventLoop-set-task-factory	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	499	501	BaseEventLoop.get_task_factory	get_task_factory(self)	excluded		trivial: returns self._task_factory (:501), one field with no branch.
 Lib/asyncio/base_events.py	503	506	BaseEventLoop._make_socket_transport	_make_socket_transport(self, sock, protocol, waiter=None, *, extra=None, server=None)	modelled	bytecode-wp-w9i-Lib-asyncio-base-events-py-BaseEventLoop--make-socket-transport	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -52,7 +52,7 @@ Lib/asyncio/base_events.py	561	564	BaseEventLoop._asyncgen_finalizer_hook	_async
 Lib/asyncio/base_events.py	566	573	BaseEventLoop._asyncgen_firstiter_hook	_asyncgen_firstiter_hook(self, agen)	modelled	bytecode-wp-w17o-Lib-asyncio-base-events-py-BaseEventLoop--asyncgen-firstiter-hook	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	575	598	BaseEventLoop.shutdown_asyncgens	shutdown_asyncgens(self)	todo		
 Lib/asyncio/base_events.py	600	622	BaseEventLoop.shutdown_default_executor	shutdown_default_executor(self, timeout=None)	todo		
-Lib/asyncio/base_events.py	624	632	BaseEventLoop._do_shutdown	_do_shutdown(self, future)	todo		
+Lib/asyncio/base_events.py	624	632	BaseEventLoop._do_shutdown	_do_shutdown(self, future)	modelled	bytecode-wp-w19e-Lib-asyncio-base-events-py-BaseEventLoop--do-shutdown	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	634	639	BaseEventLoop._check_running	_check_running(self)	modelled	bytecode-wp-w9i-Lib-asyncio-base-events-py-BaseEventLoop--check-running	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	641	659	BaseEventLoop._run_forever_setup	_run_forever_setup(self)	todo		
 Lib/asyncio/base_events.py	661	675	BaseEventLoop._run_forever_cleanup	_run_forever_cleanup(self)	modelled	bytecode-wp-w17o-Lib-asyncio-base-events-py-BaseEventLoop--run-forever-cleanup	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -64,14 +64,14 @@ Lib/asyncio/base_events.py	757	759	BaseEventLoop.is_closed	is_closed(self)	exclu
 Lib/asyncio/base_events.py	761	765	BaseEventLoop.__del__	__del__(self, _warn=warnings.warn)	modelled	bytecode-wp-w17o-Lib-asyncio-base-events-py-BaseEventLoop---del--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	767	769	BaseEventLoop.is_running	is_running(self)	modelled	bytecode-wp-w9i-Lib-asyncio-base-events-py-BaseEventLoop-is-running	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	771	778	BaseEventLoop.time	time(self)	todo		
-Lib/asyncio/base_events.py	780	802	BaseEventLoop.call_later	call_later(self, delay, callback, *args, context=None)	todo		
+Lib/asyncio/base_events.py	780	802	BaseEventLoop.call_later	call_later(self, delay, callback, *args, context=None)	modelled	bytecode-wp-w19e-Lib-asyncio-base-events-py-BaseEventLoop-call-later	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	804	820	BaseEventLoop.call_at	call_at(self, when, callback, *args, context=None)	modelled	bytecode-wp-w17o-Lib-asyncio-base-events-py-BaseEventLoop-call-at	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	822	839	BaseEventLoop.call_soon	call_soon(self, callback, *args, context=None)	modelled	bytecode-wp-w17o-Lib-asyncio-base-events-py-BaseEventLoop-call-soon	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	841	849	BaseEventLoop._check_callback	_check_callback(self, callback, method)	modelled	bytecode-wp-w17o-Lib-asyncio-base-events-py-BaseEventLoop--check-callback	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	851	856	BaseEventLoop._call_soon	_call_soon(self, callback, args, context)	modelled	bytecode-wp-w17o-Lib-asyncio-base-events-py-BaseEventLoop--call-soon	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	858	873	BaseEventLoop._check_thread	_check_thread(self)	modelled	bytecode-wp-w9i-Lib-asyncio-base-events-py-BaseEventLoop--check-thread	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	875	887	BaseEventLoop.call_soon_threadsafe	call_soon_threadsafe(self, callback, *args, context=None)	modelled	bytecode-wp-w17o-Lib-asyncio-base-events-py-BaseEventLoop-call-soon-threadsafe	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/base_events.py	889	903	BaseEventLoop.run_in_executor	run_in_executor(self, executor, func, *args)	todo		
+Lib/asyncio/base_events.py	889	903	BaseEventLoop.run_in_executor	run_in_executor(self, executor, func, *args)	modelled	bytecode-wp-w19e-Lib-asyncio-base-events-py-BaseEventLoop-run-in-executor	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	905	908	BaseEventLoop.set_default_executor	set_default_executor(self, executor)	modelled	bytecode-wp-w9i-Lib-asyncio-base-events-py-BaseEventLoop-set-default-executor	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_events.py	910	932	BaseEventLoop._getaddrinfo_debug	_getaddrinfo_debug(self, host, port, family, type, proto, flags)	todo		
 Lib/asyncio/base_events.py	934	942	BaseEventLoop.getaddrinfo	getaddrinfo(self, host, port, *, family=0, type=0, proto=0, flags=0)	todo		

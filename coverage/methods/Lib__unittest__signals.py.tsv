@@ -4,4 +4,4 @@ Lib/unittest/signals.py	28	39	_InterruptHandler.__call__	__call__(self, signum, 
 Lib/unittest/signals.py	42	43	registerResult	registerResult(result)	modelled	bytecode-wp-w14c-Lib-unittest-signals-py-registerResult	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/signals.py	45	46	removeResult	removeResult(result)	modelled	bytecode-wp-w18v-Lib-unittest-signals-py-removeResult	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/signals.py	49	54	installHandler	installHandler()	modelled	bytecode-wp-w14c-Lib-unittest-signals-py-installHandler	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/signals.py	57	71	removeHandler	removeHandler(method=None)	todo		
+Lib/unittest/signals.py	57	71	removeHandler	removeHandler(method=None)	modelled	bytecode-wp-w19n-Lib-unittest-signals-py-removeHandler	bytecode-wp (CPython 3.15.2, E37 external spec)

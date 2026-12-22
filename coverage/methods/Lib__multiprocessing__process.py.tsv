@@ -6,14 +6,14 @@ Lib/multiprocessing/process.py	61	65	_cleanup	_cleanup()	modelled	bytecode-wp-w1
 Lib/multiprocessing/process.py	77	78	BaseProcess._Popen	_Popen(self)	modelled	bytecode-wp-w12a-Lib-multiprocessing-process-py-BaseProcess--Popen	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	80	97	BaseProcess.__init__	__init__(self, group=None, target=None, name=None, args=(), kwargs=None, *, daemon=None)	todo		
 Lib/multiprocessing/process.py	99	101	BaseProcess._check_closed	_check_closed(self)	modelled	bytecode-wp-w12a-Lib-multiprocessing-process-py-BaseProcess--check-closed	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/process.py	103	108	BaseProcess.run	run(self)	todo		
+Lib/multiprocessing/process.py	103	108	BaseProcess.run	run(self)	modelled	bytecode-wp-w19i-Lib-multiprocessing-process-py-BaseProcess-run	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	110	126	BaseProcess.start	start(self)	modelled	bytecode-wp-w12a-Lib-multiprocessing-process-py-BaseProcess-start	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	128	133	BaseProcess.interrupt	interrupt(self)	modelled	bytecode-wp-w18k-Lib-multiprocessing-process-py-BaseProcess-interrupt	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	135	140	BaseProcess.terminate	terminate(self)	modelled	bytecode-wp-w18k-Lib-multiprocessing-process-py-BaseProcess-terminate	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	142	147	BaseProcess.kill	kill(self)	modelled	bytecode-wp-w18k-Lib-multiprocessing-process-py-BaseProcess-kill	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	149	158	BaseProcess.join	join(self, timeout=None)	modelled	bytecode-wp-w12a-Lib-multiprocessing-process-py-BaseProcess-join	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	160	177	BaseProcess.is_alive	is_alive(self)	modelled	bytecode-wp-w12a-Lib-multiprocessing-process-py-BaseProcess-is-alive	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/process.py	179	194	BaseProcess.close	close(self)	todo		
+Lib/multiprocessing/process.py	179	194	BaseProcess.close	close(self)	modelled	bytecode-wp-w19i-Lib-multiprocessing-process-py-BaseProcess-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	197	198	BaseProcess.name	name(self)	excluded		trivial: returns self._name (:198), one field with no branch.
 Lib/multiprocessing/process.py	201	203	BaseProcess.name	name(self, name)	todo		
 Lib/multiprocessing/process.py	206	210	BaseProcess.daemon	daemon(self)	modelled	bytecode-wp-w12a-Lib-multiprocessing-process-py-BaseProcess-daemon	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -72,3 +72,5 @@ Lib/enum.py	1699	global_enum_repr	FAITHFUL	yes	yes	yes	Verified bytecode-wp proo
 Lib/enum.py	1731	global_str	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w7b-Lib-enum-py-global-str in Wave7b) for Lib/enum.py:global_str with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/enum.py	1741	global_enum	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17e-Lib-enum-py-global-enum in Wave17e) for Lib/enum.py:global_enum with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/enum.py	1966	verify.__init__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/enum.py:1966-1967.
+Lib/enum.py	100	_make_class_unpicklable	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19b-Lib-enum-py--make-class-unpicklable in Wave19b) for Lib/enum.py:_make_class_unpicklable with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/enum.py	1691	_dataclass_repr	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19b-Lib-enum-py--dataclass-repr in Wave19b) for Lib/enum.py:_dataclass_repr with E37-filtered non-hollow spec and 0-axiom Lean proof.

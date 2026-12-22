@@ -35,18 +35,18 @@ Lib/calendar.py	329	337	Calendar.yeardays2calendar	yeardays2calendar(self, year,
 Lib/calendar.py	339	346	Calendar.yeardayscalendar	yeardayscalendar(self, year, width=3)	modelled	calstat-calendar-year-matrices	
 Lib/calendar.py	355	359	TextCalendar.prweek	prweek(self, theweek, width)	modelled	bytecode-wp-w4a-Lib-calendar-py-TextCalendar-prweek	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/calendar.py	361	369	TextCalendar.formatday	formatday(self, day, weekday, width)	modelled	bytecode-wp-w1b-Lib-calendar-py-TextCalendar-formatday	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/calendar.py	371	375	TextCalendar.formatweek	formatweek(self, theweek, width)	todo		withdrawn: length or line count only: any text of that shape passes
+Lib/calendar.py	371	375	TextCalendar.formatweek	formatweek(self, theweek, width)	modelled	bytecode-wp-w19a-Lib-calendar-py-TextCalendar-formatweek	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/calendar.py	377	385	TextCalendar.formatweekday	formatweekday(self, day, width)	modelled	bytecode-wp-w1b-Lib-calendar-py-TextCalendar-formatweekday	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/calendar.py	387	391	TextCalendar.formatweekheader	formatweekheader(self, width)	todo		withdrawn: length or line count only: any text of that shape passes
+Lib/calendar.py	387	391	TextCalendar.formatweekheader	formatweekheader(self, width)	modelled	bytecode-wp-w19a-Lib-calendar-py-TextCalendar-formatweekheader	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/calendar.py	393	402	TextCalendar.formatmonthname	formatmonthname(self, theyear, themonth, width, withyear=True)	modelled	bytecode-wp-w1b-Lib-calendar-py-TextCalendar-formatmonthname	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/calendar.py	404	408	TextCalendar.prmonth	prmonth(self, theyear, themonth, w=0, l=0)	todo		withdrawn: length or line count only: any text of that shape passes
 Lib/calendar.py	410	424	TextCalendar.formatmonth	formatmonth(self, theyear, themonth, w=0, l=0)	todo		withdrawn: length or line count only: any text of that shape passes
 Lib/calendar.py	426	462	TextCalendar.formatyear	formatyear(self, theyear, w=2, l=1, c=6, m=3)	todo		withdrawn: length or line count only: any text of that shape passes
 Lib/calendar.py	464	466	TextCalendar.pryear	pryear(self, theyear, w=0, l=0, c=6, m=3)	modelled	bytecode-wp-w4a-Lib-calendar-py-TextCalendar-pryear	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/calendar.py	495	503	HTMLCalendar.formatday	formatday(self, day, weekday)	modelled	bytecode-wp-w1b-Lib-calendar-py-HTMLCalendar-formatday	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/calendar.py	505	510	HTMLCalendar.formatweek	formatweek(self, theweek)	todo		
+Lib/calendar.py	505	510	HTMLCalendar.formatweek	formatweek(self, theweek)	modelled	bytecode-wp-w19a-Lib-calendar-py-HTMLCalendar-formatweek	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/calendar.py	512	516	HTMLCalendar.formatweekday	formatweekday(self, day)	modelled	bytecode-wp-w1b-Lib-calendar-py-HTMLCalendar-formatweekday	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/calendar.py	518	523	HTMLCalendar.formatweekheader	formatweekheader(self)	todo		
+Lib/calendar.py	518	523	HTMLCalendar.formatweekheader	formatweekheader(self)	modelled	bytecode-wp-w19a-Lib-calendar-py-HTMLCalendar-formatweekheader	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/calendar.py	525	534	HTMLCalendar.formatmonthname	formatmonthname(self, theyear, themonth, withyear=True)	modelled	bytecode-wp-w1b-Lib-calendar-py-HTMLCalendar-formatmonthname	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/calendar.py	536	553	HTMLCalendar.formatmonth	formatmonth(self, theyear, themonth, withyear=True)	todo		
 Lib/calendar.py	555	575	HTMLCalendar.formatyear	formatyear(self, theyear, width=3)	todo		
@@ -74,6 +74,6 @@ Lib/calendar.py	768	820	_CLIDemoCalendar.formatyear	formatyear(self, theyear, w=
 Lib/calendar.py	824	826	_CLIDemoLocaleCalendar.__init__	__init__(self, highlight_day=None, *args, **kwargs)	modelled	calstat-calendar-demo-is-text	
 Lib/calendar.py	834	837	setfirstweekday	setfirstweekday(firstweekday)	modelled	calstat-calendar-setfirstweekday	
 Lib/calendar.py	854	856	format	format(cols, colwidth=_colwidth, spacing=_spacing)	todo		withdrawn: length or line count only: any text of that shape passes
-Lib/calendar.py	859	862	formatstring	formatstring(cols, colwidth=_colwidth, spacing=_spacing)	todo		withdrawn: length or line count only: any text of that shape passes
+Lib/calendar.py	859	862	formatstring	formatstring(cols, colwidth=_colwidth, spacing=_spacing)	modelled	bytecode-wp-w19a-Lib-calendar-py-formatstring	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/calendar.py	869	876	timegm	timegm(tuple)	modelled	calstat-calendar-timegm-ordinal,calstat-calendar-timegm-roundtrip	
 Lib/calendar.py	879	993	main	main(args=None)	todo		

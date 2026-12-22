@@ -34,3 +34,4 @@ Lib/socket.py	791	SocketIO.name	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof 
 Lib/socket.py	798	SocketIO.mode	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/socket.py:798-799.
 Lib/socket.py	801	SocketIO.close	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w13e-Lib-socket-py-SocketIO-close in Wave13e) for Lib/socket.py:SocketIO.close with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/socket.py	892	has_dualstack_ipv6	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17ao-Lib-socket-py-has-dualstack-ipv6 in Wave17ao) for Lib/socket.py:has_dualstack_ipv6 with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/socket.py	981	getaddrinfo	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19k-Lib-socket-py-getaddrinfo in Wave19k) for Lib/socket.py:getaddrinfo with E37-filtered non-hollow spec and 0-axiom Lean proof.

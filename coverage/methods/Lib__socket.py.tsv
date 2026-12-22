@@ -44,4 +44,4 @@ Lib/socket.py	812	836	getfqdn	getfqdn(name='')	todo
 Lib/socket.py	841	889	create_connection	create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT, source_address=None, *, all_errors=False)	todo		
 Lib/socket.py	892	907	has_dualstack_ipv6	has_dualstack_ipv6()	modelled	bytecode-wp-w17ao-Lib-socket-py-has-dualstack-ipv6	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socket.py	910	978	create_server	create_server(address, *, family=AF_INET, backlog=None, reuse_port=False, dualstack_ipv6=False)	todo		
-Lib/socket.py	981	1003	getaddrinfo	getaddrinfo(host, port, family=0, type=0, proto=0, flags=0)	todo		
+Lib/socket.py	981	1003	getaddrinfo	getaddrinfo(host, port, family=0, type=0, proto=0, flags=0)	modelled	bytecode-wp-w19k-Lib-socket-py-getaddrinfo	bytecode-wp (CPython 3.15.2, E37 external spec)

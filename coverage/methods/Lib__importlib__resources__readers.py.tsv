@@ -7,7 +7,7 @@ Lib/importlib/resources/readers.py	38	43	ZipReader.__init__	__init__(self, loade
 Lib/importlib/resources/readers.py	45	49	ZipReader.open_resource	open_resource(self, resource)	todo		
 Lib/importlib/resources/readers.py	51	57	ZipReader.is_resource	is_resource(self, path)	modelled	bytecode-wp-w18h-Lib-importlib-resources-readers-py-ZipReader-is-resource	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/readers.py	59	60	ZipReader.files	files(self)	modelled	bytecode-wp-w18h-Lib-importlib-resources-readers-py-ZipReader-files	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/resources/readers.py	71	77	MultiplexedPath.__init__	__init__(self, *paths)	todo		
+Lib/importlib/resources/readers.py	71	77	MultiplexedPath.__init__	__init__(self, *paths)	modelled	bytecode-wp-w19h-Lib-importlib-resources-readers-py-MultiplexedPath---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/readers.py	79	83	MultiplexedPath.iterdir	iterdir(self)	todo		
 Lib/importlib/resources/readers.py	85	86	MultiplexedPath.read_bytes	read_bytes(self)	modelled	bytecode-wp-w11l-Lib-importlib-resources-readers-py-MultiplexedPath-read-bytes	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/readers.py	88	89	MultiplexedPath.read_text	read_text(self, *args, **kwargs)	modelled	bytecode-wp-w11l-Lib-importlib-resources-readers-py-MultiplexedPath-read-text	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -17,7 +17,7 @@ Lib/importlib/resources/readers.py	97	103	MultiplexedPath.joinpath	joinpath(self
 Lib/importlib/resources/readers.py	106	122	MultiplexedPath._follow	_follow(cls, children)	modelled	bytecode-wp-w11l-Lib-importlib-resources-readers-py-MultiplexedPath--follow	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/readers.py	124	125	MultiplexedPath.open	open(self, *args, **kwargs)	modelled	bytecode-wp-w11l-Lib-importlib-resources-readers-py-MultiplexedPath-open	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/readers.py	128	129	MultiplexedPath.name	name(self)	modelled	bytecode-wp-w11l-Lib-importlib-resources-readers-py-MultiplexedPath-name	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/resources/readers.py	131	133	MultiplexedPath.__repr__	__repr__(self)	todo		
+Lib/importlib/resources/readers.py	131	133	MultiplexedPath.__repr__	__repr__(self)	modelled	bytecode-wp-w19h-Lib-importlib-resources-readers-py-MultiplexedPath---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/readers.py	137	140	NamespaceReader.__init__	__init__(self, namespace_path)	modelled	bytecode-wp-w11l-Lib-importlib-resources-readers-py-NamespaceReader---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/readers.py	143	156	NamespaceReader._resolve	_resolve(cls, path_str)	todo		
 Lib/importlib/resources/readers.py	159	161	NamespaceReader._candidate_paths	_candidate_paths(cls, path_str: str)	todo		

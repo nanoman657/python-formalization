@@ -1,8 +1,8 @@
 file	line	endline	name	signature	status	entry	note
-Lib/shutil.py	98	116	_fastcopy_fcopyfile	_fastcopy_fcopyfile(fsrc, fdst, flags)	todo		
+Lib/shutil.py	98	116	_fastcopy_fcopyfile	_fastcopy_fcopyfile(fsrc, fdst, flags)	modelled	bytecode-wp-w19k-Lib-shutil-py--fastcopy-fcopyfile	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	118	135	_determine_linux_fastcopy_blocksize	_determine_linux_fastcopy_blocksize(infd)	modelled	bytecode-wp-w17an-Lib-shutil-py--determine-linux-fastcopy-blocksize	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/shutil.py	137	176	_fastcopy_copy_file_range	_fastcopy_copy_file_range(fsrc, fdst)	todo		
-Lib/shutil.py	178	227	_fastcopy_sendfile	_fastcopy_sendfile(fsrc, fdst)	todo		
+Lib/shutil.py	137	176	_fastcopy_copy_file_range	_fastcopy_copy_file_range(fsrc, fdst)	modelled	bytecode-wp-w19k-Lib-shutil-py--fastcopy-copy-file-range	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/shutil.py	178	227	_fastcopy_sendfile	_fastcopy_sendfile(fsrc, fdst)	modelled	bytecode-wp-w19k-Lib-shutil-py--fastcopy-sendfile	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	229	247	_copyfileobj_readinto	_copyfileobj_readinto(fsrc, fdst, length=COPY_BUFSIZE)	modelled	bytecode-wp-w17an-Lib-shutil-py--copyfileobj-readinto	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	249	257	copyfileobj	copyfileobj(fsrc, fdst, length=0)	todo		
 Lib/shutil.py	259	275	_samefile	_samefile(src, dst)	modelled	bytecode-wp-w17an-Lib-shutil-py--samefile	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -15,7 +15,7 @@ Lib/shutil.py	406	407	_copyxattr	_copyxattr(*args, **kwargs)	excluded		no-behavi
 Lib/shutil.py	409	473	copystat	copystat(src, dst, *, follow_symlinks=True)	todo		
 Lib/shutil.py	475	491	copy	copy(src, dst, *, follow_symlinks=True)	modelled	bytecode-wp-w17an-Lib-shutil-py-copy	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	493	531	copy2	copy2(src, dst, *, follow_symlinks=True)	todo		
-Lib/shutil.py	533	543	ignore_patterns	ignore_patterns(*patterns)	todo		
+Lib/shutil.py	533	543	ignore_patterns	ignore_patterns(*patterns)	modelled	bytecode-wp-w19m-Lib-shutil-py-ignore-patterns	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	545	609	_copytree	_copytree(entries, src, dst, symlinks, ignore, copy_function, ignore_dangling_symlinks, dirs_exist_ok=False)	todo		
 Lib/shutil.py	611	657	copytree	copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2, ignore_dangling_symlinks=False, dirs_exist_ok=False)	modelled	bytecode-wp-w17an-Lib-shutil-py-copytree	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	660	663	_rmtree_islink	_rmtree_islink(st)	todo		
@@ -37,7 +37,7 @@ Lib/shutil.py	1171	1190	register_archive_format	register_archive_format(name, fu
 Lib/shutil.py	1192	1193	unregister_archive_format	unregister_archive_format(name)	modelled	bytecode-wp-w18o-Lib-shutil-py-unregister-archive-format	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	1195	1259	make_archive	make_archive(base_name, format, root_dir=None, base_dir=None, verbose=0, dry_run=0, owner=None, group=None, logger=None)	todo		changed-in-3.15:
 Lib/shutil.py	1262	1271	get_unpack_formats	get_unpack_formats()	todo		
-Lib/shutil.py	1273	1288	_check_unpack_options	_check_unpack_options(extensions, function, extra_args)	todo		
+Lib/shutil.py	1273	1288	_check_unpack_options	_check_unpack_options(extensions, function, extra_args)	modelled	bytecode-wp-w19k-Lib-shutil-py--check-unpack-options	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	1291	1311	register_unpack_format	register_unpack_format(name, extensions, function, extra_args=None, description='')	modelled	bytecode-wp-w13c-Lib-shutil-py-register-unpack-format	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	1313	1315	unregister_unpack_format	unregister_unpack_format(name)	modelled	bytecode-wp-w18o-Lib-shutil-py-unregister-unpack-format	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	1317	1321	_ensure_directory	_ensure_directory(path)	modelled	bytecode-wp-w13c-Lib-shutil-py--ensure-directory	bytecode-wp (CPython 3.15.2, E37 external spec)

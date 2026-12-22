@@ -51,7 +51,7 @@ Lib/threading.py	707	712	Barrier.__repr__	__repr__(self)	modelled	bytecode-wp-w1
 Lib/threading.py	714	740	Barrier.wait	wait(self, timeout=None)	modelled	bytecode-wp-w13j-Lib-threading-py-Barrier-wait	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	744	751	Barrier._enter	_enter(self)	modelled	bytecode-wp-w13j-Lib-threading-py-Barrier--enter	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	755	765	Barrier._release	_release(self)	todo		
-Lib/threading.py	769	776	Barrier._wait	_wait(self, timeout)	todo		
+Lib/threading.py	769	776	Barrier._wait	_wait(self, timeout)	modelled	bytecode-wp-w19l-Lib-threading-py-Barrier--wait	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	780	785	Barrier._exit	_exit(self)	modelled	bytecode-wp-w13j-Lib-threading-py-Barrier--exit	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	787	805	Barrier.reset	reset(self)	modelled	bytecode-wp-w13j-Lib-threading-py-Barrier-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	807	815	Barrier.abort	abort(self)	modelled	bytecode-wp-w18s-Lib-threading-py-Barrier-abort	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -75,7 +75,7 @@ Lib/threading.py	1017	1083	Thread.__init__	__init__(self, group=None, target=Non
 Lib/threading.py	1085	1097	Thread._after_fork	_after_fork(self, new_ident=None)	modelled	bytecode-wp-w13j-Lib-threading-py-Thread--after-fork	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	1099	1110	Thread.__repr__	__repr__(self)	todo		
 Lib/threading.py	1112	1148	Thread.start	start(self)	modelled	bytecode-wp-w17aq-Lib-threading-py-Thread-start	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/threading.py	1150	1165	Thread.run	run(self)	todo		
+Lib/threading.py	1150	1165	Thread.run	run(self)	modelled	bytecode-wp-w19l-Lib-threading-py-Thread-run	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	1167	1185	Thread._bootstrap	_bootstrap(self)	todo		
 Lib/threading.py	1187	1188	Thread._set_ident	_set_ident(self)	todo		
 Lib/threading.py	1191	1192	Thread._set_native_id	_set_native_id(self)	todo		
@@ -97,7 +97,7 @@ Lib/threading.py	1383	1392	Thread.setName	setName(self, name)	modelled	bytecode-
 Lib/threading.py	1445	1493	_make_invoke_excepthook	_make_invoke_excepthook()	todo		
 Lib/threading.py	1507	1513	Timer.__init__	__init__(self, interval, function, args=None, kwargs=None)	modelled	bytecode-wp-w17aq-Lib-threading-py-Timer---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	1515	1517	Timer.cancel	cancel(self)	modelled	bytecode-wp-w18s-Lib-threading-py-Timer-cancel	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/threading.py	1519	1523	Timer.run	run(self)	todo		
+Lib/threading.py	1519	1523	Timer.run	run(self)	modelled	bytecode-wp-w19l-Lib-threading-py-Timer-run	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	1530	1538	_MainThread.__init__	__init__(self)	modelled	bytecode-wp-w17ar-Lib-threading-py--MainThread---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/threading.py	1551	1560	_DeleteDummyThreadOnDel.__init__	__init__(self, dummy_thread)	todo		
 Lib/threading.py	1562	1565	_DeleteDummyThreadOnDel.__del__	__del__(self, _active_limbo_lock=_active_limbo_lock, _active=_active)	todo		

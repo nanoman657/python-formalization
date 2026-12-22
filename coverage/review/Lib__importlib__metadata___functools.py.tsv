@@ -1,2 +1,4 @@
 file	line	name	verdict	mirror	property	settled	reason
 Lib/importlib/metadata/_functools.py	110	noop	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/importlib/metadata/_functools.py:110-115 (docstring/pass/.../raise NotImplementedError only).
+Lib/importlib/metadata/_functools.py	91	pass_none	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19h-Lib-importlib-metadata--functools-py-pass-none in Wave19h) for Lib/importlib/metadata/_functools.py:pass_none with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/importlib/metadata/_functools.py	122	passthrough	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19i-Lib-importlib-metadata--functools-py-passthrough in Wave19i) for Lib/importlib/metadata/_functools.py:passthrough with E37-filtered non-hollow spec and 0-axiom Lean proof.

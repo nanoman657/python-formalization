@@ -11,7 +11,7 @@ Lib/http/cookiejar.py	307	334	iso2time	iso2time(text)	todo
 Lib/http/cookiejar.py	340	343	unmatched	unmatched(match)	todo		
 Lib/http/cookiejar.py	349	432	split_header_words	split_header_words(header_values)	todo		
 Lib/http/cookiejar.py	436	459	join_header_words	join_header_words(lists)	todo		
-Lib/http/cookiejar.py	461	466	strip_quotes	strip_quotes(text)	todo		
+Lib/http/cookiejar.py	461	466	strip_quotes	strip_quotes(text)	modelled	bytecode-wp-w19g-Lib-http-cookiejar-py-strip-quotes	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	468	533	parse_ns_headers	parse_ns_headers(ns_headers)	todo		
 Lib/http/cookiejar.py	537	550	is_HDN	is_HDN(text)	modelled	bytecode-wp-w11d-Lib-http-cookiejar-py-is-HDN	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	552	589	domain_match	domain_match(A, B)	modelled	bytecode-wp-w11d-Lib-http-cookiejar-py-domain-match	bytecode-wp (CPython 3.15.2, E37 external spec)

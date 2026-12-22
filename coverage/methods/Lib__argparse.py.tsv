@@ -19,7 +19,7 @@ Lib/argparse.py	295	299	HelpFormatter.start_section	start_section(self, heading)
 Lib/argparse.py	301	303	HelpFormatter.end_section	end_section(self)	todo		
 Lib/argparse.py	305	307	HelpFormatter.add_text	add_text(self, text)	modelled	bytecode-wp-w6a-Lib-argparse-py-HelpFormatter-add-text	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	309	312	HelpFormatter.add_usage	add_usage(self, usage, actions, groups, prefix=None)	modelled	bytecode-wp-w6a-Lib-argparse-py-HelpFormatter-add-usage	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	314	329	HelpFormatter.add_argument	add_argument(self, action)	todo		
+Lib/argparse.py	314	329	HelpFormatter.add_argument	add_argument(self, action)	modelled	bytecode-wp-w19a-Lib-argparse-py-HelpFormatter-add-argument	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	331	333	HelpFormatter.add_arguments	add_arguments(self, actions)	todo		
 Lib/argparse.py	339	344	HelpFormatter.format_help	format_help(self)	modelled	bytecode-wp-w3a-Lib-argparse-py-HelpFormatter-format-help	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	346	349	HelpFormatter._join_parts	_join_parts(self, part_strings)	todo		
@@ -39,7 +39,7 @@ Lib/argparse.py	809	814	HelpFormatter._fill_text	_fill_text(self, text, width, i
 Lib/argparse.py	816	817	HelpFormatter._get_help_string	_get_help_string(self, action)	todo		
 Lib/argparse.py	819	820	HelpFormatter._get_default_metavar_for_optional	_get_default_metavar_for_optional(self, action)	todo		
 Lib/argparse.py	822	823	HelpFormatter._get_default_metavar_for_positional	_get_default_metavar_for_positional(self, action)	todo		
-Lib/argparse.py	833	834	RawDescriptionHelpFormatter._fill_text	_fill_text(self, text, width, indent)	todo		
+Lib/argparse.py	833	834	RawDescriptionHelpFormatter._fill_text	_fill_text(self, text, width, indent)	modelled	bytecode-wp-w19a-Lib-argparse-py-RawDescriptionHelpFormatter--fill-text	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	844	845	RawTextHelpFormatter._split_lines	_split_lines(self, text, width)	todo		
 Lib/argparse.py	855	875	ArgumentDefaultsHelpFormatter._get_help_string	_get_help_string(self, action)	todo		changed-in-3.15:
 Lib/argparse.py	887	888	MetavarTypeHelpFormatter._get_default_metavar_for_optional	_get_default_metavar_for_optional(self, action)	todo		

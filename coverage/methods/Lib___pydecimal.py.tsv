@@ -9,7 +9,7 @@ Lib/_pydecimal.py	236	237	InvalidContext.handle	handle(self, context, *args)	exc
 Lib/_pydecimal.py	284	297	Overflow.handle	handle(self, context, sign, *args)	modelled	decimal-overflow-handle-table	
 Lib/_pydecimal.py	358	370	getcontext	getcontext()	todo		
 Lib/_pydecimal.py	372	377	setcontext	setcontext(context)	modelled	bytecode-wp-w17m-Lib--pydecimal-py-setcontext	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pydecimal.py	381	424	localcontext	localcontext(ctx=None, **kwargs)	todo		
+Lib/_pydecimal.py	381	424	localcontext	localcontext(ctx=None, **kwargs)	modelled	bytecode-wp-w19d-Lib--pydecimal-py-localcontext	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pydecimal.py	427	445	IEEEContext	IEEEContext(bits, /)	modelled	decimal-ieee-context-exact	
 Lib/_pydecimal.py	465	467	_tento	_tento(n)	modelled	decimal-pow10a-exact	
 Lib/_pydecimal.py	470	501	_is_less_than_pow10a_use_str	_is_less_than_pow10a_use_str(q, a)	modelled	decimal-pow10-correct,decimal-pow10-band-exact	

@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Lib/email/policy.py	99	104	EmailPolicy.__init__	__init__(self, **kw)	todo		
 Lib/email/policy.py	106	112	EmailPolicy.header_max_count	header_max_count(self, name)	todo		
-Lib/email/policy.py	124	135	EmailPolicy.header_source_parse	header_source_parse(self, sourcelines)	todo		
+Lib/email/policy.py	124	135	EmailPolicy.header_source_parse	header_source_parse(self, sourcelines)	modelled	bytecode-wp-w19b-Lib-email-policy-py-EmailPolicy-header-source-parse	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/policy.py	137	155	EmailPolicy.header_store_parse	header_store_parse(self, name, value)	modelled	bytecode-wp-w7a-Lib-email-policy-py-EmailPolicy-header-store-parse	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/policy.py	157	170	EmailPolicy.header_fetch_parse	header_fetch_parse(self, name, value)	modelled	bytecode-wp-w7a-Lib-email-policy-py-EmailPolicy-header-fetch-parse	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/policy.py	172	191	EmailPolicy.fold	fold(self, name, value)	modelled	bytecode-wp-w7a-Lib-email-policy-py-EmailPolicy-fold	bytecode-wp (CPython 3.15.2, E37 external spec)

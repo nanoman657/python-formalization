@@ -3,7 +3,7 @@ Lib/zipfile/__init__.py	202	203	_Extra.__new__	__new__(cls, val, id=None)	todo
 Lib/zipfile/__init__.py	205	206	_Extra.__init__	__init__(self, val, id=None)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/zipfile/__init__.py:205-206.
 Lib/zipfile/__init__.py	209	215	_Extra.read_one	read_one(cls, raw)	todo		
 Lib/zipfile/__init__.py	218	223	_Extra.split	split(cls, data)	todo		candidates:strsearch-split-char-fast-path,strsearch-split-rsplit-agree
-Lib/zipfile/__init__.py	226	232	_Extra.strip	strip(cls, data, xids)	todo		candidates:strsearch-strip-paths
+Lib/zipfile/__init__.py	226	232	_Extra.strip	strip(cls, data, xids)	modelled	bytecode-wp-w19c-Lib-zipfile---init---py--Extra-strip	candidates:strsearch-strip-paths; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	235	252	_check_zipfile	_check_zipfile(fp)	modelled	bytecode-wp-w17g-Lib-zipfile---init---py--check-zipfile	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	254	270	is_zipfile	is_zipfile(filename)	modelled	bytecode-wp-w17g-Lib-zipfile---init---py-is-zipfile	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	272	283	_handle_prepended_data	_handle_prepended_data(endrec, debug=0)	modelled	bytecode-wp-w7f-Lib-zipfile---init---py--handle-prepended-data	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -34,8 +34,8 @@ Lib/zipfile/__init__.py	863	878	_get_compressor	_get_compressor(compress_type, c
 Lib/zipfile/__init__.py	881	898	_get_decompressor	_get_decompressor(compress_type)	modelled	bytecode-wp-w7f-Lib-zipfile---init---py--get-decompressor	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	902	908	_SharedFile.__init__	__init__(self, file, pos, close, lock, writing)	todo		
 Lib/zipfile/__init__.py	910	911	_SharedFile.tell	tell(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/zipfile/__init__.py:910-911.
-Lib/zipfile/__init__.py	913	924	_SharedFile.seek	seek(self, offset, whence=0)	todo		candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class
-Lib/zipfile/__init__.py	926	935	_SharedFile.read	read(self, n=-1)	todo		candidates:pyio-bytesio-read-after-seek
+Lib/zipfile/__init__.py	913	924	_SharedFile.seek	seek(self, offset, whence=0)	modelled	bytecode-wp-w19c-Lib-zipfile---init---py--SharedFile-seek	candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/__init__.py	926	935	_SharedFile.read	read(self, n=-1)	modelled	bytecode-wp-w19c-Lib-zipfile---init---py--SharedFile-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	937	941	_SharedFile.close	close(self)	modelled	bytecode-wp-w7f-Lib-zipfile---init---py--SharedFile-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	945	947	_Tellable.__init__	__init__(self, fp)	modelled	bytecode-wp-w17g-Lib-zipfile---init---py--Tellable---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	949	952	_Tellable.write	write(self, data)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none

@@ -41,7 +41,7 @@ Lib/pathlib/__init__.py	420	429	PurePath.with_stem	with_stem(self, stem)	modelle
 Lib/pathlib/__init__.py	431	443	PurePath.with_suffix	with_suffix(self, suffix)	modelled	bytecode-wp-w3a-Lib-pathlib---init---py-PurePath-with-suffix	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	446	455	PurePath.stem	stem(self)	modelled	bytecode-wp-w3a-Lib-pathlib---init---py-PurePath-stem	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	458	468	PurePath.suffix	suffix(self)	modelled	bytecode-wp-w3a-Lib-pathlib---init---py-PurePath-suffix	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pathlib/__init__.py	471	477	PurePath.suffixes	suffixes(self)	todo		
+Lib/pathlib/__init__.py	471	477	PurePath.suffixes	suffixes(self)	modelled	bytecode-wp-w19a-Lib-pathlib---init---py-PurePath-suffixes	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	479	502	PurePath.relative_to	relative_to(self, other, *, walk_up=False)	modelled	bytecode-wp-w17c-Lib-pathlib---init---py-PurePath-relative-to	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	504	509	PurePath.is_relative_to	is_relative_to(self, other)	modelled	bytecode-wp-w3a-Lib-pathlib---init---py-PurePath-is-relative-to	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	511	520	PurePath.is_absolute	is_absolute(self)	modelled	bytecode-wp-w17c-Lib-pathlib---init---py-PurePath-is-absolute	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -106,8 +106,8 @@ Lib/pathlib/__init__.py	1250	1254	Path.rmdir	rmdir(self)	todo
 Lib/pathlib/__init__.py	1256	1265	Path._delete	_delete(self)	todo		changed-in-3.15:
 Lib/pathlib/__init__.py	1267	1280	Path.rename	rename(self, target)	modelled	bytecode-wp-w3a-Lib-pathlib---init---py-Path-rename	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	1282	1295	Path.replace	replace(self, target)	modelled	bytecode-wp-w3b-Lib-pathlib---init---py-Path-replace	candidates:strsearch-replace-str-bytes; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pathlib/__init__.py	1297	1305	Path.copy	copy(self, target, **kwargs)	todo		
-Lib/pathlib/__init__.py	1307	1318	Path.copy_into	copy_into(self, target_dir, **kwargs)	todo		
+Lib/pathlib/__init__.py	1297	1305	Path.copy	copy(self, target, **kwargs)	modelled	bytecode-wp-w19a-Lib-pathlib---init---py-Path-copy	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pathlib/__init__.py	1307	1318	Path.copy_into	copy_into(self, target_dir, **kwargs)	modelled	bytecode-wp-w19a-Lib-pathlib---init---py-Path-copy-into	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	1320	1335	Path._copy_from	_copy_from(self, source, follow_symlinks=True, preserve_metadata=False)	todo		changed-in-3.15:
 Lib/pathlib/__init__.py	1337	1343	Path._copy_from_file	_copy_from_file(self, source, preserve_metadata=False)	todo		changed-in-3.15:
 Lib/pathlib/__init__.py	1348	1356	Path._copy_from_file	_copy_from_file(self, source, preserve_metadata=False)	todo		

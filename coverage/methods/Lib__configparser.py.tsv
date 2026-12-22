@@ -46,9 +46,9 @@ Lib/configparser.py	791	821	RawConfigParser.read_dict	read_dict(self, dictionary
 Lib/configparser.py	823	858	RawConfigParser.get	get(self, section, option, *, raw=False, vars=None, fallback=_UNSET)	todo		
 Lib/configparser.py	860	861	RawConfigParser._get	_get(self, section, conv, option, **kwargs)	todo		
 Lib/configparser.py	863	871	RawConfigParser._get_conv	_get_conv(self, section, option, conv, *, raw=False, vars=None, fallback=_UNSET, **kwargs)	todo		
-Lib/configparser.py	874	877	RawConfigParser.getint	getint(self, section, option, *, raw=False, vars=None, fallback=_UNSET, **kwargs)	todo		
-Lib/configparser.py	879	882	RawConfigParser.getfloat	getfloat(self, section, option, *, raw=False, vars=None, fallback=_UNSET, **kwargs)	todo		
-Lib/configparser.py	884	887	RawConfigParser.getboolean	getboolean(self, section, option, *, raw=False, vars=None, fallback=_UNSET, **kwargs)	todo		
+Lib/configparser.py	874	877	RawConfigParser.getint	getint(self, section, option, *, raw=False, vars=None, fallback=_UNSET, **kwargs)	modelled	bytecode-wp-w19a-Lib-configparser-py-RawConfigParser-getint	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/configparser.py	879	882	RawConfigParser.getfloat	getfloat(self, section, option, *, raw=False, vars=None, fallback=_UNSET, **kwargs)	modelled	bytecode-wp-w19a-Lib-configparser-py-RawConfigParser-getfloat	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/configparser.py	884	887	RawConfigParser.getboolean	getboolean(self, section, option, *, raw=False, vars=None, fallback=_UNSET, **kwargs)	modelled	bytecode-wp-w19a-Lib-configparser-py-RawConfigParser-getboolean	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/configparser.py	889	917	RawConfigParser.items	items(self, section=_UNSET, raw=False, vars=None)	todo		
 Lib/configparser.py	919	930	RawConfigParser.popitem	popitem(self)	modelled	bytecode-wp-w17b-Lib-configparser-py-RawConfigParser-popitem	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/configparser.py	932	933	RawConfigParser.optionxform	optionxform(self, optionstr)	todo		
@@ -72,7 +72,7 @@ Lib/configparser.py	1137	1153	RawConfigParser._handle_header	_handle_header(self
 Lib/configparser.py	1155	1184	RawConfigParser._handle_option	_handle_option(self, st, line, fpname)	todo		
 Lib/configparser.py	1186	1196	RawConfigParser._join_multiline_values	_join_multiline_values(self)	todo		
 Lib/configparser.py	1198	1202	RawConfigParser._read_defaults	_read_defaults(self, defaults)	todo		
-Lib/configparser.py	1204	1222	RawConfigParser._unify_values	_unify_values(self, section, vars)	todo		
+Lib/configparser.py	1204	1222	RawConfigParser._unify_values	_unify_values(self, section, vars)	modelled	bytecode-wp-w19a-Lib-configparser-py-RawConfigParser--unify-values	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/configparser.py	1224	1229	RawConfigParser._convert_to_boolean	_convert_to_boolean(self, value)	modelled	bytecode-wp-w2b-Lib-configparser-py-RawConfigParser--convert-to-boolean	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/configparser.py	1231	1240	RawConfigParser._validate_key_contents	_validate_key_contents(self, key)	modelled	bytecode-wp-w17b-Lib-configparser-py-RawConfigParser--validate-key-contents	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/configparser.py	1242	1261	RawConfigParser._validate_value_types	_validate_value_types(self, *, section='', option='', value='')	modelled	bytecode-wp-w17b-Lib-configparser-py-RawConfigParser--validate-value-types	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -91,7 +91,7 @@ Lib/configparser.py	1335	1336	SectionProxy.__iter__	__iter__(self)	todo
 Lib/configparser.py	1338	1342	SectionProxy._options	_options(self)	todo		
 Lib/configparser.py	1345	1347	SectionProxy.parser	parser(self)	excluded		trivial: returns self._parser (:1347), one field with no branch.
 Lib/configparser.py	1350	1352	SectionProxy.name	name(self)	excluded		trivial: returns self._name (:1352), one field with no branch.
-Lib/configparser.py	1354	1367	SectionProxy.get	get(self, option, fallback=None, *, raw=False, vars=None, _impl=None, **kwargs)	todo		
+Lib/configparser.py	1354	1367	SectionProxy.get	get(self, option, fallback=None, *, raw=False, vars=None, _impl=None, **kwargs)	modelled	bytecode-wp-w19a-Lib-configparser-py-SectionProxy-get	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/configparser.py	1380	1387	ConverterMapping.__init__	__init__(self, parser)	modelled	bytecode-wp-w17b-Lib-configparser-py-ConverterMapping---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/configparser.py	1389	1390	ConverterMapping.__getitem__	__getitem__(self, key)	todo		
 Lib/configparser.py	1392	1406	ConverterMapping.__setitem__	__setitem__(self, key, value)	modelled	bytecode-wp-w17b-Lib-configparser-py-ConverterMapping---setitem--	bytecode-wp (CPython 3.15.2, E37 external spec)

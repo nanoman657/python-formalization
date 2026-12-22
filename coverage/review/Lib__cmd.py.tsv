@@ -12,3 +12,4 @@ Lib/cmd.py	248	Cmd.completedefault	FAITHFUL	yes	yes	yes	Verified bytecode-wp pro
 Lib/cmd.py	261	Cmd.complete	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10g-Lib-cmd-py-Cmd-complete in Wave10g) for Lib/cmd.py:Cmd.complete with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/cmd.py	291	Cmd.get_names	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w18c-Lib-cmd-py-Cmd-get-names in Wave18c) for Lib/cmd.py:Cmd.get_names with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/cmd.py	351	Cmd.print_topics	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w10g-Lib-cmd-py-Cmd-print-topics in Wave10g) for Lib/cmd.py:Cmd.print_topics with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/cmd.py	257	Cmd.completenames	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19e-Lib-cmd-py-Cmd-completenames in Wave19e) for Lib/cmd.py:Cmd.completenames with E37-filtered non-hollow spec and 0-axiom Lean proof.

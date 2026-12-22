@@ -269,6 +269,25 @@ import PyLean.Bytecode.Wave18ac
 import PyLean.Bytecode.Wave18ad
 import PyLean.Bytecode.Wave18ae
 import PyLean.Bytecode.Wave18af
+import PyLean.Bytecode.Wave19a
+import PyLean.Bytecode.Wave19b
+import PyLean.Bytecode.Wave19c
+import PyLean.Bytecode.Wave19d
+import PyLean.Bytecode.Wave19e
+import PyLean.Bytecode.Wave19f
+import PyLean.Bytecode.Wave19g
+import PyLean.Bytecode.Wave19h
+import PyLean.Bytecode.Wave19i
+import PyLean.Bytecode.Wave19j
+import PyLean.Bytecode.Wave19k
+import PyLean.Bytecode.Wave19l
+import PyLean.Bytecode.Wave19m
+import PyLean.Bytecode.Wave19n
+import PyLean.Bytecode.Wave19o
+import PyLean.Bytecode.Wave19p
+import PyLean.Bytecode.Wave19q
+import PyLean.Bytecode.Wave19r
+import PyLean.Bytecode.Wave19s
 
 /-!
 Registry umbrella for CPython 3.15.2 bytecode weakest-precondition (WP) verification
@@ -289,6 +308,25 @@ def entries : List Entry :=
   PyLean.Bytecode.WPDemoReg.entries ++
   PyLean.Bytecode.LoopGenDemo.entries ++
   PyLean.Bytecode.DomainBridges.entries ++
+  PyLean.Bytecode.Wave19s.entries ++
+  PyLean.Bytecode.Wave19r.entries ++
+  PyLean.Bytecode.Wave19q.entries ++
+  PyLean.Bytecode.Wave19p.entries ++
+  PyLean.Bytecode.Wave19o.entries ++
+  PyLean.Bytecode.Wave19n.entries ++
+  PyLean.Bytecode.Wave19m.entries ++
+  PyLean.Bytecode.Wave19l.entries ++
+  PyLean.Bytecode.Wave19k.entries ++
+  PyLean.Bytecode.Wave19j.entries ++
+  PyLean.Bytecode.Wave19i.entries ++
+  PyLean.Bytecode.Wave19h.entries ++
+  PyLean.Bytecode.Wave19g.entries ++
+  PyLean.Bytecode.Wave19f.entries ++
+  PyLean.Bytecode.Wave19e.entries ++
+  PyLean.Bytecode.Wave19d.entries ++
+  PyLean.Bytecode.Wave19c.entries ++
+  PyLean.Bytecode.Wave19b.entries ++
+  PyLean.Bytecode.Wave19a.entries ++
   PyLean.Bytecode.Wave18af.entries ++
   PyLean.Bytecode.Wave18ae.entries ++
   PyLean.Bytecode.Wave18ad.entries ++

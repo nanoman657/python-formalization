@@ -9,8 +9,8 @@ Lib/asyncio/trsock.py	56	57	TransportSocket.fileno	fileno(self)	modelled	bytecod
 Lib/asyncio/trsock.py	59	60	TransportSocket.dup	dup(self)	modelled	bytecode-wp-w18b-Lib-asyncio-trsock-py-TransportSocket-dup	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/trsock.py	62	63	TransportSocket.get_inheritable	get_inheritable(self)	modelled	bytecode-wp-w18b-Lib-asyncio-trsock-py-TransportSocket-get-inheritable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/trsock.py	65	68	TransportSocket.shutdown	shutdown(self, how)	modelled	bytecode-wp-w18c-Lib-asyncio-trsock-py-TransportSocket-shutdown	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/trsock.py	70	71	TransportSocket.getsockopt	getsockopt(self, *args, **kwargs)	todo		
-Lib/asyncio/trsock.py	73	74	TransportSocket.setsockopt	setsockopt(self, *args, **kwargs)	todo		
+Lib/asyncio/trsock.py	70	71	TransportSocket.getsockopt	getsockopt(self, *args, **kwargs)	modelled	bytecode-wp-w19f-Lib-asyncio-trsock-py-TransportSocket-getsockopt	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/trsock.py	73	74	TransportSocket.setsockopt	setsockopt(self, *args, **kwargs)	modelled	bytecode-wp-w19f-Lib-asyncio-trsock-py-TransportSocket-setsockopt	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/trsock.py	76	77	TransportSocket.getpeername	getpeername(self)	modelled	bytecode-wp-w18c-Lib-asyncio-trsock-py-TransportSocket-getpeername	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/trsock.py	79	80	TransportSocket.getsockname	getsockname(self)	modelled	bytecode-wp-w18c-Lib-asyncio-trsock-py-TransportSocket-getsockname	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/trsock.py	82	83	TransportSocket.getsockbyname	getsockbyname(self)	todo		

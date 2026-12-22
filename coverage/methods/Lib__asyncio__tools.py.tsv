@@ -9,7 +9,7 @@ Lib/asyncio/tools.py	117	143	_find_cycles	_find_cycles(graph)	todo
 Lib/asyncio/tools.py	147	149	get_all_awaited_by	get_all_awaited_by(pid)	todo		
 Lib/asyncio/tools.py	152	180	build_async_tree	build_async_tree(result, task_emoji='(T)', cor_emoji='')	todo		
 Lib/asyncio/tools.py	183	217	build_task_table	build_task_table(result)	todo		changed-in-3.15:
-Lib/asyncio/tools.py	219	224	_print_cycle_exception	_print_cycle_exception(exception: CycleFoundException)	todo		
+Lib/asyncio/tools.py	219	224	_print_cycle_exception	_print_cycle_exception(exception: CycleFoundException)	modelled	bytecode-wp-w19e-Lib-asyncio-tools-py--print-cycle-exception	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/tools.py	227	239	exit_with_permission_help_text	exit_with_permission_help_text()	modelled	bytecode-wp-w10d-Lib-asyncio-tools-py-exit-with-permission-help-text	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/tools.py	245	261	_get_awaited_by_tasks	_get_awaited_by_tasks(pid: int, retries: int=3)	modelled	bytecode-wp-w17r-Lib-asyncio-tools-py--get-awaited-by-tasks	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/tools.py	264	275	display_awaited_by_tasks_table	display_awaited_by_tasks_table(pid: int, retries: int=3)	modelled	bytecode-wp-w17r-Lib-asyncio-tools-py-display-awaited-by-tasks-table	bytecode-wp (CPython 3.15.2, E37 external spec)

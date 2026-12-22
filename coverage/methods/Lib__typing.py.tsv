@@ -25,7 +25,7 @@ Lib/typing.py	564	565	_SpecialForm.__ror__	__ror__(self, other)	todo
 Lib/typing.py	567	568	_SpecialForm.__instancecheck__	__instancecheck__(self, obj)	modelled	bytecode-wp-w13m-Lib-typing-py--SpecialForm---instancecheck--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	570	571	_SpecialForm.__subclasscheck__	__subclasscheck__(self, cls)	modelled	bytecode-wp-w13m-Lib-typing-py--SpecialForm---subclasscheck--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	574	575	_SpecialForm.__getitem__	__getitem__(self, parameters)	todo		
-Lib/typing.py	579	582	_TypedCacheSpecialForm.__getitem__	__getitem__(self, parameters)	todo		
+Lib/typing.py	579	582	_TypedCacheSpecialForm.__getitem__	__getitem__(self, parameters)	modelled	bytecode-wp-w19l-Lib-typing-py--TypedCacheSpecialForm---getitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	588	589	_TypeFormForm.__call__	__call__(self, obj, /)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/typing.py:588-589.
 Lib/typing.py	593	596	_AnyMeta.__instancecheck__	__instancecheck__(self, obj)	modelled	bytecode-wp-w17as-Lib-typing-py--AnyMeta---instancecheck--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	598	601	_AnyMeta.__repr__	__repr__(self)	modelled	bytecode-wp-w17as-Lib-typing-py--AnyMeta---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -43,25 +43,25 @@ Lib/typing.py	821	843	Concatenate	Concatenate(self, parameters)	todo
 Lib/typing.py	847	899	TypeGuard	TypeGuard(self, parameters)	todo		
 Lib/typing.py	903	924	TypeForm	TypeForm(self, parameters)	todo		changed-in-3.15: new function
 Lib/typing.py	928	993	TypeIs	TypeIs(self, parameters)	todo		
-Lib/typing.py	996	1005	_make_forward_ref	_make_forward_ref(code, *, parent_fwdref=None, **kwargs)	todo		changed-in-3.15:
+Lib/typing.py	996	1005	_make_forward_ref	_make_forward_ref(code, *, parent_fwdref=None, **kwargs)	modelled	bytecode-wp-w19l-Lib-typing-py--make-forward-ref	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	1008	1067	evaluate_forward_ref	evaluate_forward_ref(forward_ref, *, owner=None, globals=None, locals=None, type_params=None, format=None, _recursive_guard=frozenset())	modelled	bytecode-wp-w13m-Lib-typing-py-evaluate-forward-ref	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	1070	1074	_is_unpacked_typevartuple	_is_unpacked_typevartuple(x: Any)	modelled	bytecode-wp-w13m-Lib-typing-py--is-unpacked-typevartuple	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	1077	1078	_is_typevar_like	_is_typevar_like(x: Any)	modelled	bytecode-wp-w18t-Lib-typing-py--is-typevar-like	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	1081	1087	_typevar_subst	_typevar_subst(self, arg)	modelled	bytecode-wp-w17as-Lib-typing-py--typevar-subst	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	1090	1128	_typevartuple_prepare_subst	_typevartuple_prepare_subst(self, alias, args)	todo		
-Lib/typing.py	1131	1137	_paramspec_subst	_paramspec_subst(self, arg)	todo		
+Lib/typing.py	1131	1137	_paramspec_subst	_paramspec_subst(self, arg)	modelled	bytecode-wp-w19l-Lib-typing-py--paramspec-subst	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	1140	1154	_paramspec_prepare_subst	_paramspec_prepare_subst(self, alias, args)	modelled	bytecode-wp-w13m-Lib-typing-py--paramspec-prepare-subst	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	1158	1215	_generic_class_getitem	_generic_class_getitem(cls, args)	todo		
 Lib/typing.py	1218	1255	_generic_init_subclass	_generic_init_subclass(cls, *args, **kwargs)	todo		changed-in-3.15:
 Lib/typing.py	1258	1259	_is_dunder	_is_dunder(attr)	modelled	bytecode-wp-w13m-Lib-typing-py--is-dunder	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	1271	1275	_BaseGenericAlias.__init__	__init__(self, origin, *, inst=True, name=None)	modelled	bytecode-wp-w17as-Lib-typing-py--BaseGenericAlias---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/typing.py	1277	1288	_BaseGenericAlias.__call__	__call__(self, *args, **kwargs)	todo		
+Lib/typing.py	1277	1288	_BaseGenericAlias.__call__	__call__(self, *args, **kwargs)	modelled	bytecode-wp-w19l-Lib-typing-py--BaseGenericAlias---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	1290	1320	_BaseGenericAlias.__mro_entries__	__mro_entries__(self, bases)	todo		
 Lib/typing.py	1322	1330	_BaseGenericAlias.__getattr__	__getattr__(self, attr)	todo		candidates:calstat-calendar-module-getattr
 Lib/typing.py	1332	1336	_BaseGenericAlias.__setattr__	__setattr__(self, attr, val)	todo		
 Lib/typing.py	1338	1339	_BaseGenericAlias.__instancecheck__	__instancecheck__(self, obj)	modelled	bytecode-wp-w18t-Lib-typing-py--BaseGenericAlias---instancecheck--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	1341	1343	_BaseGenericAlias.__subclasscheck__	__subclasscheck__(self, cls)	modelled	bytecode-wp-w13n-Lib-typing-py--BaseGenericAlias---subclasscheck--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/typing.py	1345	1347	_BaseGenericAlias.__dir__	__dir__(self)	todo		
+Lib/typing.py	1345	1347	_BaseGenericAlias.__dir__	__dir__(self)	modelled	bytecode-wp-w19l-Lib-typing-py--BaseGenericAlias---dir--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	1391	1403	_GenericAlias.__init__	__init__(self, origin, args, *, inst=True, name=None)	todo		
 Lib/typing.py	1405	1409	_GenericAlias.__eq__	__eq__(self, other)	modelled	bytecode-wp-w13n-Lib-typing-py--GenericAlias---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	1411	1412	_GenericAlias.__hash__	__hash__(self)	modelled	bytecode-wp-w18t-Lib-typing-py--GenericAlias---hash--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -104,7 +104,7 @@ Lib/typing.py	1833	1836	_UnpackGenericAlias.__getitem__	__getitem__(self, args)	
 Lib/typing.py	1839	1847	_UnpackGenericAlias.__typing_unpacked_tuple_args__	__typing_unpacked_tuple_args__(self)	modelled	bytecode-wp-w13n-Lib-typing-py--UnpackGenericAlias---typing-unpacked-tuple-args--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	1850	1853	_UnpackGenericAlias.__typing_is_unpacked_typevartuple__	__typing_is_unpacked_typevartuple__(self)	modelled	bytecode-wp-w13n-Lib-typing-py--UnpackGenericAlias---typing-is-unpacked-typevartuple--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	1879	1899	_get_protocol_attrs	_get_protocol_attrs(cls)	todo		changed-in-3.15:
-Lib/typing.py	1902	1928	_no_init_or_replace_init	_no_init_or_replace_init(self, *args, **kwargs)	todo		
+Lib/typing.py	1902	1928	_no_init_or_replace_init	_no_init_or_replace_init(self, *args, **kwargs)	modelled	bytecode-wp-w19l-Lib-typing-py--no-init-or-replace-init	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	1931	1940	_caller	_caller(depth=1, default='__main__')	modelled	bytecode-wp-w17as-Lib-typing-py--caller	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	1942	1950	_allow_reckless_class_checks	_allow_reckless_class_checks(depth=2)	modelled	bytecode-wp-w13n-Lib-typing-py--allow-reckless-class-checks	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	1966	1970	_lazy_load_getattr_static	_lazy_load_getattr_static()	todo		
@@ -112,14 +112,14 @@ Lib/typing.py	1975	1976	_pickle_psargs	_pickle_psargs(psargs)	todo
 Lib/typing.py	1980	1981	_pickle_pskwargs	_pickle_pskwargs(pskwargs)	todo		
 Lib/typing.py	1996	2010	_type_check_issubclass_arg_1	_type_check_issubclass_arg_1(arg)	modelled	bytecode-wp-w13n-Lib-typing-py--type-check-issubclass-arg-1	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	2016	2033	_ProtocolMeta.__new__	__new__(mcls, name, bases, namespace, /, **kwargs)	modelled	bytecode-wp-w17as-Lib-typing-py--ProtocolMeta---new--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/typing.py	2035	2038	_ProtocolMeta.__init__	__init__(cls, *args, **kwargs)	todo		
+Lib/typing.py	2035	2038	_ProtocolMeta.__init__	__init__(cls, *args, **kwargs)	modelled	bytecode-wp-w19l-Lib-typing-py--ProtocolMeta---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	2040	2074	_ProtocolMeta.__subclasscheck__	__subclasscheck__(cls, other)	todo		changed-in-3.15:
 Lib/typing.py	2076	2119	_ProtocolMeta.__instancecheck__	__instancecheck__(cls, instance)	todo		changed-in-3.15:
 Lib/typing.py	2123	2149	_proto_hook	_proto_hook(cls, other)	todo		changed-in-3.15:
 Lib/typing.py	2189	2207	Protocol.__init_subclass__	__init_subclass__(cls, *args, **kwargs)	todo		changed-in-3.15:
 Lib/typing.py	2221	2226	_AnnotatedAlias.__init__	__init__(self, origin, metadata)	todo		
 Lib/typing.py	2228	2231	_AnnotatedAlias.copy_with	copy_with(self, params)	modelled	bytecode-wp-w13n-Lib-typing-py--AnnotatedAlias-copy-with	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/typing.py	2233	2237	_AnnotatedAlias.__repr__	__repr__(self)	todo		
+Lib/typing.py	2233	2237	_AnnotatedAlias.__repr__	__repr__(self)	modelled	bytecode-wp-w19l-Lib-typing-py--AnnotatedAlias---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	2239	2242	_AnnotatedAlias.__reduce__	__reduce__(self)	modelled	bytecode-wp-w13n-Lib-typing-py--AnnotatedAlias---reduce--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	2244	2248	_AnnotatedAlias.__eq__	__eq__(self, other)	modelled	bytecode-wp-w13n-Lib-typing-py--AnnotatedAlias---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	2250	2251	_AnnotatedAlias.__hash__	__hash__(self)	modelled	bytecode-wp-w18t-Lib-typing-py--AnnotatedAlias---hash--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -133,7 +133,7 @@ Lib/typing.py	2396	2514	get_type_hints	get_type_hints(obj, globalns=None, localn
 Lib/typing.py	2519	2528	_add_type_params_to_scope	_add_type_params_to_scope(type_params, globalns, localns, is_class)	modelled	bytecode-wp-w17as-Lib-typing-py--add-type-params-to-scope	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	2531	2553	_strip_annotations	_strip_annotations(t)	modelled	bytecode-wp-w17as-Lib-typing-py--strip-annotations	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	2556	2583	get_origin	get_origin(tp)	modelled	bytecode-wp-w17as-Lib-typing-py-get-origin	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/typing.py	2586	2609	get_args	get_args(tp)	todo		
+Lib/typing.py	2586	2609	get_args	get_args(tp)	modelled	bytecode-wp-w19m-Lib-typing-py-get-args	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	2612	2627	is_typeddict	is_typeddict(tp)	modelled	bytecode-wp-w18t-Lib-typing-py-is-typeddict	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	2633	2655	assert_never	assert_never(arg: Never, /)	modelled	bytecode-wp-w13n-Lib-typing-py-assert-never	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	2658	2691	no_type_check	no_type_check(arg)	modelled	bytecode-wp-w17as-Lib-typing-py-no-type-check	bytecode-wp (CPython 3.15.2, E37 external spec)

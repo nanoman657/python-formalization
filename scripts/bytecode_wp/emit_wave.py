@@ -52,6 +52,8 @@ def emit_single_fn_items(
     co,
     nt_killed: int,
     nt_total: int,
+    *,
+    v3: bool = False,
 ) -> tuple[str, str]:
     op_by_num = {v: k for k, v in dis.opmap.items()}
     heap_consts = {
@@ -60,6 +62,8 @@ def emit_single_fn_items(
         if not isinstance(c, (type(None), bool, int, float, str, bytes))
     }
     paths = gen_wp.explore_paths(co, op_by_num, heap_consts, max_paths=16, max_steps=200)
+    if v3 and paths:
+        paths = gen_wp.compact_paths(paths)
     gate = gen_wp.validate_paths_for_review(paths) if paths else "no_path"
     if gate is not None:
         raise ValueError(f"{py_file}::{qualname} failed gate: {gate}")
@@ -115,6 +119,7 @@ def emit_single_fn_items(
         code_def=code_def_name,
         heap_params=heap_params,
         paths=paths,
+        tactic="bytecode_wp_v3" if v3 else "bytecode_wp",
     )
 
     stmt = sanitize_statement(
@@ -171,6 +176,7 @@ def main() -> None:
     ap.add_argument("--wave", type=int, required=True)
     ap.add_argument("--summaries", nargs="+", required=True)
     ap.add_argument("--max-per-file", type=int, default=30)
+    ap.add_argument("--v3", action="store_true", help="Import WPTacticExt, compact paths, and use bytecode_wp_v3")
     args = ap.parse_args()
 
     repo_root = Path(args.repo_root).resolve()
@@ -217,6 +223,7 @@ def main() -> None:
                 d_blk, e_blk = emit_single_fn_items(
                     prefix, r["py_file"], r["name"], fn.__code__,
                     r.get("nt_killed", 0), r.get("nt_total", 0),
+                    v3=args.v3,
                 )
             except Exception as e:
                 print(f"  WARN skipped {r['key']}: {e}")
@@ -234,12 +241,14 @@ def main() -> None:
             continue
 
         out_path = bc_dir / f"{mod_name}.lean"
+        tac_imp = "import PyLean.Bytecode.WPTacticExt\n" if args.v3 else "import PyLean.Bytecode.WPTactic\n"
+        tac_label = "bytecode_wp_v3" if args.v3 else "bytecode_wp"
         src = (
             "import PyLean.Registry\n"
             "import PyLean.Bytecode.WPDemo\n"
-            "import PyLean.Bytecode.WPTactic\n\n"
+            f"{tac_imp}\n"
             f"/-!\nWave {args.wave} ({mod_name}): {len(entry_blocks)} CPython 3.15.2 functions passing\n"
-            "blind external-spec truth check, E37 mutation filter, and Lean `bytecode_wp` kernel verification.\n"
+            f"blind external-spec truth check, E37 mutation filter, and Lean `{tac_label}` kernel verification.\n"
             "Generated mechanically by `scripts/bytecode_wp/emit_wave.py`.\n-/\n\n"
             f"namespace {ns}\n\n"
             "open PyLean.Registry\n"

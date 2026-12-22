@@ -2,7 +2,7 @@ file	line	endline	name	signature	status	entry	note
 Lib/xml/sax/saxutils.py	12	16	__dict_replace	__dict_replace(s, d)	modelled	bytecode-wp-w18aa-Lib-xml-sax-saxutils-py---dict-replace	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/saxutils.py	18	32	escape	escape(data, entities={})	modelled	bytecode-wp-w14n-Lib-xml-sax-saxutils-py-escape	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/saxutils.py	34	46	unescape	unescape(data, entities={})	modelled	bytecode-wp-w14n-Lib-xml-sax-saxutils-py-unescape	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/sax/saxutils.py	48	68	quoteattr	quoteattr(data, entities={})	todo		
+Lib/xml/sax/saxutils.py	48	68	quoteattr	quoteattr(data, entities={})	modelled	bytecode-wp-w19n-Lib-xml-sax-saxutils-py-quoteattr	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/saxutils.py	71	110	_gettextwriter	_gettextwriter(out, encoding)	todo		
 Lib/xml/sax/saxutils.py	115	125	XMLGenerator.__init__	__init__(self, out=None, encoding='iso-8859-1', short_empty_elements=False)	modelled	bytecode-wp-w17ba-Lib-xml-sax-saxutils-py-XMLGenerator---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/saxutils.py	127	142	XMLGenerator._qname	_qname(self, name)	modelled	bytecode-wp-w14n-Lib-xml-sax-saxutils-py-XMLGenerator--qname	bytecode-wp (CPython 3.15.2, E37 external spec)

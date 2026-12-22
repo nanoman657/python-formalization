@@ -24,7 +24,7 @@ Lib/multiprocessing/queues.py	316	319	JoinableQueue.__init__	__init__(self, maxs
 Lib/multiprocessing/queues.py	321	322	JoinableQueue.__getstate__	__getstate__(self)	modelled	bytecode-wp-w12a-Lib-multiprocessing-queues-py-JoinableQueue---getstate--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/queues.py	324	326	JoinableQueue.__setstate__	__setstate__(self, state)	todo		
 Lib/multiprocessing/queues.py	328	339	JoinableQueue.put	put(self, obj, block=True, timeout=None)	modelled	bytecode-wp-w12a-Lib-multiprocessing-queues-py-JoinableQueue-put	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/queues.py	341	346	JoinableQueue.task_done	task_done(self)	todo		
+Lib/multiprocessing/queues.py	341	346	JoinableQueue.task_done	task_done(self)	modelled	bytecode-wp-w19i-Lib-multiprocessing-queues-py-JoinableQueue-task-done	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/queues.py	348	351	JoinableQueue.join	join(self)	modelled	bytecode-wp-w12a-Lib-multiprocessing-queues-py-JoinableQueue-join	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/queues.py	359	366	SimpleQueue.__init__	__init__(self, *, ctx)	modelled	bytecode-wp-w12b-Lib-multiprocessing-queues-py-SimpleQueue---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/queues.py	368	370	SimpleQueue.close	close(self)	modelled	bytecode-wp-w18k-Lib-multiprocessing-queues-py-SimpleQueue-close	bytecode-wp (CPython 3.15.2, E37 external spec)

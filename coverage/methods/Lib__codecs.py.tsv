@@ -76,7 +76,7 @@ Lib/codecs.py	868	873	StreamRecoder.__getattr__	__getattr__(self, name, getattr=
 Lib/codecs.py	875	876	StreamRecoder.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/codecs.py:875-876.
 Lib/codecs.py	878	879	StreamRecoder.__exit__	__exit__(self, type, value, tb)	todo		
 Lib/codecs.py	881	882	StreamRecoder.__reduce_ex__	__reduce_ex__(self, proto)	modelled	bytecode-wp-w8e-Lib-codecs-py-StreamRecoder---reduce-ex--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/codecs.py	886	935	open	open(filename, mode='r', encoding=None, errors='strict', buffering=-1)	todo		
+Lib/codecs.py	886	935	open	open(filename, mode='r', encoding=None, errors='strict', buffering=-1)	modelled	bytecode-wp-w19c-Lib-codecs-py-open	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	937	971	EncodedFile	EncodedFile(file, data_encoding, file_encoding=None, errors='strict')	modelled	bytecode-wp-w17h-Lib-codecs-py-EncodedFile	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	975	983	getencoder	getencoder(encoding)	modelled	unicodeobj-codecs-capi-matches-lib	
 Lib/codecs.py	985	993	getdecoder	getdecoder(encoding)	modelled	unicodeobj-codecs-capi-matches-lib	

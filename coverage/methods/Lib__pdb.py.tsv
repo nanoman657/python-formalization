@@ -75,7 +75,7 @@ Lib/pdb.py	1352	1357	Pdb._complete_bpnumber	_complete_bpnumber(self, text, line,
 Lib/pdb.py	1359	1389	Pdb._complete_expression	_complete_expression(self, text, line, begidx, endidx)	todo		
 Lib/pdb.py	1391	1397	Pdb._complete_indentation	_complete_indentation(self, text, line, begidx, endidx)	modelled	bytecode-wp-w12f-Lib-pdb-py-Pdb--complete-indentation	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	1399	1404	Pdb.complete_multiline_names	complete_multiline_names(self, text, line, begidx, endidx)	modelled	bytecode-wp-w12f-Lib-pdb-py-Pdb-complete-multiline-names	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pdb.py	1406	1418	Pdb.completedefault	completedefault(self, text, line, begidx, endidx)	todo		
+Lib/pdb.py	1406	1418	Pdb.completedefault	completedefault(self, text, line, begidx, endidx)	modelled	bytecode-wp-w19j-Lib-pdb-py-Pdb-completedefault	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	1421	1434	Pdb._enable_rlcompleter	_enable_rlcompleter(self, ns)	todo		
 Lib/pdb.py	1438	1441	Pdb._pdbcmd_print_frame_status	_pdbcmd_print_frame_status(self, arg)	modelled	bytecode-wp-w12f-Lib-pdb-py-Pdb--pdbcmd-print-frame-status	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	1443	1445	Pdb._pdbcmd_silence_frame_status	_pdbcmd_silence_frame_status(self, arg)	modelled	bytecode-wp-w12f-Lib-pdb-py-Pdb--pdbcmd-silence-frame-status	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -128,7 +128,7 @@ Lib/pdb.py	2525	2527	Pdb.complete_undisplay	complete_undisplay(self, text, line,
 Lib/pdb.py	2529	2550	Pdb.do_interact	do_interact(self, arg)	todo		changed-in-3.15:
 Lib/pdb.py	2552	2600	Pdb.do_alias	do_alias(self, arg)	modelled	bytecode-wp-w12g-Lib-pdb-py-Pdb-do-alias	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	2602	2612	Pdb.do_unalias	do_unalias(self, arg)	modelled	bytecode-wp-w12g-Lib-pdb-py-Pdb-do-unalias	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pdb.py	2614	2615	Pdb.complete_unalias	complete_unalias(self, text, line, begidx, endidx)	todo		
+Lib/pdb.py	2614	2615	Pdb.complete_unalias	complete_unalias(self, text, line, begidx, endidx)	modelled	bytecode-wp-w19k-Lib-pdb-py-Pdb-complete-unalias	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	2633	2646	Pdb.print_stack_trace	print_stack_trace(self, count=None)	modelled	bytecode-wp-w17ah-Lib-pdb-py-Pdb-print-stack-trace	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	2648	2663	Pdb.print_stack_entry	print_stack_entry(self, frame_lineno, prompt_prefix=None)	todo		changed-in-3.15:
 Lib/pdb.py	2667	2693	Pdb.do_help	do_help(self, arg)	modelled	bytecode-wp-w12g-Lib-pdb-py-Pdb-do-help	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -144,7 +144,7 @@ Lib/pdb.py	2815	2828	Pdb._print_invalid_arg	_print_invalid_arg(self, arg)	modell
 Lib/pdb.py	2851	2864	run	run(statement, globals=None, locals=None)	modelled	bytecode-wp-w18m-Lib-pdb-py-run	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	2866	2873	runeval	runeval(expression, globals=None, locals=None)	modelled	bytecode-wp-w18m-Lib-pdb-py-runeval	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	2875	2877	runctx	runctx(statement, globals, locals)	modelled	bytecode-wp-w18m-Lib-pdb-py-runctx	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pdb.py	2879	2887	runcall	runcall(*args, **kwds)	todo		
+Lib/pdb.py	2879	2887	runcall	runcall(*args, **kwds)	modelled	bytecode-wp-w19k-Lib-pdb-py-runcall	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	2889	2904	set_trace	set_trace(*, header=None, commands=None)	modelled	bytecode-wp-w17ah-Lib-pdb-py-set-trace	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	2906	2919	set_trace_async	set_trace_async(*, header=None, commands=None)	todo		
 Lib/pdb.py	2924	2943	_PdbServer.__init__	__init__(self, sockfile, signal_server=None, owns_sockfile=True, colorize=False, **kwargs)	todo		
@@ -167,7 +167,7 @@ Lib/pdb.py	3197	3200	_PdbServer.do_unalias	do_unalias(self, arg)	todo
 Lib/pdb.py	3202	3204	_PdbServer.do_help	do_help(self, arg)	todo		
 Lib/pdb.py	3208	3212	_PdbServer._interact_displayhook	_interact_displayhook(self, obj)	modelled	bytecode-wp-w12h-Lib-pdb-py--PdbServer--interact-displayhook	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	3214	3227	_PdbServer._run_in_python_repl	_run_in_python_repl(self, lines)	modelled	bytecode-wp-w17ai-Lib-pdb-py--PdbServer--run-in-python-repl	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pdb.py	3229	3236	_PdbServer.do_interact	do_interact(self, arg)	todo		
+Lib/pdb.py	3229	3236	_PdbServer.do_interact	do_interact(self, arg)	modelled	bytecode-wp-w19j-Lib-pdb-py--PdbServer-do-interact	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	3239	3244	_PdbServer._create_recursive_debugger	_create_recursive_debugger(self)	modelled	bytecode-wp-w12h-Lib-pdb-py--PdbServer--create-recursive-debugger	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	3247	3251	_PdbServer._prompt_for_confirmation	_prompt_for_confirmation(self, prompt, default)	modelled	bytecode-wp-w17ai-Lib-pdb-py--PdbServer--prompt-for-confirmation	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	3253	3254	_PdbServer.do_run	do_run(self, arg)	modelled	bytecode-wp-w12h-Lib-pdb-py--PdbServer-do-run	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -185,7 +185,7 @@ Lib/pdb.py	3471	3481	_PdbClient._sigint_raises_keyboard_interrupt	_sigint_raises
 Lib/pdb.py	3483	3505	_PdbClient.cmdloop	cmdloop(self)	modelled	bytecode-wp-w17ai-Lib-pdb-py--PdbClient-cmdloop	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	3507	3518	_PdbClient.send_interrupt	send_interrupt(self)	modelled	bytecode-wp-w12h-Lib-pdb-py--PdbClient-send-interrupt	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	3520	3539	_PdbClient.process_payload	process_payload(self, payload)	todo		
-Lib/pdb.py	3541	3555	_PdbClient.prompt_for_reply	prompt_for_reply(self, prompt)	todo		
+Lib/pdb.py	3541	3555	_PdbClient.prompt_for_reply	prompt_for_reply(self, prompt)	modelled	bytecode-wp-w19j-Lib-pdb-py--PdbClient-prompt-for-reply	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	3557	3602	_PdbClient.complete	complete(self, text, state)	modelled	bytecode-wp-w12h-Lib-pdb-py--PdbClient-complete	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	3605	3644	_connect	_connect(*, host, port, frame, commands, version, signal_raising_thread, colorize)	todo		changed-in-3.15:
 Lib/pdb.py	3647	3694	attach	attach(pid, commands=())	todo		

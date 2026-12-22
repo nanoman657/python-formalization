@@ -1,2 +1,4 @@
 file	line	name	verdict	mirror	property	settled	reason
 Lib/importlib/metadata/_adapters.py	90	Message.__getitem__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17ad-Lib-importlib-metadata--adapters-py-Message---getitem-- in Wave17ad) for Lib/importlib/metadata/_adapters.py:Message.__getitem__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/importlib/metadata/_adapters.py	10	RawPolicy.fold	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19h-Lib-importlib-metadata--adapters-py-RawPolicy-fold in Wave19h) for Lib/importlib/metadata/_adapters.py:RawPolicy.fold with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/importlib/metadata/_adapters.py	123	Message.json	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19h-Lib-importlib-metadata--adapters-py-Message-json in Wave19h) for Lib/importlib/metadata/_adapters.py:Message.json with E37-filtered non-hollow spec and 0-axiom Lean proof.

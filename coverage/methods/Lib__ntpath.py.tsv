@@ -9,7 +9,7 @@ Lib/ntpath.py	245	250	splitext	splitext(p, /)	modelled	textlibs-path-n-splitext
 Lib/ntpath.py	256	258	basename	basename(p, /)	modelled	bytecode-wp-w1b-Lib-ntpath-py-basename	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ntpath.py	263	265	dirname	dirname(p, /)	modelled	bytecode-wp-w1b-Lib-ntpath-py-dirname	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ntpath.py	282	299	ismount	ismount(path)	todo		
-Lib/ntpath.py	313	318	isreserved	isreserved(path)	todo		
+Lib/ntpath.py	313	318	isreserved	isreserved(path)	modelled	bytecode-wp-w19a-Lib-ntpath-py-isreserved	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ntpath.py	320	333	_isreservedname	_isreservedname(name)	todo		
 Lib/ntpath.py	345	389	expanduser	expanduser(path)	modelled	bytecode-wp-w17a-Lib-ntpath-py-expanduser	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ntpath.py	409	467	expandvars	expandvars(path)	todo		

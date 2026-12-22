@@ -2,8 +2,8 @@ file	line	endline	name	signature	status	entry	note
 Lib/multiprocessing/spawn.py	36	43	set_executable	set_executable(exe)	modelled	bytecode-wp-w12c-Lib-multiprocessing-spawn-py-set-executable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/spawn.py	45	46	get_executable	get_executable()	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/spawn.py:45-46.
 Lib/multiprocessing/spawn.py	57	64	is_forking	is_forking(argv)	modelled	bytecode-wp-w12c-Lib-multiprocessing-spawn-py-is-forking	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/spawn.py	67	80	freeze_support	freeze_support()	todo		
-Lib/multiprocessing/spawn.py	83	95	get_command_line	get_command_line(**kwds)	todo		
+Lib/multiprocessing/spawn.py	67	80	freeze_support	freeze_support()	modelled	bytecode-wp-w19i-Lib-multiprocessing-spawn-py-freeze-support	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/spawn.py	83	95	get_command_line	get_command_line(**kwds)	modelled	bytecode-wp-w19i-Lib-multiprocessing-spawn-py-get-command-line	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/spawn.py	98	123	spawn_main	spawn_main(pipe_handle, parent_pid=None, tracker_fd=None)	modelled	bytecode-wp-w17af-Lib-multiprocessing-spawn-py-spawn-main	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/spawn.py	126	135	_main	_main(fd, parent_sentinel)	todo		
 Lib/multiprocessing/spawn.py	138	157	_check_not_importing_main	_check_not_importing_main()	modelled	bytecode-wp-w17af-Lib-multiprocessing-spawn-py--check-not-importing-main	bytecode-wp (CPython 3.15.2, E37 external spec)

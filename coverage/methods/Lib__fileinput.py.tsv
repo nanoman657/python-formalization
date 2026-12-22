@@ -25,5 +25,5 @@ Lib/fileinput.py	383	390	FileInput.fileno	fileno(self)	modelled	bytecode-wp-w11a
 Lib/fileinput.py	392	393	FileInput.isfirstline	isfirstline(self)	modelled	bytecode-wp-w11a-Lib-fileinput-py-FileInput-isfirstline	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/fileinput.py	395	396	FileInput.isstdin	isstdin(self)	excluded		trivial: returns self._isstdin (:396), one field with no branch.
 Lib/fileinput.py	401	417	hook_compressed	hook_compressed(filename, mode, *, encoding=None, errors=None)	todo		
-Lib/fileinput.py	420	423	hook_encoded	hook_encoded(encoding, errors=None)	todo		
+Lib/fileinput.py	420	423	hook_encoded	hook_encoded(encoding, errors=None)	modelled	bytecode-wp-w19i-Lib-fileinput-py-hook-encoded	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/fileinput.py	426	439	_test	_test()	todo		

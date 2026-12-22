@@ -13,6 +13,6 @@ Lib/encodings/utf_16.py	89	102	IncrementalDecoder.setstate	setstate(self, state)
 Lib/encodings/utf_16.py	105	107	StreamWriter.__init__	__init__(self, stream, errors='strict')	modelled	bytecode-wp-w10o-Lib-encodings-utf-16-py-StreamWriter---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/utf_16.py	109	111	StreamWriter.reset	reset(self)	modelled	bytecode-wp-w18e-Lib-encodings-utf-16-py-StreamWriter-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/utf_16.py	113	122	StreamWriter.encode	encode(self, input, errors='strict')	modelled	bytecode-wp-w10o-Lib-encodings-utf-16-py-StreamWriter-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/encodings/utf_16.py	126	131	StreamReader.reset	reset(self)	todo		
+Lib/encodings/utf_16.py	126	131	StreamReader.reset	reset(self)	modelled	bytecode-wp-w19g-Lib-encodings-utf-16-py-StreamReader-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/utf_16.py	133	142	StreamReader.decode	decode(self, input, errors='strict')	modelled	bytecode-wp-w10o-Lib-encodings-utf-16-py-StreamReader-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/utf_16.py	146	155	getregentry	getregentry()	modelled	bytecode-wp-w17x-Lib-encodings-utf-16-py-getregentry	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -2,7 +2,7 @@ file	line	endline	name	signature	status	entry	note
 Lib/profiling/sampling/sample.py	19	28	_pause_threads	_pause_threads(unwinder, blocking)	modelled	bytecode-wp-w17al-Lib-profiling-sampling-sample-py--pause-threads	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/sample.py	54	79	_resolve_python_pid	_resolve_python_pid(pid)	todo		changed-in-3.15: new function
 Lib/profiling/sampling/sample.py	83	97	SampleProfiler.__init__	__init__(self, pid, sample_interval_usec, all_threads, *, mode=PROFILING_MODE_WALL, native=False, gc=True, opcodes=False, skip_non_matching_threads=True, collect_stats=False, blocking=False)	modelled	bytecode-wp-w12o-Lib-profiling-sampling-sample-py-SampleProfiler---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/profiling/sampling/sample.py	99	116	SampleProfiler._new_unwinder	_new_unwinder(self, native, gc, opcodes, skip_non_matching_threads)	todo		changed-in-3.15: new function
+Lib/profiling/sampling/sample.py	99	116	SampleProfiler._new_unwinder	_new_unwinder(self, native, gc, opcodes, skip_non_matching_threads)	modelled	bytecode-wp-w19j-Lib-profiling-sampling-sample-py-SampleProfiler--new-unwinder	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/sample.py	118	124	SampleProfiler._get_stack_trace	_get_stack_trace(self, async_aware=None)	modelled	bytecode-wp-w12o-Lib-profiling-sampling-sample-py-SampleProfiler--get-stack-trace	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/sample.py	126	128	SampleProfiler.dump_stack	dump_stack(self, *, async_aware=None)	todo		changed-in-3.15: new function
 Lib/profiling/sampling/sample.py	130	256	SampleProfiler.sample	sample(self, collector, duration_sec=None, *, async_aware=False)	todo		changed-in-3.15: new function

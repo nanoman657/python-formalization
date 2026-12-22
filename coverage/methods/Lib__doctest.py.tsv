@@ -27,7 +27,7 @@ Lib/doctest.py	587	588	DocTest.__hash__	__hash__(self)	modelled	bytecode-wp-w18d
 Lib/doctest.py	591	598	DocTest.__lt__	__lt__(self, other)	modelled	bytecode-wp-w17v-Lib-doctest-py-DocTest---lt--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	652	689	DocTestParser.parse	parse(self, string, name='<string>')	modelled	bytecode-wp-w10k-Lib-doctest-py-DocTestParser-parse	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	691	701	DocTestParser.get_doctest	get_doctest(self, string, globs, name, filename, lineno)	modelled	bytecode-wp-w18d-Lib-doctest-py-DocTestParser-get-doctest	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/doctest.py	703	715	DocTestParser.get_examples	get_examples(self, string, name='<string>')	todo		
+Lib/doctest.py	703	715	DocTestParser.get_examples	get_examples(self, string, name='<string>')	modelled	bytecode-wp-w19f-Lib-doctest-py-DocTestParser-get-examples	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	717	759	DocTestParser._parse_example	_parse_example(self, m, name, lineno)	modelled	bytecode-wp-w10k-Lib-doctest-py-DocTestParser--parse-example	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	771	795	DocTestParser._find_options	_find_options(self, source, name, lineno)	todo		
 Lib/doctest.py	801	807	DocTestParser._min_indent	_min_indent(self, s)	modelled	bytecode-wp-w10k-Lib-doctest-py-DocTestParser--min-indent	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -69,11 +69,11 @@ Lib/doctest.py	2014	2116	testmod	testmod(m=None, name=None, globs=None, verbose=
 Lib/doctest.py	2119	2240	testfile	testfile(filename, module_relative=True, name=None, package=None, globs=None, verbose=None, report=True, optionflags=0, extraglobs=None, raise_on_error=False, parser=DocTestParser(), encoding=None)	todo		
 Lib/doctest.py	2243	2264	run_docstring_examples	run_docstring_examples(f, globs, verbose=False, name='NoName', compileflags=None, optionflags=0)	modelled	bytecode-wp-w17v-Lib-doctest-py-run-docstring-examples	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	2272	2305	set_unittest_reportflags	set_unittest_reportflags(flags)	modelled	bytecode-wp-w10l-Lib-doctest-py-set-unittest-reportflags	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/doctest.py	2310	2314	_DocTestCaseRunner.__init__	__init__(self, *args, test_case, test_result, **kwargs)	todo		changed-in-3.15: new function
+Lib/doctest.py	2310	2314	_DocTestCaseRunner.__init__	__init__(self, *args, test_case, test_result, **kwargs)	modelled	bytecode-wp-w19f-Lib-doctest-py--DocTestCaseRunner---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	2316	2319	_DocTestCaseRunner._subTest	_subTest(self)	modelled	bytecode-wp-w17v-Lib-doctest-py--DocTestCaseRunner--subTest	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	2321	2322	_DocTestCaseRunner.report_skip	report_skip(self, out, test, example)	modelled	bytecode-wp-w10l-Lib-doctest-py--DocTestCaseRunner-report-skip	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	2324	2325	_DocTestCaseRunner.report_success	report_success(self, out, test, example, got)	todo		changed-in-3.15: new function
-Lib/doctest.py	2327	2330	_DocTestCaseRunner.report_unexpected_exception	report_unexpected_exception(self, out, test, example, exc_info)	todo		changed-in-3.15: new function
+Lib/doctest.py	2327	2330	_DocTestCaseRunner.report_unexpected_exception	report_unexpected_exception(self, out, test, example, exc_info)	modelled	bytecode-wp-w19f-Lib-doctest-py--DocTestCaseRunner-report-unexpected-exception	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	2332	2338	_DocTestCaseRunner.report_failure	report_failure(self, out, test, example, got)	modelled	bytecode-wp-w17v-Lib-doctest-py--DocTestCaseRunner-report-failure	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	2340	2356	_DocTestCaseRunner._add_traceback	_add_traceback(self, traceback, test, example)	modelled	bytecode-wp-w17v-Lib-doctest-py--DocTestCaseRunner--add-traceback	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	2361	2369	DocTestCase.__init__	__init__(self, test, optionflags=0, setUp=None, tearDown=None, checker=None)	modelled	bytecode-wp-w17v-Lib-doctest-py-DocTestCase---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -98,8 +98,8 @@ Lib/doctest.py	2610	2611	DocFileCase.id	id(self)	modelled	bytecode-wp-w10l-Lib-d
 Lib/doctest.py	2613	2614	DocFileCase.__repr__	__repr__(self)	todo		
 Lib/doctest.py	2616	2619	DocFileCase.format_failure	format_failure(self, err)	modelled	bytecode-wp-w10l-Lib-doctest-py-DocFileCase-format-failure	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	2621	2645	DocFileTest	DocFileTest(path, module_relative=True, package=None, globs=None, parser=DocTestParser(), encoding=None, **options)	todo		
-Lib/doctest.py	2647	2714	DocFileSuite	DocFileSuite(*paths, **kw)	todo		
-Lib/doctest.py	2720	2800	script_from_examples	script_from_examples(s)	todo		
+Lib/doctest.py	2647	2714	DocFileSuite	DocFileSuite(*paths, **kw)	modelled	bytecode-wp-w19f-Lib-doctest-py-DocFileSuite	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/doctest.py	2720	2800	script_from_examples	script_from_examples(s)	modelled	bytecode-wp-w19f-Lib-doctest-py-script-from-examples	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	2802	2816	testsource	testsource(module, name)	todo		
 Lib/doctest.py	2818	2821	debug_src	debug_src(src, pm=False, globs=None)	modelled	bytecode-wp-w10l-Lib-doctest-py-debug-src	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	2823	2841	debug_script	debug_script(src, pm=False, globs=None)	modelled	bytecode-wp-w17w-Lib-doctest-py-debug-script	bytecode-wp (CPython 3.15.2, E37 external spec)

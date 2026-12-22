@@ -10,9 +10,9 @@ Lib/profiling/sampling/cli.py	234	261	_wait_for_ready_signal	_wait_for_ready_sig
 Lib/profiling/sampling/cli.py	264	316	_run_with_sync	_run_with_sync(original_cmd, suppress_output=False)	todo		changed-in-3.15: new function
 Lib/profiling/sampling/cli.py	334	363	_parse_sampling_rate	_parse_sampling_rate(rate_str: str)	modelled	bytecode-wp-w12m-Lib-profiling-sampling-cli-py--parse-sampling-rate	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	366	430	_add_sampling_options	_add_sampling_options(parser)	modelled	bytecode-wp-w12m-Lib-profiling-sampling-cli-py--add-sampling-options	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/profiling/sampling/cli.py	433	451	_add_mode_options	_add_mode_options(parser)	todo		changed-in-3.15: new function
+Lib/profiling/sampling/cli.py	433	451	_add_mode_options	_add_mode_options(parser)	modelled	bytecode-wp-w19j-Lib-profiling-sampling-cli-py--add-mode-options	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	454	540	_add_format_options	_add_format_options(parser, include_compression=True, include_binary=True)	todo		changed-in-3.15: new function
-Lib/profiling/sampling/cli.py	543	571	_add_pstats_options	_add_pstats_options(parser)	todo		changed-in-3.15: new function
+Lib/profiling/sampling/cli.py	543	571	_add_pstats_options	_add_pstats_options(parser)	modelled	bytecode-wp-w19j-Lib-profiling-sampling-cli-py--add-pstats-options	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	574	616	_add_dump_options	_add_dump_options(parser)	modelled	bytecode-wp-w12m-Lib-profiling-sampling-cli-py--add-dump-options	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	619	630	_sort_to_mode	_sort_to_mode(sort_choice)	modelled	bytecode-wp-w17ak-Lib-profiling-sampling-cli-py--sort-to-mode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	633	640	_capture_config_from_args	_capture_config_from_args(args)	modelled	bytecode-wp-w17ak-Lib-profiling-sampling-cli-py--capture-config-from-args	bytecode-wp (CPython 3.15.2, E37 external spec)

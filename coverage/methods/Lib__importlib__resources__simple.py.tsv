@@ -12,6 +12,6 @@ Lib/importlib/resources/simple.py	69	70	ResourceContainer.open	open(self, *args,
 Lib/importlib/resources/simple.py	78	80	ResourceHandle.__init__	__init__(self, parent: ResourceContainer, name: str)	excluded		trivial: AST-verified field-only __init__ in Lib/importlib/resources/simple.py:78-80.
 Lib/importlib/resources/simple.py	82	83	ResourceHandle.is_file	is_file(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/importlib/resources/simple.py:82-83.
 Lib/importlib/resources/simple.py	85	86	ResourceHandle.is_dir	is_dir(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/importlib/resources/simple.py:85-86.
-Lib/importlib/resources/simple.py	88	92	ResourceHandle.open	open(self, mode='r', *args, **kwargs)	todo		
+Lib/importlib/resources/simple.py	88	92	ResourceHandle.open	open(self, mode='r', *args, **kwargs)	modelled	bytecode-wp-w19h-Lib-importlib-resources-simple-py-ResourceHandle-open	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/simple.py	94	95	ResourceHandle.joinpath	joinpath(self, name)	modelled	bytecode-wp-w11l-Lib-importlib-resources-simple-py-ResourceHandle-joinpath	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/simple.py	105	106	TraversableReader.files	files(self)	todo		
