@@ -3,6 +3,7 @@ import PyLean.CoreLibs.CalStat.StatSqrt
 import PyLean.CoreLibs.CalStat.StatExact
 import PyLean.CoreLibs.CalStat.StatFix
 import PyLean.CoreLibs.CalStat.OpenProofs
+import PyLean.CoreLibs.CalStat.OpenRefutations
 
 /-! Registry entries for `Lib/statistics.py`. -/
 
@@ -188,10 +189,10 @@ def statisticsEntries : List Entry := [
   re "decimal-sqrt-half-even" "calstat-statistics-decimal-sqrt-tie" ["_decimal_sqrt_of_frac"]
     "Whenever sqrt(n/m) is rational, _decimal_sqrt_of_frac(n, m) is its 28-digit half-even rounding."
     "Lib/statistics.py:1732 (docstring: correctly rounded)" ``DecimalSqrtHalfEven ``decimalSqrtHalfEven_refuted,
-  op "decimal-sqrt-nearest" ["_decimal_sqrt_of_frac"]
+  re "decimal-sqrt-nearest" "calstat-decexp-fuel-exhaustion" ["_decimal_sqrt_of_frac"]
     "_decimal_sqrt_of_frac(n, m) is a nearest 28-digit value to sqrt(n/m), ties either way."
     "narrowing of decimal-sqrt-half-even"
-    "Needs: the sticky-digit argument that decSqrtFin is the 28-digit rounding of the root of the rounded quotient, the 0.5-ulp error of that quotient, and a 1.5-ulp bound so that one neighbour step suffices, including at powers of ten. Smoke-tested on 100000 random and tie cases." ``DecimalSqrtNearest,
+    ``DecimalSqrtNearest ``OpenRefutations.decimalSqrtNearest_refuted,
   re "quantiles-inclusive-in-range" "calstat-statistics-quantiles-inclusive-outside-range" ["quantiles"]
     "With method='inclusive' every cut point of finite float data lies between the minimum and the maximum."
     "Lib/statistics.py:1188-1190" ``QuantilesInclusiveInRange ``quantilesInclusiveInRange_refuted,

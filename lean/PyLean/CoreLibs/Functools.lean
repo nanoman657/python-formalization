@@ -26,15 +26,63 @@ def LruRecency : Prop :=
     (driveC cfg (fuel + 2) ks emptyC).2.links.map Prod.fst =
       (recencyOf ks).drop ((recencyOf ks).length - m)
 
-/-- The C3 merge as the type machinery runs it. -/
+/-- The C3 merge as the type machinery runs it, with sufficient merge fuel. -/
 def BuiltinC3 (W : World) : Prop :=
-  ∀ (fuel : Nat) (c : Cls), c3Merge fuel ([[c]] ++ (W.bases c).map W.mro ++ [W.bases c]) = .ok (W.mro c)
+  ∀ (c : Cls),
+    let seqs := [[c]] ++ (W.bases c).map W.mro ++ [W.bases c]
+    c3Merge ((seqs.map List.length).sum + 1) seqs = .ok (W.mro c)
 
 /-- Without `abcs`, `_c3_mro` is the built-in linearization: "works exactly like the built-in C3 linearization
 used for method resolution". The source splits the bases at the last ABC, which C3 does not, so this needs
 that the split cannot change a consistent merge. -/
 def C3MroMatchesBuiltin : Prop :=
-  ∀ (W : World) (fuel : Nat) (cls : Cls), BuiltinC3 W → c3Mro W (fuel + 1) cls [] = .ok (W.mro cls)
+  ∀ (W : World) (fuel : Nat) (cls : Cls), BuiltinC3 W →
+    c3Mro W (fuel + 1) cls [] ≠ .error .modelFuel →
+    c3Mro W (fuel + 1) cls [] = .ok (W.mro cls)
+
+/-- Real CPython 3.15.2 counterexample (`0=object, 2=B(ABCMeta), 3=C, 4=A(C), 6=Cls(A,B,C)`):
+splitting `bases` at `B` removes `C` from `[A, B, C]`'s tail, flipping `B` and `C`. -/
+private def ceWorldC3 : World where
+  bases
+    | 2 => [0]
+    | 3 => [0]
+    | 4 => [3]
+    | 6 => [4, 2, 3]
+    | _ => []
+  mro
+    | 0 => [0]
+    | 2 => [2, 0]
+    | 3 => [3, 0]
+    | 4 => [4, 3, 0]
+    | 6 => [6, 4, 2, 3, 0]
+    | c => [c]
+  isSub _ _ := .ok false
+  isAbc c := c == 2
+  subclasses _ := []
+  isType _ := true
+  isAlias _ := false
+
+theorem c3MroMatchesBuiltin_refuted : ¬ C3MroMatchesBuiltin := by
+  intro h
+  have hbc : BuiltinC3 ceWorldC3 := by
+    intro c
+    match c with
+    | 0 => decide
+    | 1 => decide
+    | 2 => decide
+    | 3 => decide
+    | 4 => decide
+    | 5 => decide
+    | 6 => decide
+    | n + 7 =>
+      change c3Merge (1 + (0 + (0 + 0)) + 1) [[n + 7], []] = .ok [n + 7]
+      simp [c3Merge, candidateOf]
+      rfl
+  have hrun : c3Mro ceWorldC3 4 6 [] = .ok [6, 4, 3, 2, 0] := by decide
+  have hres := h ceWorldC3 3 6 hbc (by rw [hrun]; intro he; cases he)
+  rw [hrun] at hres
+  have : ([6, 4, 3, 2, 0] : List Cls) = [6, 4, 2, 3, 0] := Except.ok.inj hres
+  cases this
 
 private theorem dropLastP_map_fst (key : Nat) : ∀ (l : List (Nat × Nat)),
     (l.map Prod.fst).Nodup →
@@ -1059,12 +1107,14 @@ def entries : List Entry := [
     thm := some ``c3MroHookPropagates_proven },
   { id := "corelibs-functools-c3-mro-builtin"
     pyFile := file
-    pyFns := []
+    pyFns := ["_c3_mro"]
     statement := "Without abcs, _c3_mro is the built-in linearization."
     source := "docstring"
-    status := .open
+    status := .refuted
     prop := ``C3MroMatchesBuiltin
-    notes := "VACUITY BUG FOUND: BuiltinC3 W quantifies ∀ fuel : Nat including fuel=0 where c3Merge 0 _ = .error .modelFuel, making the hypothesis vacuously false. Restate with sufficient fuel before proving." },
+    thm := some ``c3MroMatchesBuiltin_refuted
+    bug := some "functools-c3-mro-splits-at-abc"
+    notes := "Real CPython 3.15.2 bug confirmed against functools._c3_mro: class B(metaclass=ABCMeta), class C, class A(C), class Cls(A, B, C) gives __mro__=[Cls,A,B,C,object] vs _c3_mro=[Cls,A,C,B,object] because splitting bases at B removes C from the tail constraint. BuiltinC3/C3MroMatchesBuiltin also fixed to use sufficient fuel (non-vacuous)." },
   { id := "corelibs-functools-compose-selects"
     pyFile := file
     pyFns := ["_compose_mro", "_compose_mro.is_related", "_compose_mro.is_strict_base"]

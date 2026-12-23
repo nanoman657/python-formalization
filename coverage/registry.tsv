@@ -626,7 +626,7 @@ decimal-truediv-specials	proven	Lib/_pydecimal.py	Decimal.__truediv__,DivisionBy
 decimal-truediv-core	proven	Lib/_pydecimal.py	Decimal.__truediv__,_WorkRep.__init__
 decimal-divmod-consistent	proven	Lib/_pydecimal.py	Decimal.__divmod__,Decimal.__mod__,Decimal.__floordiv__,Decimal._divide,Decimal._fix
 decimal-floordiv-twins-agree	refuted	Lib/_pydecimal.py	Decimal.__floordiv__,Decimal._divide
-decimal-floordiv-twins-in-range	open	Lib/_pydecimal.py	Decimal.__floordiv__,Decimal._divide
+decimal-floordiv-twins-in-range	refuted	Lib/_pydecimal.py	Decimal.__floordiv__,Decimal._divide
 decimal-tuple-twins-agree	refuted	Lib/_pydecimal.py	Decimal.__new__,dectuple_as_str,PyDecType_FromCStringExact,Decimal.__str__,dec_str
 decimal-tuple-twins-agree-int-digits	proven	Lib/_pydecimal.py	Decimal.__new__,dectuple_as_str,PyDecType_FromCStringExact,Decimal.__str__,dec_str
 decimal-format-c-accepts-only-py	refuted	Modules/_decimal/_decimal.c	_decimal_Decimal___format___impl
@@ -4016,7 +4016,7 @@ corelibs-functools-lru-recency	proven	Lib/functools.py
 corelibs-functools-c3-merge	proven	Lib/functools.py	_c3_merge
 corelibs-functools-c3-mro-abcs	proven	Lib/functools.py	_c3_mro
 corelibs-functools-c3-mro-hook	proven	Lib/functools.py	_c3_mro
-corelibs-functools-c3-mro-builtin	open	Lib/functools.py	
+corelibs-functools-c3-mro-builtin	refuted	Lib/functools.py	_c3_mro
 corelibs-functools-compose-selects	proven	Lib/functools.py	_compose_mro,_compose_mro.is_related,_compose_mro.is_strict_base
 corelibs-functools-compose-drops	proven	Lib/functools.py	_compose_mro,_compose_mro.is_related
 corelibs-functools-find-impl	proven	Lib/functools.py	_find_impl
@@ -4489,7 +4489,7 @@ calstat-statistics-from-samples-short	proven	statistics.py	NormalDist.from_sampl
 calstat-statistics-sqrtprod-accurate	refuted	statistics.py	_sqrtprod
 calstat-statistics-correlation-proportional	refuted	statistics.py	correlation,_sqrtprod
 calstat-statistics-decimal-sqrt-half-even	refuted	statistics.py	_decimal_sqrt_of_frac
-calstat-statistics-decimal-sqrt-nearest	open	statistics.py	_decimal_sqrt_of_frac
+calstat-statistics-decimal-sqrt-nearest	refuted	statistics.py	_decimal_sqrt_of_frac
 calstat-statistics-quantiles-inclusive-in-range	refuted	statistics.py	quantiles
 calstat-statistics-quantiles-hf	proven	statistics.py	quantiles
 calstat-statistics-quantiles-iter	proven	statistics.py	quantiles

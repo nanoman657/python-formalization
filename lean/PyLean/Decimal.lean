@@ -10,6 +10,7 @@ import PyLean.Decimal.ParseAgree
 import PyLean.Decimal.OpenProps
 import PyLean.Decimal.DivisionProps
 import PyLean.Decimal.ExactProps
+import PyLean.Decimal.OpenRefutations
 import PyLean.Decimal.Pow10Refute
 import PyLean.Decimal.FixExact
 import PyLean.Decimal.ContextExact
@@ -464,8 +465,9 @@ def entries : List Entry := [
     pyFns := ["Decimal.__floordiv__", "Decimal._divide"]
     statement := "In a context with Emin <= 0 and Emax >= prec - 1, a returning // gives the same value and flags in both twins, for finite operands with a non-zero divisor."
     source := "narrowed version of decimal-floordiv-twins-agree"
-    status := .open, prop := ``FloordivTwinsAgreeInRange
-    notes := "Missing: joining DivideCorrect to mpdDivmodFin and cOp. fix_int, the main lemma, is proven." },
+    status := .refuted, prop := ``FloordivTwinsAgreeInRange, thm := some ``floordivTwinsAgreeInRange_refuted
+    bug := some "decimal-pydecimal-pow10-float-misfire"
+    notes := "Refuted at prec=355861594, emin=-999999, emax=355861594, traps=[]: floordivD returns NaN+InvalidOperation via Pow10Refute.divideD_misfire while floordivC returns the finite exact quotient." },
   { id := "decimal-tuple-twins-agree", pyFile := "Lib/_pydecimal.py"
     pyFns := ["Decimal.__new__", "dectuple_as_str", "PyDecType_FromCStringExact", "Decimal.__str__", "dec_str"]
     statement := "For every tuple (sign, digits, exp) with |exp| <= 10**17 and at most 10**17 digits, if _pydecimal.Decimal(t) succeeds then _decimal.Decimal(t) succeeds and str() of both agree."
