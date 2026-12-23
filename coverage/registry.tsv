@@ -1302,7 +1302,7 @@ set-disjoint-refines	proven	Objects/setobject.c	set_isdisjoint_impl
 set-add-trusts-yes	proven	Objects/setobject.c	set_add_entry_takeref
 set-hash-failure	proven	Objects/setobject.c	set_add_key,set_contains_key,set_discard_key
 set-hash-failure-unchanged	refuted	Objects/setobject.c	set_add_key,set_contains_key,set_discard_key
-odict-twins-agree	open	Objects/odictobject.c	_odict_get_index,_odict_resize,_odict_add_new_node,_odict_remove_node
+odict-twins-agree	refuted	Objects/odictobject.c	_odict_get_index,_odict_resize,_odict_add_new_node,_odict_remove_node
 dict-view-len	proven	Objects/dictobject.c	
 dict-view-iter-order	proven	Objects/dictobject.c	dictkeys_iter,dictitems_iter,dictvalues_iter,dictkeys_reversed,dictitems_reversed,dictvalues_reversed
 dict-keys-view-contains	proven	Objects/dictobject.c	

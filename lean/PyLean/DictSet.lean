@@ -23,6 +23,7 @@ import PyLean.DictSet.FromKeys315
 import PyLean.DictSet.Update315
 import PyLean.DictSet.Iter315
 import PyLean.DictSet.Geometry315
+import PyLean.DictSet.ODictRefute
 
 /-!
 `Objects/dictobject.c`, `Objects/setobject.c`, `Objects/odictobject.c`, CPython 3.15.2.
@@ -480,9 +481,10 @@ def entries : List Entry := [
   { id := "odict-twins-agree", pyFile := "Objects/odictobject.c",
     pyFns := ["_odict_get_index", "_odict_resize", "_odict_add_new_node", "_odict_remove_node"]
     statement := "For keys keeping the contract, the C and pure-Python OrderedDict hold the same keys in the same order after any program of __setitem__, __delitem__ and move_to_end."
-    source := "odictobject.c:3-4: necessarily explicitly equivalent to the pure Python class", status := .open
-    prop := ``OdictTwinsAgree
-    notes := "Not proved. Needs an invariant tying od_fast_nodes to dk_entries across the deferred _odict_resize, and one for the link heap." },
+    source := "odictobject.c:3-4: necessarily explicitly equivalent to the pure Python class", status := .refuted
+    prop := ``OdictTwinsAgree, thm := some ``odictTwinsAgree_refuted
+    bug := some "odict-py-setitem-oom-corrupts-links"
+    notes := "Refuted: pyodSetItem (Lib/collections/__init__.py:119-131) inserts into __map and links into __root before dict.__setitem__ with no rollback on MemoryError, whereas odictSetItemKnownHash (Objects/odictobject.c:1636-1652) updates dict first; with independent P.isStr/Q.isStr at M0 = usableFraction (2^62) + 1, C ends with nodes.length <= M0 while Py leaves keysList.length = M0 + 1." },
   { id := "dict-view-len", pyFile := "Objects/dictobject.c",
     pyFns := []
     statement := "The length of any view of a well-formed dict is the length of the association list."
