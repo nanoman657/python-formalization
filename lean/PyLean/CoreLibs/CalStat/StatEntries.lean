@@ -4,6 +4,7 @@ import PyLean.CoreLibs.CalStat.StatExact
 import PyLean.CoreLibs.CalStat.StatFix
 import PyLean.CoreLibs.CalStat.OpenProofs
 import PyLean.CoreLibs.CalStat.OpenRefutations
+import PyLean.CoreLibs.CalStat.HypotRefute
 
 /-! Registry entries for `Lib/statistics.py`. -/
 
@@ -160,10 +161,9 @@ def statisticsEntries : List Entry := [
   st "normaldist-sum" ["NormalDist.__add__", "NormalDist.__sub__"]
     "X + Y and X - Y add and subtract the means and take hypot of the sigmas; the means of X + Y and Y + X agree."
     "docstrings" ``NormalDistSum ``normalDistSum_proven,
-  op "normaldist-hypot-commutes" ["NormalDist.__add__"]
+  re "normaldist-hypot-commutes" "calstat-normaldist-hypot-noncommutative" ["NormalDist.__add__"]
     "hypot(a, b) == hypot(b, a) for finite a, b, so X + Y == Y + X."
-    "invariant"
-    "vector_norm accumulates in argument order, so it needs an error analysis of the compensated sum; a scan of 300000 random pairs found no difference." ``HypotCommutes,
+    "invariant" ``HypotCommutes ``hypotCommutes_refuted,
   st "normaldist-eq-hash" ["NormalDist.__eq__", "NormalDist.__hash__", "NormalDist.__repr__"]
     "__eq__ is symmetric, equal objects hash equal whatever the identity hash of a NaN field, also for 0.0 and -0.0, and __repr__ shows type(self).__name__, mu and sigma with repr(float)."
     "docstrings" ``NormalDistEqHash ``normalDistEqHash_proven,

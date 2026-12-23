@@ -28,6 +28,7 @@ import PyLean.Decimal.EngExact
 import PyLean.Decimal.MiscExact
 import PyLean.Decimal.RatioExact
 import PyLean.Decimal.OpenProofs
+import PyLean.Decimal.ParseConverse
 
 /-!
 `Lib/_pydecimal.py` vs `Modules/_decimal/` (libmpdec), CPython 3.15.2.
@@ -197,7 +198,7 @@ def entries : List Entry := [
     pyFns := ["Decimal.__new__", "PyDecType_FromUnicodeExactWS", "numeric_as_ascii"]
     statement := "For every string s, if _decimal.Decimal(s) returns a value, _pydecimal.Decimal(s) returns the same value or raises the int-limit ValueError."
     source := "twin agreement (narrowed version of decimal-parse-py-accepts-c)"
-    status := .open, prop := ``ParseConverse
+    status := .proven, prop := ``ParseConverse, thm := some ``parseConverse_proven
     notes := "Missing: inverting mpd_qset_string's scanner into the regex's accepted shape, the mirror image of ParseAgree.lean. The difftest finds no counterexample." },
   { id := "decimal-as-tuple-roundtrip", pyFile := "Lib/_pydecimal.py"
     pyFns := ["Decimal.as_tuple", "_decimal_Decimal_as_tuple_impl", "dectuple_as_str"]

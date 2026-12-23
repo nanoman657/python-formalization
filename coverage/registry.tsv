@@ -583,7 +583,7 @@ decimal-shift-exact	proven	Lib/_pydecimal.py	Decimal.shift
 decimal-sub-exact	proven	Lib/_pydecimal.py	Decimal.__sub__,Decimal.__add__,_normalize,_WorkRep.__init__
 decimal-mul-overflow-correct	proven	Lib/_pydecimal.py	Decimal.__mul__,Decimal._fix,Overflow.handle
 decimal-mul-subnormal-correct	proven	Lib/_pydecimal.py	Decimal.__mul__,Decimal._fix
-decimal-parse-converse	open	Lib/_pydecimal.py	Decimal.__new__,PyDecType_FromUnicodeExactWS,numeric_as_ascii
+decimal-parse-converse	proven	Lib/_pydecimal.py	Decimal.__new__,PyDecType_FromUnicodeExactWS,numeric_as_ascii
 decimal-as-tuple-roundtrip	proven	Lib/_pydecimal.py	Decimal.as_tuple,_decimal_Decimal_as_tuple_impl,dectuple_as_str
 decimal-normalize-correct	proven	Lib/_pydecimal.py	Decimal.normalize,Decimal._fix
 decimal-copy-ops-correct	proven	Lib/_pydecimal.py	Decimal.copy_abs,Decimal.copy_negate,Decimal.copy_sign,Decimal.compare_total_mag
@@ -4481,7 +4481,7 @@ calstat-statistics-kde-cdf-outside	proven	statistics.py	kde
 calstat-statistics-normaldist-init	proven	statistics.py	NormalDist.__init__,NormalDist.mean,NormalDist.median,NormalDist.mode,NormalDist.stdev,NormalDist.variance,NormalDist.__getstate__,NormalDist.__setstate__
 calstat-statistics-normaldist-arith	proven	statistics.py	NormalDist.__add__,NormalDist.__sub__,NormalDist.__mul__,NormalDist.__truediv__,NormalDist.__pos__,NormalDist.__neg__,NormalDist.__rsub__
 calstat-statistics-normaldist-sum	proven	statistics.py	NormalDist.__add__,NormalDist.__sub__
-calstat-statistics-normaldist-hypot-commutes	open	statistics.py	NormalDist.__add__
+calstat-statistics-normaldist-hypot-commutes	refuted	statistics.py	NormalDist.__add__
 calstat-statistics-normaldist-eq-hash	proven	statistics.py	NormalDist.__eq__,NormalDist.__hash__,NormalDist.__repr__
 calstat-statistics-normaldist-undefined	proven	statistics.py	NormalDist.pdf,NormalDist.cdf,NormalDist.zscore,NormalDist.overlap,NormalDist.inv_cdf
 calstat-statistics-inv-cdf-centre	proven	statistics.py	NormalDist.inv_cdf,NormalDist.quantiles,NormalDist.samples,_normal_dist_inv_cdf

@@ -4,7 +4,7 @@
   "meter_source": "fallback_diff_bytes",
   "transcript_path": "",
   "start_usage": null,
-  "total_iet": 7071852.0,
-  "last_phase": "p3b-asyncio-complex-datetime",
+  "total_iet": 7443812.0,
+  "last_phase": "p3c1-hypot-parseconverse",
   "init_utc": "2026-12-23T04:42:39Z"
 }
