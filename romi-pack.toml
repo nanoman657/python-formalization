@@ -1,0 +1,39 @@
+schema_version = 1
+
+[pack]
+id = "python"
+display_name = "CPython 3.15.2"
+language_extensions = [".py"]
+runtime_version = "3.15.2"
+upstream_repo = "python/cpython"
+upstream_commit = "5e58eaad7c58df58dfa8ea549c87996e01dd1077"
+
+[lean]
+package_name = "PyLean"
+lean_dir = "lean"
+toolchain_file = "lean/lean-toolchain"
+core_module = "PyLean.Core"
+diff_core_module = "PyLean.DiffCore"
+registry_module = "PyLean.Registry"
+
+[cache]
+# Option C: per-area compressed tarballs + cache-manifest.json on GitHub Releases.
+# Upgrading to Cloudflare R2 / S3 later only requires updating these two URL templates.
+mode = "per-area"
+format = "zst"
+manifest_url_template = "https://github.com/nanoman657/python-formalization/releases/download/cache-{git_sha}/cache-manifest.json"
+area_url_template = "https://github.com/nanoman657/python-formalization/releases/download/cache-{git_sha}/{filename}"
+
+[adapters]
+gen_index = ["python3", "adapters/gen_index.py"]
+extract = ["python3", "adapters/extract.py"]
+diff_runner = ["python3", "adapters/diff_runner.py"]
+pack_cache = ["python3", "adapters/pack_cache.py"]
+repro_cmd = ["python3", "{script}"]
+# Optional v2 deterministic bytecode frontend (ROMI spec Section 4.10):
+# lower = ["python3", "adapters/lower.py"]
+# vm_module = "PyLean.Bytecode.Exec"
+
+[prompts]
+language_pitfalls = "language_pitfalls.md"
+review_addendum = "coverage/REVIEW_PROMPT.md"
