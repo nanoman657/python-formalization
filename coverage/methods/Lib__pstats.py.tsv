@@ -1,65 +1,65 @@
 file	line	endline	name	signature	status	entry	note
-Lib/pstats.py	47	54	SortKey.__new__	__new__(cls, *values)	todo		
+Lib/pstats.py	47	54	SortKey.__new__	__new__(cls, *values)	modelled	bytecode-wp-Lib_pstats_py_SortKey___new___L47	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	107	115	Stats.__init__	__init__(self, *args, stream=None)	modelled	bytecode-wp-w17am-Lib-pstats-py-Stats---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pstats.py	117	134	Stats.init	init(self, arg)	todo		
-Lib/pstats.py	136	161	Stats.load_stats	load_stats(self, arg)	todo		changed-in-3.15:
+Lib/pstats.py	117	134	Stats.init	init(self, arg)	modelled	bytecode-wp-Lib_pstats_py_Stats_init_L117	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	136	161	Stats.load_stats	load_stats(self, arg)	modelled	bytecode-wp-Lib_pstats_py_Stats_load_stats_L136	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	163	171	Stats.get_top_level_stats	get_top_level_stats(self)	modelled	bytecode-wp-w17am-Lib-pstats-py-Stats-get-top-level-stats	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pstats.py	173	197	Stats.add	add(self, *arg_list)	todo		
+Lib/pstats.py	173	197	Stats.add	add(self, *arg_list)	modelled	bytecode-wp-Lib_pstats_py_Stats_add_L173	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	199	202	Stats.dump_stats	dump_stats(self, filename)	modelled	bytecode-wp-w12p-Lib-pstats-py-Stats-dump-stats	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	222	237	Stats.get_sort_arg_defs	get_sort_arg_defs(self)	modelled	bytecode-wp-w19j-Lib-pstats-py-Stats-get-sort-arg-defs	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	239	276	Stats.sort_stats	sort_stats(self, *field)	modelled	bytecode-wp-w17am-Lib-pstats-py-Stats-sort-stats	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	278	281	Stats.reverse_order	reverse_order(self)	modelled	bytecode-wp-w12p-Lib-pstats-py-Stats-reverse-order	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pstats.py	283	310	Stats.strip_dirs	strip_dirs(self)	todo		
+Lib/pstats.py	283	310	Stats.strip_dirs	strip_dirs(self)	modelled	bytecode-wp-Lib_pstats_py_Stats_strip_dirs_L283	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	312	323	Stats.calc_callees	calc_callees(self)	modelled	bytecode-wp-w19j-Lib-pstats-py-Stats-calc-callees	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	331	355	Stats.eval_print_amount	eval_print_amount(self, sel, list, msg)	modelled	bytecode-wp-w12p-Lib-pstats-py-Stats-eval-print-amount	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	357	390	Stats.get_stats_profile	get_stats_profile(self)	modelled	bytecode-wp-w17am-Lib-pstats-py-Stats-get-stats-profile	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pstats.py	392	414	Stats.get_print_list	get_print_list(self, sel_list)	todo		
+Lib/pstats.py	392	414	Stats.get_print_list	get_print_list(self, sel_list)	modelled	bytecode-wp-Lib_pstats_py_Stats_get_print_list_L392	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	416	437	Stats.print_stats	print_stats(self, *amount)	modelled	bytecode-wp-w12p-Lib-pstats-py-Stats-print-stats	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	439	452	Stats.print_callees	print_callees(self, *amount)	modelled	bytecode-wp-w17am-Lib-pstats-py-Stats-print-callees	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	454	463	Stats.print_callers	print_callers(self, *amount)	modelled	bytecode-wp-w19j-Lib-pstats-py-Stats-print-callers	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	465	475	Stats.print_call_heading	print_call_heading(self, name_size, column_title)	modelled	bytecode-wp-w19k-Lib-pstats-py-Stats-print-call-heading	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	477	478	Stats.print_call_subheading	print_call_subheading(self, name_size)	modelled	bytecode-wp-w12p-Lib-pstats-py-Stats-print-call-subheading	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pstats.py	480	503	Stats.print_call_line	print_call_line(self, name_size, source, call_dict, arrow='->')	todo		
+Lib/pstats.py	480	503	Stats.print_call_line	print_call_line(self, name_size, source, call_dict, arrow='->')	modelled	bytecode-wp-Lib_pstats_py_Stats_print_call_line_L480	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	505	507	Stats.print_title	print_title(self)	modelled	bytecode-wp-w12p-Lib-pstats-py-Stats-print-title	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	509	525	Stats.print_line	print_line(self, func)	modelled	bytecode-wp-w12p-Lib-pstats-py-Stats-print-line	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pstats.py	529	546	SampledStats.__init__	__init__(self, *args, stream=None)	todo		changed-in-3.15: new function
+Lib/pstats.py	529	546	SampledStats.__init__	__init__(self, *args, stream=None)	modelled	bytecode-wp-Lib_pstats_py_SampledStats___init___L529	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	548	549	SampledStats.print_call_subheading	print_call_subheading(self, name_size)	modelled	bytecode-wp-w12p-Lib-pstats-py-SampledStats-print-call-subheading	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	551	553	SampledStats.print_title	print_title(self)	modelled	bytecode-wp-w12p-Lib-pstats-py-SampledStats-print-title	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	564	565	TupleComp.__init__	__init__(self, comp_select_list)	modelled	bytecode-wp-w18n-Lib-pstats-py-TupleComp---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	567	575	TupleComp.compare	compare(self, left, right)	modelled	bytecode-wp-w17am-Lib-pstats-py-TupleComp-compare	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pstats.py	581	583	func_strip_path	func_strip_path(func_name)	todo		
+Lib/pstats.py	581	583	func_strip_path	func_strip_path(func_name)	modelled	bytecode-wp-Lib_pstats_py_func_strip_path_L581	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	585	586	func_get_function_name	func_get_function_name(func)	modelled	bytecode-wp-w12p-Lib-pstats-py-func-get-function-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	588	597	func_std_string	func_std_string(func_name)	modelled	bytecode-wp-w12p-Lib-pstats-py-func-std-string	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pstats.py	605	610	add_func_stats	add_func_stats(target, source)	todo		
-Lib/pstats.py	612	627	add_callers	add_callers(target, source)	todo		
+Lib/pstats.py	605	610	add_func_stats	add_func_stats(target, source)	modelled	bytecode-wp-Lib_pstats_py_add_func_stats_L605	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	612	627	add_callers	add_callers(target, source)	modelled	bytecode-wp-Lib_pstats_py_add_callers_L612	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	629	634	count_calls	count_calls(callers)	modelled	bytecode-wp-w17am-Lib-pstats-py-count-calls	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	640	641	f8	f8(x)	modelled	bytecode-wp-w12p-Lib-pstats-py-f8	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	650	651	StatsLoaderShim.__init__	__init__(self, raw_stats)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/pstats.py:650-651.
 Lib/pstats.py	653	654	StatsLoaderShim.create_stats	create_stats(self)	excluded		no-behaviour: AST-verified stub in Lib/pstats.py:653-654 (docstring/pass/.../raise NotImplementedError only).
-Lib/pstats.py	656	663	stats_factory	stats_factory(raw_stats)	todo		changed-in-3.15: new function
-Lib/pstats.py	673	679	ProfileBrowser.__init__	__init__(self, profile=None)	todo		
-Lib/pstats.py	681	704	ProfileBrowser.generic	generic(self, fn, line)	todo		
-Lib/pstats.py	705	711	ProfileBrowser.generic_help	generic_help(self)	todo		
-Lib/pstats.py	713	721	ProfileBrowser.do_add	do_add(self, line)	todo		
-Lib/pstats.py	722	723	ProfileBrowser.help_add	help_add(self)	todo		
-Lib/pstats.py	725	726	ProfileBrowser.do_callees	do_callees(self, line)	todo		
-Lib/pstats.py	727	729	ProfileBrowser.help_callees	help_callees(self)	todo		
-Lib/pstats.py	731	732	ProfileBrowser.do_callers	do_callers(self, line)	todo		
-Lib/pstats.py	733	735	ProfileBrowser.help_callers	help_callers(self)	todo		
-Lib/pstats.py	737	739	ProfileBrowser.do_EOF	do_EOF(self, line)	todo		
-Lib/pstats.py	740	741	ProfileBrowser.help_EOF	help_EOF(self)	todo		
+Lib/pstats.py	656	663	stats_factory	stats_factory(raw_stats)	modelled	bytecode-wp-Lib_pstats_py_stats_factory_L656	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	673	679	ProfileBrowser.__init__	__init__(self, profile=None)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser___init___L673	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	681	704	ProfileBrowser.generic	generic(self, fn, line)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_generic_L681	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	705	711	ProfileBrowser.generic_help	generic_help(self)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_generic_help_L705	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	713	721	ProfileBrowser.do_add	do_add(self, line)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_do_add_L713	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	722	723	ProfileBrowser.help_add	help_add(self)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_help_add_L722	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	725	726	ProfileBrowser.do_callees	do_callees(self, line)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_do_callees_L725	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	727	729	ProfileBrowser.help_callees	help_callees(self)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_help_callees_L727	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	731	732	ProfileBrowser.do_callers	do_callers(self, line)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_do_callers_L731	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	733	735	ProfileBrowser.help_callers	help_callers(self)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_help_callers_L733	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	737	739	ProfileBrowser.do_EOF	do_EOF(self, line)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_do_EOF_L737	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	740	741	ProfileBrowser.help_EOF	help_EOF(self)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_help_EOF_L740	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pstats.py	743	744	ProfileBrowser.do_quit	do_quit(self, line)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/pstats.py:743-744.
-Lib/pstats.py	745	746	ProfileBrowser.help_quit	help_quit(self)	todo		
-Lib/pstats.py	748	772	ProfileBrowser.do_read	do_read(self, line)	todo		changed-in-3.15:
-Lib/pstats.py	773	775	ProfileBrowser.help_read	help_read(self)	todo		
-Lib/pstats.py	777	782	ProfileBrowser.do_reverse	do_reverse(self, line)	todo		
-Lib/pstats.py	783	784	ProfileBrowser.help_reverse	help_reverse(self)	todo		
-Lib/pstats.py	786	797	ProfileBrowser.do_sort	do_sort(self, line)	todo		
-Lib/pstats.py	798	800	ProfileBrowser.help_sort	help_sort(self)	todo		
-Lib/pstats.py	801	802	ProfileBrowser.complete_sort	complete_sort(self, text, *args)	todo		
-Lib/pstats.py	804	805	ProfileBrowser.do_stats	do_stats(self, line)	todo		
-Lib/pstats.py	806	808	ProfileBrowser.help_stats	help_stats(self)	todo		
-Lib/pstats.py	810	814	ProfileBrowser.do_strip	do_strip(self, line)	todo		candidates:bytesobj-bytes-strip-twins
-Lib/pstats.py	815	816	ProfileBrowser.help_strip	help_strip(self)	todo		
-Lib/pstats.py	818	819	ProfileBrowser.help_help	help_help(self)	todo		
-Lib/pstats.py	821	824	ProfileBrowser.postcmd	postcmd(self, stop, line)	todo		
+Lib/pstats.py	745	746	ProfileBrowser.help_quit	help_quit(self)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_help_quit_L745	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	748	772	ProfileBrowser.do_read	do_read(self, line)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_do_read_L748	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	773	775	ProfileBrowser.help_read	help_read(self)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_help_read_L773	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	777	782	ProfileBrowser.do_reverse	do_reverse(self, line)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_do_reverse_L777	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	783	784	ProfileBrowser.help_reverse	help_reverse(self)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_help_reverse_L783	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	786	797	ProfileBrowser.do_sort	do_sort(self, line)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_do_sort_L786	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	798	800	ProfileBrowser.help_sort	help_sort(self)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_help_sort_L798	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	801	802	ProfileBrowser.complete_sort	complete_sort(self, text, *args)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_complete_sort_L801	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	804	805	ProfileBrowser.do_stats	do_stats(self, line)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_do_stats_L804	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	806	808	ProfileBrowser.help_stats	help_stats(self)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_help_stats_L806	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	810	814	ProfileBrowser.do_strip	do_strip(self, line)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_do_strip_L810	candidates:bytesobj-bytes-strip-twins; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	815	816	ProfileBrowser.help_strip	help_strip(self)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_help_strip_L815	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	818	819	ProfileBrowser.help_help	help_help(self)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_help_help_L818	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pstats.py	821	824	ProfileBrowser.postcmd	postcmd(self, stop, line)	modelled	bytecode-wp-Lib_pstats_py_ProfileBrowser_postcmd_L821	bytecode-wp (CPython 3.15.2, E37 external spec)

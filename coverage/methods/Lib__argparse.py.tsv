@@ -1,20 +1,20 @@
 file	line	endline	name	signature	status	entry	note
-Lib/argparse.py	119	132	_AttributeHolder.__repr__	__repr__(self)	todo		
-Lib/argparse.py	134	135	_AttributeHolder._get_kwargs	_get_kwargs(self)	todo		
+Lib/argparse.py	119	132	_AttributeHolder.__repr__	__repr__(self)	modelled	bytecode-wp-Lib_argparse_py__AttributeHolder___repr___L119	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	134	135	_AttributeHolder._get_kwargs	_get_kwargs(self)	modelled	bytecode-wp-Lib_argparse_py__AttributeHolder__get_kwargs_L134	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	137	138	_AttributeHolder._get_args	_get_args(self)	modelled	bytecode-wp-w20b-Lib-argparse-py--AttributeHolder--get-args	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	141	150	_copy_items	_copy_items(items)	todo		
+Lib/argparse.py	141	150	_copy_items	_copy_items(items)	modelled	bytecode-wp-Lib_argparse_py__copy_items_L141	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	153	154	_identity	_identity(value)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/argparse.py:153-154.
-Lib/argparse.py	163	168	_ColorlessTheme.__getattr__	__getattr__(self, name)	todo		changed-in-3.15: new function
-Lib/argparse.py	180	209	HelpFormatter.__init__	__init__(self, prog, indent_increment=2, max_help_position=24, width=None)	todo		changed-in-3.15:
-Lib/argparse.py	211	216	HelpFormatter._set_color	_set_color(self, color, *, file=None)	todo		changed-in-3.15:
-Lib/argparse.py	218	225	HelpFormatter._get_theme_and_decolor	_get_theme_and_decolor(self)	todo		changed-in-3.15: new function
-Lib/argparse.py	228	231	HelpFormatter._theme	_theme(self)	todo		changed-in-3.15: new function
-Lib/argparse.py	234	237	HelpFormatter._decolor	_decolor(self)	todo		changed-in-3.15: new function
-Lib/argparse.py	243	245	HelpFormatter._indent	_indent(self)	todo		
-Lib/argparse.py	247	250	HelpFormatter._dedent	_dedent(self)	todo		
-Lib/argparse.py	254	258	HelpFormatter._Section.__init__	__init__(self, formatter, parent, heading=None)	todo		
-Lib/argparse.py	260	286	HelpFormatter._Section.format_help	format_help(self)	todo		
-Lib/argparse.py	288	289	HelpFormatter._add_item	_add_item(self, func, args)	todo		
+Lib/argparse.py	163	168	_ColorlessTheme.__getattr__	__getattr__(self, name)	modelled	bytecode-wp-Lib_argparse_py__ColorlessTheme___getattr___L163	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	180	209	HelpFormatter.__init__	__init__(self, prog, indent_increment=2, max_help_position=24, width=None)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter___init___L180	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	211	216	HelpFormatter._set_color	_set_color(self, color, *, file=None)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__set_color_L211	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	218	225	HelpFormatter._get_theme_and_decolor	_get_theme_and_decolor(self)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__get_theme_and_decolor_L218	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	228	231	HelpFormatter._theme	_theme(self)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__theme_L228	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	234	237	HelpFormatter._decolor	_decolor(self)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__decolor_L234	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	243	245	HelpFormatter._indent	_indent(self)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__indent_L243	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	247	250	HelpFormatter._dedent	_dedent(self)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__dedent_L247	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	254	258	HelpFormatter._Section.__init__	__init__(self, formatter, parent, heading=None)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__Section___init___L254	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	260	286	HelpFormatter._Section.format_help	format_help(self)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__Section_format_help_L260	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	288	289	HelpFormatter._add_item	_add_item(self, func, args)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__add_item_L288	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	295	299	HelpFormatter.start_section	start_section(self, heading)	modelled	bytecode-wp-w20c-Lib-argparse-py-HelpFormatter-start-section	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	301	303	HelpFormatter.end_section	end_section(self)	modelled	bytecode-wp-w20c-Lib-argparse-py-HelpFormatter-end-section	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	305	307	HelpFormatter.add_text	add_text(self, text)	modelled	bytecode-wp-w6a-Lib-argparse-py-HelpFormatter-add-text	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -22,125 +22,125 @@ Lib/argparse.py	309	312	HelpFormatter.add_usage	add_usage(self, usage, actions, 
 Lib/argparse.py	314	329	HelpFormatter.add_argument	add_argument(self, action)	modelled	bytecode-wp-w19a-Lib-argparse-py-HelpFormatter-add-argument	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	331	333	HelpFormatter.add_arguments	add_arguments(self, actions)	modelled	bytecode-wp-w20c-Lib-argparse-py-HelpFormatter-add-arguments	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	339	344	HelpFormatter.format_help	format_help(self)	modelled	bytecode-wp-w3a-Lib-argparse-py-HelpFormatter-format-help	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	346	349	HelpFormatter._join_parts	_join_parts(self, part_strings)	todo		
-Lib/argparse.py	351	439	HelpFormatter._format_usage	_format_usage(self, usage, actions, groups, prefix)	todo		
-Lib/argparse.py	441	442	HelpFormatter._is_long_option	_is_long_option(self, string)	todo		
-Lib/argparse.py	444	548	HelpFormatter._get_actions_usage_parts	_get_actions_usage_parts(self, actions, groups)	todo		
-Lib/argparse.py	550	557	HelpFormatter._format_text	_format_text(self, text)	todo		changed-in-3.15:
-Lib/argparse.py	559	575	HelpFormatter._apply_text_markup	_apply_text_markup(self, text)	todo		changed-in-3.15: new function
-Lib/argparse.py	577	630	HelpFormatter._format_action	_format_action(self, action)	todo		
-Lib/argparse.py	632	668	HelpFormatter._format_action_invocation	_format_action_invocation(self, action)	todo		
-Lib/argparse.py	670	683	HelpFormatter._metavar_formatter	_metavar_formatter(self, action, default_metavar)	todo		
-Lib/argparse.py	685	711	HelpFormatter._format_args	_format_args(self, action, default_metavar)	todo		
-Lib/argparse.py	713	762	HelpFormatter._expand_help	_expand_help(self, action)	todo		changed-in-3.15:
-Lib/argparse.py	764	772	HelpFormatter._iter_indented_subactions	_iter_indented_subactions(self, action)	todo		
-Lib/argparse.py	774	807	HelpFormatter._split_lines	_split_lines(self, text, width)	todo		changed-in-3.15:
-Lib/argparse.py	809	814	HelpFormatter._fill_text	_fill_text(self, text, width, indent)	todo		
-Lib/argparse.py	816	817	HelpFormatter._get_help_string	_get_help_string(self, action)	todo		
-Lib/argparse.py	819	820	HelpFormatter._get_default_metavar_for_optional	_get_default_metavar_for_optional(self, action)	todo		
-Lib/argparse.py	822	823	HelpFormatter._get_default_metavar_for_positional	_get_default_metavar_for_positional(self, action)	todo		
+Lib/argparse.py	346	349	HelpFormatter._join_parts	_join_parts(self, part_strings)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__join_parts_L346	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	351	439	HelpFormatter._format_usage	_format_usage(self, usage, actions, groups, prefix)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__format_usage_L351	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	441	442	HelpFormatter._is_long_option	_is_long_option(self, string)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__is_long_option_L441	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	444	548	HelpFormatter._get_actions_usage_parts	_get_actions_usage_parts(self, actions, groups)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__get_actions_usage_parts_L444	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	550	557	HelpFormatter._format_text	_format_text(self, text)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__format_text_L550	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	559	575	HelpFormatter._apply_text_markup	_apply_text_markup(self, text)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__apply_text_markup_L559	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	577	630	HelpFormatter._format_action	_format_action(self, action)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__format_action_L577	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	632	668	HelpFormatter._format_action_invocation	_format_action_invocation(self, action)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__format_action_invocation_L632	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	670	683	HelpFormatter._metavar_formatter	_metavar_formatter(self, action, default_metavar)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__metavar_formatter_L670	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	685	711	HelpFormatter._format_args	_format_args(self, action, default_metavar)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__format_args_L685	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	713	762	HelpFormatter._expand_help	_expand_help(self, action)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__expand_help_L713	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	764	772	HelpFormatter._iter_indented_subactions	_iter_indented_subactions(self, action)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__iter_indented_subactions_L764	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	774	807	HelpFormatter._split_lines	_split_lines(self, text, width)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__split_lines_L774	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	809	814	HelpFormatter._fill_text	_fill_text(self, text, width, indent)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__fill_text_L809	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	816	817	HelpFormatter._get_help_string	_get_help_string(self, action)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__get_help_string_L816	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	819	820	HelpFormatter._get_default_metavar_for_optional	_get_default_metavar_for_optional(self, action)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__get_default_metavar_for_optional_L819	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	822	823	HelpFormatter._get_default_metavar_for_positional	_get_default_metavar_for_positional(self, action)	modelled	bytecode-wp-Lib_argparse_py_HelpFormatter__get_default_metavar_for_positional_L822	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	833	834	RawDescriptionHelpFormatter._fill_text	_fill_text(self, text, width, indent)	modelled	bytecode-wp-w19a-Lib-argparse-py-RawDescriptionHelpFormatter--fill-text	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	844	845	RawTextHelpFormatter._split_lines	_split_lines(self, text, width)	modelled	bytecode-wp-w20c-Lib-argparse-py-RawTextHelpFormatter--split-lines	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	855	875	ArgumentDefaultsHelpFormatter._get_help_string	_get_help_string(self, action)	todo		changed-in-3.15:
-Lib/argparse.py	887	888	MetavarTypeHelpFormatter._get_default_metavar_for_optional	_get_default_metavar_for_optional(self, action)	todo		
-Lib/argparse.py	890	891	MetavarTypeHelpFormatter._get_default_metavar_for_positional	_get_default_metavar_for_positional(self, action)	todo		
-Lib/argparse.py	898	918	_get_action_name	_get_action_name(argument)	todo		
+Lib/argparse.py	855	875	ArgumentDefaultsHelpFormatter._get_help_string	_get_help_string(self, action)	modelled	bytecode-wp-Lib_argparse_py_ArgumentDefaultsHelpFormatter__get_help_string_L855	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	887	888	MetavarTypeHelpFormatter._get_default_metavar_for_optional	_get_default_metavar_for_optional(self, action)	modelled	bytecode-wp-Lib_argparse_py_MetavarTypeHelpFormatter__get_default_metavar_for_optional_L887	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	890	891	MetavarTypeHelpFormatter._get_default_metavar_for_positional	_get_default_metavar_for_positional(self, action)	modelled	bytecode-wp-Lib_argparse_py_MetavarTypeHelpFormatter__get_default_metavar_for_positional_L890	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	898	918	_get_action_name	_get_action_name(argument)	modelled	bytecode-wp-Lib_argparse_py__get_action_name_L898	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	928	930	ArgumentError.__init__	__init__(self, argument, message)	modelled	bytecode-wp-w20c-Lib-argparse-py-ArgumentError---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	932	938	ArgumentError.__str__	__str__(self)	modelled	bytecode-wp-w17b-Lib-argparse-py-ArgumentError---str--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1001	1023	Action.__init__	__init__(self, option_strings, dest, nargs=None, const=None, default=None, type=None, choices=None, required=False, help=None, metavar=None, deprecated=False)	modelled	bytecode-wp-w17b-Lib-argparse-py-Action---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	1025	1039	Action._get_kwargs	_get_kwargs(self)	todo		
+Lib/argparse.py	1025	1039	Action._get_kwargs	_get_kwargs(self)	modelled	bytecode-wp-Lib_argparse_py_Action__get_kwargs_L1025	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1041	1042	Action.format_usage	format_usage(self)	modelled	bytecode-wp-w3a-Lib-argparse-py-Action-format-usage	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1044	1045	Action.__call__	__call__(self, parser, namespace, values, option_string=None)	modelled	bytecode-wp-w3a-Lib-argparse-py-Action---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	1049	1087	BooleanOptionalAction.__init__	__init__(self, option_strings, dest, default=None, required=False, help=None, deprecated=False)	todo		changed-in-3.15:
+Lib/argparse.py	1049	1087	BooleanOptionalAction.__init__	__init__(self, option_strings, dest, default=None, required=False, help=None, deprecated=False)	modelled	bytecode-wp-Lib_argparse_py_BooleanOptionalAction___init___L1049	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1090	1092	BooleanOptionalAction.__call__	__call__(self, parser, namespace, values, option_string=None)	modelled	bytecode-wp-w3a-Lib-argparse-py-BooleanOptionalAction---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1094	1095	BooleanOptionalAction.format_usage	format_usage(self)	modelled	bytecode-wp-w3a-Lib-argparse-py-BooleanOptionalAction-format-usage	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	1100	1129	_StoreAction.__init__	__init__(self, option_strings, dest, nargs=None, const=None, default=None, type=None, choices=None, required=False, help=None, metavar=None, deprecated=False)	todo		
+Lib/argparse.py	1100	1129	_StoreAction.__init__	__init__(self, option_strings, dest, nargs=None, const=None, default=None, type=None, choices=None, required=False, help=None, metavar=None, deprecated=False)	modelled	bytecode-wp-Lib_argparse_py__StoreAction___init___L1100	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1131	1132	_StoreAction.__call__	__call__(self, parser, namespace, values, option_string=None)	modelled	bytecode-wp-w20c-Lib-argparse-py--StoreAction---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	1137	1154	_StoreConstAction.__init__	__init__(self, option_strings, dest, const=None, default=None, required=False, help=None, metavar=None, deprecated=False)	todo		
+Lib/argparse.py	1137	1154	_StoreConstAction.__init__	__init__(self, option_strings, dest, const=None, default=None, required=False, help=None, metavar=None, deprecated=False)	modelled	bytecode-wp-Lib_argparse_py__StoreConstAction___init___L1137	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1156	1157	_StoreConstAction.__call__	__call__(self, parser, namespace, values, option_string=None)	modelled	bytecode-wp-w20c-Lib-argparse-py--StoreConstAction---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	1162	1176	_StoreTrueAction.__init__	__init__(self, option_strings, dest, default=False, required=False, help=None, deprecated=False)	todo		
-Lib/argparse.py	1181	1195	_StoreFalseAction.__init__	__init__(self, option_strings, dest, default=True, required=False, help=None, deprecated=False)	todo		
-Lib/argparse.py	1200	1229	_AppendAction.__init__	__init__(self, option_strings, dest, nargs=None, const=None, default=None, type=None, choices=None, required=False, help=None, metavar=None, deprecated=False)	todo		
+Lib/argparse.py	1162	1176	_StoreTrueAction.__init__	__init__(self, option_strings, dest, default=False, required=False, help=None, deprecated=False)	modelled	bytecode-wp-Lib_argparse_py__StoreTrueAction___init___L1162	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1181	1195	_StoreFalseAction.__init__	__init__(self, option_strings, dest, default=True, required=False, help=None, deprecated=False)	modelled	bytecode-wp-Lib_argparse_py__StoreFalseAction___init___L1181	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1200	1229	_AppendAction.__init__	__init__(self, option_strings, dest, nargs=None, const=None, default=None, type=None, choices=None, required=False, help=None, metavar=None, deprecated=False)	modelled	bytecode-wp-Lib_argparse_py__AppendAction___init___L1200	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1231	1235	_AppendAction.__call__	__call__(self, parser, namespace, values, option_string=None)	modelled	bytecode-wp-w20c-Lib-argparse-py--AppendAction---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	1240	1258	_AppendConstAction.__init__	__init__(self, option_strings, dest, const=None, default=None, required=False, help=None, metavar=None, deprecated=False)	todo		
+Lib/argparse.py	1240	1258	_AppendConstAction.__init__	__init__(self, option_strings, dest, const=None, default=None, required=False, help=None, metavar=None, deprecated=False)	modelled	bytecode-wp-Lib_argparse_py__AppendConstAction___init___L1240	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1260	1264	_AppendConstAction.__call__	__call__(self, parser, namespace, values, option_string=None)	modelled	bytecode-wp-w20c-Lib-argparse-py--AppendConstAction---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	1269	1283	_CountAction.__init__	__init__(self, option_strings, dest, default=None, required=False, help=None, deprecated=False)	todo		
+Lib/argparse.py	1269	1283	_CountAction.__init__	__init__(self, option_strings, dest, default=None, required=False, help=None, deprecated=False)	modelled	bytecode-wp-Lib_argparse_py__CountAction___init___L1269	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1285	1289	_CountAction.__call__	__call__(self, parser, namespace, values, option_string=None)	modelled	bytecode-wp-w6a-Lib-argparse-py--CountAction---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	1294	1306	_HelpAction.__init__	__init__(self, option_strings, dest=SUPPRESS, default=SUPPRESS, help=None, deprecated=False)	todo		
+Lib/argparse.py	1294	1306	_HelpAction.__init__	__init__(self, option_strings, dest=SUPPRESS, default=SUPPRESS, help=None, deprecated=False)	modelled	bytecode-wp-Lib_argparse_py__HelpAction___init___L1294	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1308	1310	_HelpAction.__call__	__call__(self, parser, namespace, values, option_string=None)	modelled	bytecode-wp-w20c-Lib-argparse-py--HelpAction---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	1315	1330	_VersionAction.__init__	__init__(self, option_strings, version=None, dest=SUPPRESS, default=SUPPRESS, help=None, deprecated=False)	todo		
+Lib/argparse.py	1315	1330	_VersionAction.__init__	__init__(self, option_strings, version=None, dest=SUPPRESS, default=SUPPRESS, help=None, deprecated=False)	modelled	bytecode-wp-Lib_argparse_py__VersionAction___init___L1315	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1332	1339	_VersionAction.__call__	__call__(self, parser, namespace, values, option_string=None)	modelled	bytecode-wp-w6a-Lib-argparse-py--VersionAction---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	1346	1352	_SubParsersAction._ChoicesPseudoAction.__init__	__init__(self, name, aliases, help)	todo		
-Lib/argparse.py	1354	1377	_SubParsersAction.__init__	__init__(self, option_strings, prog, parser_class, dest=SUPPRESS, required=False, help=None, metavar=None)	todo		
-Lib/argparse.py	1379	1418	_SubParsersAction.add_parser	add_parser(self, name, *, deprecated=False, **kwargs)	todo		
+Lib/argparse.py	1346	1352	_SubParsersAction._ChoicesPseudoAction.__init__	__init__(self, name, aliases, help)	modelled	bytecode-wp-Lib_argparse_py__SubParsersAction__ChoicesPseudoAction___init___L1346	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1354	1377	_SubParsersAction.__init__	__init__(self, option_strings, prog, parser_class, dest=SUPPRESS, required=False, help=None, metavar=None)	modelled	bytecode-wp-Lib_argparse_py__SubParsersAction___init___L1354	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1379	1418	_SubParsersAction.add_parser	add_parser(self, name, *, deprecated=False, **kwargs)	modelled	bytecode-wp-Lib_argparse_py__SubParsersAction_add_parser_L1379	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1420	1421	_SubParsersAction._get_subactions	_get_subactions(self)	excluded		trivial: returns self._choices_actions (:1421), one field with no branch.
-Lib/argparse.py	1423	1458	_SubParsersAction.__call__	__call__(self, parser, namespace, values, option_string=None)	todo		
+Lib/argparse.py	1423	1458	_SubParsersAction.__call__	__call__(self, parser, namespace, values, option_string=None)	modelled	bytecode-wp-Lib_argparse_py__SubParsersAction___call___L1423	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1461	1465	_ExtendAction.__call__	__call__(self, parser, namespace, values, option_string=None)	modelled	bytecode-wp-w20c-Lib-argparse-py--ExtendAction---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1488	1498	FileType.__init__	__init__(self, mode='r', bufsize=-1, encoding=None, errors=None)	modelled	bytecode-wp-w6a-Lib-argparse-py-FileType---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1500	1518	FileType.__call__	__call__(self, string)	modelled	bytecode-wp-w17b-Lib-argparse-py-FileType---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	1520	1526	FileType.__repr__	__repr__(self)	todo		
+Lib/argparse.py	1520	1526	FileType.__repr__	__repr__(self)	modelled	bytecode-wp-Lib_argparse_py_FileType___repr___L1520	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1539	1541	Namespace.__init__	__init__(self, **kwargs)	modelled	bytecode-wp-w20c-Lib-argparse-py-Namespace---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1543	1546	Namespace.__eq__	__eq__(self, other)	modelled	bytecode-wp-w3a-Lib-argparse-py-Namespace---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1548	1549	Namespace.__contains__	__contains__(self, key)	modelled	bytecode-wp-w3a-Lib-argparse-py-Namespace---contains--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1554	1602	_ActionsContainer.__init__	__init__(self, description, prefix_chars, argument_default, conflict_handler)	modelled	bytecode-wp-w17b-Lib-argparse-py--ActionsContainer---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1608	1610	_ActionsContainer.register	register(self, registry_name, value, object)	modelled	bytecode-wp-w20c-Lib-argparse-py--ActionsContainer-register	candidates:calstat-statistics-kernels-centred; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	1612	1613	_ActionsContainer._registry_get	_registry_get(self, registry_name, value, default=None)	todo		
+Lib/argparse.py	1612	1613	_ActionsContainer._registry_get	_registry_get(self, registry_name, value, default=None)	modelled	bytecode-wp-Lib_argparse_py__ActionsContainer__registry_get_L1612	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1619	1626	_ActionsContainer.set_defaults	set_defaults(self, **kwargs)	modelled	bytecode-wp-w17b-Lib-argparse-py--ActionsContainer-set-defaults	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1628	1632	_ActionsContainer.get_default	get_default(self, dest)	modelled	bytecode-wp-w17b-Lib-argparse-py--ActionsContainer-get-default	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	1639	1696	_ActionsContainer.add_argument	add_argument(self, *args, **kwargs)	todo		
+Lib/argparse.py	1639	1696	_ActionsContainer.add_argument	add_argument(self, *args, **kwargs)	modelled	bytecode-wp-Lib_argparse_py__ActionsContainer_add_argument_L1639	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1698	1701	_ActionsContainer.add_argument_group	add_argument_group(self, *args, **kwargs)	modelled	bytecode-wp-w20c-Lib-argparse-py--ActionsContainer-add-argument-group	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	1703	1706	_ActionsContainer.add_mutually_exclusive_group	add_mutually_exclusive_group(self, **kwargs)	modelled	bytecode-wp-w20c-Lib-argparse-py--ActionsContainer-add-mutually-exclusive-group	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	1708	1727	_ActionsContainer._add_action	_add_action(self, action)	todo		
-Lib/argparse.py	1729	1730	_ActionsContainer._remove_action	_remove_action(self, action)	todo		
-Lib/argparse.py	1732	1776	_ActionsContainer._add_container_actions	_add_container_actions(self, container)	todo		
-Lib/argparse.py	1778	1793	_ActionsContainer._get_positional_kwargs	_get_positional_kwargs(self, dest, **kwargs)	todo		
-Lib/argparse.py	1795	1831	_ActionsContainer._get_optional_kwargs	_get_optional_kwargs(self, *args, **kwargs)	todo		changed-in-3.15:
-Lib/argparse.py	1833	1835	_ActionsContainer._pop_action_class	_pop_action_class(self, kwargs, default=None)	todo		
-Lib/argparse.py	1837	1844	_ActionsContainer._get_handler	_get_handler(self)	todo		
-Lib/argparse.py	1846	1858	_ActionsContainer._check_conflict	_check_conflict(self, action)	todo		
-Lib/argparse.py	1860	1867	_ActionsContainer._handle_conflict_error	_handle_conflict_error(self, action, conflicting_actions)	todo		
-Lib/argparse.py	1869	1881	_ActionsContainer._handle_conflict_resolve	_handle_conflict_resolve(self, action, conflicting_actions)	todo		
-Lib/argparse.py	1883	1889	_ActionsContainer._check_help	_check_help(self, action)	todo		
-Lib/argparse.py	1894	1922	_ArgumentGroup.__init__	__init__(self, container, title=None, description=None, **kwargs)	todo		
-Lib/argparse.py	1924	1927	_ArgumentGroup._add_action	_add_action(self, action)	todo		
-Lib/argparse.py	1929	1931	_ArgumentGroup._remove_action	_remove_action(self, action)	todo		
-Lib/argparse.py	1933	1934	_ArgumentGroup.add_argument_group	add_argument_group(self, *args, **kwargs)	todo		
-Lib/argparse.py	1938	1941	_MutuallyExclusiveGroup.__init__	__init__(self, container, required=False)	todo		
-Lib/argparse.py	1943	1949	_MutuallyExclusiveGroup._add_action	_add_action(self, action)	todo		
-Lib/argparse.py	1951	1953	_MutuallyExclusiveGroup._remove_action	_remove_action(self, action)	todo		
-Lib/argparse.py	1955	1956	_MutuallyExclusiveGroup.add_mutually_exclusive_group	add_mutually_exclusive_group(self, **kwargs)	todo		
-Lib/argparse.py	1958	1980	_prog_name	_prog_name(prog=None)	todo		
-Lib/argparse.py	2008	2069	ArgumentParser.__init__	__init__(self, prog=None, usage=None, description=None, epilog=None, parents=[], formatter_class=HelpFormatter, prefix_chars='-', fromfile_prefix_chars=None, argument_default=None, conflict_handler='error', add_help=True, allow_abbrev=True, exit_on_error=True, *, suggest_on_error=True, color=True)	todo		changed-in-3.15:
-Lib/argparse.py	2075	2084	ArgumentParser._get_kwargs	_get_kwargs(self)	todo		
-Lib/argparse.py	2090	2125	ArgumentParser.add_subparsers	add_subparsers(self, **kwargs)	todo		changed-in-3.15:
-Lib/argparse.py	2127	2132	ArgumentParser._add_action	_add_action(self, action)	todo		
-Lib/argparse.py	2134	2137	ArgumentParser._get_optional_actions	_get_optional_actions(self)	todo		
-Lib/argparse.py	2139	2142	ArgumentParser._get_positional_actions	_get_positional_actions(self)	todo		
+Lib/argparse.py	1708	1727	_ActionsContainer._add_action	_add_action(self, action)	modelled	bytecode-wp-Lib_argparse_py__ActionsContainer__add_action_L1708	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1729	1730	_ActionsContainer._remove_action	_remove_action(self, action)	modelled	bytecode-wp-Lib_argparse_py__ActionsContainer__remove_action_L1729	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1732	1776	_ActionsContainer._add_container_actions	_add_container_actions(self, container)	modelled	bytecode-wp-Lib_argparse_py__ActionsContainer__add_container_actions_L1732	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1778	1793	_ActionsContainer._get_positional_kwargs	_get_positional_kwargs(self, dest, **kwargs)	modelled	bytecode-wp-Lib_argparse_py__ActionsContainer__get_positional_kwargs_L1778	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1795	1831	_ActionsContainer._get_optional_kwargs	_get_optional_kwargs(self, *args, **kwargs)	modelled	bytecode-wp-Lib_argparse_py__ActionsContainer__get_optional_kwargs_L1795	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1833	1835	_ActionsContainer._pop_action_class	_pop_action_class(self, kwargs, default=None)	modelled	bytecode-wp-Lib_argparse_py__ActionsContainer__pop_action_class_L1833	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1837	1844	_ActionsContainer._get_handler	_get_handler(self)	modelled	bytecode-wp-Lib_argparse_py__ActionsContainer__get_handler_L1837	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1846	1858	_ActionsContainer._check_conflict	_check_conflict(self, action)	modelled	bytecode-wp-Lib_argparse_py__ActionsContainer__check_conflict_L1846	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1860	1867	_ActionsContainer._handle_conflict_error	_handle_conflict_error(self, action, conflicting_actions)	modelled	bytecode-wp-Lib_argparse_py__ActionsContainer__handle_conflict_error_L1860	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1869	1881	_ActionsContainer._handle_conflict_resolve	_handle_conflict_resolve(self, action, conflicting_actions)	modelled	bytecode-wp-Lib_argparse_py__ActionsContainer__handle_conflict_resolve_L1869	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1883	1889	_ActionsContainer._check_help	_check_help(self, action)	modelled	bytecode-wp-Lib_argparse_py__ActionsContainer__check_help_L1883	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1894	1922	_ArgumentGroup.__init__	__init__(self, container, title=None, description=None, **kwargs)	modelled	bytecode-wp-Lib_argparse_py__ArgumentGroup___init___L1894	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1924	1927	_ArgumentGroup._add_action	_add_action(self, action)	modelled	bytecode-wp-Lib_argparse_py__ArgumentGroup__add_action_L1924	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1929	1931	_ArgumentGroup._remove_action	_remove_action(self, action)	modelled	bytecode-wp-Lib_argparse_py__ArgumentGroup__remove_action_L1929	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1933	1934	_ArgumentGroup.add_argument_group	add_argument_group(self, *args, **kwargs)	modelled	bytecode-wp-Lib_argparse_py__ArgumentGroup_add_argument_group_L1933	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1938	1941	_MutuallyExclusiveGroup.__init__	__init__(self, container, required=False)	modelled	bytecode-wp-Lib_argparse_py__MutuallyExclusiveGroup___init___L1938	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1943	1949	_MutuallyExclusiveGroup._add_action	_add_action(self, action)	modelled	bytecode-wp-Lib_argparse_py__MutuallyExclusiveGroup__add_action_L1943	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1951	1953	_MutuallyExclusiveGroup._remove_action	_remove_action(self, action)	modelled	bytecode-wp-Lib_argparse_py__MutuallyExclusiveGroup__remove_action_L1951	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1955	1956	_MutuallyExclusiveGroup.add_mutually_exclusive_group	add_mutually_exclusive_group(self, **kwargs)	modelled	bytecode-wp-Lib_argparse_py__MutuallyExclusiveGroup_add_mutually_exclusive_group_L1955	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	1958	1980	_prog_name	_prog_name(prog=None)	modelled	bytecode-wp-Lib_argparse_py__prog_name_L1958	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	2008	2069	ArgumentParser.__init__	__init__(self, prog=None, usage=None, description=None, epilog=None, parents=[], formatter_class=HelpFormatter, prefix_chars='-', fromfile_prefix_chars=None, argument_default=None, conflict_handler='error', add_help=True, allow_abbrev=True, exit_on_error=True, *, suggest_on_error=True, color=True)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser___init___L2008	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	2075	2084	ArgumentParser._get_kwargs	_get_kwargs(self)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__get_kwargs_L2075	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	2090	2125	ArgumentParser.add_subparsers	add_subparsers(self, **kwargs)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser_add_subparsers_L2090	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	2127	2132	ArgumentParser._add_action	_add_action(self, action)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__add_action_L2127	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	2134	2137	ArgumentParser._get_optional_actions	_get_optional_actions(self)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__get_optional_actions_L2134	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	2139	2142	ArgumentParser._get_positional_actions	_get_positional_actions(self)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__get_positional_actions_L2139	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	2148	2156	ArgumentParser.parse_args	parse_args(self, args=None, namespace=None)	modelled	bytecode-wp-w3a-Lib-argparse-py-ArgumentParser-parse-args	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	2158	2159	ArgumentParser.parse_known_args	parse_known_args(self, args=None, namespace=None)	modelled	bytecode-wp-w4a-Lib-argparse-py-ArgumentParser-parse-known-args	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	2161	2197	ArgumentParser._parse_known_args2	_parse_known_args2(self, args, namespace, intermixed)	todo		
-Lib/argparse.py	2199	2504	ArgumentParser._parse_known_args	_parse_known_args(self, arg_strings, namespace, intermixed)	todo		
-Lib/argparse.py	2506	2531	ArgumentParser._read_args_from_files	_read_args_from_files(self, arg_strings)	todo		
+Lib/argparse.py	2161	2197	ArgumentParser._parse_known_args2	_parse_known_args2(self, args, namespace, intermixed)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__parse_known_args2_L2161	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	2199	2504	ArgumentParser._parse_known_args	_parse_known_args(self, arg_strings, namespace, intermixed)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__parse_known_args_L2199	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	2506	2531	ArgumentParser._read_args_from_files	_read_args_from_files(self, arg_strings)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__read_args_from_files_L2506	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	2533	2534	ArgumentParser.convert_arg_line_to_args	convert_arg_line_to_args(self, arg_line)	modelled	bytecode-wp-w20c-Lib-argparse-py-ArgumentParser-convert-arg-line-to-args	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	2536	2556	ArgumentParser._match_argument	_match_argument(self, action, arg_strings_pattern)	todo		
-Lib/argparse.py	2558	2573	ArgumentParser._match_arguments_partial	_match_arguments_partial(self, actions, arg_strings_pattern)	todo		
-Lib/argparse.py	2575	2619	ArgumentParser._parse_optional	_parse_optional(self, arg_string)	todo		changed-in-3.15:
-Lib/argparse.py	2621	2663	ArgumentParser._get_option_tuples	_get_option_tuples(self, option_string)	todo		
-Lib/argparse.py	2665	2705	ArgumentParser._get_nargs_pattern	_get_nargs_pattern(self, action)	todo		changed-in-3.15:
+Lib/argparse.py	2536	2556	ArgumentParser._match_argument	_match_argument(self, action, arg_strings_pattern)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__match_argument_L2536	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	2558	2573	ArgumentParser._match_arguments_partial	_match_arguments_partial(self, actions, arg_strings_pattern)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__match_arguments_partial_L2558	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	2575	2619	ArgumentParser._parse_optional	_parse_optional(self, arg_string)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__parse_optional_L2575	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	2621	2663	ArgumentParser._get_option_tuples	_get_option_tuples(self, option_string)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__get_option_tuples_L2621	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	2665	2705	ArgumentParser._get_nargs_pattern	_get_nargs_pattern(self, action)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__get_nargs_pattern_L2665	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	2711	2719	ArgumentParser.parse_intermixed_args	parse_intermixed_args(self, args=None, namespace=None)	modelled	bytecode-wp-w3a-Lib-argparse-py-ArgumentParser-parse-intermixed-args	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	2721	2737	ArgumentParser.parse_known_intermixed_args	parse_known_intermixed_args(self, args=None, namespace=None)	todo		
-Lib/argparse.py	2743	2788	ArgumentParser._get_values	_get_values(self, action, arg_strings)	todo		
-Lib/argparse.py	2790	2812	ArgumentParser._get_value	_get_value(self, action, arg_string)	todo		
-Lib/argparse.py	2814	2837	ArgumentParser._check_value	_check_value(self, action, value)	todo		
+Lib/argparse.py	2721	2737	ArgumentParser.parse_known_intermixed_args	parse_known_intermixed_args(self, args=None, namespace=None)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser_parse_known_intermixed_args_L2721	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	2743	2788	ArgumentParser._get_values	_get_values(self, action, arg_strings)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__get_values_L2743	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	2790	2812	ArgumentParser._get_value	_get_value(self, action, arg_string)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__get_value_L2790	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	2814	2837	ArgumentParser._check_value	_check_value(self, action, value)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__check_value_L2814	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	2843	2848	ArgumentParser.format_usage	format_usage(self, formatter=None)	modelled	bytecode-wp-w6a-Lib-argparse-py-ArgumentParser-format-usage	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	2850	2872	ArgumentParser.format_help	format_help(self, formatter=None)	modelled	bytecode-wp-w17b-Lib-argparse-py-ArgumentParser-format-help	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	2874	2877	ArgumentParser._get_formatter	_get_formatter(self, file=None)	todo		changed-in-3.15:
-Lib/argparse.py	2879	2888	ArgumentParser._get_validation_formatter	_get_validation_formatter(self)	todo		changed-in-3.15:
+Lib/argparse.py	2874	2877	ArgumentParser._get_formatter	_get_formatter(self, file=None)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__get_formatter_L2874	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	2879	2888	ArgumentParser._get_validation_formatter	_get_validation_formatter(self)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__get_validation_formatter_L2879	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	2894	2904	ArgumentParser.print_usage	print_usage(self, file=None)	modelled	bytecode-wp-w17b-Lib-argparse-py-ArgumentParser-print-usage	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	2906	2916	ArgumentParser.print_help	print_help(self, file=None)	modelled	bytecode-wp-w17b-Lib-argparse-py-ArgumentParser-print-help	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	2918	2924	ArgumentParser._print_message	_print_message(self, message, file=None)	todo		
-Lib/argparse.py	2926	2931	ArgumentParser._get_theme	_get_theme(self, file=None)	todo		changed-in-3.15: new function
+Lib/argparse.py	2918	2924	ArgumentParser._print_message	_print_message(self, message, file=None)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__print_message_L2918	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	2926	2931	ArgumentParser._get_theme	_get_theme(self, file=None)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__get_theme_L2926	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	2937	2940	ArgumentParser.exit	exit(self, status=0, message=None)	modelled	bytecode-wp-w3a-Lib-argparse-py-ArgumentParser-exit	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/argparse.py	2942	2958	ArgumentParser.error	error(self, message)	modelled	bytecode-wp-w17b-Lib-argparse-py-ArgumentParser-error	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/argparse.py	2960	2966	ArgumentParser._warning	_warning(self, message)	todo		changed-in-3.15:
-Lib/argparse.py	2968	2974	__getattr__	__getattr__(name)	todo		changed-in-3.15: new function
+Lib/argparse.py	2960	2966	ArgumentParser._warning	_warning(self, message)	modelled	bytecode-wp-Lib_argparse_py_ArgumentParser__warning_L2960	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/argparse.py	2968	2974	__getattr__	__getattr__(name)	modelled	bytecode-wp-Lib_argparse_py___getattr___L2968	bytecode-wp (CPython 3.15.2, E37 external spec)

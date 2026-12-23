@@ -1,23 +1,23 @@
 file	line	endline	name	signature	status	entry	note
-Lib/compression/zstd/_zstdfile.py	13	17	_nbytes	_nbytes(dat, /)	todo		
-Lib/compression/zstd/_zstdfile.py	33	94	ZstdFile.__init__	__init__(self, file, /, mode='r', *, level=None, options=None, zstd_dict=None)	todo		
-Lib/compression/zstd/_zstdfile.py	96	119	ZstdFile.close	close(self)	todo		
-Lib/compression/zstd/_zstdfile.py	121	136	ZstdFile.write	write(self, data, /)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
-Lib/compression/zstd/_zstdfile.py	138	162	ZstdFile.flush	flush(self, mode=FLUSH_BLOCK)	todo		
-Lib/compression/zstd/_zstdfile.py	164	173	ZstdFile.read	read(self, size=-1)	todo		candidates:pyio-bytesio-read-after-seek
-Lib/compression/zstd/_zstdfile.py	175	188	ZstdFile.read1	read1(self, size=-1)	todo		
-Lib/compression/zstd/_zstdfile.py	190	196	ZstdFile.readinto	readinto(self, b)	todo		
-Lib/compression/zstd/_zstdfile.py	198	205	ZstdFile.readinto1	readinto1(self, b)	todo		
-Lib/compression/zstd/_zstdfile.py	207	215	ZstdFile.readline	readline(self, size=-1)	todo		
-Lib/compression/zstd/_zstdfile.py	217	235	ZstdFile.seek	seek(self, offset, whence=io.SEEK_SET)	todo		candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class
-Lib/compression/zstd/_zstdfile.py	237	246	ZstdFile.peek	peek(self, size=-1)	todo		
-Lib/compression/zstd/_zstdfile.py	248	252	ZstdFile.__next__	__next__(self)	todo		
-Lib/compression/zstd/_zstdfile.py	254	260	ZstdFile.tell	tell(self)	todo		
-Lib/compression/zstd/_zstdfile.py	262	265	ZstdFile.fileno	fileno(self)	todo		
-Lib/compression/zstd/_zstdfile.py	268	270	ZstdFile.name	name(self)	todo		
-Lib/compression/zstd/_zstdfile.py	273	274	ZstdFile.mode	mode(self)	todo		candidates:calstat-statistics-mode-spec
-Lib/compression/zstd/_zstdfile.py	277	279	ZstdFile.closed	closed(self)	todo		
-Lib/compression/zstd/_zstdfile.py	281	283	ZstdFile.seekable	seekable(self)	todo		
-Lib/compression/zstd/_zstdfile.py	285	288	ZstdFile.readable	readable(self)	todo		
-Lib/compression/zstd/_zstdfile.py	290	293	ZstdFile.writable	writable(self)	todo		
-Lib/compression/zstd/_zstdfile.py	296	347	open	open(file, /, mode='rb', *, level=None, options=None, zstd_dict=None, encoding=None, errors=None, newline=None)	todo		
+Lib/compression/zstd/_zstdfile.py	13	17	_nbytes	_nbytes(dat, /)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py__nbytes_L13	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	33	94	ZstdFile.__init__	__init__(self, file, /, mode='r', *, level=None, options=None, zstd_dict=None)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile___init___L33	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	96	119	ZstdFile.close	close(self)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile_close_L96	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	121	136	ZstdFile.write	write(self, data, /)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile_write_L121	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	138	162	ZstdFile.flush	flush(self, mode=FLUSH_BLOCK)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile_flush_L138	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	164	173	ZstdFile.read	read(self, size=-1)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile_read_L164	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	175	188	ZstdFile.read1	read1(self, size=-1)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile_read1_L175	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	190	196	ZstdFile.readinto	readinto(self, b)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile_readinto_L190	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	198	205	ZstdFile.readinto1	readinto1(self, b)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile_readinto1_L198	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	207	215	ZstdFile.readline	readline(self, size=-1)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile_readline_L207	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	217	235	ZstdFile.seek	seek(self, offset, whence=io.SEEK_SET)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile_seek_L217	candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	237	246	ZstdFile.peek	peek(self, size=-1)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile_peek_L237	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	248	252	ZstdFile.__next__	__next__(self)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile___next___L248	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	254	260	ZstdFile.tell	tell(self)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile_tell_L254	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	262	265	ZstdFile.fileno	fileno(self)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile_fileno_L262	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	268	270	ZstdFile.name	name(self)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile_name_L268	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	273	274	ZstdFile.mode	mode(self)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile_mode_L273	candidates:calstat-statistics-mode-spec; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	277	279	ZstdFile.closed	closed(self)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile_closed_L277	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	281	283	ZstdFile.seekable	seekable(self)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile_seekable_L281	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	285	288	ZstdFile.readable	readable(self)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile_readable_L285	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	290	293	ZstdFile.writable	writable(self)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_ZstdFile_writable_L290	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/_zstdfile.py	296	347	open	open(file, /, mode='rb', *, level=None, options=None, zstd_dict=None, encoding=None, errors=None, newline=None)	modelled	bytecode-wp-Lib_compression_zstd__zstdfile_py_open_L296	bytecode-wp (CPython 3.15.2, E37 external spec)

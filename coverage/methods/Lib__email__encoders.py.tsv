@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/email/encoders.py	19	22	_qencode	_qencode(s)	todo		
+Lib/email/encoders.py	19	22	_qencode	_qencode(s)	modelled	bytecode-wp-Lib_email_encoders_py__qencode_L19	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/encoders.py	25	33	encode_base64	encode_base64(msg)	modelled	bytecode-wp-w5b-Lib-email-encoders-py-encode-base64	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/encoders.py	36	44	encode_quopri	encode_quopri(msg)	modelled	bytecode-wp-w5b-Lib-email-encoders-py-encode-quopri	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/encoders.py	47	61	encode_7or8bit	encode_7or8bit(msg)	modelled	bytecode-wp-w17d-Lib-email-encoders-py-encode-7or8bit	bytecode-wp (CPython 3.15.2, E37 external spec)

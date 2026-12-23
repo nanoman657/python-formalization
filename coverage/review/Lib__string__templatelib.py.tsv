@@ -1,2 +1,3 @@
 file	line	name	verdict	mirror	property	settled	reason
 Lib/string/templatelib.py	8	convert	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w6a-Lib-string-templatelib-py-convert in Wave6a) for Lib/string/templatelib.py:convert with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/string/templatelib.py	20	_template_unpickle	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_string_templatelib_py__template_unpickle_L20 in Wave21bp) for Lib/string/templatelib.py:_template_unpickle with E37-filtered non-hollow spec and 0-axiom Lean proof.

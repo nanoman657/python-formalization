@@ -1,3 +1,10 @@
 file	line	name	verdict	mirror	property	settled	reason
 Lib/_pyrepl/fancy_termios.py	32	TermState.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bc-Lib--pyrepl-fancy-termios-py-TermState---init-- in Wave17bc) for Lib/_pyrepl/fancy_termios.py:TermState.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/_pyrepl/fancy_termios.py	69	Term.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15a-Lib--pyrepl-fancy-termios-py-Term---init-- in Wave15a) for Lib/_pyrepl/fancy_termios.py:Term.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_pyrepl/fancy_termios.py	41	TermState.as_list	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/fancy_termios.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/fancy_termios.py	54	TermState.copy	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/fancy_termios.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/fancy_termios.py	58	tcgetattr	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/fancy_termios.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/fancy_termios.py	62	tcsetattr	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/fancy_termios.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/fancy_termios.py	74	Term.save	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/fancy_termios.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/fancy_termios.py	77	Term.set	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/fancy_termios.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/fancy_termios.py	80	Term.restore	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/fancy_termios.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

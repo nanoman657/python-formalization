@@ -1,8 +1,8 @@
 file	line	endline	name	signature	status	entry	note
 Lib/asyncio/trsock.py	15	16	TransportSocket.__init__	__init__(self, sock: socket.socket)	modelled	bytecode-wp-w18b-Lib-asyncio-trsock-py-TransportSocket---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/trsock.py	19	20	TransportSocket.family	family(self)	todo		
-Lib/asyncio/trsock.py	23	24	TransportSocket.type	type(self)	todo		
-Lib/asyncio/trsock.py	27	28	TransportSocket.proto	proto(self)	todo		
+Lib/asyncio/trsock.py	19	20	TransportSocket.family	family(self)	modelled	bytecode-wp-Lib_asyncio_trsock_py_TransportSocket_family_L19	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/trsock.py	23	24	TransportSocket.type	type(self)	modelled	bytecode-wp-Lib_asyncio_trsock_py_TransportSocket_type_L23	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/trsock.py	27	28	TransportSocket.proto	proto(self)	modelled	bytecode-wp-Lib_asyncio_trsock_py_TransportSocket_proto_L27	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/trsock.py	30	51	TransportSocket.__repr__	__repr__(self)	modelled	bytecode-wp-w10d-Lib-asyncio-trsock-py-TransportSocket---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/trsock.py	53	54	TransportSocket.__getstate__	__getstate__(self)	modelled	bytecode-wp-w10d-Lib-asyncio-trsock-py-TransportSocket---getstate--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/trsock.py	56	57	TransportSocket.fileno	fileno(self)	modelled	bytecode-wp-w18b-Lib-asyncio-trsock-py-TransportSocket-fileno	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -13,7 +13,7 @@ Lib/asyncio/trsock.py	70	71	TransportSocket.getsockopt	getsockopt(self, *args, *
 Lib/asyncio/trsock.py	73	74	TransportSocket.setsockopt	setsockopt(self, *args, **kwargs)	modelled	bytecode-wp-w19f-Lib-asyncio-trsock-py-TransportSocket-setsockopt	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/trsock.py	76	77	TransportSocket.getpeername	getpeername(self)	modelled	bytecode-wp-w18c-Lib-asyncio-trsock-py-TransportSocket-getpeername	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/trsock.py	79	80	TransportSocket.getsockname	getsockname(self)	modelled	bytecode-wp-w18c-Lib-asyncio-trsock-py-TransportSocket-getsockname	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/trsock.py	82	83	TransportSocket.getsockbyname	getsockbyname(self)	todo		
+Lib/asyncio/trsock.py	82	83	TransportSocket.getsockbyname	getsockbyname(self)	modelled	bytecode-wp-Lib_asyncio_trsock_py_TransportSocket_getsockbyname_L82	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/trsock.py	85	89	TransportSocket.settimeout	settimeout(self, value)	modelled	bytecode-wp-w10e-Lib-asyncio-trsock-py-TransportSocket-settimeout	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/trsock.py	91	92	TransportSocket.gettimeout	gettimeout(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/asyncio/trsock.py:91-92.
 Lib/asyncio/trsock.py	94	98	TransportSocket.setblocking	setblocking(self, flag)	modelled	bytecode-wp-w10e-Lib-asyncio-trsock-py-TransportSocket-setblocking	bytecode-wp (CPython 3.15.2, E37 external spec)

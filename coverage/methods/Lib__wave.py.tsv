@@ -26,7 +26,7 @@ Lib/wave.py	354	355	Wave_read.getcompname	getcompname(self)	excluded		trivial: r
 Lib/wave.py	357	360	Wave_read.getparams	getparams(self)	modelled	bytecode-wp-w18w-Lib-wave-py-Wave-read-getparams	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wave.py	362	366	Wave_read.setpos	setpos(self, pos)	modelled	bytecode-wp-w14e-Lib-wave-py-Wave-read-setpos	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wave.py	368	383	Wave_read.readframes	readframes(self, nframes)	modelled	bytecode-wp-w14e-Lib-wave-py-Wave-read-readframes	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/wave.py	389	423	Wave_read._read_fmt_chunk	_read_fmt_chunk(self, chunk)	todo		changed-in-3.15:
+Lib/wave.py	389	423	Wave_read._read_fmt_chunk	_read_fmt_chunk(self, chunk)	modelled	bytecode-wp-Lib_wave_py_Wave_read__read_fmt_chunk_L389	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wave.py	456	466	Wave_write.__init__	__init__(self, f)	modelled	bytecode-wp-w17ax-Lib-wave-py-Wave-write---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wave.py	468	480	Wave_write.initfp	initfp(self, file)	modelled	bytecode-wp-w17ax-Lib-wave-py-Wave-write-initfp	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wave.py	482	483	Wave_write.__del__	__del__(self)	modelled	bytecode-wp-w18w-Lib-wave-py-Wave-write---del--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -53,6 +53,6 @@ Lib/wave.py	605	608	Wave_write.writeframes	writeframes(self, data)	modelled	byte
 Lib/wave.py	610	624	Wave_write.close	close(self)	modelled	bytecode-wp-w17ax-Lib-wave-py-Wave-write-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wave.py	630	638	Wave_write._ensure_header_written	_ensure_header_written(self, datasize)	modelled	bytecode-wp-w14e-Lib-wave-py-Wave-write--ensure-header-written	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wave.py	640	641	Wave_write._needs_fact_chunk	_needs_fact_chunk(self)	modelled	bytecode-wp-w14e-Lib-wave-py-Wave-write--needs-fact-chunk	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/wave.py	643	673	Wave_write._write_header	_write_header(self, initlength)	todo		changed-in-3.15:
+Lib/wave.py	643	673	Wave_write._write_header	_write_header(self, initlength)	modelled	bytecode-wp-Lib_wave_py_Wave_write__write_header_L643	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wave.py	675	690	Wave_write._patchheader	_patchheader(self)	modelled	bytecode-wp-w14e-Lib-wave-py-Wave-write--patchheader	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/wave.py	693	704	open	open(f, mode=None)	todo		
+Lib/wave.py	693	704	open	open(f, mode=None)	modelled	bytecode-wp-Lib_wave_py_open_L693	bytecode-wp (CPython 3.15.2, E37 external spec)

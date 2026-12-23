@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Lib/asyncio/__init__.py	51	74	__getattr__	__getattr__(name: str)	todo		candidates:calstat-calendar-module-getattr
+Lib/asyncio/__init__.py	51	74	__getattr__	__getattr__(name: str)	modelled	bytecode-wp-Lib_asyncio___init___py___getattr___L51	candidates:calstat-calendar-module-getattr; bytecode-wp (CPython 3.15.2, E37 external spec)

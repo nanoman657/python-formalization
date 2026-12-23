@@ -8,22 +8,22 @@ Lib/fileinput.py	134	142	filelineno	filelineno()	modelled	bytecode-wp-w17y-Lib-f
 Lib/fileinput.py	144	151	fileno	fileno()	modelled	bytecode-wp-w17y-Lib-fileinput-py-fileno	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/fileinput.py	153	160	isfirstline	isfirstline()	modelled	bytecode-wp-w17y-Lib-fileinput-py-isfirstline	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/fileinput.py	162	169	isstdin	isstdin()	modelled	bytecode-wp-w17y-Lib-fileinput-py-isstdin	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/fileinput.py	184	229	FileInput.__init__	__init__(self, files=None, inplace=False, backup='', *, mode='r', openhook=None, encoding=None, errors=None)	todo		
+Lib/fileinput.py	184	229	FileInput.__init__	__init__(self, files=None, inplace=False, backup='', *, mode='r', openhook=None, encoding=None, errors=None)	modelled	bytecode-wp-Lib_fileinput_py_FileInput___init___L184	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/fileinput.py	231	232	FileInput.__del__	__del__(self)	modelled	bytecode-wp-w18e-Lib-fileinput-py-FileInput---del--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/fileinput.py	234	238	FileInput.close	close(self)	modelled	bytecode-wp-w18e-Lib-fileinput-py-FileInput-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/fileinput.py	240	241	FileInput.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/fileinput.py:240-241.
 Lib/fileinput.py	243	244	FileInput.__exit__	__exit__(self, type, value, traceback)	modelled	bytecode-wp-w18e-Lib-fileinput-py-FileInput---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/fileinput.py	246	247	FileInput.__iter__	__iter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/fileinput.py:246-247.
 Lib/fileinput.py	249	257	FileInput.__next__	__next__(self)	modelled	bytecode-wp-w11a-Lib-fileinput-py-FileInput---next--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/fileinput.py	260	288	FileInput.nextfile	nextfile(self)	todo		
+Lib/fileinput.py	260	288	FileInput.nextfile	nextfile(self)	modelled	bytecode-wp-Lib_fileinput_py_FileInput_nextfile_L260	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/fileinput.py	290	298	FileInput.readline	readline(self)	modelled	bytecode-wp-w11a-Lib-fileinput-py-FileInput-readline	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/fileinput.py	301	372	FileInput._readline	_readline(self)	todo		
+Lib/fileinput.py	301	372	FileInput._readline	_readline(self)	modelled	bytecode-wp-Lib_fileinput_py_FileInput__readline_L301	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/fileinput.py	374	375	FileInput.filename	filename(self)	excluded		trivial: returns self._filename (:375), one field with no branch.
 Lib/fileinput.py	377	378	FileInput.lineno	lineno(self)	modelled	bytecode-wp-w11a-Lib-fileinput-py-FileInput-lineno	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/fileinput.py	380	381	FileInput.filelineno	filelineno(self)	excluded		trivial: returns self._filelineno (:381), one field with no branch.
 Lib/fileinput.py	383	390	FileInput.fileno	fileno(self)	modelled	bytecode-wp-w11a-Lib-fileinput-py-FileInput-fileno	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/fileinput.py	392	393	FileInput.isfirstline	isfirstline(self)	modelled	bytecode-wp-w11a-Lib-fileinput-py-FileInput-isfirstline	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/fileinput.py	395	396	FileInput.isstdin	isstdin(self)	excluded		trivial: returns self._isstdin (:396), one field with no branch.
-Lib/fileinput.py	401	417	hook_compressed	hook_compressed(filename, mode, *, encoding=None, errors=None)	todo		
+Lib/fileinput.py	401	417	hook_compressed	hook_compressed(filename, mode, *, encoding=None, errors=None)	modelled	bytecode-wp-Lib_fileinput_py_hook_compressed_L401	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/fileinput.py	420	423	hook_encoded	hook_encoded(encoding, errors=None)	modelled	bytecode-wp-w19i-Lib-fileinput-py-hook-encoded	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/fileinput.py	426	439	_test	_test()	todo		
+Lib/fileinput.py	426	439	_test	_test()	modelled	bytecode-wp-Lib_fileinput_py__test_L426	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Lib/email/_parseaddr.py	45	55	parsedate_tz	parsedate_tz(data)	modelled	bytecode-wp-w6b-Lib-email--parseaddr-py-parsedate-tz	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/_parseaddr.py	57	180	_parsedate_tz	_parsedate_tz(data)	todo		
+Lib/email/_parseaddr.py	57	180	_parsedate_tz	_parsedate_tz(data)	modelled	bytecode-wp-Lib_email__parseaddr_py__parsedate_tz_L57	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_parseaddr.py	183	189	parsedate	parsedate(data)	modelled	bytecode-wp-w17c-Lib-email--parseaddr-py-parsedate	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_parseaddr.py	192	202	mktime_tz	mktime_tz(data)	modelled	bytecode-wp-w17c-Lib-email--parseaddr-py-mktime-tz	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_parseaddr.py	205	212	quote	quote(str)	modelled	bytecode-wp-w5a-Lib-email--parseaddr-py-quote	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -23,4 +23,4 @@ Lib/email/_parseaddr.py	530	537	AddressList.__add__	__add__(self, other)	modelle
 Lib/email/_parseaddr.py	539	544	AddressList.__iadd__	__iadd__(self, other)	modelled	bytecode-wp-w17d-Lib-email--parseaddr-py-AddressList---iadd--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_parseaddr.py	546	552	AddressList.__sub__	__sub__(self, other)	modelled	bytecode-wp-w17d-Lib-email--parseaddr-py-AddressList---sub--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_parseaddr.py	554	559	AddressList.__isub__	__isub__(self, other)	modelled	bytecode-wp-w17d-Lib-email--parseaddr-py-AddressList---isub--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/_parseaddr.py	561	563	AddressList.__getitem__	__getitem__(self, index)	todo		
+Lib/email/_parseaddr.py	561	563	AddressList.__getitem__	__getitem__(self, index)	modelled	bytecode-wp-Lib_email__parseaddr_py_AddressList___getitem___L561	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -8,7 +8,7 @@ Lib/copyreg.py	46	53	_reconstructor	_reconstructor(cls, base, state)	modelled	by
 Lib/copyreg.py	60	99	_reduce_ex	_reduce_ex(self, proto)	modelled	bytecode-wp-w10i-Lib-copyreg-py--reduce-ex	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/copyreg.py	103	104	__newobj__	__newobj__(cls, *args)	modelled	bytecode-wp-w19f-Lib-copyreg-py---newobj--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/copyreg.py	106	110	__newobj_ex__	__newobj_ex__(cls, args, kwargs)	modelled	bytecode-wp-w19g-Lib-copyreg-py---newobj-ex--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/copyreg.py	112	161	_slotnames	_slotnames(cls)	todo		
+Lib/copyreg.py	112	161	_slotnames	_slotnames(cls)	modelled	bytecode-wp-Lib_copyreg_py__slotnames_L112	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/copyreg.py	178	194	add_extension	add_extension(module, name, code)	modelled	bytecode-wp-w10i-Lib-copyreg-py-add-extension	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/copyreg.py	196	206	remove_extension	remove_extension(module, name, code)	modelled	bytecode-wp-w10i-Lib-copyreg-py-remove-extension	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/copyreg.py	208	209	clear_extension_cache	clear_extension_cache()	modelled	bytecode-wp-w18d-Lib-copyreg-py-clear-extension-cache	bytecode-wp (CPython 3.15.2, E37 external spec)

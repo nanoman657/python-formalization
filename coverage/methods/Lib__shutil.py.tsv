@@ -4,39 +4,39 @@ Lib/shutil.py	118	135	_determine_linux_fastcopy_blocksize	_determine_linux_fastc
 Lib/shutil.py	137	176	_fastcopy_copy_file_range	_fastcopy_copy_file_range(fsrc, fdst)	modelled	bytecode-wp-w19k-Lib-shutil-py--fastcopy-copy-file-range	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	178	227	_fastcopy_sendfile	_fastcopy_sendfile(fsrc, fdst)	modelled	bytecode-wp-w19k-Lib-shutil-py--fastcopy-sendfile	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	229	247	_copyfileobj_readinto	_copyfileobj_readinto(fsrc, fdst, length=COPY_BUFSIZE)	modelled	bytecode-wp-w17an-Lib-shutil-py--copyfileobj-readinto	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/shutil.py	249	257	copyfileobj	copyfileobj(fsrc, fdst, length=0)	todo		
+Lib/shutil.py	249	257	copyfileobj	copyfileobj(fsrc, fdst, length=0)	modelled	bytecode-wp-Lib_shutil_py_copyfileobj_L249	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	259	275	_samefile	_samefile(src, dst)	modelled	bytecode-wp-w17an-Lib-shutil-py--samefile	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/shutil.py	277	278	_stat	_stat(fn)	todo		
-Lib/shutil.py	280	281	_islink	_islink(fn)	todo		
-Lib/shutil.py	283	353	copyfile	copyfile(src, dst, *, follow_symlinks=True)	todo		
+Lib/shutil.py	277	278	_stat	_stat(fn)	modelled	bytecode-wp-Lib_shutil_py__stat_L277	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/shutil.py	280	281	_islink	_islink(fn)	modelled	bytecode-wp-Lib_shutil_py__islink_L280	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/shutil.py	283	353	copyfile	copyfile(src, dst, *, follow_symlinks=True)	modelled	bytecode-wp-Lib_shutil_py_copyfile_L283	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	355	379	copymode	copymode(src, dst, *, follow_symlinks=True)	modelled	bytecode-wp-w17an-Lib-shutil-py-copymode	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/shutil.py	382	404	_copyxattr	_copyxattr(src, dst, *, follow_symlinks=True)	todo		
+Lib/shutil.py	382	404	_copyxattr	_copyxattr(src, dst, *, follow_symlinks=True)	modelled	bytecode-wp-Lib_shutil_py__copyxattr_L382	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	406	407	_copyxattr	_copyxattr(*args, **kwargs)	excluded		no-behaviour: AST-verified stub in Lib/shutil.py:406-407 (docstring/pass/.../raise NotImplementedError only).
-Lib/shutil.py	409	473	copystat	copystat(src, dst, *, follow_symlinks=True)	todo		
+Lib/shutil.py	409	473	copystat	copystat(src, dst, *, follow_symlinks=True)	modelled	bytecode-wp-Lib_shutil_py_copystat_L409	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	475	491	copy	copy(src, dst, *, follow_symlinks=True)	modelled	bytecode-wp-w17an-Lib-shutil-py-copy	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/shutil.py	493	531	copy2	copy2(src, dst, *, follow_symlinks=True)	todo		
+Lib/shutil.py	493	531	copy2	copy2(src, dst, *, follow_symlinks=True)	modelled	bytecode-wp-Lib_shutil_py_copy2_L493	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	533	543	ignore_patterns	ignore_patterns(*patterns)	modelled	bytecode-wp-w19m-Lib-shutil-py-ignore-patterns	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/shutil.py	545	609	_copytree	_copytree(entries, src, dst, symlinks, ignore, copy_function, ignore_dangling_symlinks, dirs_exist_ok=False)	todo		
+Lib/shutil.py	545	609	_copytree	_copytree(entries, src, dst, symlinks, ignore, copy_function, ignore_dangling_symlinks, dirs_exist_ok=False)	modelled	bytecode-wp-Lib_shutil_py__copytree_L545	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	611	657	copytree	copytree(src, dst, symlinks=False, ignore=None, copy_function=copy2, ignore_dangling_symlinks=False, dirs_exist_ok=False)	modelled	bytecode-wp-w17an-Lib-shutil-py-copytree	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/shutil.py	660	663	_rmtree_islink	_rmtree_islink(st)	todo		
-Lib/shutil.py	665	666	_rmtree_islink	_rmtree_islink(st)	todo		
-Lib/shutil.py	669	711	_rmtree_unsafe	_rmtree_unsafe(path, dir_fd, onexc)	todo		
-Lib/shutil.py	714	731	_rmtree_safe_fd	_rmtree_safe_fd(path, dir_fd, onexc)	todo		
-Lib/shutil.py	733	803	_rmtree_safe_fd_step	_rmtree_safe_fd_step(stack, onexc)	todo		changed-in-3.15:
-Lib/shutil.py	811	859	rmtree	rmtree(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None, _onexc_kwargs=False)	todo		changed-in-3.15:
+Lib/shutil.py	660	663	_rmtree_islink	_rmtree_islink(st)	modelled	bytecode-wp-Lib_shutil_py__rmtree_islink_L660	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/shutil.py	665	666	_rmtree_islink	_rmtree_islink(st)	modelled	bytecode-wp-Lib_shutil_py__rmtree_islink_L665	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/shutil.py	669	711	_rmtree_unsafe	_rmtree_unsafe(path, dir_fd, onexc)	modelled	bytecode-wp-Lib_shutil_py__rmtree_unsafe_L669	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/shutil.py	714	731	_rmtree_safe_fd	_rmtree_safe_fd(path, dir_fd, onexc)	modelled	bytecode-wp-Lib_shutil_py__rmtree_safe_fd_L714	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/shutil.py	733	803	_rmtree_safe_fd_step	_rmtree_safe_fd_step(stack, onexc)	modelled	bytecode-wp-Lib_shutil_py__rmtree_safe_fd_step_L733	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/shutil.py	811	859	rmtree	rmtree(path, ignore_errors=False, onerror=None, *, onexc=None, dir_fd=None, _onexc_kwargs=False)	modelled	bytecode-wp-Lib_shutil_py_rmtree_L811	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	865	881	_basename	_basename(path)	modelled	bytecode-wp-w13c-Lib-shutil-py--basename	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	883	951	move	move(src, dst, copy_function=copy2)	modelled	bytecode-wp-w17an-Lib-shutil-py-move	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	953	960	_destinsrc	_destinsrc(src, dst)	modelled	bytecode-wp-w17an-Lib-shutil-py--destinsrc	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	962	965	_is_immutable	_is_immutable(src)	modelled	bytecode-wp-w13c-Lib-shutil-py--is-immutable	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/shutil.py	967	983	_get_gid	_get_gid(name)	todo		
-Lib/shutil.py	985	1001	_get_uid	_get_uid(name)	todo		
-Lib/shutil.py	1003	1073	_make_tarball	_make_tarball(base_name, base_dir, compress='gzip', verbose=0, dry_run=0, owner=None, group=None, logger=None, root_dir=None)	todo		
-Lib/shutil.py	1075	1130	_make_zipfile	_make_zipfile(base_name, base_dir, verbose=0, dry_run=0, logger=None, owner=None, group=None, root_dir=None)	todo		
-Lib/shutil.py	1161	1169	get_archive_formats	get_archive_formats()	todo		
+Lib/shutil.py	967	983	_get_gid	_get_gid(name)	modelled	bytecode-wp-Lib_shutil_py__get_gid_L967	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/shutil.py	985	1001	_get_uid	_get_uid(name)	modelled	bytecode-wp-Lib_shutil_py__get_uid_L985	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/shutil.py	1003	1073	_make_tarball	_make_tarball(base_name, base_dir, compress='gzip', verbose=0, dry_run=0, owner=None, group=None, logger=None, root_dir=None)	modelled	bytecode-wp-Lib_shutil_py__make_tarball_L1003	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/shutil.py	1075	1130	_make_zipfile	_make_zipfile(base_name, base_dir, verbose=0, dry_run=0, logger=None, owner=None, group=None, root_dir=None)	modelled	bytecode-wp-Lib_shutil_py__make_zipfile_L1075	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/shutil.py	1161	1169	get_archive_formats	get_archive_formats()	modelled	bytecode-wp-Lib_shutil_py_get_archive_formats_L1161	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	1171	1190	register_archive_format	register_archive_format(name, function, extra_args=None, description='')	modelled	bytecode-wp-w17an-Lib-shutil-py-register-archive-format	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	1192	1193	unregister_archive_format	unregister_archive_format(name)	modelled	bytecode-wp-w18o-Lib-shutil-py-unregister-archive-format	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/shutil.py	1195	1259	make_archive	make_archive(base_name, format, root_dir=None, base_dir=None, verbose=0, dry_run=0, owner=None, group=None, logger=None)	todo		changed-in-3.15:
-Lib/shutil.py	1262	1271	get_unpack_formats	get_unpack_formats()	todo		
+Lib/shutil.py	1195	1259	make_archive	make_archive(base_name, format, root_dir=None, base_dir=None, verbose=0, dry_run=0, owner=None, group=None, logger=None)	modelled	bytecode-wp-Lib_shutil_py_make_archive_L1195	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/shutil.py	1262	1271	get_unpack_formats	get_unpack_formats()	modelled	bytecode-wp-Lib_shutil_py_get_unpack_formats_L1262	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	1273	1288	_check_unpack_options	_check_unpack_options(extensions, function, extra_args)	modelled	bytecode-wp-w19k-Lib-shutil-py--check-unpack-options	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	1291	1311	register_unpack_format	register_unpack_format(name, extensions, function, extra_args=None, description='')	modelled	bytecode-wp-w13c-Lib-shutil-py-register-unpack-format	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	1313	1315	unregister_unpack_format	unregister_unpack_format(name)	modelled	bytecode-wp-w18o-Lib-shutil-py-unregister-unpack-format	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -44,12 +44,12 @@ Lib/shutil.py	1317	1321	_ensure_directory	_ensure_directory(path)	modelled	bytec
 Lib/shutil.py	1323	1333	_unpack_zipfile	_unpack_zipfile(filename, extract_dir)	modelled	bytecode-wp-w13c-Lib-shutil-py--unpack-zipfile	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	1335	1347	_unpack_tarfile	_unpack_tarfile(filename, extract_dir, *, filter=None)	modelled	bytecode-wp-w17an-Lib-shutil-py--unpack-tarfile	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	1375	1380	_find_unpack_format	_find_unpack_format(filename)	modelled	bytecode-wp-w17an-Lib-shutil-py--find-unpack-format	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/shutil.py	1382	1428	unpack_archive	unpack_archive(filename, extract_dir=None, format=None, *, filter=None)	todo		
+Lib/shutil.py	1382	1428	unpack_archive	unpack_archive(filename, extract_dir=None, format=None, *, filter=None)	modelled	bytecode-wp-Lib_shutil_py_unpack_archive_L1382	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	1439	1449	disk_usage	disk_usage(path)	modelled	bytecode-wp-w13c-Lib-shutil-py-disk-usage	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	1456	1464	disk_usage	disk_usage(path)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/shutil.py; never defined on the Linux build this project models
-Lib/shutil.py	1467	1505	chown	chown(path, user=None, group=None, *, dir_fd=None, follow_symlinks=True)	todo		
+Lib/shutil.py	1467	1505	chown	chown(path, user=None, group=None, *, dir_fd=None, follow_symlinks=True)	modelled	bytecode-wp-Lib_shutil_py_chown_L1467	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	1507	1550	get_terminal_size	get_terminal_size(fallback=(80, 24))	modelled	bytecode-wp-w17an-Lib-shutil-py-get-terminal-size	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/shutil.py	1556	1558	_access_check	_access_check(fn, mode)	todo		
+Lib/shutil.py	1556	1558	_access_check	_access_check(fn, mode)	modelled	bytecode-wp-Lib_shutil_py__access_check_L1556	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	1561	1568	_win_path_needs_curdir	_win_path_needs_curdir(cmd, mode)	modelled	bytecode-wp-w13c-Lib-shutil-py--win-path-needs-curdir	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/shutil.py	1571	1651	which	which(cmd, mode=os.F_OK | os.X_OK, path=None)	todo		
+Lib/shutil.py	1571	1651	which	which(cmd, mode=os.F_OK | os.X_OK, path=None)	modelled	bytecode-wp-Lib_shutil_py_which_L1571	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shutil.py	1653	1663	__getattr__	__getattr__(name)	modelled	bytecode-wp-w13c-Lib-shutil-py---getattr--	candidates:calstat-calendar-module-getattr; bytecode-wp (CPython 3.15.2, E37 external spec)

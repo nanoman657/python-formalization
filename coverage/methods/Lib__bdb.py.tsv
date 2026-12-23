@@ -4,7 +4,7 @@ Lib/bdb.py	48	67	_MonitoringTracer.start_trace	start_trace(self, tracefunc)	mode
 Lib/bdb.py	69	76	_MonitoringTracer.stop_trace	stop_trace(self)	modelled	bytecode-wp-w17s-Lib-bdb-py--MonitoringTracer-stop-trace	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	78	79	_MonitoringTracer.disable_current_event	disable_current_event(self)	modelled	bytecode-wp-w17s-Lib-bdb-py--MonitoringTracer-disable-current-event	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	81	83	_MonitoringTracer.restart_events	restart_events(self)	modelled	bytecode-wp-w10e-Lib-bdb-py--MonitoringTracer-restart-events	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/bdb.py	85	111	_MonitoringTracer.callback_wrapper	callback_wrapper(self, func, event)	todo		
+Lib/bdb.py	85	111	_MonitoringTracer.callback_wrapper	callback_wrapper(self, func, event)	modelled	bytecode-wp-Lib_bdb_py__MonitoringTracer_callback_wrapper_L85	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	113	118	_MonitoringTracer.call_callback	call_callback(self, frame, code, *args)	modelled	bytecode-wp-w10e-Lib-bdb-py--MonitoringTracer-call-callback	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	120	122	_MonitoringTracer.return_callback	return_callback(self, frame, code, offset, retval)	modelled	bytecode-wp-w10e-Lib-bdb-py--MonitoringTracer-return-callback	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	124	126	_MonitoringTracer.unwind_callback	unwind_callback(self, frame, code, *args)	modelled	bytecode-wp-w10e-Lib-bdb-py--MonitoringTracer-unwind-callback	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -15,11 +15,11 @@ Lib/bdb.py	152	154	_MonitoringTracer.opcode_callback	opcode_callback(self, frame
 Lib/bdb.py	156	168	_MonitoringTracer.update_local_events	update_local_events(self, frame=None)	modelled	bytecode-wp-w10e-Lib-bdb-py--MonitoringTracer-update-local-events	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	170	177	_MonitoringTracer._get_lineno	_get_lineno(self, code, offset)	modelled	bytecode-wp-w17s-Lib-bdb-py--MonitoringTracer--get-lineno	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	194	213	Bdb.__init__	__init__(self, skip=None, backend='settrace')	modelled	bytecode-wp-w10e-Lib-bdb-py-Bdb---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/bdb.py	215	230	Bdb.canonic	canonic(self, filename)	todo		
+Lib/bdb.py	215	230	Bdb.canonic	canonic(self, filename)	modelled	bytecode-wp-Lib_bdb_py_Bdb_canonic_L215	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	232	236	Bdb.start_trace	start_trace(self)	modelled	bytecode-wp-w10e-Lib-bdb-py-Bdb-start-trace	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	238	242	Bdb.stop_trace	stop_trace(self)	modelled	bytecode-wp-w10e-Lib-bdb-py-Bdb-stop-trace	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	244	249	Bdb.reset	reset(self)	modelled	bytecode-wp-w18c-Lib-bdb-py-Bdb-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/bdb.py	252	255	Bdb.set_enterframe	set_enterframe(self, frame)	todo		
+Lib/bdb.py	252	255	Bdb.set_enterframe	set_enterframe(self, frame)	modelled	bytecode-wp-Lib_bdb_py_Bdb_set_enterframe_L252	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	257	293	Bdb.trace_dispatch	trace_dispatch(self, frame, event, arg)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-trace-dispatch	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	295	313	Bdb.dispatch_line	dispatch_line(self, frame)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-dispatch-line	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	315	341	Bdb.dispatch_call	dispatch_call(self, frame, arg)	modelled	bytecode-wp-w17s-Lib-bdb-py-Bdb-dispatch-call	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -28,7 +28,7 @@ Lib/bdb.py	374	401	Bdb.dispatch_exception	dispatch_exception(self, frame, arg)	m
 Lib/bdb.py	403	416	Bdb.dispatch_opcode	dispatch_opcode(self, frame, arg)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-dispatch-opcode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	422	429	Bdb.is_skipped_module	is_skipped_module(self, module_name)	modelled	bytecode-wp-w17s-Lib-bdb-py-Bdb-is-skipped-module	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	431	444	Bdb.stop_here	stop_here(self, frame)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-stop-here	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/bdb.py	446	471	Bdb.break_here	break_here(self, frame)	todo		
+Lib/bdb.py	446	471	Bdb.break_here	break_here(self, frame)	modelled	bytecode-wp-Lib_bdb_py_Bdb_break_here_L446	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	473	478	Bdb.do_clear	do_clear(self, arg)	excluded		no-behaviour: AST-verified stub in Lib/bdb.py:473-478 (docstring/pass/.../raise NotImplementedError only).
 Lib/bdb.py	480	489	Bdb.break_anywhere	break_anywhere(self, frame)	modelled	bytecode-wp-w17s-Lib-bdb-py-Bdb-break-anywhere	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	491	499	Bdb._lineno_in_frame	_lineno_in_frame(self, lineno, frame)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb--lineno-in-frame	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -61,27 +61,27 @@ Lib/bdb.py	796	800	Bdb.get_break	get_break(self, filename, lineno)	modelled	byte
 Lib/bdb.py	802	810	Bdb.get_breaks	get_breaks(self, filename, lineno)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-get-breaks	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	812	821	Bdb.get_file_breaks	get_file_breaks(self, filename)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-get-file-breaks	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	823	825	Bdb.get_all_breaks	get_all_breaks(self)	excluded		trivial: returns self.breaks (:825), one field with no branch.
-Lib/bdb.py	830	851	Bdb.get_stack	get_stack(self, f, t)	todo		
-Lib/bdb.py	853	881	Bdb.format_stack_entry	format_stack_entry(self, frame_lineno, lprefix=': ')	todo		
+Lib/bdb.py	830	851	Bdb.get_stack	get_stack(self, f, t)	modelled	bytecode-wp-Lib_bdb_py_Bdb_get_stack_L830	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/bdb.py	853	881	Bdb.format_stack_entry	format_stack_entry(self, frame_lineno, lprefix=': ')	modelled	bytecode-wp-Lib_bdb_py_Bdb_format_stack_entry_L853	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	883	886	Bdb.disable_current_event	disable_current_event(self)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-disable-current-event	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	888	891	Bdb.restart_events	restart_events(self)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-restart-events	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	897	917	Bdb.run	run(self, cmd, globals=None, locals=None)	modelled	bytecode-wp-w19e-Lib-bdb-py-Bdb-run	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	919	937	Bdb.runeval	runeval(self, expr, globals=None, locals=None)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-runeval	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	939	942	Bdb.runctx	runctx(self, cmd, globals, locals)	modelled	bytecode-wp-w18c-Lib-bdb-py-Bdb-runctx	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	946	961	Bdb.runcall	runcall(self, func, /, *args, **kwds)	modelled	bytecode-wp-w19e-Lib-bdb-py-Bdb-runcall	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/bdb.py	964	966	set_trace	set_trace()	todo		
+Lib/bdb.py	964	966	set_trace	set_trace()	modelled	bytecode-wp-Lib_bdb_py_set_trace_L964	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	996	1014	Breakpoint.__init__	__init__(self, file, line, temporary=False, cond=None, funcname=None)	modelled	bytecode-wp-w17t-Lib-bdb-py-Breakpoint---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	1017	1020	Breakpoint.clearBreakpoints	clearBreakpoints()	modelled	bytecode-wp-w17t-Lib-bdb-py-Breakpoint-clearBreakpoints	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	1022	1034	Breakpoint.deleteMe	deleteMe(self)	modelled	bytecode-wp-w17t-Lib-bdb-py-Breakpoint-deleteMe	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	1036	1038	Breakpoint.enable	enable(self)	modelled	bytecode-wp-w17t-Lib-bdb-py-Breakpoint-enable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	1040	1042	Breakpoint.disable	disable(self)	modelled	bytecode-wp-w17t-Lib-bdb-py-Breakpoint-disable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	1044	1052	Breakpoint.bpprint	bpprint(self, out=None)	modelled	bytecode-wp-w17t-Lib-bdb-py-Breakpoint-bpprint	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/bdb.py	1054	1082	Breakpoint.bpformat	bpformat(self)	todo		
+Lib/bdb.py	1054	1082	Breakpoint.bpformat	bpformat(self)	modelled	bytecode-wp-Lib_bdb_py_Breakpoint_bpformat_L1054	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	1084	1086	Breakpoint.__str__	__str__(self)	modelled	bytecode-wp-w10f-Lib-bdb-py-Breakpoint---str--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	1091	1120	checkfuncname	checkfuncname(b, frame)	modelled	bytecode-wp-w10f-Lib-bdb-py-checkfuncname	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	1123	1171	effective	effective(file, line, frame)	modelled	bytecode-wp-w17t-Lib-bdb-py-effective	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	1177	1180	Tdb.user_call	user_call(self, frame, args)	modelled	bytecode-wp-w10f-Lib-bdb-py-Tdb-user-call	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/bdb.py	1181	1187	Tdb.user_line	user_line(self, frame)	todo		
+Lib/bdb.py	1181	1187	Tdb.user_line	user_line(self, frame)	modelled	bytecode-wp-Lib_bdb_py_Tdb_user_line_L1181	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	1188	1189	Tdb.user_return	user_return(self, frame, retval)	modelled	bytecode-wp-w10f-Lib-bdb-py-Tdb-user-return	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	1190	1192	Tdb.user_exception	user_exception(self, frame, exc_stuff)	modelled	bytecode-wp-w10f-Lib-bdb-py-Tdb-user-exception	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	1194	1197	foo	foo(n)	modelled	bytecode-wp-w10f-Lib-bdb-py-foo	bytecode-wp (CPython 3.15.2, E37 external spec)

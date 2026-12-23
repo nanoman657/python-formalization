@@ -2,3 +2,4 @@ file	line	name	verdict	mirror	property	settled	reason
 Lib/csv.py	154	DictReader.__iter__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/csv.py:154-155.
 Lib/csv.py	530	__getattr__	FAITHFUL	-	-	-	Exclusion reason verified: deprecated: module __getattr__ for csv.__version__, removed in 3.20; it warns, returns a constant and raises AttributeError for anything else
 Lib/csv.py	236	Sniffer.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19a-Lib-csv-py-Sniffer---init-- in Wave19a) for Lib/csv.py:Sniffer.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/csv.py	466	Sniffer.has_header	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_csv_py_Sniffer_has_header_L466 in Wave21s) for Lib/csv.py:Sniffer.has_header with E37-filtered non-hollow spec and 0-axiom Lean proof.

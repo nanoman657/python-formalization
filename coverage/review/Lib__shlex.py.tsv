@@ -7,3 +7,5 @@ Lib/shlex.py	99	shlex.get_token	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof 
 Lib/shlex.py	277	shlex.sourcehook	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w6a-Lib-shlex-py-shlex-sourcehook in Wave6a) for Lib/shlex.py:shlex.sourcehook with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/shlex.py	287	shlex.error_leader	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w6a-Lib-shlex-py-shlex-error-leader in Wave6a) for Lib/shlex.py:shlex.error_leader with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/shlex.py	295	shlex.__iter__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/shlex.py:295-296.
+Lib/shlex.py	17	shlex.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_shlex_py_shlex___init___L17 in Wave21bl) for Lib/shlex.py:shlex.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/shlex.py	341	_print_tokens	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_shlex_py__print_tokens_L341 in Wave21bl) for Lib/shlex.py:_print_tokens with E37-filtered non-hollow spec and 0-axiom Lean proof.

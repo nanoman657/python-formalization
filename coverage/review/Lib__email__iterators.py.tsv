@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/email/iterators.py	19	walk	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_email_iterators_py_walk_L19 in Wave21aa) for Lib/email/iterators.py:walk with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/iterators.py	32	body_line_iterator	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_email_iterators_py_body_line_iterator_L32 in Wave21aa) for Lib/email/iterators.py:body_line_iterator with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/iterators.py	43	typed_subpart_iterator	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_email_iterators_py_typed_subpart_iterator_L43 in Wave21aa) for Lib/email/iterators.py:typed_subpart_iterator with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/iterators.py	56	_structure	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_email_iterators_py__structure_L56 in Wave21aa) for Lib/email/iterators.py:_structure with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -25,7 +25,7 @@ Lib/smtplib.py	507	511	SMTP.help	help(self, args='')	modelled	bytecode-wp-w13d-L
 Lib/smtplib.py	513	516	SMTP.rset	rset(self)	modelled	bytecode-wp-w17ao-Lib-smtplib-py-SMTP-rset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/smtplib.py	518	528	SMTP._rset	_rset(self)	modelled	bytecode-wp-w18p-Lib-smtplib-py-SMTP--rset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/smtplib.py	530	532	SMTP.noop	noop(self)	modelled	bytecode-wp-w13d-Lib-smtplib-py-SMTP-noop	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/smtplib.py	534	553	SMTP.mail	mail(self, sender, options=())	todo		
+Lib/smtplib.py	534	553	SMTP.mail	mail(self, sender, options=())	modelled	bytecode-wp-Lib_smtplib_py_SMTP_mail_L534	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/smtplib.py	555	561	SMTP.rcpt	rcpt(self, recip, options=())	modelled	bytecode-wp-w13d-Lib-smtplib-py-SMTP-rcpt	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/smtplib.py	563	590	SMTP.data	data(self, msg)	modelled	bytecode-wp-w13d-Lib-smtplib-py-SMTP-data	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/smtplib.py	592	595	SMTP.verify	verify(self, address)	modelled	bytecode-wp-w13d-Lib-smtplib-py-SMTP-verify	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -35,14 +35,14 @@ Lib/smtplib.py	623	669	SMTP.auth	auth(self, mechanism, authobject, *, initial_re
 Lib/smtplib.py	671	681	SMTP.auth_cram_md5	auth_cram_md5(self, challenge=None)	modelled	bytecode-wp-w13d-Lib-smtplib-py-SMTP-auth-cram-md5	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/smtplib.py	683	686	SMTP.auth_plain	auth_plain(self, challenge=None)	modelled	bytecode-wp-w13d-Lib-smtplib-py-SMTP-auth-plain	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/smtplib.py	688	694	SMTP.auth_login	auth_login(self, challenge=None)	modelled	bytecode-wp-w13d-Lib-smtplib-py-SMTP-auth-login	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/smtplib.py	696	762	SMTP.login	login(self, user, password, *, initial_response_ok=True)	todo		
+Lib/smtplib.py	696	762	SMTP.login	login(self, user, password, *, initial_response_ok=True)	modelled	bytecode-wp-Lib_smtplib_py_SMTP_login_L696	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/smtplib.py	764	807	SMTP.starttls	starttls(self, *, context=None)	modelled	bytecode-wp-w17ao-Lib-smtplib-py-SMTP-starttls	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/smtplib.py	809	911	SMTP.sendmail	sendmail(self, from_addr, to_addrs, msg, mail_options=(), rcpt_options=())	modelled	bytecode-wp-w13d-Lib-smtplib-py-SMTP-sendmail	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/smtplib.py	913	988	SMTP.send_message	send_message(self, msg, from_addr=None, to_addrs=None, mail_options=(), rcpt_options=())	todo		
+Lib/smtplib.py	913	988	SMTP.send_message	send_message(self, msg, from_addr=None, to_addrs=None, mail_options=(), rcpt_options=())	modelled	bytecode-wp-Lib_smtplib_py_SMTP_send_message_L913	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/smtplib.py	990	1001	SMTP.close	close(self)	modelled	bytecode-wp-w17ao-Lib-smtplib-py-SMTP-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/smtplib.py	1003	1011	SMTP.quit	quit(self)	modelled	bytecode-wp-w17ao-Lib-smtplib-py-SMTP-quit	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/smtplib.py	1028	1035	SMTP_SSL.__init__	__init__(self, host='', port=0, local_hostname=None, *, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, source_address=None, context=None)	modelled	bytecode-wp-w17ao-Lib-smtplib-py-SMTP-SSL---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/smtplib.py	1037	1043	SMTP_SSL._get_socket	_get_socket(self, host, port, timeout)	todo		
-Lib/smtplib.py	1068	1072	LMTP.__init__	__init__(self, host='', port=LMTP_PORT, local_hostname=None, source_address=None, timeout=socket._GLOBAL_DEFAULT_TIMEOUT)	todo		
-Lib/smtplib.py	1074	1099	LMTP.connect	connect(self, host='localhost', port=0, source_address=None)	todo		
-Lib/smtplib.py	1105	1108	prompt	prompt(prompt)	todo		
+Lib/smtplib.py	1037	1043	SMTP_SSL._get_socket	_get_socket(self, host, port, timeout)	modelled	bytecode-wp-Lib_smtplib_py_SMTP_SSL__get_socket_L1037	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/smtplib.py	1068	1072	LMTP.__init__	__init__(self, host='', port=LMTP_PORT, local_hostname=None, source_address=None, timeout=socket._GLOBAL_DEFAULT_TIMEOUT)	modelled	bytecode-wp-Lib_smtplib_py_LMTP___init___L1068	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/smtplib.py	1074	1099	LMTP.connect	connect(self, host='localhost', port=0, source_address=None)	modelled	bytecode-wp-Lib_smtplib_py_LMTP_connect_L1074	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/smtplib.py	1105	1108	prompt	prompt(prompt)	modelled	bytecode-wp-Lib_smtplib_py_prompt_L1105	bytecode-wp (CPython 3.15.2, E37 external spec)

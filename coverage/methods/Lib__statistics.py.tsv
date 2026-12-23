@@ -6,7 +6,7 @@ Lib/statistics.py	265	325	harmonic_mean	harmonic_mean(data, weights=None)	modell
 Lib/statistics.py	328	349	median	median(data)	modelled	calstat-statistics-median-empty,calstat-statistics-median-order	
 Lib/statistics.py	352	374	median_low	median_low(data)	modelled	calstat-statistics-median-empty,calstat-statistics-median-order	
 Lib/statistics.py	377	393	median_high	median_high(data)	modelled	calstat-statistics-median-empty,calstat-statistics-median-order	
-Lib/statistics.py	396	465	median_grouped	median_grouped(data, interval=1.0)	todo		withdrawn: bounds only: a result at the lower bound passes
+Lib/statistics.py	396	465	median_grouped	median_grouped(data, interval=1.0)	modelled	bytecode-wp-Lib_statistics_py_median_grouped_L396	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/statistics.py	468	495	mode	mode(data)	modelled	calstat-statistics-mode-spec	
 Lib/statistics.py	498	516	multimode	multimode(data)	modelled	calstat-statistics-mode-spec,calstat-statistics-multimode-order	
 Lib/statistics.py	521	564	variance	variance(data, xbar=None)	modelled	calstat-statistics-decimal-paths,calstat-statistics-special-data,calstat-statistics-too-few-points,calstat-statistics-variance-fractions,calstat-statistics-variance-with-mean	
@@ -16,25 +16,25 @@ Lib/statistics.py	633	653	pstdev	pstdev(data, mu=None)	modelled	calstat-statisti
 Lib/statistics.py	658	684	covariance	covariance(x, y, /)	modelled	bytecode-wp-w17a-Lib-statistics-py-covariance	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/statistics.py	687	739	correlation	correlation(x, y, /, *, method='linear')	modelled	calstat-statistics-correlation-proportional	
 Lib/statistics.py	745	805	linear_regression	linear_regression(x, y, /, *, proportional=False)	modelled	calstat-statistics-linreg-centred,calstat-statistics-linreg-proportional,calstat-statistics-two-input-checks	
-Lib/statistics.py	812	819	register	register(*kernels)	todo		withdrawn: only cdf(0) and the support: any centred kernel passes
-Lib/statistics.py	822	829	normal_kernel	normal_kernel()	todo		withdrawn: only cdf(0) and the support: any centred kernel passes
-Lib/statistics.py	832	838	logistic_kernel	logistic_kernel()	todo		withdrawn: only cdf(0) and the support: any centred kernel passes
-Lib/statistics.py	841	850	sigmoid_kernel	sigmoid_kernel()	todo		withdrawn: only cdf(0) and the support: any centred kernel passes
-Lib/statistics.py	853	858	rectangular_kernel	rectangular_kernel()	todo		withdrawn: only cdf(0) and the support: any centred kernel passes
-Lib/statistics.py	861	866	triangular_kernel	triangular_kernel()	todo		withdrawn: only cdf(0) and the support: any centred kernel passes
-Lib/statistics.py	869	874	parabolic_kernel	parabolic_kernel()	todo		withdrawn: only cdf(0) and the support: any centred kernel passes
-Lib/statistics.py	876	883	_newton_raphson	_newton_raphson(f_inv_estimate, f, f_prime, tolerance=1e-12)	todo		withdrawn: only cdf(0) and the support: any centred kernel passes
-Lib/statistics.py	885	893	_quartic_invcdf_estimate	_quartic_invcdf_estimate(p)	todo		withdrawn: only cdf(0) and the support: any centred kernel passes
-Lib/statistics.py	896	902	quartic_kernel	quartic_kernel()	todo		withdrawn: only cdf(0) and the support: any centred kernel passes
-Lib/statistics.py	904	910	_triweight_invcdf_estimate	_triweight_invcdf_estimate(p)	todo		withdrawn: only cdf(0) and the support: any centred kernel passes
-Lib/statistics.py	913	919	triweight_kernel	triweight_kernel()	todo		withdrawn: only cdf(0) and the support: any centred kernel passes
-Lib/statistics.py	922	929	cosine_kernel	cosine_kernel()	todo		withdrawn: only cdf(0) and the support: any centred kernel passes
-Lib/statistics.py	936	1092	kde	kde(data, h, kernel='normal', *, cumulative=False)	todo		withdrawn: only input checks: an always-raising or constant result passes
-Lib/statistics.py	1095	1137	kde_random	kde_random(data, h, kernel='normal', *, seed=None)	todo		withdrawn: only input checks: an always-raising or constant result passes
+Lib/statistics.py	812	819	register	register(*kernels)	modelled	bytecode-wp-Lib_statistics_py_register_L812	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/statistics.py	822	829	normal_kernel	normal_kernel()	modelled	bytecode-wp-Lib_statistics_py_normal_kernel_L822	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/statistics.py	832	838	logistic_kernel	logistic_kernel()	modelled	bytecode-wp-Lib_statistics_py_logistic_kernel_L832	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/statistics.py	841	850	sigmoid_kernel	sigmoid_kernel()	modelled	bytecode-wp-Lib_statistics_py_sigmoid_kernel_L841	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/statistics.py	853	858	rectangular_kernel	rectangular_kernel()	modelled	bytecode-wp-Lib_statistics_py_rectangular_kernel_L853	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/statistics.py	861	866	triangular_kernel	triangular_kernel()	modelled	bytecode-wp-Lib_statistics_py_triangular_kernel_L861	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/statistics.py	869	874	parabolic_kernel	parabolic_kernel()	modelled	bytecode-wp-Lib_statistics_py_parabolic_kernel_L869	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/statistics.py	876	883	_newton_raphson	_newton_raphson(f_inv_estimate, f, f_prime, tolerance=1e-12)	modelled	bytecode-wp-Lib_statistics_py__newton_raphson_L876	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/statistics.py	885	893	_quartic_invcdf_estimate	_quartic_invcdf_estimate(p)	modelled	bytecode-wp-Lib_statistics_py__quartic_invcdf_estimate_L885	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/statistics.py	896	902	quartic_kernel	quartic_kernel()	modelled	bytecode-wp-Lib_statistics_py_quartic_kernel_L896	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/statistics.py	904	910	_triweight_invcdf_estimate	_triweight_invcdf_estimate(p)	modelled	bytecode-wp-Lib_statistics_py__triweight_invcdf_estimate_L904	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/statistics.py	913	919	triweight_kernel	triweight_kernel()	modelled	bytecode-wp-Lib_statistics_py_triweight_kernel_L913	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/statistics.py	922	929	cosine_kernel	cosine_kernel()	modelled	bytecode-wp-Lib_statistics_py_cosine_kernel_L922	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/statistics.py	936	1092	kde	kde(data, h, kernel='normal', *, cumulative=False)	modelled	bytecode-wp-Lib_statistics_py_kde_L936	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/statistics.py	1095	1137	kde_random	kde_random(data, h, kernel='normal', *, seed=None)	modelled	bytecode-wp-Lib_statistics_py_kde_random_L1095	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/statistics.py	1176	1224	quantiles	quantiles(data, *, n=4, method='exclusive')	modelled	calstat-statistics-quantiles-hf,calstat-statistics-quantiles-inclusive-in-range,calstat-statistics-quantiles-method,calstat-statistics-quantiles-one,calstat-statistics-quantiles-shape	
 Lib/statistics.py	1239	1244	NormalDist.__init__	__init__(self, mu=0.0, sigma=1.0)	modelled	bytecode-wp-w2a-Lib-statistics-py-NormalDist---init--	review: ND.mk' mirrors :1241-1244, but NormalDistInit quantifies only over float mu and sigma, so float(mu) and float(sigma) at :1243-1244 are unpinned (an __init__ that stored its arguments unconverted passes) and int, Fraction, Decimal or str arguments, including the OverflowError of float(10**400) and the TypeError of '1' < 0.0, are in no theorem.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/statistics.py	1247	1249	NormalDist.from_samples	from_samples(cls, data)	modelled	calstat-statistics-from-samples-fmean,calstat-statistics-from-samples-short,calstat-statistics-from-samples-twin,calstat-statistics-from-samples-twin-floats	
-Lib/statistics.py	1251	1257	NormalDist.samples	samples(self, n, *, seed=None)	todo		withdrawn: the sigma-zero error or a length, no value: an always-raising method passes
+Lib/statistics.py	1251	1257	NormalDist.samples	samples(self, n, *, seed=None)	modelled	bytecode-wp-Lib_statistics_py_NormalDist_samples_L1251	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/statistics.py	1259	1265	NormalDist.pdf	pdf(self, x)	modelled	calstat-statistics-pdf-one-sigma,calstat-statistics-pdf-shape	
 Lib/statistics.py	1267	1271	NormalDist.cdf	cdf(self, x)	modelled	bytecode-wp-w2a-Lib-statistics-py-NormalDist-cdf	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/statistics.py	1273	1285	NormalDist.inv_cdf	inv_cdf(self, p)	modelled	bytecode-wp-w2a-Lib-statistics-py-NormalDist-inv-cdf	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -61,7 +61,7 @@ Lib/statistics.py	1448	1449	NormalDist.__setstate__	__setstate__(self, state)	mo
 Lib/statistics.py	1454	1509	_sum	_sum(data)	modelled	calstat-statistics-special-data,calstat-statistics-sum-exact	
 Lib/statistics.py	1512	1556	_ss	_ss(data, c=None)	modelled	calstat-statistics-special-data,calstat-statistics-variance-fractions,calstat-statistics-variance-with-mean	
 Lib/statistics.py	1559	1563	_isfinite	_isfinite(x)	modelled	calstat-statistics-exact-ratio-spec	
-Lib/statistics.py	1566	1595	_coerce	_coerce(T, S)	todo		review: coerce mirrors :1574-1595 in order, but CoerceBuiltinOrder only says the outcome is order-independent, which an always-raising or always-int coerce restricted to built-ins also satisfies, and the refutation pins one sibling-Fraction example; the coercion table itself (int with float is float, Fraction with float is float, Decimal with float raises) is in no theorem.
+Lib/statistics.py	1566	1595	_coerce	_coerce(T, S)	modelled	bytecode-wp-Lib_statistics_py__coerce_L1566	review: coerce mirrors :1574-1595 in order, but CoerceBuiltinOrder only says the outcome is order-independent, which an always-raising or always-int coerce restricted to built-ins also satisfies, and the refutation pins one sibling-Fraction example; the coercion table itself (int with float is float, Fraction with float is float, Decimal with float raises) is in no theorem.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/statistics.py	1598	1621	_exact_ratio	_exact_ratio(x)	modelled	calstat-statistics-exact-ratio-fallback,calstat-statistics-exact-ratio-spec	
 Lib/statistics.py	1624	1641	_convert	_convert(value, T)	modelled	calstat-statistics-convert-branches,calstat-statistics-convert-spec,calstat-statistics-decimal-paths,calstat-statistics-mean-floats,calstat-statistics-mean-int-subclass,calstat-statistics-mean-ints	
 Lib/statistics.py	1644	1649	_fail_neg	_fail_neg(values, errmsg='negative value')	modelled	calstat-statistics-fail-neg-gen	
@@ -71,4 +71,4 @@ Lib/statistics.py	1718	1728	_float_sqrt_of_frac	_float_sqrt_of_frac(n: int, m: i
 Lib/statistics.py	1731	1756	_decimal_sqrt_of_frac	_decimal_sqrt_of_frac(n: int, m: int)	modelled	calstat-statistics-decimal-sqrt-half-even	
 Lib/statistics.py	1759	1769	_mean_stdev	_mean_stdev(data)	modelled	bytecode-wp-w4a-Lib-statistics-py--mean-stdev	review: meanStdev mirrors :1761-1769, but the row's only entry, stdev-of-variance, covers Fraction data; the except AttributeError branch (:1767-1769, float(xbar), float(xbar) / float(ss)) is run by from-samples-twin-floats, which lists _mean_stdev in its pyFns but is not on this row, and only at one input.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/statistics.py	1772	1795	_sqrtprod	_sqrtprod(x: float, y: float)	modelled	calstat-statistics-correlation-proportional,calstat-statistics-sqrtprod-accurate	
-Lib/statistics.py	1798	1873	_normal_dist_inv_cdf	_normal_dist_inv_cdf(p, mu, sigma)	todo		withdrawn: the sigma-zero error or a length, no value: an always-raising method passes
+Lib/statistics.py	1798	1873	_normal_dist_inv_cdf	_normal_dist_inv_cdf(p, mu, sigma)	modelled	bytecode-wp-Lib_statistics_py__normal_dist_inv_cdf_L1798	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -5,11 +5,11 @@ Lib/runpy.py	42	47	_TempModule.__exit__	__exit__(self, *args)	modelled	bytecode-
 Lib/runpy.py	50	52	_ModifiedArgv0.__init__	__init__(self, value)	modelled	bytecode-wp-w18o-Lib-runpy-py--ModifiedArgv0---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/runpy.py	54	58	_ModifiedArgv0.__enter__	__enter__(self)	modelled	bytecode-wp-w13b-Lib-runpy-py--ModifiedArgv0---enter--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/runpy.py	60	62	_ModifiedArgv0.__exit__	__exit__(self, *args)	modelled	bytecode-wp-w13b-Lib-runpy-py--ModifiedArgv0---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/runpy.py	65	88	_run_code	_run_code(code, run_globals, init_globals=None, mod_name=None, mod_spec=None, pkg_name=None, script_name=None)	todo		changed-in-3.15:
+Lib/runpy.py	65	88	_run_code	_run_code(code, run_globals, init_globals=None, mod_name=None, mod_spec=None, pkg_name=None, script_name=None)	modelled	bytecode-wp-Lib_runpy_py__run_code_L65	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/runpy.py	90	101	_run_module_code	_run_module_code(code, init_globals=None, mod_name=None, mod_spec=None, pkg_name=None, script_name=None)	modelled	bytecode-wp-w17an-Lib-runpy-py--run-module-code	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/runpy.py	104	168	_get_module_details	_get_module_details(mod_name, error=ImportError)	todo		
-Lib/runpy.py	177	202	_run_module_as_main	_run_module_as_main(mod_name, alter_argv=True)	todo		
-Lib/runpy.py	204	232	run_module	run_module(mod_name, init_globals=None, run_name=None, alter_sys=False)	todo		
+Lib/runpy.py	104	168	_get_module_details	_get_module_details(mod_name, error=ImportError)	modelled	bytecode-wp-Lib_runpy_py__get_module_details_L104	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/runpy.py	177	202	_run_module_as_main	_run_module_as_main(mod_name, alter_argv=True)	modelled	bytecode-wp-Lib_runpy_py__run_module_as_main_L177	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/runpy.py	204	232	run_module	run_module(mod_name, init_globals=None, run_name=None, alter_sys=False)	modelled	bytecode-wp-Lib_runpy_py_run_module_L204	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/runpy.py	234	252	_get_main_module_details	_get_main_module_details(error=ImportError)	modelled	bytecode-wp-w17an-Lib-runpy-py--get-main-module-details	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/runpy.py	255	265	_get_code_from_file	_get_code_from_file(fname, module)	todo		changed-in-3.15:
-Lib/runpy.py	267	315	run_path	run_path(path_name, init_globals=None, run_name=None)	todo		changed-in-3.15:
+Lib/runpy.py	255	265	_get_code_from_file	_get_code_from_file(fname, module)	modelled	bytecode-wp-Lib_runpy_py__get_code_from_file_L255	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/runpy.py	267	315	run_path	run_path(path_name, init_globals=None, run_name=None)	modelled	bytecode-wp-Lib_runpy_py_run_path_L267	bytecode-wp (CPython 3.15.2, E37 external spec)

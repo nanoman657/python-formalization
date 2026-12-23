@@ -1,8 +1,8 @@
 file	line	endline	name	signature	status	entry	note
-Lib/zipfile/__init__.py	202	203	_Extra.__new__	__new__(cls, val, id=None)	todo		
+Lib/zipfile/__init__.py	202	203	_Extra.__new__	__new__(cls, val, id=None)	modelled	bytecode-wp-Lib_zipfile___init___py__Extra___new___L202	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	205	206	_Extra.__init__	__init__(self, val, id=None)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/zipfile/__init__.py:205-206.
-Lib/zipfile/__init__.py	209	215	_Extra.read_one	read_one(cls, raw)	todo		
-Lib/zipfile/__init__.py	218	223	_Extra.split	split(cls, data)	todo		candidates:strsearch-split-char-fast-path,strsearch-split-rsplit-agree
+Lib/zipfile/__init__.py	209	215	_Extra.read_one	read_one(cls, raw)	modelled	bytecode-wp-Lib_zipfile___init___py__Extra_read_one_L209	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/__init__.py	218	223	_Extra.split	split(cls, data)	modelled	bytecode-wp-Lib_zipfile___init___py__Extra_split_L218	candidates:strsearch-split-char-fast-path,strsearch-split-rsplit-agree; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	226	232	_Extra.strip	strip(cls, data, xids)	modelled	bytecode-wp-w19c-Lib-zipfile---init---py--Extra-strip	candidates:strsearch-strip-paths; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	235	252	_check_zipfile	_check_zipfile(fp)	modelled	bytecode-wp-w17g-Lib-zipfile---init---py--check-zipfile	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	254	270	is_zipfile	is_zipfile(filename)	modelled	bytecode-wp-w17g-Lib-zipfile---init---py-is-zipfile	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -17,11 +17,11 @@ Lib/zipfile/__init__.py	496	516	ZipInfo.__repr__	__repr__(self)	modelled	bytecod
 Lib/zipfile/__init__.py	518	566	ZipInfo.FileHeader	FileHeader(self, zip64=None)	modelled	bytecode-wp-w7f-Lib-zipfile---init---py-ZipInfo-FileHeader	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	568	576	ZipInfo._encodeFilenameFlags	_encodeFilenameFlags(self)	modelled	bytecode-wp-w7f-Lib-zipfile---init---py-ZipInfo--encodeFilenameFlags	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	578	621	ZipInfo._decodeExtra	_decodeExtra(self, filename_crc)	modelled	bytecode-wp-w7f-Lib-zipfile---init---py-ZipInfo--decodeExtra	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/__init__.py	624	660	ZipInfo.from_file	from_file(cls, filename, arcname=None, *, strict_timestamps=True)	todo		
+Lib/zipfile/__init__.py	624	660	ZipInfo.from_file	from_file(cls, filename, arcname=None, *, strict_timestamps=True)	modelled	bytecode-wp-Lib_zipfile___init___py_ZipInfo_from_file_L624	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	662	685	ZipInfo._for_archive	_for_archive(self, archive)	modelled	bytecode-wp-w17g-Lib-zipfile---init---py-ZipInfo--for-archive	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	687	697	ZipInfo.is_dir	is_dir(self)	modelled	bytecode-wp-w7f-Lib-zipfile---init---py-ZipInfo-is-dir	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	705	711	_gen_crc	_gen_crc(crc)	modelled	bytecode-wp-w17g-Lib-zipfile---init---py--gen-crc	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/__init__.py	721	756	_ZipDecrypter	_ZipDecrypter(pwd)	todo		
+Lib/zipfile/__init__.py	721	756	_ZipDecrypter	_ZipDecrypter(pwd)	modelled	bytecode-wp-Lib_zipfile___init___py__ZipDecrypter_L721	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	761	762	LZMACompressor.__init__	__init__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/zipfile/__init__.py:761-762.
 Lib/zipfile/__init__.py	764	769	LZMACompressor._init	_init(self)	modelled	bytecode-wp-w17g-Lib-zipfile---init---py-LZMACompressor--init	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	771	774	LZMACompressor.compress	compress(self, data)	modelled	bytecode-wp-w7f-Lib-zipfile---init---py-LZMACompressor-compress	candidates:itertools-simple-doc-agree; bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -32,43 +32,43 @@ Lib/zipfile/__init__.py	798	816	LZMADecompressor.decompress	decompress(self, dat
 Lib/zipfile/__init__.py	840	860	_check_compression	_check_compression(compression)	modelled	bytecode-wp-w7f-Lib-zipfile---init---py--check-compression	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	863	878	_get_compressor	_get_compressor(compress_type, compresslevel=None)	modelled	bytecode-wp-w7f-Lib-zipfile---init---py--get-compressor	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	881	898	_get_decompressor	_get_decompressor(compress_type)	modelled	bytecode-wp-w7f-Lib-zipfile---init---py--get-decompressor	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/__init__.py	902	908	_SharedFile.__init__	__init__(self, file, pos, close, lock, writing)	todo		
+Lib/zipfile/__init__.py	902	908	_SharedFile.__init__	__init__(self, file, pos, close, lock, writing)	modelled	bytecode-wp-Lib_zipfile___init___py__SharedFile___init___L902	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	910	911	_SharedFile.tell	tell(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/zipfile/__init__.py:910-911.
 Lib/zipfile/__init__.py	913	924	_SharedFile.seek	seek(self, offset, whence=0)	modelled	bytecode-wp-w19c-Lib-zipfile---init---py--SharedFile-seek	candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	926	935	_SharedFile.read	read(self, n=-1)	modelled	bytecode-wp-w19c-Lib-zipfile---init---py--SharedFile-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	937	941	_SharedFile.close	close(self)	modelled	bytecode-wp-w7f-Lib-zipfile---init---py--SharedFile-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	945	947	_Tellable.__init__	__init__(self, fp)	modelled	bytecode-wp-w17g-Lib-zipfile---init---py--Tellable---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/__init__.py	949	952	_Tellable.write	write(self, data)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
+Lib/zipfile/__init__.py	949	952	_Tellable.write	write(self, data)	modelled	bytecode-wp-Lib_zipfile___init___py__Tellable_write_L949	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	954	955	_Tellable.tell	tell(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/zipfile/__init__.py:954-955.
-Lib/zipfile/__init__.py	957	958	_Tellable.flush	flush(self)	todo		
-Lib/zipfile/__init__.py	960	961	_Tellable.close	close(self)	todo		
+Lib/zipfile/__init__.py	957	958	_Tellable.flush	flush(self)	modelled	bytecode-wp-Lib_zipfile___init___py__Tellable_flush_L957	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/__init__.py	960	961	_Tellable.close	close(self)	modelled	bytecode-wp-Lib_zipfile___init___py__Tellable_close_L960	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	978	1027	ZipExtFile.__init__	__init__(self, fileobj, mode, zipinfo, pwd=None, close_fileobj=False)	modelled	bytecode-wp-w17g-Lib-zipfile---init---py-ZipExtFile---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1030	1039	ZipExtFile._init_decrypter	_init_decrypter(self)	modelled	bytecode-wp-w7f-Lib-zipfile---init---py-ZipExtFile--init-decrypter	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1041	1053	ZipExtFile.__repr__	__repr__(self)	modelled	bytecode-wp-w7f-Lib-zipfile---init---py-ZipExtFile---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1055	1069	ZipExtFile.readline	readline(self, limit=-1)	modelled	bytecode-wp-w7f-Lib-zipfile---init---py-ZipExtFile-readline	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1071	1082	ZipExtFile.peek	peek(self, n=1)	modelled	bytecode-wp-w7f-Lib-zipfile---init---py-ZipExtFile-peek	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1084	1087	ZipExtFile.readable	readable(self)	modelled	bytecode-wp-w7g-Lib-zipfile---init---py-ZipExtFile-readable	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/__init__.py	1089	1122	ZipExtFile.read	read(self, n=-1)	todo		candidates:pyio-bytesio-read-after-seek
+Lib/zipfile/__init__.py	1089	1122	ZipExtFile.read	read(self, n=-1)	modelled	bytecode-wp-Lib_zipfile___init___py_ZipExtFile_read_L1089	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1124	1132	ZipExtFile._update_crc	_update_crc(self, newdata)	modelled	bytecode-wp-w7g-Lib-zipfile---init---py-ZipExtFile--update-crc	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/__init__.py	1134	1169	ZipExtFile.read1	read1(self, n)	todo		
+Lib/zipfile/__init__.py	1134	1169	ZipExtFile.read1	read1(self, n)	modelled	bytecode-wp-Lib_zipfile___init___py_ZipExtFile_read1_L1134	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1171	1221	ZipExtFile._read1	_read1(self, n)	modelled	bytecode-wp-w7g-Lib-zipfile---init---py-ZipExtFile--read1	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/__init__.py	1223	1237	ZipExtFile._read2	_read2(self, n)	todo		
+Lib/zipfile/__init__.py	1223	1237	ZipExtFile._read2	_read2(self, n)	modelled	bytecode-wp-Lib_zipfile___init___py_ZipExtFile__read2_L1223	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1239	1244	ZipExtFile.close	close(self)	modelled	bytecode-wp-w17g-Lib-zipfile---init---py-ZipExtFile-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1246	1249	ZipExtFile.seekable	seekable(self)	modelled	bytecode-wp-w7g-Lib-zipfile---init---py-ZipExtFile-seekable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1251	1314	ZipExtFile.seek	seek(self, offset, whence=os.SEEK_SET)	modelled	bytecode-wp-w7g-Lib-zipfile---init---py-ZipExtFile-seek	candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1316	1322	ZipExtFile.tell	tell(self)	modelled	bytecode-wp-w7g-Lib-zipfile---init---py-ZipExtFile-tell	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/__init__.py	1326	1334	_ZipWriteFile.__init__	__init__(self, zf, zinfo, zip64)	todo		
-Lib/zipfile/__init__.py	1337	1338	_ZipWriteFile._fileobj	_fileobj(self)	todo		
-Lib/zipfile/__init__.py	1341	1342	_ZipWriteFile.name	name(self)	todo		
+Lib/zipfile/__init__.py	1326	1334	_ZipWriteFile.__init__	__init__(self, zf, zinfo, zip64)	modelled	bytecode-wp-Lib_zipfile___init___py__ZipWriteFile___init___L1326	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/__init__.py	1337	1338	_ZipWriteFile._fileobj	_fileobj(self)	modelled	bytecode-wp-Lib_zipfile___init___py__ZipWriteFile__fileobj_L1337	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/__init__.py	1341	1342	_ZipWriteFile.name	name(self)	modelled	bytecode-wp-Lib_zipfile___init___py__ZipWriteFile_name_L1341	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1345	1346	_ZipWriteFile.mode	mode(self)	modelled	bytecode-wp-w7g-Lib-zipfile---init---py--ZipWriteFile-mode	candidates:calstat-statistics-mode-spec; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1348	1349	_ZipWriteFile.writable	writable(self)	modelled	bytecode-wp-w7g-Lib-zipfile---init---py--ZipWriteFile-writable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1351	1368	_ZipWriteFile.write	write(self, data)	modelled	bytecode-wp-w17g-Lib-zipfile---init---py--ZipWriteFile-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/__init__.py	1370	1413	_ZipWriteFile.close	close(self)	todo		
-Lib/zipfile/__init__.py	1448	1542	ZipFile.__init__	__init__(self, file, mode='r', compression=ZIP_STORED, allowZip64=True, compresslevel=None, *, strict_timestamps=True, metadata_encoding=None)	todo		
+Lib/zipfile/__init__.py	1370	1413	_ZipWriteFile.close	close(self)	modelled	bytecode-wp-Lib_zipfile___init___py__ZipWriteFile_close_L1370	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/__init__.py	1448	1542	ZipFile.__init__	__init__(self, file, mode='r', compression=ZIP_STORED, allowZip64=True, compresslevel=None, *, strict_timestamps=True, metadata_encoding=None)	modelled	bytecode-wp-Lib_zipfile___init___py_ZipFile___init___L1448	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1544	1545	ZipFile.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/zipfile/__init__.py:1544-1545.
 Lib/zipfile/__init__.py	1547	1548	ZipFile.__exit__	__exit__(self, type, value, traceback)	modelled	bytecode-wp-w20f-Lib-zipfile---init---py-ZipFile---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1550	1562	ZipFile.__repr__	__repr__(self)	modelled	bytecode-wp-w7g-Lib-zipfile---init---py-ZipFile---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/__init__.py	1564	1640	ZipFile._RealGetContents	_RealGetContents(self)	todo		
+Lib/zipfile/__init__.py	1564	1640	ZipFile._RealGetContents	_RealGetContents(self)	modelled	bytecode-wp-Lib_zipfile___init___py_ZipFile__RealGetContents_L1564	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1642	1644	ZipFile.namelist	namelist(self)	modelled	bytecode-wp-w20f-Lib-zipfile---init---py-ZipFile-namelist	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1646	1649	ZipFile.infolist	infolist(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/zipfile/__init__.py:1646-1649.
 Lib/zipfile/__init__.py	1651	1658	ZipFile.printdir	printdir(self, file=None)	modelled	bytecode-wp-w17g-Lib-zipfile---init---py-ZipFile-printdir	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -76,23 +76,23 @@ Lib/zipfile/__init__.py	1660	1674	ZipFile.testzip	testzip(self)	modelled	bytecod
 Lib/zipfile/__init__.py	1676	1683	ZipFile.getinfo	getinfo(self, name)	modelled	bytecode-wp-w7g-Lib-zipfile---init---py-ZipFile-getinfo	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1685	1692	ZipFile.setpassword	setpassword(self, pwd)	modelled	bytecode-wp-w17g-Lib-zipfile---init---py-ZipFile-setpassword	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1695	1697	ZipFile.comment	comment(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/zipfile/__init__.py:1695-1697.
-Lib/zipfile/__init__.py	1700	1710	ZipFile.comment	comment(self, comment)	todo		
+Lib/zipfile/__init__.py	1700	1710	ZipFile.comment	comment(self, comment)	modelled	bytecode-wp-Lib_zipfile___init___py_ZipFile_comment_L1700	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1712	1716	ZipFile.read	read(self, name, pwd=None)	modelled	bytecode-wp-w7g-Lib-zipfile---init---py-ZipFile-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/__init__.py	1718	1827	ZipFile.open	open(self, name, mode='r', pwd=None, *, force_zip64=False)	todo		
-Lib/zipfile/__init__.py	1829	1869	ZipFile._open_to_write	_open_to_write(self, zinfo, force_zip64=False)	todo		
+Lib/zipfile/__init__.py	1718	1827	ZipFile.open	open(self, name, mode='r', pwd=None, *, force_zip64=False)	modelled	bytecode-wp-Lib_zipfile___init___py_ZipFile_open_L1718	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/__init__.py	1829	1869	ZipFile._open_to_write	_open_to_write(self, zinfo, force_zip64=False)	modelled	bytecode-wp-Lib_zipfile___init___py_ZipFile__open_to_write_L1829	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1871	1883	ZipFile.extract	extract(self, member, path=None, pwd=None)	modelled	bytecode-wp-w7g-Lib-zipfile---init---py-ZipFile-extract	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1885	1901	ZipFile.extractall	extractall(self, path=None, members=None, pwd=None)	modelled	bytecode-wp-w17g-Lib-zipfile---init---py-ZipFile-extractall	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/__init__.py	1904	1916	ZipFile._sanitize_windows_name	_sanitize_windows_name(cls, arcname, pathsep)	todo		
-Lib/zipfile/__init__.py	1918	1975	ZipFile._extract_member	_extract_member(self, member, targetpath, pwd)	todo		
+Lib/zipfile/__init__.py	1904	1916	ZipFile._sanitize_windows_name	_sanitize_windows_name(cls, arcname, pathsep)	modelled	bytecode-wp-Lib_zipfile___init___py_ZipFile__sanitize_windows_name_L1904	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/__init__.py	1918	1975	ZipFile._extract_member	_extract_member(self, member, targetpath, pwd)	modelled	bytecode-wp-Lib_zipfile___init___py_ZipFile__extract_member_L1918	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	1977	1998	ZipFile._writecheck	_writecheck(self, zinfo)	modelled	bytecode-wp-w17g-Lib-zipfile---init---py-ZipFile--writecheck	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/__init__.py	2000	2031	ZipFile.write	write(self, filename, arcname=None, compress_type=None, compresslevel=None)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
-Lib/zipfile/__init__.py	2033	2064	ZipFile.writestr	writestr(self, zinfo_or_arcname, data, compress_type=None, compresslevel=None)	todo		
-Lib/zipfile/__init__.py	2066	2108	ZipFile.mkdir	mkdir(self, zinfo_or_directory_name, mode=511)	todo		changed-in-3.15:
+Lib/zipfile/__init__.py	2000	2031	ZipFile.write	write(self, filename, arcname=None, compress_type=None, compresslevel=None)	modelled	bytecode-wp-Lib_zipfile___init___py_ZipFile_write_L2000	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/__init__.py	2033	2064	ZipFile.writestr	writestr(self, zinfo_or_arcname, data, compress_type=None, compresslevel=None)	modelled	bytecode-wp-Lib_zipfile___init___py_ZipFile_writestr_L2033	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/__init__.py	2066	2108	ZipFile.mkdir	mkdir(self, zinfo_or_directory_name, mode=511)	modelled	bytecode-wp-Lib_zipfile___init___py_ZipFile_mkdir_L2066	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	2110	2112	ZipFile.__del__	__del__(self)	modelled	bytecode-wp-w20f-Lib-zipfile---init---py-ZipFile---del--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	2114	2134	ZipFile.close	close(self)	modelled	bytecode-wp-w17g-Lib-zipfile---init---py-ZipFile-close	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/__init__.py	2136	2230	ZipFile._write_end_record	_write_end_record(self)	todo		
-Lib/zipfile/__init__.py	2232	2236	ZipFile._fpclose	_fpclose(self, fp)	todo		
+Lib/zipfile/__init__.py	2136	2230	ZipFile._write_end_record	_write_end_record(self)	modelled	bytecode-wp-Lib_zipfile___init___py_ZipFile__write_end_record_L2136	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/__init__.py	2232	2236	ZipFile._fpclose	_fpclose(self, fp)	modelled	bytecode-wp-Lib_zipfile___init___py_ZipFile__fpclose_L2232	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/__init__.py	2242	2246	PyZipFile.__init__	__init__(self, file, mode='r', compression=ZIP_STORED, allowZip64=True, optimize=-1)	modelled	bytecode-wp-w7g-Lib-zipfile---init---py-PyZipFile---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/__init__.py	2248	2326	PyZipFile.writepy	writepy(self, pathname, basename='', filterfunc=None)	todo		changed-in-3.15:
-Lib/zipfile/__init__.py	2328	2366	PyZipFile._get_code	_get_code(self, pathname, basename)	todo		changed-in-3.15: new function
-Lib/zipfile/__init__.py	2369	2436	main	main(args=None)	todo		changed-in-3.15: candidates:calstat-calendar-main-checks,calstat-calendar-main-month-output
+Lib/zipfile/__init__.py	2248	2326	PyZipFile.writepy	writepy(self, pathname, basename='', filterfunc=None)	modelled	bytecode-wp-Lib_zipfile___init___py_PyZipFile_writepy_L2248	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/__init__.py	2328	2366	PyZipFile._get_code	_get_code(self, pathname, basename)	modelled	bytecode-wp-Lib_zipfile___init___py_PyZipFile__get_code_L2328	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/__init__.py	2369	2436	main	main(args=None)	modelled	bytecode-wp-Lib_zipfile___init___py_main_L2369	bytecode-wp (CPython 3.15.2, E37 external spec)

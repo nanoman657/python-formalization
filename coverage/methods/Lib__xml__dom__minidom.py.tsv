@@ -10,7 +10,7 @@ Lib/xml/dom/minidom.py	85	115	Node.insertBefore	insertBefore(self, newChild, ref
 Lib/xml/dom/minidom.py	117	132	Node.appendChild	appendChild(self, node)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-Node-appendChild	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	134	164	Node.replaceChild	replaceChild(self, newChild, oldChild)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-Node-replaceChild	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	166	180	Node.removeChild	removeChild(self, oldChild)	modelled	bytecode-wp-w17ay-Lib-xml-dom-minidom-py-Node-removeChild	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minidom.py	182	207	Node.normalize	normalize(self)	todo		
+Lib/xml/dom/minidom.py	182	207	Node.normalize	normalize(self)	modelled	bytecode-wp-Lib_xml_dom_minidom_py_Node_normalize_L182	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	209	210	Node.cloneNode	cloneNode(self, deep)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-Node-cloneNode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	212	213	Node.isSupported	isSupported(self, feature, version)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-Node-isSupported	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	215	217	Node._get_localName	_get_localName(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/dom/minidom.py:215-217.
@@ -23,7 +23,7 @@ Lib/xml/dom/minidom.py	266	273	Node.unlink	unlink(self)	modelled	bytecode-wp-w17
 Lib/xml/dom/minidom.py	277	278	Node.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/dom/minidom.py:277-278.
 Lib/xml/dom/minidom.py	280	281	Node.__exit__	__exit__(self, et, ev, tb)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-Node---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	288	296	_append_child	_append_child(self, node)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py--append-child	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minidom.py	299	320	_write_data	_write_data(writer, text, attr)	todo		
+Lib/xml/dom/minidom.py	299	320	_write_data	_write_data(writer, text, attr)	modelled	bytecode-wp-Lib_xml_dom_minidom_py__write_data_L299	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	322	328	_get_elements_by_tagName_helper	_get_elements_by_tagName_helper(parent, name, rc)	modelled	bytecode-wp-w17ay-Lib-xml-dom-minidom-py--get-elements-by-tagName-helper	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	330	337	_get_elements_by_tagName_ns_helper	_get_elements_by_tagName_ns_helper(parent, nsURI, localName, rc)	modelled	bytecode-wp-w17ay-Lib-xml-dom-minidom-py--get-elements-by-tagName-ns-helper	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	353	354	DocumentFragment.__init__	__init__(self)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-DocumentFragment---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -41,7 +41,7 @@ Lib/xml/dom/minidom.py	451	465	Attr._get_isId	_get_isId(self)	modelled	bytecode-
 Lib/xml/dom/minidom.py	467	479	Attr._get_schemaType	_get_schemaType(self)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-Attr--get-schemaType	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	497	500	NamedNodeMap.__init__	__init__(self, attrs, attrsNS, ownerElement)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-NamedNodeMap---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	502	503	NamedNodeMap._get_length	_get_length(self)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-NamedNodeMap--get-length	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minidom.py	505	509	NamedNodeMap.item	item(self, index)	todo		
+Lib/xml/dom/minidom.py	505	509	NamedNodeMap.item	item(self, index)	modelled	bytecode-wp-Lib_xml_dom_minidom_py_NamedNodeMap_item_L505	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	511	515	NamedNodeMap.items	items(self)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-NamedNodeMap-items	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	517	521	NamedNodeMap.itemsNS	itemsNS(self)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-NamedNodeMap-itemsNS	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	523	527	NamedNodeMap.__contains__	__contains__(self, key)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-NamedNodeMap---contains--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -57,15 +57,15 @@ Lib/xml/dom/minidom.py	558	559	NamedNodeMap.__le__	__le__(self, other)	modelled	
 Lib/xml/dom/minidom.py	561	562	NamedNodeMap.__lt__	__lt__(self, other)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-NamedNodeMap---lt--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	564	568	NamedNodeMap.__getitem__	__getitem__(self, attname_or_tuple)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-NamedNodeMap---getitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	571	584	NamedNodeMap.__setitem__	__setitem__(self, attname, value)	modelled	bytecode-wp-w17az-Lib-xml-dom-minidom-py-NamedNodeMap---setitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minidom.py	586	590	NamedNodeMap.getNamedItem	getNamedItem(self, name)	todo		
-Lib/xml/dom/minidom.py	592	596	NamedNodeMap.getNamedItemNS	getNamedItemNS(self, namespaceURI, localName)	todo		
+Lib/xml/dom/minidom.py	586	590	NamedNodeMap.getNamedItem	getNamedItem(self, name)	modelled	bytecode-wp-Lib_xml_dom_minidom_py_NamedNodeMap_getNamedItem_L586	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/dom/minidom.py	592	596	NamedNodeMap.getNamedItemNS	getNamedItemNS(self, namespaceURI, localName)	modelled	bytecode-wp-Lib_xml_dom_minidom_py_NamedNodeMap_getNamedItemNS_L592	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	598	608	NamedNodeMap.removeNamedItem	removeNamedItem(self, name)	modelled	bytecode-wp-w17az-Lib-xml-dom-minidom-py-NamedNodeMap-removeNamedItem	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	610	620	NamedNodeMap.removeNamedItemNS	removeNamedItemNS(self, namespaceURI, localName)	modelled	bytecode-wp-w17az-Lib-xml-dom-minidom-py-NamedNodeMap-removeNamedItemNS	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	622	633	NamedNodeMap.setNamedItem	setNamedItem(self, node)	modelled	bytecode-wp-w17az-Lib-xml-dom-minidom-py-NamedNodeMap-setNamedItem	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	635	636	NamedNodeMap.setNamedItemNS	setNamedItemNS(self, node)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-NamedNodeMap-setNamedItemNS	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	638	641	NamedNodeMap.__delitem__	__delitem__(self, attname_or_tuple)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-NamedNodeMap---delitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	643	644	NamedNodeMap.__getstate__	__getstate__(self)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-NamedNodeMap---getstate--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minidom.py	646	647	NamedNodeMap.__setstate__	__setstate__(self, state)	todo		
+Lib/xml/dom/minidom.py	646	647	NamedNodeMap.__setstate__	__setstate__(self, state)	modelled	bytecode-wp-Lib_xml_dom_minidom_py_NamedNodeMap___setstate___L646	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	658	660	TypeInfo.__init__	__init__(self, namespace, name)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-TypeInfo---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	662	667	TypeInfo.__repr__	__repr__(self)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-TypeInfo---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	669	670	TypeInfo._get_name	_get_name(self)	excluded		trivial: returns self.name (:670), one field with no branch.
@@ -81,7 +81,7 @@ Lib/xml/dom/minidom.py	761	771	Element.setAttribute	setAttribute(self, attname, 
 Lib/xml/dom/minidom.py	773	788	Element.setAttributeNS	setAttributeNS(self, namespaceURI, qualifiedName, value)	modelled	bytecode-wp-w17az-Lib-xml-dom-minidom-py-Element-setAttributeNS	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	790	793	Element.getAttributeNode	getAttributeNode(self, attrname)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-Element-getAttributeNode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	795	798	Element.getAttributeNodeNS	getAttributeNodeNS(self, namespaceURI, localName)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-Element-getAttributeNodeNS	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minidom.py	800	817	Element.setAttributeNode	setAttributeNode(self, attr)	todo		
+Lib/xml/dom/minidom.py	800	817	Element.setAttributeNode	setAttributeNode(self, attr)	modelled	bytecode-wp-Lib_xml_dom_minidom_py_Element_setAttributeNode_L800	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	821	828	Element.removeAttribute	removeAttribute(self, name)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-Element-removeAttribute	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	830	837	Element.removeAttributeNS	removeAttributeNS(self, namespaceURI, localName)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-Element-removeAttributeNS	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	839	851	Element.removeAttributeNode	removeAttributeNode(self, node)	modelled	bytecode-wp-w17az-Lib-xml-dom-minidom-py-Element-removeAttributeNode	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -90,13 +90,13 @@ Lib/xml/dom/minidom.py	865	868	Element.hasAttributeNS	hasAttributeNS(self, names
 Lib/xml/dom/minidom.py	870	876	Element.getElementsByTagName	getElementsByTagName(self, name)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-Element-getElementsByTagName	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	878	880	Element.getElementsByTagNameNS	getElementsByTagNameNS(self, namespaceURI, localName)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-Element-getElementsByTagNameNS	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	882	883	Element.__repr__	__repr__(self)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-Element---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minidom.py	885	915	Element.writexml	writexml(self, writer, indent='', addindent='', newl='')	todo		
+Lib/xml/dom/minidom.py	885	915	Element.writexml	writexml(self, writer, indent='', addindent='', newl='')	modelled	bytecode-wp-Lib_xml_dom_minidom_py_Element_writexml_L885	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	917	919	Element._get_attributes	_get_attributes(self)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-Element--get-attributes	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	921	925	Element.hasAttributes	hasAttributes(self)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-Element-hasAttributes	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	929	931	Element.setIdAttribute	setIdAttribute(self, name)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-Element-setIdAttribute	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	933	935	Element.setIdAttributeNS	setIdAttributeNS(self, namespaceURI, localName)	modelled	bytecode-wp-w18x-Lib-xml-dom-minidom-py-Element-setIdAttributeNS	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	937	946	Element.setIdAttributeNode	setIdAttributeNode(self, idAttr)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-Element-setIdAttributeNode	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minidom.py	954	963	_set_attribute_node	_set_attribute_node(element, attr)	todo		
+Lib/xml/dom/minidom.py	954	963	_set_attribute_node	_set_attribute_node(element, attr)	modelled	bytecode-wp-Lib_xml_dom_minidom_py__set_attribute_node_L954	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	976	977	Childless._get_firstChild	_get_firstChild(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/dom/minidom.py:976-977.
 Lib/xml/dom/minidom.py	979	980	Childless._get_lastChild	_get_lastChild(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/dom/minidom.py:979-980.
 Lib/xml/dom/minidom.py	982	984	Childless.appendChild	appendChild(self, node)	modelled	bytecode-wp-w14i-Lib-xml-dom-minidom-py-Childless-appendChild	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -123,8 +123,8 @@ Lib/xml/dom/minidom.py	1082	1090	CharacterData.deleteData	deleteData(self, offse
 Lib/xml/dom/minidom.py	1092	1101	CharacterData.replaceData	replaceData(self, offset, count, arg)	modelled	bytecode-wp-w14j-Lib-xml-dom-minidom-py-CharacterData-replaceData	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1113	1126	Text.splitText	splitText(self, offset)	modelled	bytecode-wp-w14j-Lib-xml-dom-minidom-py-Text-splitText	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1128	1129	Text.writexml	writexml(self, writer, indent='', addindent='', newl='')	modelled	bytecode-wp-w14j-Lib-xml-dom-minidom-py-Text-writexml	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minidom.py	1133	1149	Text._get_wholeText	_get_wholeText(self)	todo		
-Lib/xml/dom/minidom.py	1151	1177	Text.replaceWholeText	replaceWholeText(self, content)	todo		
+Lib/xml/dom/minidom.py	1133	1149	Text._get_wholeText	_get_wholeText(self)	modelled	bytecode-wp-Lib_xml_dom_minidom_py_Text__get_wholeText_L1133	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/dom/minidom.py	1151	1177	Text.replaceWholeText	replaceWholeText(self, content)	modelled	bytecode-wp-Lib_xml_dom_minidom_py_Text_replaceWholeText_L1151	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1179	1189	Text._get_isWhitespaceInElementContent	_get_isWhitespaceInElementContent(self)	modelled	bytecode-wp-w14j-Lib-xml-dom-minidom-py-Text--get-isWhitespaceInElementContent	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1198	1204	_get_containing_element	_get_containing_element(node)	modelled	bytecode-wp-w14j-Lib-xml-dom-minidom-py--get-containing-element	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1206	1212	_get_containing_entref	_get_containing_entref(node)	modelled	bytecode-wp-w14j-Lib-xml-dom-minidom-py--get-containing-entref	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -149,7 +149,7 @@ Lib/xml/dom/minidom.py	1316	1317	Identified._get_publicId	_get_publicId(self)	ex
 Lib/xml/dom/minidom.py	1319	1320	Identified._get_systemId	_get_systemId(self)	excluded		trivial: returns self.systemId (:1320), one field with no branch.
 Lib/xml/dom/minidom.py	1330	1336	DocumentType.__init__	__init__(self, qualifiedName)	modelled	bytecode-wp-w14j-Lib-xml-dom-minidom-py-DocumentType---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1338	1339	DocumentType._get_internalSubset	_get_internalSubset(self)	excluded		trivial: returns self.internalSubset (:1339), one field with no branch.
-Lib/xml/dom/minidom.py	1341	1366	DocumentType.cloneNode	cloneNode(self, deep)	todo		
+Lib/xml/dom/minidom.py	1341	1366	DocumentType.cloneNode	cloneNode(self, deep)	modelled	bytecode-wp-Lib_xml_dom_minidom_py_DocumentType_cloneNode_L1341	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1368	1380	DocumentType.writexml	writexml(self, writer, indent='', addindent='', newl='')	modelled	bytecode-wp-w14j-Lib-xml-dom-minidom-py-DocumentType-writexml	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1391	1395	Entity.__init__	__init__(self, name, publicId, systemId, notation)	modelled	bytecode-wp-w18y-Lib-xml-dom-minidom-py-Entity---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1397	1398	Entity._get_actualEncoding	_get_actualEncoding(self)	excluded		trivial: returns self.actualEncoding (:1398), one field with no branch.
@@ -161,10 +161,10 @@ Lib/xml/dom/minidom.py	1414	1416	Entity.removeChild	removeChild(self, oldChild)	
 Lib/xml/dom/minidom.py	1418	1420	Entity.replaceChild	replaceChild(self, newChild, oldChild)	modelled	bytecode-wp-w14k-Lib-xml-dom-minidom-py-Entity-replaceChild	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1426	1428	Notation.__init__	__init__(self, name, publicId, systemId)	modelled	bytecode-wp-w18y-Lib-xml-dom-minidom-py-Notation---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1442	1445	DOMImplementation.hasFeature	hasFeature(self, feature, version)	modelled	bytecode-wp-w14k-Lib-xml-dom-minidom-py-DOMImplementation-hasFeature	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minidom.py	1447	1490	DOMImplementation.createDocument	createDocument(self, namespaceURI, qualifiedName, doctype)	todo		
+Lib/xml/dom/minidom.py	1447	1490	DOMImplementation.createDocument	createDocument(self, namespaceURI, qualifiedName, doctype)	modelled	bytecode-wp-Lib_xml_dom_minidom_py_DOMImplementation_createDocument_L1447	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1492	1496	DOMImplementation.createDocumentType	createDocumentType(self, qualifiedName, publicId, systemId)	modelled	bytecode-wp-w18y-Lib-xml-dom-minidom-py-DOMImplementation-createDocumentType	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1500	1504	DOMImplementation.getInterface	getInterface(self, feature)	modelled	bytecode-wp-w14k-Lib-xml-dom-minidom-py-DOMImplementation-getInterface	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minidom.py	1507	1508	DOMImplementation._create_document	_create_document(self)	todo		
+Lib/xml/dom/minidom.py	1507	1508	DOMImplementation._create_document	_create_document(self)	modelled	bytecode-wp-Lib_xml_dom_minidom_py_DOMImplementation__create_document_L1507	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1521	1522	ElementInfo.__init__	__init__(self, name)	modelled	bytecode-wp-w18y-Lib-xml-dom-minidom-py-ElementInfo---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1524	1525	ElementInfo.getAttributeType	getAttributeType(self, aname)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/dom/minidom.py:1524-1525.
 Lib/xml/dom/minidom.py	1527	1528	ElementInfo.getAttributeTypeNS	getAttributeTypeNS(self, namespaceURI, localName)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/dom/minidom.py:1527-1528.
@@ -201,16 +201,16 @@ Lib/xml/dom/minidom.py	1729	1733	Document.createElementNS	createElementNS(self, 
 Lib/xml/dom/minidom.py	1735	1740	Document.createAttributeNS	createAttributeNS(self, namespaceURI, qualifiedName)	modelled	bytecode-wp-w14k-Lib-xml-dom-minidom-py-Document-createAttributeNS	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1745	1748	Document._create_entity	_create_entity(self, name, publicId, systemId, notationName)	modelled	bytecode-wp-w18y-Lib-xml-dom-minidom-py-Document--create-entity	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1750	1753	Document._create_notation	_create_notation(self, name, publicId, systemId)	modelled	bytecode-wp-w18y-Lib-xml-dom-minidom-py-Document--create-notation	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minidom.py	1755	1811	Document.getElementById	getElementById(self, id)	todo		
+Lib/xml/dom/minidom.py	1755	1811	Document.getElementById	getElementById(self, id)	modelled	bytecode-wp-Lib_xml_dom_minidom_py_Document_getElementById_L1755	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1813	1814	Document.getElementsByTagName	getElementsByTagName(self, name)	modelled	bytecode-wp-w18y-Lib-xml-dom-minidom-py-Document-getElementsByTagName	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1816	1818	Document.getElementsByTagNameNS	getElementsByTagNameNS(self, namespaceURI, localName)	modelled	bytecode-wp-w18y-Lib-xml-dom-minidom-py-Document-getElementsByTagNameNS	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1820	1821	Document.isSupported	isSupported(self, feature, version)	modelled	bytecode-wp-w18y-Lib-xml-dom-minidom-py-Document-isSupported	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1823	1828	Document.importNode	importNode(self, node, deep)	modelled	bytecode-wp-w14k-Lib-xml-dom-minidom-py-Document-importNode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1830	1842	Document.writexml	writexml(self, writer, indent='', addindent='', newl='', encoding=None, standalone=None)	modelled	bytecode-wp-w19n-Lib-xml-dom-minidom-py-Document-writexml	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1846	1897	Document.renameNode	renameNode(self, n, namespaceURI, name)	modelled	bytecode-wp-w14k-Lib-xml-dom-minidom-py-Document-renameNode	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minidom.py	1903	1982	_clone_node	_clone_node(node, deep, newOwnerDocument)	todo		
+Lib/xml/dom/minidom.py	1903	1982	_clone_node	_clone_node(node, deep, newOwnerDocument)	modelled	bytecode-wp-Lib_xml_dom_minidom_py__clone_node_L1903	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	1985	1990	_nssplit	_nssplit(qualifiedName)	modelled	bytecode-wp-w14k-Lib-xml-dom-minidom-py--nssplit	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/minidom.py	1993	1998	_do_pulldom_parse	_do_pulldom_parse(func, args, kwargs)	todo		
+Lib/xml/dom/minidom.py	1993	1998	_do_pulldom_parse	_do_pulldom_parse(func, args, kwargs)	modelled	bytecode-wp-Lib_xml_dom_minidom_py__do_pulldom_parse_L1993	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	2000	2008	parse	parse(file, parser=None, bufsize=None)	modelled	bytecode-wp-w17az-Lib-xml-dom-minidom-py-parse	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	2010	2018	parseString	parseString(string, parser=None)	modelled	bytecode-wp-w17az-Lib-xml-dom-minidom-py-parseString	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/minidom.py	2020	2027	getDOMImplementation	getDOMImplementation(features=None)	modelled	bytecode-wp-w17az-Lib-xml-dom-minidom-py-getDOMImplementation	bytecode-wp (CPython 3.15.2, E37 external spec)

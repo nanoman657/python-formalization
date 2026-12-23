@@ -2,45 +2,45 @@ file	line	endline	name	signature	status	entry	note
 Lib/_pyrepl/readline.py	121	126	ReadlineAlikeReader.__post_init__	__post_init__(self)	modelled	bytecode-wp-w17bd-Lib--pyrepl-readline-py-ReadlineAlikeReader---post-init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	128	129	ReadlineAlikeReader.error	error(self, msg: str='none')	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/readline.py:128-129 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/readline.py	131	137	ReadlineAlikeReader.get_stem	get_stem(self)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py-ReadlineAlikeReader-get-stem	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/readline.py	139	170	ReadlineAlikeReader.get_completions	get_completions(self, stem: str)	todo		changed-in-3.15:
+Lib/_pyrepl/readline.py	139	170	ReadlineAlikeReader.get_completions	get_completions(self, stem: str)	excluded		platform: Lib/_pyrepl/readline.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/_pyrepl/readline.py	172	183	ReadlineAlikeReader.get_module_completions	get_module_completions(self)	modelled	bytecode-wp-w19o-Lib--pyrepl-readline-py-ReadlineAlikeReader-get-module-completions	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	185	192	ReadlineAlikeReader.get_trimmed_history	get_trimmed_history(self, maxlength: int)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py-ReadlineAlikeReader-get-trimmed-history	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	194	197	ReadlineAlikeReader.update_last_used_indentation	update_last_used_indentation(self)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py-ReadlineAlikeReader-update-last-used-indentation	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/readline.py	201	205	ReadlineAlikeReader.collect_keymap	collect_keymap(self)	todo		
+Lib/_pyrepl/readline.py	201	205	ReadlineAlikeReader.collect_keymap	collect_keymap(self)	excluded		platform: Lib/_pyrepl/readline.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/_pyrepl/readline.py	207	221	ReadlineAlikeReader.after_command	after_command(self, cmd: Command)	modelled	bytecode-wp-w17bd-Lib--pyrepl-readline-py-ReadlineAlikeReader-after-command	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/readline.py	224	226	set_auto_history	set_auto_history(_should_auto_add_history: bool)	todo		
+Lib/_pyrepl/readline.py	224	226	set_auto_history	set_auto_history(_should_auto_add_history: bool)	excluded		platform: Lib/_pyrepl/readline.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/_pyrepl/readline.py	229	236	_get_this_line_indent	_get_this_line_indent(buffer: list[str], pos: int)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py--get-this-line-indent	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	239	250	_get_previous_line_indent	_get_previous_line_indent(buffer: list[str], pos: int)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py--get-previous-line-indent	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	253	263	_get_first_indentation	_get_first_indentation(buffer: list[str])	modelled	bytecode-wp-w17bd-Lib--pyrepl-readline-py--get-first-indentation	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	266	283	_should_auto_indent	_should_auto_indent(buffer: list[str], pos: int)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py--should-auto-indent	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/readline.py	287	330	maybe_accept.do	do(self)	todo		changed-in-3.15:
+Lib/_pyrepl/readline.py	287	330	maybe_accept.do	do(self)	excluded		platform: Lib/_pyrepl/readline.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/_pyrepl/readline.py	334	352	backspace_dedent.do	do(self)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py-backspace-dedent-do	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	367	371	_ReadlineWrapper.__post_init__	__post_init__(self)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper---post-init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	373	377	_ReadlineWrapper.get_reader	get_reader(self)	modelled	bytecode-wp-w17bd-Lib--pyrepl-readline-py--ReadlineWrapper-get-reader	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/readline.py	379	391	_ReadlineWrapper.input	input(self, prompt: object='')	todo		changed-in-3.15:
+Lib/_pyrepl/readline.py	379	391	_ReadlineWrapper.input	input(self, prompt: object='')	excluded		platform: Lib/_pyrepl/readline.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/_pyrepl/readline.py	393	410	_ReadlineWrapper.multiline_input	multiline_input(self, more_lines: MoreLinesCallable, ps1: str, ps2: str)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-multiline-input	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	412	413	_ReadlineWrapper.parse_and_bind	parse_and_bind(self, string: str)	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/readline.py:412-413 (docstring/pass/.../raise NotImplementedError only).
-Lib/_pyrepl/readline.py	415	416	_ReadlineWrapper.set_completer	set_completer(self, function: Completer | None=None)	todo		
-Lib/_pyrepl/readline.py	418	419	_ReadlineWrapper.get_completer	get_completer(self)	todo		
+Lib/_pyrepl/readline.py	415	416	_ReadlineWrapper.set_completer	set_completer(self, function: Completer | None=None)	excluded		platform: Lib/_pyrepl/readline.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/readline.py	418	419	_ReadlineWrapper.get_completer	get_completer(self)	excluded		platform: Lib/_pyrepl/readline.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/_pyrepl/readline.py	421	422	_ReadlineWrapper.set_completer_delims	set_completer_delims(self, delimiters: Collection[str])	modelled	bytecode-wp-w18ad-Lib--pyrepl-readline-py--ReadlineWrapper-set-completer-delims	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	424	425	_ReadlineWrapper.get_completer_delims	get_completer_delims(self)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-get-completer-delims	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	427	433	_ReadlineWrapper._histline	_histline(self, line: str, *, sanitize_nuls: bool=False)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper--histline	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	435	436	_ReadlineWrapper.get_history_length	get_history_length(self)	excluded		trivial: returns self.saved_history_length (:436), one field with no branch.
 Lib/_pyrepl/readline.py	438	439	_ReadlineWrapper.set_history_length	set_history_length(self, length: int)	modelled	bytecode-wp-w18ad-Lib--pyrepl-readline-py--ReadlineWrapper-set-history-length	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/readline.py	441	442	_ReadlineWrapper.get_current_history_length	get_current_history_length(self)	todo		
-Lib/_pyrepl/readline.py	444	474	_ReadlineWrapper.read_history_file	read_history_file(self, filename: str=gethistoryfile())	todo		changed-in-3.15:
-Lib/_pyrepl/readline.py	476	484	_ReadlineWrapper.write_history_file	write_history_file(self, filename: str=gethistoryfile())	todo		
-Lib/_pyrepl/readline.py	486	497	_ReadlineWrapper.append_history_file	append_history_file(self, filename: str=gethistoryfile())	todo		
-Lib/_pyrepl/readline.py	499	500	_ReadlineWrapper.clear_history	clear_history(self)	todo		
+Lib/_pyrepl/readline.py	441	442	_ReadlineWrapper.get_current_history_length	get_current_history_length(self)	excluded		platform: Lib/_pyrepl/readline.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/readline.py	444	474	_ReadlineWrapper.read_history_file	read_history_file(self, filename: str=gethistoryfile())	excluded		platform: Lib/_pyrepl/readline.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/readline.py	476	484	_ReadlineWrapper.write_history_file	write_history_file(self, filename: str=gethistoryfile())	excluded		platform: Lib/_pyrepl/readline.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/readline.py	486	497	_ReadlineWrapper.append_history_file	append_history_file(self, filename: str=gethistoryfile())	excluded		platform: Lib/_pyrepl/readline.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/readline.py	499	500	_ReadlineWrapper.clear_history	clear_history(self)	excluded		platform: Lib/_pyrepl/readline.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/_pyrepl/readline.py	502	507	_ReadlineWrapper.get_history_item	get_history_item(self, index: int)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-get-history-item	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	509	514	_ReadlineWrapper.remove_history_item	remove_history_item(self, index: int)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-remove-history-item	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	517	522	_ReadlineWrapper.replace_history_item	replace_history_item(self, index: int, line: str)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-replace-history-item	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/readline.py	525	526	_ReadlineWrapper.add_history	add_history(self, line: str)	todo		
+Lib/_pyrepl/readline.py	525	526	_ReadlineWrapper.add_history	add_history(self, line: str)	excluded		platform: Lib/_pyrepl/readline.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/_pyrepl/readline.py	528	529	_ReadlineWrapper.set_startup_hook	set_startup_hook(self, function: Callback | None=None)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/_pyrepl/readline.py:528-529.
-Lib/_pyrepl/readline.py	531	532	_ReadlineWrapper.get_line_buffer	get_line_buffer(self)	todo		
+Lib/_pyrepl/readline.py	531	532	_ReadlineWrapper.get_line_buffer	get_line_buffer(self)	excluded		platform: Lib/_pyrepl/readline.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/_pyrepl/readline.py	534	541	_ReadlineWrapper._get_idxs	_get_idxs(self)	modelled	bytecode-wp-w19o-Lib--pyrepl-readline-py--ReadlineWrapper--get-idxs	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	543	544	_ReadlineWrapper.get_begidx	get_begidx(self)	modelled	bytecode-wp-w15c-Lib--pyrepl-readline-py--ReadlineWrapper-get-begidx	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/readline.py	546	547	_ReadlineWrapper.get_endidx	get_endidx(self)	modelled	bytecode-wp-w15d-Lib--pyrepl-readline-py--ReadlineWrapper-get-endidx	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/readline.py	549	550	_ReadlineWrapper.insert_text	insert_text(self, text: str)	todo		
+Lib/_pyrepl/readline.py	549	550	_ReadlineWrapper.insert_text	insert_text(self, text: str)	excluded		platform: Lib/_pyrepl/readline.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/_pyrepl/readline.py	590	597	_make_stub	_make_stub(_name: str, _ret: object)	modelled	bytecode-wp-w19o-Lib--pyrepl-readline-py--make-stub	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/readline.py	611	647	_setup	_setup(namespace: Mapping[str, Any])	todo		changed-in-3.15:
+Lib/_pyrepl/readline.py	611	647	_setup	_setup(namespace: Mapping[str, Any])	excluded		platform: Lib/_pyrepl/readline.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

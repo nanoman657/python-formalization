@@ -1,3 +1,6 @@
 file	line	name	verdict	mirror	property	settled	reason
 Lib/compileall.py	48	compile_dir	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17t-Lib-compileall-py-compile-dir in Wave17t) for Lib/compileall.py:compile_dir with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/compileall.py	289	compile_path	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17t-Lib-compileall-py-compile-path in Wave17t) for Lib/compileall.py:compile_path with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/compileall.py	25	_walk_dir	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_compileall_py__walk_dir_L25 in Wave21o) for Lib/compileall.py:_walk_dir with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/compileall.py	132	compile_file	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_compileall_py_compile_file_L132 in Wave21o) for Lib/compileall.py:compile_file with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/compileall.py	323	main	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_compileall_py_main_L323 in Wave21o) for Lib/compileall.py:main with E37-filtered non-hollow spec and 0-axiom Lean proof.

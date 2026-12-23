@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Lib/asyncio/staggered.py	14	178	staggered_race	staggered_race(coro_fns, delay, *, loop=None)	todo		
+Lib/asyncio/staggered.py	14	178	staggered_race	staggered_race(coro_fns, delay, *, loop=None)	modelled	bytecode-wp-Lib_asyncio_staggered_py_staggered_race_L14	bytecode-wp (CPython 3.15.2, E37 external spec)

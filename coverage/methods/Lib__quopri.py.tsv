@@ -7,4 +7,4 @@ Lib/quopri.py	112	151	decode	decode(input, output, header=False)	modelled	textli
 Lib/quopri.py	153	160	decodestring	decodestring(s, header=False)	modelled	textlibs-quopri-file-round-trip,textlibs-quopri-decode-twin	
 Lib/quopri.py	165	168	ishex	ishex(c)	modelled	textlibs-quopri-quote-decodes	
 Lib/quopri.py	170	184	unhex	unhex(s)	modelled	textlibs-quopri-quote-decodes	
-Lib/quopri.py	188	230	main	main()	todo		candidates:calstat-calendar-main-checks,calstat-calendar-main-month-output
+Lib/quopri.py	188	230	main	main()	modelled	bytecode-wp-Lib_quopri_py_main_L188	candidates:calstat-calendar-main-checks,calstat-calendar-main-month-output; bytecode-wp (CPython 3.15.2, E37 external spec)

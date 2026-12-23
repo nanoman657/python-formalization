@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/asyncio/threads.py	12	to_thread	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_asyncio_threads_py_to_thread_L12 in Wave21m) for Lib/asyncio/threads.py:to_thread with E37-filtered non-hollow spec and 0-axiom Lean proof.

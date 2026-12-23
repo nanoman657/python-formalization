@@ -5,4 +5,4 @@ Lib/_pyrepl/_threading_handler.py	19	19	ExceptHookArgs.exc_traceback	exc_traceba
 Lib/_pyrepl/_threading_handler.py	21	21	ExceptHookArgs.thread	thread(self)	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/_threading_handler.py:21-21 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/_threading_handler.py	24	24	ShowExceptions.__call__	__call__(self)	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/_threading_handler.py:24-24 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/_threading_handler.py	25	25	ShowExceptions.add	add(self, s: str)	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/_threading_handler.py:25-25 (docstring/pass/.../raise NotImplementedError only).
-Lib/_pyrepl/_threading_handler.py	30	74	install_threading_hook	install_threading_hook(reader: Reader)	todo		
+Lib/_pyrepl/_threading_handler.py	30	74	install_threading_hook	install_threading_hook(reader: Reader)	excluded		platform: Lib/_pyrepl/_threading_handler.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

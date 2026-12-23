@@ -1,14 +1,14 @@
 file	line	endline	name	signature	status	entry	note
-Lib/pathlib/_os.py	23	39	_get_copy_blocksize	_get_copy_blocksize(infd)	todo		
-Lib/pathlib/_os.py	43	49	_ficlone	_ficlone(source_fd, target_fd)	todo		
-Lib/pathlib/_os.py	55	60	_fcopyfile	_fcopyfile(source_fd, target_fd)	todo		
-Lib/pathlib/_os.py	66	81	_copy_file_range	_copy_file_range(source_fd, target_fd)	todo		
-Lib/pathlib/_os.py	87	98	_sendfile	_sendfile(source_fd, target_fd)	todo		
-Lib/pathlib/_os.py	104	108	copyfile2	copyfile2(source, target)	todo		
-Lib/pathlib/_os.py	113	165	copyfileobj	copyfileobj(source_f, target_f)	todo		
-Lib/pathlib/_os.py	168	176	_open_reader	_open_reader(obj)	todo		changed-in-3.15: new function
-Lib/pathlib/_os.py	179	187	_open_writer	_open_writer(obj, mode)	todo		changed-in-3.15: new function
-Lib/pathlib/_os.py	190	198	_open_updater	_open_updater(obj, mode)	todo		changed-in-3.15: new function
+Lib/pathlib/_os.py	23	39	_get_copy_blocksize	_get_copy_blocksize(infd)	modelled	bytecode-wp-Lib_pathlib__os_py__get_copy_blocksize_L23	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pathlib/_os.py	43	49	_ficlone	_ficlone(source_fd, target_fd)	modelled	bytecode-wp-Lib_pathlib__os_py__ficlone_L43	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pathlib/_os.py	55	60	_fcopyfile	_fcopyfile(source_fd, target_fd)	modelled	bytecode-wp-Lib_pathlib__os_py__fcopyfile_L55	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pathlib/_os.py	66	81	_copy_file_range	_copy_file_range(source_fd, target_fd)	modelled	bytecode-wp-Lib_pathlib__os_py__copy_file_range_L66	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pathlib/_os.py	87	98	_sendfile	_sendfile(source_fd, target_fd)	modelled	bytecode-wp-Lib_pathlib__os_py__sendfile_L87	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pathlib/_os.py	104	108	copyfile2	copyfile2(source, target)	modelled	bytecode-wp-Lib_pathlib__os_py_copyfile2_L104	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pathlib/_os.py	113	165	copyfileobj	copyfileobj(source_f, target_f)	modelled	bytecode-wp-Lib_pathlib__os_py_copyfileobj_L113	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pathlib/_os.py	168	176	_open_reader	_open_reader(obj)	modelled	bytecode-wp-Lib_pathlib__os_py__open_reader_L168	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pathlib/_os.py	179	187	_open_writer	_open_writer(obj, mode)	modelled	bytecode-wp-Lib_pathlib__os_py__open_writer_L179	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pathlib/_os.py	190	198	_open_updater	_open_updater(obj, mode)	modelled	bytecode-wp-Lib_pathlib__os_py__open_updater_L190	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/_os.py	201	247	vfsopen	vfsopen(obj, mode='r', buffering=-1, encoding=None, errors=None, newline=None)	modelled	bytecode-wp-w5a-Lib-pathlib--os-py-vfsopen	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/_os.py	250	261	vfspath	vfspath(obj)	modelled	bytecode-wp-w5a-Lib-pathlib--os-py-vfspath	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/_os.py	264	281	ensure_distinct_paths	ensure_distinct_paths(source, target)	modelled	bytecode-wp-w5a-Lib-pathlib--os-py-ensure-distinct-paths	bytecode-wp (CPython 3.15.2, E37 external spec)

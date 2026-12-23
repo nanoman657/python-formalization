@@ -4,8 +4,8 @@ Lib/asyncio/sslproto.py	61	79	add_flowcontrol_defaults	add_flowcontrol_defaults(
 Lib/asyncio/sslproto.py	88	91	_SSLProtocolTransport.__init__	__init__(self, loop, ssl_protocol)	modelled	bytecode-wp-w17q-Lib-asyncio-sslproto-py--SSLProtocolTransport---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	93	95	_SSLProtocolTransport.get_extra_info	get_extra_info(self, name, default=None)	modelled	bytecode-wp-w18a-Lib-asyncio-sslproto-py--SSLProtocolTransport-get-extra-info	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	97	98	_SSLProtocolTransport.set_protocol	set_protocol(self, protocol)	modelled	bytecode-wp-w18a-Lib-asyncio-sslproto-py--SSLProtocolTransport-set-protocol	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/sslproto.py	100	101	_SSLProtocolTransport.get_protocol	get_protocol(self)	todo		
-Lib/asyncio/sslproto.py	103	104	_SSLProtocolTransport.is_closing	is_closing(self)	todo		
+Lib/asyncio/sslproto.py	100	101	_SSLProtocolTransport.get_protocol	get_protocol(self)	modelled	bytecode-wp-Lib_asyncio_sslproto_py__SSLProtocolTransport_get_protocol_L100	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/sslproto.py	103	104	_SSLProtocolTransport.is_closing	is_closing(self)	modelled	bytecode-wp-Lib_asyncio_sslproto_py__SSLProtocolTransport_is_closing_L103	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	106	118	_SSLProtocolTransport.close	close(self)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py--SSLProtocolTransport-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	120	125	_SSLProtocolTransport.__del__	__del__(self, _warnings=warnings)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py--SSLProtocolTransport---del--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	127	128	_SSLProtocolTransport.is_reading	is_reading(self)	modelled	bytecode-wp-w18a-Lib-asyncio-sslproto-py--SSLProtocolTransport-is-reading	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -15,17 +15,17 @@ Lib/asyncio/sslproto.py	146	166	_SSLProtocolTransport.set_write_buffer_limits	se
 Lib/asyncio/sslproto.py	168	170	_SSLProtocolTransport.get_write_buffer_limits	get_write_buffer_limits(self)	modelled	bytecode-wp-w18b-Lib-asyncio-sslproto-py--SSLProtocolTransport-get-write-buffer-limits	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	172	174	_SSLProtocolTransport.get_write_buffer_size	get_write_buffer_size(self)	modelled	bytecode-wp-w18b-Lib-asyncio-sslproto-py--SSLProtocolTransport-get-write-buffer-size	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	176	196	_SSLProtocolTransport.set_read_buffer_limits	set_read_buffer_limits(self, high=None, low=None)	modelled	bytecode-wp-w18b-Lib-asyncio-sslproto-py--SSLProtocolTransport-set-read-buffer-limits	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/sslproto.py	198	200	_SSLProtocolTransport.get_read_buffer_limits	get_read_buffer_limits(self)	todo		
+Lib/asyncio/sslproto.py	198	200	_SSLProtocolTransport.get_read_buffer_limits	get_read_buffer_limits(self)	modelled	bytecode-wp-Lib_asyncio_sslproto_py__SSLProtocolTransport_get_read_buffer_limits_L198	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	202	204	_SSLProtocolTransport.get_read_buffer_size	get_read_buffer_size(self)	modelled	bytecode-wp-w18b-Lib-asyncio-sslproto-py--SSLProtocolTransport-get-read-buffer-size	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/sslproto.py	207	209	_SSLProtocolTransport._protocol_paused	_protocol_paused(self)	todo		
+Lib/asyncio/sslproto.py	207	209	_SSLProtocolTransport._protocol_paused	_protocol_paused(self)	modelled	bytecode-wp-Lib_asyncio_sslproto_py__SSLProtocolTransport__protocol_paused_L207	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	211	222	_SSLProtocolTransport.write	write(self, data)	modelled	bytecode-wp-w17q-Lib-asyncio-sslproto-py--SSLProtocolTransport-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	224	230	_SSLProtocolTransport.writelines	writelines(self, list_of_data)	modelled	bytecode-wp-w18b-Lib-asyncio-sslproto-py--SSLProtocolTransport-writelines	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	232	237	_SSLProtocolTransport.write_eof	write_eof(self)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/sslproto.py:232-237 (docstring/pass/.../raise NotImplementedError only).
 Lib/asyncio/sslproto.py	239	241	_SSLProtocolTransport.can_write_eof	can_write_eof(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/asyncio/sslproto.py:239-241.
 Lib/asyncio/sslproto.py	243	250	_SSLProtocolTransport.abort	abort(self)	modelled	bytecode-wp-w18b-Lib-asyncio-sslproto-py--SSLProtocolTransport-abort	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	252	255	_SSLProtocolTransport._force_close	_force_close(self, exc)	modelled	bytecode-wp-w17r-Lib-asyncio-sslproto-py--SSLProtocolTransport--force-close	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/sslproto.py	257	260	_SSLProtocolTransport._test__append_write_backlog	_test__append_write_backlog(self, data)	todo		
-Lib/asyncio/sslproto.py	270	351	SSLProtocol.__init__	__init__(self, loop, app_protocol, sslcontext, waiter, server_side=False, server_hostname=None, call_connection_made=True, ssl_handshake_timeout=None, ssl_shutdown_timeout=None)	todo		
+Lib/asyncio/sslproto.py	257	260	_SSLProtocolTransport._test__append_write_backlog	_test__append_write_backlog(self, data)	modelled	bytecode-wp-Lib_asyncio_sslproto_py__SSLProtocolTransport__test__append_write_backlog_L257	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/sslproto.py	270	351	SSLProtocol.__init__	__init__(self, loop, app_protocol, sslcontext, waiter, server_side=False, server_hostname=None, call_connection_made=True, ssl_handshake_timeout=None, ssl_shutdown_timeout=None)	modelled	bytecode-wp-Lib_asyncio_sslproto_py_SSLProtocol___init___L270	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	353	362	SSLProtocol._set_app_protocol	_set_app_protocol(self, app_protocol)	modelled	bytecode-wp-w17r-Lib-asyncio-sslproto-py-SSLProtocol--set-app-protocol	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	364	372	SSLProtocol._wakeup_waiter	_wakeup_waiter(self, exc=None)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol--wakeup-waiter	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	374	380	SSLProtocol._get_app_transport	_get_app_transport(self)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol--get-app-transport	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -39,12 +39,12 @@ Lib/asyncio/sslproto.py	488	494	SSLProtocol._get_extra_info	_get_extra_info(self
 Lib/asyncio/sslproto.py	496	532	SSLProtocol._set_state	_set_state(self, new_state)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol--set-state	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	536	550	SSLProtocol._start_handshake	_start_handshake(self)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol--start-handshake	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	552	559	SSLProtocol._check_handshake_timeout	_check_handshake_timeout(self)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol--check-handshake-timeout	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/sslproto.py	561	569	SSLProtocol._do_handshake	_do_handshake(self)	todo		
-Lib/asyncio/sslproto.py	571	608	SSLProtocol._on_handshake_complete	_on_handshake_complete(self, handshake_exc)	todo		
+Lib/asyncio/sslproto.py	561	569	SSLProtocol._do_handshake	_do_handshake(self)	modelled	bytecode-wp-Lib_asyncio_sslproto_py_SSLProtocol__do_handshake_L561	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/sslproto.py	571	608	SSLProtocol._on_handshake_complete	_on_handshake_complete(self, handshake_exc)	modelled	bytecode-wp-Lib_asyncio_sslproto_py_SSLProtocol__on_handshake_complete_L571	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	612	631	SSLProtocol._start_shutdown	_start_shutdown(self)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol--start-shutdown	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	633	641	SSLProtocol._check_shutdown_timeout	_check_shutdown_timeout(self)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol--check-shutdown-timeout	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/sslproto.py	643	646	SSLProtocol._do_flush	_do_flush(self)	todo		
-Lib/asyncio/sslproto.py	648	659	SSLProtocol._do_shutdown	_do_shutdown(self)	todo		
+Lib/asyncio/sslproto.py	643	646	SSLProtocol._do_flush	_do_flush(self)	modelled	bytecode-wp-Lib_asyncio_sslproto_py_SSLProtocol__do_flush_L643	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/sslproto.py	648	659	SSLProtocol._do_shutdown	_do_shutdown(self)	modelled	bytecode-wp-Lib_asyncio_sslproto_py_SSLProtocol__do_shutdown_L648	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	661	677	SSLProtocol._on_shutdown_complete	_on_shutdown_complete(self, shutdown_exc)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol--on-shutdown-complete	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	679	682	SSLProtocol._abort	_abort(self, exc)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol--abort	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	686	708	SSLProtocol._write_appdata	_write_appdata(self, list_of_data)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol--write-appdata	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -52,16 +52,16 @@ Lib/asyncio/sslproto.py	710	724	SSLProtocol._do_write	_do_write(self)	modelled	b
 Lib/asyncio/sslproto.py	726	731	SSLProtocol._process_outgoing	_process_outgoing(self)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol--process-outgoing	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	735	755	SSLProtocol._do_read	_do_read(self)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol--do-read	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	757	784	SSLProtocol._do_read__buffered	_do_read__buffered(self)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol--do-read--buffered	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/sslproto.py	786	814	SSLProtocol._do_read__copied	_do_read__copied(self)	todo		
-Lib/asyncio/sslproto.py	816	827	SSLProtocol._call_eof_received	_call_eof_received(self)	todo		
+Lib/asyncio/sslproto.py	786	814	SSLProtocol._do_read__copied	_do_read__copied(self)	modelled	bytecode-wp-Lib_asyncio_sslproto_py_SSLProtocol__do_read__copied_L786	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/sslproto.py	816	827	SSLProtocol._call_eof_received	_call_eof_received(self)	modelled	bytecode-wp-Lib_asyncio_sslproto_py_SSLProtocol__call_eof_received_L816	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	831	858	SSLProtocol._control_app_writing	_control_app_writing(self)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol--control-app-writing	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	860	861	SSLProtocol._get_write_buffer_size	_get_write_buffer_size(self)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol--get-write-buffer-size	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/sslproto.py	863	867	SSLProtocol._set_write_buffer_limits	_set_write_buffer_limits(self, high=None, low=None)	todo		
+Lib/asyncio/sslproto.py	863	867	SSLProtocol._set_write_buffer_limits	_set_write_buffer_limits(self, high=None, low=None)	modelled	bytecode-wp-Lib_asyncio_sslproto_py_SSLProtocol__set_write_buffer_limits_L863	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	871	872	SSLProtocol._pause_reading	_pause_reading(self)	modelled	bytecode-wp-w17r-Lib-asyncio-sslproto-py-SSLProtocol--pause-reading	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	874	885	SSLProtocol._resume_reading	_resume_reading(self)	modelled	bytecode-wp-w19e-Lib-asyncio-sslproto-py-SSLProtocol--resume-reading	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	889	896	SSLProtocol._control_ssl_reading	_control_ssl_reading(self)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol--control-ssl-reading	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/sslproto.py	898	902	SSLProtocol._set_read_buffer_limits	_set_read_buffer_limits(self, high=None, low=None)	todo		
-Lib/asyncio/sslproto.py	904	905	SSLProtocol._get_read_buffer_size	_get_read_buffer_size(self)	todo		
+Lib/asyncio/sslproto.py	898	902	SSLProtocol._set_read_buffer_limits	_set_read_buffer_limits(self, high=None, low=None)	modelled	bytecode-wp-Lib_asyncio_sslproto_py_SSLProtocol__set_read_buffer_limits_L898	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/sslproto.py	904	905	SSLProtocol._get_read_buffer_size	_get_read_buffer_size(self)	modelled	bytecode-wp-Lib_asyncio_sslproto_py_SSLProtocol__get_read_buffer_size_L904	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	909	914	SSLProtocol.pause_writing	pause_writing(self)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol-pause-writing	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	916	922	SSLProtocol.resume_writing	resume_writing(self)	modelled	bytecode-wp-w10c-Lib-asyncio-sslproto-py-SSLProtocol-resume-writing	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/sslproto.py	924	937	SSLProtocol._fatal_error	_fatal_error(self, exc, message='Fatal error on transport')	modelled	bytecode-wp-w17r-Lib-asyncio-sslproto-py-SSLProtocol--fatal-error	bytecode-wp (CPython 3.15.2, E37 external spec)

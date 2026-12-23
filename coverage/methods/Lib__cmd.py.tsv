@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Lib/cmd.py	79	99	Cmd.__init__	__init__(self, completekey='tab', stdin=None, stdout=None)	modelled	bytecode-wp-w17t-Lib-cmd-py-Cmd---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/cmd.py	101	158	Cmd.cmdloop	cmdloop(self, intro=None)	todo		
+Lib/cmd.py	101	158	Cmd.cmdloop	cmdloop(self, intro=None)	modelled	bytecode-wp-Lib_cmd_py_Cmd_cmdloop_L101	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/cmd.py	161	166	Cmd.precmd	precmd(self, line)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/cmd.py:161-166.
 Lib/cmd.py	168	170	Cmd.postcmd	postcmd(self, stop, line)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/cmd.py:168-170.
 Lib/cmd.py	172	174	Cmd.preloop	preloop(self)	excluded		no-behaviour: AST-verified stub in Lib/cmd.py:172-174 (docstring/pass/.../raise NotImplementedError only).
@@ -13,7 +13,7 @@ Lib/cmd.py	248	255	Cmd.completedefault	completedefault(self, *ignored)	modelled	
 Lib/cmd.py	257	259	Cmd.completenames	completenames(self, text, *ignored)	modelled	bytecode-wp-w19e-Lib-cmd-py-Cmd-completenames	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/cmd.py	261	289	Cmd.complete	complete(self, text, state)	modelled	bytecode-wp-w10g-Lib-cmd-py-Cmd-complete	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/cmd.py	291	294	Cmd.get_names	get_names(self)	modelled	bytecode-wp-w18c-Lib-cmd-py-Cmd-get-names	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/cmd.py	296	300	Cmd.complete_help	complete_help(self, *args)	todo		
-Lib/cmd.py	302	349	Cmd.do_help	do_help(self, arg)	todo		
+Lib/cmd.py	296	300	Cmd.complete_help	complete_help(self, *args)	modelled	bytecode-wp-Lib_cmd_py_Cmd_complete_help_L296	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/cmd.py	302	349	Cmd.do_help	do_help(self, arg)	modelled	bytecode-wp-Lib_cmd_py_Cmd_do_help_L302	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/cmd.py	351	357	Cmd.print_topics	print_topics(self, header, cmds, cmdlen, maxcol)	modelled	bytecode-wp-w10g-Lib-cmd-py-Cmd-print-topics	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/cmd.py	359	414	Cmd.columnize	columnize(self, list, displaywidth=80)	todo		
+Lib/cmd.py	359	414	Cmd.columnize	columnize(self, list, displaywidth=80)	modelled	bytecode-wp-Lib_cmd_py_Cmd_columnize_L359	bytecode-wp (CPython 3.15.2, E37 external spec)

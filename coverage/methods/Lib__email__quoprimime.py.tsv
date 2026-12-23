@@ -3,11 +3,11 @@ Lib/email/quoprimime.py	74	76	header_check	header_check(octet)	modelled	bytecode
 Lib/email/quoprimime.py	79	81	body_check	body_check(octet)	modelled	bytecode-wp-w7a-Lib-email-quoprimime-py-body-check	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/quoprimime.py	84	94	header_length	header_length(bytearray)	modelled	bytecode-wp-w20e-Lib-email-quoprimime-py-header-length	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/quoprimime.py	97	104	body_length	body_length(bytearray)	modelled	bytecode-wp-w20e-Lib-email-quoprimime-py-body-length	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/quoprimime.py	107	115	_max_append	_max_append(L, s, maxlen, extra='')	todo		
+Lib/email/quoprimime.py	107	115	_max_append	_max_append(L, s, maxlen, extra='')	modelled	bytecode-wp-Lib_email_quoprimime_py__max_append_L107	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/quoprimime.py	118	120	unquote	unquote(s)	modelled	bytecode-wp-w7a-Lib-email-quoprimime-py-unquote	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/quoprimime.py	123	124	quote	quote(c)	todo		
+Lib/email/quoprimime.py	123	124	quote	quote(c)	modelled	bytecode-wp-Lib_email_quoprimime_py_quote_L123	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/quoprimime.py	127	145	header_encode	header_encode(header_bytes, charset='iso-8859-1')	modelled	bytecode-wp-w7a-Lib-email-quoprimime-py-header-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/quoprimime.py	153	226	body_encode	body_encode(body, maxlinelen=76, eol=NL)	modelled	bytecode-wp-w7a-Lib-email-quoprimime-py-body-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/quoprimime.py	232	276	decode	decode(encoded, eol=NL)	todo		
+Lib/email/quoprimime.py	232	276	decode	decode(encoded, eol=NL)	modelled	bytecode-wp-Lib_email_quoprimime_py_decode_L232	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/quoprimime.py	285	288	_unquote_match	_unquote_match(match)	modelled	bytecode-wp-w7a-Lib-email-quoprimime-py--unquote-match	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/quoprimime.py	292	300	header_decode	header_decode(s)	modelled	bytecode-wp-w7a-Lib-email-quoprimime-py-header-decode	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
-Lib/asyncio/subprocess.py	21	28	SubprocessStreamProtocol.__init__	__init__(self, limit, loop)	todo		
+Lib/asyncio/subprocess.py	21	28	SubprocessStreamProtocol.__init__	__init__(self, limit, loop)	modelled	bytecode-wp-Lib_asyncio_subprocess_py_SubprocessStreamProtocol___init___L21	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/subprocess.py	30	38	SubprocessStreamProtocol.__repr__	__repr__(self)	modelled	bytecode-wp-w17r-Lib-asyncio-subprocess-py-SubprocessStreamProtocol---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/subprocess.py	40	62	SubprocessStreamProtocol.connection_made	connection_made(self, transport)	todo		
+Lib/asyncio/subprocess.py	40	62	SubprocessStreamProtocol.connection_made	connection_made(self, transport)	modelled	bytecode-wp-Lib_asyncio_subprocess_py_SubprocessStreamProtocol_connection_made_L40	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/subprocess.py	64	72	SubprocessStreamProtocol.pipe_data_received	pipe_data_received(self, fd, data)	modelled	bytecode-wp-w10d-Lib-asyncio-subprocess-py-SubprocessStreamProtocol-pipe-data-received	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/subprocess.py	74	102	SubprocessStreamProtocol.pipe_connection_lost	pipe_connection_lost(self, fd, exc)	modelled	bytecode-wp-w10d-Lib-asyncio-subprocess-py-SubprocessStreamProtocol-pipe-connection-lost	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/subprocess.py	104	106	SubprocessStreamProtocol.process_exited	process_exited(self)	modelled	bytecode-wp-w17r-Lib-asyncio-subprocess-py-SubprocessStreamProtocol-process-exited	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -10,13 +10,13 @@ Lib/asyncio/subprocess.py	113	115	SubprocessStreamProtocol._get_close_waiter	_ge
 Lib/asyncio/subprocess.py	119	126	Process.__init__	__init__(self, transport, protocol, loop)	modelled	bytecode-wp-w18b-Lib-asyncio-subprocess-py-Process---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/subprocess.py	128	129	Process.__repr__	__repr__(self)	modelled	bytecode-wp-w10d-Lib-asyncio-subprocess-py-Process---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/subprocess.py	132	133	Process.returncode	returncode(self)	modelled	bytecode-wp-w18b-Lib-asyncio-subprocess-py-Process-returncode	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/subprocess.py	135	137	Process.wait	wait(self)	todo		
+Lib/asyncio/subprocess.py	135	137	Process.wait	wait(self)	modelled	bytecode-wp-Lib_asyncio_subprocess_py_Process_wait_L135	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/subprocess.py	139	140	Process.send_signal	send_signal(self, signal)	modelled	bytecode-wp-w18b-Lib-asyncio-subprocess-py-Process-send-signal	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/subprocess.py	142	143	Process.terminate	terminate(self)	modelled	bytecode-wp-w18b-Lib-asyncio-subprocess-py-Process-terminate	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/subprocess.py	145	146	Process.kill	kill(self)	modelled	bytecode-wp-w18b-Lib-asyncio-subprocess-py-Process-kill	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/subprocess.py	148	166	Process._feed_stdin	_feed_stdin(self, input)	todo		
+Lib/asyncio/subprocess.py	148	166	Process._feed_stdin	_feed_stdin(self, input)	modelled	bytecode-wp-Lib_asyncio_subprocess_py_Process__feed_stdin_L148	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/subprocess.py	168	169	Process._noop	_noop(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/asyncio/subprocess.py:168-169.
-Lib/asyncio/subprocess.py	171	186	Process._read_stream	_read_stream(self, fd)	todo		
-Lib/asyncio/subprocess.py	188	203	Process.communicate	communicate(self, input=None)	todo		
-Lib/asyncio/subprocess.py	206	215	create_subprocess_shell	create_subprocess_shell(cmd, stdin=None, stdout=None, stderr=None, limit=streams._DEFAULT_LIMIT, **kwds)	todo		
-Lib/asyncio/subprocess.py	218	229	create_subprocess_exec	create_subprocess_exec(program, *args, stdin=None, stdout=None, stderr=None, limit=streams._DEFAULT_LIMIT, **kwds)	todo		
+Lib/asyncio/subprocess.py	171	186	Process._read_stream	_read_stream(self, fd)	modelled	bytecode-wp-Lib_asyncio_subprocess_py_Process__read_stream_L171	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/subprocess.py	188	203	Process.communicate	communicate(self, input=None)	modelled	bytecode-wp-Lib_asyncio_subprocess_py_Process_communicate_L188	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/subprocess.py	206	215	create_subprocess_shell	create_subprocess_shell(cmd, stdin=None, stdout=None, stderr=None, limit=streams._DEFAULT_LIMIT, **kwds)	modelled	bytecode-wp-Lib_asyncio_subprocess_py_create_subprocess_shell_L206	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/subprocess.py	218	229	create_subprocess_exec	create_subprocess_exec(program, *args, stdin=None, stdout=None, stderr=None, limit=streams._DEFAULT_LIMIT, **kwds)	modelled	bytecode-wp-Lib_asyncio_subprocess_py_create_subprocess_exec_L218	bytecode-wp (CPython 3.15.2, E37 external spec)

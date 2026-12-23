@@ -1,26 +1,26 @@
 file	line	endline	name	signature	status	entry	note
-Lib/concurrent/futures/_base.py	55	57	_Waiter.__init__	__init__(self)	todo		
-Lib/concurrent/futures/_base.py	59	60	_Waiter.add_result	add_result(self, future)	todo		
-Lib/concurrent/futures/_base.py	62	63	_Waiter.add_exception	add_exception(self, future)	todo		
-Lib/concurrent/futures/_base.py	65	66	_Waiter.add_cancelled	add_cancelled(self, future)	todo		
-Lib/concurrent/futures/_base.py	71	73	_AsCompletedWaiter.__init__	__init__(self)	todo		
-Lib/concurrent/futures/_base.py	75	78	_AsCompletedWaiter.add_result	add_result(self, future)	todo		
-Lib/concurrent/futures/_base.py	80	83	_AsCompletedWaiter.add_exception	add_exception(self, future)	todo		
-Lib/concurrent/futures/_base.py	85	88	_AsCompletedWaiter.add_cancelled	add_cancelled(self, future)	todo		
-Lib/concurrent/futures/_base.py	93	95	_FirstCompletedWaiter.add_result	add_result(self, future)	todo		
-Lib/concurrent/futures/_base.py	97	99	_FirstCompletedWaiter.add_exception	add_exception(self, future)	todo		
-Lib/concurrent/futures/_base.py	101	103	_FirstCompletedWaiter.add_cancelled	add_cancelled(self, future)	todo		
-Lib/concurrent/futures/_base.py	108	112	_AllCompletedWaiter.__init__	__init__(self, num_pending_calls, stop_on_exception)	todo		
+Lib/concurrent/futures/_base.py	55	57	_Waiter.__init__	__init__(self)	modelled	bytecode-wp-Lib_concurrent_futures__base_py__Waiter___init___L55	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/futures/_base.py	59	60	_Waiter.add_result	add_result(self, future)	modelled	bytecode-wp-Lib_concurrent_futures__base_py__Waiter_add_result_L59	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/futures/_base.py	62	63	_Waiter.add_exception	add_exception(self, future)	modelled	bytecode-wp-Lib_concurrent_futures__base_py__Waiter_add_exception_L62	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/futures/_base.py	65	66	_Waiter.add_cancelled	add_cancelled(self, future)	modelled	bytecode-wp-Lib_concurrent_futures__base_py__Waiter_add_cancelled_L65	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/futures/_base.py	71	73	_AsCompletedWaiter.__init__	__init__(self)	modelled	bytecode-wp-Lib_concurrent_futures__base_py__AsCompletedWaiter___init___L71	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/futures/_base.py	75	78	_AsCompletedWaiter.add_result	add_result(self, future)	modelled	bytecode-wp-Lib_concurrent_futures__base_py__AsCompletedWaiter_add_result_L75	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/futures/_base.py	80	83	_AsCompletedWaiter.add_exception	add_exception(self, future)	modelled	bytecode-wp-Lib_concurrent_futures__base_py__AsCompletedWaiter_add_exception_L80	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/futures/_base.py	85	88	_AsCompletedWaiter.add_cancelled	add_cancelled(self, future)	modelled	bytecode-wp-Lib_concurrent_futures__base_py__AsCompletedWaiter_add_cancelled_L85	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/futures/_base.py	93	95	_FirstCompletedWaiter.add_result	add_result(self, future)	modelled	bytecode-wp-Lib_concurrent_futures__base_py__FirstCompletedWaiter_add_result_L93	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/futures/_base.py	97	99	_FirstCompletedWaiter.add_exception	add_exception(self, future)	modelled	bytecode-wp-Lib_concurrent_futures__base_py__FirstCompletedWaiter_add_exception_L97	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/futures/_base.py	101	103	_FirstCompletedWaiter.add_cancelled	add_cancelled(self, future)	modelled	bytecode-wp-Lib_concurrent_futures__base_py__FirstCompletedWaiter_add_cancelled_L101	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/futures/_base.py	108	112	_AllCompletedWaiter.__init__	__init__(self, num_pending_calls, stop_on_exception)	modelled	bytecode-wp-Lib_concurrent_futures__base_py__AllCompletedWaiter___init___L108	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/_base.py	114	118	_AllCompletedWaiter._decrement_pending_calls	_decrement_pending_calls(self)	modelled	bytecode-wp-w10g-Lib-concurrent-futures--base-py--AllCompletedWaiter--decrement-pending-calls	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/concurrent/futures/_base.py	120	122	_AllCompletedWaiter.add_result	add_result(self, future)	todo		
+Lib/concurrent/futures/_base.py	120	122	_AllCompletedWaiter.add_result	add_result(self, future)	modelled	bytecode-wp-Lib_concurrent_futures__base_py__AllCompletedWaiter_add_result_L120	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/_base.py	124	129	_AllCompletedWaiter.add_exception	add_exception(self, future)	modelled	bytecode-wp-w17t-Lib-concurrent-futures--base-py--AllCompletedWaiter-add-exception	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/concurrent/futures/_base.py	131	133	_AllCompletedWaiter.add_cancelled	add_cancelled(self, future)	todo		
-Lib/concurrent/futures/_base.py	138	139	_AcquireFutures.__init__	__init__(self, futures)	todo		
-Lib/concurrent/futures/_base.py	141	143	_AcquireFutures.__enter__	__enter__(self)	todo		
-Lib/concurrent/futures/_base.py	145	147	_AcquireFutures.__exit__	__exit__(self, *args)	todo		
+Lib/concurrent/futures/_base.py	131	133	_AllCompletedWaiter.add_cancelled	add_cancelled(self, future)	modelled	bytecode-wp-Lib_concurrent_futures__base_py__AllCompletedWaiter_add_cancelled_L131	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/futures/_base.py	138	139	_AcquireFutures.__init__	__init__(self, futures)	modelled	bytecode-wp-Lib_concurrent_futures__base_py__AcquireFutures___init___L138	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/futures/_base.py	141	143	_AcquireFutures.__enter__	__enter__(self)	modelled	bytecode-wp-Lib_concurrent_futures__base_py__AcquireFutures___enter___L141	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/futures/_base.py	145	147	_AcquireFutures.__exit__	__exit__(self, *args)	modelled	bytecode-wp-Lib_concurrent_futures__base_py__AcquireFutures___exit___L145	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/_base.py	149	168	_create_and_install_waiters	_create_and_install_waiters(fs, return_when)	modelled	bytecode-wp-w10g-Lib-concurrent-futures--base-py--create-and-install-waiters	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/concurrent/futures/_base.py	171	190	_yield_finished_futures	_yield_finished_futures(fs, waiter, ref_collect)	todo		
-Lib/concurrent/futures/_base.py	193	253	as_completed	as_completed(fs, timeout=None)	todo		
+Lib/concurrent/futures/_base.py	171	190	_yield_finished_futures	_yield_finished_futures(fs, waiter, ref_collect)	modelled	bytecode-wp-Lib_concurrent_futures__base_py__yield_finished_futures_L171	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/futures/_base.py	193	253	as_completed	as_completed(fs, timeout=None)	modelled	bytecode-wp-Lib_concurrent_futures__base_py_as_completed_L193	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/_base.py	257	306	wait	wait(fs, timeout=None, return_when=ALL_COMPLETED)	modelled	bytecode-wp-w10g-Lib-concurrent-futures--base-py-wait	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/_base.py	309	317	_result_or_cancel	_result_or_cancel(fut, timeout=None)	modelled	bytecode-wp-w18c-Lib-concurrent-futures--base-py--result-or-cancel	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/_base.py	323	330	Future.__init__	__init__(self)	modelled	bytecode-wp-w18c-Lib-concurrent-futures--base-py-Future---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -30,16 +30,16 @@ Lib/concurrent/futures/_base.py	359	376	Future.cancel	cancel(self)	modelled	byte
 Lib/concurrent/futures/_base.py	378	381	Future.cancelled	cancelled(self)	modelled	bytecode-wp-w10g-Lib-concurrent-futures--base-py-Future-cancelled	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/_base.py	383	386	Future.running	running(self)	modelled	bytecode-wp-w10g-Lib-concurrent-futures--base-py-Future-running	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/_base.py	388	391	Future.done	done(self)	modelled	bytecode-wp-w10g-Lib-concurrent-futures--base-py-Future-done	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/concurrent/futures/_base.py	393	401	Future.__get_result	__get_result(self)	todo		
+Lib/concurrent/futures/_base.py	393	401	Future.__get_result	__get_result(self)	modelled	bytecode-wp-Lib_concurrent_futures__base_py_Future___get_result_L393	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/_base.py	403	422	Future.add_done_callback	add_done_callback(self, fn)	modelled	bytecode-wp-w17t-Lib-concurrent-futures--base-py-Future-add-done-callback	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/concurrent/futures/_base.py	424	459	Future.result	result(self, timeout=None)	todo		
+Lib/concurrent/futures/_base.py	424	459	Future.result	result(self, timeout=None)	modelled	bytecode-wp-Lib_concurrent_futures__base_py_Future_result_L424	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/_base.py	461	492	Future.exception	exception(self, timeout=None)	modelled	bytecode-wp-w19e-Lib-concurrent-futures--base-py-Future-exception	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/_base.py	495	534	Future.set_running_or_notify_cancel	set_running_or_notify_cancel(self)	modelled	bytecode-wp-w10g-Lib-concurrent-futures--base-py-Future-set-running-or-notify-cancel	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/concurrent/futures/_base.py	536	549	Future.set_result	set_result(self, result)	todo		
-Lib/concurrent/futures/_base.py	551	564	Future.set_exception	set_exception(self, exception)	todo		
+Lib/concurrent/futures/_base.py	536	549	Future.set_result	set_result(self, result)	modelled	bytecode-wp-Lib_concurrent_futures__base_py_Future_set_result_L536	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/futures/_base.py	551	564	Future.set_exception	set_exception(self, exception)	modelled	bytecode-wp-Lib_concurrent_futures__base_py_Future_set_exception_L551	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/_base.py	566	591	Future._get_snapshot	_get_snapshot(self)	modelled	bytecode-wp-w10h-Lib-concurrent-futures--base-py-Future--get-snapshot	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/_base.py	598	608	Executor.submit	submit(self, fn, /, *args, **kwargs)	excluded		no-behaviour: AST-verified stub in Lib/concurrent/futures/_base.py:598-608 (docstring/pass/.../raise NotImplementedError only).
-Lib/concurrent/futures/_base.py	610	678	Executor.map	map(self, fn, *iterables, timeout=None, chunksize=1, buffersize=None)	todo		
+Lib/concurrent/futures/_base.py	610	678	Executor.map	map(self, fn, *iterables, timeout=None, chunksize=1, buffersize=None)	modelled	bytecode-wp-Lib_concurrent_futures__base_py_Executor_map_L610	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/_base.py	680	694	Executor.shutdown	shutdown(self, wait=True, *, cancel_futures=False)	excluded		no-behaviour: AST-verified stub in Lib/concurrent/futures/_base.py:680-694 (docstring/pass/.../raise NotImplementedError only).
 Lib/concurrent/futures/_base.py	696	697	Executor.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/concurrent/futures/_base.py:696-697.
 Lib/concurrent/futures/_base.py	699	701	Executor.__exit__	__exit__(self, exc_type, exc_val, exc_tb)	modelled	bytecode-wp-w10h-Lib-concurrent-futures--base-py-Executor---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)

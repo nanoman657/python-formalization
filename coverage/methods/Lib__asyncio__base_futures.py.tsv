@@ -2,4 +2,4 @@ file	line	endline	name	signature	status	entry	note
 Lib/asyncio/base_futures.py	13	21	isfuture	isfuture(obj)	modelled	bytecode-wp-w9i-Lib-asyncio-base-futures-py-isfuture	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_futures.py	24	41	_format_callbacks	_format_callbacks(cb)	modelled	bytecode-wp-w9i-Lib-asyncio-base-futures-py--format-callbacks	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/base_futures.py	44	61	_future_repr_info	_future_repr_info(future)	modelled	bytecode-wp-w9i-Lib-asyncio-base-futures-py--future-repr-info	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/base_futures.py	65	67	_future_repr	_future_repr(future)	todo		
+Lib/asyncio/base_futures.py	65	67	_future_repr	_future_repr(future)	modelled	bytecode-wp-Lib_asyncio_base_futures_py__future_repr_L65	bytecode-wp (CPython 3.15.2, E37 external spec)

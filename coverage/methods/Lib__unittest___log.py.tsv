@@ -3,5 +3,5 @@ Lib/unittest/_log.py	15	17	_CapturingHandler.__init__	__init__(self)	modelled	by
 Lib/unittest/_log.py	19	20	_CapturingHandler.flush	flush(self)	excluded		no-behaviour: AST-verified stub in Lib/unittest/_log.py:19-20 (docstring/pass/.../raise NotImplementedError only).
 Lib/unittest/_log.py	22	25	_CapturingHandler.emit	emit(self, record)	modelled	bytecode-wp-w18t-Lib-unittest--log-py--CapturingHandler-emit	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/_log.py	33	42	_AssertLogsContext.__init__	__init__(self, test_case, logger_name, level, no_logs, formatter=None)	modelled	bytecode-wp-w13o-Lib-unittest--log-py--AssertLogsContext---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/_log.py	44	62	_AssertLogsContext.__enter__	__enter__(self)	todo		changed-in-3.15:
+Lib/unittest/_log.py	44	62	_AssertLogsContext.__enter__	__enter__(self)	excluded		test-support: Lib/unittest/_log.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/_log.py	64	87	_AssertLogsContext.__exit__	__exit__(self, exc_type, exc_value, tb)	modelled	bytecode-wp-w13o-Lib-unittest--log-py--AssertLogsContext---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)

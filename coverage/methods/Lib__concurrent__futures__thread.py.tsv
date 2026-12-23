@@ -1,14 +1,14 @@
 file	line	endline	name	signature	status	entry	note
 Lib/concurrent/futures/thread.py	23	31	_python_exit	_python_exit()	modelled	bytecode-wp-w19e-Lib-concurrent-futures-thread-py--python-exit	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/concurrent/futures/thread.py	50	58	WorkerContext.prepare	prepare(cls, initializer, initargs)	todo		
+Lib/concurrent/futures/thread.py	50	58	WorkerContext.prepare	prepare(cls, initializer, initargs)	modelled	bytecode-wp-Lib_concurrent_futures_thread_py_WorkerContext_prepare_L50	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/thread.py	60	62	WorkerContext.__init__	__init__(self, initializer, initargs)	excluded		trivial: AST-verified field-only __init__ in Lib/concurrent/futures/thread.py:60-62.
 Lib/concurrent/futures/thread.py	64	66	WorkerContext.initialize	initialize(self)	modelled	bytecode-wp-w10h-Lib-concurrent-futures-thread-py-WorkerContext-initialize	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/thread.py	68	69	WorkerContext.finalize	finalize(self)	excluded		no-behaviour: AST-verified stub in Lib/concurrent/futures/thread.py:68-69 (docstring/pass/.../raise NotImplementedError only).
-Lib/concurrent/futures/thread.py	71	73	WorkerContext.run	run(self, task)	todo		
+Lib/concurrent/futures/thread.py	71	73	WorkerContext.run	run(self, task)	modelled	bytecode-wp-Lib_concurrent_futures_thread_py_WorkerContext_run_L71	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/thread.py	77	79	_WorkItem.__init__	__init__(self, future, task)	excluded		trivial: AST-verified field-only __init__ in Lib/concurrent/futures/thread.py:77-79.
 Lib/concurrent/futures/thread.py	81	92	_WorkItem.run	run(self, ctx)	modelled	bytecode-wp-w10h-Lib-concurrent-futures-thread-py--WorkItem-run	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/concurrent/futures/thread.py	97	141	_worker	_worker(executor_reference, ctx, work_queue)	todo		
-Lib/concurrent/futures/thread.py	158	159	ThreadPoolExecutor.prepare_context	prepare_context(cls, initializer, initargs)	todo		
+Lib/concurrent/futures/thread.py	97	141	_worker	_worker(executor_reference, ctx, work_queue)	modelled	bytecode-wp-Lib_concurrent_futures_thread_py__worker_L97	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/concurrent/futures/thread.py	158	159	ThreadPoolExecutor.prepare_context	prepare_context(cls, initializer, initargs)	modelled	bytecode-wp-Lib_concurrent_futures_thread_py_ThreadPoolExecutor_prepare_context_L158	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/thread.py	161	197	ThreadPoolExecutor.__init__	__init__(self, max_workers=None, thread_name_prefix='', initializer=None, initargs=(), **ctxkwargs)	modelled	bytecode-wp-w10h-Lib-concurrent-futures-thread-py-ThreadPoolExecutor---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/thread.py	199	216	ThreadPoolExecutor.submit	submit(self, fn, /, *args, **kwargs)	modelled	bytecode-wp-w19f-Lib-concurrent-futures-thread-py-ThreadPoolExecutor-submit	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/concurrent/futures/thread.py	219	239	ThreadPoolExecutor._adjust_thread_count	_adjust_thread_count(self)	modelled	bytecode-wp-w17t-Lib-concurrent-futures-thread-py-ThreadPoolExecutor--adjust-thread-count	bytecode-wp (CPython 3.15.2, E37 external spec)

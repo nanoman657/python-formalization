@@ -302,6 +302,91 @@ import PyLean.Bytecode.Wave20k
 import PyLean.Bytecode.Wave20l
 import PyLean.Bytecode.Wave20m
 import PyLean.Bytecode.Wave20n
+import PyLean.Bytecode.Wave21a
+import PyLean.Bytecode.Wave21b
+import PyLean.Bytecode.Wave21c
+import PyLean.Bytecode.Wave21d
+import PyLean.Bytecode.Wave21e
+import PyLean.Bytecode.Wave21f
+import PyLean.Bytecode.Wave21g
+import PyLean.Bytecode.Wave21h
+import PyLean.Bytecode.Wave21i
+import PyLean.Bytecode.Wave21j
+import PyLean.Bytecode.Wave21k
+import PyLean.Bytecode.Wave21l
+import PyLean.Bytecode.Wave21m
+import PyLean.Bytecode.Wave21n
+import PyLean.Bytecode.Wave21o
+import PyLean.Bytecode.Wave21p
+import PyLean.Bytecode.Wave21q
+import PyLean.Bytecode.Wave21r
+import PyLean.Bytecode.Wave21s
+import PyLean.Bytecode.Wave21t
+import PyLean.Bytecode.Wave21u
+import PyLean.Bytecode.Wave21v
+import PyLean.Bytecode.Wave21w
+import PyLean.Bytecode.Wave21x
+import PyLean.Bytecode.Wave21y
+import PyLean.Bytecode.Wave21z
+import PyLean.Bytecode.Wave21aa
+import PyLean.Bytecode.Wave21ab
+import PyLean.Bytecode.Wave21ac
+import PyLean.Bytecode.Wave21ad
+import PyLean.Bytecode.Wave21ae
+import PyLean.Bytecode.Wave21af
+import PyLean.Bytecode.Wave21ag
+import PyLean.Bytecode.Wave21ah
+import PyLean.Bytecode.Wave21ai
+import PyLean.Bytecode.Wave21aj
+import PyLean.Bytecode.Wave21ak
+import PyLean.Bytecode.Wave21al
+import PyLean.Bytecode.Wave21am
+import PyLean.Bytecode.Wave21an
+import PyLean.Bytecode.Wave21ao
+import PyLean.Bytecode.Wave21ap
+import PyLean.Bytecode.Wave21aq
+import PyLean.Bytecode.Wave21ar
+import PyLean.Bytecode.Wave21as
+import PyLean.Bytecode.Wave21at
+import PyLean.Bytecode.Wave21au
+import PyLean.Bytecode.Wave21av
+import PyLean.Bytecode.Wave21aw
+import PyLean.Bytecode.Wave21ax
+import PyLean.Bytecode.Wave21ay
+import PyLean.Bytecode.Wave21az
+import PyLean.Bytecode.Wave21ba
+import PyLean.Bytecode.Wave21bb
+import PyLean.Bytecode.Wave21bc
+import PyLean.Bytecode.Wave21bd
+import PyLean.Bytecode.Wave21be
+import PyLean.Bytecode.Wave21bf
+import PyLean.Bytecode.Wave21bg
+import PyLean.Bytecode.Wave21bh
+import PyLean.Bytecode.Wave21bi
+import PyLean.Bytecode.Wave21bj
+import PyLean.Bytecode.Wave21bk
+import PyLean.Bytecode.Wave21bl
+import PyLean.Bytecode.Wave21bm
+import PyLean.Bytecode.Wave21bn
+import PyLean.Bytecode.Wave21bo
+import PyLean.Bytecode.Wave21bp
+import PyLean.Bytecode.Wave21bq
+import PyLean.Bytecode.Wave21br
+import PyLean.Bytecode.Wave21bs
+import PyLean.Bytecode.Wave21bt
+import PyLean.Bytecode.Wave21bu
+import PyLean.Bytecode.Wave21bv
+import PyLean.Bytecode.Wave21bw
+import PyLean.Bytecode.Wave21bx
+import PyLean.Bytecode.Wave21by
+import PyLean.Bytecode.Wave21bz
+import PyLean.Bytecode.Wave21ca
+import PyLean.Bytecode.Wave21cb
+import PyLean.Bytecode.Wave21cc
+import PyLean.Bytecode.Wave21cd
+import PyLean.Bytecode.Wave21ce
+import PyLean.Bytecode.Wave21cf
+import PyLean.Bytecode.Wave21cg
 
 /-!
 Registry umbrella for CPython 3.15.2 bytecode weakest-precondition (WP) verification
@@ -322,6 +407,91 @@ def entries : List Entry :=
   PyLean.Bytecode.WPDemoReg.entries ++
   PyLean.Bytecode.LoopGenDemo.entries ++
   PyLean.Bytecode.DomainBridges.entries ++
+  PyLean.Bytecode.Wave21a.entries ++
+  PyLean.Bytecode.Wave21b.entries ++
+  PyLean.Bytecode.Wave21c.entries ++
+  PyLean.Bytecode.Wave21d.entries ++
+  PyLean.Bytecode.Wave21e.entries ++
+  PyLean.Bytecode.Wave21f.entries ++
+  PyLean.Bytecode.Wave21g.entries ++
+  PyLean.Bytecode.Wave21h.entries ++
+  PyLean.Bytecode.Wave21i.entries ++
+  PyLean.Bytecode.Wave21j.entries ++
+  PyLean.Bytecode.Wave21k.entries ++
+  PyLean.Bytecode.Wave21l.entries ++
+  PyLean.Bytecode.Wave21m.entries ++
+  PyLean.Bytecode.Wave21n.entries ++
+  PyLean.Bytecode.Wave21o.entries ++
+  PyLean.Bytecode.Wave21p.entries ++
+  PyLean.Bytecode.Wave21q.entries ++
+  PyLean.Bytecode.Wave21r.entries ++
+  PyLean.Bytecode.Wave21s.entries ++
+  PyLean.Bytecode.Wave21t.entries ++
+  PyLean.Bytecode.Wave21u.entries ++
+  PyLean.Bytecode.Wave21v.entries ++
+  PyLean.Bytecode.Wave21w.entries ++
+  PyLean.Bytecode.Wave21x.entries ++
+  PyLean.Bytecode.Wave21y.entries ++
+  PyLean.Bytecode.Wave21z.entries ++
+  PyLean.Bytecode.Wave21aa.entries ++
+  PyLean.Bytecode.Wave21ab.entries ++
+  PyLean.Bytecode.Wave21ac.entries ++
+  PyLean.Bytecode.Wave21ad.entries ++
+  PyLean.Bytecode.Wave21ae.entries ++
+  PyLean.Bytecode.Wave21af.entries ++
+  PyLean.Bytecode.Wave21ag.entries ++
+  PyLean.Bytecode.Wave21ah.entries ++
+  PyLean.Bytecode.Wave21ai.entries ++
+  PyLean.Bytecode.Wave21aj.entries ++
+  PyLean.Bytecode.Wave21ak.entries ++
+  PyLean.Bytecode.Wave21al.entries ++
+  PyLean.Bytecode.Wave21am.entries ++
+  PyLean.Bytecode.Wave21an.entries ++
+  PyLean.Bytecode.Wave21ao.entries ++
+  PyLean.Bytecode.Wave21ap.entries ++
+  PyLean.Bytecode.Wave21aq.entries ++
+  PyLean.Bytecode.Wave21ar.entries ++
+  PyLean.Bytecode.Wave21as.entries ++
+  PyLean.Bytecode.Wave21at.entries ++
+  PyLean.Bytecode.Wave21au.entries ++
+  PyLean.Bytecode.Wave21av.entries ++
+  PyLean.Bytecode.Wave21aw.entries ++
+  PyLean.Bytecode.Wave21ax.entries ++
+  PyLean.Bytecode.Wave21ay.entries ++
+  PyLean.Bytecode.Wave21az.entries ++
+  PyLean.Bytecode.Wave21ba.entries ++
+  PyLean.Bytecode.Wave21bb.entries ++
+  PyLean.Bytecode.Wave21bc.entries ++
+  PyLean.Bytecode.Wave21bd.entries ++
+  PyLean.Bytecode.Wave21be.entries ++
+  PyLean.Bytecode.Wave21bf.entries ++
+  PyLean.Bytecode.Wave21bg.entries ++
+  PyLean.Bytecode.Wave21bh.entries ++
+  PyLean.Bytecode.Wave21bi.entries ++
+  PyLean.Bytecode.Wave21bj.entries ++
+  PyLean.Bytecode.Wave21bk.entries ++
+  PyLean.Bytecode.Wave21bl.entries ++
+  PyLean.Bytecode.Wave21bm.entries ++
+  PyLean.Bytecode.Wave21bn.entries ++
+  PyLean.Bytecode.Wave21bo.entries ++
+  PyLean.Bytecode.Wave21bp.entries ++
+  PyLean.Bytecode.Wave21bq.entries ++
+  PyLean.Bytecode.Wave21br.entries ++
+  PyLean.Bytecode.Wave21bs.entries ++
+  PyLean.Bytecode.Wave21bt.entries ++
+  PyLean.Bytecode.Wave21bu.entries ++
+  PyLean.Bytecode.Wave21bv.entries ++
+  PyLean.Bytecode.Wave21bw.entries ++
+  PyLean.Bytecode.Wave21bx.entries ++
+  PyLean.Bytecode.Wave21by.entries ++
+  PyLean.Bytecode.Wave21bz.entries ++
+  PyLean.Bytecode.Wave21ca.entries ++
+  PyLean.Bytecode.Wave21cb.entries ++
+  PyLean.Bytecode.Wave21cc.entries ++
+  PyLean.Bytecode.Wave21cd.entries ++
+  PyLean.Bytecode.Wave21ce.entries ++
+  PyLean.Bytecode.Wave21cf.entries ++
+  PyLean.Bytecode.Wave21cg.entries ++
   PyLean.Bytecode.Wave20n.entries ++
   PyLean.Bytecode.Wave20m.entries ++
   PyLean.Bytecode.Wave20l.entries ++

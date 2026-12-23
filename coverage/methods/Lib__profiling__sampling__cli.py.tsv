@@ -1,17 +1,17 @@
 file	line	endline	name	signature	status	entry	note
 Lib/profiling/sampling/cli.py	63	65	DiffFlamegraphAction.__call__	__call__(self, parser, namespace, values, option_string=None)	modelled	bytecode-wp-w17ak-Lib-profiling-sampling-cli-py-DiffFlamegraphAction---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/profiling/sampling/cli.py	123	134	_setup_child_monitor	_setup_child_monitor(args, parent_pid)	todo		changed-in-3.15: new function
+Lib/profiling/sampling/cli.py	123	134	_setup_child_monitor	_setup_child_monitor(args, parent_pid)	modelled	bytecode-wp-Lib_profiling_sampling_cli_py__setup_child_monitor_L123	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	137	140	_get_child_monitor_context	_get_child_monitor_context(args, pid)	modelled	bytecode-wp-w12l-Lib-profiling-sampling-cli-py--get-child-monitor-context	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	143	178	_build_child_profiler_args	_build_child_profiler_args(args)	modelled	bytecode-wp-w12l-Lib-profiling-sampling-cli-py--build-child-profiler-args	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	181	202	_build_output_pattern	_build_output_pattern(args)	modelled	bytecode-wp-w12l-Lib-profiling-sampling-cli-py--build-output-pattern	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	205	213	_parse_mode	_parse_mode(mode_string)	modelled	bytecode-wp-w17ak-Lib-profiling-sampling-cli-py--parse-mode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	216	231	_check_process_died	_check_process_died(process)	modelled	bytecode-wp-w12l-Lib-profiling-sampling-cli-py--check-process-died	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	234	261	_wait_for_ready_signal	_wait_for_ready_signal(sync_sock, process, timeout)	modelled	bytecode-wp-w12l-Lib-profiling-sampling-cli-py--wait-for-ready-signal	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/profiling/sampling/cli.py	264	316	_run_with_sync	_run_with_sync(original_cmd, suppress_output=False)	todo		changed-in-3.15: new function
+Lib/profiling/sampling/cli.py	264	316	_run_with_sync	_run_with_sync(original_cmd, suppress_output=False)	modelled	bytecode-wp-Lib_profiling_sampling_cli_py__run_with_sync_L264	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	334	363	_parse_sampling_rate	_parse_sampling_rate(rate_str: str)	modelled	bytecode-wp-w12m-Lib-profiling-sampling-cli-py--parse-sampling-rate	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	366	430	_add_sampling_options	_add_sampling_options(parser)	modelled	bytecode-wp-w12m-Lib-profiling-sampling-cli-py--add-sampling-options	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	433	451	_add_mode_options	_add_mode_options(parser)	modelled	bytecode-wp-w19j-Lib-profiling-sampling-cli-py--add-mode-options	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/profiling/sampling/cli.py	454	540	_add_format_options	_add_format_options(parser, include_compression=True, include_binary=True)	todo		changed-in-3.15: new function
+Lib/profiling/sampling/cli.py	454	540	_add_format_options	_add_format_options(parser, include_compression=True, include_binary=True)	modelled	bytecode-wp-Lib_profiling_sampling_cli_py__add_format_options_L454	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	543	571	_add_pstats_options	_add_pstats_options(parser)	modelled	bytecode-wp-w19j-Lib-profiling-sampling-cli-py--add-pstats-options	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	574	616	_add_dump_options	_add_dump_options(parser)	modelled	bytecode-wp-w12m-Lib-profiling-sampling-cli-py--add-dump-options	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	619	630	_sort_to_mode	_sort_to_mode(sort_choice)	modelled	bytecode-wp-w17ak-Lib-profiling-sampling-cli-py--sort-to-mode	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -22,12 +22,12 @@ Lib/profiling/sampling/cli.py	720	743	_open_in_browser	_open_in_browser(path)	mo
 Lib/profiling/sampling/cli.py	746	761	_validate_replay_input_file	_validate_replay_input_file(filename)	modelled	bytecode-wp-w17ak-Lib-profiling-sampling-cli-py--validate-replay-input-file	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	764	831	_replay_with_reader	_replay_with_reader(args, reader)	modelled	bytecode-wp-w12m-Lib-profiling-sampling-cli-py--replay-with-reader	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	834	879	_handle_output	_handle_output(collector, args, pid, mode)	modelled	bytecode-wp-w12m-Lib-profiling-sampling-cli-py--handle-output	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/profiling/sampling/cli.py	882	1002	_validate_args	_validate_args(args, parser)	todo		changed-in-3.15: new function
+Lib/profiling/sampling/cli.py	882	1002	_validate_args	_validate_args(args, parser)	modelled	bytecode-wp-Lib_profiling_sampling_cli_py__validate_args_L882	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	1005	1013	main	main()	modelled	bytecode-wp-w12m-Lib-profiling-sampling-cli-py-main	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/profiling/sampling/cli.py	1016	1169	_main	_main()	todo		changed-in-3.15: new function
+Lib/profiling/sampling/cli.py	1016	1169	_main	_main()	modelled	bytecode-wp-Lib_profiling_sampling_cli_py__main_L1016	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	1172	1220	_handle_attach	_handle_attach(args)	modelled	bytecode-wp-w17ak-Lib-profiling-sampling-cli-py--handle-attach	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	1223	1248	_handle_dump	_handle_dump(args)	modelled	bytecode-wp-w17ak-Lib-profiling-sampling-cli-py--handle-dump	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/profiling/sampling/cli.py	1251	1339	_handle_run	_handle_run(args)	todo		changed-in-3.15: new function
-Lib/profiling/sampling/cli.py	1342	1374	_handle_live_attach	_handle_live_attach(args, pid)	todo		changed-in-3.15: new function
-Lib/profiling/sampling/cli.py	1377	1444	_handle_live_run	_handle_live_run(args)	todo		changed-in-3.15: new function
+Lib/profiling/sampling/cli.py	1251	1339	_handle_run	_handle_run(args)	modelled	bytecode-wp-Lib_profiling_sampling_cli_py__handle_run_L1251	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/profiling/sampling/cli.py	1342	1374	_handle_live_attach	_handle_live_attach(args, pid)	modelled	bytecode-wp-Lib_profiling_sampling_cli_py__handle_live_attach_L1342	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/profiling/sampling/cli.py	1377	1444	_handle_live_run	_handle_live_run(args)	modelled	bytecode-wp-Lib_profiling_sampling_cli_py__handle_live_run_L1377	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/cli.py	1447	1458	_handle_replay	_handle_replay(args)	modelled	bytecode-wp-w17ak-Lib-profiling-sampling-cli-py--handle-replay	bytecode-wp (CPython 3.15.2, E37 external spec)

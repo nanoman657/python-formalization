@@ -2,4 +2,4 @@ file	line	endline	name	signature	status	entry	note
 Lib/sqlite3/dump.py	10	11	_quote_name	_quote_name(name)	modelled	bytecode-wp-w13e-Lib-sqlite3-dump-py--quote-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/sqlite3/dump.py	14	15	_escape_single_quotes	_escape_single_quotes(value)	modelled	bytecode-wp-w13e-Lib-sqlite3-dump-py--escape-single-quotes	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/sqlite3/dump.py	18	19	_quote_value	_quote_value(value)	modelled	bytecode-wp-w13e-Lib-sqlite3-dump-py--quote-value	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/sqlite3/dump.py	22	118	_iterdump	_iterdump(connection, *, filter=None)	todo		
+Lib/sqlite3/dump.py	22	118	_iterdump	_iterdump(connection, *, filter=None)	modelled	bytecode-wp-Lib_sqlite3_dump_py__iterdump_L22	bytecode-wp (CPython 3.15.2, E37 external spec)

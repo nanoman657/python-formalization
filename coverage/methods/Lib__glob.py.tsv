@@ -1,13 +1,13 @@
 file	line	endline	name	signature	status	entry	note
 Lib/glob.py	16	44	glob	glob(pathname, *, root_dir=None, dir_fd=None, recursive=False, include_hidden=False)	modelled	bytecode-wp-w11c-Lib-glob-py-glob	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/glob.py	46	88	iglob	iglob(pathname, *, root_dir=None, dir_fd=None, recursive=False, include_hidden=False)	todo		
-Lib/glob.py	90	129	_iglob	_iglob(pathname, root_dir, dir_fd, recursive, dironly, include_hidden=False)	todo		
+Lib/glob.py	46	88	iglob	iglob(pathname, *, root_dir=None, dir_fd=None, recursive=False, include_hidden=False)	modelled	bytecode-wp-Lib_glob_py_iglob_L46	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/glob.py	90	129	_iglob	_iglob(pathname, root_dir, dir_fd, recursive, dironly, include_hidden=False)	modelled	bytecode-wp-Lib_glob_py__iglob_L90	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/glob.py	135	139	_glob1	_glob1(dirname, pattern, dir_fd, dironly, include_hidden=False)	modelled	bytecode-wp-w19g-Lib-glob-py--glob1	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/glob.py	141	150	_glob0	_glob0(dirname, basename, dir_fd, dironly, include_hidden=False)	modelled	bytecode-wp-w11c-Lib-glob-py--glob0	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/glob.py	155	160	_glob2	_glob2(dirname, pattern, dir_fd, dironly, include_hidden=False)	todo		
-Lib/glob.py	164	196	_iterdir	_iterdir(dirname, dir_fd, dironly)	todo		
-Lib/glob.py	198	200	_listdir	_listdir(dirname, dir_fd, dironly)	todo		
-Lib/glob.py	203	211	_rlistdir	_rlistdir(dirname, dir_fd, dironly, include_hidden=False)	todo		
+Lib/glob.py	155	160	_glob2	_glob2(dirname, pattern, dir_fd, dironly, include_hidden=False)	modelled	bytecode-wp-Lib_glob_py__glob2_L155	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/glob.py	164	196	_iterdir	_iterdir(dirname, dir_fd, dironly)	modelled	bytecode-wp-Lib_glob_py__iterdir_L164	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/glob.py	198	200	_listdir	_listdir(dirname, dir_fd, dironly)	modelled	bytecode-wp-Lib_glob_py__listdir_L198	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/glob.py	203	211	_rlistdir	_rlistdir(dirname, dir_fd, dironly, include_hidden=False)	modelled	bytecode-wp-Lib_glob_py__rlistdir_L203	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/glob.py	214	223	_lexists	_lexists(pathname, dir_fd)	modelled	bytecode-wp-w17z-Lib-glob-py--lexists	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/glob.py	225	234	_isdir	_isdir(pathname, dir_fd)	modelled	bytecode-wp-w17z-Lib-glob-py--isdir	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/glob.py	236	240	_join	_join(dirname, basename)	modelled	bytecode-wp-w11c-Lib-glob-py--join	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -16,18 +16,18 @@ Lib/glob.py	252	253	_ishidden	_ishidden(path)	modelled	bytecode-wp-w11c-Lib-glob
 Lib/glob.py	255	259	_isrecursive	_isrecursive(pattern)	modelled	bytecode-wp-w11c-Lib-glob-py--isrecursive	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/glob.py	261	271	escape	escape(pathname)	modelled	bytecode-wp-w17z-Lib-glob-py-escape	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/glob.py	279	331	translate	translate(pat, *, recursive=False, include_hidden=False, seps=None)	modelled	bytecode-wp-w11c-Lib-glob-py-translate	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/glob.py	335	340	_compile_pattern	_compile_pattern(pat, seps, case_sensitive, recursive=True)	todo		
+Lib/glob.py	335	340	_compile_pattern	_compile_pattern(pat, seps, case_sensitive, recursive=True)	modelled	bytecode-wp-Lib_glob_py__compile_pattern_L335	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/glob.py	347	351	_GlobberBase.__init__	__init__(self, sep, case_sensitive, case_pedantic=False, recursive=False)	modelled	bytecode-wp-w17z-Lib-glob-py--GlobberBase---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/glob.py	356	359	_GlobberBase.lexists	lexists(path)	excluded		no-behaviour: AST-verified stub in Lib/glob.py:356-359 (docstring/pass/.../raise NotImplementedError only).
 Lib/glob.py	362	365	_GlobberBase.scandir	scandir(path)	excluded		no-behaviour: AST-verified stub in Lib/glob.py:362-365 (docstring/pass/.../raise NotImplementedError only).
 Lib/glob.py	368	371	_GlobberBase.concat_path	concat_path(path, text)	excluded		no-behaviour: AST-verified stub in Lib/glob.py:368-371 (docstring/pass/.../raise NotImplementedError only).
 Lib/glob.py	374	377	_GlobberBase.stringify_path	stringify_path(path)	excluded		no-behaviour: AST-verified stub in Lib/glob.py:374-377 (docstring/pass/.../raise NotImplementedError only).
-Lib/glob.py	381	383	_GlobberBase.compile	compile(self, pat, altsep=None)	todo		
+Lib/glob.py	381	383	_GlobberBase.compile	compile(self, pat, altsep=None)	modelled	bytecode-wp-Lib_glob_py__GlobberBase_compile_L381	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/glob.py	385	400	_GlobberBase.selector	selector(self, parts)	modelled	bytecode-wp-w17z-Lib-glob-py--GlobberBase-selector	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/glob.py	402	412	_GlobberBase.special_selector	special_selector(self, part, parts)	todo		
-Lib/glob.py	414	431	_GlobberBase.literal_selector	literal_selector(self, part, parts)	todo		
+Lib/glob.py	402	412	_GlobberBase.special_selector	special_selector(self, part, parts)	modelled	bytecode-wp-Lib_glob_py__GlobberBase_special_selector_L402	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/glob.py	414	431	_GlobberBase.literal_selector	literal_selector(self, part, parts)	modelled	bytecode-wp-Lib_glob_py__GlobberBase_literal_selector_L414	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/glob.py	433	461	_GlobberBase.wildcard_selector	wildcard_selector(self, part, parts)	modelled	bytecode-wp-w17z-Lib-glob-py--GlobberBase-wildcard-selector	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/glob.py	463	524	_GlobberBase.recursive_selector	recursive_selector(self, part, parts)	todo		changed-in-3.15:
-Lib/glob.py	526	534	_GlobberBase.select_exists	select_exists(self, path, exists=False)	todo		
-Lib/glob.py	544	549	_StringGlobber.scandir	scandir(path)	todo		
+Lib/glob.py	463	524	_GlobberBase.recursive_selector	recursive_selector(self, part, parts)	modelled	bytecode-wp-Lib_glob_py__GlobberBase_recursive_selector_L463	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/glob.py	526	534	_GlobberBase.select_exists	select_exists(self, path, exists=False)	modelled	bytecode-wp-Lib_glob_py__GlobberBase_select_exists_L526	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/glob.py	544	549	_StringGlobber.scandir	scandir(path)	modelled	bytecode-wp-Lib_glob_py__StringGlobber_scandir_L544	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/glob.py	552	553	_StringGlobber.stringify_path	stringify_path(path)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/glob.py:552-553.

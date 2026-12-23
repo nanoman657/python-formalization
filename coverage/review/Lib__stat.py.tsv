@@ -3,3 +3,10 @@ Lib/stat.py	82	S_ISPORT	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-v
 Lib/stat.py	86	S_ISWHT	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/stat.py:86-88.
 Lib/stat.py	21	S_IMODE	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-phase3-stat-concrete-bridge in DomainBridges) for Lib/stat.py:S_IMODE with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/stat.py	27	S_IFMT	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-phase3-stat-concrete-bridge in DomainBridges) for Lib/stat.py:S_IFMT with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/stat.py	54	S_ISCHR	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_stat_py_S_ISCHR_L54 in Wave21bo) for Lib/stat.py:S_ISCHR with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/stat.py	58	S_ISBLK	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_stat_py_S_ISBLK_L58 in Wave21bo) for Lib/stat.py:S_ISBLK with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/stat.py	62	S_ISREG	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_stat_py_S_ISREG_L62 in Wave21bo) for Lib/stat.py:S_ISREG with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/stat.py	66	S_ISFIFO	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_stat_py_S_ISFIFO_L66 in Wave21bo) for Lib/stat.py:S_ISFIFO with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/stat.py	70	S_ISLNK	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_stat_py_S_ISLNK_L70 in Wave21bo) for Lib/stat.py:S_ISLNK with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/stat.py	74	S_ISSOCK	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_stat_py_S_ISSOCK_L74 in Wave21bo) for Lib/stat.py:S_ISSOCK with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/stat.py	164	filemode	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_stat_py_filemode_L164 in Wave21bo) for Lib/stat.py:filemode with E37-filtered non-hollow spec and 0-axiom Lean proof.

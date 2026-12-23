@@ -1,21 +1,21 @@
 file	line	endline	name	signature	status	entry	note
 Lib/dis.py	73	84	_try_compile	_try_compile(source, name)	modelled	bytecode-wp-w17u-Lib-dis-py--try-compile	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dis.py	86	138	dis	dis(x=None, *, file=None, depth=None, show_caches=False, adaptive=False, show_offsets=False, show_positions=False)	todo		
-Lib/dis.py	140	151	distb	distb(tb=None, *, file=None, show_caches=False, adaptive=False, show_offsets=False, show_positions=False)	todo		
+Lib/dis.py	86	138	dis	dis(x=None, *, file=None, depth=None, show_caches=False, adaptive=False, show_offsets=False, show_positions=False)	modelled	bytecode-wp-Lib_dis_py_dis_L86	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/dis.py	140	151	distb	distb(tb=None, *, file=None, show_caches=False, adaptive=False, show_offsets=False, show_positions=False)	modelled	bytecode-wp-Lib_dis_py_distb_L140	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	171	183	pretty_flags	pretty_flags(flags)	modelled	bytecode-wp-w19f-Lib-dis-py-pretty-flags	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	186	187	_Unknown.__repr__	__repr__(self)	modelled	bytecode-wp-w10j-Lib-dis-py--Unknown---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dis.py	192	213	_get_code_object	_get_code_object(x)	todo		
+Lib/dis.py	192	213	_get_code_object	_get_code_object(x)	modelled	bytecode-wp-Lib_dis_py__get_code_object_L192	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	215	217	_deoptop	_deoptop(op)	modelled	bytecode-wp-w10j-Lib-dis-py--deoptop	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	219	240	_get_code_array	_get_code_array(co, adaptive)	modelled	bytecode-wp-w17v-Lib-dis-py--get-code-array	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	242	244	code_info	code_info(x)	modelled	bytecode-wp-w18d-Lib-dis-py-code-info	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dis.py	246	276	_format_code_info	_format_code_info(co)	todo		
+Lib/dis.py	246	276	_format_code_info	_format_code_info(co)	modelled	bytecode-wp-Lib_dis_py__format_code_info_L246	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	278	283	show_code	show_code(co, *, file=None)	modelled	bytecode-wp-w18d-Lib-dis-py-show-code	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	340	341	_get_cache_size	_get_cache_size(opname)	modelled	bytecode-wp-w10j-Lib-dis-py--get-cache-size	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	343	359	_get_jump_target	_get_jump_target(op, arg, offset)	modelled	bytecode-wp-w19f-Lib-dis-py--get-jump-target	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	383	388	Instruction.make	make(opname, arg, argval, argrepr, offset, start_offset, starts_line, line_number, label=None, positions=None, cache_info=None)	modelled	bytecode-wp-w18d-Lib-dis-py-Instruction-make	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	391	393	Instruction.oparg	oparg(self)	excluded		trivial: returns self.arg (:393), one field with no branch.
 Lib/dis.py	396	401	Instruction.baseopcode	baseopcode(self)	modelled	bytecode-wp-w18d-Lib-dis-py-Instruction-baseopcode	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dis.py	404	409	Instruction.baseopname	baseopname(self)	todo		
+Lib/dis.py	404	409	Instruction.baseopname	baseopname(self)	modelled	bytecode-wp-Lib_dis_py_Instruction_baseopname_L404	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	412	414	Instruction.cache_offset	cache_offset(self)	modelled	bytecode-wp-w10j-Lib-dis-py-Instruction-cache-offset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	417	419	Instruction.end_offset	end_offset(self)	modelled	bytecode-wp-w10k-Lib-dis-py-Instruction-end-offset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	422	427	Instruction.jump_target	jump_target(self)	modelled	bytecode-wp-w18d-Lib-dis-py-Instruction-jump-target	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -28,32 +28,32 @@ Lib/dis.py	544	553	Formatter.print_exception_table	print_exception_table(self, e
 Lib/dis.py	557	561	ArgResolver.__init__	__init__(self, co_consts=None, names=None, varname_from_oparg=None, labels_map=None)	modelled	bytecode-wp-w18d-Lib-dis-py-ArgResolver---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	563	573	ArgResolver.offset_from_jump_arg	offset_from_jump_arg(self, op, arg, offset)	modelled	bytecode-wp-w19f-Lib-dis-py-ArgResolver-offset-from-jump-arg	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	575	576	ArgResolver.get_label_for_offset	get_label_for_offset(self, offset)	modelled	bytecode-wp-w18d-Lib-dis-py-ArgResolver-get-label-for-offset	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dis.py	578	657	ArgResolver.get_argval_argrepr	get_argval_argrepr(self, op, arg, offset)	todo		changed-in-3.15:
-Lib/dis.py	659	687	get_instructions	get_instructions(x, *, first_line=None, show_caches=None, adaptive=False)	todo		
+Lib/dis.py	578	657	ArgResolver.get_argval_argrepr	get_argval_argrepr(self, op, arg, offset)	modelled	bytecode-wp-Lib_dis_py_ArgResolver_get_argval_argrepr_L578	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/dis.py	659	687	get_instructions	get_instructions(x, *, first_line=None, show_caches=None, adaptive=False)	modelled	bytecode-wp-Lib_dis_py_get_instructions_L659	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	689	708	_get_const_value	_get_const_value(op, arg, co_consts)	modelled	bytecode-wp-w10k-Lib-dis-py--get-const-value	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	710	720	_get_const_info	_get_const_info(op, arg, co_consts)	modelled	bytecode-wp-w10k-Lib-dis-py--get-const-info	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	722	734	_get_name_info	_get_name_info(name_index, get_name, **extrainfo)	modelled	bytecode-wp-w19f-Lib-dis-py--get-name-info	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dis.py	736	743	_parse_varint	_parse_varint(iterator)	todo		
+Lib/dis.py	736	743	_parse_varint	_parse_varint(iterator)	modelled	bytecode-wp-Lib_dis_py__parse_varint_L736	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	745	759	_parse_exception_table	_parse_exception_table(code)	modelled	bytecode-wp-w10k-Lib-dis-py--parse-exception-table	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	761	764	_is_backward_jump	_is_backward_jump(op)	modelled	bytecode-wp-w10k-Lib-dis-py--is-backward-jump	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dis.py	766	819	_get_instructions_bytes	_get_instructions_bytes(code, linestarts=None, line_offset=0, co_positions=None, original_code=None, arg_resolver=None)	todo		
-Lib/dis.py	822	845	disassemble	disassemble(co, lasti=-1, *, file=None, show_caches=False, adaptive=False, show_offsets=False, show_positions=False)	todo		
+Lib/dis.py	766	819	_get_instructions_bytes	_get_instructions_bytes(code, linestarts=None, line_offset=0, co_positions=None, original_code=None, arg_resolver=None)	modelled	bytecode-wp-Lib_dis_py__get_instructions_bytes_L766	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/dis.py	822	845	disassemble	disassemble(co, lasti=-1, *, file=None, show_caches=False, adaptive=False, show_offsets=False, show_positions=False)	modelled	bytecode-wp-Lib_dis_py_disassemble_L822	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	847	859	_disassemble_recursive	_disassemble_recursive(co, *, file=None, depth=None, show_caches=False, adaptive=False, show_offsets=False, show_positions=False)	modelled	bytecode-wp-w17v-Lib-dis-py--disassemble-recursive	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dis.py	862	875	_make_labels_map	_make_labels_map(original_code, exception_entries=())	todo		
+Lib/dis.py	862	875	_make_labels_map	_make_labels_map(original_code, exception_entries=())	modelled	bytecode-wp-Lib_dis_py__make_labels_map_L862	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	879	889	_get_lineno_width	_get_lineno_width(linestarts)	modelled	bytecode-wp-w17v-Lib-dis-py--get-lineno-width	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	891	906	_get_positions_width	_get_positions_width(code)	modelled	bytecode-wp-w19f-Lib-dis-py--get-positions-width	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	908	922	_disassemble_bytes	_disassemble_bytes(code, lasti=-1, linestarts=None, *, line_offset=0, exception_entries=(), co_positions=None, original_code=None, arg_resolver=None, formatter=None)	modelled	bytecode-wp-w17v-Lib-dis-py--disassemble-bytes	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dis.py	925	932	print_instructions	print_instructions(instrs, exception_entries, formatter, lasti=-1)	todo		
+Lib/dis.py	925	932	print_instructions	print_instructions(instrs, exception_entries, formatter, lasti=-1)	modelled	bytecode-wp-Lib_dis_py_print_instructions_L925	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	934	936	_disassemble_str	_disassemble_str(source, **kwargs)	modelled	bytecode-wp-w19f-Lib-dis-py--disassemble-str	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dis.py	946	975	_unpack_opargs	_unpack_opargs(code)	todo		
-Lib/dis.py	977	991	findlabels	findlabels(code)	todo		
-Lib/dis.py	993	1005	findlinestarts	findlinestarts(code)	todo		
-Lib/dis.py	1007	1031	_find_imports	_find_imports(co)	todo		changed-in-3.15:
-Lib/dis.py	1033	1046	_find_store_names	_find_store_names(co)	todo		
+Lib/dis.py	946	975	_unpack_opargs	_unpack_opargs(code)	modelled	bytecode-wp-Lib_dis_py__unpack_opargs_L946	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/dis.py	977	991	findlabels	findlabels(code)	modelled	bytecode-wp-Lib_dis_py_findlabels_L977	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/dis.py	993	1005	findlinestarts	findlinestarts(code)	modelled	bytecode-wp-Lib_dis_py_findlinestarts_L993	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/dis.py	1007	1031	_find_imports	_find_imports(co)	modelled	bytecode-wp-Lib_dis_py__find_imports_L1007	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/dis.py	1033	1046	_find_store_names	_find_store_names(co)	modelled	bytecode-wp-Lib_dis_py__find_store_names_L1033	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	1057	1072	Bytecode.__init__	__init__(self, x, *, first_line=None, current_offset=None, show_caches=False, adaptive=False, show_offsets=False, show_positions=False)	modelled	bytecode-wp-w17v-Lib-dis-py-Bytecode---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	1074	1087	Bytecode.__iter__	__iter__(self)	modelled	bytecode-wp-w18d-Lib-dis-py-Bytecode---iter--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	1089	1091	Bytecode.__repr__	__repr__(self)	modelled	bytecode-wp-w10k-Lib-dis-py-Bytecode---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	1094	1100	Bytecode.from_traceback	from_traceback(cls, tb, *, show_caches=False, adaptive=False)	modelled	bytecode-wp-w17v-Lib-dis-py-Bytecode-from-traceback	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	1102	1104	Bytecode.info	info(self)	modelled	bytecode-wp-w18d-Lib-dis-py-Bytecode-info	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dis.py	1106	1143	Bytecode.dis	dis(self)	todo		
+Lib/dis.py	1106	1143	Bytecode.dis	dis(self)	modelled	bytecode-wp-Lib_dis_py_Bytecode_dis_L1106	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dis.py	1146	1169	main	main(args=None)	modelled	bytecode-wp-w10k-Lib-dis-py-main	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -2,43 +2,43 @@ file	line	endline	name	signature	status	entry	note
 Lib/platform.py	142	153	_comparable_version	_comparable_version(version)	modelled	bytecode-wp-w19j-Lib-platform-py--comparable-version	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	158	254	libc_ver	libc_ver(executable=None, lib='', version='', chunksize=16384)	modelled	bytecode-wp-w12i-Lib-platform-py-libc-ver	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	256	269	_norm_version	_norm_version(version, build='')	modelled	bytecode-wp-w17ai-Lib-platform-py--norm-version	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/platform.py	281	332	_syscmd_ver	_syscmd_ver(system='', release='', version='', supported_platforms=('win32', 'win16', 'dos'))	todo		changed-in-3.15:
-Lib/platform.py	335	353	_wmi_query	_wmi_query(table, *keys)	todo		
+Lib/platform.py	281	332	_syscmd_ver	_syscmd_ver(system='', release='', version='', supported_platforms=('win32', 'win16', 'dos'))	modelled	bytecode-wp-Lib_platform_py__syscmd_ver_L281	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/platform.py	335	353	_wmi_query	_wmi_query(table, *keys)	modelled	bytecode-wp-Lib_platform_py__wmi_query_L335	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	384	385	win32_is_iot	win32_is_iot()	modelled	bytecode-wp-w12i-Lib-platform-py-win32-is-iot	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	387	400	win32_edition	win32_edition()	modelled	bytecode-wp-w17ai-Lib-platform-py-win32-edition	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/platform.py	402	459	_win32_ver	_win32_ver(version, csd, ptype)	todo		
-Lib/platform.py	461	471	win32_ver	win32_ver(release='', version='', csd='', ptype='')	todo		
-Lib/platform.py	474	493	_mac_ver_xml	_mac_ver_xml()	todo		
+Lib/platform.py	402	459	_win32_ver	_win32_ver(version, csd, ptype)	modelled	bytecode-wp-Lib_platform_py__win32_ver_L402	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/platform.py	461	471	win32_ver	win32_ver(release='', version='', csd='', ptype='')	modelled	bytecode-wp-Lib_platform_py_win32_ver_L461	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/platform.py	474	493	_mac_ver_xml	_mac_ver_xml()	modelled	bytecode-wp-Lib_platform_py__mac_ver_xml_L474	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	496	513	mac_ver	mac_ver(release='', versioninfo=('', '', ''), machine='')	modelled	bytecode-wp-w12i-Lib-platform-py-mac-ver	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	523	536	ios_ver	ios_ver(system='', release='', model='', is_simulator=False)	modelled	bytecode-wp-w12i-Lib-platform-py-ios-ver	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	542	576	android_ver	android_ver(release='', api_level=0, manufacturer='', model='', device='', is_emulator=False)	modelled	bytecode-wp-w17ai-Lib-platform-py-android-ver	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	581	619	system_alias	system_alias(system, release, version)	modelled	bytecode-wp-w12j-Lib-platform-py-system-alias	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/platform.py	626	641	_platform	_platform(*args)	todo		changed-in-3.15:
+Lib/platform.py	626	641	_platform	_platform(*args)	modelled	bytecode-wp-Lib_platform_py__platform_L626	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	643	656	_node	_node(default='')	modelled	bytecode-wp-w17ai-Lib-platform-py--node	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	658	667	_follow_symlinks	_follow_symlinks(filepath)	modelled	bytecode-wp-w18m-Lib-platform-py--follow-symlinks	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	670	702	_syscmd_file	_syscmd_file(target, default='')	modelled	bytecode-wp-w17aj-Lib-platform-py--syscmd-file	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/platform.py	714	789	architecture	architecture(executable=sys.executable, bits='', linkage='')	todo		
-Lib/platform.py	792	817	_get_machine_win32	_get_machine_win32()	todo		
+Lib/platform.py	714	789	architecture	architecture(executable=sys.executable, bits='', linkage='')	modelled	bytecode-wp-Lib_platform_py_architecture_L714	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/platform.py	792	817	_get_machine_win32	_get_machine_win32()	modelled	bytecode-wp-Lib_platform_py__get_machine_win32_L792	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	822	824	_Processor.get	get(cls)	modelled	bytecode-wp-w12j-Lib-platform-py--Processor-get	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	826	832	_Processor.get_win32	get_win32()	modelled	bytecode-wp-w17aj-Lib-platform-py--Processor-get-win32	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	834	841	_Processor.get_OpenVMS	get_OpenVMS()	modelled	bytecode-wp-w12j-Lib-platform-py--Processor-get-OpenVMS	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	846	849	_Processor.get_ios	get_ios()	modelled	bytecode-wp-w12j-Lib-platform-py--Processor-get-ios	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	851	867	_Processor.from_subprocess	from_subprocess()	modelled	bytecode-wp-w17aj-Lib-platform-py--Processor-from-subprocess	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	870	871	_unknown_as_blank	_unknown_as_blank(val)	modelled	bytecode-wp-w12j-Lib-platform-py--unknown-as-blank	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/platform.py	891	892	uname_result.processor	processor(self)	todo		
+Lib/platform.py	891	892	uname_result.processor	processor(self)	modelled	bytecode-wp-Lib_platform_py_uname_result_processor_L891	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	894	898	uname_result.__iter__	__iter__(self)	modelled	bytecode-wp-w18m-Lib-platform-py-uname-result---iter--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	901	908	uname_result._make	_make(cls, iterable)	modelled	bytecode-wp-w12j-Lib-platform-py-uname-result--make	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/platform.py	910	911	uname_result.__getitem__	__getitem__(self, key)	todo		
+Lib/platform.py	910	911	uname_result.__getitem__	__getitem__(self, key)	modelled	bytecode-wp-Lib_platform_py_uname_result___getitem___L910	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	913	914	uname_result.__len__	__len__(self)	modelled	bytecode-wp-w18m-Lib-platform-py-uname-result---len--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/platform.py	916	917	uname_result.__reduce__	__reduce__(self)	todo		
+Lib/platform.py	916	917	uname_result.__reduce__	__reduce__(self)	modelled	bytecode-wp-Lib_platform_py_uname_result___reduce___L916	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	923	1010	uname	uname()	modelled	bytecode-wp-w17aj-Lib-platform-py-uname	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/platform.py	1014	1021	system	system()	todo		
-Lib/platform.py	1023	1031	node	node()	todo		
-Lib/platform.py	1033	1040	release	release()	todo		
-Lib/platform.py	1042	1049	version	version()	todo		
-Lib/platform.py	1051	1058	machine	machine()	todo		
-Lib/platform.py	1060	1070	processor	processor()	todo		
-Lib/platform.py	1076	1178	_sys_version	_sys_version(sys_version=None)	todo		
+Lib/platform.py	1014	1021	system	system()	modelled	bytecode-wp-Lib_platform_py_system_L1014	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/platform.py	1023	1031	node	node()	modelled	bytecode-wp-Lib_platform_py_node_L1023	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/platform.py	1033	1040	release	release()	modelled	bytecode-wp-Lib_platform_py_release_L1033	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/platform.py	1042	1049	version	version()	modelled	bytecode-wp-Lib_platform_py_version_L1042	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/platform.py	1051	1058	machine	machine()	modelled	bytecode-wp-Lib_platform_py_machine_L1051	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/platform.py	1060	1070	processor	processor()	modelled	bytecode-wp-Lib_platform_py_processor_L1060	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/platform.py	1076	1178	_sys_version	_sys_version(sys_version=None)	modelled	bytecode-wp-Lib_platform_py__sys_version_L1076	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	1180	1190	python_implementation	python_implementation()	modelled	bytecode-wp-w12j-Lib-platform-py-python-implementation	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	1192	1200	python_version	python_version()	modelled	bytecode-wp-w12j-Lib-platform-py-python-version	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/platform.py	1202	1211	python_version_tuple	python_version_tuple()	modelled	bytecode-wp-w12j-Lib-platform-py-python-version-tuple	bytecode-wp (CPython 3.15.2, E37 external spec)

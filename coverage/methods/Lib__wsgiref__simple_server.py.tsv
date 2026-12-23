@@ -4,9 +4,9 @@ Lib/wsgiref/simple_server.py	47	50	WSGIServer.server_bind	server_bind(self)	mode
 Lib/wsgiref/simple_server.py	52	60	WSGIServer.setup_environ	setup_environ(self)	modelled	bytecode-wp-w17ax-Lib-wsgiref-simple-server-py-WSGIServer-setup-environ	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/simple_server.py	62	63	WSGIServer.get_app	get_app(self)	excluded		trivial: returns self.application (:63), one field with no branch.
 Lib/wsgiref/simple_server.py	65	66	WSGIServer.set_app	set_app(self, application)	modelled	bytecode-wp-w18w-Lib-wsgiref-simple-server-py-WSGIServer-set-app	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/wsgiref/simple_server.py	74	105	WSGIRequestHandler.get_environ	get_environ(self)	todo		
-Lib/wsgiref/simple_server.py	107	108	WSGIRequestHandler.get_stderr	get_stderr(self)	todo		
+Lib/wsgiref/simple_server.py	74	105	WSGIRequestHandler.get_environ	get_environ(self)	modelled	bytecode-wp-Lib_wsgiref_simple_server_py_WSGIRequestHandler_get_environ_L74	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/wsgiref/simple_server.py	107	108	WSGIRequestHandler.get_stderr	get_stderr(self)	modelled	bytecode-wp-Lib_wsgiref_simple_server_py_WSGIRequestHandler_get_stderr_L107	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/simple_server.py	110	129	WSGIRequestHandler.handle	handle(self)	modelled	bytecode-wp-w14f-Lib-wsgiref-simple-server-py-WSGIRequestHandler-handle	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/wsgiref/simple_server.py	133	142	demo_app	demo_app(environ, start_response)	todo		
-Lib/wsgiref/simple_server.py	145	151	make_server	make_server(host, port, app, server_class=WSGIServer, handler_class=WSGIRequestHandler)	todo		
+Lib/wsgiref/simple_server.py	133	142	demo_app	demo_app(environ, start_response)	modelled	bytecode-wp-Lib_wsgiref_simple_server_py_demo_app_L133	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/wsgiref/simple_server.py	145	151	make_server	make_server(host, port, app, server_class=WSGIServer, handler_class=WSGIRequestHandler)	modelled	bytecode-wp-Lib_wsgiref_simple_server_py_make_server_L145	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/simple_server.py	154	160	__getattr__	__getattr__(name)	modelled	bytecode-wp-w14f-Lib-wsgiref-simple-server-py---getattr--	bytecode-wp (CPython 3.15.2, E37 external spec)

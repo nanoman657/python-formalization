@@ -1,17 +1,17 @@
 file	line	endline	name	signature	status	entry	note
 Lib/profiling/sampling/dump.py	32	37	_theme_for	_theme_for(file, colorize)	modelled	bytecode-wp-w17ak-Lib-profiling-sampling-dump-py--theme-for	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/dump.py	40	43	_color	_color(text, color, theme)	modelled	bytecode-wp-w12m-Lib-profiling-sampling-dump-py--color	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/profiling/sampling/dump.py	46	59	_frame_fields	_frame_fields(frame)	todo		changed-in-3.15: new function
+Lib/profiling/sampling/dump.py	46	59	_frame_fields	_frame_fields(frame)	modelled	bytecode-wp-Lib_profiling_sampling_dump_py__frame_fields_L46	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/dump.py	62	69	_location_field	_location_field(location, index, default=None)	modelled	bytecode-wp-w17ak-Lib-profiling-sampling-dump-py--location-field	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/profiling/sampling/dump.py	72	81	_status_text	_status_text(status)	todo		changed-in-3.15: new function
+Lib/profiling/sampling/dump.py	72	81	_status_text	_status_text(status)	modelled	bytecode-wp-Lib_profiling_sampling_dump_py__status_text_L72	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/dump.py	84	85	_is_async_dump	_is_async_dump(stack_frames)	modelled	bytecode-wp-w12m-Lib-profiling-sampling-dump-py--is-async-dump	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/profiling/sampling/dump.py	88	110	_iter_dump_sections	_iter_dump_sections(stack_frames)	todo		changed-in-3.15: new function
+Lib/profiling/sampling/dump.py	88	110	_iter_dump_sections	_iter_dump_sections(stack_frames)	modelled	bytecode-wp-Lib_profiling_sampling_dump_py__iter_dump_sections_L88	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/dump.py	113	120	_display_filename	_display_filename(filename)	modelled	bytecode-wp-w12m-Lib-profiling-sampling-dump-py--display-filename	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/dump.py	123	150	_format_frame	_format_frame(frame, theme)	modelled	bytecode-wp-w12m-Lib-profiling-sampling-dump-py--format-frame	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/dump.py	153	168	_source_offsets	_source_offsets(line, location, lineno)	modelled	bytecode-wp-w12m-Lib-profiling-sampling-dump-py--source-offsets	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/dump.py	171	181	_trim_source_line	_trim_source_line(line, offsets)	modelled	bytecode-wp-w19j-Lib-profiling-sampling-dump-py--trim-source-line	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/dump.py	184	195	_highlight_source_line	_highlight_source_line(line, offsets, theme)	modelled	bytecode-wp-w12m-Lib-profiling-sampling-dump-py--highlight-source-line	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/dump.py	198	209	_source_line	_source_line(filename, location, lineno, theme)	modelled	bytecode-wp-w12m-Lib-profiling-sampling-dump-py--source-line	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/profiling/sampling/dump.py	212	242	_section_header	_section_header(*, pid, interpreter_id, thread_id, status, label, show_pid, show_interpreter, theme)	todo		changed-in-3.15: new function
-Lib/profiling/sampling/dump.py	245	288	format_stack_dump	format_stack_dump(stack_frames, *, pid=None, file=None, colorize=None)	todo		changed-in-3.15: new function
+Lib/profiling/sampling/dump.py	212	242	_section_header	_section_header(*, pid, interpreter_id, thread_id, status, label, show_pid, show_interpreter, theme)	modelled	bytecode-wp-Lib_profiling_sampling_dump_py__section_header_L212	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/profiling/sampling/dump.py	245	288	format_stack_dump	format_stack_dump(stack_frames, *, pid=None, file=None, colorize=None)	modelled	bytecode-wp-Lib_profiling_sampling_dump_py_format_stack_dump_L245	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/dump.py	291	295	print_stack_dump	print_stack_dump(stack_frames, *, pid=None, file=None, colorize=None)	modelled	bytecode-wp-w17ak-Lib-profiling-sampling-dump-py-print-stack-dump	bytecode-wp (CPython 3.15.2, E37 external spec)

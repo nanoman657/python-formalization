@@ -1,18 +1,18 @@
 file	line	endline	name	signature	status	entry	note
 Lib/importlib/metadata/__init__.py	62	63	PackageNotFoundError.__str__	__str__(self)	modelled	bytecode-wp-w11i-Lib-importlib-metadata---init---py-PackageNotFoundError---str--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/metadata/__init__.py	66	68	PackageNotFoundError.name	name(self)	todo		
+Lib/importlib/metadata/__init__.py	66	68	PackageNotFoundError.name	name(self)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_PackageNotFoundError_name_L66	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	117	122	Sectioned.section_pairs	section_pairs(cls, text)	modelled	bytecode-wp-w19g-Lib-importlib-metadata---init---py-Sectioned-section-pairs	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/metadata/__init__.py	125	133	Sectioned.read	read(text, filter_=None)	todo		candidates:pyio-bytesio-read-after-seek
+Lib/importlib/metadata/__init__.py	125	133	Sectioned.read	read(text, filter_=None)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_Sectioned_read_L125	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	136	137	Sectioned.valid	valid(line: str)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-Sectioned-valid	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	214	216	EntryPoint.__init__	__init__(self, name: str, value: str, group: str)	modelled	bytecode-wp-w18g-Lib-importlib-metadata---init---py-EntryPoint---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	218	225	EntryPoint.load	load(self)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-EntryPoint-load	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/metadata/__init__.py	228	229	EntryPoint.module	module(self)	todo		changed-in-3.15:
-Lib/importlib/metadata/__init__.py	232	233	EntryPoint.attr	attr(self)	todo		changed-in-3.15:
+Lib/importlib/metadata/__init__.py	228	229	EntryPoint.module	module(self)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_EntryPoint_module_L228	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/metadata/__init__.py	232	233	EntryPoint.attr	attr(self)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_EntryPoint_attr_L232	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	236	237	EntryPoint.extras	extras(self)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-EntryPoint-extras	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/metadata/__init__.py	240	249	EntryPoint._match	_match(self)	todo		changed-in-3.15: new function
+Lib/importlib/metadata/__init__.py	240	249	EntryPoint._match	_match(self)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_EntryPoint__match_L240	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	251	253	EntryPoint._for	_for(self, dist)	modelled	bytecode-wp-w18g-Lib-importlib-metadata---init---py-EntryPoint--for	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	255	277	EntryPoint.matches	matches(self, **params)	modelled	bytecode-wp-w19i-Lib-importlib-metadata---init---py-EntryPoint-matches	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/metadata/__init__.py	280	293	EntryPoint._disallow_dist	_disallow_dist(params)	todo		changed-in-3.15: new function
+Lib/importlib/metadata/__init__.py	280	293	EntryPoint._disallow_dist	_disallow_dist(params)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_EntryPoint__disallow_dist_L280	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	295	296	EntryPoint._key	_key(self)	modelled	bytecode-wp-w18g-Lib-importlib-metadata---init---py-EntryPoint--key	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	298	299	EntryPoint.__lt__	__lt__(self, other)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-EntryPoint---lt--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	301	302	EntryPoint.__eq__	__eq__(self, other)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-EntryPoint---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -22,8 +22,8 @@ Lib/importlib/metadata/__init__.py	313	314	EntryPoint.__hash__	__hash__(self)	mo
 Lib/importlib/metadata/__init__.py	324	331	EntryPoints.__getitem__	__getitem__(self, name: str)	modelled	bytecode-wp-w17ac-Lib-importlib-metadata---init---py-EntryPoints---getitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	333	338	EntryPoints.__repr__	__repr__(self)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-EntryPoints---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	340	345	EntryPoints.select	select(self, **params)	modelled	bytecode-wp-w19i-Lib-importlib-metadata---init---py-EntryPoints-select	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/metadata/__init__.py	348	352	EntryPoints.names	names(self)	todo		changed-in-3.15:
-Lib/importlib/metadata/__init__.py	355	359	EntryPoints.groups	groups(self)	todo		changed-in-3.15:
+Lib/importlib/metadata/__init__.py	348	352	EntryPoints.names	names(self)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_EntryPoints_names_L348	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/metadata/__init__.py	355	359	EntryPoints.groups	groups(self)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_EntryPoints_groups_L355	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	362	363	EntryPoints._from_text_for	_from_text_for(cls, text, dist)	modelled	bytecode-wp-w19i-Lib-importlib-metadata---init---py-EntryPoints--from-text-for	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	366	370	EntryPoints._from_text	_from_text(text)	modelled	bytecode-wp-w19h-Lib-importlib-metadata---init---py-EntryPoints--from-text	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	380	381	PackagePath.read_text	read_text(self, encoding: str='utf-8')	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-PackagePath-read-text	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -39,13 +39,13 @@ Lib/importlib/metadata/__init__.py	490	502	Distribution._prefer_valid	_prefer_va
 Lib/importlib/metadata/__init__.py	505	511	Distribution.at	at(path: str | os.PathLike[str])	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-Distribution-at	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	514	519	Distribution._discover_resolvers	_discover_resolvers()	modelled	bytecode-wp-w19h-Lib-importlib-metadata---init---py-Distribution--discover-resolvers	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	522	543	Distribution.metadata	metadata(self)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-Distribution-metadata	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/metadata/__init__.py	546	550	Distribution._assemble_message	_assemble_message(text: str)	todo		changed-in-3.15: new function
+Lib/importlib/metadata/__init__.py	546	550	Distribution._assemble_message	_assemble_message(text: str)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_Distribution__assemble_message_L546	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	552	556	Distribution._ensure_metadata_present	_ensure_metadata_present(self, text: str | None)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-Distribution--ensure-metadata-present	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	559	561	Distribution.name	name(self)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-Distribution-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	564	566	Distribution._normalized_name	_normalized_name(self)	modelled	bytecode-wp-w18g-Lib-importlib-metadata---init---py-Distribution--normalized-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	569	571	Distribution.version	version(self)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-Distribution-version	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	574	581	Distribution.entry_points	entry_points(self)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-Distribution-entry-points	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/metadata/__init__.py	584	624	Distribution.files	files(self)	todo		changed-in-3.15:
+Lib/importlib/metadata/__init__.py	584	624	Distribution.files	files(self)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_Distribution_files_L584	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	626	631	Distribution._read_files_distinfo	_read_files_distinfo(self)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-Distribution--read-files-distinfo	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	633	659	Distribution._read_files_egginfo_installed	_read_files_egginfo_installed(self)	modelled	bytecode-wp-w19h-Lib-importlib-metadata---init---py-Distribution--read-files-egginfo-installed	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	661	674	Distribution._read_files_egginfo_sources	_read_files_egginfo_sources(self)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-Distribution--read-files-egginfo-sources	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -53,30 +53,30 @@ Lib/importlib/metadata/__init__.py	677	680	Distribution.requires	requires(self)	
 Lib/importlib/metadata/__init__.py	682	683	Distribution._read_dist_info_reqs	_read_dist_info_reqs(self)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-Distribution--read-dist-info-reqs	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	685	687	Distribution._read_egg_info_reqs	_read_egg_info_reqs(self)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-Distribution--read-egg-info-reqs	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	690	691	Distribution._deps_from_requires_text	_deps_from_requires_text(cls, source)	modelled	bytecode-wp-w18g-Lib-importlib-metadata---init---py-Distribution--deps-from-requires-text	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/metadata/__init__.py	694	726	Distribution._convert_egg_info_reqs_to_simple_reqs	_convert_egg_info_reqs_to_simple_reqs(sections)	todo		
+Lib/importlib/metadata/__init__.py	694	726	Distribution._convert_egg_info_reqs_to_simple_reqs	_convert_egg_info_reqs_to_simple_reqs(sections)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_Distribution__convert_egg_info_re_d4d0b4b3_L694	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	729	730	Distribution.origin	origin(self)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-Distribution-origin	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	732	739	Distribution._load_json	_load_json(self, filename)	modelled	bytecode-wp-w19i-Lib-importlib-metadata---init---py-Distribution--load-json	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	779	780	DistributionFinder.Context.__init__	__init__(self, **kwargs)	modelled	bytecode-wp-w18h-Lib-importlib-metadata---init---py-DistributionFinder-Context---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	783	791	DistributionFinder.Context.path	path(self)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-DistributionFinder-Context-path	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	794	801	DistributionFinder.find_distributions	find_distributions(self, context=Context())	excluded		no-behaviour: AST-verified stub in Lib/importlib/metadata/__init__.py:794-801 (docstring/pass/.../raise NotImplementedError only).
-Lib/importlib/metadata/__init__.py	805	815	_clear_after_fork	_clear_after_fork(cached)	todo		changed-in-3.15: new function
-Lib/importlib/metadata/__init__.py	836	837	FastPath.__new__	__new__(cls, root)	todo		
+Lib/importlib/metadata/__init__.py	805	815	_clear_after_fork	_clear_after_fork(cached)	modelled	bytecode-wp-Lib_importlib_metadata___init___py__clear_after_fork_L805	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/metadata/__init__.py	836	837	FastPath.__new__	__new__(cls, root)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_FastPath___new___L836	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	839	840	FastPath.__init__	__init__(self, root)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/importlib/metadata/__init__.py:839-840.
-Lib/importlib/metadata/__init__.py	842	843	FastPath.joinpath	joinpath(self, child)	todo		
+Lib/importlib/metadata/__init__.py	842	843	FastPath.joinpath	joinpath(self, child)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_FastPath_joinpath_L842	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	845	850	FastPath.children	children(self)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-FastPath-children	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/metadata/__init__.py	852	860	FastPath.zip_children	zip_children(self)	todo		changed-in-3.15:
-Lib/importlib/metadata/__init__.py	862	863	FastPath.search	search(self, name)	todo		
-Lib/importlib/metadata/__init__.py	866	869	FastPath.mtime	mtime(self)	todo		
-Lib/importlib/metadata/__init__.py	872	873	FastPath.lookup	lookup(self, mtime)	todo		
-Lib/importlib/metadata/__init__.py	881	908	Lookup.__init__	__init__(self, path: FastPath)	todo		
-Lib/importlib/metadata/__init__.py	910	924	Lookup.search	search(self, prepared: Prepared)	todo		
+Lib/importlib/metadata/__init__.py	852	860	FastPath.zip_children	zip_children(self)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_FastPath_zip_children_L852	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/metadata/__init__.py	862	863	FastPath.search	search(self, name)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_FastPath_search_L862	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/metadata/__init__.py	866	869	FastPath.mtime	mtime(self)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_FastPath_mtime_L866	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/metadata/__init__.py	872	873	FastPath.lookup	lookup(self, mtime)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_FastPath_lookup_L872	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/metadata/__init__.py	881	908	Lookup.__init__	__init__(self, path: FastPath)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_Lookup___init___L881	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/metadata/__init__.py	910	924	Lookup.search	search(self, prepared: Prepared)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_Lookup_search_L910	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	950	955	Prepared.__init__	__init__(self, name: str | None)	modelled	bytecode-wp-w17ac-Lib-importlib-metadata---init---py-Prepared---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	958	969	Prepared.normalize	normalize(name)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-Prepared-normalize	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	972	977	Prepared.legacy_normalize	legacy_normalize(name)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-Prepared-legacy-normalize	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/metadata/__init__.py	979	980	Prepared.__bool__	__bool__(self)	todo		
+Lib/importlib/metadata/__init__.py	979	980	Prepared.__bool__	__bool__(self)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_Prepared___bool___L979	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	985	997	MetadataPathFinder.find_distributions	find_distributions(cls, context=DistributionFinder.Context())	modelled	bytecode-wp-w18h-Lib-importlib-metadata---init---py-MetadataPathFinder-find-distributions	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	1000	1005	MetadataPathFinder._search_paths	_search_paths(cls, name, paths)	modelled	bytecode-wp-w19i-Lib-importlib-metadata---init---py-MetadataPathFinder--search-paths	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/metadata/__init__.py	1008	1009	MetadataPathFinder.invalidate_caches	invalidate_caches(cls)	todo		
+Lib/importlib/metadata/__init__.py	1008	1009	MetadataPathFinder.invalidate_caches	invalidate_caches(cls)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_MetadataPathFinder_invalidate_caches_L1008	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	1013	1018	PathDistribution.__init__	__init__(self, path: SimplePath)	modelled	bytecode-wp-w18h-Lib-importlib-metadata---init---py-PathDistribution---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	1020	1030	PathDistribution.read_text	read_text(self, filename: str | os.PathLike[str])	modelled	bytecode-wp-w17ac-Lib-importlib-metadata---init---py-PathDistribution-read-text	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	1034	1035	PathDistribution.locate_file	locate_file(self, path: str | os.PathLike[str])	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-PathDistribution-locate-file	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -84,13 +84,13 @@ Lib/importlib/metadata/__init__.py	1038	1047	PathDistribution._normalized_name	_
 Lib/importlib/metadata/__init__.py	1050	1064	PathDistribution._name_from_stem	_name_from_stem(stem)	modelled	bytecode-wp-w17ac-Lib-importlib-metadata---init---py-PathDistribution--name-from-stem	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	1067	1073	distribution	distribution(distribution_name: str)	modelled	bytecode-wp-w18h-Lib-importlib-metadata---init---py-distribution	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	1076	1081	distributions	distributions(**kwargs)	modelled	bytecode-wp-w19i-Lib-importlib-metadata---init---py-distributions	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/metadata/__init__.py	1084	1091	metadata	metadata(distribution_name: str)	todo		
-Lib/importlib/metadata/__init__.py	1094	1101	version	version(distribution_name: str)	todo		
+Lib/importlib/metadata/__init__.py	1084	1091	metadata	metadata(distribution_name: str)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_metadata_L1084	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/metadata/__init__.py	1094	1101	version	version(distribution_name: str)	modelled	bytecode-wp-Lib_importlib_metadata___init___py_version_L1094	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	1113	1125	entry_points	entry_points(**params)	modelled	bytecode-wp-w19i-Lib-importlib-metadata---init---py-entry-points	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	1128	1134	files	files(distribution_name: str)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-files	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	1137	1144	requires	requires(distribution_name: str)	modelled	bytecode-wp-w11j-Lib-importlib-metadata---init---py-requires	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	1147	1161	packages_distributions	packages_distributions()	modelled	bytecode-wp-w17ac-Lib-importlib-metadata---init---py-packages-distributions	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	1164	1165	_top_level_declared	_top_level_declared(dist)	modelled	bytecode-wp-w11k-Lib-importlib-metadata---init---py--top-level-declared	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/metadata/__init__.py	1168	1173	_topmost	_topmost(name: PackagePath)	todo		changed-in-3.15:
+Lib/importlib/metadata/__init__.py	1168	1173	_topmost	_topmost(name: PackagePath)	modelled	bytecode-wp-Lib_importlib_metadata___init___py__topmost_L1168	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	1176	1197	_get_toplevel_name	_get_toplevel_name(name: PackagePath)	modelled	bytecode-wp-w18h-Lib-importlib-metadata---init---py--get-toplevel-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/__init__.py	1200	1206	_top_level_inferred	_top_level_inferred(dist)	modelled	bytecode-wp-w19h-Lib-importlib-metadata---init---py--top-level-inferred	bytecode-wp (CPython 3.15.2, E37 external spec)

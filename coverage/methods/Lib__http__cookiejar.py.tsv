@@ -1,18 +1,18 @@
 file	line	endline	name	signature	status	entry	note
 Lib/http/cookiejar.py	44	51	_debug	_debug(*args)	modelled	bytecode-wp-w11d-Lib-http-cookiejar-py--debug	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookiejar.py	67	75	_warn_unhandled_exception	_warn_unhandled_exception()	todo		
+Lib/http/cookiejar.py	67	75	_warn_unhandled_exception	_warn_unhandled_exception()	modelled	bytecode-wp-Lib_http_cookiejar_py__warn_unhandled_exception_L67	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	82	88	_timegm	_timegm(tt)	modelled	bytecode-wp-w11d-Lib-http-cookiejar-py--timegm	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	95	112	time2isoz	time2isoz(t=None)	modelled	bytecode-wp-w17z-Lib-http-cookiejar-py-time2isoz	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	114	131	time2netscape	time2netscape(t=None)	modelled	bytecode-wp-w17z-Lib-http-cookiejar-py-time2netscape	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	137	149	offset_from_tz_string	offset_from_tz_string(tz)	modelled	bytecode-wp-w11d-Lib-http-cookiejar-py-offset-from-tz-string	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	151	205	_str2time	_str2time(day, mon, yr, hr, min, sec, tz)	modelled	bytecode-wp-w11d-Lib-http-cookiejar-py--str2time	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookiejar.py	233	287	http2time	http2time(text)	todo		
-Lib/http/cookiejar.py	307	334	iso2time	iso2time(text)	todo		
-Lib/http/cookiejar.py	340	343	unmatched	unmatched(match)	todo		
-Lib/http/cookiejar.py	349	432	split_header_words	split_header_words(header_values)	todo		
-Lib/http/cookiejar.py	436	459	join_header_words	join_header_words(lists)	todo		
+Lib/http/cookiejar.py	233	287	http2time	http2time(text)	modelled	bytecode-wp-Lib_http_cookiejar_py_http2time_L233	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/cookiejar.py	307	334	iso2time	iso2time(text)	modelled	bytecode-wp-Lib_http_cookiejar_py_iso2time_L307	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/cookiejar.py	340	343	unmatched	unmatched(match)	modelled	bytecode-wp-Lib_http_cookiejar_py_unmatched_L340	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/cookiejar.py	349	432	split_header_words	split_header_words(header_values)	modelled	bytecode-wp-Lib_http_cookiejar_py_split_header_words_L349	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/cookiejar.py	436	459	join_header_words	join_header_words(lists)	modelled	bytecode-wp-Lib_http_cookiejar_py_join_header_words_L436	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	461	466	strip_quotes	strip_quotes(text)	modelled	bytecode-wp-w19g-Lib-http-cookiejar-py-strip-quotes	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookiejar.py	468	533	parse_ns_headers	parse_ns_headers(ns_headers)	todo		
+Lib/http/cookiejar.py	468	533	parse_ns_headers	parse_ns_headers(ns_headers)	modelled	bytecode-wp-Lib_http_cookiejar_py_parse_ns_headers_L468	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	537	550	is_HDN	is_HDN(text)	modelled	bytecode-wp-w11d-Lib-http-cookiejar-py-is-HDN	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	552	589	domain_match	domain_match(A, B)	modelled	bytecode-wp-w11d-Lib-http-cookiejar-py-domain-match	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	591	599	liberal_is_HDN	liberal_is_HDN(text)	modelled	bytecode-wp-w11d-Lib-http-cookiejar-py-liberal-is-HDN	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -22,10 +22,10 @@ Lib/http/cookiejar.py	638	647	eff_request_host	eff_request_host(request)	modelle
 Lib/http/cookiejar.py	649	657	request_path	request_path(request)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-request-path	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	659	671	request_port	request_port(request)	modelled	bytecode-wp-w11e-Lib-http-cookiejar-py-request-port	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	677	678	uppercase_escaped_char	uppercase_escaped_char(match)	modelled	bytecode-wp-w11e-Lib-http-cookiejar-py-uppercase-escaped-char	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookiejar.py	679	691	escape_path	escape_path(path)	todo		
+Lib/http/cookiejar.py	679	691	escape_path	escape_path(path)	modelled	bytecode-wp-Lib_http_cookiejar_py_escape_path_L679	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	693	726	reach	reach(h)	modelled	bytecode-wp-w11e-Lib-http-cookiejar-py-reach	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	728	742	is_third_party	is_third_party(request)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-is-third-party	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookiejar.py	763	803	Cookie.__init__	__init__(self, version, name, value, port, port_specified, domain, domain_specified, domain_initial_dot, path, path_specified, secure, expires, discard, comment, comment_url, rest, rfc2109=False)	todo		
+Lib/http/cookiejar.py	763	803	Cookie.__init__	__init__(self, version, name, value, port, port_specified, domain, domain_specified, domain_initial_dot, path, path_specified, secure, expires, discard, comment, comment_url, rest, rfc2109=False)	modelled	bytecode-wp-Lib_http_cookiejar_py_Cookie___init___L763	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	805	806	Cookie.has_nonstandard_attr	has_nonstandard_attr(self, name)	modelled	bytecode-wp-w11e-Lib-http-cookiejar-py-Cookie-has-nonstandard-attr	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	807	808	Cookie.get_nonstandard_attr	get_nonstandard_attr(self, name, default=None)	modelled	bytecode-wp-w18f-Lib-http-cookiejar-py-Cookie-get-nonstandard-attr	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	809	810	Cookie.set_nonstandard_attr	set_nonstandard_attr(self, name, value)	modelled	bytecode-wp-w18f-Lib-http-cookiejar-py-Cookie-set-nonstandard-attr	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -36,7 +36,7 @@ Lib/http/cookiejar.py	852	859	CookiePolicy.set_ok	set_ok(self, cookie, request)	
 Lib/http/cookiejar.py	861	863	CookiePolicy.return_ok	return_ok(self, cookie, request)	excluded		no-behaviour: AST-verified stub in Lib/http/cookiejar.py:861-863 (docstring/pass/.../raise NotImplementedError only).
 Lib/http/cookiejar.py	865	868	CookiePolicy.domain_return_ok	domain_return_ok(self, domain, request)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/http/cookiejar.py:865-868.
 Lib/http/cookiejar.py	870	873	CookiePolicy.path_return_ok	path_return_ok(self, path, request)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/http/cookiejar.py:870-873.
-Lib/http/cookiejar.py	886	919	DefaultCookiePolicy.__init__	__init__(self, blocked_domains=None, allowed_domains=None, netscape=True, rfc2965=False, rfc2109_as_netscape=None, hide_cookie2=False, strict_domain=False, strict_rfc2965_unverifiable=True, strict_ns_unverifiable=False, strict_ns_domain=DomainLiberal, strict_ns_set_initial_dollar=False, strict_ns_set_path=False, secure_protocols=('https', 'wss'))	todo		
+Lib/http/cookiejar.py	886	919	DefaultCookiePolicy.__init__	__init__(self, blocked_domains=None, allowed_domains=None, netscape=True, rfc2965=False, rfc2109_as_netscape=None, hide_cookie2=False, strict_domain=False, strict_rfc2965_unverifiable=True, strict_ns_unverifiable=False, strict_ns_domain=DomainLiberal, strict_ns_set_initial_dollar=False, strict_ns_set_path=False, secure_protocols=('https', 'wss'))	modelled	bytecode-wp-Lib_http_cookiejar_py_DefaultCookiePolicy___init___L886	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	921	923	DefaultCookiePolicy.blocked_domains	blocked_domains(self)	excluded		trivial: returns self._blocked_domains (:923), one field with no branch.
 Lib/http/cookiejar.py	924	926	DefaultCookiePolicy.set_blocked_domains	set_blocked_domains(self, blocked_domains)	modelled	bytecode-wp-w18f-Lib-http-cookiejar-py-DefaultCookiePolicy-set-blocked-domains	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	928	932	DefaultCookiePolicy.is_blocked	is_blocked(self, domain)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-DefaultCookiePolicy-is-blocked	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -48,7 +48,7 @@ Lib/http/cookiejar.py	970	989	DefaultCookiePolicy.set_ok_version	set_ok_version(
 Lib/http/cookiejar.py	991	1001	DefaultCookiePolicy.set_ok_verifiability	set_ok_verifiability(self, cookie, request)	modelled	bytecode-wp-w11e-Lib-http-cookiejar-py-DefaultCookiePolicy-set-ok-verifiability	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1003	1010	DefaultCookiePolicy.set_ok_name	set_ok_name(self, cookie, request)	modelled	bytecode-wp-w11e-Lib-http-cookiejar-py-DefaultCookiePolicy-set-ok-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1012	1021	DefaultCookiePolicy.set_ok_path	set_ok_path(self, cookie, request)	modelled	bytecode-wp-w11e-Lib-http-cookiejar-py-DefaultCookiePolicy-set-ok-path	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookiejar.py	1023	1084	DefaultCookiePolicy.set_ok_domain	set_ok_domain(self, cookie, request)	todo		changed-in-3.15:
+Lib/http/cookiejar.py	1023	1084	DefaultCookiePolicy.set_ok_domain	set_ok_domain(self, cookie, request)	modelled	bytecode-wp-Lib_http_cookiejar_py_DefaultCookiePolicy_set_ok_domain_L1023	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1086	1105	DefaultCookiePolicy.set_ok_port	set_ok_port(self, cookie, request)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-DefaultCookiePolicy-set-ok-port	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1107	1123	DefaultCookiePolicy.return_ok	return_ok(self, cookie, request)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-DefaultCookiePolicy-return-ok	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1125	1135	DefaultCookiePolicy.return_ok_version	return_ok_version(self, cookie, request)	modelled	bytecode-wp-w11e-Lib-http-cookiejar-py-DefaultCookiePolicy-return-ok-version	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -57,20 +57,20 @@ Lib/http/cookiejar.py	1149	1153	DefaultCookiePolicy.return_ok_secure	return_ok_s
 Lib/http/cookiejar.py	1155	1159	DefaultCookiePolicy.return_ok_expires	return_ok_expires(self, cookie, request)	modelled	bytecode-wp-w11e-Lib-http-cookiejar-py-DefaultCookiePolicy-return-ok-expires	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1161	1173	DefaultCookiePolicy.return_ok_port	return_ok_port(self, cookie, request)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-DefaultCookiePolicy-return-ok-port	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1175	1200	DefaultCookiePolicy.return_ok_domain	return_ok_domain(self, cookie, request)	modelled	bytecode-wp-w11e-Lib-http-cookiejar-py-DefaultCookiePolicy-return-ok-domain	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookiejar.py	1202	1226	DefaultCookiePolicy.domain_return_ok	domain_return_ok(self, domain, request)	todo		
+Lib/http/cookiejar.py	1202	1226	DefaultCookiePolicy.domain_return_ok	domain_return_ok(self, domain, request)	modelled	bytecode-wp-Lib_http_cookiejar_py_DefaultCookiePolicy_domain_return_ok_L1202	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1228	1239	DefaultCookiePolicy.path_return_ok	path_return_ok(self, path, request)	modelled	bytecode-wp-w11e-Lib-http-cookiejar-py-DefaultCookiePolicy-path-return-ok	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookiejar.py	1241	1253	deepvalues	deepvalues(mapping)	todo		
+Lib/http/cookiejar.py	1241	1253	deepvalues	deepvalues(mapping)	modelled	bytecode-wp-Lib_http_cookiejar_py_deepvalues_L1241	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1275	1281	CookieJar.__init__	__init__(self, policy=None)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-CookieJar---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1283	1284	CookieJar.set_policy	set_policy(self, policy)	modelled	bytecode-wp-w18f-Lib-http-cookiejar-py-CookieJar-set-policy	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookiejar.py	1286	1302	CookieJar._cookies_for_domain	_cookies_for_domain(self, domain, request)	todo		
+Lib/http/cookiejar.py	1286	1302	CookieJar._cookies_for_domain	_cookies_for_domain(self, domain, request)	modelled	bytecode-wp-Lib_http_cookiejar_py_CookieJar__cookies_for_domain_L1286	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1304	1309	CookieJar._cookies_for_request	_cookies_for_request(self, request)	modelled	bytecode-wp-w18f-Lib-http-cookiejar-py-CookieJar--cookies-for-request	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookiejar.py	1311	1368	CookieJar._cookie_attrs	_cookie_attrs(self, cookies)	todo		
-Lib/http/cookiejar.py	1370	1401	CookieJar.add_cookie_header	add_cookie_header(self, request)	todo		
-Lib/http/cookiejar.py	1403	1498	CookieJar._normalized_cookie_tuples	_normalized_cookie_tuples(self, attrs_set)	todo		
-Lib/http/cookiejar.py	1500	1592	CookieJar._cookie_from_cookie_tuple	_cookie_from_cookie_tuple(self, tup, request)	todo		changed-in-3.15:
-Lib/http/cookiejar.py	1594	1601	CookieJar._cookies_from_attrs_set	_cookies_from_attrs_set(self, attrs_set, request)	todo		
+Lib/http/cookiejar.py	1311	1368	CookieJar._cookie_attrs	_cookie_attrs(self, cookies)	modelled	bytecode-wp-Lib_http_cookiejar_py_CookieJar__cookie_attrs_L1311	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/cookiejar.py	1370	1401	CookieJar.add_cookie_header	add_cookie_header(self, request)	modelled	bytecode-wp-Lib_http_cookiejar_py_CookieJar_add_cookie_header_L1370	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/cookiejar.py	1403	1498	CookieJar._normalized_cookie_tuples	_normalized_cookie_tuples(self, attrs_set)	modelled	bytecode-wp-Lib_http_cookiejar_py_CookieJar__normalized_cookie_tuples_L1403	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/cookiejar.py	1500	1592	CookieJar._cookie_from_cookie_tuple	_cookie_from_cookie_tuple(self, tup, request)	modelled	bytecode-wp-Lib_http_cookiejar_py_CookieJar__cookie_from_cookie_tuple_L1500	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/cookiejar.py	1594	1601	CookieJar._cookies_from_attrs_set	_cookies_from_attrs_set(self, attrs_set, request)	modelled	bytecode-wp-Lib_http_cookiejar_py_CookieJar__cookies_from_attrs_set_L1594	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1603	1613	CookieJar._process_rfc2109_cookies	_process_rfc2109_cookies(self, cookies)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-CookieJar--process-rfc2109-cookies	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookiejar.py	1615	1668	CookieJar.make_cookies	make_cookies(self, response, request)	todo		
+Lib/http/cookiejar.py	1615	1668	CookieJar.make_cookies	make_cookies(self, response, request)	modelled	bytecode-wp-Lib_http_cookiejar_py_CookieJar_make_cookies_L1615	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1670	1681	CookieJar.set_cookie_if_ok	set_cookie_if_ok(self, cookie, request)	modelled	bytecode-wp-w11e-Lib-http-cookiejar-py-CookieJar-set-cookie-if-ok	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1683	1694	CookieJar.set_cookie	set_cookie(self, cookie)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-CookieJar-set-cookie	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1696	1706	CookieJar.extract_cookies	extract_cookies(self, response, request)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-CookieJar-extract-cookies	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -85,9 +85,9 @@ Lib/http/cookiejar.py	1795	1805	FileCookieJar.__init__	__init__(self, filename=N
 Lib/http/cookiejar.py	1807	1809	FileCookieJar.save	save(self, filename=None, ignore_discard=False, ignore_expires=False)	excluded		no-behaviour: AST-verified stub in Lib/http/cookiejar.py:1807-1809 (docstring/pass/.../raise NotImplementedError only).
 Lib/http/cookiejar.py	1811	1818	FileCookieJar.load	load(self, filename=None, ignore_discard=False, ignore_expires=False)	modelled	bytecode-wp-w11e-Lib-http-cookiejar-py-FileCookieJar-load	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1820	1844	FileCookieJar.revert	revert(self, filename=None, ignore_discard=False, ignore_expires=False)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-FileCookieJar-revert	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookiejar.py	1847	1873	lwp_cookie_str	lwp_cookie_str(cookie)	todo		
-Lib/http/cookiejar.py	1888	1902	LWPCookieJar.as_lwp_str	as_lwp_str(self, ignore_discard=True, ignore_expires=True)	todo		
+Lib/http/cookiejar.py	1847	1873	lwp_cookie_str	lwp_cookie_str(cookie)	modelled	bytecode-wp-Lib_http_cookiejar_py_lwp_cookie_str_L1847	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/cookiejar.py	1888	1902	LWPCookieJar.as_lwp_str	as_lwp_str(self, ignore_discard=True, ignore_expires=True)	modelled	bytecode-wp-Lib_http_cookiejar_py_LWPCookieJar_as_lwp_str_L1888	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1904	1917	LWPCookieJar.save	save(self, filename=None, ignore_discard=False, ignore_expires=False)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-LWPCookieJar-save	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	1919	1993	LWPCookieJar._really_load	_really_load(self, f, filename, ignore_discard, ignore_expires)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-LWPCookieJar--really-load	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookiejar.py	2028	2097	MozillaCookieJar._really_load	_really_load(self, f, filename, ignore_discard, ignore_expires)	modelled	bytecode-wp-w17aa-Lib-http-cookiejar-py-MozillaCookieJar--really-load	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookiejar.py	2099	2138	MozillaCookieJar.save	save(self, filename=None, ignore_discard=False, ignore_expires=False)	todo		
+Lib/http/cookiejar.py	2099	2138	MozillaCookieJar.save	save(self, filename=None, ignore_discard=False, ignore_expires=False)	modelled	bytecode-wp-Lib_http_cookiejar_py_MozillaCookieJar_save_L2099	bytecode-wp (CPython 3.15.2, E37 external spec)

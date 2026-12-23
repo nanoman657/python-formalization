@@ -1,16 +1,16 @@
 file	line	endline	name	signature	status	entry	note
 Lib/importlib/util.py	18	20	source_hash	source_hash(source_bytes)	modelled	bytecode-wp-w18h-Lib-importlib-util-py-source-hash	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/util.py	23	35	resolve_name	resolve_name(name, package)	todo		
+Lib/importlib/util.py	23	35	resolve_name	resolve_name(name, package)	modelled	bytecode-wp-Lib_importlib_util_py_resolve_name_L23	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/util.py	38	66	_find_spec_from_path	_find_spec_from_path(name, path=None)	modelled	bytecode-wp-w11l-Lib-importlib-util-py--find-spec-from-path	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/util.py	69	111	find_spec	find_spec(name, package=None)	todo		
-Lib/importlib/util.py	150	151	_incompatible_extension_module_restrictions.__init__	__init__(self, *, disable_check)	todo		
-Lib/importlib/util.py	153	155	_incompatible_extension_module_restrictions.__enter__	__enter__(self)	todo		
-Lib/importlib/util.py	157	160	_incompatible_extension_module_restrictions.__exit__	__exit__(self, *args)	todo		
+Lib/importlib/util.py	69	111	find_spec	find_spec(name, package=None)	modelled	bytecode-wp-Lib_importlib_util_py_find_spec_L69	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/util.py	150	151	_incompatible_extension_module_restrictions.__init__	__init__(self, *, disable_check)	modelled	bytecode-wp-Lib_importlib_util_py__incompatible_extension_module_restrictions___init___L150	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/util.py	153	155	_incompatible_extension_module_restrictions.__enter__	__enter__(self)	modelled	bytecode-wp-Lib_importlib_util_py__incompatible_extension_module_restrictions___enter___L153	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/util.py	157	160	_incompatible_extension_module_restrictions.__exit__	__exit__(self, *args)	modelled	bytecode-wp-Lib_importlib_util_py__incompatible_extension_module_restrictions___exit___L157	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/util.py	163	164	_incompatible_extension_module_restrictions.override	override(self)	modelled	bytecode-wp-w11l-Lib-importlib-util-py--incompatible-extension-module-restrictions-override	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/util.py	171	224	_LazyModule.__getattribute__	__getattribute__(self, attr)	todo		
+Lib/importlib/util.py	171	224	_LazyModule.__getattribute__	__getattribute__(self, attr)	modelled	bytecode-wp-Lib_importlib_util_py__LazyModule___getattribute___L171	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/util.py	226	231	_LazyModule.__delattr__	__delattr__(self, attr)	modelled	bytecode-wp-w18i-Lib-importlib-util-py--LazyModule---delattr--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/util.py	239	241	LazyLoader.__check_eager_loader	__check_eager_loader(loader)	todo		
-Lib/importlib/util.py	244	247	LazyLoader.factory	factory(cls, loader)	todo		
+Lib/importlib/util.py	239	241	LazyLoader.__check_eager_loader	__check_eager_loader(loader)	modelled	bytecode-wp-Lib_importlib_util_py_LazyLoader___check_eager_loader_L239	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/util.py	244	247	LazyLoader.factory	factory(cls, loader)	modelled	bytecode-wp-Lib_importlib_util_py_LazyLoader_factory_L244	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/util.py	249	251	LazyLoader.__init__	__init__(self, loader)	modelled	bytecode-wp-w18i-Lib-importlib-util-py-LazyLoader---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/util.py	253	254	LazyLoader.create_module	create_module(self, spec)	modelled	bytecode-wp-w18i-Lib-importlib-util-py-LazyLoader-create-module	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/util.py	256	273	LazyLoader.exec_module	exec_module(self, module)	modelled	bytecode-wp-w17ad-Lib-importlib-util-py-LazyLoader-exec-module	bytecode-wp (CPython 3.15.2, E37 external spec)

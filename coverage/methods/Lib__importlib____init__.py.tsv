@@ -1,4 +1,4 @@
 file	line	endline	name	signature	status	entry	note
 Lib/importlib/__init__.py	63	68	invalidate_caches	invalidate_caches()	modelled	bytecode-wp-w17ac-Lib-importlib---init---py-invalidate-caches	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/__init__.py	71	88	import_module	import_module(name, package=None)	todo		
-Lib/importlib/__init__.py	94	136	reload	reload(module)	todo		
+Lib/importlib/__init__.py	71	88	import_module	import_module(name, package=None)	modelled	bytecode-wp-Lib_importlib___init___py_import_module_L71	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/__init__.py	94	136	reload	reload(module)	modelled	bytecode-wp-Lib_importlib___init___py_reload_L94	bytecode-wp (CPython 3.15.2, E37 external spec)

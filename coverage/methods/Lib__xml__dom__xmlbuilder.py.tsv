@@ -6,7 +6,7 @@ Lib/xml/dom/xmlbuilder.py	65	66	DOMBuilder._get_errorHandler	_get_errorHandler(s
 Lib/xml/dom/xmlbuilder.py	67	68	DOMBuilder._set_errorHandler	_set_errorHandler(self, errorHandler)	modelled	bytecode-wp-w18z-Lib-xml-dom-xmlbuilder-py-DOMBuilder--set-errorHandler	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/xmlbuilder.py	70	71	DOMBuilder._get_filter	_get_filter(self)	excluded		trivial: returns self.filter (:71), one field with no branch.
 Lib/xml/dom/xmlbuilder.py	72	73	DOMBuilder._set_filter	_set_filter(self, filter)	modelled	bytecode-wp-w18z-Lib-xml-dom-xmlbuilder-py-DOMBuilder--set-filter	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/xmlbuilder.py	75	87	DOMBuilder.setFeature	setFeature(self, name, state)	todo		
+Lib/xml/dom/xmlbuilder.py	75	87	DOMBuilder.setFeature	setFeature(self, name, state)	modelled	bytecode-wp-Lib_xml_dom_xmlbuilder_py_DOMBuilder_setFeature_L75	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/xmlbuilder.py	89	90	DOMBuilder.supportsFeature	supportsFeature(self, name)	modelled	bytecode-wp-w18z-Lib-xml-dom-xmlbuilder-py-DOMBuilder-supportsFeature	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/xmlbuilder.py	92	94	DOMBuilder.canSetFeature	canSetFeature(self, name, state)	modelled	bytecode-wp-w14l-Lib-xml-dom-xmlbuilder-py-DOMBuilder-canSetFeature	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/xmlbuilder.py	162	178	DOMBuilder.getFeature	getFeature(self, name)	modelled	bytecode-wp-w14l-Lib-xml-dom-xmlbuilder-py-DOMBuilder-getFeature	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -15,7 +15,7 @@ Lib/xml/dom/xmlbuilder.py	187	195	DOMBuilder.parse	parse(self, input)	modelled	b
 Lib/xml/dom/xmlbuilder.py	197	200	DOMBuilder.parseWithContext	parseWithContext(self, input, cnode, action)	modelled	bytecode-wp-w14l-Lib-xml-dom-xmlbuilder-py-DOMBuilder-parseWithContext	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/xmlbuilder.py	202	205	DOMBuilder._parse_bytestream	_parse_bytestream(self, stream, options)	modelled	bytecode-wp-w18z-Lib-xml-dom-xmlbuilder-py-DOMBuilder--parse-bytestream	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/xmlbuilder.py	208	209	_name_xform	_name_xform(name)	modelled	bytecode-wp-w14l-Lib-xml-dom-xmlbuilder-py--name-xform	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/xmlbuilder.py	215	235	DOMEntityResolver.resolveEntity	resolveEntity(self, publicId, systemId)	todo		
+Lib/xml/dom/xmlbuilder.py	215	235	DOMEntityResolver.resolveEntity	resolveEntity(self, publicId, systemId)	modelled	bytecode-wp-Lib_xml_dom_xmlbuilder_py_DOMEntityResolver_resolveEntity_L215	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/xmlbuilder.py	237	242	DOMEntityResolver._get_opener	_get_opener(self)	modelled	bytecode-wp-w18z-Lib-xml-dom-xmlbuilder-py-DOMEntityResolver--get-opener	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/xmlbuilder.py	244	246	DOMEntityResolver._create_opener	_create_opener(self)	modelled	bytecode-wp-w18z-Lib-xml-dom-xmlbuilder-py-DOMEntityResolver--create-opener	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/xmlbuilder.py	248	255	DOMEntityResolver._guess_media_encoding	_guess_media_encoding(self, source)	modelled	bytecode-wp-w14l-Lib-xml-dom-xmlbuilder-py-DOMEntityResolver--guess-media-encoding	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -45,4 +45,4 @@ Lib/xml/dom/xmlbuilder.py	358	359	DocumentLS.loadXML	loadXML(self, source)	model
 Lib/xml/dom/xmlbuilder.py	361	366	DocumentLS.saveXML	saveXML(self, snode)	modelled	bytecode-wp-w14l-Lib-xml-dom-xmlbuilder-py-DocumentLS-saveXML	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/xmlbuilder.py	373	382	DOMImplementationLS.createDOMBuilder	createDOMBuilder(self, mode, schemaType)	modelled	bytecode-wp-w14l-Lib-xml-dom-xmlbuilder-py-DOMImplementationLS-createDOMBuilder	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/xmlbuilder.py	384	386	DOMImplementationLS.createDOMWriter	createDOMWriter(self)	modelled	bytecode-wp-w14l-Lib-xml-dom-xmlbuilder-py-DOMImplementationLS-createDOMWriter	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/xmlbuilder.py	388	389	DOMImplementationLS.createDOMInputSource	createDOMInputSource(self)	todo		
+Lib/xml/dom/xmlbuilder.py	388	389	DOMImplementationLS.createDOMInputSource	createDOMInputSource(self)	modelled	bytecode-wp-Lib_xml_dom_xmlbuilder_py_DOMImplementationLS_createDOMInputSource_L388	bytecode-wp (CPython 3.15.2, E37 external spec)

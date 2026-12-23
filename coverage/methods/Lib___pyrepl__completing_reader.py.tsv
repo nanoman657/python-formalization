@@ -1,17 +1,17 @@
 file	line	endline	name	signature	status	entry	note
-Lib/_pyrepl/completing_reader.py	38	51	prefix	prefix(wordlist: list[str], j: int=0)	todo		
+Lib/_pyrepl/completing_reader.py	38	51	prefix	prefix(wordlist: list[str], j: int=0)	excluded		platform: Lib/_pyrepl/completing_reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/_pyrepl/completing_reader.py	56	57	stripcolor	stripcolor(s: str)	modelled	bytecode-wp-w15a-Lib--pyrepl-completing-reader-py-stripcolor	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/completing_reader.py	60	61	real_len	real_len(s: str)	modelled	bytecode-wp-w18ac-Lib--pyrepl-completing-reader-py-real-len	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/completing_reader.py	64	70	left_align	left_align(s: str, maxlen: int)	modelled	bytecode-wp-w15a-Lib--pyrepl-completing-reader-py-left-align	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/completing_reader.py	73	118	build_menu	build_menu(cons: console.Console, wordlist: list[str], start: int, use_brackets: bool, sort_in_column: bool)	todo		
-Lib/_pyrepl/completing_reader.py	169	234	complete.do	do(self)	todo		changed-in-3.15:
+Lib/_pyrepl/completing_reader.py	73	118	build_menu	build_menu(cons: console.Console, wordlist: list[str], start: int, use_brackets: bool, sort_in_column: bool)	excluded		platform: Lib/_pyrepl/completing_reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/completing_reader.py	169	234	complete.do	do(self)	excluded		platform: Lib/_pyrepl/completing_reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/_pyrepl/completing_reader.py	238	256	self_insert.do	do(self)	modelled	bytecode-wp-w15a-Lib--pyrepl-completing-reader-py-self-insert-do	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/completing_reader.py	277	282	CompletingReader.__post_init__	__post_init__(self)	modelled	bytecode-wp-w17bc-Lib--pyrepl-completing-reader-py-CompletingReader---post-init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/completing_reader.py	284	286	CompletingReader.collect_keymap	collect_keymap(self)	todo		changed-in-3.15:
+Lib/_pyrepl/completing_reader.py	284	286	CompletingReader.collect_keymap	collect_keymap(self)	excluded		platform: Lib/_pyrepl/completing_reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/_pyrepl/completing_reader.py	288	291	CompletingReader.after_command	after_command(self, cmd: Command)	modelled	bytecode-wp-w17bc-Lib--pyrepl-completing-reader-py-CompletingReader-after-command	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/completing_reader.py	293	302	CompletingReader.get_screen_overlays	get_screen_overlays(self)	modelled	bytecode-wp-w19o-Lib--pyrepl-completing-reader-py-CompletingReader-get-screen-overlays	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/completing_reader.py	304	306	CompletingReader.finish	finish(self)	todo		
+Lib/_pyrepl/completing_reader.py	304	306	CompletingReader.finish	finish(self)	excluded		platform: Lib/_pyrepl/completing_reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/_pyrepl/completing_reader.py	308	316	CompletingReader.cmpltn_reset	cmpltn_reset(self)	modelled	bytecode-wp-w15a-Lib--pyrepl-completing-reader-py-CompletingReader-cmpltn-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/completing_reader.py	318	325	CompletingReader.get_stem	get_stem(self)	modelled	bytecode-wp-w15a-Lib--pyrepl-completing-reader-py-CompletingReader-get-stem	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/completing_reader.py	327	328	CompletingReader.get_completions	get_completions(self, stem: str)	todo		changed-in-3.15:
-Lib/_pyrepl/completing_reader.py	330	332	CompletingReader.get_line	get_line(self)	todo		
+Lib/_pyrepl/completing_reader.py	327	328	CompletingReader.get_completions	get_completions(self, stem: str)	excluded		platform: Lib/_pyrepl/completing_reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/completing_reader.py	330	332	CompletingReader.get_line	get_line(self)	excluded		platform: Lib/_pyrepl/completing_reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

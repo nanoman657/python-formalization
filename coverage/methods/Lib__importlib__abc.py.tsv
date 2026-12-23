@@ -1,9 +1,9 @@
 file	line	endline	name	signature	status	entry	note
 Lib/importlib/abc.py	25	33	_register	_register(abstract_cls, *classes)	modelled	bytecode-wp-w17ac-Lib-importlib-abc-py--register	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/abc.py	43	46	MetaPathFinder.invalidate_caches	invalidate_caches(self)	excluded		no-behaviour: AST-verified stub in Lib/importlib/abc.py:43-46 (docstring/pass/.../raise NotImplementedError only).
-Lib/importlib/abc.py	48	55	MetaPathFinder.discover	discover(self, parent=None)	todo		changed-in-3.15: new function
+Lib/importlib/abc.py	48	55	MetaPathFinder.discover	discover(self, parent=None)	modelled	bytecode-wp-Lib_importlib_abc_py_MetaPathFinder_discover_L48	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/abc.py	66	69	PathEntryFinder.invalidate_caches	invalidate_caches(self)	excluded		no-behaviour: AST-verified stub in Lib/importlib/abc.py:66-69 (docstring/pass/.../raise NotImplementedError only).
-Lib/importlib/abc.py	71	78	PathEntryFinder.discover	discover(self, parent=None)	todo		changed-in-3.15: new function
+Lib/importlib/abc.py	71	78	PathEntryFinder.discover	discover(self, parent=None)	modelled	bytecode-wp-Lib_importlib_abc_py_PathEntryFinder_discover_L71	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/abc.py	96	99	ResourceLoader.get_data	get_data(self, path)	modelled	bytecode-wp-w11i-Lib-importlib-abc-py-ResourceLoader-get-data	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/abc.py	111	117	InspectLoader.is_package	is_package(self, fullname)	modelled	bytecode-wp-w11i-Lib-importlib-abc-py-InspectLoader-is-package	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/abc.py	119	130	InspectLoader.get_code	get_code(self, fullname)	modelled	bytecode-wp-w11i-Lib-importlib-abc-py-InspectLoader-get-code	bytecode-wp (CPython 3.15.2, E37 external spec)

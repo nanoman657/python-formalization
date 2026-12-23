@@ -11,6 +11,6 @@ Lib/multiprocessing/dummy/__init__.py	101	103	Value.__init__	__init__(self, type
 Lib/multiprocessing/dummy/__init__.py	106	107	Value.value	value(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/dummy/__init__.py:106-107.
 Lib/multiprocessing/dummy/__init__.py	110	111	Value.value	value(self, value)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/dummy/__init__.py:110-111.
 Lib/multiprocessing/dummy/__init__.py	113	114	Value.__repr__	__repr__(self)	modelled	bytecode-wp-w11n-Lib-multiprocessing-dummy---init---py-Value---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/dummy/__init__.py	116	117	Manager	Manager()	todo		
+Lib/multiprocessing/dummy/__init__.py	116	117	Manager	Manager()	modelled	bytecode-wp-Lib_multiprocessing_dummy___init___py_Manager_L116	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/dummy/__init__.py	119	120	shutdown	shutdown()	excluded		no-behaviour: AST-verified stub in Lib/multiprocessing/dummy/__init__.py:119-120 (docstring/pass/.../raise NotImplementedError only).
-Lib/multiprocessing/dummy/__init__.py	122	124	Pool	Pool(processes=None, initializer=None, initargs=())	todo		
+Lib/multiprocessing/dummy/__init__.py	122	124	Pool	Pool(processes=None, initializer=None, initargs=())	modelled	bytecode-wp-Lib_multiprocessing_dummy___init___py_Pool_L122	bytecode-wp (CPython 3.15.2, E37 external spec)

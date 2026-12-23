@@ -1,10 +1,10 @@
 file	line	endline	name	signature	status	entry	note
 Lib/reprlib.py	9	36	recursive_repr	recursive_repr(fillvalue='...')	modelled	bytecode-wp-w19b-Lib-reprlib-py-recursive-repr	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/reprlib.py	51	68	Repr.__init__	__init__(self, *, maxlevel=6, maxtuple=6, maxlist=6, maxarray=5, maxdict=4, maxset=6, maxfrozenset=6, maxdeque=6, maxstring=30, maxlong=40, maxother=30, fillvalue='...', indent=None)	modelled	bytecode-wp-w17e-Lib-reprlib-py-Repr---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/reprlib.py	70	71	Repr.repr	repr(self, x)	todo		
+Lib/reprlib.py	70	71	Repr.repr	repr(self, x)	modelled	bytecode-wp-Lib_reprlib_py_Repr_repr_L70	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/reprlib.py	73	91	Repr.repr1	repr1(self, x, level)	modelled	bytecode-wp-w19b-Lib-reprlib-py-Repr-repr1	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/reprlib.py	93	111	Repr._join	_join(self, pieces, level)	todo		
-Lib/reprlib.py	113	126	Repr._repr_iterable	_repr_iterable(self, x, level, left, right, maxiter, trail='')	todo		
+Lib/reprlib.py	93	111	Repr._join	_join(self, pieces, level)	modelled	bytecode-wp-Lib_reprlib_py_Repr__join_L93	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/reprlib.py	113	126	Repr._repr_iterable	_repr_iterable(self, x, level, left, right, maxiter, trail='')	modelled	bytecode-wp-Lib_reprlib_py_Repr__repr_iterable_L113	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/reprlib.py	128	129	Repr.repr_tuple	repr_tuple(self, x, level)	modelled	bytecode-wp-w7c-Lib-reprlib-py-Repr-repr-tuple	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/reprlib.py	131	132	Repr.repr_list	repr_list(self, x, level)	modelled	bytecode-wp-w7c-Lib-reprlib-py-Repr-repr-list	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/reprlib.py	134	138	Repr.repr_array	repr_array(self, x, level)	modelled	bytecode-wp-w7c-Lib-reprlib-py-Repr-repr-array	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -13,6 +13,6 @@ Lib/reprlib.py	146	151	Repr.repr_frozenset	repr_frozenset(self, x, level)	modell
 Lib/reprlib.py	153	154	Repr.repr_deque	repr_deque(self, x, level)	modelled	bytecode-wp-w7c-Lib-reprlib-py-Repr-repr-deque	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/reprlib.py	156	172	Repr.repr_dict	repr_dict(self, x, level)	modelled	bytecode-wp-w7c-Lib-reprlib-py-Repr-repr-dict	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/reprlib.py	174	181	Repr.repr_str	repr_str(self, x, level)	modelled	bytecode-wp-w7c-Lib-reprlib-py-Repr-repr-str	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/reprlib.py	183	204	Repr.repr_int	repr_int(self, x, level)	todo		
+Lib/reprlib.py	183	204	Repr.repr_int	repr_int(self, x, level)	modelled	bytecode-wp-Lib_reprlib_py_Repr_repr_int_L183	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/reprlib.py	206	217	Repr.repr_instance	repr_instance(self, x, level)	modelled	bytecode-wp-w17e-Lib-reprlib-py-Repr-repr-instance	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/reprlib.py	220	227	_possibly_sorted	_possibly_sorted(x)	todo		
+Lib/reprlib.py	220	227	_possibly_sorted	_possibly_sorted(x)	modelled	bytecode-wp-Lib_reprlib_py__possibly_sorted_L220	bytecode-wp (CPython 3.15.2, E37 external spec)

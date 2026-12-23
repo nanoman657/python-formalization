@@ -1,9 +1,9 @@
 file	line	endline	name	signature	status	entry	note
 Lib/multiprocessing/managers.py	48	49	reduce_array	reduce_array(a)	modelled	bytecode-wp-w18j-Lib-multiprocessing-managers-py-reduce-array	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/managers.py	53	54	rebuild_as_list	rebuild_as_list(obj)	todo		
-Lib/multiprocessing/managers.py	69	70	Token.__init__	__init__(self, typeid, address, id)	todo		
+Lib/multiprocessing/managers.py	53	54	rebuild_as_list	rebuild_as_list(obj)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_rebuild_as_list_L53	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/managers.py	69	70	Token.__init__	__init__(self, typeid, address, id)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_Token___init___L69	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	72	73	Token.__getstate__	__getstate__(self)	modelled	bytecode-wp-w18j-Lib-multiprocessing-managers-py-Token---getstate--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/managers.py	75	76	Token.__setstate__	__setstate__(self, state)	todo		
+Lib/multiprocessing/managers.py	75	76	Token.__setstate__	__setstate__(self, state)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_Token___setstate___L75	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	78	80	Token.__repr__	__repr__(self)	modelled	bytecode-wp-w11o-Lib-multiprocessing-managers-py-Token---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	86	97	dispatch	dispatch(c, id, methodname, args=(), kwds={})	modelled	bytecode-wp-w11o-Lib-multiprocessing-managers-py-dispatch	candidates:corelibs-functools-abc-invalidates,corelibs-functools-dispatch-error,corelibs-functools-dispatch-idempotent,corelibs-functools-register-dispatch; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	99	112	convert_to_error	convert_to_error(kind, result)	modelled	bytecode-wp-w11o-Lib-multiprocessing-managers-py-convert-to-error	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -11,19 +11,19 @@ Lib/multiprocessing/managers.py	115	116	RemoteError.__str__	__str__(self)	modell
 Lib/multiprocessing/managers.py	122	131	all_methods	all_methods(obj)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-managers-py-all-methods	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	133	137	public_methods	public_methods(obj)	modelled	bytecode-wp-w19h-Lib-multiprocessing-managers-py-public-methods	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	150	166	Server.__init__	__init__(self, registry, address, authkey, serializer)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-managers-py-Server---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/managers.py	168	188	Server.serve_forever	serve_forever(self)	todo		
+Lib/multiprocessing/managers.py	168	188	Server.serve_forever	serve_forever(self)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_Server_serve_forever_L168	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	190	198	Server.accepter	accepter(self)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-managers-py-Server-accepter	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/managers.py	200	228	Server._handle_request	_handle_request(self, c)	todo		
-Lib/multiprocessing/managers.py	230	240	Server.handle_request	handle_request(self, conn)	todo		
-Lib/multiprocessing/managers.py	242	321	Server.serve_client	serve_client(self, conn)	todo		
+Lib/multiprocessing/managers.py	200	228	Server._handle_request	_handle_request(self, c)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_Server__handle_request_L200	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/managers.py	230	240	Server.handle_request	handle_request(self, conn)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_Server_handle_request_L230	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/managers.py	242	321	Server.serve_client	serve_client(self, conn)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_Server_serve_client_L242	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	323	324	Server.fallback_getvalue	fallback_getvalue(self, conn, ident, obj)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/managers.py:323-324.
 Lib/multiprocessing/managers.py	326	327	Server.fallback_str	fallback_str(self, conn, ident, obj)	modelled	bytecode-wp-w18j-Lib-multiprocessing-managers-py-Server-fallback-str	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	329	330	Server.fallback_repr	fallback_repr(self, conn, ident, obj)	modelled	bytecode-wp-w18j-Lib-multiprocessing-managers-py-Server-fallback-repr	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	338	339	Server.dummy	dummy(self, c)	excluded		no-behaviour: AST-verified stub in Lib/multiprocessing/managers.py:338-339 (docstring/pass/.../raise NotImplementedError only).
 Lib/multiprocessing/managers.py	341	355	Server.debug_info	debug_info(self, c)	modelled	bytecode-wp-w11o-Lib-multiprocessing-managers-py-Server-debug-info	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	357	362	Server.number_of_objects	number_of_objects(self, c)	modelled	bytecode-wp-w18j-Lib-multiprocessing-managers-py-Server-number-of-objects	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/managers.py	364	375	Server.shutdown	shutdown(self, c)	todo		
-Lib/multiprocessing/managers.py	377	411	Server.create	create(self, c, typeid, /, *args, **kwds)	todo		
+Lib/multiprocessing/managers.py	364	375	Server.shutdown	shutdown(self, c)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_Server_shutdown_L364	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/managers.py	377	411	Server.create	create(self, c, typeid, /, *args, **kwds)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_Server_create_L377	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	413	417	Server.get_methods	get_methods(self, c, token)	modelled	bytecode-wp-w11o-Lib-multiprocessing-managers-py-Server-get-methods	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	419	425	Server.accept_connection	accept_connection(self, c, name)	modelled	bytecode-wp-w11o-Lib-multiprocessing-managers-py-Server-accept-connection	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	427	442	Server.incref	incref(self, c, ident)	modelled	bytecode-wp-w11o-Lib-multiprocessing-managers-py-Server-incref	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -39,25 +39,25 @@ Lib/multiprocessing/managers.py	626	634	BaseManager._debug_info	_debug_info(self
 Lib/multiprocessing/managers.py	636	644	BaseManager._number_of_objects	_number_of_objects(self)	modelled	bytecode-wp-w11o-Lib-multiprocessing-managers-py-BaseManager--number-of-objects	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	646	657	BaseManager.__enter__	__enter__(self)	modelled	bytecode-wp-w11o-Lib-multiprocessing-managers-py-BaseManager---enter--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	659	660	BaseManager.__exit__	__exit__(self, exc_type, exc_val, exc_tb)	modelled	bytecode-wp-w18j-Lib-multiprocessing-managers-py-BaseManager---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/managers.py	663	695	BaseManager._finalize_manager	_finalize_manager(process, address, authkey, state, _Client, shutdown_timeout)	todo		
+Lib/multiprocessing/managers.py	663	695	BaseManager._finalize_manager	_finalize_manager(process, address, authkey, state, _Client, shutdown_timeout)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_BaseManager__finalize_manager_L663	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	698	699	BaseManager.address	address(self)	excluded		trivial: returns self._address (:699), one field with no branch.
-Lib/multiprocessing/managers.py	702	739	BaseManager.register	register(cls, typeid, callable=None, proxytype=None, exposed=None, method_to_typeid=None, create_method=True)	todo		candidates:calstat-statistics-kernels-centred
-Lib/multiprocessing/managers.py	746	747	ProcessLocalSet.__init__	__init__(self)	todo		
+Lib/multiprocessing/managers.py	702	739	BaseManager.register	register(cls, typeid, callable=None, proxytype=None, exposed=None, method_to_typeid=None, create_method=True)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_BaseManager_register_L702	candidates:calstat-statistics-kernels-centred; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/managers.py	746	747	ProcessLocalSet.__init__	__init__(self)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_ProcessLocalSet___init___L746	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	748	749	ProcessLocalSet.__reduce__	__reduce__(self)	modelled	bytecode-wp-w18j-Lib-multiprocessing-managers-py-ProcessLocalSet---reduce--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/managers.py	766	808	BaseProxy.__init__	__init__(self, token, serializer, manager=None, authkey=None, exposed=None, incref=True, manager_owned=False)	todo		
+Lib/multiprocessing/managers.py	766	808	BaseProxy.__init__	__init__(self, token, serializer, manager=None, authkey=None, exposed=None, incref=True, manager_owned=False)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_BaseProxy___init___L766	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	810	817	BaseProxy._connect	_connect(self)	modelled	bytecode-wp-w11o-Lib-multiprocessing-managers-py-BaseProxy--connect	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	819	850	BaseProxy._callmethod	_callmethod(self, methodname, args=(), kwds={})	modelled	bytecode-wp-w17ae-Lib-multiprocessing-managers-py-BaseProxy--callmethod	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	852	856	BaseProxy._getvalue	_getvalue(self)	modelled	bytecode-wp-w11o-Lib-multiprocessing-managers-py-BaseProxy--getvalue	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/managers.py	858	876	BaseProxy._incref	_incref(self)	todo		
+Lib/multiprocessing/managers.py	858	876	BaseProxy._incref	_incref(self)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_BaseProxy__incref_L858	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	879	901	BaseProxy._decref	_decref(token, serial, authkey, state, tls, idset, _Client)	modelled	bytecode-wp-w19h-Lib-multiprocessing-managers-py-BaseProxy--decref	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	903	909	BaseProxy._after_fork	_after_fork(self)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-managers-py-BaseProxy--after-fork	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	911	922	BaseProxy.__reduce__	__reduce__(self)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-managers-py-BaseProxy---reduce--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/managers.py	924	925	BaseProxy.__deepcopy__	__deepcopy__(self, memo)	todo		
+Lib/multiprocessing/managers.py	924	925	BaseProxy.__deepcopy__	__deepcopy__(self, memo)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_BaseProxy___deepcopy___L924	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	927	929	BaseProxy.__repr__	__repr__(self)	modelled	bytecode-wp-w11o-Lib-multiprocessing-managers-py-BaseProxy---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/managers.py	931	938	BaseProxy.__str__	__str__(self)	todo		
+Lib/multiprocessing/managers.py	931	938	BaseProxy.__str__	__str__(self)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_BaseProxy___str___L931	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	944	959	RebuildProxy	RebuildProxy(func, token, serializer, kwds)	modelled	bytecode-wp-w19h-Lib-multiprocessing-managers-py-RebuildProxy	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	965	984	MakeProxyType	MakeProxyType(name, exposed, _cache={})	modelled	bytecode-wp-w11o-Lib-multiprocessing-managers-py-MakeProxyType	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/managers.py	987	1010	AutoProxy	AutoProxy(token, serializer, manager=None, authkey=None, exposed=None, incref=True, manager_owned=False)	todo		
+Lib/multiprocessing/managers.py	987	1010	AutoProxy	AutoProxy(token, serializer, manager=None, authkey=None, exposed=None, incref=True, manager_owned=False)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_AutoProxy_L987	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1017	1018	Namespace.__init__	__init__(self, /, **kwds)	modelled	bytecode-wp-w18j-Lib-multiprocessing-managers-py-Namespace---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1019	1026	Namespace.__repr__	__repr__(self)	modelled	bytecode-wp-w19h-Lib-multiprocessing-managers-py-Namespace---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1029	1031	Value.__init__	__init__(self, typecode, value, lock=True)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-managers-py-Value---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -78,7 +78,7 @@ Lib/multiprocessing/managers.py	1072	1073	AcquirerProxy.__exit__	__exit__(self, 
 Lib/multiprocessing/managers.py	1078	1079	ConditionProxy.wait	wait(self, timeout=None)	modelled	bytecode-wp-w11p-Lib-multiprocessing-managers-py-ConditionProxy-wait	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1080	1081	ConditionProxy.notify	notify(self, n=1)	modelled	bytecode-wp-w11p-Lib-multiprocessing-managers-py-ConditionProxy-notify	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1082	1083	ConditionProxy.notify_all	notify_all(self)	modelled	bytecode-wp-w11p-Lib-multiprocessing-managers-py-ConditionProxy-notify-all	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/managers.py	1084	1100	ConditionProxy.wait_for	wait_for(self, predicate, timeout=None)	todo		
+Lib/multiprocessing/managers.py	1084	1100	ConditionProxy.wait_for	wait_for(self, predicate, timeout=None)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_ConditionProxy_wait_for_L1084	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1105	1106	EventProxy.is_set	is_set(self)	modelled	bytecode-wp-w11p-Lib-multiprocessing-managers-py-EventProxy-is-set	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1107	1108	EventProxy.set	set(self)	modelled	bytecode-wp-w11p-Lib-multiprocessing-managers-py-EventProxy-set	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1109	1110	EventProxy.clear	clear(self)	modelled	bytecode-wp-w11p-Lib-multiprocessing-managers-py-EventProxy-clear	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -111,13 +111,13 @@ Lib/multiprocessing/managers.py	1320	1322	_SharedMemoryTracker.__del__	__del__(s
 Lib/multiprocessing/managers.py	1324	1325	_SharedMemoryTracker.__getstate__	__getstate__(self)	modelled	bytecode-wp-w18j-Lib-multiprocessing-managers-py--SharedMemoryTracker---getstate--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1327	1328	_SharedMemoryTracker.__setstate__	__setstate__(self, state)	modelled	bytecode-wp-w18j-Lib-multiprocessing-managers-py--SharedMemoryTracker---setstate--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1336	1344	SharedMemoryServer.__init__	__init__(self, *args, **kwargs)	modelled	bytecode-wp-w19h-Lib-multiprocessing-managers-py-SharedMemoryServer---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/managers.py	1346	1354	SharedMemoryServer.create	create(self, c, typeid, /, *args, **kwargs)	todo		
-Lib/multiprocessing/managers.py	1356	1359	SharedMemoryServer.shutdown	shutdown(self, c)	todo		
-Lib/multiprocessing/managers.py	1361	1363	SharedMemoryServer.track_segment	track_segment(self, c, segment_name)	todo		
-Lib/multiprocessing/managers.py	1365	1368	SharedMemoryServer.release_segment	release_segment(self, c, segment_name)	todo		
-Lib/multiprocessing/managers.py	1370	1373	SharedMemoryServer.list_segments	list_segments(self, c)	todo		
+Lib/multiprocessing/managers.py	1346	1354	SharedMemoryServer.create	create(self, c, typeid, /, *args, **kwargs)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_SharedMemoryServer_create_L1346	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/managers.py	1356	1359	SharedMemoryServer.shutdown	shutdown(self, c)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_SharedMemoryServer_shutdown_L1356	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/managers.py	1361	1363	SharedMemoryServer.track_segment	track_segment(self, c, segment_name)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_SharedMemoryServer_track_segment_L1361	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/managers.py	1365	1368	SharedMemoryServer.release_segment	release_segment(self, c, segment_name)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_SharedMemoryServer_release_segment_L1365	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/managers.py	1370	1373	SharedMemoryServer.list_segments	list_segments(self, c)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_SharedMemoryServer_list_segments_L1370	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1388	1398	SharedMemoryManager.__init__	__init__(self, *args, **kwargs)	modelled	bytecode-wp-w11q-Lib-multiprocessing-managers-py-SharedMemoryManager---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/managers.py	1400	1401	SharedMemoryManager.__del__	__del__(self)	todo		
+Lib/multiprocessing/managers.py	1400	1401	SharedMemoryManager.__del__	__del__(self)	modelled	bytecode-wp-Lib_multiprocessing_managers_py_SharedMemoryManager___del___L1400	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1403	1414	SharedMemoryManager.get_server	get_server(self)	modelled	bytecode-wp-w11q-Lib-multiprocessing-managers-py-SharedMemoryManager-get-server	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1416	1426	SharedMemoryManager.SharedMemory	SharedMemory(self, size)	modelled	bytecode-wp-w11q-Lib-multiprocessing-managers-py-SharedMemoryManager-SharedMemory	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/managers.py	1428	1438	SharedMemoryManager.ShareableList	ShareableList(self, sequence)	modelled	bytecode-wp-w11q-Lib-multiprocessing-managers-py-SharedMemoryManager-ShareableList	bytecode-wp (CPython 3.15.2, E37 external spec)

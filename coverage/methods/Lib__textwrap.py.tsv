@@ -1,15 +1,15 @@
 file	line	endline	name	signature	status	entry	note
 Lib/textwrap.py	112	137	TextWrapper.__init__	__init__(self, width=70, initial_indent='', subsequent_indent='', expand_tabs=True, replace_whitespace=True, fix_sentence_endings=False, break_long_words=True, drop_whitespace=True, break_on_hyphens=True, tabsize=8, *, max_lines=None, placeholder=' [...]')	modelled	bytecode-wp-w17a-Lib-textwrap-py-TextWrapper---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/textwrap.py	143	154	TextWrapper._munge_whitespace	_munge_whitespace(self, text)	modelled	bytecode-wp-w1a-Lib-textwrap-py-TextWrapper--munge-whitespace	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/textwrap.py	157	177	TextWrapper._split	_split(self, text)	todo		
+Lib/textwrap.py	157	177	TextWrapper._split	_split(self, text)	modelled	bytecode-wp-Lib_textwrap_py_TextWrapper__split_L157	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/textwrap.py	179	195	TextWrapper._fix_sentence_endings	_fix_sentence_endings(self, chunks)	modelled	bytecode-wp-w4a-Lib-textwrap-py-TextWrapper--fix-sentence-endings	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/textwrap.py	197	230	TextWrapper._handle_long_word	_handle_long_word(self, reversed_chunks, cur_line, cur_len, width)	modelled	textlibs-textwrap-terminates,textlibs-textwrap-succeeds,textlibs-textwrap-width-narrow,textlibs-textwrap-keeps-text,textlibs-textwrap-no-break,textlibs-textwrap-greedy	
 Lib/textwrap.py	238	339	TextWrapper._wrap_chunks	_wrap_chunks(self, chunks)	modelled	textlibs-textwrap-terminates,textlibs-textwrap-succeeds,textlibs-textwrap-errors,textlibs-textwrap-width,textlibs-textwrap-width-narrow,textlibs-textwrap-keeps-text,textlibs-textwrap-max-lines,textlibs-textwrap-no-break,textlibs-textwrap-greedy,textlibs-textwrap-fitting-text	
-Lib/textwrap.py	341	343	TextWrapper._split_chunks	_split_chunks(self, text)	todo		
-Lib/textwrap.py	347	359	TextWrapper.wrap	wrap(self, text)	todo		
+Lib/textwrap.py	341	343	TextWrapper._split_chunks	_split_chunks(self, text)	modelled	bytecode-wp-Lib_textwrap_py_TextWrapper__split_chunks_L341	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/textwrap.py	347	359	TextWrapper.wrap	wrap(self, text)	modelled	bytecode-wp-Lib_textwrap_py_TextWrapper_wrap_L347	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/textwrap.py	361	368	TextWrapper.fill	fill(self, text)	modelled	bytecode-wp-w1a-Lib-textwrap-py-TextWrapper-fill	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/textwrap.py	373	384	wrap	wrap(text, width=70, **kwargs)	modelled	bytecode-wp-w19a-Lib-textwrap-py-wrap	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/textwrap.py	386	396	fill	fill(text, width=70, **kwargs)	modelled	bytecode-wp-w19a-Lib-textwrap-py-fill	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/textwrap.py	398	411	shorten	shorten(text, width, **kwargs)	modelled	bytecode-wp-w19a-Lib-textwrap-py-shorten	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/textwrap.py	416	444	dedent	dedent(text)	todo		
+Lib/textwrap.py	416	444	dedent	dedent(text)	modelled	bytecode-wp-Lib_textwrap_py_dedent_L416	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/textwrap.py	447	469	indent	indent(text, prefix, predicate=None)	modelled	bytecode-wp-w17a-Lib-textwrap-py-indent	bytecode-wp (CPython 3.15.2, E37 external spec)

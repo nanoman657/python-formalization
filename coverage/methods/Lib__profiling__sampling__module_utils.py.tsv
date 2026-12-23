@@ -1,4 +1,4 @@
 file	line	endline	name	signature	status	entry	note
-Lib/profiling/sampling/module_utils.py	9	46	get_python_path_info	get_python_path_info()	todo		changed-in-3.15: new function
-Lib/profiling/sampling/module_utils.py	49	84	extract_module_name	extract_module_name(filename, path_info)	todo		changed-in-3.15: new function
+Lib/profiling/sampling/module_utils.py	9	46	get_python_path_info	get_python_path_info()	modelled	bytecode-wp-Lib_profiling_sampling_module_utils_py_get_python_path_info_L9	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/profiling/sampling/module_utils.py	49	84	extract_module_name	extract_module_name(filename, path_info)	modelled	bytecode-wp-Lib_profiling_sampling_module_utils_py_extract_module_name_L49	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/profiling/sampling/module_utils.py	87	102	_path_to_module	_path_to_module(path)	modelled	bytecode-wp-w12o-Lib-profiling-sampling-module-utils-py--path-to-module	bytecode-wp (CPython 3.15.2, E37 external spec)

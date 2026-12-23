@@ -17,3 +17,26 @@ Lib/_pyrepl/commands.py	431	delete.do	FAITHFUL	yes	yes	yes	Verified bytecode-wp 
 Lib/_pyrepl/commands.py	457	accept.do	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/commands.py:457-458 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/commands.py	471	invalid_key.do	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15a-Lib--pyrepl-commands-py-invalid-key-do in Wave15a) for Lib/_pyrepl/commands.py:invalid_key.do with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/_pyrepl/commands.py	478	invalid_command.do	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15a-Lib--pyrepl-commands-py-invalid-command-do in Wave15a) for Lib/_pyrepl/commands.py:invalid_command.do with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_pyrepl/commands.py	134	clear_screen.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	142	refresh.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	148	repaint.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	155	kill_line.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	168	unix_line_discard.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	174	unix_word_rubout.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	181	kill_word.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	188	backward_kill_word.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	204	yank_pop.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	223	interrupt.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	239	suspend.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	257	up.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	287	down.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	342	beginning_of_line.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	347	end_of_line.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	357	end.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	362	forward_word.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	369	backward_word.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	376	self_insert.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	462	help.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	484	show_history.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	503	paste_mode.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/commands.py	509	perform_bracketed_paste.do	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/commands.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

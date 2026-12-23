@@ -5,9 +5,9 @@ Lib/compression/_common/_streams.py	20	22	BaseStream._check_can_write	_check_can
 Lib/compression/_common/_streams.py	24	30	BaseStream._check_can_seek	_check_can_seek(self)	modelled	bytecode-wp-w10g-Lib-compression--common--streams-py-BaseStream--check-can-seek	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/compression/_common/_streams.py	36	37	DecompressReader.readable	readable(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/compression/_common/_streams.py:36-37.
 Lib/compression/_common/_streams.py	39	57	DecompressReader.__init__	__init__(self, fp, decomp_factory, trailing_error=(), **decomp_args)	modelled	bytecode-wp-w19e-Lib-compression--common--streams-py-DecompressReader---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/compression/_common/_streams.py	59	61	DecompressReader.close	close(self)	todo		
-Lib/compression/_common/_streams.py	63	64	DecompressReader.seekable	seekable(self)	todo		
-Lib/compression/_common/_streams.py	66	70	DecompressReader.readinto	readinto(self, b)	todo		
+Lib/compression/_common/_streams.py	59	61	DecompressReader.close	close(self)	modelled	bytecode-wp-Lib_compression__common__streams_py_DecompressReader_close_L59	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/_common/_streams.py	63	64	DecompressReader.seekable	seekable(self)	modelled	bytecode-wp-Lib_compression__common__streams_py_DecompressReader_seekable_L63	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/_common/_streams.py	66	70	DecompressReader.readinto	readinto(self, b)	modelled	bytecode-wp-Lib_compression__common__streams_py_DecompressReader_readinto_L66	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/compression/_common/_streams.py	72	111	DecompressReader.read	read(self, size=-1)	modelled	bytecode-wp-w10g-Lib-compression--common--streams-py-DecompressReader-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/compression/_common/_streams.py	113	121	DecompressReader.readall	readall(self)	modelled	bytecode-wp-w10g-Lib-compression--common--streams-py-DecompressReader-readall	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/compression/_common/_streams.py	124	128	DecompressReader._rewind	_rewind(self)	modelled	bytecode-wp-w19e-Lib-compression--common--streams-py-DecompressReader--rewind	bytecode-wp (CPython 3.15.2, E37 external spec)

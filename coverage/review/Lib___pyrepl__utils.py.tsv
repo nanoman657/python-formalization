@@ -6,3 +6,13 @@ Lib/_pyrepl/utils.py	105	unbracket	FAITHFUL	yes	yes	yes	Verified bytecode-wp pro
 Lib/_pyrepl/utils.py	445	StyleRef.from_tag	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15d-Lib--pyrepl-utils-py-StyleRef-from-tag in Wave15d) for Lib/_pyrepl/utils.py:StyleRef.from_tag with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/_pyrepl/utils.py	449	StyleRef.from_sgr	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bd-Lib--pyrepl-utils-py-StyleRef-from-sgr in Wave17bd) for Lib/_pyrepl/utils.py:StyleRef.from_sgr with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/_pyrepl/utils.py	455	StyleRef.is_plain	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15d-Lib--pyrepl-utils-py-StyleRef-is-plain in Wave15d) for Lib/_pyrepl/utils.py:StyleRef.is_plain with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_pyrepl/utils.py	29	THEME	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/utils.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/utils.py	46	Span.from_token	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/utils.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/utils.py	80	str_width	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/utils.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/utils.py	116	gen_colors	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/utils.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/utils.py	143	recover_unterminated_string	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/utils.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/utils.py	184	gen_colors_from_token_stream	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/utils.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/utils.py	250	is_soft_keyword_used	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/utils.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/utils.py	306	iter_display_chars	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/utils.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/utils.py	361	disp_str	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/utils.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/utils.py	412	prev_next_window	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/utils.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

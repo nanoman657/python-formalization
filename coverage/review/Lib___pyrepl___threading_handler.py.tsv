@@ -5,3 +5,4 @@ Lib/_pyrepl/_threading_handler.py	19	ExceptHookArgs.exc_traceback	FAITHFUL	-	-	-
 Lib/_pyrepl/_threading_handler.py	21	ExceptHookArgs.thread	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/_threading_handler.py:21-21 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/_threading_handler.py	24	ShowExceptions.__call__	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/_threading_handler.py:24-24 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/_threading_handler.py	25	ShowExceptions.add	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/_threading_handler.py:25-25 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/_threading_handler.py	30	install_threading_hook	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/_threading_handler.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

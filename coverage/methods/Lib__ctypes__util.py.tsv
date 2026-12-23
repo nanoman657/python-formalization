@@ -1,24 +1,24 @@
 file	line	endline	name	signature	status	entry	note
-Lib/ctypes/util.py	10	33	_get_build_version	_get_build_version()	todo		
-Lib/ctypes/util.py	35	54	find_msvcrt	find_msvcrt()	todo		
-Lib/ctypes/util.py	56	69	find_library	find_library(name)	todo		
-Lib/ctypes/util.py	94	98	_get_module_filename	_get_module_filename(module: wintypes.HMODULE)	todo		
-Lib/ctypes/util.py	100	127	_get_module_handles	_get_module_handles()	todo		
-Lib/ctypes/util.py	129	134	dllist	dllist()	todo		
-Lib/ctypes/util.py	138	147	find_library	find_library(name)	todo		
-Lib/ctypes/util.py	157	163	dllist	dllist()	todo		
-Lib/ctypes/util.py	175	181	find_library	find_library(name)	todo		
-Lib/ctypes/util.py	184	188	_is_wasm	_is_wasm(filename)	todo		
-Lib/ctypes/util.py	190	200	find_library	find_library(name)	todo		
+Lib/ctypes/util.py	10	33	_get_build_version	_get_build_version()	modelled	bytecode-wp-Lib_ctypes_util_py__get_build_version_L10	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ctypes/util.py	35	54	find_msvcrt	find_msvcrt()	modelled	bytecode-wp-Lib_ctypes_util_py_find_msvcrt_L35	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ctypes/util.py	56	69	find_library	find_library(name)	modelled	bytecode-wp-Lib_ctypes_util_py_find_library_L56	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ctypes/util.py	94	98	_get_module_filename	_get_module_filename(module: wintypes.HMODULE)	modelled	bytecode-wp-Lib_ctypes_util_py__get_module_filename_L94	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ctypes/util.py	100	127	_get_module_handles	_get_module_handles()	modelled	bytecode-wp-Lib_ctypes_util_py__get_module_handles_L100	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ctypes/util.py	129	134	dllist	dllist()	modelled	bytecode-wp-Lib_ctypes_util_py_dllist_L129	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ctypes/util.py	138	147	find_library	find_library(name)	modelled	bytecode-wp-Lib_ctypes_util_py_find_library_L138	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ctypes/util.py	157	163	dllist	dllist()	modelled	bytecode-wp-Lib_ctypes_util_py_dllist_L157	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ctypes/util.py	175	181	find_library	find_library(name)	modelled	bytecode-wp-Lib_ctypes_util_py_find_library_L175	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ctypes/util.py	184	188	_is_wasm	_is_wasm(filename)	modelled	bytecode-wp-Lib_ctypes_util_py__is_wasm_L184	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ctypes/util.py	190	200	find_library	find_library(name)	modelled	bytecode-wp-Lib_ctypes_util_py_find_library_L190	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ctypes/util.py	206	213	_is_elf	_is_elf(filename)	modelled	bytecode-wp-w17u-Lib-ctypes-util-py--is-elf	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ctypes/util.py	215	262	_findLib_gcc	_findLib_gcc(name)	todo		
-Lib/ctypes/util.py	267	282	_get_soname	_get_soname(f)	todo		
-Lib/ctypes/util.py	284	304	_get_soname	_get_soname(f)	todo		
-Lib/ctypes/util.py	308	317	_num_version	_num_version(libname)	todo		
-Lib/ctypes/util.py	319	338	find_library	find_library(name)	todo		
-Lib/ctypes/util.py	342	376	_findLib_crle	_findLib_crle(name, is64)	todo		
-Lib/ctypes/util.py	378	379	find_library	find_library(name, is64=False)	todo		
+Lib/ctypes/util.py	215	262	_findLib_gcc	_findLib_gcc(name)	modelled	bytecode-wp-Lib_ctypes_util_py__findLib_gcc_L215	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ctypes/util.py	267	282	_get_soname	_get_soname(f)	modelled	bytecode-wp-Lib_ctypes_util_py__get_soname_L267	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ctypes/util.py	284	304	_get_soname	_get_soname(f)	modelled	bytecode-wp-Lib_ctypes_util_py__get_soname_L284	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ctypes/util.py	308	317	_num_version	_num_version(libname)	modelled	bytecode-wp-Lib_ctypes_util_py__num_version_L308	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ctypes/util.py	319	338	find_library	find_library(name)	modelled	bytecode-wp-Lib_ctypes_util_py_find_library_L319	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ctypes/util.py	342	376	_findLib_crle	_findLib_crle(name, is64)	modelled	bytecode-wp-Lib_ctypes_util_py__findLib_crle_L342	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ctypes/util.py	378	379	find_library	find_library(name, is64=False)	modelled	bytecode-wp-Lib_ctypes_util_py_find_library_L378	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ctypes/util.py	383	411	_findSoname_ldconfig	_findSoname_ldconfig(name)	modelled	bytecode-wp-w10j-Lib-ctypes-util-py--findSoname-ldconfig	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ctypes/util.py	413	437	_findLib_ld	_findLib_ld(name)	todo		
-Lib/ctypes/util.py	439	442	find_library	find_library(name)	todo		
+Lib/ctypes/util.py	413	437	_findLib_ld	_findLib_ld(name)	modelled	bytecode-wp-Lib_ctypes_util_py__findLib_ld_L413	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ctypes/util.py	439	442	find_library	find_library(name)	modelled	bytecode-wp-Lib_ctypes_util_py_find_library_L439	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ctypes/util.py	455	500	test	test()	modelled	bytecode-wp-w10j-Lib-ctypes-util-py-test	bytecode-wp (CPython 3.15.2, E37 external spec)

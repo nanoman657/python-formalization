@@ -16,13 +16,13 @@ Lib/unittest/case.py	195	198	_is_subtype	_is_subtype(expected, basetype)	modelle
 Lib/unittest/case.py	202	203	_BaseTestCaseContext.__init__	__init__(self, test_case)	modelled	bytecode-wp-w18t-Lib-unittest-case-py--BaseTestCaseContext---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	205	207	_BaseTestCaseContext._raiseFailure	_raiseFailure(self, standardMsg)	modelled	bytecode-wp-w13o-Lib-unittest-case-py--BaseTestCaseContext--raiseFailure	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	211	219	_AssertRaisesBaseContext.__init__	__init__(self, expected, test_case, expected_regex=None)	modelled	bytecode-wp-w13o-Lib-unittest-case-py--AssertRaisesBaseContext---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/case.py	221	248	_AssertRaisesBaseContext.handle	handle(self, name, args, kwargs)	todo		
+Lib/unittest/case.py	221	248	_AssertRaisesBaseContext.handle	handle(self, name, args, kwargs)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/case.py	257	258	_AssertRaisesContext.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/unittest/case.py:257-258.
-Lib/unittest/case.py	260	285	_AssertRaisesContext.__exit__	__exit__(self, exc_type, exc_value, tb)	todo		
+Lib/unittest/case.py	260	285	_AssertRaisesContext.__exit__	__exit__(self, exc_type, exc_value, tb)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/case.py	296	305	_AssertWarnsContext.__enter__	__enter__(self)	modelled	bytecode-wp-w17at-Lib-unittest-case-py--AssertWarnsContext---enter--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/case.py	307	364	_AssertWarnsContext.__exit__	__exit__(self, exc_type, exc_value, tb)	todo		changed-in-3.15:
+Lib/unittest/case.py	307	364	_AssertWarnsContext.__exit__	__exit__(self, exc_type, exc_value, tb)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/case.py	368	380	_AssertNotWarnsContext.__exit__	__exit__(self, exc_type, exc_value, tb)	modelled	bytecode-wp-w17at-Lib-unittest-case-py--AssertNotWarnsContext---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/case.py	384	390	_OrderedChainMap.__iter__	__iter__(self)	todo		
+Lib/unittest/case.py	384	390	_OrderedChainMap.__iter__	__iter__(self)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/case.py	436	440	TestCase.__init_subclass__	__init_subclass__(cls, *args, **kwargs)	modelled	bytecode-wp-w19m-Lib-unittest-case-py-TestCase---init-subclass--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	442	472	TestCase.__init__	__init__(self, methodName='runTest')	modelled	bytecode-wp-w17at-Lib-unittest-case-py-TestCase---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	474	487	TestCase.addTypeEqualityFunc	addTypeEqualityFunc(self, typeobj, function)	modelled	bytecode-wp-w18t-Lib-unittest-case-py-TestCase-addTypeEqualityFunc	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -44,16 +44,16 @@ Lib/unittest/case.py	561	562	TestCase.__str__	__str__(self)	modelled	bytecode-wp
 Lib/unittest/case.py	564	566	TestCase.__repr__	__repr__(self)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-TestCase---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	569	597	TestCase.subTest	subTest(self, msg=_subtest_msg_sentinel, **params)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-TestCase-subTest	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	599	607	TestCase._addExpectedFailure	_addExpectedFailure(self, result, exc_info)	modelled	bytecode-wp-w17at-Lib-unittest-case-py-TestCase--addExpectedFailure	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/case.py	609	622	TestCase._addUnexpectedSuccess	_addUnexpectedSuccess(self, result)	todo		
+Lib/unittest/case.py	609	622	TestCase._addUnexpectedSuccess	_addUnexpectedSuccess(self, result)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/case.py	624	631	TestCase._addDuration	_addDuration(self, result, elapsed)	modelled	bytecode-wp-w17at-Lib-unittest-case-py-TestCase--addDuration	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	633	634	TestCase._callSetUp	_callSetUp(self)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-TestCase--callSetUp	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/case.py	636	648	TestCase._callTestMethod	_callTestMethod(self, method)	todo		
+Lib/unittest/case.py	636	648	TestCase._callTestMethod	_callTestMethod(self, method)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/case.py	650	651	TestCase._callTearDown	_callTearDown(self)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-TestCase--callTearDown	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/case.py	653	654	TestCase._callCleanup	_callCleanup(self, function, /, *args, **kwargs)	todo		
-Lib/unittest/case.py	656	719	TestCase.run	run(self, result=None)	todo		
+Lib/unittest/case.py	653	654	TestCase._callCleanup	_callCleanup(self, function, /, *args, **kwargs)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
+Lib/unittest/case.py	656	719	TestCase.run	run(self, result=None)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/case.py	721	732	TestCase.doCleanups	doCleanups(self)	modelled	bytecode-wp-w19m-Lib-unittest-case-py-TestCase-doCleanups	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/case.py	735	744	TestCase.doClassCleanups	doClassCleanups(cls)	todo		
-Lib/unittest/case.py	746	747	TestCase.__call__	__call__(self, *args, **kwds)	todo		
+Lib/unittest/case.py	735	744	TestCase.doClassCleanups	doClassCleanups(cls)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
+Lib/unittest/case.py	746	747	TestCase.__call__	__call__(self, *args, **kwds)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/case.py	749	764	TestCase.debug	debug(self)	modelled	bytecode-wp-w19m-Lib-unittest-case-py-TestCase-debug	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	766	768	TestCase.skipTest	skipTest(self, reason)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-TestCase-skipTest	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	770	772	TestCase.fail	fail(self, msg=None)	modelled	bytecode-wp-w13o-Lib-unittest-case-py-TestCase-fail	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -71,13 +71,13 @@ Lib/unittest/case.py	944	949	TestCase.assertEqual	assertEqual(self, first, secon
 Lib/unittest/case.py	951	958	TestCase.assertNotEqual	assertNotEqual(self, first, second, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertNotEqual	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	960	1003	TestCase.assertAlmostEqual	assertAlmostEqual(self, first, second, places=None, msg=None, delta=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertAlmostEqual	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1005	1038	TestCase.assertNotAlmostEqual	assertNotAlmostEqual(self, first, second, places=None, msg=None, delta=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertNotAlmostEqual	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/case.py	1040	1137	TestCase.assertSequenceEqual	assertSequenceEqual(self, seq1, seq2, msg=None, seq_type=None)	todo		
+Lib/unittest/case.py	1040	1137	TestCase.assertSequenceEqual	assertSequenceEqual(self, seq1, seq2, msg=None, seq_type=None)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/case.py	1139	1143	TestCase._truncateMessage	_truncateMessage(self, message, diff)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase--truncateMessage	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1145	1155	TestCase.assertListEqual	assertListEqual(self, list1, list2, msg=None)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-TestCase-assertListEqual	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1157	1166	TestCase.assertTupleEqual	assertTupleEqual(self, tuple1, tuple2, msg=None)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-TestCase-assertTupleEqual	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/case.py	1168	1209	TestCase.assertSetEqual	assertSetEqual(self, set1, set2, msg=None)	todo		
-Lib/unittest/case.py	1211	1216	TestCase.assertIn	assertIn(self, member, container, msg=None)	todo		
-Lib/unittest/case.py	1218	1223	TestCase.assertNotIn	assertNotIn(self, member, container, msg=None)	todo		
+Lib/unittest/case.py	1168	1209	TestCase.assertSetEqual	assertSetEqual(self, set1, set2, msg=None)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
+Lib/unittest/case.py	1211	1216	TestCase.assertIn	assertIn(self, member, container, msg=None)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
+Lib/unittest/case.py	1218	1223	TestCase.assertNotIn	assertNotIn(self, member, container, msg=None)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/case.py	1225	1230	TestCase.assertIs	assertIs(self, expr1, expr2, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertIs	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1232	1236	TestCase.assertIsNot	assertIsNot(self, expr1, expr2, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertIsNot	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1238	1248	TestCase.assertDictEqual	assertDictEqual(self, d1, d2, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertDictEqual	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -91,8 +91,8 @@ Lib/unittest/case.py	1341	1345	TestCase.assertIsNone	assertIsNone(self, obj, msg
 Lib/unittest/case.py	1347	1351	TestCase.assertIsNotNone	assertIsNotNone(self, obj, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertIsNotNone	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1353	1361	TestCase.assertIsInstance	assertIsInstance(self, obj, cls, msg=None)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertIsInstance	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1363	1372	TestCase.assertNotIsInstance	assertNotIsInstance(self, obj, cls, msg=None)	modelled	bytecode-wp-w17at-Lib-unittest-case-py-TestCase-assertNotIsInstance	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/case.py	1374	1386	TestCase.assertIsSubclass	assertIsSubclass(self, cls, superclass, msg=None)	todo		
-Lib/unittest/case.py	1388	1402	TestCase.assertNotIsSubclass	assertNotIsSubclass(self, cls, superclass, msg=None)	todo		
+Lib/unittest/case.py	1374	1386	TestCase.assertIsSubclass	assertIsSubclass(self, cls, superclass, msg=None)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
+Lib/unittest/case.py	1388	1402	TestCase.assertNotIsSubclass	assertNotIsSubclass(self, cls, superclass, msg=None)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/case.py	1404	1412	TestCase.assertHasAttr	assertHasAttr(self, obj, name, msg=None)	modelled	bytecode-wp-w17at-Lib-unittest-case-py-TestCase-assertHasAttr	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1414	1422	TestCase.assertNotHasAttr	assertNotHasAttr(self, obj, name, msg=None)	modelled	bytecode-wp-w17at-Lib-unittest-case-py-TestCase-assertNotHasAttr	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1424	1438	TestCase.assertRaisesRegex	assertRaisesRegex(self, expected_exception, expected_regex, *args, **kwargs)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-TestCase-assertRaisesRegex	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -100,15 +100,15 @@ Lib/unittest/case.py	1440	1457	TestCase.assertWarnsRegex	assertWarnsRegex(self, 
 Lib/unittest/case.py	1459	1469	TestCase.assertRegex	assertRegex(self, text, expected_regex, msg=None)	modelled	bytecode-wp-w17at-Lib-unittest-case-py-TestCase-assertRegex	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1471	1483	TestCase.assertNotRegex	assertNotRegex(self, text, unexpected_regex, msg=None)	modelled	bytecode-wp-w19m-Lib-unittest-case-py-TestCase-assertNotRegex	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1485	1496	TestCase._tail_type_check	_tail_type_check(self, s, tails, msg)	modelled	bytecode-wp-w17at-Lib-unittest-case-py-TestCase--tail-type-check	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/case.py	1498	1511	TestCase.assertStartsWith	assertStartsWith(self, s, prefix, msg=None)	todo		
-Lib/unittest/case.py	1513	1527	TestCase.assertNotStartsWith	assertNotStartsWith(self, s, prefix, msg=None)	todo		
-Lib/unittest/case.py	1529	1542	TestCase.assertEndsWith	assertEndsWith(self, s, suffix, msg=None)	todo		
-Lib/unittest/case.py	1544	1558	TestCase.assertNotEndsWith	assertNotEndsWith(self, s, suffix, msg=None)	todo		
+Lib/unittest/case.py	1498	1511	TestCase.assertStartsWith	assertStartsWith(self, s, prefix, msg=None)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
+Lib/unittest/case.py	1513	1527	TestCase.assertNotStartsWith	assertNotStartsWith(self, s, prefix, msg=None)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
+Lib/unittest/case.py	1529	1542	TestCase.assertEndsWith	assertEndsWith(self, s, suffix, msg=None)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
+Lib/unittest/case.py	1544	1558	TestCase.assertNotEndsWith	assertNotEndsWith(self, s, suffix, msg=None)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/case.py	1570	1575	FunctionTestCase.__init__	__init__(self, testFunc, setUp=None, tearDown=None, description=None)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-FunctionTestCase---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1577	1579	FunctionTestCase.setUp	setUp(self)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-FunctionTestCase-setUp	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1581	1583	FunctionTestCase.tearDown	tearDown(self)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-FunctionTestCase-tearDown	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1585	1586	FunctionTestCase.runTest	runTest(self)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-FunctionTestCase-runTest	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/case.py	1588	1589	FunctionTestCase.id	id(self)	todo		
+Lib/unittest/case.py	1588	1589	FunctionTestCase.id	id(self)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/case.py	1591	1598	FunctionTestCase.__eq__	__eq__(self, other)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-FunctionTestCase---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1600	1602	FunctionTestCase.__hash__	__hash__(self)	modelled	bytecode-wp-w18u-Lib-unittest-case-py-FunctionTestCase---hash--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1604	1606	FunctionTestCase.__str__	__str__(self)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-FunctionTestCase---str--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -116,7 +116,7 @@ Lib/unittest/case.py	1608	1610	FunctionTestCase.__repr__	__repr__(self)	modelled
 Lib/unittest/case.py	1612	1616	FunctionTestCase.shortDescription	shortDescription(self)	modelled	bytecode-wp-w13p-Lib-unittest-case-py-FunctionTestCase-shortDescription	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1621	1626	_SubTest.__init__	__init__(self, test_case, message, params)	modelled	bytecode-wp-w18u-Lib-unittest-case-py--SubTest---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1628	1629	_SubTest.runTest	runTest(self)	modelled	bytecode-wp-w13p-Lib-unittest-case-py--SubTest-runTest	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/case.py	1631	1640	_SubTest._subDescription	_subDescription(self)	todo		
+Lib/unittest/case.py	1631	1640	_SubTest._subDescription	_subDescription(self)	excluded		test-support: Lib/unittest/case.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/case.py	1642	1643	_SubTest.id	id(self)	modelled	bytecode-wp-w13p-Lib-unittest-case-py--SubTest-id	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1645	1649	_SubTest.shortDescription	shortDescription(self)	modelled	bytecode-wp-w18u-Lib-unittest-case-py--SubTest-shortDescription	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/case.py	1651	1652	_SubTest.__str__	__str__(self)	modelled	bytecode-wp-w13p-Lib-unittest-case-py--SubTest---str--	bytecode-wp (CPython 3.15.2, E37 external spec)

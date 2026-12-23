@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Lib/xml/sax/handler.py	30	32	ErrorHandler.error	error(self, exception)	modelled	bytecode-wp-w14n-Lib-xml-sax-handler-py-ErrorHandler-error	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/handler.py	34	36	ErrorHandler.fatalError	fatalError(self, exception)	modelled	bytecode-wp-w14n-Lib-xml-sax-handler-py-ErrorHandler-fatalError	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/sax/handler.py	38	40	ErrorHandler.warning	warning(self, exception)	todo		
+Lib/xml/sax/handler.py	38	40	ErrorHandler.warning	warning(self, exception)	modelled	bytecode-wp-Lib_xml_sax_handler_py_ErrorHandler_warning_L38	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/handler.py	52	53	ContentHandler.__init__	__init__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/sax/handler.py:52-53.
 Lib/xml/sax/handler.py	55	76	ContentHandler.setDocumentLocator	setDocumentLocator(self, locator)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xml/sax/handler.py:55-76.
 Lib/xml/sax/handler.py	78	83	ContentHandler.startDocument	startDocument(self)	excluded		no-behaviour: AST-verified stub in Lib/xml/sax/handler.py:78-83 (docstring/pass/.../raise NotImplementedError only).

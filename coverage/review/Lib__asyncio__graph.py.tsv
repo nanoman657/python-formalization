@@ -1,3 +1,5 @@
 file	line	name	verdict	mirror	property	settled	reason
 Lib/asyncio/graph.py	84	capture_call_graph	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17p-Lib-asyncio-graph-py-capture-call-graph in Wave17p) for Lib/asyncio/graph.py:capture_call_graph with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/asyncio/graph.py	188	format_call_graph	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19e-Lib-asyncio-graph-py-format-call-graph in Wave19e) for Lib/asyncio/graph.py:format_call_graph with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/asyncio/graph.py	40	_build_graph_for_future	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_asyncio_graph_py__build_graph_for_future_L40 in Wave21i) for Lib/asyncio/graph.py:_build_graph_for_future with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/asyncio/graph.py	270	print_call_graph	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_asyncio_graph_py_print_call_graph_L270 in Wave21i) for Lib/asyncio/graph.py:print_call_graph with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -99,25 +99,37 @@ def read_faithful() -> Set[Tuple[str, str]]:
     return faithful
 
 
-def read_bw_registry() -> Dict[Tuple[str, str], List[str]]:
+def read_bw_registry() -> Tuple[Dict[Tuple[str, str], List[str]], Dict[Tuple[str, str, str], List[str]]]:
+    import re as _re
     bw: Dict[Tuple[str, str], List[str]] = collections.defaultdict(list)
+    bw_by_line: Dict[Tuple[str, str, str], List[str]] = collections.defaultdict(list)
     for ln in REGISTRY_PATH.read_text(encoding="utf-8").splitlines():
         cols = ln.split("\t")
         if len(cols) == 4 and cols[0].startswith("bytecode-wp-") and cols[1] == "proven":
             eid, _, pyf, fns = cols
+            ml = _re.search(r"[_-]L(\d+)$", eid)
+            lno = ml.group(1) if ml else None
             for fn in fns.split(","):
                 fn = fn.strip()
-                if fn and eid not in bw[(pyf, fn)]:
+                if not fn:
+                    continue
+                if lno is not None:
+                    if eid not in bw_by_line[(pyf, lno, fn)]:
+                        bw_by_line[(pyf, lno, fn)].append(eid)
+                elif eid not in bw[(pyf, fn)]:
                     bw[(pyf, fn)].append(eid)
-    return dict(bw)
+    return dict(bw), dict(bw_by_line)
 
 
 def main() -> int:
-    bw_map = read_bw_registry()
+    bw_map, bw_by_line = read_bw_registry()
     faithful = read_faithful()
     stats = collections.Counter()
     modified_files = 0
-    total_bw_ids = len({eid for eids in bw_map.values() for eid in eids})
+    total_bw_ids = len(
+        {eid for eids in bw_map.values() for eid in eids}
+        | {eid for eids in bw_by_line.values() for eid in eids}
+    )
 
     for p in sorted(METHODS_DIR.glob("*.tsv")):
         rows = read_rows(p)
@@ -144,7 +156,8 @@ def main() -> int:
         for idx, row in enumerate(rows):
             key = (row["file"], row["name"])
             rline = (row["file"], row["line"])
-            bw_ids = bw_map.get(key)
+            exact_line_ids = bw_by_line.get((row["file"], row["line"], row["name"]))
+            bw_ids = exact_line_ids or bw_map.get(key)
 
             # 1. Cleanup of withdrawn:-note-but-modelled contradictions
             if row["status"] == "modelled" and row["note"].startswith("withdrawn:"):
@@ -173,7 +186,7 @@ def main() -> int:
                 if row["status"] == "excluded":
                     stats["excluded_preserved"] += 1
                     continue
-                if key in allowed_idx and allowed_idx[key] != idx:
+                if not exact_line_ids and key in allowed_idx and allowed_idx[key] != idx:
                     if allowed_idx[key] is not None:
                         stats["sibling_rows_left_unwired"] += 1
                     continue

@@ -3,7 +3,7 @@ Lib/urllib/robotparser.py	30	38	RobotFileParser.__init__	__init__(self, url='')	
 Lib/urllib/robotparser.py	40	47	RobotFileParser.mtime	mtime(self)	excluded		trivial: returns self.last_checked (:47), one field with no branch.
 Lib/urllib/robotparser.py	49	55	RobotFileParser.modified	modified(self)	modelled	bytecode-wp-w18v-Lib-urllib-robotparser-py-RobotFileParser-modified	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/robotparser.py	57	60	RobotFileParser.set_url	set_url(self, url)	modelled	bytecode-wp-w17aw-Lib-urllib-robotparser-py-RobotFileParser-set-url	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/urllib/robotparser.py	62	82	RobotFileParser.read	read(self)	todo		candidates:pyio-bytesio-read-after-seek
+Lib/urllib/robotparser.py	62	82	RobotFileParser.read	read(self)	modelled	bytecode-wp-Lib_urllib_robotparser_py_RobotFileParser_read_L62	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/robotparser.py	84	91	RobotFileParser._add_entry	_add_entry(self, entry)	modelled	bytecode-wp-w17aw-Lib-urllib-robotparser-py-RobotFileParser--add-entry	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/robotparser.py	93	164	RobotFileParser.parse	parse(self, lines)	modelled	bytecode-wp-w14d-Lib-urllib-robotparser-py-RobotFileParser-parse	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/robotparser.py	166	173	RobotFileParser._find_entry	_find_entry(self, useragent)	modelled	bytecode-wp-w17aw-Lib-urllib-robotparser-py-RobotFileParser--find-entry	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -16,11 +16,11 @@ Lib/urllib/robotparser.py	232	251	RuleLine.__init__	__init__(self, path, allowan
 Lib/urllib/robotparser.py	253	267	RuleLine.applies_to	applies_to(self, filename)	modelled	bytecode-wp-w14d-Lib-urllib-robotparser-py-RuleLine-applies-to	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/robotparser.py	269	271	RuleLine.__str__	__str__(self)	modelled	bytecode-wp-w14d-Lib-urllib-robotparser-py-RuleLine---str--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/robotparser.py	276	280	Entry.__init__	__init__(self)	modelled	bytecode-wp-w18v-Lib-urllib-robotparser-py-Entry---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/urllib/robotparser.py	282	297	Entry.__str__	__str__(self)	todo		
+Lib/urllib/robotparser.py	282	297	Entry.__str__	__str__(self)	modelled	bytecode-wp-Lib_urllib_robotparser_py_Entry___str___L282	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/robotparser.py	299	310	Entry.applies_to	applies_to(self, useragent)	modelled	bytecode-wp-w17aw-Lib-urllib-robotparser-py-Entry-applies-to	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/robotparser.py	312	327	Entry.allowance	allowance(self, filename)	modelled	bytecode-wp-w17aw-Lib-urllib-robotparser-py-Entry-allowance	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/robotparser.py	330	332	normalize	normalize(path)	modelled	bytecode-wp-w14d-Lib-urllib-robotparser-py-normalize	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/urllib/robotparser.py	334	340	normalize_uri	normalize_uri(path)	todo		
-Lib/urllib/robotparser.py	342	348	normalize_pattern	normalize_pattern(path)	todo		
+Lib/urllib/robotparser.py	334	340	normalize_uri	normalize_uri(path)	modelled	bytecode-wp-Lib_urllib_robotparser_py_normalize_uri_L334	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/urllib/robotparser.py	342	348	normalize_pattern	normalize_pattern(path)	modelled	bytecode-wp-Lib_urllib_robotparser_py_normalize_pattern_L342	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/robotparser.py	350	355	translate_pattern	translate_pattern(path)	modelled	bytecode-wp-w17aw-Lib-urllib-robotparser-py-translate-pattern	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/robotparser.py	357	363	merge_entries	merge_entries(e1, e2)	modelled	bytecode-wp-w17aw-Lib-urllib-robotparser-py-merge-entries	bytecode-wp (CPython 3.15.2, E37 external spec)

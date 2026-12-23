@@ -1,56 +1,56 @@
 file	line	endline	name	signature	status	entry	note
 Lib/os.py	41	42	_exists	_exists(name)	modelled	bytecode-wp-w12e-Lib-os-py--exists	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/os.py	44	48	_get_exports_list	_get_exports_list(module)	todo		
-Lib/os.py	117	119	_add	_add(str, fn)	todo		
-Lib/os.py	222	259	makedirs	makedirs(name, mode=511, exist_ok=False, *, parent_mode=None)	todo		changed-in-3.15:
+Lib/os.py	44	48	_get_exports_list	_get_exports_list(module)	modelled	bytecode-wp-Lib_os_py__get_exports_list_L44	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/os.py	117	119	_add	_add(str, fn)	modelled	bytecode-wp-Lib_os_py__add_L117	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/os.py	222	259	makedirs	makedirs(name, mode=511, exist_ok=False, *, parent_mode=None)	modelled	bytecode-wp-Lib_os_py_makedirs_L222	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	261	281	removedirs	removedirs(name)	modelled	bytecode-wp-w19j-Lib-os-py-removedirs	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/os.py	283	307	renames	renames(old, new)	todo		
-Lib/os.py	315	453	walk	walk(top, topdown=True, onerror=None, followlinks=False)	todo		changed-in-3.15:
-Lib/os.py	459	504	fwalk	fwalk(top='.', topdown=True, onerror=None, *, follow_symlinks=False, dir_fd=None)	todo		
-Lib/os.py	511	583	_fwalk	_fwalk(stack, isbytes, topdown, onerror, follow_symlinks)	todo		
-Lib/os.py	587	592	execl	execl(file, *args)	todo		
-Lib/os.py	594	600	execle	execle(file, *args)	todo		
-Lib/os.py	602	607	execlp	execlp(file, *args)	todo		
-Lib/os.py	609	616	execlpe	execlpe(file, *args)	todo		
-Lib/os.py	618	624	execvp	execvp(file, args)	todo		
-Lib/os.py	626	633	execvpe	execvpe(file, args, env)	todo		
+Lib/os.py	283	307	renames	renames(old, new)	modelled	bytecode-wp-Lib_os_py_renames_L283	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/os.py	315	453	walk	walk(top, topdown=True, onerror=None, followlinks=False)	modelled	bytecode-wp-Lib_os_py_walk_L315	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/os.py	459	504	fwalk	fwalk(top='.', topdown=True, onerror=None, *, follow_symlinks=False, dir_fd=None)	modelled	bytecode-wp-Lib_os_py_fwalk_L459	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/os.py	511	583	_fwalk	_fwalk(stack, isbytes, topdown, onerror, follow_symlinks)	modelled	bytecode-wp-Lib_os_py__fwalk_L511	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/os.py	587	592	execl	execl(file, *args)	excluded		platform: checkpoint skip (replaces current process).
+Lib/os.py	594	600	execle	execle(file, *args)	modelled	bytecode-wp-Lib_os_py_execle_L594	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/os.py	602	607	execlp	execlp(file, *args)	excluded		platform: checkpoint skip (replaces current process).
+Lib/os.py	609	616	execlpe	execlpe(file, *args)	modelled	bytecode-wp-Lib_os_py_execlpe_L609	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/os.py	618	624	execvp	execvp(file, args)	excluded		platform: checkpoint skip (replaces current process).
+Lib/os.py	626	633	execvpe	execvpe(file, args, env)	excluded		platform: checkpoint skip (replaces current process).
 Lib/os.py	637	666	_execvpe	_execvpe(file, args, env=None)	modelled	bytecode-wp-w19j-Lib-os-py--execvpe	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/os.py	669	710	get_exec_path	get_exec_path(env=None)	todo		
+Lib/os.py	669	710	get_exec_path	get_exec_path(env=None)	modelled	bytecode-wp-Lib_os_py_get_exec_path_L669	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	717	722	_Environ.__init__	__init__(self, data, encodekey, decodekey, encodevalue, decodevalue)	modelled	bytecode-wp-w18l-Lib-os-py--Environ---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/os.py	724	730	_Environ.__getitem__	__getitem__(self, key)	todo		
-Lib/os.py	732	736	_Environ.__setitem__	__setitem__(self, key, value)	todo		
+Lib/os.py	724	730	_Environ.__getitem__	__getitem__(self, key)	modelled	bytecode-wp-Lib_os_py__Environ___getitem___L724	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/os.py	732	736	_Environ.__setitem__	__setitem__(self, key, value)	modelled	bytecode-wp-Lib_os_py__Environ___setitem___L732	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	738	745	_Environ.__delitem__	__delitem__(self, key)	modelled	bytecode-wp-w17ag-Lib-os-py--Environ---delitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/os.py	747	751	_Environ.__iter__	__iter__(self)	todo		
+Lib/os.py	747	751	_Environ.__iter__	__iter__(self)	modelled	bytecode-wp-Lib_os_py__Environ___iter___L747	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	753	754	_Environ.__len__	__len__(self)	modelled	bytecode-wp-w18m-Lib-os-py--Environ---len--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	756	761	_Environ.__repr__	__repr__(self)	modelled	bytecode-wp-w19j-Lib-os-py--Environ---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	763	764	_Environ.copy	copy(self)	modelled	bytecode-wp-w18m-Lib-os-py--Environ-copy	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/os.py	766	769	_Environ.setdefault	setdefault(self, key, value)	todo		
-Lib/os.py	771	773	_Environ.__ior__	__ior__(self, other)	todo		
+Lib/os.py	766	769	_Environ.setdefault	setdefault(self, key, value)	modelled	bytecode-wp-Lib_os_py__Environ_setdefault_L766	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/os.py	771	773	_Environ.__ior__	__ior__(self, other)	modelled	bytecode-wp-Lib_os_py__Environ___ior___L771	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	775	780	_Environ.__or__	__or__(self, other)	modelled	bytecode-wp-w12e-Lib-os-py--Environ---or--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	782	787	_Environ.__ror__	__ror__(self, other)	modelled	bytecode-wp-w12f-Lib-os-py--Environ---ror--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/os.py	790	792	_Environ.clear	clear(self)	todo		changed-in-3.15: new function
-Lib/os.py	795	822	_create_environ_mapping	_create_environ_mapping()	todo		
+Lib/os.py	790	792	_Environ.clear	clear(self)	modelled	bytecode-wp-Lib_os_py__Environ_clear_L790	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/os.py	795	822	_create_environ_mapping	_create_environ_mapping()	modelled	bytecode-wp-Lib_os_py__create_environ_mapping_L795	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	830	840	reload_environ	reload_environ()	modelled	bytecode-wp-w12f-Lib-os-py-reload-environ	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	844	848	getenv	getenv(key, default=None)	modelled	bytecode-wp-w18m-Lib-os-py-getenv	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/os.py	854	857	_check_bytes	_check_bytes(value)	todo		
+Lib/os.py	854	857	_check_bytes	_check_bytes(value)	modelled	bytecode-wp-Lib_os_py__check_bytes_L854	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	865	869	getenvb	getenvb(key, default=None)	modelled	bytecode-wp-w18m-Lib-os-py-getenvb	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/os.py	873	901	_fscodec	_fscodec()	todo		
+Lib/os.py	873	901	_fscodec	_fscodec()	modelled	bytecode-wp-Lib_os_py__fscodec_L873	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	918	943	_spawnvef	_spawnvef(mode, file, args, env, func)	modelled	bytecode-wp-w17ag-Lib-os-py--spawnvef	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	945	952	spawnv	spawnv(mode, file, args)	modelled	bytecode-wp-w18m-Lib-os-py-spawnv	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	954	962	spawnve	spawnve(mode, file, args, env)	modelled	bytecode-wp-w18m-Lib-os-py-spawnve	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	966	974	spawnvp	spawnvp(mode, file, args)	modelled	bytecode-wp-w18m-Lib-os-py-spawnvp	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	976	984	spawnvpe	spawnvpe(mode, file, args, env)	modelled	bytecode-wp-w18m-Lib-os-py-spawnvpe	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	994	1001	spawnl	spawnl(mode, file, *args)	modelled	bytecode-wp-w18m-Lib-os-py-spawnl	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/os.py	1003	1012	spawnle	spawnle(mode, file, *args)	todo		
+Lib/os.py	1003	1012	spawnle	spawnle(mode, file, *args)	modelled	bytecode-wp-Lib_os_py_spawnle_L1003	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	1021	1029	spawnlp	spawnlp(mode, file, *args)	modelled	bytecode-wp-w18m-Lib-os-py-spawnlp	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/os.py	1031	1040	spawnlpe	spawnlpe(mode, file, *args)	todo		
+Lib/os.py	1031	1040	spawnlpe	spawnlpe(mode, file, *args)	modelled	bytecode-wp-Lib_os_py_spawnlpe_L1031	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	1049	1068	popen	popen(cmd, mode='r', buffering=-1)	modelled	bytecode-wp-w17ag-Lib-os-py-popen	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	1072	1074	_wrap_close.__init__	__init__(self, stream, proc)	excluded		trivial: AST-verified field-only __init__ in Lib/os.py:1072-1074.
 Lib/os.py	1075	1083	_wrap_close.close	close(self)	modelled	bytecode-wp-w12f-Lib-os-py--wrap-close-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	1084	1085	_wrap_close.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/os.py:1084-1085.
-Lib/os.py	1086	1087	_wrap_close.__exit__	__exit__(self, *args)	todo		
-Lib/os.py	1088	1089	_wrap_close.__getattr__	__getattr__(self, name)	todo		candidates:calstat-calendar-module-getattr
-Lib/os.py	1090	1091	_wrap_close.__iter__	__iter__(self)	todo		
+Lib/os.py	1086	1087	_wrap_close.__exit__	__exit__(self, *args)	modelled	bytecode-wp-Lib_os_py__wrap_close___exit___L1086	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/os.py	1088	1089	_wrap_close.__getattr__	__getattr__(self, name)	modelled	bytecode-wp-Lib_os_py__wrap_close___getattr___L1088	candidates:calstat-calendar-module-getattr; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/os.py	1090	1091	_wrap_close.__iter__	__iter__(self)	modelled	bytecode-wp-Lib_os_py__wrap_close___iter___L1090	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	1096	1102	fdopen	fdopen(fd, mode='r', buffering=-1, encoding=None, *args, **kwargs)	modelled	bytecode-wp-w19j-Lib-os-py-fdopen	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	1107	1140	_fspath	_fspath(path)	modelled	bytecode-wp-w17ag-Lib-os-py--fspath	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/os.py	1156	1158	PathLike.__fspath__	__fspath__(self)	modelled	bytecode-wp-w12f-Lib-os-py-PathLike---fspath--	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -1,13 +1,13 @@
 file	line	endline	name	signature	status	entry	note
-Lib/unittest/main.py	30	44	_convert_name	_convert_name(name)	todo		
+Lib/unittest/main.py	30	44	_convert_name	_convert_name(name)	excluded		test-support: Lib/unittest/main.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/main.py	46	47	_convert_names	_convert_names(names)	modelled	bytecode-wp-w19n-Lib-unittest-main-py--convert-names	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/main.py	50	53	_convert_select_pattern	_convert_select_pattern(pattern)	todo		
-Lib/unittest/main.py	66	104	TestProgram.__init__	__init__(self, module='__main__', defaultTest=None, argv=None, testRunner=None, testLoader=loader.defaultTestLoader, exit=True, verbosity=1, failfast=None, catchbreak=None, buffer=None, warnings=None, *, tb_locals=False, durations=None)	todo		
+Lib/unittest/main.py	50	53	_convert_select_pattern	_convert_select_pattern(pattern)	excluded		test-support: Lib/unittest/main.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
+Lib/unittest/main.py	66	104	TestProgram.__init__	__init__(self, module='__main__', defaultTest=None, argv=None, testRunner=None, testLoader=loader.defaultTestLoader, exit=True, verbosity=1, failfast=None, catchbreak=None, buffer=None, warnings=None, *, tb_locals=False, durations=None)	excluded		test-support: Lib/unittest/main.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/main.py	106	113	TestProgram._print_help	_print_help(self, *args, **kwargs)	modelled	bytecode-wp-w17at-Lib-unittest-main-py-TestProgram--print-help	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/main.py	115	142	TestProgram.parseArgs	parseArgs(self, argv)	modelled	bytecode-wp-w17at-Lib-unittest-main-py-TestProgram-parseArgs	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/main.py	144	154	TestProgram.createTests	createTests(self, from_discovery=False, Loader=None)	modelled	bytecode-wp-w14a-Lib-unittest-main-py-TestProgram-createTests	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/main.py	156	159	TestProgram._initArgParsers	_initArgParsers(self)	todo		
-Lib/unittest/main.py	161	197	TestProgram._getParentArgParser	_getParentArgParser(self)	todo		changed-in-3.15:
+Lib/unittest/main.py	156	159	TestProgram._initArgParsers	_initArgParsers(self)	excluded		test-support: Lib/unittest/main.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
+Lib/unittest/main.py	161	197	TestProgram._getParentArgParser	_getParentArgParser(self)	excluded		test-support: Lib/unittest/main.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/main.py	199	208	TestProgram._getMainArgParser	_getMainArgParser(self, parent)	modelled	bytecode-wp-w14a-Lib-unittest-main-py-TestProgram--getMainArgParser	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/main.py	210	229	TestProgram._getDiscoveryArgParser	_getDiscoveryArgParser(self, parent)	modelled	bytecode-wp-w17at-Lib-unittest-main-py-TestProgram--getDiscoveryArgParser	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/main.py	231	242	TestProgram._do_discovery	_do_discovery(self, argv, Loader=None)	modelled	bytecode-wp-w17at-Lib-unittest-main-py-TestProgram--do-discovery	bytecode-wp (CPython 3.15.2, E37 external spec)

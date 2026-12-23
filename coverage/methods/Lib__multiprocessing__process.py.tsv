@@ -4,7 +4,7 @@ Lib/multiprocessing/process.py	43	48	active_children	active_children()	modelled	
 Lib/multiprocessing/process.py	51	55	parent_process	parent_process()	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/process.py:51-55.
 Lib/multiprocessing/process.py	61	65	_cleanup	_cleanup()	modelled	bytecode-wp-w17ae-Lib-multiprocessing-process-py--cleanup	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	77	78	BaseProcess._Popen	_Popen(self)	modelled	bytecode-wp-w12a-Lib-multiprocessing-process-py-BaseProcess--Popen	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/process.py	80	97	BaseProcess.__init__	__init__(self, group=None, target=None, name=None, args=(), kwargs=None, *, daemon=None)	todo		
+Lib/multiprocessing/process.py	80	97	BaseProcess.__init__	__init__(self, group=None, target=None, name=None, args=(), kwargs=None, *, daemon=None)	modelled	bytecode-wp-Lib_multiprocessing_process_py_BaseProcess___init___L80	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	99	101	BaseProcess._check_closed	_check_closed(self)	modelled	bytecode-wp-w12a-Lib-multiprocessing-process-py-BaseProcess--check-closed	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	103	108	BaseProcess.run	run(self)	modelled	bytecode-wp-w19i-Lib-multiprocessing-process-py-BaseProcess-run	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	110	126	BaseProcess.start	start(self)	modelled	bytecode-wp-w12a-Lib-multiprocessing-process-py-BaseProcess-start	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -15,21 +15,21 @@ Lib/multiprocessing/process.py	149	158	BaseProcess.join	join(self, timeout=None)
 Lib/multiprocessing/process.py	160	177	BaseProcess.is_alive	is_alive(self)	modelled	bytecode-wp-w12a-Lib-multiprocessing-process-py-BaseProcess-is-alive	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	179	194	BaseProcess.close	close(self)	modelled	bytecode-wp-w19i-Lib-multiprocessing-process-py-BaseProcess-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	197	198	BaseProcess.name	name(self)	excluded		trivial: returns self._name (:198), one field with no branch.
-Lib/multiprocessing/process.py	201	203	BaseProcess.name	name(self, name)	todo		
+Lib/multiprocessing/process.py	201	203	BaseProcess.name	name(self, name)	modelled	bytecode-wp-Lib_multiprocessing_process_py_BaseProcess_name_L201	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	206	210	BaseProcess.daemon	daemon(self)	modelled	bytecode-wp-w12a-Lib-multiprocessing-process-py-BaseProcess-daemon	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/process.py	213	218	BaseProcess.daemon	daemon(self, daemonic)	todo		
+Lib/multiprocessing/process.py	213	218	BaseProcess.daemon	daemon(self, daemonic)	modelled	bytecode-wp-Lib_multiprocessing_process_py_BaseProcess_daemon_L213	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	221	222	BaseProcess.authkey	authkey(self)	modelled	bytecode-wp-w12a-Lib-multiprocessing-process-py-BaseProcess-authkey	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/process.py	225	229	BaseProcess.authkey	authkey(self, authkey)	todo		
+Lib/multiprocessing/process.py	225	229	BaseProcess.authkey	authkey(self, authkey)	modelled	bytecode-wp-Lib_multiprocessing_process_py_BaseProcess_authkey_L225	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	232	239	BaseProcess.exitcode	exitcode(self)	modelled	bytecode-wp-w12a-Lib-multiprocessing-process-py-BaseProcess-exitcode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	242	250	BaseProcess.ident	ident(self)	modelled	bytecode-wp-w12a-Lib-multiprocessing-process-py-BaseProcess-ident	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	255	264	BaseProcess.sentinel	sentinel(self)	modelled	bytecode-wp-w12a-Lib-multiprocessing-process-py-BaseProcess-sentinel	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/process.py	266	293	BaseProcess.__repr__	__repr__(self)	todo		
-Lib/multiprocessing/process.py	297	340	BaseProcess._bootstrap	_bootstrap(self, parent_sentinel=None)	todo		
-Lib/multiprocessing/process.py	343	346	BaseProcess._after_fork	_after_fork()	todo		
-Lib/multiprocessing/process.py	354	361	AuthenticationString.__reduce__	__reduce__(self)	todo		
+Lib/multiprocessing/process.py	266	293	BaseProcess.__repr__	__repr__(self)	modelled	bytecode-wp-Lib_multiprocessing_process_py_BaseProcess___repr___L266	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/process.py	297	340	BaseProcess._bootstrap	_bootstrap(self, parent_sentinel=None)	modelled	bytecode-wp-Lib_multiprocessing_process_py_BaseProcess__bootstrap_L297	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/process.py	343	346	BaseProcess._after_fork	_after_fork()	modelled	bytecode-wp-Lib_multiprocessing_process_py_BaseProcess__after_fork_L343	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/process.py	354	361	AuthenticationString.__reduce__	__reduce__(self)	modelled	bytecode-wp-Lib_multiprocessing_process_py_AuthenticationString___reduce___L354	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	370	378	_ParentProcess.__init__	__init__(self, name, pid, sentinel)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-process-py--ParentProcess---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	380	382	_ParentProcess.is_alive	is_alive(self)	modelled	bytecode-wp-w12a-Lib-multiprocessing-process-py--ParentProcess-is-alive	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	385	386	_ParentProcess.ident	ident(self)	excluded		trivial: returns self._pid (:386), one field with no branch.
-Lib/multiprocessing/process.py	388	393	_ParentProcess.join	join(self, timeout=None)	todo		
-Lib/multiprocessing/process.py	403	410	_MainProcess.__init__	__init__(self)	todo		
+Lib/multiprocessing/process.py	388	393	_ParentProcess.join	join(self, timeout=None)	modelled	bytecode-wp-Lib_multiprocessing_process_py__ParentProcess_join_L388	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/process.py	403	410	_MainProcess.__init__	__init__(self)	modelled	bytecode-wp-Lib_multiprocessing_process_py__MainProcess___init___L403	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/process.py	421	422	_MainProcess.close	close(self)	excluded		no-behaviour: AST-verified stub in Lib/multiprocessing/process.py:421-422 (docstring/pass/.../raise NotImplementedError only).

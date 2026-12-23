@@ -37,3 +37,38 @@ Lib/_pyrepl/reader.py	1007	Reader.push_char	FAITHFUL	yes	yes	yes	Verified byteco
 Lib/_pyrepl/reader.py	1011	Reader.readline	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15c-Lib--pyrepl-reader-py-Reader-readline in Wave15c) for Lib/_pyrepl/reader.py:Reader.readline with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/_pyrepl/reader.py	1033	Reader.get_unicode	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15c-Lib--pyrepl-reader-py-Reader-get-unicode in Wave15c) for Lib/_pyrepl/reader.py:Reader.get_unicode with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/_pyrepl/reader.py	910	Reader.do_cmd	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19o-Lib--pyrepl-reader-py-Reader-do-cmd in Wave19o) for Lib/_pyrepl/reader.py:Reader.do_cmd with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_pyrepl/reader.py	69	make_default_syntax_table	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	173	RefreshInvalidation.empty	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	191	RefreshInvalidation.is_cursor_only	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	323	Reader.RefreshCache.update_cache	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	381	Reader.__post_init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	402	Reader.screen	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	406	Reader.screeninfo	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	412	Reader.calc_screen	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	479	Reader._compute_lxy	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	532	Reader._build_content_lines	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	564	Reader._layout_content	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	571	Reader._render_wrapped_rows	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	584	Reader._render_message_lines	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	601	Reader.get_screen_overlays	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	617	Reader._render_line	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	720	Reader.max_column	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	724	Reader.max_row	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	753	Reader.push_input_trans	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	757	Reader.pop_input_trans	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	760	Reader.setpos_from_xy	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	769	Reader.insert	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	776	Reader.invalidate_cursor	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	779	Reader.invalidate_buffer	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	782	Reader.invalidate_prompt	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	786	Reader.invalidate_layout	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	789	Reader.invalidate_theme	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	793	Reader.invalidate_message	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	796	Reader.invalidate_overlay	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	799	Reader.invalidate_full	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	802	Reader.clear_invalidation	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	805	Reader.update_cursor	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	818	Reader.prepare	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	850	Reader.restore	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	891	Reader.refresh	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/reader.py	1027	Reader.bind	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/reader.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

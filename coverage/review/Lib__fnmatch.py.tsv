@@ -1,3 +1,8 @@
 file	line	name	verdict	mirror	property	settled	reason
 Lib/fnmatch.py	95	translate	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w1a-Lib-fnmatch-py-translate in Wave1a) for Lib/fnmatch.py:translate with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/fnmatch.py	22	fnmatch	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w20a-Lib-fnmatch-py-fnmatch in Wave20a) for Lib/fnmatch.py:fnmatch with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/fnmatch.py	43	_compile_pattern	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_fnmatch_py__compile_pattern_L43 in Wave21ad) for Lib/fnmatch.py:_compile_pattern with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/fnmatch.py	53	filter	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_fnmatch_py_filter_L53 in Wave21ad) for Lib/fnmatch.py:filter with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/fnmatch.py	70	filterfalse	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_fnmatch_py_filterfalse_L70 in Wave21ad) for Lib/fnmatch.py:filterfalse with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/fnmatch.py	109	_translate	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_fnmatch_py__translate_L109 in Wave21ad) for Lib/fnmatch.py:_translate with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/fnmatch.py	186	_join_translated_parts	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_fnmatch_py__join_translated_parts_L186 in Wave21ad) for Lib/fnmatch.py:_join_translated_parts with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -2,17 +2,17 @@ file	line	endline	name	signature	status	entry	note
 Lib/re/__init__.py	163	166	prefixmatch	prefixmatch(pattern, string, flags=0)	modelled	bytecode-wp-w2b-Lib-re---init---py-prefixmatch	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/re/__init__.py	171	174	fullmatch	fullmatch(pattern, string, flags=0)	modelled	bytecode-wp-w2b-Lib-re---init---py-fullmatch	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/re/__init__.py	176	179	search	search(pattern, string, flags=0)	modelled	bytecode-wp-w2b-Lib-re---init---py-search	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/re/__init__.py	185	210	sub	sub(pattern, repl, string, *args, count=_zero_sentinel, flags=_zero_sentinel)	todo		
-Lib/re/__init__.py	213	240	subn	subn(pattern, repl, string, *args, count=_zero_sentinel, flags=_zero_sentinel)	todo		
-Lib/re/__init__.py	243	269	split	split(pattern, string, *args, maxsplit=_zero_sentinel, flags=_zero_sentinel)	todo		candidates:strsearch-split-char-fast-path,strsearch-split-rsplit-agree
+Lib/re/__init__.py	185	210	sub	sub(pattern, repl, string, *args, count=_zero_sentinel, flags=_zero_sentinel)	modelled	bytecode-wp-Lib_re___init___py_sub_L185	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/re/__init__.py	213	240	subn	subn(pattern, repl, string, *args, count=_zero_sentinel, flags=_zero_sentinel)	modelled	bytecode-wp-Lib_re___init___py_subn_L213	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/re/__init__.py	243	269	split	split(pattern, string, *args, maxsplit=_zero_sentinel, flags=_zero_sentinel)	modelled	bytecode-wp-Lib_re___init___py_split_L243	candidates:strsearch-split-char-fast-path,strsearch-split-rsplit-agree; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/re/__init__.py	272	280	findall	findall(pattern, string, flags=0)	modelled	bytecode-wp-w2b-Lib-re---init---py-findall	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/re/__init__.py	282	287	finditer	finditer(pattern, string, flags=0)	modelled	bytecode-wp-w2b-Lib-re---init---py-finditer	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/re/__init__.py	289	291	compile	compile(pattern, flags=0)	modelled	bytecode-wp-w2b-Lib-re---init---py-compile	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/re/__init__.py	293	297	purge	purge()	modelled	bytecode-wp-w20b-Lib-re---init---py-purge	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/re/__init__.py	307	315	escape	escape(pattern)	modelled	bytecode-wp-w2b-Lib-re---init---py-escape	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/re/__init__.py	332	374	_compile	_compile(pattern, flags)	modelled	textlibs-re-compile-law	
-Lib/re/__init__.py	377	379	_compile_template	_compile_template(pattern, repl)	todo		
-Lib/re/__init__.py	385	386	_pickle	_pickle(p)	todo		
+Lib/re/__init__.py	377	379	_compile_template	_compile_template(pattern, repl)	modelled	bytecode-wp-Lib_re___init___py__compile_template_L377	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/re/__init__.py	385	386	_pickle	_pickle(p)	modelled	bytecode-wp-Lib_re___init___py__pickle_L385	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/re/__init__.py	394	413	Scanner.__init__	__init__(self, lexicon, flags=0)	modelled	textlibs-re-scanner-agrees-compile	
 Lib/re/__init__.py	414	433	Scanner.scan	scan(self, string)	modelled	textlibs-re-scanner-agrees-compile	
 Lib/re/__init__.py	436	442	__getattr__	__getattr__(name)	excluded		deprecated: module __getattr__ for re.__version__, removed in 3.20; it warns, returns a constant and raises AttributeError for anything else

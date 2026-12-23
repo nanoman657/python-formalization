@@ -5,10 +5,10 @@ Lib/multiprocessing/spawn.py	57	64	is_forking	is_forking(argv)	modelled	bytecode
 Lib/multiprocessing/spawn.py	67	80	freeze_support	freeze_support()	modelled	bytecode-wp-w19i-Lib-multiprocessing-spawn-py-freeze-support	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/spawn.py	83	95	get_command_line	get_command_line(**kwds)	modelled	bytecode-wp-w19i-Lib-multiprocessing-spawn-py-get-command-line	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/spawn.py	98	123	spawn_main	spawn_main(pipe_handle, parent_pid=None, tracker_fd=None)	modelled	bytecode-wp-w17af-Lib-multiprocessing-spawn-py-spawn-main	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/spawn.py	126	135	_main	_main(fd, parent_sentinel)	todo		
+Lib/multiprocessing/spawn.py	126	135	_main	_main(fd, parent_sentinel)	modelled	bytecode-wp-Lib_multiprocessing_spawn_py__main_L126	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/spawn.py	138	157	_check_not_importing_main	_check_not_importing_main()	modelled	bytecode-wp-w17af-Lib-multiprocessing-spawn-py--check-not-importing-main	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/spawn.py	160	204	get_preparation_data	get_preparation_data(name)	todo		
-Lib/multiprocessing/spawn.py	212	246	prepare	prepare(data)	todo		
+Lib/multiprocessing/spawn.py	160	204	get_preparation_data	get_preparation_data(name)	modelled	bytecode-wp-Lib_multiprocessing_spawn_py_get_preparation_data_L160	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/spawn.py	212	246	prepare	prepare(data)	modelled	bytecode-wp-Lib_multiprocessing_spawn_py_prepare_L212	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/spawn.py	250	272	_fixup_main_from_name	_fixup_main_from_name(mod_name)	modelled	bytecode-wp-w12c-Lib-multiprocessing-spawn-py--fixup-main-from-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/spawn.py	275	300	_fixup_main_from_path	_fixup_main_from_path(main_path)	modelled	bytecode-wp-w12c-Lib-multiprocessing-spawn-py--fixup-main-from-path	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/spawn.py	303	307	import_main_path	import_main_path(main_path)	modelled	bytecode-wp-w18k-Lib-multiprocessing-spawn-py-import-main-path	bytecode-wp (CPython 3.15.2, E37 external spec)

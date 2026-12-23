@@ -4,7 +4,7 @@ Lib/asyncio/runners.py	59	61	Runner.__enter__	__enter__(self)	modelled	bytecode-
 Lib/asyncio/runners.py	63	64	Runner.__exit__	__exit__(self, exc_type, exc_val, exc_tb)	modelled	bytecode-wp-w18a-Lib-asyncio-runners-py-Runner---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/runners.py	66	81	Runner.close	close(self)	modelled	bytecode-wp-w17q-Lib-asyncio-runners-py-Runner-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/runners.py	83	86	Runner.get_loop	get_loop(self)	modelled	bytecode-wp-w18a-Lib-asyncio-runners-py-Runner-get-loop	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/runners.py	88	139	Runner.run	run(self, coro, *, context=None)	todo		
+Lib/asyncio/runners.py	88	139	Runner.run	run(self, coro, *, context=None)	modelled	bytecode-wp-Lib_asyncio_runners_py_Runner_run_L88	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/runners.py	141	158	Runner._lazy_init	_lazy_init(self)	modelled	bytecode-wp-w17q-Lib-asyncio-runners-py-Runner--lazy-init	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/runners.py	160	167	Runner._on_sigint	_on_sigint(self, signum, frame, main_task)	modelled	bytecode-wp-w10b-Lib-asyncio-runners-py-Runner--on-sigint	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/runners.py	170	205	run	run(main, *, debug=None, loop_factory=None)	modelled	bytecode-wp-w17q-Lib-asyncio-runners-py-run	bytecode-wp (CPython 3.15.2, E37 external spec)

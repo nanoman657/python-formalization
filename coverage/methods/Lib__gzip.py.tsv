@@ -1,18 +1,18 @@
 file	line	endline	name	signature	status	entry	note
-Lib/gzip.py	33	76	open	open(filename, mode='rb', compresslevel=_COMPRESS_LEVEL_TRADEOFF, encoding=None, errors=None, newline=None)	todo		changed-in-3.15:
+Lib/gzip.py	33	76	open	open(filename, mode='rb', compresslevel=_COMPRESS_LEVEL_TRADEOFF, encoding=None, errors=None, newline=None)	modelled	bytecode-wp-Lib_gzip_py_open_L33	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	78	81	write32u	write32u(output, value)	modelled	bytecode-wp-w8a-Lib-gzip-py-write32u	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	88	92	_PaddedFile.__init__	__init__(self, f, prepend=b'')	modelled	bytecode-wp-w17g-Lib-gzip-py--PaddedFile---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	94	105	_PaddedFile.read	read(self, size)	modelled	bytecode-wp-w8a-Lib-gzip-py--PaddedFile-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	107	114	_PaddedFile.prepend	prepend(self, prepend=b'')	modelled	bytecode-wp-w8a-Lib-gzip-py--PaddedFile-prepend	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/gzip.py	116	119	_PaddedFile.seek	seek(self, off)	todo		candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class
+Lib/gzip.py	116	119	_PaddedFile.seek	seek(self, off)	modelled	bytecode-wp-Lib_gzip_py__PaddedFile_seek_L116	candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	121	122	_PaddedFile.seekable	seekable(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/gzip.py:121-122.
-Lib/gzip.py	131	132	_WriteBufferStream.__init__	__init__(self, gzip_file)	todo		
+Lib/gzip.py	131	132	_WriteBufferStream.__init__	__init__(self, gzip_file)	modelled	bytecode-wp-Lib_gzip_py__WriteBufferStream___init___L131	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	134	138	_WriteBufferStream.write	write(self, data)	modelled	bytecode-wp-w8a-Lib-gzip-py--WriteBufferStream-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	140	141	_WriteBufferStream.seekable	seekable(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/gzip.py:140-141.
 Lib/gzip.py	143	144	_WriteBufferStream.writable	writable(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/gzip.py:143-144.
-Lib/gzip.py	160	259	GzipFile.__init__	__init__(self, filename=None, mode=None, compresslevel=_COMPRESS_LEVEL_TRADEOFF, fileobj=None, mtime=None)	todo		changed-in-3.15:
-Lib/gzip.py	262	264	GzipFile.mtime	mtime(self)	todo		
-Lib/gzip.py	266	268	GzipFile.__repr__	__repr__(self)	todo		
+Lib/gzip.py	160	259	GzipFile.__init__	__init__(self, filename=None, mode=None, compresslevel=_COMPRESS_LEVEL_TRADEOFF, fileobj=None, mtime=None)	modelled	bytecode-wp-Lib_gzip_py_GzipFile___init___L160	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gzip.py	262	264	GzipFile.mtime	mtime(self)	modelled	bytecode-wp-Lib_gzip_py_GzipFile_mtime_L262	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gzip.py	266	268	GzipFile.__repr__	__repr__(self)	modelled	bytecode-wp-Lib_gzip_py_GzipFile___repr___L266	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	270	274	GzipFile._init_write	_init_write(self, filename)	modelled	bytecode-wp-w17h-Lib-gzip-py-GzipFile--init-write	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	276	279	GzipFile.tell	tell(self)	modelled	bytecode-wp-w20f-Lib-gzip-py-GzipFile-tell	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	281	313	GzipFile._write_gzip_header	_write_gzip_header(self, compresslevel)	modelled	bytecode-wp-w8a-Lib-gzip-py-GzipFile--write-gzip-header	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -35,16 +35,16 @@ Lib/gzip.py	435	436	GzipFile.writable	writable(self)	modelled	bytecode-wp-w8a-Li
 Lib/gzip.py	438	439	GzipFile.seekable	seekable(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/gzip.py:438-439.
 Lib/gzip.py	441	462	GzipFile.seek	seek(self, offset, whence=io.SEEK_SET)	modelled	bytecode-wp-w8a-Lib-gzip-py-GzipFile-seek	candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	464	466	GzipFile.readline	readline(self, size=-1)	modelled	bytecode-wp-w20f-Lib-gzip-py-GzipFile-readline	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/gzip.py	468	474	GzipFile.__del__	__del__(self)	todo		
+Lib/gzip.py	468	474	GzipFile.__del__	__del__(self)	modelled	bytecode-wp-Lib_gzip_py_GzipFile___del___L468	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	476	489	_read_exact	_read_exact(fp, n)	modelled	bytecode-wp-w8a-Lib-gzip-py--read-exact	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	492	507	_read_until_null	_read_until_null(fp, crc=None)	modelled	bytecode-wp-w8a-Lib-gzip-py--read-until-null	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	510	559	_read_gzip_header	_read_gzip_header(fp)	modelled	bytecode-wp-w8b-Lib-gzip-py--read-gzip-header	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/gzip.py	563	568	_GzipReader.__init__	__init__(self, fp)	todo		
+Lib/gzip.py	563	568	_GzipReader.__init__	__init__(self, fp)	modelled	bytecode-wp-Lib_gzip_py__GzipReader___init___L563	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	570	572	_GzipReader._init_read	_init_read(self)	modelled	bytecode-wp-w8b-Lib-gzip-py--GzipReader--init-read	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	574	579	_GzipReader._read_gzip_header	_read_gzip_header(self)	modelled	bytecode-wp-w8b-Lib-gzip-py--GzipReader--read-gzip-header	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	581	632	_GzipReader.read	read(self, size=-1)	modelled	bytecode-wp-w8b-Lib-gzip-py--GzipReader-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	634	653	_GzipReader._read_eof	_read_eof(self)	modelled	bytecode-wp-w8b-Lib-gzip-py--GzipReader--read-eof	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	655	657	_GzipReader._rewind	_rewind(self)	modelled	bytecode-wp-w17h-Lib-gzip-py--GzipReader--rewind	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/gzip.py	660	676	compress	compress(data, compresslevel=_COMPRESS_LEVEL_TRADEOFF, *, mtime=0)	modelled	bytecode-wp-w8b-Lib-gzip-py-compress	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/gzip.py	679	701	decompress	decompress(data)	todo		
-Lib/gzip.py	704	751	main	main()	todo		changed-in-3.15: candidates:calstat-calendar-main-checks,calstat-calendar-main-month-output
+Lib/gzip.py	679	701	decompress	decompress(data)	modelled	bytecode-wp-Lib_gzip_py_decompress_L679	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/gzip.py	704	751	main	main()	modelled	bytecode-wp-Lib_gzip_py_main_L704	bytecode-wp (CPython 3.15.2, E37 external spec)

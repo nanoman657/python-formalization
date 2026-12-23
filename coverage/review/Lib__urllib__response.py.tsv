@@ -10,3 +10,4 @@ Lib/urllib/response.py	71	addinfourl.__init__	FAITHFUL	yes	yes	yes	Verified byte
 Lib/urllib/response.py	77	addinfourl.status	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self.code (:78), one field with no branch.
 Lib/urllib/response.py	80	addinfourl.getcode	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self.code (:81), one field with no branch.
 Lib/urllib/response.py	83	addinfourl.geturl	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self.url (:84), one field with no branch.
+Lib/urllib/response.py	19	addbase.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_urllib_response_py_addbase___init___L19 in Wave21by) for Lib/urllib/response.py:addbase.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

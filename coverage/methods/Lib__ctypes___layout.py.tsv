@@ -2,5 +2,5 @@ file	line	endline	name	signature	status	entry	note
 Lib/ctypes/_layout.py	14	17	round_down	round_down(n, multiple)	modelled	bytecode-wp-w10i-Lib-ctypes--layout-py-round-down	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ctypes/_layout.py	19	22	round_up	round_up(n, multiple)	modelled	bytecode-wp-w10j-Lib-ctypes--layout-py-round-up	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ctypes/_layout.py	28	40	StructUnionLayout.__init__	__init__(self, fields, size, align, format_spec)	excluded		trivial: AST-verified field-only __init__ in Lib/ctypes/_layout.py:28-40.
-Lib/ctypes/_layout.py	43	323	get_layout	get_layout(cls, input_fields, is_struct, base)	todo		
+Lib/ctypes/_layout.py	43	323	get_layout	get_layout(cls, input_fields, is_struct, base)	modelled	bytecode-wp-Lib_ctypes__layout_py_get_layout_L43	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ctypes/_layout.py	326	331	padding_spec	padding_spec(padding)	modelled	bytecode-wp-w10j-Lib-ctypes--layout-py-padding-spec	bytecode-wp (CPython 3.15.2, E37 external spec)

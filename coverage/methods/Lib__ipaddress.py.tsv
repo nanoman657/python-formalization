@@ -4,16 +4,16 @@ Lib/ipaddress.py	54	80	ip_network	ip_network(address, strict=True)	modelled	byte
 Lib/ipaddress.py	83	114	ip_interface	ip_interface(address)	modelled	bytecode-wp-w17a-Lib-ipaddress-py-ip-interface	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	117	134	v4_int_to_packed	v4_int_to_packed(address)	modelled	bytecode-wp-w17a-Lib-ipaddress-py-v4-int-to-packed	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	137	150	v6_int_to_packed	v6_int_to_packed(address)	modelled	bytecode-wp-w17a-Lib-ipaddress-py-v6-int-to-packed	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ipaddress.py	153	158	_split_optional_netmask	_split_optional_netmask(address)	todo		
-Lib/ipaddress.py	161	178	_find_address_range	_find_address_range(addresses)	todo		
+Lib/ipaddress.py	153	158	_split_optional_netmask	_split_optional_netmask(address)	modelled	bytecode-wp-Lib_ipaddress_py__split_optional_netmask_L153	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ipaddress.py	161	178	_find_address_range	_find_address_range(addresses)	modelled	bytecode-wp-Lib_ipaddress_py__find_address_range_L161	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	181	194	_count_righthand_zero_bits	_count_righthand_zero_bits(number, bits)	modelled	ipaddress-crzb-exact,ipaddress-prefix-from-ip-int,ipaddress-summarize-exact-cover	
-Lib/ipaddress.py	197	249	summarize_address_range	summarize_address_range(first, last)	todo		review: The TypeError branches for non-addresses and mixed versions (:223-228) and 'unknown IP version' (:236-237) are not modelled (the model takes two Nats), and SummarizeExactCover only asks for valid networks that tile first..last, so a version yielding one /32 per address passes: the largest-aligned-block choice that makes it a summary is unpinned.
-Lib/ipaddress.py	252	298	_collapse_addresses_internal	_collapse_addresses_internal(addresses)	todo		
-Lib/ipaddress.py	301	352	collapse_addresses	collapse_addresses(addresses)	todo		
+Lib/ipaddress.py	197	249	summarize_address_range	summarize_address_range(first, last)	modelled	bytecode-wp-Lib_ipaddress_py_summarize_address_range_L197	review: The TypeError branches for non-addresses and mixed versions (:223-228) and 'unknown IP version' (:236-237) are not modelled (the model takes two Nats), and SummarizeExactCover only asks for valid networks that tile first..last, so a version yielding one /32 per address passes: the largest-aligned-block choice that makes it a summary is unpinned.; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ipaddress.py	252	298	_collapse_addresses_internal	_collapse_addresses_internal(addresses)	modelled	bytecode-wp-Lib_ipaddress_py__collapse_addresses_internal_L252	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ipaddress.py	301	352	collapse_addresses	collapse_addresses(addresses)	modelled	bytecode-wp-Lib_ipaddress_py_collapse_addresses_L301	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	355	377	get_mixed_type_key	get_mixed_type_key(obj)	modelled	bytecode-wp-w17a-Lib-ipaddress-py-get-mixed-type-key	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ipaddress.py	387	389	_IPAddressBase.exploded	exploded(self)	todo		
+Lib/ipaddress.py	387	389	_IPAddressBase.exploded	exploded(self)	modelled	bytecode-wp-Lib_ipaddress_py__IPAddressBase_exploded_L387	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	392	394	_IPAddressBase.compressed	compressed(self)	modelled	bytecode-wp-w20a-Lib-ipaddress-py--IPAddressBase-compressed	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ipaddress.py	397	405	_IPAddressBase.reverse_pointer	reverse_pointer(self)	todo		
+Lib/ipaddress.py	397	405	_IPAddressBase.reverse_pointer	reverse_pointer(self)	modelled	bytecode-wp-Lib_ipaddress_py__IPAddressBase_reverse_pointer_L397	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	407	414	_IPAddressBase._check_int_address	_check_int_address(self, address)	modelled	ipaddress-v4-init-int-bytes,ipaddress-v6-init-int-bytes	
 Lib/ipaddress.py	416	421	_IPAddressBase._check_packed_address	_check_packed_address(self, address, expected_len)	modelled	ipaddress-v4-init-int-bytes,ipaddress-v6-init-int-bytes	
 Lib/ipaddress.py	424	434	_IPAddressBase._ip_int_from_prefix	_ip_int_from_prefix(cls, prefixlen)	modelled	ipaddress-ip-int-from-prefix	
@@ -21,7 +21,7 @@ Lib/ipaddress.py	437	459	_IPAddressBase._prefix_from_ip_int	_prefix_from_ip_int(
 Lib/ipaddress.py	462	464	_IPAddressBase._report_invalid_netmask	_report_invalid_netmask(cls, netmask_str)	modelled	ipaddress-prefix-from-ip-string,ipaddress-prefix-string,ipaddress-v4-mask-int,ipaddress-v4-mask-roundtrip	
 Lib/ipaddress.py	467	489	_IPAddressBase._prefix_from_prefix_string	_prefix_from_prefix_string(cls, prefixlen_str)	modelled	ipaddress-prefix-string,ipaddress-v4-mask-int,ipaddress-v4-mask-roundtrip	
 Lib/ipaddress.py	492	523	_IPAddressBase._prefix_from_ip_string	_prefix_from_ip_string(cls, ip_str)	modelled	ipaddress-prefix-from-ip-string,ipaddress-v4-mask-doc-rule,ipaddress-v4-mask-roundtrip	
-Lib/ipaddress.py	526	547	_IPAddressBase._split_addr_prefix	_split_addr_prefix(cls, address)	todo		
+Lib/ipaddress.py	526	547	_IPAddressBase._split_addr_prefix	_split_addr_prefix(cls, address)	modelled	bytecode-wp-Lib_ipaddress_py__IPAddressBase__split_addr_prefix_L526	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	549	550	_IPAddressBase.__reduce__	__reduce__(self)	modelled	bytecode-wp-w20a-Lib-ipaddress-py--IPAddressBase---reduce--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	566	567	_BaseAddress.__int__	__int__(self)	excluded		trivial: returns self._ip (:567), one field with no branch.
 Lib/ipaddress.py	569	574	_BaseAddress.__eq__	__eq__(self, other)	modelled	bytecode-wp-w17a-Lib-ipaddress-py--BaseAddress---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -31,9 +31,9 @@ Lib/ipaddress.py	593	596	_BaseAddress.__sub__	__sub__(self, other)	modelled	byte
 Lib/ipaddress.py	598	599	_BaseAddress.__repr__	__repr__(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py--BaseAddress---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	601	602	_BaseAddress.__str__	__str__(self)	modelled	ipaddress-v4-text-canonical,ipaddress-v4-text-roundtrip	
 Lib/ipaddress.py	604	605	_BaseAddress.__hash__	__hash__(self)	modelled	bytecode-wp-w20a-Lib-ipaddress-py--BaseAddress---hash--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ipaddress.py	607	608	_BaseAddress._get_address_key	_get_address_key(self)	todo		
+Lib/ipaddress.py	607	608	_BaseAddress._get_address_key	_get_address_key(self)	modelled	bytecode-wp-Lib_ipaddress_py__BaseAddress__get_address_key_L607	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	610	611	_BaseAddress.__reduce__	__reduce__(self)	modelled	bytecode-wp-w20a-Lib-ipaddress-py--BaseAddress---reduce--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ipaddress.py	613	660	_BaseAddress.__format__	__format__(self, fmt)	todo		candidates:coll-userstring-format-spec
+Lib/ipaddress.py	613	660	_BaseAddress.__format__	__format__(self, fmt)	modelled	bytecode-wp-Lib_ipaddress_py__BaseAddress___format___L613	candidates:coll-userstring-format-spec; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	671	672	_BaseNetwork.__repr__	__repr__(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py--BaseNetwork---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	674	675	_BaseNetwork.__str__	__str__(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py--BaseNetwork---str--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	677	687	_BaseNetwork.hosts	hosts(self)	modelled	ipaddress-hosts-doc	
@@ -45,30 +45,30 @@ Lib/ipaddress.py	728	729	_BaseNetwork.__hash__	__hash__(self)	modelled	bytecode-
 Lib/ipaddress.py	731	741	_BaseNetwork.__contains__	__contains__(self, other)	modelled	ipaddress-contains-mem,ipaddress-overlaps-share	
 Lib/ipaddress.py	743	748	_BaseNetwork.overlaps	overlaps(self, other)	modelled	ipaddress-overlaps-share	
 Lib/ipaddress.py	751	753	_BaseNetwork.broadcast_address	broadcast_address(self)	modelled	ipaddress-hosts-doc	
-Lib/ipaddress.py	756	757	_BaseNetwork.hostmask	hostmask(self)	todo		
+Lib/ipaddress.py	756	757	_BaseNetwork.hostmask	hostmask(self)	modelled	bytecode-wp-Lib_ipaddress_py__BaseNetwork_hostmask_L756	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	760	761	_BaseNetwork.with_prefixlen	with_prefixlen(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py--BaseNetwork-with-prefixlen	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	764	765	_BaseNetwork.with_netmask	with_netmask(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py--BaseNetwork-with-netmask	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	768	769	_BaseNetwork.with_hostmask	with_hostmask(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py--BaseNetwork-with-hostmask	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	772	774	_BaseNetwork.num_addresses	num_addresses(self)	modelled	ipaddress-hosts-doc	
-Lib/ipaddress.py	777	782	_BaseNetwork._address_class	_address_class(self)	todo		
+Lib/ipaddress.py	777	782	_BaseNetwork._address_class	_address_class(self)	modelled	bytecode-wp-Lib_ipaddress_py__BaseNetwork__address_class_L777	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	785	786	_BaseNetwork.prefixlen	prefixlen(self)	excluded		trivial: returns self._prefixlen (:786), one field with no branch.
 Lib/ipaddress.py	788	861	_BaseNetwork.address_exclude	address_exclude(self, other)	modelled	ipaddress-address-exclude-partition,ipaddress-address-exclude-scoped,ipaddress-address-exclude-total	
 Lib/ipaddress.py	863	909	_BaseNetwork.compare_networks	compare_networks(self, other)	modelled	bytecode-wp-w4a-Lib-ipaddress-py--BaseNetwork-compare-networks	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ipaddress.py	911	919	_BaseNetwork._get_networks_key	_get_networks_key(self)	todo		
+Lib/ipaddress.py	911	919	_BaseNetwork._get_networks_key	_get_networks_key(self)	modelled	bytecode-wp-Lib_ipaddress_py__BaseNetwork__get_networks_key_L911	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	921	972	_BaseNetwork.subnets	subnets(self, prefixlen_diff=1, new_prefix=None)	modelled	ipaddress-address-exclude-partition,ipaddress-address-exclude-scoped,ipaddress-address-exclude-total,ipaddress-subnets-args,ipaddress-subnets-partition,ipaddress-subnets-validation	
 Lib/ipaddress.py	974	1013	_BaseNetwork.supernet	supernet(self, prefixlen_diff=1, new_prefix=None)	modelled	ipaddress-supernet-args,ipaddress-supernet-contains,ipaddress-supernet-validation	
 Lib/ipaddress.py	1016	1025	_BaseNetwork.is_multicast	is_multicast(self)	modelled	bytecode-wp-w20a-Lib-ipaddress-py--BaseNetwork-is-multicast	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ipaddress.py	1028	1037	_BaseNetwork._is_subnet_of	_is_subnet_of(a, b)	todo		review: The TypeError for mixed versions (:1031-1032) and the AttributeError-to-TypeError path for non-networks (:1035-1037) are not modelled, and SubnetOfMem assumes a.bits = b.bits.
+Lib/ipaddress.py	1028	1037	_BaseNetwork._is_subnet_of	_is_subnet_of(a, b)	modelled	bytecode-wp-Lib_ipaddress_py__BaseNetwork__is_subnet_of_L1028	review: The TypeError for mixed versions (:1031-1032) and the AttributeError-to-TypeError path for non-networks (:1035-1037) are not modelled, and SubnetOfMem assumes a.bits = b.bits.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1039	1041	_BaseNetwork.subnet_of	subnet_of(self, other)	modelled	ipaddress-address-exclude-partition,ipaddress-address-exclude-scoped,ipaddress-address-exclude-total,ipaddress-subnet-of-mem,ipaddress-subnet-of-scope-blind	
 Lib/ipaddress.py	1043	1045	_BaseNetwork.supernet_of	supernet_of(self, other)	modelled	ipaddress-supernet-of-mem	
 Lib/ipaddress.py	1048	1057	_BaseNetwork.is_reserved	is_reserved(self)	modelled	bytecode-wp-w20a-Lib-ipaddress-py--BaseNetwork-is-reserved	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ipaddress.py	1060	1068	_BaseNetwork.is_link_local	is_link_local(self)	todo		
+Lib/ipaddress.py	1060	1068	_BaseNetwork.is_link_local	is_link_local(self)	modelled	bytecode-wp-Lib_ipaddress_py__BaseNetwork_is_link_local_L1060	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1071	1085	_BaseNetwork.is_private	is_private(self)	modelled	bytecode-wp-w19a-Lib-ipaddress-py--BaseNetwork-is-private	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1088	1096	_BaseNetwork.is_global	is_global(self)	modelled	bytecode-wp-w20a-Lib-ipaddress-py--BaseNetwork-is-global	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1099	1108	_BaseNetwork.is_unspecified	is_unspecified(self)	modelled	bytecode-wp-w20a-Lib-ipaddress-py--BaseNetwork-is-unspecified	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1111	1120	_BaseNetwork.is_loopback	is_loopback(self)	modelled	bytecode-wp-w20a-Lib-ipaddress-py--BaseNetwork-is-loopback	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ipaddress.py	1150	1151	_BaseV4._explode_shorthand_ip_string	_explode_shorthand_ip_string(self)	todo		
-Lib/ipaddress.py	1154	1177	_BaseV4._make_netmask	_make_netmask(cls, arg)	todo		review: The _netmask_cache lookup and store (:1162, :1176-1177) are not modelled, though they decide the result for keys equal to a cached int (24.0 or True hit the entry of 24 or 1; uncached, 24.0 reaches .isascii() and raises AttributeError) and raise TypeError for unhashable args; rejection of invalid string masks is in no proven theorem.
+Lib/ipaddress.py	1150	1151	_BaseV4._explode_shorthand_ip_string	_explode_shorthand_ip_string(self)	modelled	bytecode-wp-Lib_ipaddress_py__BaseV4__explode_shorthand_ip_string_L1150	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ipaddress.py	1154	1177	_BaseV4._make_netmask	_make_netmask(cls, arg)	modelled	bytecode-wp-Lib_ipaddress_py__BaseV4__make_netmask_L1154	review: The _netmask_cache lookup and store (:1162, :1176-1177) are not modelled, though they decide the result for keys equal to a cached int (24.0 or True hit the entry of 24 or 1; uncached, 24.0 reaches .isascii() and raises AttributeError) and raise TypeError for unhashable args; rejection of invalid string masks is in no proven theorem.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1180	1203	_BaseV4._ip_int_from_string	_ip_int_from_string(cls, ip_str)	modelled	bytecode-wp-w4a-Lib-ipaddress-py--BaseV4--ip-int-from-string	review: V4Canonical, V4RoundTrip and V4StrRefusals reach it only through IPv4Address, which refuses '/' first, and PrefixFromIpStringSpec matches on ipIntFromString4 itself, so for strings holding '/' that _prefix_from_ip_string passes it directly (a tuple mask such as ('10.0.0.0', '255.0.0.0/8')) a version accepting them passes every theorem.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1206	1239	_BaseV4._parse_octet	_parse_octet(cls, octet_str)	modelled	ipaddress-prefix-from-ip-string,ipaddress-v4-parse-octet,ipaddress-v4-str-refusals,ipaddress-v4-text-canonical,ipaddress-v4-text-roundtrip,ipaddress-v6-parse-spellings	
 Lib/ipaddress.py	1242	1252	_BaseV4._string_from_ip_int	_string_from_ip_int(cls, ip_int)	modelled	bytecode-wp-w1a-Lib-ipaddress-py--BaseV4--string-from-ip-int	review: toBytes4 reduces each byte mod 256, so for ip_int >= 2**32 or < 0 the model prints a wrapped quad (2**32 gives '0.0.0.0') where ip_int.to_bytes(4, 'big') at :1252 raises OverflowError; that failure path is not modelled, and the theorems use only in-range ints.; bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -76,15 +76,15 @@ Lib/ipaddress.py	1254	1261	_BaseV4._reverse_pointer	_reverse_pointer(self)	model
 Lib/ipaddress.py	1269	1302	IPv4Address.__init__	__init__(self, address)	modelled	ipaddress-v4-init-int-bytes,ipaddress-v4-str-refusals,ipaddress-v4-text-canonical,ipaddress-v4-text-roundtrip,ipaddress-v6-parse-refusals,ipaddress-v6-parse-spellings	
 Lib/ipaddress.py	1305	1307	IPv4Address.packed	packed(self)	modelled	bytecode-wp-w20a-Lib-ipaddress-py-IPv4Address-packed	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1310	1318	IPv4Address.is_reserved	is_reserved(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py-IPv4Address-is-reserved	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ipaddress.py	1322	1340	IPv4Address.is_private	is_private(self)	todo		
-Lib/ipaddress.py	1344	1358	IPv4Address.is_global	is_global(self)	todo		
+Lib/ipaddress.py	1322	1340	IPv4Address.is_private	is_private(self)	modelled	bytecode-wp-Lib_ipaddress_py_IPv4Address_is_private_L1322	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ipaddress.py	1344	1358	IPv4Address.is_global	is_global(self)	modelled	bytecode-wp-Lib_ipaddress_py_IPv4Address_is_global_L1344	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1361	1369	IPv4Address.is_multicast	is_multicast(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py-IPv4Address-is-multicast	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1372	1380	IPv4Address.is_unspecified	is_unspecified(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py-IPv4Address-is-unspecified	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1383	1390	IPv4Address.is_loopback	is_loopback(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py-IPv4Address-is-loopback	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1393	1400	IPv4Address.is_link_local	is_link_local(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py-IPv4Address-is-link-local	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1403	1410	IPv4Address.ipv6_mapped	ipv6_mapped(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py-IPv4Address-ipv6-mapped	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1415	1421	IPv4Interface.__init__	__init__(self, address)	modelled	bytecode-wp-w4a-Lib-ipaddress-py-IPv4Interface---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ipaddress.py	1424	1425	IPv4Interface.hostmask	hostmask(self)	todo		
+Lib/ipaddress.py	1424	1425	IPv4Interface.hostmask	hostmask(self)	modelled	bytecode-wp-Lib_ipaddress_py_IPv4Interface_hostmask_L1424	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1427	1429	IPv4Interface.__str__	__str__(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py-IPv4Interface---str--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1431	1441	IPv4Interface.__eq__	__eq__(self, other)	modelled	bytecode-wp-w6a-Lib-ipaddress-py-IPv4Interface---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1443	1453	IPv4Interface.__lt__	__lt__(self, other)	modelled	bytecode-wp-w6a-Lib-ipaddress-py-IPv4Interface---lt--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -94,13 +94,13 @@ Lib/ipaddress.py	1465	1467	IPv4Interface.with_prefixlen	with_prefixlen(self)	mod
 Lib/ipaddress.py	1470	1472	IPv4Interface.with_netmask	with_netmask(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py-IPv4Interface-with-netmask	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1475	1477	IPv4Interface.with_hostmask	with_hostmask(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py-IPv4Interface-with-hostmask	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1480	1481	IPv4Interface.is_unspecified	is_unspecified(self)	modelled	ipaddress-iface-unspecified	
-Lib/ipaddress.py	1499	1549	IPv4Network.__init__	__init__(self, address, strict=True)	todo		
-Lib/ipaddress.py	1553	1563	IPv4Network.is_global	is_global(self)	todo		
+Lib/ipaddress.py	1499	1549	IPv4Network.__init__	__init__(self, address, strict=True)	modelled	bytecode-wp-Lib_ipaddress_py_IPv4Network___init___L1499	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/ipaddress.py	1553	1563	IPv4Network.is_global	is_global(self)	modelled	bytecode-wp-Lib_ipaddress_py_IPv4Network_is_global_L1553	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1629	1646	_BaseV6._make_netmask	_make_netmask(cls, arg)	modelled	bytecode-wp-w4a-Lib-ipaddress-py--BaseV6--make-netmask	review: MaskInt states only int and str arguments, and the cache-dependent result for a non-int number such as 64.0 (AttributeError on a miss, the cached prefix on a hit, :1637) is refuted only at bits = 32 (NetmaskCacheTransparent, an entry whose pyFns name only _BaseV4), so for IPv6 it is in no theorem; the model's claim that other arguments raise AttributeError is also false for bytes and unhashable masks.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1649	1759	_BaseV6._ip_int_from_string	_ip_int_from_string(cls, ip_str)	modelled	ipaddress-exploded-by-case,ipaddress-v6-parse-refusals,ipaddress-v6-parse-spellings,ipaddress-v6-text-roundtrip	
 Lib/ipaddress.py	1762	1785	_BaseV6._parse_hextet	_parse_hextet(cls, hextet_str)	modelled	ipaddress-v6-parse-hextet,ipaddress-v6-parse-refusals,ipaddress-v6-parse-spellings,ipaddress-v6-text-roundtrip	
 Lib/ipaddress.py	1788	1833	_BaseV6._compress_hextets	_compress_hextets(cls, hextets)	modelled	ipaddress-v6-text-roundtrip	
-Lib/ipaddress.py	1836	1859	_BaseV6._string_from_ip_int	_string_from_ip_int(cls, ip_int=None)	todo		review: The ip_int=None default (:1849-1850) and the documented ValueError for ip_int > _ALL_ONES (:1852-1853) are not modelled (CompressRFC5952 assumes n < 2**128), and Compress6.lean cites them as :1851-1852 and :1854-1855, the 3.14.7 lines.
+Lib/ipaddress.py	1836	1859	_BaseV6._string_from_ip_int	_string_from_ip_int(cls, ip_int=None)	modelled	bytecode-wp-Lib_ipaddress_py__BaseV6__string_from_ip_int_L1836	review: The ip_int=None default (:1849-1850) and the documented ValueError for ip_int > _ALL_ONES (:1852-1853) are not modelled (CompressRFC5952 assumes n < 2**128), and Compress6.lean cites them as :1851-1852 and :1854-1855, the 3.14.7 lines.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1861	1884	_BaseV6._explode_shorthand_ip_string	_explode_shorthand_ip_string(self)	modelled	ipaddress-exploded-by-case,ipaddress-exploded-hextets,ipaddress-exploded-keeps-suffix,ipaddress-exploded-total	
 Lib/ipaddress.py	1886	1893	_BaseV6._reverse_pointer	_reverse_pointer(self)	modelled	bytecode-wp-w6a-Lib-ipaddress-py--BaseV6--reverse-pointer	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	1896	1913	_BaseV6._split_scope_id	_split_scope_id(ip_str)	modelled	ipaddress-v6-split-scope,ipaddress-v6-text-roundtrip	
@@ -115,10 +115,10 @@ Lib/ipaddress.py	2017	2018	IPv6Address.__reduce__	__reduce__(self)	modelled	byte
 Lib/ipaddress.py	2021	2030	IPv6Address.scope_id	scope_id(self)	excluded		trivial: returns self._scope_id (:2030), one field with no branch.
 Lib/ipaddress.py	2033	2035	IPv6Address.packed	packed(self)	modelled	bytecode-wp-w20a-Lib-ipaddress-py-IPv6Address-packed	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	2038	2049	IPv6Address.is_multicast	is_multicast(self)	modelled	bytecode-wp-w6a-Lib-ipaddress-py-IPv6Address-is-multicast	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ipaddress.py	2052	2063	IPv6Address.is_reserved	is_reserved(self)	todo		
+Lib/ipaddress.py	2052	2063	IPv6Address.is_reserved	is_reserved(self)	modelled	bytecode-wp-Lib_ipaddress_py_IPv6Address_is_reserved_L2052	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	2066	2076	IPv6Address.is_link_local	is_link_local(self)	modelled	bytecode-wp-w6a-Lib-ipaddress-py-IPv6Address-is-link-local	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	2079	2090	IPv6Address.is_site_local	is_site_local(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py-IPv6Address-is-site-local	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ipaddress.py	2094	2115	IPv6Address.is_private	is_private(self)	todo		
+Lib/ipaddress.py	2094	2115	IPv6Address.is_private	is_private(self)	modelled	bytecode-wp-Lib_ipaddress_py_IPv6Address_is_private_L2094	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	2118	2135	IPv6Address.is_global	is_global(self)	modelled	bytecode-wp-w6a-Lib-ipaddress-py-IPv6Address-is-global	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	2138	2149	IPv6Address.is_unspecified	is_unspecified(self)	modelled	bytecode-wp-w6a-Lib-ipaddress-py-IPv6Address-is-unspecified	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	2152	2163	IPv6Address.is_loopback	is_loopback(self)	modelled	bytecode-wp-w6a-Lib-ipaddress-py-IPv6Address-is-loopback	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -126,7 +126,7 @@ Lib/ipaddress.py	2166	2176	IPv6Address.ipv4_mapped	ipv4_mapped(self)	modelled	ip
 Lib/ipaddress.py	2179	2191	IPv6Address.teredo	teredo(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py-IPv6Address-teredo	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	2194	2204	IPv6Address.sixtofour	sixtofour(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py-IPv6Address-sixtofour	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	2209	2215	IPv6Interface.__init__	__init__(self, address)	modelled	bytecode-wp-w4a-Lib-ipaddress-py-IPv6Interface---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ipaddress.py	2218	2219	IPv6Interface.hostmask	hostmask(self)	todo		
+Lib/ipaddress.py	2218	2219	IPv6Interface.hostmask	hostmask(self)	modelled	bytecode-wp-Lib_ipaddress_py_IPv6Interface_hostmask_L2218	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	2221	2223	IPv6Interface.__str__	__str__(self)	modelled	bytecode-wp-w17a-Lib-ipaddress-py-IPv6Interface---str--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	2225	2235	IPv6Interface.__eq__	__eq__(self, other)	modelled	bytecode-wp-w6a-Lib-ipaddress-py-IPv6Interface---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	2237	2247	IPv6Interface.__lt__	__lt__(self, other)	modelled	bytecode-wp-w6a-Lib-ipaddress-py-IPv6Interface---lt--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -137,7 +137,7 @@ Lib/ipaddress.py	2264	2266	IPv6Interface.with_netmask	with_netmask(self)	modelle
 Lib/ipaddress.py	2269	2271	IPv6Interface.with_hostmask	with_hostmask(self)	modelled	bytecode-wp-w1a-Lib-ipaddress-py-IPv6Interface-with-hostmask	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	2274	2275	IPv6Interface.is_unspecified	is_unspecified(self)	modelled	ipaddress-iface-unspecified	
 Lib/ipaddress.py	2278	2279	IPv6Interface.is_loopback	is_loopback(self)	modelled	bytecode-wp-w20a-Lib-ipaddress-py-IPv6Interface-is-loopback	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ipaddress.py	2298	2344	IPv6Network.__init__	__init__(self, address, strict=True)	todo		
+Lib/ipaddress.py	2298	2344	IPv6Network.__init__	__init__(self, address, strict=True)	modelled	bytecode-wp-Lib_ipaddress_py_IPv6Network___init___L2298	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/ipaddress.py	2346	2356	IPv6Network.hosts	hosts(self)	modelled	ipaddress-hosts-doc	
 Lib/ipaddress.py	2359	2371	IPv6Network.is_site_local	is_site_local(self)	modelled	bytecode-wp-w20a-Lib-ipaddress-py-IPv6Network-is-site-local	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/ipaddress.py	2425	2431	__getattr__	__getattr__(name)	todo		changed-in-3.15: new function. Ipaddress.moduleGetattr mirrors it and the difftest runs it, but it returns a constant, so a theorem would be rfl on a constant. Candidate for `deprecated:`
+Lib/ipaddress.py	2425	2431	__getattr__	__getattr__(name)	modelled	bytecode-wp-Lib_ipaddress_py___getattr___L2425	bytecode-wp (CPython 3.15.2, E37 external spec)

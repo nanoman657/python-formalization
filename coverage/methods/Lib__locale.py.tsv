@@ -1,28 +1,28 @@
 file	line	endline	name	signature	status	entry	note
 Lib/locale.py	32	36	_strcoll	_strcoll(a, b)	modelled	bytecode-wp-w8e-Lib-locale-py--strcoll	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/locale.py	38	42	_strxfrm	_strxfrm(s)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/locale.py:38-42.
-Lib/locale.py	108	112	localeconv	localeconv()	todo		
-Lib/locale.py	121	134	_grouping_intervals	_grouping_intervals(grouping)	todo		
+Lib/locale.py	108	112	localeconv	localeconv()	modelled	bytecode-wp-Lib_locale_py_localeconv_L108	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/locale.py	121	134	_grouping_intervals	_grouping_intervals(grouping)	modelled	bytecode-wp-Lib_locale_py__grouping_intervals_L121	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/locale.py	137	165	_group	_group(s, monetary=False)	modelled	bytecode-wp-w17h-Lib-locale-py--group	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/locale.py	168	177	_strip_padding	_strip_padding(s, amount)	todo		
+Lib/locale.py	168	177	_strip_padding	_strip_padding(s, amount)	modelled	bytecode-wp-Lib_locale_py__strip_padding_L168	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/locale.py	181	188	_format	_format(percent, value, grouping=False, monetary=False, *additional)	modelled	bytecode-wp-w8e-Lib-locale-py--format	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/locale.py	191	209	_localize	_localize(formatted, grouping=False, monetary=False)	todo		
-Lib/locale.py	211	253	format_string	format_string(f, val, grouping=False, monetary=False)	todo		
+Lib/locale.py	191	209	_localize	_localize(formatted, grouping=False, monetary=False)	modelled	bytecode-wp-Lib_locale_py__localize_L191	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/locale.py	211	253	format_string	format_string(f, val, grouping=False, monetary=False)	modelled	bytecode-wp-Lib_locale_py_format_string_L211	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/locale.py	255	300	currency	currency(val, symbol=True, grouping=False, international=False)	modelled	bytecode-wp-w8e-Lib-locale-py-currency	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/locale.py	302	304	str	str(val)	modelled	bytecode-wp-w8e-Lib-locale-py-str	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/locale.py	306	320	delocalize	delocalize(string)	todo		
+Lib/locale.py	306	320	delocalize	delocalize(string)	modelled	bytecode-wp-Lib_locale_py_delocalize_L306	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/locale.py	322	324	localize	localize(string, grouping=False, monetary=False)	modelled	bytecode-wp-w8e-Lib-locale-py-localize	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/locale.py	326	328	atof	atof(string, func=float)	modelled	bytecode-wp-w20g-Lib-locale-py-atof	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/locale.py	330	332	atoi	atoi(string)	modelled	bytecode-wp-w20h-Lib-locale-py-atoi	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/locale.py	334	341	_test	_test()	todo		
-Lib/locale.py	352	373	_replace_encoding	_replace_encoding(code, encoding)	todo		
+Lib/locale.py	334	341	_test	_test()	modelled	bytecode-wp-Lib_locale_py__test_L334	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/locale.py	352	373	_replace_encoding	_replace_encoding(code, encoding)	modelled	bytecode-wp-Lib_locale_py__replace_encoding_L352	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/locale.py	375	386	_append_modifier	_append_modifier(code, modifier)	modelled	bytecode-wp-w8e-Lib-locale-py--append-modifier	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/locale.py	388	469	normalize	normalize(localename)	todo		
-Lib/locale.py	471	508	_parse_localename	_parse_localename(localename)	todo		changed-in-3.15:
-Lib/locale.py	510	536	_build_localename	_build_localename(localetuple)	todo		changed-in-3.15:
+Lib/locale.py	388	469	normalize	normalize(localename)	modelled	bytecode-wp-Lib_locale_py_normalize_L388	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/locale.py	471	508	_parse_localename	_parse_localename(localename)	modelled	bytecode-wp-Lib_locale_py__parse_localename_L471	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/locale.py	510	536	_build_localename	_build_localename(localetuple)	modelled	bytecode-wp-Lib_locale_py__build_localename_L510	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/locale.py	538	562	getdefaultlocale	getdefaultlocale(envvars=('LC_ALL', 'LC_CTYPE', 'LANG', 'LANGUAGE'))	modelled	bytecode-wp-w8e-Lib-locale-py-getdefaultlocale	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/locale.py	565	588	_getdefaultlocale	_getdefaultlocale(envvars=('LC_ALL', 'LC_CTYPE', 'LANG', 'LANGUAGE'))	todo		changed-in-3.15:
+Lib/locale.py	565	588	_getdefaultlocale	_getdefaultlocale(envvars=('LC_ALL', 'LC_CTYPE', 'LANG', 'LANGUAGE'))	modelled	bytecode-wp-Lib_locale_py__getdefaultlocale_L565	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/locale.py	591	607	getlocale	getlocale(category=LC_CTYPE)	modelled	bytecode-wp-w8e-Lib-locale-py-getlocale	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/locale.py	609	624	setlocale	setlocale(category, locale=None)	modelled	bytecode-wp-w17h-Lib-locale-py-setlocale	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/locale.py	651	675	getpreferredencoding	getpreferredencoding(do_setlocale=True)	modelled	bytecode-wp-w17h-Lib-locale-py-getpreferredencoding	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/locale.py	1946	1989	_print_locale	_print_locale()	todo		
+Lib/locale.py	1946	1989	_print_locale	_print_locale()	modelled	bytecode-wp-Lib_locale_py__print_locale_L1946	bytecode-wp (CPython 3.15.2, E37 external spec)

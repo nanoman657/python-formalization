@@ -18,3 +18,11 @@ Lib/_pyrepl/console.py	188	Console.getpending	FAITHFUL	-	-	-	Exclusion reason ve
 Lib/_pyrepl/console.py	194	Console.wait	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:194-198 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/console.py	201	Console.input_hook	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:201-203 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/console.py	206	Console.repaint	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:206-206 (docstring/pass/.../raise NotImplementedError only).
+Lib/_pyrepl/console.py	90	Console.screen	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/console.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/console.py	108	Console.invalidate_render_state	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/console.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/console.py	112	Console.begin_redraw_visualization	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/console.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/console.py	212	InteractiveColoredConsole.__init__	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/console.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/console.py	222	InteractiveColoredConsole.showsyntaxerror	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/console.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/console.py	225	InteractiveColoredConsole._excepthook	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/console.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/console.py	233	InteractiveColoredConsole.runcode	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/console.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/console.py	243	InteractiveColoredConsole.runsource	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/console.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

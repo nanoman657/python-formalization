@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/encodings/idna.py	14	64	nameprep	nameprep(label)	todo		
+Lib/encodings/idna.py	14	64	nameprep	nameprep(label)	modelled	bytecode-wp-Lib_encodings_idna_py_nameprep_L14	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/idna.py	66	115	ToASCII	ToASCII(label)	modelled	bytecode-wp-w17w-Lib-encodings-idna-py-ToASCII	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/idna.py	117	174	ToUnicode	ToUnicode(label)	modelled	bytecode-wp-w10m-Lib-encodings-idna-py-ToUnicode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/encodings/idna.py	179	230	Codec.encode	encode(self, input, errors='strict')	modelled	bytecode-wp-w10m-Lib-encodings-idna-py-Codec-encode	bytecode-wp (CPython 3.15.2, E37 external spec)

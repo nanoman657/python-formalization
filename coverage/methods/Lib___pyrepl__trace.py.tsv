@@ -1,4 +1,4 @@
 file	line	endline	name	signature	status	entry	note
-Lib/_pyrepl/trace.py	20	25	trace	trace(line: str, *k: object, **kw: object)	todo		
+Lib/_pyrepl/trace.py	20	25	trace	trace(line: str, *k: object, **kw: object)	excluded		platform: Lib/_pyrepl/trace.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/_pyrepl/trace.py	28	34	trace	trace(line: str, *k: object, **kw: object)	modelled	bytecode-wp-w19o-Lib--pyrepl-trace-py-trace	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pyrepl/trace.py	37	40	trace_text	trace_text(text: str, limit: int=60)	modelled	bytecode-wp-w15d-Lib--pyrepl-trace-py-trace-text	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -1,3 +1,8 @@
 file	line	name	verdict	mirror	property	settled	reason
 Lib/getopt.py	39	GetoptError.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17b-Lib-getopt-py-GetoptError---init-- in Wave17b) for Lib/getopt.py:GetoptError.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/getopt.py	49	getopt	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17b-Lib-getopt-py-getopt in Wave17b) for Lib/getopt.py:getopt with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/getopt.py	94	gnu_getopt	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_getopt_py_gnu_getopt_L94 in Wave21ae) for Lib/getopt.py:gnu_getopt with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/getopt.py	155	do_longs	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_getopt_py_do_longs_L155 in Wave21ae) for Lib/getopt.py:do_longs with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/getopt.py	177	long_has_args	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_getopt_py_long_has_args_L177 in Wave21ae) for Lib/getopt.py:long_has_args with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/getopt.py	204	do_shorts	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_getopt_py_do_shorts_L204 in Wave21ae) for Lib/getopt.py:do_shorts with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/getopt.py	220	short_has_arg	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_getopt_py_short_has_arg_L220 in Wave21ae) for Lib/getopt.py:short_has_arg with E37-filtered non-hollow spec and 0-axiom Lean proof.

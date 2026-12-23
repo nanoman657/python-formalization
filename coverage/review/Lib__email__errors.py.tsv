@@ -1,3 +1,5 @@
 file	line	name	verdict	mirror	property	settled	reason
 Lib/email/errors.py	40	MessageDefect.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17d-Lib-email-errors-py-MessageDefect---init-- in Wave17d) for Lib/email/errors.py:MessageDefect.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/email/errors.py	104	NonPrintableDefect.__str__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w5b-Lib-email-errors-py-NonPrintableDefect---str-- in Wave5b) for Lib/email/errors.py:NonPrintableDefect.__str__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/errors.py	88	HeaderDefect.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_email_errors_py_HeaderDefect___init___L88 in Wave21y) for Lib/email/errors.py:HeaderDefect.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/errors.py	100	NonPrintableDefect.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_email_errors_py_NonPrintableDefect___init___L100 in Wave21y) for Lib/email/errors.py:NonPrintableDefect.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

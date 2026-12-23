@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/base64.py	463	main	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_base64_py_main_L463 in Wave21n) for Lib/base64.py:main with E37-filtered non-hollow spec and 0-axiom Lean proof.

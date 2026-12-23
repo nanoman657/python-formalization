@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
 Lib/asyncio/base_tasks.py	9	25	_task_repr_info	_task_repr_info(task)	modelled	bytecode-wp-w17p-Lib-asyncio-base-tasks-py--task-repr-info	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/base_tasks.py	29	31	_task_repr	_task_repr(task)	todo		
-Lib/asyncio/base_tasks.py	34	66	_task_get_stack	_task_get_stack(task, limit)	todo		
-Lib/asyncio/base_tasks.py	69	94	_task_print_stack	_task_print_stack(task, limit, file)	todo		
+Lib/asyncio/base_tasks.py	29	31	_task_repr	_task_repr(task)	modelled	bytecode-wp-Lib_asyncio_base_tasks_py__task_repr_L29	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/base_tasks.py	34	66	_task_get_stack	_task_get_stack(task, limit)	modelled	bytecode-wp-Lib_asyncio_base_tasks_py__task_get_stack_L34	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/base_tasks.py	69	94	_task_print_stack	_task_print_stack(task, limit, file)	modelled	bytecode-wp-Lib_asyncio_base_tasks_py__task_print_stack_L69	bytecode-wp (CPython 3.15.2, E37 external spec)

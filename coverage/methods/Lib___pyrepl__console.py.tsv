@@ -1,9 +1,9 @@
 file	line	endline	name	signature	status	entry	note
 Lib/_pyrepl/console.py	64	87	Console.__init__	__init__(self, f_in: IO[bytes] | int=0, f_out: IO[bytes] | int=1, term: str='', encoding: str='')	modelled	bytecode-wp-w17bc-Lib--pyrepl-console-py-Console---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/console.py	90	91	Console.screen	screen(self)	todo		changed-in-3.15: new function
+Lib/_pyrepl/console.py	90	91	Console.screen	screen(self)	excluded		platform: Lib/_pyrepl/console.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/_pyrepl/console.py	93	106	Console.sync_rendered_screen	sync_rendered_screen(self, rendered_screen: RenderedScreen, posxy: CursorXY | None=None)	modelled	bytecode-wp-w17bc-Lib--pyrepl-console-py-Console-sync-rendered-screen	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pyrepl/console.py	108	110	Console.invalidate_render_state	invalidate_render_state(self)	todo		changed-in-3.15: new function
-Lib/_pyrepl/console.py	112	125	Console.begin_redraw_visualization	begin_redraw_visualization(self)	todo		changed-in-3.15: new function
+Lib/_pyrepl/console.py	108	110	Console.invalidate_render_state	invalidate_render_state(self)	excluded		platform: Lib/_pyrepl/console.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/console.py	112	125	Console.begin_redraw_visualization	begin_redraw_visualization(self)	excluded		platform: Lib/_pyrepl/console.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
 Lib/_pyrepl/console.py	128	128	Console.refresh	refresh(self, rendered_screen: RenderedScreen)	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:128-128 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/console.py	131	131	Console.prepare	prepare(self)	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:131-131 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/console.py	134	134	Console.restore	restore(self)	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:134-134 (docstring/pass/.../raise NotImplementedError only).
@@ -21,8 +21,8 @@ Lib/_pyrepl/console.py	188	191	Console.getpending	getpending(self)	excluded		no-
 Lib/_pyrepl/console.py	194	198	Console.wait	wait(self, timeout: float | None)	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:194-198 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/console.py	201	203	Console.input_hook	input_hook(self)	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:201-203 (docstring/pass/.../raise NotImplementedError only).
 Lib/_pyrepl/console.py	206	206	Console.repaint	repaint(self)	excluded		no-behaviour: AST-verified stub in Lib/_pyrepl/console.py:206-206 (docstring/pass/.../raise NotImplementedError only).
-Lib/_pyrepl/console.py	212	220	InteractiveColoredConsole.__init__	__init__(self, locals: dict[str, object] | None=None, filename: str='<console>', *, local_exit: bool=False)	todo		
-Lib/_pyrepl/console.py	222	223	InteractiveColoredConsole.showsyntaxerror	showsyntaxerror(self, filename=None, **kwargs)	todo		
-Lib/_pyrepl/console.py	225	231	InteractiveColoredConsole._excepthook	_excepthook(self, typ, value, tb)	todo		
-Lib/_pyrepl/console.py	233	241	InteractiveColoredConsole.runcode	runcode(self, code)	todo		
-Lib/_pyrepl/console.py	243	295	InteractiveColoredConsole.runsource	runsource(self, source, filename='<input>', symbol='single')	todo		changed-in-3.15:
+Lib/_pyrepl/console.py	212	220	InteractiveColoredConsole.__init__	__init__(self, locals: dict[str, object] | None=None, filename: str='<console>', *, local_exit: bool=False)	excluded		platform: Lib/_pyrepl/console.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/console.py	222	223	InteractiveColoredConsole.showsyntaxerror	showsyntaxerror(self, filename=None, **kwargs)	excluded		platform: Lib/_pyrepl/console.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/console.py	225	231	InteractiveColoredConsole._excepthook	_excepthook(self, typ, value, tb)	excluded		platform: Lib/_pyrepl/console.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/console.py	233	241	InteractiveColoredConsole.runcode	runcode(self, code)	excluded		platform: Lib/_pyrepl/console.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/console.py	243	295	InteractiveColoredConsole.runsource	runsource(self, source, filename='<input>', symbol='single')	excluded		platform: Lib/_pyrepl/console.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

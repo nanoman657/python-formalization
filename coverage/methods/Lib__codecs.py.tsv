@@ -11,7 +11,7 @@ Lib/codecs.py	211	215	IncrementalEncoder.getstate	getstate(self)	excluded		trivi
 Lib/codecs.py	217	221	IncrementalEncoder.setstate	setstate(self, state)	excluded		no-behaviour: AST-verified stub in Lib/codecs.py:217-221 (docstring/pass/.../raise NotImplementedError only).
 Lib/codecs.py	229	232	BufferedIncrementalEncoder.__init__	__init__(self, errors='strict')	modelled	bytecode-wp-w8d-Lib-codecs-py-BufferedIncrementalEncoder---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	234	237	BufferedIncrementalEncoder._buffer_encode	_buffer_encode(self, input, errors, final)	modelled	bytecode-wp-w8d-Lib-codecs-py-BufferedIncrementalEncoder--buffer-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/codecs.py	239	245	BufferedIncrementalEncoder.encode	encode(self, input, final=False)	todo		
+Lib/codecs.py	239	245	BufferedIncrementalEncoder.encode	encode(self, input, final=False)	modelled	bytecode-wp-Lib_codecs_py_BufferedIncrementalEncoder_encode_L239	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	247	249	BufferedIncrementalEncoder.reset	reset(self)	modelled	bytecode-wp-w8d-Lib-codecs-py-BufferedIncrementalEncoder-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	251	252	BufferedIncrementalEncoder.getstate	getstate(self)	modelled	bytecode-wp-w8d-Lib-codecs-py-BufferedIncrementalEncoder-getstate	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	254	255	BufferedIncrementalEncoder.setstate	setstate(self, state)	modelled	bytecode-wp-w8d-Lib-codecs-py-BufferedIncrementalEncoder-setstate	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -22,7 +22,7 @@ Lib/codecs.py	284	296	IncrementalDecoder.getstate	getstate(self)	modelled	byteco
 Lib/codecs.py	298	304	IncrementalDecoder.setstate	setstate(self, state)	excluded		no-behaviour: AST-verified stub in Lib/codecs.py:298-304 (docstring/pass/.../raise NotImplementedError only).
 Lib/codecs.py	312	315	BufferedIncrementalDecoder.__init__	__init__(self, errors='strict')	modelled	bytecode-wp-w8d-Lib-codecs-py-BufferedIncrementalDecoder---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	317	320	BufferedIncrementalDecoder._buffer_decode	_buffer_decode(self, input, errors, final)	modelled	bytecode-wp-w8d-Lib-codecs-py-BufferedIncrementalDecoder--buffer-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/codecs.py	322	328	BufferedIncrementalDecoder.decode	decode(self, input, final=False)	todo		
+Lib/codecs.py	322	328	BufferedIncrementalDecoder.decode	decode(self, input, final=False)	modelled	bytecode-wp-Lib_codecs_py_BufferedIncrementalDecoder_decode_L322	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	330	332	BufferedIncrementalDecoder.reset	reset(self)	modelled	bytecode-wp-w8d-Lib-codecs-py-BufferedIncrementalDecoder-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	334	336	BufferedIncrementalDecoder.getstate	getstate(self)	modelled	bytecode-wp-w8d-Lib-codecs-py-BufferedIncrementalDecoder-getstate	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	338	340	BufferedIncrementalDecoder.setstate	setstate(self, state)	modelled	bytecode-wp-w8d-Lib-codecs-py-BufferedIncrementalDecoder-setstate	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -38,7 +38,7 @@ Lib/codecs.py	420	421	StreamWriter.__reduce_ex__	__reduce_ex__(self, proto)	mode
 Lib/codecs.py	429	452	StreamReader.__init__	__init__(self, stream, errors='strict')	modelled	bytecode-wp-w17h-Lib-codecs-py-StreamReader---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	454	455	StreamReader.decode	decode(self, input, errors='strict')	modelled	bytecode-wp-w8d-Lib-codecs-py-StreamReader-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	457	535	StreamReader.read	read(self, size=-1, chars=-1, firstline=False)	modelled	bytecode-wp-w8d-Lib-codecs-py-StreamReader-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/codecs.py	537	610	StreamReader.readline	readline(self, size=None, keepends=True)	todo		
+Lib/codecs.py	537	610	StreamReader.readline	readline(self, size=None, keepends=True)	modelled	bytecode-wp-Lib_codecs_py_StreamReader_readline_L537	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	612	625	StreamReader.readlines	readlines(self, sizehint=None, keepends=True)	modelled	bytecode-wp-w8d-Lib-codecs-py-StreamReader-readlines	candidates:pyio-bytesio-readlines-hint-doc; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	627	638	StreamReader.reset	reset(self)	modelled	bytecode-wp-w17h-Lib-codecs-py-StreamReader-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	640	646	StreamReader.seek	seek(self, offset, whence=0)	modelled	bytecode-wp-w8d-Lib-codecs-py-StreamReader-seek	candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class; bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -66,7 +66,7 @@ Lib/codecs.py	787	813	StreamRecoder.__init__	__init__(self, stream, encode, deco
 Lib/codecs.py	815	819	StreamRecoder.read	read(self, size=-1)	modelled	bytecode-wp-w8d-Lib-codecs-py-StreamRecoder-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	821	828	StreamRecoder.readline	readline(self, size=None)	modelled	bytecode-wp-w8d-Lib-codecs-py-StreamRecoder-readline	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	830	834	StreamRecoder.readlines	readlines(self, sizehint=None)	modelled	bytecode-wp-w8e-Lib-codecs-py-StreamRecoder-readlines	candidates:pyio-bytesio-readlines-hint-doc; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/codecs.py	836	841	StreamRecoder.__next__	__next__(self)	todo		
+Lib/codecs.py	836	841	StreamRecoder.__next__	__next__(self)	modelled	bytecode-wp-Lib_codecs_py_StreamRecoder___next___L836	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	843	844	StreamRecoder.__iter__	__iter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/codecs.py:843-844.
 Lib/codecs.py	846	849	StreamRecoder.write	write(self, data)	modelled	bytecode-wp-w20g-Lib-codecs-py-StreamRecoder-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	851	855	StreamRecoder.writelines	writelines(self, list)	modelled	bytecode-wp-w8e-Lib-codecs-py-StreamRecoder-writelines	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -84,7 +84,7 @@ Lib/codecs.py	995	1007	getincrementalencoder	getincrementalencoder(encoding)	mod
 Lib/codecs.py	1009	1021	getincrementaldecoder	getincrementaldecoder(encoding)	modelled	unicodeobj-codecs-capi-matches-lib	
 Lib/codecs.py	1023	1031	getreader	getreader(encoding)	modelled	unicodeobj-codecs-capi-matches-lib	
 Lib/codecs.py	1033	1041	getwriter	getwriter(encoding)	modelled	unicodeobj-codecs-capi-matches-lib	
-Lib/codecs.py	1043	1059	iterencode	iterencode(iterator, encoding, errors='strict', **kwargs)	todo		
-Lib/codecs.py	1061	1077	iterdecode	iterdecode(iterator, encoding, errors='strict', **kwargs)	todo		
+Lib/codecs.py	1043	1059	iterencode	iterencode(iterator, encoding, errors='strict', **kwargs)	modelled	bytecode-wp-Lib_codecs_py_iterencode_L1043	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/codecs.py	1061	1077	iterdecode	iterdecode(iterator, encoding, errors='strict', **kwargs)	modelled	bytecode-wp-Lib_codecs_py_iterdecode_L1061	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	1081	1089	make_identity_dict	make_identity_dict(rng)	modelled	bytecode-wp-w20g-Lib-codecs-py-make-identity-dict	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codecs.py	1091	1110	make_encoding_map	make_encoding_map(decoding_map)	modelled	bytecode-wp-w17h-Lib-codecs-py-make-encoding-map	bytecode-wp (CPython 3.15.2, E37 external spec)

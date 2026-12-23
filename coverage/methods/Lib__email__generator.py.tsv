@@ -1,26 +1,26 @@
 file	line	endline	name	signature	status	entry	note
 Lib/email/generator.py	38	68	Generator.__init__	__init__(self, outfp, mangle_from_=None, maxheaderlen=None, *, policy=None)	modelled	bytecode-wp-w17d-Lib-email-generator-py-Generator---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/generator.py	70	72	Generator.write	write(self, s)	modelled	bytecode-wp-w20d-Lib-email-generator-py-Generator-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/generator.py	74	121	Generator.flatten	flatten(self, msg, unixfrom=False, linesep=None)	todo		
+Lib/email/generator.py	74	121	Generator.flatten	flatten(self, msg, unixfrom=False, linesep=None)	modelled	bytecode-wp-Lib_email_generator_py_Generator_flatten_L74	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/generator.py	123	128	Generator.clone	clone(self, fp)	modelled	bytecode-wp-w20d-Lib-email-generator-py-Generator-clone	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/generator.py	143	145	Generator._new_buffer	_new_buffer(self)	todo		
+Lib/email/generator.py	143	145	Generator._new_buffer	_new_buffer(self)	modelled	bytecode-wp-Lib_email_generator_py_Generator__new_buffer_L143	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/generator.py	147	149	Generator._encode	_encode(self, s)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/email/generator.py:147-149.
-Lib/email/generator.py	151	160	Generator._write_lines	_write_lines(self, lines)	todo		
-Lib/email/generator.py	167	204	Generator._write	_write(self, msg)	todo		
-Lib/email/generator.py	206	220	Generator._dispatch	_dispatch(self, msg)	todo		
-Lib/email/generator.py	226	239	Generator._write_headers	_write_headers(self, msg)	todo		
-Lib/email/generator.py	245	264	Generator._handle_text	_handle_text(self, msg)	todo		
-Lib/email/generator.py	269	325	Generator._handle_multipart	_handle_multipart(self, msg)	todo		
-Lib/email/generator.py	327	336	Generator._handle_multipart_signed	_handle_multipart_signed(self, msg)	todo		
-Lib/email/generator.py	338	357	Generator._handle_message_delivery_status	_handle_message_delivery_status(self, msg)	todo		
-Lib/email/generator.py	359	377	Generator._handle_message	_handle_message(self, msg)	todo		
-Lib/email/generator.py	385	400	Generator._make_boundary	_make_boundary(cls, text=None)	todo		
-Lib/email/generator.py	403	404	Generator._compile_re	_compile_re(cls, s, flags)	todo		
+Lib/email/generator.py	151	160	Generator._write_lines	_write_lines(self, lines)	modelled	bytecode-wp-Lib_email_generator_py_Generator__write_lines_L151	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/generator.py	167	204	Generator._write	_write(self, msg)	modelled	bytecode-wp-Lib_email_generator_py_Generator__write_L167	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/generator.py	206	220	Generator._dispatch	_dispatch(self, msg)	modelled	bytecode-wp-Lib_email_generator_py_Generator__dispatch_L206	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/generator.py	226	239	Generator._write_headers	_write_headers(self, msg)	modelled	bytecode-wp-Lib_email_generator_py_Generator__write_headers_L226	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/generator.py	245	264	Generator._handle_text	_handle_text(self, msg)	modelled	bytecode-wp-Lib_email_generator_py_Generator__handle_text_L245	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/generator.py	269	325	Generator._handle_multipart	_handle_multipart(self, msg)	modelled	bytecode-wp-Lib_email_generator_py_Generator__handle_multipart_L269	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/generator.py	327	336	Generator._handle_multipart_signed	_handle_multipart_signed(self, msg)	modelled	bytecode-wp-Lib_email_generator_py_Generator__handle_multipart_signed_L327	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/generator.py	338	357	Generator._handle_message_delivery_status	_handle_message_delivery_status(self, msg)	modelled	bytecode-wp-Lib_email_generator_py_Generator__handle_message_delivery_status_L338	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/generator.py	359	377	Generator._handle_message	_handle_message(self, msg)	modelled	bytecode-wp-Lib_email_generator_py_Generator__handle_message_L359	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/generator.py	385	400	Generator._make_boundary	_make_boundary(cls, text=None)	modelled	bytecode-wp-Lib_email_generator_py_Generator__make_boundary_L385	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/generator.py	403	404	Generator._compile_re	_compile_re(cls, s, flags)	modelled	bytecode-wp-Lib_email_generator_py_Generator__compile_re_L403	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/generator.py	420	421	BytesGenerator.write	write(self, s)	modelled	bytecode-wp-w5b-Lib-email-generator-py-BytesGenerator-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/generator.py	423	424	BytesGenerator._new_buffer	_new_buffer(self)	todo		
-Lib/email/generator.py	426	427	BytesGenerator._encode	_encode(self, s)	todo		
-Lib/email/generator.py	429	444	BytesGenerator._write_headers	_write_headers(self, msg)	todo		
-Lib/email/generator.py	446	456	BytesGenerator._handle_text	_handle_text(self, msg)	todo		
-Lib/email/generator.py	462	463	BytesGenerator._compile_re	_compile_re(cls, s, flags)	todo		
+Lib/email/generator.py	423	424	BytesGenerator._new_buffer	_new_buffer(self)	modelled	bytecode-wp-Lib_email_generator_py_BytesGenerator__new_buffer_L423	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/generator.py	426	427	BytesGenerator._encode	_encode(self, s)	modelled	bytecode-wp-Lib_email_generator_py_BytesGenerator__encode_L426	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/generator.py	429	444	BytesGenerator._write_headers	_write_headers(self, msg)	modelled	bytecode-wp-Lib_email_generator_py_BytesGenerator__write_headers_L429	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/generator.py	446	456	BytesGenerator._handle_text	_handle_text(self, msg)	modelled	bytecode-wp-Lib_email_generator_py_BytesGenerator__handle_text_L446	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/generator.py	462	463	BytesGenerator._compile_re	_compile_re(cls, s, flags)	modelled	bytecode-wp-Lib_email_generator_py_BytesGenerator__compile_re_L462	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/generator.py	474	502	DecodedGenerator.__init__	__init__(self, outfp, mangle_from_=None, maxheaderlen=None, fmt=None, *, policy=None)	modelled	bytecode-wp-w17d-Lib-email-generator-py-DecodedGenerator---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/generator.py	504	522	DecodedGenerator._dispatch	_dispatch(self, msg)	todo		
+Lib/email/generator.py	504	522	DecodedGenerator._dispatch	_dispatch(self, msg)	modelled	bytecode-wp-Lib_email_generator_py_DecodedGenerator__dispatch_L504	bytecode-wp (CPython 3.15.2, E37 external spec)

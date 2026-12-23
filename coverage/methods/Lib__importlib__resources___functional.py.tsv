@@ -4,7 +4,7 @@ Lib/importlib/resources/_functional.py	16	20	open_text	open_text(anchor, *path_n
 Lib/importlib/resources/_functional.py	23	25	read_binary	read_binary(anchor, *path_names)	modelled	bytecode-wp-w18h-Lib-importlib-resources--functional-py-read-binary	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/_functional.py	28	32	read_text	read_text(anchor, *path_names, encoding=_MISSING, errors='strict')	modelled	bytecode-wp-w11k-Lib-importlib-resources--functional-py-read-text	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/_functional.py	35	37	path	path(anchor, *path_names)	modelled	bytecode-wp-w18h-Lib-importlib-resources--functional-py-path	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/resources/_functional.py	40	48	is_resource	is_resource(anchor, *path_names)	todo		changed-in-3.15:
+Lib/importlib/resources/_functional.py	40	48	is_resource	is_resource(anchor, *path_names)	modelled	bytecode-wp-Lib_importlib_resources__functional_py_is_resource_L40	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/_functional.py	51	63	contents	contents(anchor, *path_names)	modelled	bytecode-wp-w19h-Lib-importlib-resources--functional-py-contents	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/_functional.py	66	78	_get_encoding_arg	_get_encoding_arg(path_names, encoding)	modelled	bytecode-wp-w11k-Lib-importlib-resources--functional-py--get-encoding-arg	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/_functional.py	81	84	_get_resource	_get_resource(anchor, path_names)	modelled	bytecode-wp-w11k-Lib-importlib-resources--functional-py--get-resource	bytecode-wp (CPython 3.15.2, E37 external spec)

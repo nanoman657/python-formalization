@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
 Lib/xml/dom/domreg.py	21	30	registerDOMImplementation	registerDOMImplementation(name, factory)	modelled	bytecode-wp-w18w-Lib-xml-dom-domreg-py-registerDOMImplementation	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/domreg.py	32	37	_good_enough	_good_enough(dom, features)	modelled	bytecode-wp-w17ay-Lib-xml-dom-domreg-py--good-enough	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/dom/domreg.py	39	80	getDOMImplementation	getDOMImplementation(name=None, features=())	todo		
+Lib/xml/dom/domreg.py	39	80	getDOMImplementation	getDOMImplementation(name=None, features=())	modelled	bytecode-wp-Lib_xml_dom_domreg_py_getDOMImplementation_L39	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/dom/domreg.py	82	99	_parse_feature_string	_parse_feature_string(s)	modelled	bytecode-wp-w14g-Lib-xml-dom-domreg-py--parse-feature-string	bytecode-wp (CPython 3.15.2, E37 external spec)

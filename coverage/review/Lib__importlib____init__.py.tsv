@@ -1,2 +1,4 @@
 file	line	name	verdict	mirror	property	settled	reason
 Lib/importlib/__init__.py	63	invalidate_caches	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17ac-Lib-importlib---init---py-invalidate-caches in Wave17ac) for Lib/importlib/__init__.py:invalidate_caches with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/importlib/__init__.py	71	import_module	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_importlib___init___py_import_module_L71 in Wave21ai) for Lib/importlib/__init__.py:import_module with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/importlib/__init__.py	94	reload	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_importlib___init___py_reload_L94 in Wave21ai) for Lib/importlib/__init__.py:reload with E37-filtered non-hollow spec and 0-axiom Lean proof.

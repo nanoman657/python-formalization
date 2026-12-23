@@ -9,4 +9,4 @@ Lib/xml/sax/_exceptions.py	68	71	SAXParseException.getColumnNumber	getColumnNumb
 Lib/xml/sax/_exceptions.py	73	75	SAXParseException.getLineNumber	getLineNumber(self)	excluded		trivial: returns self._linenum (:75), one field with no branch.
 Lib/xml/sax/_exceptions.py	77	79	SAXParseException.getPublicId	getPublicId(self)	modelled	bytecode-wp-w18z-Lib-xml-sax--exceptions-py-SAXParseException-getPublicId	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/_exceptions.py	81	83	SAXParseException.getSystemId	getSystemId(self)	excluded		trivial: returns self._systemId (:83), one field with no branch.
-Lib/xml/sax/_exceptions.py	85	96	SAXParseException.__str__	__str__(self)	todo		
+Lib/xml/sax/_exceptions.py	85	96	SAXParseException.__str__	__str__(self)	modelled	bytecode-wp-Lib_xml_sax__exceptions_py_SAXParseException___str___L85	bytecode-wp (CPython 3.15.2, E37 external spec)

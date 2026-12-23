@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/asyncio/__init__.py	51	__getattr__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_asyncio___init___py___getattr___L51 in Wave21g) for Lib/asyncio/__init__.py:__getattr__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

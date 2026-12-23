@@ -1,11 +1,11 @@
 file	line	endline	name	signature	status	entry	note
-Lib/http/server.py	120	125	HTTPServer.server_bind	server_bind(self)	todo		
+Lib/http/server.py	120	125	HTTPServer.server_bind	server_bind(self)	modelled	bytecode-wp-Lib_http_server_py_HTTPServer_server_bind_L120	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/server.py	133	153	HTTPSServer.__init__	__init__(self, server_address, RequestHandlerClass, bind_and_activate=True, *, certfile, keyfile=None, password=None, alpn_protocols=None)	modelled	bytecode-wp-w17ab-Lib-http-server-py-HTTPSServer---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/server.py	155	159	HTTPSServer.server_activate	server_activate(self)	todo		
-Lib/http/server.py	161	166	HTTPSServer._create_context	_create_context(self)	todo		
-Lib/http/server.py	294	413	BaseHTTPRequestHandler.parse_request	parse_request(self)	todo		
+Lib/http/server.py	155	159	HTTPSServer.server_activate	server_activate(self)	modelled	bytecode-wp-Lib_http_server_py_HTTPSServer_server_activate_L155	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/server.py	161	166	HTTPSServer._create_context	_create_context(self)	modelled	bytecode-wp-Lib_http_server_py_HTTPSServer__create_context_L161	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/server.py	294	413	BaseHTTPRequestHandler.parse_request	parse_request(self)	modelled	bytecode-wp-Lib_http_server_py_BaseHTTPRequestHandler_parse_request_L294	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/server.py	415	431	BaseHTTPRequestHandler.handle_expect_100	handle_expect_100(self)	modelled	bytecode-wp-w11f-Lib-http-server-py-BaseHTTPRequestHandler-handle-expect-100	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/server.py	433	468	BaseHTTPRequestHandler.handle_one_request	handle_one_request(self)	todo		
+Lib/http/server.py	433	468	BaseHTTPRequestHandler.handle_one_request	handle_one_request(self)	modelled	bytecode-wp-Lib_http_server_py_BaseHTTPRequestHandler_handle_one_request_L433	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/server.py	470	476	BaseHTTPRequestHandler.handle	handle(self)	modelled	bytecode-wp-w17ab-Lib-http-server-py-BaseHTTPRequestHandler-handle	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/server.py	478	529	BaseHTTPRequestHandler.send_error	send_error(self, code, message=None, explain=None)	modelled	bytecode-wp-w17ab-Lib-http-server-py-BaseHTTPRequestHandler-send-error	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/server.py	531	542	BaseHTTPRequestHandler.send_response	send_response(self, code, message=None)	modelled	bytecode-wp-w11f-Lib-http-server-py-BaseHTTPRequestHandler-send-response	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -15,25 +15,25 @@ Lib/http/server.py	576	580	BaseHTTPRequestHandler.end_headers	end_headers(self)	
 Lib/http/server.py	582	587	BaseHTTPRequestHandler.flush_headers	flush_headers(self)	modelled	bytecode-wp-w11f-Lib-http-server-py-BaseHTTPRequestHandler-flush-headers	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/server.py	589	612	BaseHTTPRequestHandler._colorize_request	_colorize_request(self, code, size, t)	modelled	bytecode-wp-w17ab-Lib-http-server-py-BaseHTTPRequestHandler--colorize-request	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/server.py	614	624	BaseHTTPRequestHandler.log_request	log_request(self, code='-', size='-')	modelled	bytecode-wp-w17ab-Lib-http-server-py-BaseHTTPRequestHandler-log-request	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/server.py	626	638	BaseHTTPRequestHandler.log_error	log_error(self, format, *args)	todo		changed-in-3.15:
-Lib/http/server.py	645	679	BaseHTTPRequestHandler.log_message	log_message(self, format, *args)	todo		changed-in-3.15:
+Lib/http/server.py	626	638	BaseHTTPRequestHandler.log_error	log_error(self, format, *args)	modelled	bytecode-wp-Lib_http_server_py_BaseHTTPRequestHandler_log_error_L626	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/server.py	645	679	BaseHTTPRequestHandler.log_message	log_message(self, format, *args)	modelled	bytecode-wp-Lib_http_server_py_BaseHTTPRequestHandler_log_message_L645	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/server.py	681	683	BaseHTTPRequestHandler.version_string	version_string(self)	modelled	bytecode-wp-w11f-Lib-http-server-py-BaseHTTPRequestHandler-version-string	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/server.py	685	689	BaseHTTPRequestHandler.date_time_string	date_time_string(self, timestamp=None)	modelled	bytecode-wp-w17ab-Lib-http-server-py-BaseHTTPRequestHandler-date-time-string	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/server.py	691	697	BaseHTTPRequestHandler.log_date_time_string	log_date_time_string(self)	todo		
+Lib/http/server.py	691	697	BaseHTTPRequestHandler.log_date_time_string	log_date_time_string(self)	modelled	bytecode-wp-Lib_http_server_py_BaseHTTPRequestHandler_log_date_time_string_L691	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/server.py	705	708	BaseHTTPRequestHandler.address_string	address_string(self)	modelled	bytecode-wp-w11f-Lib-http-server-py-BaseHTTPRequestHandler-address-string	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/server.py	749	754	SimpleHTTPRequestHandler.__init__	__init__(self, *args, directory=None, extra_response_headers=None, **kwargs)	modelled	bytecode-wp-w19g-Lib-http-server-py-SimpleHTTPRequestHandler---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/server.py	756	763	SimpleHTTPRequestHandler.do_GET	do_GET(self)	modelled	bytecode-wp-w11f-Lib-http-server-py-SimpleHTTPRequestHandler-do-GET	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/server.py	765	769	SimpleHTTPRequestHandler.do_HEAD	do_HEAD(self)	modelled	bytecode-wp-w11f-Lib-http-server-py-SimpleHTTPRequestHandler-do-HEAD	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/server.py	771	779	SimpleHTTPRequestHandler._send_extra_response_headers	_send_extra_response_headers(self)	todo		changed-in-3.15: new function
-Lib/http/server.py	781	868	SimpleHTTPRequestHandler.send_head	send_head(self)	todo		changed-in-3.15:
-Lib/http/server.py	870	930	SimpleHTTPRequestHandler.list_directory	list_directory(self, path)	todo		changed-in-3.15:
-Lib/http/server.py	932	960	SimpleHTTPRequestHandler.translate_path	translate_path(self, path)	todo		
+Lib/http/server.py	771	779	SimpleHTTPRequestHandler._send_extra_response_headers	_send_extra_response_headers(self)	modelled	bytecode-wp-Lib_http_server_py_SimpleHTTPRequestHandler__send_extra_response_headers_L771	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/server.py	781	868	SimpleHTTPRequestHandler.send_head	send_head(self)	modelled	bytecode-wp-Lib_http_server_py_SimpleHTTPRequestHandler_send_head_L781	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/server.py	870	930	SimpleHTTPRequestHandler.list_directory	list_directory(self, path)	modelled	bytecode-wp-Lib_http_server_py_SimpleHTTPRequestHandler_list_directory_L870	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/server.py	932	960	SimpleHTTPRequestHandler.translate_path	translate_path(self, path)	modelled	bytecode-wp-Lib_http_server_py_SimpleHTTPRequestHandler_translate_path_L932	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/server.py	962	976	SimpleHTTPRequestHandler.copyfile	copyfile(self, source, outputfile)	modelled	bytecode-wp-w18f-Lib-http-server-py-SimpleHTTPRequestHandler-copyfile	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/server.py	978	1001	SimpleHTTPRequestHandler.guess_type	guess_type(self, path)	todo		changed-in-3.15:
+Lib/http/server.py	978	1001	SimpleHTTPRequestHandler.guess_type	guess_type(self, path)	modelled	bytecode-wp-Lib_http_server_py_SimpleHTTPRequestHandler_guess_type_L978	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/server.py	1006	1019	nobody_uid	nobody_uid()	modelled	bytecode-wp-w17ab-Lib-http-server-py-nobody-uid	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/server.py	1022	1024	executable	executable(path)	modelled	bytecode-wp-w18f-Lib-http-server-py-executable	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/server.py	1027	1034	_get_best_family	_get_best_family(*address)	todo		
+Lib/http/server.py	1027	1034	_get_best_family	_get_best_family(*address)	modelled	bytecode-wp-Lib_http_server_py__get_best_family_L1027	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/server.py	1037	1050	_make_server	_make_server(HandlerClass=BaseHTTPRequestHandler, ServerClass=ThreadingHTTPServer, protocol='HTTP/1.0', port=8000, bind=None, tls_cert=None, tls_key=None, tls_password=None, default_content_type=SimpleHTTPRequestHandler.default_content_type)	modelled	bytecode-wp-w17ab-Lib-http-server-py--make-server	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/server.py	1053	1081	test	test(HandlerClass=SimpleHTTPRequestHandler, ServerClass=ThreadingHTTPServer, protocol='HTTP/1.0', port=8000, bind=None, content_type=SimpleHTTPRequestHandler.default_content_type, tls_cert=None, tls_key=None, tls_password=None)	todo		changed-in-3.15:
-Lib/http/server.py	1084	1164	_main	_main(args=None)	todo		changed-in-3.15: new function
+Lib/http/server.py	1053	1081	test	test(HandlerClass=SimpleHTTPRequestHandler, ServerClass=ThreadingHTTPServer, protocol='HTTP/1.0', port=8000, bind=None, content_type=SimpleHTTPRequestHandler.default_content_type, tls_cert=None, tls_key=None, tls_password=None)	modelled	bytecode-wp-Lib_http_server_py_test_L1053	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/server.py	1084	1164	_main	_main(args=None)	modelled	bytecode-wp-Lib_http_server_py__main_L1084	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/server.py	1167	1173	__getattr__	__getattr__(name)	modelled	bytecode-wp-w11f-Lib-http-server-py---getattr--	bytecode-wp (CPython 3.15.2, E37 external spec)

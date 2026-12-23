@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Lib/multiprocessing/popen_forkserver.py	20	21	_DupFd.__init__	__init__(self, ind)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/popen_forkserver.py:20-21.
-Lib/multiprocessing/popen_forkserver.py	22	23	_DupFd.detach	detach(self)	todo		
-Lib/multiprocessing/popen_forkserver.py	33	35	Popen.__init__	__init__(self, process_obj)	todo		
+Lib/multiprocessing/popen_forkserver.py	22	23	_DupFd.detach	detach(self)	modelled	bytecode-wp-Lib_multiprocessing_popen_forkserver_py__DupFd_detach_L22	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/popen_forkserver.py	33	35	Popen.__init__	__init__(self, process_obj)	modelled	bytecode-wp-Lib_multiprocessing_popen_forkserver_py_Popen___init___L33	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/popen_forkserver.py	37	39	Popen.duplicate_for_child	duplicate_for_child(self, fd)	modelled	bytecode-wp-w12a-Lib-multiprocessing-popen-forkserver-py-Popen-duplicate-for-child	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/popen_forkserver.py	41	59	Popen._launch	_launch(self, process_obj)	todo		
+Lib/multiprocessing/popen_forkserver.py	41	59	Popen._launch	_launch(self, process_obj)	modelled	bytecode-wp-Lib_multiprocessing_popen_forkserver_py_Popen__launch_L41	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/popen_forkserver.py	61	74	Popen.poll	poll(self, flag=os.WNOHANG)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-popen-forkserver-py-Popen-poll	bytecode-wp (CPython 3.15.2, E37 external spec)

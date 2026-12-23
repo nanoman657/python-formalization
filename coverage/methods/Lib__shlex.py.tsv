@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/shlex.py	17	64	shlex.__init__	__init__(self, instream=None, infile=None, posix=False, punctuation_chars=False)	todo		
+Lib/shlex.py	17	64	shlex.__init__	__init__(self, instream=None, infile=None, posix=False, punctuation_chars=False)	modelled	bytecode-wp-Lib_shlex_py_shlex___init___L17	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shlex.py	67	68	shlex.punctuation_chars	punctuation_chars(self)	excluded		trivial: returns self._punctuation_chars (:68), one field with no branch.
 Lib/shlex.py	70	74	shlex.push_token	push_token(self, tok)	modelled	bytecode-wp-w2b-Lib-shlex-py-shlex-push-token	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shlex.py	76	88	shlex.push_source	push_source(self, newstream, newfile=None)	modelled	bytecode-wp-w17b-Lib-shlex-py-shlex-push-source	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -13,4 +13,4 @@ Lib/shlex.py	298	302	shlex.__next__	__next__(self)	modelled	textlibs-shlex-join-
 Lib/shlex.py	304	312	split	split(s, comments=False, posix=True)	modelled	textlibs-shlex-join-round-trip	
 Lib/shlex.py	315	317	join	join(split_command)	modelled	textlibs-shlex-join-round-trip	
 Lib/shlex.py	320	338	quote	quote(s)	modelled	textlibs-shlex-join-round-trip,textlibs-shlex-quote-type	
-Lib/shlex.py	341	343	_print_tokens	_print_tokens(lexer)	todo		
+Lib/shlex.py	341	343	_print_tokens	_print_tokens(lexer)	modelled	bytecode-wp-Lib_shlex_py__print_tokens_L341	bytecode-wp (CPython 3.15.2, E37 external spec)

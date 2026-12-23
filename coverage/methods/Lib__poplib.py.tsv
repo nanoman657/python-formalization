@@ -6,8 +6,8 @@ Lib/poplib.py	122	127	POP3._putcmd	_putcmd(self, line)	modelled	bytecode-wp-w17a
 Lib/poplib.py	134	149	POP3._getline	_getline(self)	modelled	bytecode-wp-w12k-Lib-poplib-py-POP3--getline	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/poplib.py	155	160	POP3._getresp	_getresp(self)	modelled	bytecode-wp-w12k-Lib-poplib-py-POP3--getresp	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/poplib.py	165	176	POP3._getlongresp	_getlongresp(self)	modelled	bytecode-wp-w12k-Lib-poplib-py-POP3--getlongresp	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/poplib.py	181	183	POP3._shortcmd	_shortcmd(self, line)	todo		
-Lib/poplib.py	188	190	POP3._longcmd	_longcmd(self, line)	todo		
+Lib/poplib.py	181	183	POP3._shortcmd	_shortcmd(self, line)	modelled	bytecode-wp-Lib_poplib_py_POP3__shortcmd_L181	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/poplib.py	188	190	POP3._longcmd	_longcmd(self, line)	modelled	bytecode-wp-Lib_poplib_py_POP3__longcmd_L188	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/poplib.py	195	196	POP3.getwelcome	getwelcome(self)	excluded		trivial: returns self.welcome (:196), one field with no branch.
 Lib/poplib.py	199	200	POP3.set_debuglevel	set_debuglevel(self, level)	modelled	bytecode-wp-w18m-Lib-poplib-py-POP3-set-debuglevel	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/poplib.py	205	210	POP3.user	user(self, user)	modelled	bytecode-wp-w12k-Lib-poplib-py-POP3-user	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -21,12 +21,12 @@ Lib/poplib.py	285	287	POP3.rset	rset(self)	modelled	bytecode-wp-w12k-Lib-poplib-
 Lib/poplib.py	290	294	POP3.quit	quit(self)	modelled	bytecode-wp-w12k-Lib-poplib-py-POP3-quit	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/poplib.py	296	317	POP3.close	close(self)	modelled	bytecode-wp-w17aj-Lib-poplib-py-POP3-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/poplib.py	324	326	POP3.rpop	rpop(self, user)	modelled	bytecode-wp-w12k-Lib-poplib-py-POP3-rpop	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/poplib.py	331	349	POP3.apop	apop(self, user, password)	todo		
+Lib/poplib.py	331	349	POP3.apop	apop(self, user, password)	modelled	bytecode-wp-Lib_poplib_py_POP3_apop_L331	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/poplib.py	352	358	POP3.top	top(self, which, howmuch)	modelled	bytecode-wp-w12k-Lib-poplib-py-POP3-top	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/poplib.py	361	370	POP3.uidl	uidl(self, which=None)	modelled	bytecode-wp-w12k-Lib-poplib-py-POP3-uidl	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/poplib.py	373	376	POP3.utf8	utf8(self)	modelled	bytecode-wp-w12k-Lib-poplib-py-POP3-utf8	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/poplib.py	379	405	POP3.capa	capa(self)	todo		
+Lib/poplib.py	379	405	POP3.capa	capa(self)	modelled	bytecode-wp-Lib_poplib_py_POP3_capa_L379	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/poplib.py	408	427	POP3.stls	stls(self, context=None)	modelled	bytecode-wp-w17aj-Lib-poplib-py-POP3-stls	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/poplib.py	444	449	POP3_SSL.__init__	__init__(self, host, port=POP3_SSL_PORT, *, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, context=None)	modelled	bytecode-wp-w17aj-Lib-poplib-py-POP3-SSL---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/poplib.py	451	455	POP3_SSL._create_socket	_create_socket(self, timeout)	todo		
+Lib/poplib.py	451	455	POP3_SSL._create_socket	_create_socket(self, timeout)	modelled	bytecode-wp-Lib_poplib_py_POP3_SSL__create_socket_L451	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/poplib.py	457	462	POP3_SSL.stls	stls(self, context=None)	modelled	bytecode-wp-w12k-Lib-poplib-py-POP3-SSL-stls	bytecode-wp (CPython 3.15.2, E37 external spec)

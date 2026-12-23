@@ -2,4 +2,4 @@ file	line	endline	name	signature	status	entry	note
 Lib/sqlite3/dbapi2.py	39	40	DateFromTicks	DateFromTicks(ticks)	modelled	bytecode-wp-w13e-Lib-sqlite3-dbapi2-py-DateFromTicks	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/sqlite3/dbapi2.py	42	43	TimeFromTicks	TimeFromTicks(ticks)	modelled	bytecode-wp-w13e-Lib-sqlite3-dbapi2-py-TimeFromTicks	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/sqlite3/dbapi2.py	45	46	TimestampFromTicks	TimestampFromTicks(ticks)	modelled	bytecode-wp-w13e-Lib-sqlite3-dbapi2-py-TimestampFromTicks	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/sqlite3/dbapi2.py	54	90	register_adapters_and_converters	register_adapters_and_converters()	todo		
+Lib/sqlite3/dbapi2.py	54	90	register_adapters_and_converters	register_adapters_and_converters()	modelled	bytecode-wp-Lib_sqlite3_dbapi2_py_register_adapters_and_converters_L54	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -1,0 +1,8 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/re/_compiler.py	39	_compile	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_re__compiler_py__compile_L39 in Wave21bk) for Lib/re/_compiler.py:_compile with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/re/_compiler.py	481	_get_charset_prefix	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_re__compiler_py__get_charset_prefix_L481 in Wave21bk) for Lib/re/_compiler.py:_get_charset_prefix with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/re/_compiler.py	587	isstring	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_re__compiler_py_isstring_L587 in Wave21bk) for Lib/re/_compiler.py:isstring with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/re/_compiler.py	590	_code	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_re__compiler_py__code_L590 in Wave21bk) for Lib/re/_compiler.py:_code with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/re/_compiler.py	605	_hex_code	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_re__compiler_py__hex_code_L605 in Wave21bk) for Lib/re/_compiler.py:_hex_code with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/re/_compiler.py	608	dis	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_re__compiler_py_dis_L608 in Wave21bk) for Lib/re/_compiler.py:dis with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/re/_compiler.py	757	compile	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_re__compiler_py_compile_L757 in Wave21bk) for Lib/re/_compiler.py:compile with E37-filtered non-hollow spec and 0-axiom Lean proof.

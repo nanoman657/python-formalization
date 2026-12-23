@@ -12,7 +12,7 @@ Lib/subprocess.py	208	218	STARTUPINFO.copy	copy(self)	excluded		platform: define
 Lib/subprocess.py	224	227	Handle.Close	Close(self, CloseHandle=_winapi.CloseHandle)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/subprocess.py; never defined on the Linux build this project models
 Lib/subprocess.py	229	233	Handle.Detach	Detach(self)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/subprocess.py; never defined on the Linux build this project models
 Lib/subprocess.py	235	236	Handle.__repr__	__repr__(self)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/subprocess.py; never defined on the Linux build this project models
-Lib/subprocess.py	253	327	_communicate_io_posix	_communicate_io_posix(selector, stdin, input_view, input_offset, output_buffers, endtime, *, close_on_eof=False)	todo		changed-in-3.15: new function
+Lib/subprocess.py	253	327	_communicate_io_posix	_communicate_io_posix(selector, stdin, input_view, input_offset, output_buffers, endtime, *, close_on_eof=False)	modelled	bytecode-wp-Lib_subprocess_py__communicate_io_posix_L253	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	341	342	_cleanup	_cleanup()	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/subprocess.py; never defined on the Linux build this project models
 Lib/subprocess.py	350	361	_cleanup	_cleanup()	modelled	bytecode-wp-w17ap-Lib-subprocess-py--cleanup	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	368	372	_deadline_remaining	_deadline_remaining(endtime)	modelled	bytecode-wp-w13h-Lib-subprocess-py--deadline-remaining	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -21,32 +21,32 @@ Lib/subprocess.py	387	398	_make_input_view	_make_input_view(input_data)	modelled
 Lib/subprocess.py	401	404	_translate_newlines	_translate_newlines(data, encoding, errors)	modelled	bytecode-wp-w13h-Lib-subprocess-py--translate-newlines	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	411	418	_optim_args_from_interpreter_flags	_optim_args_from_interpreter_flags()	modelled	bytecode-wp-w13h-Lib-subprocess-py--optim-args-from-interpreter-flags	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	421	480	_args_from_interpreter_flags	_args_from_interpreter_flags()	modelled	bytecode-wp-w17ap-Lib-subprocess-py--args-from-interpreter-flags	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/subprocess.py	483	499	_text_encoding	_text_encoding()	todo		changed-in-3.15:
+Lib/subprocess.py	483	499	_text_encoding	_text_encoding()	modelled	bytecode-wp-Lib_subprocess_py__text_encoding_L483	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	502	516	call	call(*popenargs, timeout=None, **kwargs)	modelled	bytecode-wp-w19k-Lib-subprocess-py-call	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	519	535	check_call	check_call(*popenargs, **kwargs)	modelled	bytecode-wp-w19k-Lib-subprocess-py-check-call	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	538	588	check_output	check_output(*popenargs, timeout=None, **kwargs)	modelled	bytecode-wp-w19l-Lib-subprocess-py-check-output	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	602	606	CompletedProcess.__init__	__init__(self, args, returncode, stdout=None, stderr=None)	modelled	bytecode-wp-w18q-Lib-subprocess-py-CompletedProcess---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	608	615	CompletedProcess.__repr__	__repr__(self)	modelled	bytecode-wp-w13h-Lib-subprocess-py-CompletedProcess---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	620	624	CompletedProcess.check_returncode	check_returncode(self)	modelled	bytecode-wp-w13h-Lib-subprocess-py-CompletedProcess-check-returncode	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/subprocess.py	627	694	run	run(*popenargs, input=None, capture_output=False, timeout=None, check=False, **kwargs)	todo		
-Lib/subprocess.py	697	764	list2cmdline	list2cmdline(seq)	todo		
+Lib/subprocess.py	627	694	run	run(*popenargs, input=None, capture_output=False, timeout=None, check=False, **kwargs)	modelled	bytecode-wp-Lib_subprocess_py_run_L627	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/subprocess.py	697	764	list2cmdline	list2cmdline(seq)	modelled	bytecode-wp-Lib_subprocess_py_list2cmdline_L697	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	770	800	getstatusoutput	getstatusoutput(cmd, *, encoding=None, errors=None)	modelled	bytecode-wp-w17ap-Lib-subprocess-py-getstatusoutput	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	802	812	getoutput	getoutput(cmd, *, encoding=None, errors=None)	modelled	bytecode-wp-w13h-Lib-subprocess-py-getoutput	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	816	864	_use_posix_spawn	_use_posix_spawn()	modelled	bytecode-wp-w17ap-Lib-subprocess-py--use-posix-spawn	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	867	882	_can_use_pidfd_open	_can_use_pidfd_open()	modelled	bytecode-wp-w13h-Lib-subprocess-py--can-use-pidfd-open	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/subprocess.py	885	914	_can_use_kqueue	_can_use_kqueue()	todo		changed-in-3.15: new function
-Lib/subprocess.py	991	1249	Popen.__init__	__init__(self, args, bufsize=-1, executable=None, stdin=None, stdout=None, stderr=None, preexec_fn=None, close_fds=True, shell=False, cwd=None, env=None, universal_newlines=None, startupinfo=None, creationflags=0, restore_signals=True, start_new_session=False, pass_fds=(), *, user=None, group=None, extra_groups=None, encoding=None, errors=None, text=None, umask=-1, pipesize=-1, process_group=None)	todo		
+Lib/subprocess.py	885	914	_can_use_kqueue	_can_use_kqueue()	modelled	bytecode-wp-Lib_subprocess_py__can_use_kqueue_L885	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/subprocess.py	991	1249	Popen.__init__	__init__(self, args, bufsize=-1, executable=None, stdin=None, stdout=None, stderr=None, preexec_fn=None, close_fds=True, shell=False, cwd=None, env=None, universal_newlines=None, startupinfo=None, creationflags=0, restore_signals=True, start_new_session=False, pass_fds=(), *, user=None, group=None, extra_groups=None, encoding=None, errors=None, text=None, umask=-1, pipesize=-1, process_group=None)	modelled	bytecode-wp-Lib_subprocess_py_Popen___init___L991	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	1251	1258	Popen.__repr__	__repr__(self)	modelled	bytecode-wp-w13h-Lib-subprocess-py-Popen---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	1263	1266	Popen.universal_newlines	universal_newlines(self)	excluded		trivial: returns self.text_mode (:1266), one field with no branch.
-Lib/subprocess.py	1269	1270	Popen.universal_newlines	universal_newlines(self, universal_newlines)	todo		
-Lib/subprocess.py	1272	1274	Popen._translate_newlines	_translate_newlines(self, data, encoding, errors)	todo		changed-in-3.15:
+Lib/subprocess.py	1269	1270	Popen.universal_newlines	universal_newlines(self, universal_newlines)	modelled	bytecode-wp-Lib_subprocess_py_Popen_universal_newlines_L1269	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/subprocess.py	1272	1274	Popen._translate_newlines	_translate_newlines(self, data, encoding, errors)	modelled	bytecode-wp-Lib_subprocess_py_Popen__translate_newlines_L1272	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	1276	1277	Popen.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/subprocess.py:1276-1277.
 Lib/subprocess.py	1279	1304	Popen.__exit__	__exit__(self, exc_type, value, traceback)	modelled	bytecode-wp-w13h-Lib-subprocess-py-Popen---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	1306	1319	Popen.__del__	__del__(self, _maxsize=sys.maxsize, _warn=warnings.warn)	modelled	bytecode-wp-w17ap-Lib-subprocess-py-Popen---del--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	1321	1324	Popen._get_devnull	_get_devnull(self)	modelled	bytecode-wp-w13h-Lib-subprocess-py-Popen--get-devnull	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	1326	1349	Popen._stdin_write	_stdin_write(self, input)	modelled	bytecode-wp-w13h-Lib-subprocess-py-Popen--stdin-write	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/subprocess.py	1351	1419	Popen.communicate	communicate(self, input=None, timeout=None)	todo		changed-in-3.15:
-Lib/subprocess.py	1422	1425	Popen.poll	poll(self)	todo		
+Lib/subprocess.py	1351	1419	Popen.communicate	communicate(self, input=None, timeout=None)	modelled	bytecode-wp-Lib_subprocess_py_Popen_communicate_L1351	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/subprocess.py	1422	1425	Popen.poll	poll(self)	modelled	bytecode-wp-Lib_subprocess_py_Popen_poll_L1422	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	1428	1437	Popen._check_timeout	_check_timeout(self, endtime, orig_timeout, stdout_seq, stderr_seq, skip_check_and_raise=False)	modelled	bytecode-wp-w17ap-Lib-subprocess-py-Popen--check-timeout	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	1440	1461	Popen.wait	wait(self, timeout=None)	modelled	bytecode-wp-w19l-Lib-subprocess-py-Popen-wait	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	1463	1490	Popen._close_pipe_fds	_close_pipe_fds(self, p2cread, p2cwrite, c2pread, c2pwrite, errread, errwrite)	modelled	bytecode-wp-w13h-Lib-subprocess-py-Popen--close-pipe-fds	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -62,16 +62,16 @@ Lib/subprocess.py	1784	1785	Popen._writerthread	_writerthread(self, input)	exclu
 Lib/subprocess.py	1788	1851	Popen._communicate	_communicate(self, input, endtime, orig_timeout)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/subprocess.py; never defined on the Linux build this project models
 Lib/subprocess.py	1853	1865	Popen.send_signal	send_signal(self, sig)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/subprocess.py; never defined on the Linux build this project models
 Lib/subprocess.py	1867	1880	Popen.terminate	terminate(self)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/subprocess.py; never defined on the Linux build this project models
-Lib/subprocess.py	1888	1949	Popen._get_handles	_get_handles(self, stdin, stdout, stderr)	todo		
-Lib/subprocess.py	1952	1990	Popen._posix_spawn	_posix_spawn(self, args, executable, env, restore_signals, close_fds, p2cread, p2cwrite, c2pread, c2pwrite, errread, errwrite)	todo		
-Lib/subprocess.py	1992	2159	Popen._execute_child	_execute_child(self, args, executable, preexec_fn, close_fds, pass_fds, cwd, env, startupinfo, creationflags, shell, p2cread, p2cwrite, c2pread, c2pwrite, errread, errwrite, restore_signals, gid, gids, uid, umask, start_new_session, process_group)	todo		
+Lib/subprocess.py	1888	1949	Popen._get_handles	_get_handles(self, stdin, stdout, stderr)	modelled	bytecode-wp-Lib_subprocess_py_Popen__get_handles_L1888	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/subprocess.py	1952	1990	Popen._posix_spawn	_posix_spawn(self, args, executable, env, restore_signals, close_fds, p2cread, p2cwrite, c2pread, c2pwrite, errread, errwrite)	modelled	bytecode-wp-Lib_subprocess_py_Popen__posix_spawn_L1952	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/subprocess.py	1992	2159	Popen._execute_child	_execute_child(self, args, executable, preexec_fn, close_fds, pass_fds, cwd, env, startupinfo, creationflags, shell, p2cread, p2cwrite, c2pread, c2pwrite, errread, errwrite, restore_signals, gid, gids, uid, umask, start_new_session, process_group)	modelled	bytecode-wp-Lib_subprocess_py_Popen__execute_child_L1992	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	2162	2169	Popen._handle_exitstatus	_handle_exitstatus(self, sts, _del_safe=_del_safe)	modelled	bytecode-wp-w13h-Lib-subprocess-py-Popen--handle-exitstatus	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	2171	2202	Popen._internal_poll	_internal_poll(self, _deadstate=None, _del_safe=_del_safe)	modelled	bytecode-wp-w13h-Lib-subprocess-py-Popen--internal-poll	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	2205	2215	Popen._try_wait	_try_wait(self, wait_flags)	modelled	bytecode-wp-w17ap-Lib-subprocess-py-Popen--try-wait	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/subprocess.py	2217	2251	Popen._wait_pidfd	_wait_pidfd(self, timeout)	todo		changed-in-3.15: new function
-Lib/subprocess.py	2253	2291	Popen._wait_kqueue	_wait_kqueue(self, timeout)	todo		changed-in-3.15: new function
-Lib/subprocess.py	2293	2364	Popen._wait	_wait(self, timeout)	todo		changed-in-3.15:
-Lib/subprocess.py	2367	2454	Popen._communicate	_communicate(self, input, endtime, orig_timeout)	todo		changed-in-3.15:
+Lib/subprocess.py	2217	2251	Popen._wait_pidfd	_wait_pidfd(self, timeout)	modelled	bytecode-wp-Lib_subprocess_py_Popen__wait_pidfd_L2217	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/subprocess.py	2253	2291	Popen._wait_kqueue	_wait_kqueue(self, timeout)	modelled	bytecode-wp-Lib_subprocess_py_Popen__wait_kqueue_L2253	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/subprocess.py	2293	2364	Popen._wait	_wait(self, timeout)	modelled	bytecode-wp-Lib_subprocess_py_Popen__wait_L2293	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/subprocess.py	2367	2454	Popen._communicate	_communicate(self, input, endtime, orig_timeout)	modelled	bytecode-wp-Lib_subprocess_py_Popen__communicate_L2367	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	2457	2466	Popen._save_input	_save_input(self, input)	modelled	bytecode-wp-w13h-Lib-subprocess-py-Popen--save-input	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	2469	2499	Popen.send_signal	send_signal(self, sig)	modelled	bytecode-wp-w13h-Lib-subprocess-py-Popen-send-signal	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/subprocess.py	2501	2504	Popen.terminate	terminate(self)	modelled	bytecode-wp-w18q-Lib-subprocess-py-Popen-terminate	bytecode-wp (CPython 3.15.2, E37 external spec)

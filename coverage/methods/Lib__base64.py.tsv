@@ -23,4 +23,4 @@ Lib/base64.py	424	428	decode	decode(input, output)	modelled	textlibs-base64-deco
 Lib/base64.py	430	443	_input_type_check	_input_type_check(s)	modelled	textlibs-base64-input-check	
 Lib/base64.py	446	453	encodebytes	encodebytes(s)	modelled	textlibs-base64-encodebytes-round-trip,textlibs-base64-encodebytes-line-length	
 Lib/base64.py	456	459	decodebytes	decodebytes(s)	modelled	textlibs-base64-encodebytes-round-trip	
-Lib/base64.py	463	494	main	main()	todo		only the flag loop is modelled: the getopt errors and the file handling are not; candidates:calstat-calendar-main-checks,calstat-calendar-main-month-output
+Lib/base64.py	463	494	main	main()	modelled	bytecode-wp-Lib_base64_py_main_L463	only the flag loop is modelled: the getopt errors and the file handling are not; candidates:calstat-calendar-main-checks,calstat-calendar-main-month-output; bytecode-wp (CPython 3.15.2, E37 external spec)

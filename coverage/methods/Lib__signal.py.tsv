@@ -1,10 +1,10 @@
 file	line	endline	name	signature	status	entry	note
 Lib/signal.py	24	33	_int_to_enum	_int_to_enum(value, enum_klass)	modelled	bytecode-wp-w13c-Lib-signal-py--int-to-enum	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/signal.py	36	43	_enum_to_int	_enum_to_int(value)	modelled	bytecode-wp-w18o-Lib-signal-py--enum-to-int	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/signal.py	50	54	_wraps	_wraps(wrapped)	todo		
+Lib/signal.py	50	54	_wraps	_wraps(wrapped)	modelled	bytecode-wp-Lib_signal_py__wraps_L50	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/signal.py	57	59	signal	signal(signalnum, handler)	modelled	bytecode-wp-w18o-Lib-signal-py-signal	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/signal.py	63	65	getsignal	getsignal(signalnum)	modelled	bytecode-wp-w18p-Lib-signal-py-getsignal	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/signal.py	70	72	pthread_sigmask	pthread_sigmask(how, mask)	todo		
-Lib/signal.py	77	78	sigpending	sigpending()	todo		
+Lib/signal.py	70	72	pthread_sigmask	pthread_sigmask(how, mask)	modelled	bytecode-wp-Lib_signal_py_pthread_sigmask_L70	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/signal.py	77	78	sigpending	sigpending()	modelled	bytecode-wp-Lib_signal_py_sigpending_L77	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/signal.py	83	85	sigwait	sigwait(sigset)	modelled	bytecode-wp-w18p-Lib-signal-py-sigwait	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/signal.py	90	91	valid_signals	valid_signals()	todo		
+Lib/signal.py	90	91	valid_signals	valid_signals()	modelled	bytecode-wp-Lib_signal_py_valid_signals_L90	bytecode-wp (CPython 3.15.2, E37 external spec)

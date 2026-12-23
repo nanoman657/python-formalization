@@ -1,9 +1,9 @@
 file	line	endline	name	signature	status	entry	note
-Lib/zoneinfo/_zoneinfo.py	26	27	_load_timedelta	_load_timedelta(seconds)	todo		
+Lib/zoneinfo/_zoneinfo.py	26	27	_load_timedelta	_load_timedelta(seconds)	modelled	bytecode-wp-Lib_zoneinfo__zoneinfo_py__load_timedelta_L26	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zoneinfo/_zoneinfo.py	36	38	ZoneInfo.__init_subclass__	__init_subclass__(cls)	modelled	datetime-zoneinfo-cache-twins-subclass,datetime-zoneinfo-init-subclass-same-module,datetime-zoneinfo-init-subclass-twins,datetime-zoneinfo-init-subclass-weakref,datetime-zoneinfo-sub-cache-twins	
 Lib/zoneinfo/_zoneinfo.py	40	56	ZoneInfo.__new__	__new__(cls, key)	modelled	datetime-zoneinfo-cache-err-subclass,datetime-zoneinfo-cache-err-twins,datetime-zoneinfo-cache-twins,datetime-zoneinfo-cache-twins-equiv,datetime-zoneinfo-cache-twins-fallible,datetime-zoneinfo-cache-twins-subclass,datetime-zoneinfo-sub-cache-twins,datetime-zoneinfo-weak-cache-attr,datetime-zoneinfo-weak-cache-type	
-Lib/zoneinfo/_zoneinfo.py	59	63	ZoneInfo.no_cache	no_cache(cls, key)	todo		
-Lib/zoneinfo/_zoneinfo.py	66	79	ZoneInfo._new_instance	_new_instance(cls, key)	todo		
+Lib/zoneinfo/_zoneinfo.py	59	63	ZoneInfo.no_cache	no_cache(cls, key)	modelled	bytecode-wp-Lib_zoneinfo__zoneinfo_py_ZoneInfo_no_cache_L59	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zoneinfo/_zoneinfo.py	66	79	ZoneInfo._new_instance	_new_instance(cls, key)	modelled	bytecode-wp-Lib_zoneinfo__zoneinfo_py_ZoneInfo__new_instance_L66	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zoneinfo/_zoneinfo.py	82	92	ZoneInfo.from_file	from_file(cls, file_obj, /, key=None)	modelled	bytecode-wp-w20h-Lib-zoneinfo--zoneinfo-py-ZoneInfo-from-file	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zoneinfo/_zoneinfo.py	95	103	ZoneInfo.clear_cache	clear_cache(cls, *, only_keys=None)	modelled	datetime-zoneinfo-cache-err-subclass,datetime-zoneinfo-cache-err-twins,datetime-zoneinfo-cache-twins,datetime-zoneinfo-cache-twins-equiv,datetime-zoneinfo-cache-twins-fallible,datetime-zoneinfo-sub-cache-twins	
 Lib/zoneinfo/_zoneinfo.py	106	107	ZoneInfo.key	key(self)	excluded		trivial: property returning self._key, no branch
@@ -18,7 +18,7 @@ Lib/zoneinfo/_zoneinfo.py	203	207	ZoneInfo.__repr__	__repr__(self)	modelled	byte
 Lib/zoneinfo/_zoneinfo.py	209	210	ZoneInfo.__reduce__	__reduce__(self)	modelled	bytecode-wp-w20h-Lib-zoneinfo--zoneinfo-py-ZoneInfo---reduce--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zoneinfo/_zoneinfo.py	212	217	ZoneInfo._file_reduce	_file_reduce(self)	modelled	bytecode-wp-w8e-Lib-zoneinfo--zoneinfo-py-ZoneInfo--file-reduce	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zoneinfo/_zoneinfo.py	220	224	ZoneInfo._unpickle	_unpickle(cls, key, from_cache, /)	modelled	bytecode-wp-w8e-Lib-zoneinfo--zoneinfo-py-ZoneInfo--unpickle	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zoneinfo/_zoneinfo.py	226	227	ZoneInfo._find_tzfile	_find_tzfile(self, key)	todo		
+Lib/zoneinfo/_zoneinfo.py	226	227	ZoneInfo._find_tzfile	_find_tzfile(self, key)	modelled	bytecode-wp-Lib_zoneinfo__zoneinfo_py_ZoneInfo__find_tzfile_L226	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zoneinfo/_zoneinfo.py	229	300	ZoneInfo._load_file	_load_file(self, fobj)	modelled	datetime-zoneinfo-load-twins	
 Lib/zoneinfo/_zoneinfo.py	303	363	ZoneInfo._utcoff_to_dstoff	_utcoff_to_dstoff(trans_idx, utcoffsets, isdsts)	modelled	datetime-zoneinfo-dstoff-twins,datetime-zoneinfo-dstoff-twins-flags,datetime-zoneinfo-dstoff-twins-narrow	
 Lib/zoneinfo/_zoneinfo.py	366	397	ZoneInfo._ts_to_local	_ts_to_local(trans_idx, trans_list_utc, utcoffsets)	modelled	datetime-zoneinfo-ts-to-local-narrow,datetime-zoneinfo-ts-to-local-twins	

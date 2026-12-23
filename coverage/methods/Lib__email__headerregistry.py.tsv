@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/email/headerregistry.py	12	52	Address.__init__	__init__(self, display_name='', username='', domain='', addr_spec=None)	todo		
+Lib/email/headerregistry.py	12	52	Address.__init__	__init__(self, display_name='', username='', domain='', addr_spec=None)	modelled	bytecode-wp-Lib_email_headerregistry_py_Address___init___L12	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/headerregistry.py	55	56	Address.display_name	display_name(self)	excluded		trivial: returns self._display_name (:56), one field with no branch.
 Lib/email/headerregistry.py	59	60	Address.username	username(self)	excluded		trivial: returns self._username (:60), one field with no branch.
 Lib/email/headerregistry.py	63	64	Address.domain	domain(self)	excluded		trivial: returns self._domain (:64), one field with no branch.
@@ -11,45 +11,45 @@ Lib/email/headerregistry.py	104	120	Group.__init__	__init__(self, display_name=N
 Lib/email/headerregistry.py	123	124	Group.display_name	display_name(self)	excluded		trivial: returns self._display_name (:124), one field with no branch.
 Lib/email/headerregistry.py	127	128	Group.addresses	addresses(self)	excluded		trivial: returns self._addresses (:128), one field with no branch.
 Lib/email/headerregistry.py	130	133	Group.__repr__	__repr__(self)	modelled	bytecode-wp-w5c-Lib-email-headerregistry-py-Group---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/headerregistry.py	135	143	Group.__str__	__str__(self)	todo		
+Lib/email/headerregistry.py	135	143	Group.__str__	__str__(self)	modelled	bytecode-wp-Lib_email_headerregistry_py_Group___str___L135	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/headerregistry.py	145	149	Group.__eq__	__eq__(self, other)	modelled	bytecode-wp-w5c-Lib-email-headerregistry-py-Group---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/headerregistry.py	188	196	BaseHeader.__new__	__new__(cls, name, value)	modelled	bytecode-wp-w19b-Lib-email-headerregistry-py-BaseHeader---new--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/headerregistry.py	198	201	BaseHeader.init	init(self, name, *, parse_tree, defects)	todo		
+Lib/email/headerregistry.py	198	201	BaseHeader.init	init(self, name, *, parse_tree, defects)	modelled	bytecode-wp-Lib_email_headerregistry_py_BaseHeader_init_L198	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/headerregistry.py	204	205	BaseHeader.name	name(self)	excluded		trivial: returns self._name (:205), one field with no branch.
 Lib/email/headerregistry.py	208	209	BaseHeader.defects	defects(self)	modelled	bytecode-wp-w20d-Lib-email-headerregistry-py-BaseHeader-defects	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/headerregistry.py	211	219	BaseHeader.__reduce__	__reduce__(self)	todo		
-Lib/email/headerregistry.py	222	223	BaseHeader._reconstruct	_reconstruct(cls, value)	todo		
+Lib/email/headerregistry.py	211	219	BaseHeader.__reduce__	__reduce__(self)	modelled	bytecode-wp-Lib_email_headerregistry_py_BaseHeader___reduce___L211	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/headerregistry.py	222	223	BaseHeader._reconstruct	_reconstruct(cls, value)	modelled	bytecode-wp-Lib_email_headerregistry_py_BaseHeader__reconstruct_L222	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/headerregistry.py	225	251	BaseHeader.fold	fold(self, *, policy)	modelled	bytecode-wp-w17d-Lib-email-headerregistry-py-BaseHeader-fold	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/headerregistry.py	254	255	_reconstruct_header	_reconstruct_header(cls_name, bases, value)	todo		
-Lib/email/headerregistry.py	264	266	UnstructuredHeader.parse	parse(cls, value, kwds)	todo		
-Lib/email/headerregistry.py	291	309	DateHeader.parse	parse(cls, value, kwds)	todo		
-Lib/email/headerregistry.py	311	313	DateHeader.init	init(self, *args, **kw)	todo		
+Lib/email/headerregistry.py	254	255	_reconstruct_header	_reconstruct_header(cls_name, bases, value)	modelled	bytecode-wp-Lib_email_headerregistry_py__reconstruct_header_L254	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/headerregistry.py	264	266	UnstructuredHeader.parse	parse(cls, value, kwds)	modelled	bytecode-wp-Lib_email_headerregistry_py_UnstructuredHeader_parse_L264	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/headerregistry.py	291	309	DateHeader.parse	parse(cls, value, kwds)	modelled	bytecode-wp-Lib_email_headerregistry_py_DateHeader_parse_L291	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/headerregistry.py	311	313	DateHeader.init	init(self, *args, **kw)	modelled	bytecode-wp-Lib_email_headerregistry_py_DateHeader_init_L311	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/headerregistry.py	316	317	DateHeader.datetime	datetime(self)	excluded		trivial: returns self._datetime (:317), one field with no branch.
-Lib/email/headerregistry.py	330	333	AddressHeader.value_parser	value_parser(value)	todo		
-Lib/email/headerregistry.py	336	361	AddressHeader.parse	parse(cls, value, kwds)	todo		
-Lib/email/headerregistry.py	363	366	AddressHeader.init	init(self, *args, **kw)	todo		
+Lib/email/headerregistry.py	330	333	AddressHeader.value_parser	value_parser(value)	modelled	bytecode-wp-Lib_email_headerregistry_py_AddressHeader_value_parser_L330	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/headerregistry.py	336	361	AddressHeader.parse	parse(cls, value, kwds)	modelled	bytecode-wp-Lib_email_headerregistry_py_AddressHeader_parse_L336	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/headerregistry.py	363	366	AddressHeader.init	init(self, *args, **kw)	modelled	bytecode-wp-Lib_email_headerregistry_py_AddressHeader_init_L363	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/headerregistry.py	369	370	AddressHeader.groups	groups(self)	excluded		trivial: returns self._groups (:370), one field with no branch.
 Lib/email/headerregistry.py	373	377	AddressHeader.addresses	addresses(self)	modelled	bytecode-wp-w19b-Lib-email-headerregistry-py-AddressHeader-addresses	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/headerregistry.py	388	392	SingleAddressHeader.address	address(self)	modelled	bytecode-wp-w5c-Lib-email-headerregistry-py-SingleAddressHeader-address	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/headerregistry.py	407	416	MIMEVersionHeader.parse	parse(cls, value, kwds)	todo		
-Lib/email/headerregistry.py	418	422	MIMEVersionHeader.init	init(self, *args, **kw)	todo		
+Lib/email/headerregistry.py	407	416	MIMEVersionHeader.parse	parse(cls, value, kwds)	modelled	bytecode-wp-Lib_email_headerregistry_py_MIMEVersionHeader_parse_L407	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/headerregistry.py	418	422	MIMEVersionHeader.init	init(self, *args, **kw)	modelled	bytecode-wp-Lib_email_headerregistry_py_MIMEVersionHeader_init_L418	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/headerregistry.py	425	426	MIMEVersionHeader.major	major(self)	excluded		trivial: returns self._major (:426), one field with no branch.
 Lib/email/headerregistry.py	429	430	MIMEVersionHeader.minor	minor(self)	excluded		trivial: returns self._minor (:430), one field with no branch.
 Lib/email/headerregistry.py	433	434	MIMEVersionHeader.version	version(self)	excluded		trivial: returns self._version (:434), one field with no branch.
-Lib/email/headerregistry.py	445	455	ParameterizedMIMEHeader.parse	parse(cls, value, kwds)	todo		
-Lib/email/headerregistry.py	457	459	ParameterizedMIMEHeader.init	init(self, *args, **kw)	todo		
-Lib/email/headerregistry.py	462	463	ParameterizedMIMEHeader.params	params(self)	todo		changed-in-3.15:
-Lib/email/headerregistry.py	470	473	ContentTypeHeader.init	init(self, *args, **kw)	todo		
+Lib/email/headerregistry.py	445	455	ParameterizedMIMEHeader.parse	parse(cls, value, kwds)	modelled	bytecode-wp-Lib_email_headerregistry_py_ParameterizedMIMEHeader_parse_L445	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/headerregistry.py	457	459	ParameterizedMIMEHeader.init	init(self, *args, **kw)	modelled	bytecode-wp-Lib_email_headerregistry_py_ParameterizedMIMEHeader_init_L457	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/headerregistry.py	462	463	ParameterizedMIMEHeader.params	params(self)	modelled	bytecode-wp-Lib_email_headerregistry_py_ParameterizedMIMEHeader_params_L462	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/headerregistry.py	470	473	ContentTypeHeader.init	init(self, *args, **kw)	modelled	bytecode-wp-Lib_email_headerregistry_py_ContentTypeHeader_init_L470	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/headerregistry.py	476	477	ContentTypeHeader.maintype	maintype(self)	excluded		trivial: returns self._maintype (:477), one field with no branch.
 Lib/email/headerregistry.py	480	481	ContentTypeHeader.subtype	subtype(self)	excluded		trivial: returns self._subtype (:481), one field with no branch.
 Lib/email/headerregistry.py	484	485	ContentTypeHeader.content_type	content_type(self)	modelled	bytecode-wp-w5c-Lib-email-headerregistry-py-ContentTypeHeader-content-type	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/headerregistry.py	492	495	ContentDispositionHeader.init	init(self, *args, **kw)	todo		
+Lib/email/headerregistry.py	492	495	ContentDispositionHeader.init	init(self, *args, **kw)	modelled	bytecode-wp-Lib_email_headerregistry_py_ContentDispositionHeader_init_L492	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/headerregistry.py	498	499	ContentDispositionHeader.content_disposition	content_disposition(self)	excluded		trivial: returns self._content_disposition (:499), one field with no branch.
-Lib/email/headerregistry.py	509	512	ContentTransferEncodingHeader.parse	parse(cls, value, kwds)	todo		
-Lib/email/headerregistry.py	514	516	ContentTransferEncodingHeader.init	init(self, *args, **kw)	todo		
+Lib/email/headerregistry.py	509	512	ContentTransferEncodingHeader.parse	parse(cls, value, kwds)	modelled	bytecode-wp-Lib_email_headerregistry_py_ContentTransferEncodingHeader_parse_L509	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/headerregistry.py	514	516	ContentTransferEncodingHeader.init	init(self, *args, **kw)	modelled	bytecode-wp-Lib_email_headerregistry_py_ContentTransferEncodingHeader_init_L514	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/headerregistry.py	519	520	ContentTransferEncodingHeader.cte	cte(self)	excluded		trivial: returns self._cte (:520), one field with no branch.
-Lib/email/headerregistry.py	529	532	MessageIDHeader.parse	parse(cls, value, kwds)	todo		
-Lib/email/headerregistry.py	541	544	ReferencesHeader.parse	parse(cls, value, kwds)	todo		
+Lib/email/headerregistry.py	529	532	MessageIDHeader.parse	parse(cls, value, kwds)	modelled	bytecode-wp-Lib_email_headerregistry_py_MessageIDHeader_parse_L529	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/headerregistry.py	541	544	ReferencesHeader.parse	parse(cls, value, kwds)	modelled	bytecode-wp-Lib_email_headerregistry_py_ReferencesHeader_parse_L541	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/headerregistry.py	578	594	HeaderRegistry.__init__	__init__(self, base_class=BaseHeader, default_class=UnstructuredHeader, use_default_map=True)	modelled	bytecode-wp-w17d-Lib-email-headerregistry-py-HeaderRegistry---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/headerregistry.py	596	600	HeaderRegistry.map_to_type	map_to_type(self, name, cls)	modelled	bytecode-wp-w20d-Lib-email-headerregistry-py-HeaderRegistry-map-to-type	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/headerregistry.py	602	604	HeaderRegistry.__getitem__	__getitem__(self, name)	modelled	bytecode-wp-w17d-Lib-email-headerregistry-py-HeaderRegistry---getitem--	bytecode-wp (CPython 3.15.2, E37 external spec)

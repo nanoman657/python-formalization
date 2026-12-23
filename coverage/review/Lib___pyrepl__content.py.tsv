@@ -1,3 +1,4 @@
 file	line	name	verdict	mirror	property	settled	reason
 Lib/_pyrepl/content.py	74	SourceLine.cursor_on_line	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15a-Lib--pyrepl-content-py-SourceLine-cursor-on-line in Wave15a) for Lib/_pyrepl/content.py:SourceLine.cursor_on_line with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/_pyrepl/content.py	109	build_body_fragments	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19o-Lib--pyrepl-content-py-build-body-fragments in Wave19o) for Lib/_pyrepl/content.py:build_body_fragments with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_pyrepl/content.py	94	process_prompt	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/content.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

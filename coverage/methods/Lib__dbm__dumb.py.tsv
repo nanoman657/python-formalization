@@ -1,23 +1,23 @@
 file	line	endline	name	signature	status	entry	note
 Lib/dbm/dumb.py	46	70	_Database.__init__	__init__(self, filebasename, mode, flag='c')	modelled	bytecode-wp-w10j-Lib-dbm-dumb-py--Database---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/dumb.py	72	88	_Database._create	_create(self, flag)	modelled	bytecode-wp-w10j-Lib-dbm-dumb-py--Database--create	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dbm/dumb.py	91	107	_Database._update	_update(self, flag)	todo		
-Lib/dbm/dumb.py	112	136	_Database._commit	_commit(self)	todo		
+Lib/dbm/dumb.py	91	107	_Database._update	_update(self, flag)	modelled	bytecode-wp-Lib_dbm_dumb_py__Database__update_L91	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/dbm/dumb.py	112	136	_Database._commit	_commit(self)	modelled	bytecode-wp-Lib_dbm_dumb_py__Database__commit_L112	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/dumb.py	140	142	_Database._verify_open	_verify_open(self)	modelled	bytecode-wp-w10j-Lib-dbm-dumb-py--Database--verify-open	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dbm/dumb.py	144	152	_Database.__getitem__	__getitem__(self, key)	todo		
+Lib/dbm/dumb.py	144	152	_Database.__getitem__	__getitem__(self, key)	modelled	bytecode-wp-Lib_dbm_dumb_py__Database___getitem___L144	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/dumb.py	158	166	_Database._addval	_addval(self, val)	modelled	bytecode-wp-w17u-Lib-dbm-dumb-py--Database--addval	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/dumb.py	172	176	_Database._setval	_setval(self, pos, val)	modelled	bytecode-wp-w10j-Lib-dbm-dumb-py--Database--setval	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/dumb.py	181	185	_Database._addkey	_addkey(self, key, pos_and_siz_pair)	modelled	bytecode-wp-w10j-Lib-dbm-dumb-py--Database--addkey	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/dumb.py	187	214	_Database.__setitem__	__setitem__(self, key, val)	modelled	bytecode-wp-w17u-Lib-dbm-dumb-py--Database---setitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/dumb.py	224	237	_Database.__delitem__	__delitem__(self, key)	modelled	bytecode-wp-w17u-Lib-dbm-dumb-py--Database---delitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dbm/dumb.py	239	243	_Database.keys	keys(self)	todo		
+Lib/dbm/dumb.py	239	243	_Database.keys	keys(self)	modelled	bytecode-wp-Lib_dbm_dumb_py__Database_keys_L239	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/dumb.py	245	247	_Database.items	items(self)	modelled	bytecode-wp-w19g-Lib-dbm-dumb-py--Database-items	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/dumb.py	249	258	_Database.__contains__	__contains__(self, key)	modelled	bytecode-wp-w10j-Lib-dbm-dumb-py--Database---contains--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dbm/dumb.py	260	264	_Database.iterkeys	iterkeys(self)	todo		
-Lib/dbm/dumb.py	267	271	_Database.__len__	__len__(self)	todo		
+Lib/dbm/dumb.py	260	264	_Database.iterkeys	iterkeys(self)	modelled	bytecode-wp-Lib_dbm_dumb_py__Database_iterkeys_L260	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/dbm/dumb.py	267	271	_Database.__len__	__len__(self)	modelled	bytecode-wp-Lib_dbm_dumb_py__Database___len___L267	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/dumb.py	273	277	_Database.close	close(self)	modelled	bytecode-wp-w18d-Lib-dbm-dumb-py--Database-close	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dbm/dumb.py	281	282	_Database._chmod	_chmod(self, file)	todo		
+Lib/dbm/dumb.py	281	282	_Database._chmod	_chmod(self, file)	modelled	bytecode-wp-Lib_dbm_dumb_py__Database__chmod_L281	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/dumb.py	284	285	_Database.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/dbm/dumb.py:284-285.
 Lib/dbm/dumb.py	287	288	_Database.__exit__	__exit__(self, *args)	modelled	bytecode-wp-w18d-Lib-dbm-dumb-py--Database---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dbm/dumb.py	290	316	_Database.reorganize	reorganize(self)	todo		changed-in-3.15: new function
+Lib/dbm/dumb.py	290	316	_Database.reorganize	reorganize(self)	modelled	bytecode-wp-Lib_dbm_dumb_py__Database_reorganize_L290	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dbm/dumb.py	320	346	open	open(file, flag='c', mode=438)	modelled	bytecode-wp-w17u-Lib-dbm-dumb-py-open	bytecode-wp (CPython 3.15.2, E37 external spec)

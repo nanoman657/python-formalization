@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/importlib/metadata/_functools.py	8	87	method_cache	method_cache(method, cache_wrapper=None)	todo		
+Lib/importlib/metadata/_functools.py	8	87	method_cache	method_cache(method, cache_wrapper=None)	modelled	bytecode-wp-Lib_importlib_metadata__functools_py_method_cache_L8	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/_functools.py	91	106	pass_none	pass_none(func)	modelled	bytecode-wp-w19h-Lib-importlib-metadata--functools-py-pass-none	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/_functools.py	110	115	noop	noop(*args, **kwargs)	excluded		no-behaviour: AST-verified stub in Lib/importlib/metadata/_functools.py:110-115 (docstring/pass/.../raise NotImplementedError only).
 Lib/importlib/metadata/_functools.py	122	136	passthrough	passthrough(func: Callable[..., object])	modelled	bytecode-wp-w19i-Lib-importlib-metadata--functools-py-passthrough	bytecode-wp (CPython 3.15.2, E37 external spec)

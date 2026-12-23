@@ -18,36 +18,36 @@ Lib/xmlrpc/client.py	338	339	DateTime.__str__	__str__(self)	excluded		trivial: r
 Lib/xmlrpc/client.py	341	342	DateTime.__repr__	__repr__(self)	modelled	bytecode-wp-w14o-Lib-xmlrpc-client-py-DateTime---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	344	345	DateTime.decode	decode(self, data)	modelled	bytecode-wp-w18ac-Lib-xmlrpc-client-py-DateTime-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	347	350	DateTime.encode	encode(self, out)	modelled	bytecode-wp-w14o-Lib-xmlrpc-client-py-DateTime-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xmlrpc/client.py	352	356	_datetime	_datetime(data)	todo		
+Lib/xmlrpc/client.py	352	356	_datetime	_datetime(data)	modelled	bytecode-wp-Lib_xmlrpc_client_py__datetime_L352	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	358	359	_datetime_type	_datetime_type(data)	modelled	bytecode-wp-w14o-Lib-xmlrpc-client-py--datetime-type	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	370	378	Binary.__init__	__init__(self, data=None)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-client-py-Binary---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	385	386	Binary.__str__	__str__(self)	modelled	bytecode-wp-w14o-Lib-xmlrpc-client-py-Binary---str--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	388	391	Binary.__eq__	__eq__(self, other)	modelled	bytecode-wp-w14o-Lib-xmlrpc-client-py-Binary---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	393	394	Binary.decode	decode(self, data)	modelled	bytecode-wp-w18ac-Lib-xmlrpc-client-py-Binary-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	396	400	Binary.encode	encode(self, out)	modelled	bytecode-wp-w14o-Lib-xmlrpc-client-py-Binary-encode	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xmlrpc/client.py	402	406	_binary	_binary(data)	todo		
+Lib/xmlrpc/client.py	402	406	_binary	_binary(data)	modelled	bytecode-wp-Lib_xmlrpc_client_py__binary_L402	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	415	422	ExpatParser.__init__	__init__(self, target)	modelled	bytecode-wp-w18ac-Lib-xmlrpc-client-py-ExpatParser---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	424	425	ExpatParser.feed	feed(self, data)	modelled	bytecode-wp-w14o-Lib-xmlrpc-client-py-ExpatParser-feed	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	427	434	ExpatParser.close	close(self)	modelled	bytecode-wp-w19n-Lib-xmlrpc-client-py-ExpatParser-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	459	463	Marshaller.__init__	__init__(self, encoding=None, allow_none=False)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-client-py-Marshaller---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xmlrpc/client.py	467	492	Marshaller.dumps	dumps(self, values)	todo		candidates:pickle-dumps-twins,pickle-dumps-twins-batch-ok,pickle-dumps-twins-batch-ok-long,pickle-dumps-twins-narrow
-Lib/xmlrpc/client.py	494	510	Marshaller.__dump	__dump(self, value, write)	todo		
+Lib/xmlrpc/client.py	467	492	Marshaller.dumps	dumps(self, values)	modelled	bytecode-wp-Lib_xmlrpc_client_py_Marshaller_dumps_L467	candidates:pickle-dumps-twins,pickle-dumps-twins-batch-ok,pickle-dumps-twins-batch-ok-long,pickle-dumps-twins-narrow; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xmlrpc/client.py	494	510	Marshaller.__dump	__dump(self, value, write)	modelled	bytecode-wp-Lib_xmlrpc_client_py_Marshaller___dump_L494	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	512	515	Marshaller.dump_nil	dump_nil(self, value, write)	modelled	bytecode-wp-w14p-Lib-xmlrpc-client-py-Marshaller-dump-nil	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xmlrpc/client.py	518	521	Marshaller.dump_bool	dump_bool(self, value, write)	todo		
+Lib/xmlrpc/client.py	518	521	Marshaller.dump_bool	dump_bool(self, value, write)	modelled	bytecode-wp-Lib_xmlrpc_client_py_Marshaller_dump_bool_L518	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	524	529	Marshaller.dump_long	dump_long(self, value, write)	modelled	bytecode-wp-w14p-Lib-xmlrpc-client-py-Marshaller-dump-long	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xmlrpc/client.py	535	538	Marshaller.dump_double	dump_double(self, value, write)	todo		
-Lib/xmlrpc/client.py	541	544	Marshaller.dump_unicode	dump_unicode(self, value, write, escape=escape)	todo		
-Lib/xmlrpc/client.py	547	551	Marshaller.dump_bytes	dump_bytes(self, value, write)	todo		
+Lib/xmlrpc/client.py	535	538	Marshaller.dump_double	dump_double(self, value, write)	modelled	bytecode-wp-Lib_xmlrpc_client_py_Marshaller_dump_double_L535	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xmlrpc/client.py	541	544	Marshaller.dump_unicode	dump_unicode(self, value, write, escape=escape)	modelled	bytecode-wp-Lib_xmlrpc_client_py_Marshaller_dump_unicode_L541	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xmlrpc/client.py	547	551	Marshaller.dump_bytes	dump_bytes(self, value, write)	modelled	bytecode-wp-Lib_xmlrpc_client_py_Marshaller_dump_bytes_L547	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	555	565	Marshaller.dump_array	dump_array(self, value, write)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-client-py-Marshaller-dump-array	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xmlrpc/client.py	569	584	Marshaller.dump_struct	dump_struct(self, value, write, escape=escape)	todo		
-Lib/xmlrpc/client.py	587	590	Marshaller.dump_datetime	dump_datetime(self, value, write)	todo		
+Lib/xmlrpc/client.py	569	584	Marshaller.dump_struct	dump_struct(self, value, write, escape=escape)	modelled	bytecode-wp-Lib_xmlrpc_client_py_Marshaller_dump_struct_L569	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xmlrpc/client.py	587	590	Marshaller.dump_datetime	dump_datetime(self, value, write)	modelled	bytecode-wp-Lib_xmlrpc_client_py_Marshaller_dump_datetime_L587	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	593	601	Marshaller.dump_instance	dump_instance(self, value, write)	modelled	bytecode-wp-w19n-Lib-xmlrpc-client-py-Marshaller-dump-instance	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	625	635	Unmarshaller.__init__	__init__(self, use_datetime=False, use_builtin_types=False)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-client-py-Unmarshaller---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	637	643	Unmarshaller.close	close(self)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-client-py-Unmarshaller-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	645	646	Unmarshaller.getmethodname	getmethodname(self)	excluded		trivial: returns self._methodname (:646), one field with no branch.
 Lib/xmlrpc/client.py	651	652	Unmarshaller.xml	xml(self, encoding, standalone)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/xmlrpc/client.py:651-652.
-Lib/xmlrpc/client.py	655	664	Unmarshaller.start	start(self, tag, attrs)	todo		
-Lib/xmlrpc/client.py	666	667	Unmarshaller.data	data(self, text)	todo		
+Lib/xmlrpc/client.py	655	664	Unmarshaller.start	start(self, tag, attrs)	modelled	bytecode-wp-Lib_xmlrpc_client_py_Unmarshaller_start_L655	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xmlrpc/client.py	666	667	Unmarshaller.data	data(self, text)	modelled	bytecode-wp-Lib_xmlrpc_client_py_Unmarshaller_data_L666	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	669	680	Unmarshaller.end	end(self, tag)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-client-py-Unmarshaller-end	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	685	696	Unmarshaller.end_dispatch	end_dispatch(self, tag, data)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-client-py-Unmarshaller-end-dispatch	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	703	705	Unmarshaller.end_nil	end_nil(self, data)	modelled	bytecode-wp-w14p-Lib-xmlrpc-client-py-Unmarshaller-end-nil	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -56,8 +56,8 @@ Lib/xmlrpc/client.py	718	720	Unmarshaller.end_int	end_int(self, data)	modelled	b
 Lib/xmlrpc/client.py	728	730	Unmarshaller.end_double	end_double(self, data)	modelled	bytecode-wp-w14p-Lib-xmlrpc-client-py-Unmarshaller-end-double	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	734	736	Unmarshaller.end_bigdecimal	end_bigdecimal(self, data)	modelled	bytecode-wp-w14p-Lib-xmlrpc-client-py-Unmarshaller-end-bigdecimal	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	739	743	Unmarshaller.end_string	end_string(self, data)	modelled	bytecode-wp-w14p-Lib-xmlrpc-client-py-Unmarshaller-end-string	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xmlrpc/client.py	747	751	Unmarshaller.end_array	end_array(self, data)	todo		
-Lib/xmlrpc/client.py	754	762	Unmarshaller.end_struct	end_struct(self, data)	todo		
+Lib/xmlrpc/client.py	747	751	Unmarshaller.end_array	end_array(self, data)	modelled	bytecode-wp-Lib_xmlrpc_client_py_Unmarshaller_end_array_L747	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xmlrpc/client.py	754	762	Unmarshaller.end_struct	end_struct(self, data)	modelled	bytecode-wp-Lib_xmlrpc_client_py_Unmarshaller_end_struct_L754	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	765	771	Unmarshaller.end_base64	end_base64(self, data)	modelled	bytecode-wp-w14p-Lib-xmlrpc-client-py-Unmarshaller-end-base64	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	774	779	Unmarshaller.end_dateTime	end_dateTime(self, data)	modelled	bytecode-wp-w14p-Lib-xmlrpc-client-py-Unmarshaller-end-dateTime	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	782	786	Unmarshaller.end_value	end_value(self, data)	modelled	bytecode-wp-w14p-Lib-xmlrpc-client-py-Unmarshaller-end-value	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -85,20 +85,20 @@ Lib/xmlrpc/client.py	1093	1094	_Method.__getattr__	__getattr__(self, name)	model
 Lib/xmlrpc/client.py	1095	1096	_Method.__call__	__call__(self, *args)	modelled	bytecode-wp-w18ac-Lib-xmlrpc-client-py--Method---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	1118	1124	Transport.__init__	__init__(self, use_datetime=False, use_builtin_types=False, *, headers=())	modelled	bytecode-wp-w17bb-Lib-xmlrpc-client-py-Transport---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	1136	1147	Transport.request	request(self, host, handler, request_body, verbose=False)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-client-py-Transport-request	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xmlrpc/client.py	1149	1174	Transport.single_request	single_request(self, host, handler, request_body, verbose=False)	todo		
-Lib/xmlrpc/client.py	1182	1185	Transport.getparser	getparser(self)	todo		
-Lib/xmlrpc/client.py	1197	1215	Transport.get_host_info	get_host_info(self, host)	todo		
+Lib/xmlrpc/client.py	1149	1174	Transport.single_request	single_request(self, host, handler, request_body, verbose=False)	modelled	bytecode-wp-Lib_xmlrpc_client_py_Transport_single_request_L1149	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xmlrpc/client.py	1182	1185	Transport.getparser	getparser(self)	modelled	bytecode-wp-Lib_xmlrpc_client_py_Transport_getparser_L1182	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xmlrpc/client.py	1197	1215	Transport.get_host_info	get_host_info(self, host)	modelled	bytecode-wp-Lib_xmlrpc_client_py_Transport_get_host_info_L1197	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	1223	1231	Transport.make_connection	make_connection(self, host)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-client-py-Transport-make-connection	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	1237	1241	Transport.close	close(self)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-client-py-Transport-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	1252	1266	Transport.send_request	send_request(self, host, handler, request_body, debug)	modelled	bytecode-wp-w17bb-Lib-xmlrpc-client-py-Transport-send-request	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	1275	1277	Transport.send_headers	send_headers(self, connection, headers)	modelled	bytecode-wp-w18ac-Lib-xmlrpc-client-py-Transport-send-headers	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	1286	1295	Transport.send_content	send_content(self, connection, request_body)	modelled	bytecode-wp-w14p-Lib-xmlrpc-client-py-Transport-send-content	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xmlrpc/client.py	1303	1325	Transport.parse_response	parse_response(self, response)	todo		
-Lib/xmlrpc/client.py	1333	1338	SafeTransport.__init__	__init__(self, use_datetime=False, use_builtin_types=False, *, headers=(), context=None)	todo		
-Lib/xmlrpc/client.py	1342	1354	SafeTransport.make_connection	make_connection(self, host)	todo		
+Lib/xmlrpc/client.py	1303	1325	Transport.parse_response	parse_response(self, response)	modelled	bytecode-wp-Lib_xmlrpc_client_py_Transport_parse_response_L1303	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xmlrpc/client.py	1333	1338	SafeTransport.__init__	__init__(self, use_datetime=False, use_builtin_types=False, *, headers=(), context=None)	modelled	bytecode-wp-Lib_xmlrpc_client_py_SafeTransport___init___L1333	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xmlrpc/client.py	1342	1354	SafeTransport.make_connection	make_connection(self, host)	modelled	bytecode-wp-Lib_xmlrpc_client_py_SafeTransport_make_connection_L1342	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	1395	1424	ServerProxy.__init__	__init__(self, uri, transport=None, encoding=None, verbose=False, allow_none=False, use_datetime=False, use_builtin_types=False, *, headers=(), context=None)	modelled	bytecode-wp-w19n-Lib-xmlrpc-client-py-ServerProxy---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xmlrpc/client.py	1426	1427	ServerProxy.__close	__close(self)	todo		
-Lib/xmlrpc/client.py	1429	1445	ServerProxy.__request	__request(self, methodname, params)	todo		
+Lib/xmlrpc/client.py	1426	1427	ServerProxy.__close	__close(self)	modelled	bytecode-wp-Lib_xmlrpc_client_py_ServerProxy___close_L1426	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xmlrpc/client.py	1429	1445	ServerProxy.__request	__request(self, methodname, params)	modelled	bytecode-wp-Lib_xmlrpc_client_py_ServerProxy___request_L1429	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	1447	1451	ServerProxy.__repr__	__repr__(self)	modelled	bytecode-wp-w14p-Lib-xmlrpc-client-py-ServerProxy---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	1453	1455	ServerProxy.__getattr__	__getattr__(self, name)	modelled	bytecode-wp-w18ac-Lib-xmlrpc-client-py-ServerProxy---getattr--	candidates:calstat-calendar-module-getattr; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xmlrpc/client.py	1460	1468	ServerProxy.__call__	__call__(self, attr)	modelled	bytecode-wp-w14p-Lib-xmlrpc-client-py-ServerProxy---call--	bytecode-wp (CPython 3.15.2, E37 external spec)

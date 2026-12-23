@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/asyncio/staggered.py	14	staggered_race	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_asyncio_staggered_py_staggered_race_L14 in Wave21k) for Lib/asyncio/staggered.py:staggered_race with E37-filtered non-hollow spec and 0-axiom Lean proof.

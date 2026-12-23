@@ -3,7 +3,7 @@ Lib/http/cookies.py	177	181	_has_control_character	_has_control_character(*val)	
 Lib/http/cookies.py	184	194	_quote	_quote(str)	modelled	bytecode-wp-w11e-Lib-http-cookies-py--quote	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookies.py	199	203	_unquote_replace	_unquote_replace(m)	modelled	bytecode-wp-w11e-Lib-http-cookies-py--unquote-replace	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookies.py	205	223	_unquote	_unquote(str)	modelled	bytecode-wp-w11e-Lib-http-cookies-py--unquote	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookies.py	238	243	_getdate	_getdate(future=0, weekdayname=_weekdayname, monthname=_monthname)	todo		
+Lib/http/cookies.py	238	243	_getdate	_getdate(future=0, weekdayname=_weekdayname, monthname=_monthname)	modelled	bytecode-wp-Lib_http_cookies_py__getdate_L238	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookies.py	284	289	Morsel.__init__	__init__(self)	modelled	bytecode-wp-w18f-Lib-http-cookies-py-Morsel---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookies.py	292	293	Morsel.key	key(self)	excluded		trivial: returns self._key (:293), one field with no branch.
 Lib/http/cookies.py	296	297	Morsel.value	value(self)	excluded		trivial: returns self._value (:297), one field with no branch.
@@ -22,16 +22,16 @@ Lib/http/cookies.py	386	387	Morsel.output	output(self, attrs=None, header='Set-C
 Lib/http/cookies.py	391	392	Morsel.__repr__	__repr__(self)	modelled	bytecode-wp-w11e-Lib-http-cookies-py-Morsel---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookies.py	394	410	Morsel._js_output	_js_output(self, attrs=None)	modelled	bytecode-wp-w17ab-Lib-http-cookies-py-Morsel--js-output	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookies.py	412	418	Morsel.js_output	js_output(self, attrs=None)	modelled	bytecode-wp-w11e-Lib-http-cookies-py-Morsel-js-output	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookies.py	420	451	Morsel.OutputString	OutputString(self, attrs=None)	todo		
-Lib/http/cookies.py	495	502	BaseCookie.value_decode	value_decode(self, val)	todo		
-Lib/http/cookies.py	504	511	BaseCookie.value_encode	value_encode(self, val)	todo		
+Lib/http/cookies.py	420	451	Morsel.OutputString	OutputString(self, attrs=None)	modelled	bytecode-wp-Lib_http_cookies_py_Morsel_OutputString_L420	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/cookies.py	495	502	BaseCookie.value_decode	value_decode(self, val)	modelled	bytecode-wp-Lib_http_cookies_py_BaseCookie_value_decode_L495	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/http/cookies.py	504	511	BaseCookie.value_encode	value_encode(self, val)	modelled	bytecode-wp-Lib_http_cookies_py_BaseCookie_value_encode_L504	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookies.py	513	515	BaseCookie.__init__	__init__(self, input=None)	modelled	bytecode-wp-w11e-Lib-http-cookies-py-BaseCookie---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookies.py	517	521	BaseCookie.__set	__set(self, key, real_value, coded_value)	todo		
+Lib/http/cookies.py	517	521	BaseCookie.__set	__set(self, key, real_value, coded_value)	modelled	bytecode-wp-Lib_http_cookies_py_BaseCookie___set_L517	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookies.py	523	530	BaseCookie.__setitem__	__setitem__(self, key, value)	modelled	bytecode-wp-w11e-Lib-http-cookies-py-BaseCookie---setitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookies.py	532	541	BaseCookie.output	output(self, attrs=None, header='Set-Cookie:', sep='\\r\\n')	modelled	bytecode-wp-w19g-Lib-http-cookies-py-BaseCookie-output	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookies.py	545	550	BaseCookie.__repr__	__repr__(self)	modelled	bytecode-wp-w19g-Lib-http-cookies-py-BaseCookie---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookies.py	552	563	BaseCookie.js_output	js_output(self, attrs=None)	modelled	bytecode-wp-w17ab-Lib-http-cookies-py-BaseCookie-js-output	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookies.py	565	577	BaseCookie.load	load(self, rawdata)	modelled	bytecode-wp-w17ab-Lib-http-cookies-py-BaseCookie-load	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookies.py	579	637	BaseCookie.__parse_string	__parse_string(self, str, patt=_CookiePattern)	todo		
+Lib/http/cookies.py	579	637	BaseCookie.__parse_string	__parse_string(self, str, patt=_CookiePattern)	modelled	bytecode-wp-Lib_http_cookies_py_BaseCookie___parse_string_L579	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookies.py	647	648	SimpleCookie.value_decode	value_decode(self, val)	modelled	bytecode-wp-w18f-Lib-http-cookies-py-SimpleCookie-value-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookies.py	650	652	SimpleCookie.value_encode	value_encode(self, val)	modelled	bytecode-wp-w20n-Lib-http-cookies-py-SimpleCookie-value-encode	bytecode-wp (CPython 3.15.2, E37 external spec)

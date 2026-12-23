@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/email/iterators.py	19	28	walk	walk(self)	todo		
-Lib/email/iterators.py	32	40	body_line_iterator	body_line_iterator(msg, decode=False)	todo		
-Lib/email/iterators.py	43	53	typed_subpart_iterator	typed_subpart_iterator(msg, maintype='text', subtype=None)	todo		
-Lib/email/iterators.py	56	68	_structure	_structure(msg, fp=None, level=0, include_default=False)	todo		
+Lib/email/iterators.py	19	28	walk	walk(self)	modelled	bytecode-wp-Lib_email_iterators_py_walk_L19	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/iterators.py	32	40	body_line_iterator	body_line_iterator(msg, decode=False)	modelled	bytecode-wp-Lib_email_iterators_py_body_line_iterator_L32	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/iterators.py	43	53	typed_subpart_iterator	typed_subpart_iterator(msg, maintype='text', subtype=None)	modelled	bytecode-wp-Lib_email_iterators_py_typed_subpart_iterator_L43	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/iterators.py	56	68	_structure	_structure(msg, fp=None, level=0, include_default=False)	modelled	bytecode-wp-Lib_email_iterators_py__structure_L56	bytecode-wp (CPython 3.15.2, E37 external spec)

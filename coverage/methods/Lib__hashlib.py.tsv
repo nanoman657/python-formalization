@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
-Lib/hashlib.py	82	129	__get_builtin_constructor	__get_builtin_constructor(name)	todo		changed-in-3.15:
-Lib/hashlib.py	132	159	__get_openssl_constructor	__get_openssl_constructor(name)	todo		changed-in-3.15:
-Lib/hashlib.py	162	167	__py_new	__py_new(name, *args, **kwargs)	todo		
-Lib/hashlib.py	170	186	__hash_new	__hash_new(name, *args, **kwargs)	todo		changed-in-3.15:
-Lib/hashlib.py	216	261	file_digest	file_digest(fileobj, digest, /, *, _bufsize=2 ** 18)	todo		
+Lib/hashlib.py	82	129	__get_builtin_constructor	__get_builtin_constructor(name)	modelled	bytecode-wp-Lib_hashlib_py___get_builtin_constructor_L82	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/hashlib.py	132	159	__get_openssl_constructor	__get_openssl_constructor(name)	modelled	bytecode-wp-Lib_hashlib_py___get_openssl_constructor_L132	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/hashlib.py	162	167	__py_new	__py_new(name, *args, **kwargs)	modelled	bytecode-wp-Lib_hashlib_py___py_new_L162	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/hashlib.py	170	186	__hash_new	__hash_new(name, *args, **kwargs)	modelled	bytecode-wp-Lib_hashlib_py___hash_new_L170	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/hashlib.py	216	261	file_digest	file_digest(fileobj, digest, /, *, _bufsize=2 ** 18)	modelled	bytecode-wp-Lib_hashlib_py_file_digest_L216	bytecode-wp (CPython 3.15.2, E37 external spec)

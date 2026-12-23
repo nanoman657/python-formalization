@@ -5,10 +5,10 @@ Lib/asyncio/events.py	69	73	Handle.__repr__	__repr__(self)	modelled	bytecode-wp-
 Lib/asyncio/events.py	75	76	Handle.get_context	get_context(self)	excluded		trivial: returns self._context (:76), one field with no branch.
 Lib/asyncio/events.py	78	87	Handle.cancel	cancel(self)	modelled	bytecode-wp-w9j-Lib-asyncio-events-py-Handle-cancel	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	89	90	Handle.cancelled	cancelled(self)	excluded		trivial: returns self._cancelled (:90), one field with no branch.
-Lib/asyncio/events.py	92	110	Handle._run	_run(self)	todo		
-Lib/asyncio/events.py	118	120	_ThreadSafeHandle.__init__	__init__(self, callback, args, loop, context=None)	todo		
-Lib/asyncio/events.py	122	124	_ThreadSafeHandle.cancel	cancel(self)	todo		
-Lib/asyncio/events.py	126	128	_ThreadSafeHandle.cancelled	cancelled(self)	todo		
+Lib/asyncio/events.py	92	110	Handle._run	_run(self)	modelled	bytecode-wp-Lib_asyncio_events_py_Handle__run_L92	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	118	120	_ThreadSafeHandle.__init__	__init__(self, callback, args, loop, context=None)	modelled	bytecode-wp-Lib_asyncio_events_py__ThreadSafeHandle___init___L118	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	122	124	_ThreadSafeHandle.cancel	cancel(self)	modelled	bytecode-wp-Lib_asyncio_events_py__ThreadSafeHandle_cancel_L122	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	126	128	_ThreadSafeHandle.cancelled	cancelled(self)	modelled	bytecode-wp-Lib_asyncio_events_py__ThreadSafeHandle_cancelled_L126	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	130	138	_ThreadSafeHandle._run	_run(self)	modelled	bytecode-wp-w17p-Lib-asyncio-events-py--ThreadSafeHandle--run	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	146	151	TimerHandle.__init__	__init__(self, when, callback, args, loop, context=None)	modelled	bytecode-wp-w17p-Lib-asyncio-events-py-TimerHandle---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	153	157	TimerHandle._repr_info	_repr_info(self)	modelled	bytecode-wp-w17p-Lib-asyncio-events-py-TimerHandle--repr-info	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -29,7 +29,7 @@ Lib/asyncio/events.py	227	233	AbstractServer.start_serving	start_serving(self)	e
 Lib/asyncio/events.py	235	240	AbstractServer.serve_forever	serve_forever(self)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/events.py:235-240 (docstring/pass/.../raise NotImplementedError only).
 Lib/asyncio/events.py	242	244	AbstractServer.wait_closed	wait_closed(self)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/events.py:242-244 (docstring/pass/.../raise NotImplementedError only).
 Lib/asyncio/events.py	246	247	AbstractServer.__aenter__	__aenter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/asyncio/events.py:246-247.
-Lib/asyncio/events.py	249	251	AbstractServer.__aexit__	__aexit__(self, *exc)	todo		
+Lib/asyncio/events.py	249	251	AbstractServer.__aexit__	__aexit__(self, *exc)	modelled	bytecode-wp-Lib_asyncio_events_py_AbstractServer___aexit___L249	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	259	261	AbstractEventLoop.run_forever	run_forever(self)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/events.py:259-261 (docstring/pass/.../raise NotImplementedError only).
 Lib/asyncio/events.py	263	268	AbstractEventLoop.run_until_complete	run_until_complete(self, future)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/events.py:263-268 (docstring/pass/.../raise NotImplementedError only).
 Lib/asyncio/events.py	270	276	AbstractEventLoop.stop	stop(self)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/events.py:270-276 (docstring/pass/.../raise NotImplementedError only).
@@ -39,7 +39,7 @@ Lib/asyncio/events.py	286	295	AbstractEventLoop.close	close(self)	excluded		no-b
 Lib/asyncio/events.py	297	299	AbstractEventLoop.shutdown_asyncgens	shutdown_asyncgens(self)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/events.py:297-299 (docstring/pass/.../raise NotImplementedError only).
 Lib/asyncio/events.py	301	303	AbstractEventLoop.shutdown_default_executor	shutdown_default_executor(self)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/events.py:301-303 (docstring/pass/.../raise NotImplementedError only).
 Lib/asyncio/events.py	307	309	AbstractEventLoop._timer_handle_cancelled	_timer_handle_cancelled(self, handle)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/events.py:307-309 (docstring/pass/.../raise NotImplementedError only).
-Lib/asyncio/events.py	311	312	AbstractEventLoop.call_soon	call_soon(self, callback, *args, context=None)	todo		
+Lib/asyncio/events.py	311	312	AbstractEventLoop.call_soon	call_soon(self, callback, *args, context=None)	excluded		no-behaviour: checkpoint skip (AbstractEventLoop.call_soon: abstract method unconditionally raises NotImplementedError()).
 Lib/asyncio/events.py	314	315	AbstractEventLoop.call_later	call_later(self, delay, callback, *args, context=None)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/events.py:314-315 (docstring/pass/.../raise NotImplementedError only).
 Lib/asyncio/events.py	317	318	AbstractEventLoop.call_at	call_at(self, when, callback, *args, context=None)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/events.py:317-318 (docstring/pass/.../raise NotImplementedError only).
 Lib/asyncio/events.py	320	321	AbstractEventLoop.time	time(self)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/events.py:320-321 (docstring/pass/.../raise NotImplementedError only).
@@ -88,19 +88,19 @@ Lib/asyncio/events.py	664	665	AbstractEventLoop.set_debug	set_debug(self, enable
 Lib/asyncio/events.py	671	679	_AbstractEventLoopPolicy.get_event_loop	get_event_loop(self)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/events.py:671-679 (docstring/pass/.../raise NotImplementedError only).
 Lib/asyncio/events.py	681	683	_AbstractEventLoopPolicy.set_event_loop	set_event_loop(self, loop)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/events.py:681-683 (docstring/pass/.../raise NotImplementedError only).
 Lib/asyncio/events.py	685	689	_AbstractEventLoopPolicy.new_event_loop	new_event_loop(self)	excluded		no-behaviour: AST-verified stub in Lib/asyncio/events.py:685-689 (docstring/pass/.../raise NotImplementedError only).
-Lib/asyncio/events.py	709	710	_BaseDefaultEventLoopPolicy.__init__	__init__(self)	todo		
+Lib/asyncio/events.py	709	710	_BaseDefaultEventLoopPolicy.__init__	__init__(self)	modelled	bytecode-wp-Lib_asyncio_events_py__BaseDefaultEventLoopPolicy___init___L709	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	712	721	_BaseDefaultEventLoopPolicy.get_event_loop	get_event_loop(self)	modelled	bytecode-wp-w10a-Lib-asyncio-events-py--BaseDefaultEventLoopPolicy-get-event-loop	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	723	727	_BaseDefaultEventLoopPolicy.set_event_loop	set_event_loop(self, loop)	modelled	bytecode-wp-w17p-Lib-asyncio-events-py--BaseDefaultEventLoopPolicy-set-event-loop	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/events.py	729	735	_BaseDefaultEventLoopPolicy.new_event_loop	new_event_loop(self)	todo		
-Lib/asyncio/events.py	756	765	get_running_loop	get_running_loop()	todo		
-Lib/asyncio/events.py	768	777	_get_running_loop	_get_running_loop()	todo		
-Lib/asyncio/events.py	780	787	_set_running_loop	_set_running_loop(loop)	todo		
+Lib/asyncio/events.py	729	735	_BaseDefaultEventLoopPolicy.new_event_loop	new_event_loop(self)	modelled	bytecode-wp-Lib_asyncio_events_py__BaseDefaultEventLoopPolicy_new_event_loop_L729	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	756	765	get_running_loop	get_running_loop()	modelled	bytecode-wp-Lib_asyncio_events_py_get_running_loop_L756	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	768	777	_get_running_loop	_get_running_loop()	modelled	bytecode-wp-Lib_asyncio_events_py__get_running_loop_L768	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/events.py	780	787	_set_running_loop	_set_running_loop(loop)	modelled	bytecode-wp-Lib_asyncio_events_py__set_running_loop_L780	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	790	798	_init_event_loop_policy	_init_event_loop_policy()	modelled	bytecode-wp-w17p-Lib-asyncio-events-py--init-event-loop-policy	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	801	805	_get_event_loop_policy	_get_event_loop_policy()	modelled	bytecode-wp-w10a-Lib-asyncio-events-py--get-event-loop-policy	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	807	809	get_event_loop_policy	get_event_loop_policy()	modelled	bytecode-wp-w10a-Lib-asyncio-events-py-get-event-loop-policy	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	811	818	_set_event_loop_policy	_set_event_loop_policy(policy)	modelled	bytecode-wp-w17p-Lib-asyncio-events-py--set-event-loop-policy	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	820	822	set_event_loop_policy	set_event_loop_policy(policy)	modelled	bytecode-wp-w10a-Lib-asyncio-events-py-set-event-loop-policy	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/events.py	824	837	get_event_loop	get_event_loop()	todo		
+Lib/asyncio/events.py	824	837	get_event_loop	get_event_loop()	modelled	bytecode-wp-Lib_asyncio_events_py_get_event_loop_L824	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	840	842	set_event_loop	set_event_loop(loop)	modelled	bytecode-wp-w18a-Lib-asyncio-events-py-set-event-loop	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	845	847	new_event_loop	new_event_loop()	modelled	bytecode-wp-w18a-Lib-asyncio-events-py-new-event-loop	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	874	879	on_fork	on_fork()	modelled	bytecode-wp-w17p-Lib-asyncio-events-py-on-fork	bytecode-wp (CPython 3.15.2, E37 external spec)

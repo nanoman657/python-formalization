@@ -2,7 +2,7 @@ file	line	endline	name	signature	status	entry	note
 Lib/bz2.py	37	95	BZ2File.__init__	__init__(self, filename, mode='r', *, compresslevel=9)	modelled	bytecode-wp-w17h-Lib-bz2-py-BZ2File---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bz2.py	97	118	BZ2File.close	close(self)	modelled	bytecode-wp-w8b-Lib-bz2-py-BZ2File-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bz2.py	121	123	BZ2File.closed	closed(self)	modelled	bytecode-wp-w8b-Lib-bz2-py-BZ2File-closed	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/bz2.py	126	128	BZ2File.name	name(self)	todo		
+Lib/bz2.py	126	128	BZ2File.name	name(self)	modelled	bytecode-wp-Lib_bz2_py_BZ2File_name_L126	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bz2.py	131	132	BZ2File.mode	mode(self)	modelled	bytecode-wp-w8b-Lib-bz2-py-BZ2File-mode	candidates:calstat-statistics-mode-spec; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bz2.py	134	137	BZ2File.fileno	fileno(self)	modelled	bytecode-wp-w20f-Lib-bz2-py-BZ2File-fileno	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bz2.py	139	141	BZ2File.seekable	seekable(self)	modelled	bytecode-wp-w20f-Lib-bz2-py-BZ2File-seekable	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -18,6 +18,6 @@ Lib/bz2.py	222	241	BZ2File.write	write(self, data)	modelled	bytecode-wp-w17h-Lib
 Lib/bz2.py	243	251	BZ2File.writelines	writelines(self, seq)	modelled	bytecode-wp-w20g-Lib-bz2-py-BZ2File-writelines	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bz2.py	253	269	BZ2File.seek	seek(self, offset, whence=io.SEEK_SET)	modelled	bytecode-wp-w20g-Lib-bz2-py-BZ2File-seek	candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bz2.py	271	276	BZ2File.tell	tell(self)	modelled	bytecode-wp-w8b-Lib-bz2-py-BZ2File-tell	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/bz2.py	279	318	open	open(filename, mode='rb', compresslevel=9, encoding=None, errors=None, newline=None)	todo		
+Lib/bz2.py	279	318	open	open(filename, mode='rb', compresslevel=9, encoding=None, errors=None, newline=None)	modelled	bytecode-wp-Lib_bz2_py_open_L279	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bz2.py	321	329	compress	compress(data, compresslevel=9)	modelled	bytecode-wp-w8b-Lib-bz2-py-compress	candidates:itertools-simple-doc-agree; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/bz2.py	332	352	decompress	decompress(data)	todo		
+Lib/bz2.py	332	352	decompress	decompress(data)	modelled	bytecode-wp-Lib_bz2_py_decompress_L332	bytecode-wp (CPython 3.15.2, E37 external spec)

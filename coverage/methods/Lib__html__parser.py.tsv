@@ -1,22 +1,22 @@
 file	line	endline	name	signature	status	entry	note
-Lib/html/parser.py	93	103	_replace_attr_charref	_replace_attr_charref(match)	todo		
-Lib/html/parser.py	105	106	_unescape_attrvalue	_unescape_attrvalue(s)	todo		
+Lib/html/parser.py	93	103	_replace_attr_charref	_replace_attr_charref(match)	modelled	bytecode-wp-Lib_html_parser_py__replace_attr_charref_L93	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/html/parser.py	105	106	_unescape_attrvalue	_unescape_attrvalue(s)	modelled	bytecode-wp-Lib_html_parser_py__unescape_attrvalue_L105	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/html/parser.py	137	150	HTMLParser.__init__	__init__(self, *, convert_charrefs=True, scripting=False)	modelled	bytecode-wp-w17a-Lib-html-parser-py-HTMLParser---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/html/parser.py	152	163	HTMLParser.reset	reset(self)	modelled	bytecode-wp-w17a-Lib-html-parser-py-HTMLParser-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/html/parser.py	165	193	HTMLParser.feed	feed(self, data)	modelled	bytecode-wp-w4a-Lib-html-parser-py-HTMLParser-feed	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/html/parser.py	195	201	HTMLParser.close	close(self)	todo		
+Lib/html/parser.py	195	201	HTMLParser.close	close(self)	modelled	bytecode-wp-Lib_html_parser_py_HTMLParser_close_L195	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/html/parser.py	205	207	HTMLParser.get_starttag_text	get_starttag_text(self)	excluded		trivial: returns self.__starttag_text (:207), one field with no branch.
-Lib/html/parser.py	209	219	HTMLParser.set_cdata_mode	set_cdata_mode(self, elem, *, escapable=False)	todo		
-Lib/html/parser.py	221	224	HTMLParser.clear_cdata_mode	clear_cdata_mode(self)	todo		
+Lib/html/parser.py	209	219	HTMLParser.set_cdata_mode	set_cdata_mode(self, elem, *, escapable=False)	modelled	bytecode-wp-Lib_html_parser_py_HTMLParser_set_cdata_mode_L209	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/html/parser.py	221	224	HTMLParser.clear_cdata_mode	clear_cdata_mode(self)	modelled	bytecode-wp-Lib_html_parser_py_HTMLParser_clear_cdata_mode_L221	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/html/parser.py	226	237	HTMLParser._set_support_cdata	_set_support_cdata(self, flag=True)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/html/parser.py:226-237.
-Lib/html/parser.py	242	385	HTMLParser.goahead	goahead(self, end)	todo		
-Lib/html/parser.py	390	411	HTMLParser.parse_html_declaration	parse_html_declaration(self, i)	todo		
-Lib/html/parser.py	415	428	HTMLParser.parse_comment	parse_comment(self, i, report=True)	todo		
-Lib/html/parser.py	432	441	HTMLParser.parse_bogus_comment	parse_bogus_comment(self, i, report=1)	todo		
-Lib/html/parser.py	444	453	HTMLParser.parse_pi	parse_pi(self, i)	todo		
-Lib/html/parser.py	456	502	HTMLParser.parse_starttag	parse_starttag(self, i)	todo		
-Lib/html/parser.py	506	513	HTMLParser.check_for_whole_start_tag	check_for_whole_start_tag(self, i)	todo		
-Lib/html/parser.py	516	543	HTMLParser.parse_endtag	parse_endtag(self, i)	todo		
+Lib/html/parser.py	242	385	HTMLParser.goahead	goahead(self, end)	modelled	bytecode-wp-Lib_html_parser_py_HTMLParser_goahead_L242	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/html/parser.py	390	411	HTMLParser.parse_html_declaration	parse_html_declaration(self, i)	modelled	bytecode-wp-Lib_html_parser_py_HTMLParser_parse_html_declaration_L390	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/html/parser.py	415	428	HTMLParser.parse_comment	parse_comment(self, i, report=True)	modelled	bytecode-wp-Lib_html_parser_py_HTMLParser_parse_comment_L415	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/html/parser.py	432	441	HTMLParser.parse_bogus_comment	parse_bogus_comment(self, i, report=1)	modelled	bytecode-wp-Lib_html_parser_py_HTMLParser_parse_bogus_comment_L432	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/html/parser.py	444	453	HTMLParser.parse_pi	parse_pi(self, i)	modelled	bytecode-wp-Lib_html_parser_py_HTMLParser_parse_pi_L444	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/html/parser.py	456	502	HTMLParser.parse_starttag	parse_starttag(self, i)	modelled	bytecode-wp-Lib_html_parser_py_HTMLParser_parse_starttag_L456	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/html/parser.py	506	513	HTMLParser.check_for_whole_start_tag	check_for_whole_start_tag(self, i)	modelled	bytecode-wp-Lib_html_parser_py_HTMLParser_check_for_whole_start_tag_L506	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/html/parser.py	516	543	HTMLParser.parse_endtag	parse_endtag(self, i)	modelled	bytecode-wp-Lib_html_parser_py_HTMLParser_parse_endtag_L516	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/html/parser.py	546	548	HTMLParser.handle_startendtag	handle_startendtag(self, tag, attrs)	modelled	bytecode-wp-w20b-Lib-html-parser-py-HTMLParser-handle-startendtag	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/html/parser.py	551	552	HTMLParser.handle_starttag	handle_starttag(self, tag, attrs)	excluded		no-behaviour: AST-verified stub in Lib/html/parser.py:551-552 (docstring/pass/.../raise NotImplementedError only).
 Lib/html/parser.py	555	556	HTMLParser.handle_endtag	handle_endtag(self, tag)	excluded		no-behaviour: AST-verified stub in Lib/html/parser.py:555-556 (docstring/pass/.../raise NotImplementedError only).

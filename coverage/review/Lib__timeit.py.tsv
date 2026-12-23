@@ -6,3 +6,5 @@ Lib/timeit.py	187	Timer.autorange	FAITHFUL	yes	yes	yes	Verified bytecode-wp proo
 Lib/timeit.py	210	timeit	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w13k-Lib-timeit-py-timeit in Wave13k) for Lib/timeit.py:timeit with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/timeit.py	216	repeat	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w13k-Lib-timeit-py-repeat in Wave13k) for Lib/timeit.py:repeat with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/timeit.py	108	Timer.print_exc	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19l-Lib-timeit-py-Timer-print-exc in Wave19l) for Lib/timeit.py:Timer.print_exc with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/timeit.py	73	Timer.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_timeit_py_Timer___init___L73 in Wave21bt) for Lib/timeit.py:Timer.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/timeit.py	222	main	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_timeit_py_main_L222 in Wave21bt) for Lib/timeit.py:main with E37-filtered non-hollow spec and 0-axiom Lean proof.

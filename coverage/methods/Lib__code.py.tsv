@@ -1,11 +1,11 @@
 file	line	endline	name	signature	status	entry	note
 Lib/code.py	25	37	InteractiveInterpreter.__init__	__init__(self, locals=None)	modelled	bytecode-wp-w17t-Lib-code-py-InteractiveInterpreter---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/code.py	39	76	InteractiveInterpreter.runsource	runsource(self, source, filename='<input>', symbol='single')	modelled	bytecode-wp-w17t-Lib-code-py-InteractiveInterpreter-runsource	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/code.py	78	95	InteractiveInterpreter.runcode	runcode(self, code)	todo		
-Lib/code.py	97	116	InteractiveInterpreter.showsyntaxerror	showsyntaxerror(self, filename=None, **kwargs)	todo		
-Lib/code.py	118	130	InteractiveInterpreter.showtraceback	showtraceback(self)	todo		
-Lib/code.py	132	159	InteractiveInterpreter._showtraceback	_showtraceback(self, typ, value, tb, source)	todo		
-Lib/code.py	161	165	InteractiveInterpreter._excepthook	_excepthook(self, typ, value, tb)	todo		
+Lib/code.py	78	95	InteractiveInterpreter.runcode	runcode(self, code)	modelled	bytecode-wp-Lib_code_py_InteractiveInterpreter_runcode_L78	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/code.py	97	116	InteractiveInterpreter.showsyntaxerror	showsyntaxerror(self, filename=None, **kwargs)	modelled	bytecode-wp-Lib_code_py_InteractiveInterpreter_showsyntaxerror_L97	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/code.py	118	130	InteractiveInterpreter.showtraceback	showtraceback(self)	modelled	bytecode-wp-Lib_code_py_InteractiveInterpreter_showtraceback_L118	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/code.py	132	159	InteractiveInterpreter._showtraceback	_showtraceback(self, typ, value, tb, source)	modelled	bytecode-wp-Lib_code_py_InteractiveInterpreter__showtraceback_L132	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/code.py	161	165	InteractiveInterpreter._excepthook	_excepthook(self, typ, value, tb)	modelled	bytecode-wp-Lib_code_py_InteractiveInterpreter__excepthook_L161	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/code.py	167	174	InteractiveInterpreter.write	write(self, data)	modelled	bytecode-wp-w18c-Lib-code-py-InteractiveInterpreter-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/code.py	185	198	InteractiveConsole.__init__	__init__(self, locals=None, filename='<console>', *, local_exit=False)	modelled	bytecode-wp-w10g-Lib-code-py-InteractiveConsole---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/code.py	200	202	InteractiveConsole.resetbuffer	resetbuffer(self)	modelled	bytecode-wp-w18c-Lib-code-py-InteractiveConsole-resetbuffer	bytecode-wp (CPython 3.15.2, E37 external spec)

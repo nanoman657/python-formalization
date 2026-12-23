@@ -5,8 +5,8 @@ Lib/unittest/util.py	33	52	_common_shorten_repr	_common_shorten_repr(*args)	mode
 Lib/unittest/util.py	54	61	safe_repr	safe_repr(obj, short=False)	modelled	bytecode-wp-w17av-Lib-unittest-util-py-safe-repr	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/util.py	63	64	strclass	strclass(cls)	modelled	bytecode-wp-w14c-Lib-unittest-util-py-strclass	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/util.py	66	72	_dedupe_sorted	_dedupe_sorted(lst)	modelled	bytecode-wp-w17av-Lib-unittest-util-py--dedupe-sorted	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/util.py	74	112	sorted_list_difference	sorted_list_difference(expected, actual)	todo		changed-in-3.15:
+Lib/unittest/util.py	74	112	sorted_list_difference	sorted_list_difference(expected, actual)	excluded		test-support: Lib/unittest/util.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/util.py	115	130	unorderable_list_difference	unorderable_list_difference(expected, actual)	modelled	bytecode-wp-w18v-Lib-unittest-util-py-unorderable-list-difference	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/util.py	132	134	three_way_cmp	three_way_cmp(x, y)	modelled	bytecode-wp-w14c-Lib-unittest-util-py-three-way-cmp	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/util.py	138	171	_count_diff_all_purpose	_count_diff_all_purpose(actual, expected)	todo		
-Lib/unittest/util.py	173	187	_count_diff_hashable	_count_diff_hashable(actual, expected)	todo		
+Lib/unittest/util.py	138	171	_count_diff_all_purpose	_count_diff_all_purpose(actual, expected)	excluded		test-support: Lib/unittest/util.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
+Lib/unittest/util.py	173	187	_count_diff_hashable	_count_diff_hashable(actual, expected)	excluded		test-support: Lib/unittest/util.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.

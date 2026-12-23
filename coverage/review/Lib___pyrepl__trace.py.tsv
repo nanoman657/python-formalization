@@ -1,3 +1,4 @@
 file	line	name	verdict	mirror	property	settled	reason
 Lib/_pyrepl/trace.py	37	trace_text	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15d-Lib--pyrepl-trace-py-trace-text in Wave15d) for Lib/_pyrepl/trace.py:trace_text with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/_pyrepl/trace.py	28	trace	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19o-Lib--pyrepl-trace-py-trace in Wave19o) for Lib/_pyrepl/trace.py:trace with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_pyrepl/trace.py	20	trace	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/trace.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

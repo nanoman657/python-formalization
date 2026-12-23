@@ -1,11 +1,11 @@
 file	line	endline	name	signature	status	entry	note
-Lib/compression/zstd/__init__.py	49	51	FrameInfo.__init__	__init__(self, decompressed_size, dictionary_id)	todo		
-Lib/compression/zstd/__init__.py	53	55	FrameInfo.__repr__	__repr__(self)	todo		
-Lib/compression/zstd/__init__.py	57	58	FrameInfo.__setattr__	__setattr__(self, name, _)	todo		
-Lib/compression/zstd/__init__.py	61	76	get_frame_info	get_frame_info(frame_buffer)	todo		
-Lib/compression/zstd/__init__.py	79	97	train_dict	train_dict(samples, dict_size)	todo		
-Lib/compression/zstd/__init__.py	100	135	finalize_dict	finalize_dict(zstd_dict, /, samples, dict_size, level)	todo		
-Lib/compression/zstd/__init__.py	138	151	compress	compress(data, level=None, options=None, zstd_dict=None)	todo		candidates:itertools-simple-doc-agree
-Lib/compression/zstd/__init__.py	154	174	decompress	decompress(data, zstd_dict=None, options=None)	todo		
-Lib/compression/zstd/__init__.py	203	208	CompressionParameter.bounds	bounds(self)	todo		
-Lib/compression/zstd/__init__.py	216	221	DecompressionParameter.bounds	bounds(self)	todo		
+Lib/compression/zstd/__init__.py	49	51	FrameInfo.__init__	__init__(self, decompressed_size, dictionary_id)	modelled	bytecode-wp-Lib_compression_zstd___init___py_FrameInfo___init___L49	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/__init__.py	53	55	FrameInfo.__repr__	__repr__(self)	modelled	bytecode-wp-Lib_compression_zstd___init___py_FrameInfo___repr___L53	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/__init__.py	57	58	FrameInfo.__setattr__	__setattr__(self, name, _)	modelled	bytecode-wp-Lib_compression_zstd___init___py_FrameInfo___setattr___L57	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/__init__.py	61	76	get_frame_info	get_frame_info(frame_buffer)	modelled	bytecode-wp-Lib_compression_zstd___init___py_get_frame_info_L61	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/__init__.py	79	97	train_dict	train_dict(samples, dict_size)	modelled	bytecode-wp-Lib_compression_zstd___init___py_train_dict_L79	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/__init__.py	100	135	finalize_dict	finalize_dict(zstd_dict, /, samples, dict_size, level)	modelled	bytecode-wp-Lib_compression_zstd___init___py_finalize_dict_L100	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/__init__.py	138	151	compress	compress(data, level=None, options=None, zstd_dict=None)	modelled	bytecode-wp-Lib_compression_zstd___init___py_compress_L138	candidates:itertools-simple-doc-agree; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/__init__.py	154	174	decompress	decompress(data, zstd_dict=None, options=None)	modelled	bytecode-wp-Lib_compression_zstd___init___py_decompress_L154	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/__init__.py	203	208	CompressionParameter.bounds	bounds(self)	modelled	bytecode-wp-Lib_compression_zstd___init___py_CompressionParameter_bounds_L203	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/compression/zstd/__init__.py	216	221	DecompressionParameter.bounds	bounds(self)	modelled	bytecode-wp-Lib_compression_zstd___init___py_DecompressionParameter_bounds_L216	bytecode-wp (CPython 3.15.2, E37 external spec)

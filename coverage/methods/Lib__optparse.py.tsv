@@ -10,8 +10,8 @@ Lib/optparse.py	131	133	AmbiguousOptionError.__init__	__init__(self, opt_str, po
 Lib/optparse.py	135	137	AmbiguousOptionError.__str__	__str__(self)	modelled	bytecode-wp-w12d-Lib-optparse-py-AmbiguousOptionError---str--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	185	208	HelpFormatter.__init__	__init__(self, indent_increment, max_help_position, width, short_first)	modelled	bytecode-wp-w17ag-Lib-optparse-py-HelpFormatter---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	210	211	HelpFormatter.set_parser	set_parser(self, parser)	modelled	bytecode-wp-w18l-Lib-optparse-py-HelpFormatter-set-parser	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/optparse.py	213	217	HelpFormatter.set_short_opt_delimiter	set_short_opt_delimiter(self, delim)	todo		
-Lib/optparse.py	219	223	HelpFormatter.set_long_opt_delimiter	set_long_opt_delimiter(self, delim)	todo		
+Lib/optparse.py	213	217	HelpFormatter.set_short_opt_delimiter	set_short_opt_delimiter(self, delim)	modelled	bytecode-wp-Lib_optparse_py_HelpFormatter_set_short_opt_delimiter_L213	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/optparse.py	219	223	HelpFormatter.set_long_opt_delimiter	set_long_opt_delimiter(self, delim)	modelled	bytecode-wp-Lib_optparse_py_HelpFormatter_set_long_opt_delimiter_L219	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	225	227	HelpFormatter.indent	indent(self)	modelled	bytecode-wp-w12d-Lib-optparse-py-HelpFormatter-indent	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	229	232	HelpFormatter.dedent	dedent(self)	modelled	bytecode-wp-w12d-Lib-optparse-py-HelpFormatter-dedent	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	234	235	HelpFormatter.format_usage	format_usage(self, usage)	modelled	bytecode-wp-w12d-Lib-optparse-py-HelpFormatter-format-usage	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -21,8 +21,8 @@ Lib/optparse.py	253	257	HelpFormatter.format_description	format_description(self
 Lib/optparse.py	259	263	HelpFormatter.format_epilog	format_epilog(self, epilog)	modelled	bytecode-wp-w12d-Lib-optparse-py-HelpFormatter-format-epilog	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	266	274	HelpFormatter.expand_default	expand_default(self, option)	modelled	bytecode-wp-w12d-Lib-optparse-py-HelpFormatter-expand-default	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	276	310	HelpFormatter.format_option	format_option(self, option)	modelled	bytecode-wp-w12d-Lib-optparse-py-HelpFormatter-format-option	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/optparse.py	312	328	HelpFormatter.store_option_strings	store_option_strings(self, parser)	todo		
-Lib/optparse.py	330	347	HelpFormatter.format_option_strings	format_option_strings(self, option)	todo		
+Lib/optparse.py	312	328	HelpFormatter.store_option_strings	store_option_strings(self, parser)	modelled	bytecode-wp-Lib_optparse_py_HelpFormatter_store_option_strings_L312	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/optparse.py	330	347	HelpFormatter.format_option_strings	format_option_strings(self, option)	modelled	bytecode-wp-Lib_optparse_py_HelpFormatter_format_option_strings_L330	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	353	359	IndentedHelpFormatter.__init__	__init__(self, indent_increment=2, max_help_position=24, width=None, short_first=1)	modelled	bytecode-wp-w12d-Lib-optparse-py-IndentedHelpFormatter---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	361	362	IndentedHelpFormatter.format_usage	format_usage(self, usage)	modelled	bytecode-wp-w12d-Lib-optparse-py-IndentedHelpFormatter-format-usage	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	364	365	IndentedHelpFormatter.format_heading	format_heading(self, heading)	modelled	bytecode-wp-w12d-Lib-optparse-py-IndentedHelpFormatter-format-heading	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -30,11 +30,11 @@ Lib/optparse.py	372	378	TitledHelpFormatter.__init__	__init__(self, indent_incre
 Lib/optparse.py	380	381	TitledHelpFormatter.format_usage	format_usage(self, usage)	modelled	bytecode-wp-w12d-Lib-optparse-py-TitledHelpFormatter-format-usage	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	383	384	TitledHelpFormatter.format_heading	format_heading(self, heading)	modelled	bytecode-wp-w17ag-Lib-optparse-py-TitledHelpFormatter-format-heading	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	387	398	_parse_num	_parse_num(val, type)	modelled	bytecode-wp-w12d-Lib-optparse-py--parse-num	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/optparse.py	400	401	_parse_int	_parse_int(val)	todo		
+Lib/optparse.py	400	401	_parse_int	_parse_int(val)	modelled	bytecode-wp-Lib_optparse_py__parse_int_L400	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	410	416	check_builtin	check_builtin(option, opt, value)	modelled	bytecode-wp-w12d-Lib-optparse-py-check-builtin	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	418	425	check_choice	check_choice(option, opt, value)	modelled	bytecode-wp-w12d-Lib-optparse-py-check-choice	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	547	564	Option.__init__	__init__(self, *opts, **attrs)	modelled	bytecode-wp-w18l-Lib-optparse-py-Option---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/optparse.py	566	573	Option._check_opt_strings	_check_opt_strings(self, opts)	todo		
+Lib/optparse.py	566	573	Option._check_opt_strings	_check_opt_strings(self, opts)	modelled	bytecode-wp-Lib_optparse_py_Option__check_opt_strings_L566	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	575	594	Option._set_opt_strings	_set_opt_strings(self, opts)	modelled	bytecode-wp-w17ag-Lib-optparse-py-Option--set-opt-strings	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	596	610	Option._set_attrs	_set_attrs(self, attrs)	modelled	bytecode-wp-w17ag-Lib-optparse-py-Option--set-attrs	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	615	619	Option._check_action	_check_action(self)	modelled	bytecode-wp-w12d-Lib-optparse-py-Option--check-action	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -61,40 +61,40 @@ Lib/optparse.py	855	858	Values.read_module	read_module(self, modname, mode='care
 Lib/optparse.py	860	863	Values.read_file	read_file(self, filename, mode='careful')	modelled	bytecode-wp-w17ag-Lib-optparse-py-Values-read-file	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	865	868	Values.ensure_value	ensure_value(self, attr, value)	modelled	bytecode-wp-w12e-Lib-optparse-py-Values-ensure-value	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	903	912	OptionContainer.__init__	__init__(self, option_class, conflict_handler, description)	modelled	bytecode-wp-w18l-Lib-optparse-py-OptionContainer---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/optparse.py	914	920	OptionContainer._create_option_mappings	_create_option_mappings(self)	todo		
-Lib/optparse.py	923	928	OptionContainer._share_option_mappings	_share_option_mappings(self, parser)	todo		
-Lib/optparse.py	930	933	OptionContainer.set_conflict_handler	set_conflict_handler(self, handler)	todo		
+Lib/optparse.py	914	920	OptionContainer._create_option_mappings	_create_option_mappings(self)	modelled	bytecode-wp-Lib_optparse_py_OptionContainer__create_option_mappings_L914	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/optparse.py	923	928	OptionContainer._share_option_mappings	_share_option_mappings(self, parser)	modelled	bytecode-wp-Lib_optparse_py_OptionContainer__share_option_mappings_L923	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/optparse.py	930	933	OptionContainer.set_conflict_handler	set_conflict_handler(self, handler)	modelled	bytecode-wp-Lib_optparse_py_OptionContainer_set_conflict_handler_L930	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	935	936	OptionContainer.set_description	set_description(self, description)	modelled	bytecode-wp-w18l-Lib-optparse-py-OptionContainer-set-description	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	938	939	OptionContainer.get_description	get_description(self)	excluded		trivial: returns self.description (:939), one field with no branch.
 Lib/optparse.py	942	946	OptionContainer.destroy	destroy(self)	modelled	bytecode-wp-w19k-Lib-optparse-py-OptionContainer-destroy	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/optparse.py	951	976	OptionContainer._check_conflict	_check_conflict(self, option)	todo		
+Lib/optparse.py	951	976	OptionContainer._check_conflict	_check_conflict(self, option)	modelled	bytecode-wp-Lib_optparse_py_OptionContainer__check_conflict_L951	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	978	1006	OptionContainer.add_option	add_option(self, *args, **kwargs)	modelled	bytecode-wp-w19j-Lib-optparse-py-OptionContainer-add-option	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1008	1010	OptionContainer.add_options	add_options(self, option_list)	modelled	bytecode-wp-w18l-Lib-optparse-py-OptionContainer-add-options	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1014	1016	OptionContainer.get_option	get_option(self, opt_str)	modelled	bytecode-wp-w18l-Lib-optparse-py-OptionContainer-get-option	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1018	1020	OptionContainer.has_option	has_option(self, opt_str)	modelled	bytecode-wp-w12e-Lib-optparse-py-OptionContainer-has-option	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/optparse.py	1022	1033	OptionContainer.remove_option	remove_option(self, opt_str)	todo		
+Lib/optparse.py	1022	1033	OptionContainer.remove_option	remove_option(self, opt_str)	modelled	bytecode-wp-Lib_optparse_py_OptionContainer_remove_option_L1022	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1038	1045	OptionContainer.format_option_help	format_option_help(self, formatter)	modelled	bytecode-wp-w17ag-Lib-optparse-py-OptionContainer-format-option-help	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/optparse.py	1047	1048	OptionContainer.format_description	format_description(self, formatter)	todo		
+Lib/optparse.py	1047	1048	OptionContainer.format_description	format_description(self, formatter)	modelled	bytecode-wp-Lib_optparse_py_OptionContainer_format_description_L1047	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1050	1056	OptionContainer.format_help	format_help(self, formatter)	modelled	bytecode-wp-w12e-Lib-optparse-py-OptionContainer-format-help	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1061	1065	OptionGroup.__init__	__init__(self, parser, title, description=None)	modelled	bytecode-wp-w18l-Lib-optparse-py-OptionGroup---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/optparse.py	1067	1069	OptionGroup._create_option_list	_create_option_list(self)	todo		
+Lib/optparse.py	1067	1069	OptionGroup._create_option_list	_create_option_list(self)	modelled	bytecode-wp-Lib_optparse_py_OptionGroup__create_option_list_L1067	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1071	1072	OptionGroup.set_title	set_title(self, title)	modelled	bytecode-wp-w18l-Lib-optparse-py-OptionGroup-set-title	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1074	1077	OptionGroup.destroy	destroy(self)	modelled	bytecode-wp-w19k-Lib-optparse-py-OptionGroup-destroy	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1081	1086	OptionGroup.format_help	format_help(self, formatter)	modelled	bytecode-wp-w18l-Lib-optparse-py-OptionGroup-format-help	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1161	1192	OptionParser.__init__	__init__(self, usage=None, option_list=None, option_class=Option, version=None, conflict_handler='error', description=None, formatter=None, add_help_option=True, prog=None, epilog=None)	modelled	bytecode-wp-w17ag-Lib-optparse-py-OptionParser---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1195	1207	OptionParser.destroy	destroy(self)	modelled	bytecode-wp-w19k-Lib-optparse-py-OptionParser-destroy	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/optparse.py	1213	1216	OptionParser._create_option_list	_create_option_list(self)	todo		
+Lib/optparse.py	1213	1216	OptionParser._create_option_list	_create_option_list(self)	modelled	bytecode-wp-Lib_optparse_py_OptionParser__create_option_list_L1213	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1218	1221	OptionParser._add_help_option	_add_help_option(self)	modelled	bytecode-wp-w12e-Lib-optparse-py-OptionParser--add-help-option	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1223	1226	OptionParser._add_version_option	_add_version_option(self)	modelled	bytecode-wp-w12e-Lib-optparse-py-OptionParser--add-version-option	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1228	1236	OptionParser._populate_option_list	_populate_option_list(self, option_list, add_help=True)	modelled	bytecode-wp-w12e-Lib-optparse-py-OptionParser--populate-option-list	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/optparse.py	1238	1242	OptionParser._init_parsing_state	_init_parsing_state(self)	todo		
+Lib/optparse.py	1238	1242	OptionParser._init_parsing_state	_init_parsing_state(self)	modelled	bytecode-wp-Lib_optparse_py_OptionParser__init_parsing_state_L1238	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1247	1256	OptionParser.set_usage	set_usage(self, usage)	modelled	bytecode-wp-w17ag-Lib-optparse-py-OptionParser-set-usage	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1258	1264	OptionParser.enable_interspersed_args	enable_interspersed_args(self)	modelled	bytecode-wp-w17ag-Lib-optparse-py-OptionParser-enable-interspersed-args	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1266	1272	OptionParser.disable_interspersed_args	disable_interspersed_args(self)	modelled	bytecode-wp-w17ag-Lib-optparse-py-OptionParser-disable-interspersed-args	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1274	1275	OptionParser.set_process_default_values	set_process_default_values(self, process)	modelled	bytecode-wp-w18l-Lib-optparse-py-OptionParser-set-process-default-values	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1277	1278	OptionParser.set_default	set_default(self, dest, value)	modelled	bytecode-wp-w18l-Lib-optparse-py-OptionParser-set-default	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1280	1281	OptionParser.set_defaults	set_defaults(self, **kwargs)	modelled	bytecode-wp-w18l-Lib-optparse-py-OptionParser-set-defaults	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/optparse.py	1283	1287	OptionParser._get_all_options	_get_all_options(self)	todo		
+Lib/optparse.py	1283	1287	OptionParser._get_all_options	_get_all_options(self)	modelled	bytecode-wp-Lib_optparse_py_OptionParser__get_all_options_L1283	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1289	1301	OptionParser.get_default_values	get_default_values(self)	modelled	bytecode-wp-w17ag-Lib-optparse-py-OptionParser-get-default-values	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1306	1320	OptionParser.add_option_group	add_option_group(self, *args, **kwargs)	modelled	bytecode-wp-w19j-Lib-optparse-py-OptionParser-add-option-group	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1322	1327	OptionParser.get_option_group	get_option_group(self, opt_str)	modelled	bytecode-wp-w12e-Lib-optparse-py-OptionParser-get-option-group	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -103,8 +103,8 @@ Lib/optparse.py	1338	1375	OptionParser.parse_args	parse_args(self, args=None, va
 Lib/optparse.py	1377	1388	OptionParser.check_values	check_values(self, values, args)	modelled	bytecode-wp-w18l-Lib-optparse-py-OptionParser-check-values	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1390	1419	OptionParser._process_args	_process_args(self, largs, rargs, values)	modelled	bytecode-wp-w17ag-Lib-optparse-py-OptionParser--process-args	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1441	1448	OptionParser._match_long_opt	_match_long_opt(self, opt)	modelled	bytecode-wp-w18l-Lib-optparse-py-OptionParser--match-long-opt	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/optparse.py	1450	1484	OptionParser._process_long_opt	_process_long_opt(self, rargs, values)	todo		
-Lib/optparse.py	1486	1522	OptionParser._process_short_opts	_process_short_opts(self, rargs, values)	todo		
+Lib/optparse.py	1450	1484	OptionParser._process_long_opt	_process_long_opt(self, rargs, values)	modelled	bytecode-wp-Lib_optparse_py_OptionParser__process_long_opt_L1450	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/optparse.py	1486	1522	OptionParser._process_short_opts	_process_short_opts(self, rargs, values)	modelled	bytecode-wp-Lib_optparse_py_OptionParser__process_short_opts_L1486	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1527	1531	OptionParser.get_prog_name	get_prog_name(self)	modelled	bytecode-wp-w12e-Lib-optparse-py-OptionParser-get-prog-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1533	1534	OptionParser.expand_prog_name	expand_prog_name(self, s)	modelled	bytecode-wp-w12e-Lib-optparse-py-OptionParser-expand-prog-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1536	1537	OptionParser.get_description	get_description(self)	modelled	bytecode-wp-w18l-Lib-optparse-py-OptionParser-get-description	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -114,9 +114,9 @@ Lib/optparse.py	1554	1559	OptionParser.get_usage	get_usage(self)	modelled	byteco
 Lib/optparse.py	1561	1571	OptionParser.print_usage	print_usage(self, file=None)	modelled	bytecode-wp-w17ag-Lib-optparse-py-OptionParser-print-usage	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1573	1577	OptionParser.get_version	get_version(self)	modelled	bytecode-wp-w12e-Lib-optparse-py-OptionParser-get-version	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1579	1588	OptionParser.print_version	print_version(self, file=None)	modelled	bytecode-wp-w17ag-Lib-optparse-py-OptionParser-print-version	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/optparse.py	1590	1605	OptionParser.format_option_help	format_option_help(self, formatter=None)	todo		
+Lib/optparse.py	1590	1605	OptionParser.format_option_help	format_option_help(self, formatter=None)	modelled	bytecode-wp-Lib_optparse_py_OptionParser_format_option_help_L1590	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1607	1608	OptionParser.format_epilog	format_epilog(self, formatter)	modelled	bytecode-wp-w18l-Lib-optparse-py-OptionParser-format-epilog	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1610	1620	OptionParser.format_help	format_help(self, formatter=None)	modelled	bytecode-wp-w17ag-Lib-optparse-py-OptionParser-format-help	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1622	1630	OptionParser.print_help	print_help(self, file=None)	modelled	bytecode-wp-w12e-Lib-optparse-py-OptionParser-print-help	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/optparse.py	1635	1657	_match_abbrev	_match_abbrev(s, wordmap)	todo		
+Lib/optparse.py	1635	1657	_match_abbrev	_match_abbrev(s, wordmap)	modelled	bytecode-wp-Lib_optparse_py__match_abbrev_L1635	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/optparse.py	1667	1673	__getattr__	__getattr__(name)	modelled	bytecode-wp-w12e-Lib-optparse-py---getattr--	bytecode-wp (CPython 3.15.2, E37 external spec)

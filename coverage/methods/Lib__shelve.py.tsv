@@ -2,7 +2,7 @@ file	line	endline	name	signature	status	entry	note
 Lib/shelve.py	73	74	_ClosedDict.closed	closed(self, *args)	modelled	bytecode-wp-w13b-Lib-shelve-py--ClosedDict-closed	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shelve.py	77	78	_ClosedDict.__repr__	__repr__(self)	modelled	bytecode-wp-w13b-Lib-shelve-py--ClosedDict---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shelve.py	88	106	Shelf.__init__	__init__(self, dict, protocol=None, writeback=False, keyencoding='utf-8', *, serializer=None, deserializer=None)	modelled	bytecode-wp-w17an-Lib-shelve-py-Shelf---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/shelve.py	108	110	Shelf.__iter__	__iter__(self)	todo		
+Lib/shelve.py	108	110	Shelf.__iter__	__iter__(self)	modelled	bytecode-wp-Lib_shelve_py_Shelf___iter___L108	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shelve.py	112	113	Shelf.__len__	__len__(self)	modelled	bytecode-wp-w18o-Lib-shelve-py-Shelf---len--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shelve.py	115	116	Shelf.__contains__	__contains__(self, key)	modelled	bytecode-wp-w13b-Lib-shelve-py-Shelf---contains--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shelve.py	118	121	Shelf.get	get(self, key, default=None)	modelled	bytecode-wp-w13b-Lib-shelve-py-Shelf-get	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -16,7 +16,7 @@ Lib/shelve.py	169	174	Shelf.__del__	__del__(self)	modelled	bytecode-wp-w13c-Lib-
 Lib/shelve.py	176	184	Shelf.sync	sync(self)	modelled	bytecode-wp-w17an-Lib-shelve-py-Shelf-sync	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shelve.py	186	189	Shelf.reorganize	reorganize(self)	modelled	bytecode-wp-w13c-Lib-shelve-py-Shelf-reorganize	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shelve.py	205	208	BsdDbShelf.__init__	__init__(self, dict, protocol=None, writeback=False, keyencoding='utf-8', *, serializer=None, deserializer=None)	modelled	bytecode-wp-w13c-Lib-shelve-py-BsdDbShelf---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/shelve.py	210	212	BsdDbShelf.set_location	set_location(self, key)	todo		changed-in-3.15:
+Lib/shelve.py	210	212	BsdDbShelf.set_location	set_location(self, key)	modelled	bytecode-wp-Lib_shelve_py_BsdDbShelf_set_location_L210	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shelve.py	214	216	BsdDbShelf.next	next(self)	modelled	bytecode-wp-w18o-Lib-shelve-py-BsdDbShelf-next	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shelve.py	218	220	BsdDbShelf.previous	previous(self)	modelled	bytecode-wp-w18o-Lib-shelve-py-BsdDbShelf-previous	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/shelve.py	222	224	BsdDbShelf.first	first(self)	modelled	bytecode-wp-w18o-Lib-shelve-py-BsdDbShelf-first	bytecode-wp (CPython 3.15.2, E37 external spec)

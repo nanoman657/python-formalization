@@ -8,3 +8,18 @@ Lib/_pyrepl/render.py	311	LineUpdate.__post_init__	FAITHFUL	yes	yes	yes	Verified
 Lib/_pyrepl/render.py	324	render_cells	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17bd-Lib--pyrepl-render-py-render-cells in Wave17bd) for Lib/_pyrepl/render.py:render_cells with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/_pyrepl/render.py	360	diff_render_lines	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15d-Lib--pyrepl-render-py-diff-render-lines in Wave15d) for Lib/_pyrepl/render.py:diff_render_lines with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/_pyrepl/render.py	315	_controls_require_cursor_resync	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19o-Lib--pyrepl-render-py--controls-require-cursor-resync in Wave19o) for Lib/_pyrepl/render.py:_controls_require_cursor_resync with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_pyrepl/render.py	43	RenderCell.terminal_text	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/render.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/render.py	47	_theme_style	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/render.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/render.py	59	_update_terminal_state	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/render.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/render.py	65	_cells_from_rendered_text	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/render.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/render.py	119	RenderLine.from_cells	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/render.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/render.py	128	RenderLine.from_parts	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/render.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/render.py	151	RenderLine.from_rendered_text	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/render.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/render.py	225	RenderedScreen.empty	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/render.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/render.py	229	RenderedScreen.from_screen_lines	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/render.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/render.py	252	RenderedScreen.screen_lines	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/render.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/render.py	277	LineDiff.old_text	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/render.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/render.py	281	LineDiff.new_text	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/render.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/render.py	285	LineDiff.old_changed_width	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/render.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/render.py	289	LineDiff.new_changed_width	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/render.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/render.py	320	requires_cursor_resync	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/render.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

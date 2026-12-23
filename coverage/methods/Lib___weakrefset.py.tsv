@@ -1,13 +1,13 @@
 file	line	endline	name	signature	status	entry	note
 Lib/_weakrefset.py	12	22	WeakSet.__init__	__init__(self, data=None)	modelled	bytecode-wp-w19d-Lib--weakrefset-py-WeakSet---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_weakrefset.py	24	30	WeakSet.__iter__	__iter__(self)	todo		
+Lib/_weakrefset.py	24	30	WeakSet.__iter__	__iter__(self)	modelled	bytecode-wp-Lib__weakrefset_py_WeakSet___iter___L24	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_weakrefset.py	32	33	WeakSet.__len__	__len__(self)	modelled	bytecode-wp-w20m-Lib--weakrefset-py-WeakSet---len--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_weakrefset.py	35	40	WeakSet.__contains__	__contains__(self, item)	modelled	bytecode-wp-w17n-Lib--weakrefset-py-WeakSet---contains--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_weakrefset.py	42	43	WeakSet.__reduce__	__reduce__(self)	modelled	bytecode-wp-w20m-Lib--weakrefset-py-WeakSet---reduce--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_weakrefset.py	45	46	WeakSet.add	add(self, item)	modelled	bytecode-wp-w20m-Lib--weakrefset-py-WeakSet-add	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_weakrefset.py	48	49	WeakSet.clear	clear(self)	modelled	bytecode-wp-w20m-Lib--weakrefset-py-WeakSet-clear	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_weakrefset.py	51	52	WeakSet.copy	copy(self)	modelled	bytecode-wp-w20m-Lib--weakrefset-py-WeakSet-copy	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_weakrefset.py	54	62	WeakSet.pop	pop(self)	todo		
+Lib/_weakrefset.py	54	62	WeakSet.pop	pop(self)	modelled	bytecode-wp-Lib__weakrefset_py_WeakSet_pop_L54	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_weakrefset.py	64	65	WeakSet.remove	remove(self, item)	modelled	bytecode-wp-w20m-Lib--weakrefset-py-WeakSet-remove	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_weakrefset.py	67	68	WeakSet.discard	discard(self, item)	modelled	bytecode-wp-w20m-Lib--weakrefset-py-WeakSet-discard	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_weakrefset.py	70	72	WeakSet.update	update(self, other)	modelled	bytecode-wp-w20m-Lib--weakrefset-py-WeakSet-update	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -28,4 +28,4 @@ Lib/_weakrefset.py	128	129	WeakSet.symmetric_difference_update	symmetric_differe
 Lib/_weakrefset.py	130	135	WeakSet.__ixor__	__ixor__(self, other)	modelled	bytecode-wp-w19e-Lib--weakrefset-py-WeakSet---ixor--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_weakrefset.py	137	138	WeakSet.union	union(self, other)	modelled	bytecode-wp-w20n-Lib--weakrefset-py-WeakSet-union	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_weakrefset.py	141	142	WeakSet.isdisjoint	isdisjoint(self, other)	modelled	bytecode-wp-w9h-Lib--weakrefset-py-WeakSet-isdisjoint	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_weakrefset.py	144	145	WeakSet.__repr__	__repr__(self)	todo		
+Lib/_weakrefset.py	144	145	WeakSet.__repr__	__repr__(self)	modelled	bytecode-wp-Lib__weakrefset_py_WeakSet___repr___L144	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -15,31 +15,31 @@ Lib/selectors.py	199	201	BaseSelector.get_map	get_map(self)	modelled	bytecode-wp
 Lib/selectors.py	203	204	BaseSelector.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/selectors.py:203-204.
 Lib/selectors.py	206	207	BaseSelector.__exit__	__exit__(self, *args)	modelled	bytecode-wp-w18o-Lib-selectors-py-BaseSelector---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/selectors.py	213	217	_BaseSelectorImpl.__init__	__init__(self)	modelled	bytecode-wp-w18o-Lib-selectors-py--BaseSelectorImpl---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/selectors.py	219	236	_BaseSelectorImpl._fileobj_lookup	_fileobj_lookup(self, fileobj)	todo		
+Lib/selectors.py	219	236	_BaseSelectorImpl._fileobj_lookup	_fileobj_lookup(self, fileobj)	modelled	bytecode-wp-Lib_selectors_py__BaseSelectorImpl__fileobj_lookup_L219	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/selectors.py	238	249	_BaseSelectorImpl.register	register(self, fileobj, events, data=None)	modelled	bytecode-wp-w13b-Lib-selectors-py--BaseSelectorImpl-register	candidates:calstat-statistics-kernels-centred; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/selectors.py	251	256	_BaseSelectorImpl.unregister	unregister(self, fileobj)	todo		
-Lib/selectors.py	258	270	_BaseSelectorImpl.modify	modify(self, fileobj, events, data=None)	todo		
+Lib/selectors.py	251	256	_BaseSelectorImpl.unregister	unregister(self, fileobj)	modelled	bytecode-wp-Lib_selectors_py__BaseSelectorImpl_unregister_L251	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/selectors.py	258	270	_BaseSelectorImpl.modify	modify(self, fileobj, events, data=None)	modelled	bytecode-wp-Lib_selectors_py__BaseSelectorImpl_modify_L258	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/selectors.py	272	274	_BaseSelectorImpl.close	close(self)	modelled	bytecode-wp-w18o-Lib-selectors-py--BaseSelectorImpl-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/selectors.py	276	277	_BaseSelectorImpl.get_map	get_map(self)	excluded		trivial: returns self._map (:277), one field with no branch.
 Lib/selectors.py	284	287	SelectSelector.__init__	__init__(self)	modelled	bytecode-wp-w18o-Lib-selectors-py-SelectSelector---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/selectors.py	289	295	SelectSelector.register	register(self, fileobj, events, data=None)	modelled	bytecode-wp-w17an-Lib-selectors-py-SelectSelector-register	candidates:calstat-statistics-kernels-centred; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/selectors.py	297	301	SelectSelector.unregister	unregister(self, fileobj)	modelled	bytecode-wp-w18o-Lib-selectors-py-SelectSelector-unregister	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/selectors.py	304	306	SelectSelector._select	_select(self, r, w, _, timeout=None)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/selectors.py; never defined on the Linux build this project models
-Lib/selectors.py	310	327	SelectSelector.select	select(self, timeout=None)	todo		
+Lib/selectors.py	310	327	SelectSelector.select	select(self, timeout=None)	modelled	bytecode-wp-Lib_selectors_py_SelectSelector_select_L310	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/selectors.py	336	338	_PollLikeSelector.__init__	__init__(self)	modelled	bytecode-wp-w18o-Lib-selectors-py--PollLikeSelector---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/selectors.py	340	349	_PollLikeSelector.register	register(self, fileobj, events, data=None)	modelled	bytecode-wp-w17an-Lib-selectors-py--PollLikeSelector-register	candidates:calstat-statistics-kernels-centred; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/selectors.py	351	359	_PollLikeSelector.unregister	unregister(self, fileobj)	modelled	bytecode-wp-w18o-Lib-selectors-py--PollLikeSelector-unregister	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/selectors.py	361	383	_PollLikeSelector.modify	modify(self, fileobj, events, data=None)	todo		
-Lib/selectors.py	385	409	_PollLikeSelector.select	select(self, timeout=None)	todo		
+Lib/selectors.py	361	383	_PollLikeSelector.modify	modify(self, fileobj, events, data=None)	modelled	bytecode-wp-Lib_selectors_py__PollLikeSelector_modify_L361	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/selectors.py	385	409	_PollLikeSelector.select	select(self, timeout=None)	modelled	bytecode-wp-Lib_selectors_py__PollLikeSelector_select_L385	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/selectors.py	432	433	EpollSelector.fileno	fileno(self)	modelled	bytecode-wp-w18o-Lib-selectors-py-EpollSelector-fileno	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/selectors.py	435	463	EpollSelector.select	select(self, timeout=None)	todo		
+Lib/selectors.py	435	463	EpollSelector.select	select(self, timeout=None)	modelled	bytecode-wp-Lib_selectors_py_EpollSelector_select_L435	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/selectors.py	465	467	EpollSelector.close	close(self)	modelled	bytecode-wp-w18o-Lib-selectors-py-EpollSelector-close	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/selectors.py	478	479	DevpollSelector.fileno	fileno(self)	todo		
-Lib/selectors.py	481	483	DevpollSelector.close	close(self)	todo		
-Lib/selectors.py	491	494	KqueueSelector.__init__	__init__(self)	todo		
-Lib/selectors.py	496	497	KqueueSelector.fileno	fileno(self)	todo		
-Lib/selectors.py	499	515	KqueueSelector.register	register(self, fileobj, events, data=None)	todo		candidates:calstat-statistics-kernels-centred
-Lib/selectors.py	517	538	KqueueSelector.unregister	unregister(self, fileobj)	todo		
-Lib/selectors.py	540	561	KqueueSelector.select	select(self, timeout=None)	todo		
-Lib/selectors.py	563	565	KqueueSelector.close	close(self)	todo		
+Lib/selectors.py	478	479	DevpollSelector.fileno	fileno(self)	modelled	bytecode-wp-Lib_selectors_py_DevpollSelector_fileno_L478	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/selectors.py	481	483	DevpollSelector.close	close(self)	modelled	bytecode-wp-Lib_selectors_py_DevpollSelector_close_L481	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/selectors.py	491	494	KqueueSelector.__init__	__init__(self)	modelled	bytecode-wp-Lib_selectors_py_KqueueSelector___init___L491	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/selectors.py	496	497	KqueueSelector.fileno	fileno(self)	modelled	bytecode-wp-Lib_selectors_py_KqueueSelector_fileno_L496	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/selectors.py	499	515	KqueueSelector.register	register(self, fileobj, events, data=None)	modelled	bytecode-wp-Lib_selectors_py_KqueueSelector_register_L499	candidates:calstat-statistics-kernels-centred; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/selectors.py	517	538	KqueueSelector.unregister	unregister(self, fileobj)	modelled	bytecode-wp-Lib_selectors_py_KqueueSelector_unregister_L517	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/selectors.py	540	561	KqueueSelector.select	select(self, timeout=None)	modelled	bytecode-wp-Lib_selectors_py_KqueueSelector_select_L540	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/selectors.py	563	565	KqueueSelector.close	close(self)	modelled	bytecode-wp-Lib_selectors_py_KqueueSelector_close_L563	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/selectors.py	568	588	_can_use	_can_use(method)	modelled	bytecode-wp-w13b-Lib-selectors-py--can-use	bytecode-wp (CPython 3.15.2, E37 external spec)

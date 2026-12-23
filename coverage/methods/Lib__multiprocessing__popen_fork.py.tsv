@@ -1,11 +1,11 @@
 file	line	endline	name	signature	status	entry	note
-Lib/multiprocessing/popen_fork.py	16	20	Popen.__init__	__init__(self, process_obj)	todo		
+Lib/multiprocessing/popen_fork.py	16	20	Popen.__init__	__init__(self, process_obj)	modelled	bytecode-wp-Lib_multiprocessing_popen_fork_py_Popen___init___L16	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/popen_fork.py	22	23	Popen.duplicate_for_child	duplicate_for_child(self, fd)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/popen_fork.py:22-23.
 Lib/multiprocessing/popen_fork.py	25	35	Popen.poll	poll(self, flag=os.WNOHANG)	modelled	bytecode-wp-w11r-Lib-multiprocessing-popen-fork-py-Popen-poll	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/popen_fork.py	37	45	Popen.wait	wait(self, timeout=None)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-popen-fork-py-Popen-wait	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/popen_fork.py	47	55	Popen._send_signal	_send_signal(self, sig)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-popen-fork-py-Popen--send-signal	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/popen_fork.py	57	58	Popen.interrupt	interrupt(self)	todo		
-Lib/multiprocessing/popen_fork.py	60	61	Popen.terminate	terminate(self)	todo		
-Lib/multiprocessing/popen_fork.py	63	64	Popen.kill	kill(self)	todo		
+Lib/multiprocessing/popen_fork.py	57	58	Popen.interrupt	interrupt(self)	modelled	bytecode-wp-Lib_multiprocessing_popen_fork_py_Popen_interrupt_L57	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/popen_fork.py	60	61	Popen.terminate	terminate(self)	modelled	bytecode-wp-Lib_multiprocessing_popen_fork_py_Popen_terminate_L60	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/popen_fork.py	63	64	Popen.kill	kill(self)	modelled	bytecode-wp-Lib_multiprocessing_popen_fork_py_Popen_kill_L63	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/popen_fork.py	66	96	Popen._launch	_launch(self, process_obj)	modelled	bytecode-wp-w11r-Lib-multiprocessing-popen-fork-py-Popen--launch	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/popen_fork.py	98	100	Popen.close	close(self)	modelled	bytecode-wp-w12a-Lib-multiprocessing-popen-fork-py-Popen-close	bytecode-wp (CPython 3.15.2, E37 external spec)

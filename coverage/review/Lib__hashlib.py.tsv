@@ -1,0 +1,6 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/hashlib.py	82	__get_builtin_constructor	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_hashlib_py___get_builtin_constructor_L82 in Wave21af) for Lib/hashlib.py:__get_builtin_constructor with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/hashlib.py	132	__get_openssl_constructor	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_hashlib_py___get_openssl_constructor_L132 in Wave21af) for Lib/hashlib.py:__get_openssl_constructor with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/hashlib.py	162	__py_new	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_hashlib_py___py_new_L162 in Wave21af) for Lib/hashlib.py:__py_new with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/hashlib.py	170	__hash_new	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_hashlib_py___hash_new_L170 in Wave21af) for Lib/hashlib.py:__hash_new with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/hashlib.py	216	file_digest	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-Lib_hashlib_py_file_digest_L216 in Wave21af) for Lib/hashlib.py:file_digest with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -1,4 +1,4 @@
 file	line	endline	name	signature	status	entry	note
 Lib/importlib/metadata/_collections.py	21	22	FreezableDefaultDict.__missing__	__missing__(self, key)	modelled	bytecode-wp-w17ad-Lib-importlib-metadata--collections-py-FreezableDefaultDict---missing--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/metadata/_collections.py	24	25	FreezableDefaultDict.freeze	freeze(self)	todo		
+Lib/importlib/metadata/_collections.py	24	25	FreezableDefaultDict.freeze	freeze(self)	modelled	bytecode-wp-Lib_importlib_metadata__collections_py_FreezableDefaultDict_freeze_L24	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/metadata/_collections.py	33	34	Pair.parse	parse(cls, text)	modelled	bytecode-wp-w11k-Lib-importlib-metadata--collections-py-Pair-parse	bytecode-wp (CPython 3.15.2, E37 external spec)

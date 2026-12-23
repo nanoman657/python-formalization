@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Lib/multiprocessing/dummy/connection.py	20	21	Listener.__init__	__init__(self, address=None, family=None, backlog=1)	modelled	bytecode-wp-w11n-Lib-multiprocessing-dummy-connection-py-Listener---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/dummy/connection.py	23	24	Listener.accept	accept(self)	todo		
+Lib/multiprocessing/dummy/connection.py	23	24	Listener.accept	accept(self)	modelled	bytecode-wp-Lib_multiprocessing_dummy_connection_py_Listener_accept_L23	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/dummy/connection.py	26	27	Listener.close	close(self)	modelled	bytecode-wp-w18i-Lib-multiprocessing-dummy-connection-py-Listener-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/dummy/connection.py	30	31	Listener.address	address(self)	excluded		trivial: returns self._backlog_queue (:31), one field with no branch.
 Lib/multiprocessing/dummy/connection.py	33	34	Listener.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/dummy/connection.py:33-34.

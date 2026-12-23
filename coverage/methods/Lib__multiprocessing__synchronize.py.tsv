@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Lib/multiprocessing/synchronize.py	49	81	SemLock.__init__	__init__(self, kind, value, maxvalue, *, ctx)	modelled	bytecode-wp-w17af-Lib-multiprocessing-synchronize-py-SemLock---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	84	87	SemLock._cleanup	_cleanup(name)	modelled	bytecode-wp-w12c-Lib-multiprocessing-synchronize-py-SemLock--cleanup	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/synchronize.py	89	91	SemLock._make_methods	_make_methods(self)	todo		
+Lib/multiprocessing/synchronize.py	89	91	SemLock._make_methods	_make_methods(self)	modelled	bytecode-wp-Lib_multiprocessing_synchronize_py_SemLock__make_methods_L89	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	93	94	SemLock.locked	locked(self)	modelled	bytecode-wp-w18k-Lib-multiprocessing-synchronize-py-SemLock-locked	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	96	97	SemLock.__enter__	__enter__(self)	modelled	bytecode-wp-w18k-Lib-multiprocessing-synchronize-py-SemLock---enter--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	99	100	SemLock.__exit__	__exit__(self, *args)	modelled	bytecode-wp-w18k-Lib-multiprocessing-synchronize-py-SemLock---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -19,25 +19,25 @@ Lib/multiprocessing/synchronize.py	200	201	RLock.__init__	__init__(self, *, ctx)
 Lib/multiprocessing/synchronize.py	203	218	RLock.__repr__	__repr__(self)	modelled	bytecode-wp-w17af-Lib-multiprocessing-synchronize-py-RLock---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	226	231	Condition.__init__	__init__(self, lock=None, *, ctx)	modelled	bytecode-wp-w12c-Lib-multiprocessing-synchronize-py-Condition---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	233	236	Condition.__getstate__	__getstate__(self)	modelled	bytecode-wp-w18k-Lib-multiprocessing-synchronize-py-Condition---getstate--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/synchronize.py	238	241	Condition.__setstate__	__setstate__(self, state)	todo		
+Lib/multiprocessing/synchronize.py	238	241	Condition.__setstate__	__setstate__(self, state)	modelled	bytecode-wp-Lib_multiprocessing_synchronize_py_Condition___setstate___L238	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	243	244	Condition.__enter__	__enter__(self)	modelled	bytecode-wp-w18k-Lib-multiprocessing-synchronize-py-Condition---enter--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	246	247	Condition.__exit__	__exit__(self, *args)	modelled	bytecode-wp-w18k-Lib-multiprocessing-synchronize-py-Condition---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/synchronize.py	249	251	Condition._make_methods	_make_methods(self)	todo		
+Lib/multiprocessing/synchronize.py	249	251	Condition._make_methods	_make_methods(self)	modelled	bytecode-wp-Lib_multiprocessing_synchronize_py_Condition__make_methods_L249	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	253	259	Condition.__repr__	__repr__(self)	modelled	bytecode-wp-w17af-Lib-multiprocessing-synchronize-py-Condition---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	261	282	Condition.wait	wait(self, timeout=None)	modelled	bytecode-wp-w12c-Lib-multiprocessing-synchronize-py-Condition-wait	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	284	308	Condition.notify	notify(self, n=1)	modelled	bytecode-wp-w17af-Lib-multiprocessing-synchronize-py-Condition-notify	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	310	311	Condition.notify_all	notify_all(self)	modelled	bytecode-wp-w18k-Lib-multiprocessing-synchronize-py-Condition-notify-all	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/synchronize.py	313	329	Condition.wait_for	wait_for(self, predicate, timeout=None)	todo		
+Lib/multiprocessing/synchronize.py	313	329	Condition.wait_for	wait_for(self, predicate, timeout=None)	modelled	bytecode-wp-Lib_multiprocessing_synchronize_py_Condition_wait_for_L313	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	337	339	Event.__init__	__init__(self, *, ctx)	modelled	bytecode-wp-w12c-Lib-multiprocessing-synchronize-py-Event---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	341	346	Event.is_set	is_set(self)	modelled	bytecode-wp-w12c-Lib-multiprocessing-synchronize-py-Event-is-set	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	348	352	Event.set	set(self)	modelled	bytecode-wp-w12c-Lib-multiprocessing-synchronize-py-Event-set	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	354	356	Event.clear	clear(self)	modelled	bytecode-wp-w12c-Lib-multiprocessing-synchronize-py-Event-clear	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	358	368	Event.wait	wait(self, timeout=None)	modelled	bytecode-wp-w12c-Lib-multiprocessing-synchronize-py-Event-wait	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/synchronize.py	370	372	Event.__repr__	__repr__(self)	todo		
+Lib/multiprocessing/synchronize.py	370	372	Event.__repr__	__repr__(self)	modelled	bytecode-wp-Lib_multiprocessing_synchronize_py_Event___repr___L370	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	379	386	Barrier.__init__	__init__(self, parties, action=None, timeout=None, *, ctx)	modelled	bytecode-wp-w17af-Lib-multiprocessing-synchronize-py-Barrier---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/synchronize.py	388	391	Barrier.__setstate__	__setstate__(self, state)	todo		
+Lib/multiprocessing/synchronize.py	388	391	Barrier.__setstate__	__setstate__(self, state)	modelled	bytecode-wp-Lib_multiprocessing_synchronize_py_Barrier___setstate___L388	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	393	395	Barrier.__getstate__	__getstate__(self)	modelled	bytecode-wp-w18l-Lib-multiprocessing-synchronize-py-Barrier---getstate--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	398	399	Barrier._state	_state(self)	modelled	bytecode-wp-w12c-Lib-multiprocessing-synchronize-py-Barrier--state	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/synchronize.py	402	403	Barrier._state	_state(self, value)	todo		
+Lib/multiprocessing/synchronize.py	402	403	Barrier._state	_state(self, value)	modelled	bytecode-wp-Lib_multiprocessing_synchronize_py_Barrier__state_L402	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/synchronize.py	406	407	Barrier._count	_count(self)	modelled	bytecode-wp-w12c-Lib-multiprocessing-synchronize-py-Barrier--count	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/synchronize.py	410	411	Barrier._count	_count(self, value)	todo		
+Lib/multiprocessing/synchronize.py	410	411	Barrier._count	_count(self, value)	modelled	bytecode-wp-Lib_multiprocessing_synchronize_py_Barrier__count_L410	bytecode-wp (CPython 3.15.2, E37 external spec)

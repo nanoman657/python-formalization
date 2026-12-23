@@ -3,9 +3,9 @@ Lib/asyncio/timeouts.py	32	43	Timeout.__init__	__init__(self, when: float | None
 Lib/asyncio/timeouts.py	45	47	Timeout.when	when(self)	excluded		trivial: returns self._when (:47), one field with no branch.
 Lib/asyncio/timeouts.py	49	70	Timeout.reschedule	reschedule(self, when: float | None)	modelled	bytecode-wp-w10d-Lib-asyncio-timeouts-py-Timeout-reschedule	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/timeouts.py	72	74	Timeout.expired	expired(self)	modelled	bytecode-wp-w10d-Lib-asyncio-timeouts-py-Timeout-expired	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/timeouts.py	76	82	Timeout.__repr__	__repr__(self)	todo		
-Lib/asyncio/timeouts.py	84	94	Timeout.__aenter__	__aenter__(self)	todo		
-Lib/asyncio/timeouts.py	96	124	Timeout.__aexit__	__aexit__(self, exc_type: type[BaseException] | None, exc_val: BaseException | None, exc_tb: TracebackType | None)	todo		
+Lib/asyncio/timeouts.py	76	82	Timeout.__repr__	__repr__(self)	modelled	bytecode-wp-Lib_asyncio_timeouts_py_Timeout___repr___L76	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/timeouts.py	84	94	Timeout.__aenter__	__aenter__(self)	modelled	bytecode-wp-Lib_asyncio_timeouts_py_Timeout___aenter___L84	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/asyncio/timeouts.py	96	124	Timeout.__aexit__	__aexit__(self, exc_type: type[BaseException] | None, exc_val: BaseException | None, exc_tb: TracebackType | None)	modelled	bytecode-wp-Lib_asyncio_timeouts_py_Timeout___aexit___L96	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/timeouts.py	126	131	Timeout._on_timeout	_on_timeout(self)	modelled	bytecode-wp-w10d-Lib-asyncio-timeouts-py-Timeout--on-timeout	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/timeouts.py	134	141	Timeout._insert_timeout_error	_insert_timeout_error(exc_val: BaseException)	modelled	bytecode-wp-w17r-Lib-asyncio-timeouts-py-Timeout--insert-timeout-error	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/timeouts.py	144	161	timeout	timeout(delay: float | None)	modelled	bytecode-wp-w10d-Lib-asyncio-timeouts-py-timeout	bytecode-wp (CPython 3.15.2, E37 external spec)

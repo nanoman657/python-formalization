@@ -2,7 +2,7 @@ file	line	endline	name	signature	status	entry	note
 Lib/lzma.py	49	132	LZMAFile.__init__	__init__(self, filename=None, mode='r', *, format=None, check=-1, preset=None, filters=None)	modelled	bytecode-wp-w17h-Lib-lzma-py-LZMAFile---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/lzma.py	134	155	LZMAFile.close	close(self)	modelled	bytecode-wp-w8b-Lib-lzma-py-LZMAFile-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/lzma.py	158	160	LZMAFile.closed	closed(self)	modelled	bytecode-wp-w8b-Lib-lzma-py-LZMAFile-closed	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/lzma.py	163	165	LZMAFile.name	name(self)	todo		
+Lib/lzma.py	163	165	LZMAFile.name	name(self)	modelled	bytecode-wp-Lib_lzma_py_LZMAFile_name_L163	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/lzma.py	168	169	LZMAFile.mode	mode(self)	modelled	bytecode-wp-w8b-Lib-lzma-py-LZMAFile-mode	candidates:calstat-statistics-mode-spec; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/lzma.py	171	174	LZMAFile.fileno	fileno(self)	modelled	bytecode-wp-w20g-Lib-lzma-py-LZMAFile-fileno	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/lzma.py	176	178	LZMAFile.seekable	seekable(self)	modelled	bytecode-wp-w20g-Lib-lzma-py-LZMAFile-seekable	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -15,6 +15,6 @@ Lib/lzma.py	222	230	LZMAFile.readline	readline(self, size=-1)	modelled	bytecode-
 Lib/lzma.py	232	251	LZMAFile.write	write(self, data)	modelled	bytecode-wp-w17h-Lib-lzma-py-LZMAFile-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/lzma.py	253	269	LZMAFile.seek	seek(self, offset, whence=io.SEEK_SET)	modelled	bytecode-wp-w20g-Lib-lzma-py-LZMAFile-seek	candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/lzma.py	271	276	LZMAFile.tell	tell(self)	modelled	bytecode-wp-w8b-Lib-lzma-py-LZMAFile-tell	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/lzma.py	279	324	open	open(filename, mode='rb', *, format=None, check=-1, preset=None, filters=None, encoding=None, errors=None, newline=None)	todo		
+Lib/lzma.py	279	324	open	open(filename, mode='rb', *, format=None, check=-1, preset=None, filters=None, encoding=None, errors=None, newline=None)	modelled	bytecode-wp-Lib_lzma_py_open_L279	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/lzma.py	327	336	compress	compress(data, format=FORMAT_XZ, check=-1, preset=None, filters=None)	modelled	bytecode-wp-w8b-Lib-lzma-py-compress	candidates:itertools-simple-doc-agree; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/lzma.py	339	364	decompress	decompress(data, format=FORMAT_AUTO, memlimit=None, filters=None)	todo		
+Lib/lzma.py	339	364	decompress	decompress(data, format=FORMAT_AUTO, memlimit=None, filters=None)	modelled	bytecode-wp-Lib_lzma_py_decompress_L339	bytecode-wp (CPython 3.15.2, E37 external spec)

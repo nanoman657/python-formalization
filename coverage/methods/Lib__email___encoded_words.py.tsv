@@ -1,10 +1,10 @@
 file	line	endline	name	signature	status	entry	note
-Lib/email/_encoded_words.py	67	69	decode_q	decode_q(encoded)	todo		
-Lib/email/_encoded_words.py	77	82	_QByteMap.__missing__	__missing__(self, key)	todo		
-Lib/email/_encoded_words.py	89	90	encode_q	encode_q(bstring)	todo		
-Lib/email/_encoded_words.py	92	93	len_q	len_q(bstring)	todo		
-Lib/email/_encoded_words.py	100	136	decode_b	decode_b(encoded)	todo		
-Lib/email/_encoded_words.py	138	139	encode_b	encode_b(bstring)	todo		
-Lib/email/_encoded_words.py	141	144	len_b	len_b(bstring)	todo		
-Lib/email/_encoded_words.py	152	191	decode	decode(ew)	todo		
+Lib/email/_encoded_words.py	67	69	decode_q	decode_q(encoded)	modelled	bytecode-wp-Lib_email__encoded_words_py_decode_q_L67	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/_encoded_words.py	77	82	_QByteMap.__missing__	__missing__(self, key)	modelled	bytecode-wp-Lib_email__encoded_words_py__QByteMap___missing___L77	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/_encoded_words.py	89	90	encode_q	encode_q(bstring)	modelled	bytecode-wp-Lib_email__encoded_words_py_encode_q_L89	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/_encoded_words.py	92	93	len_q	len_q(bstring)	modelled	bytecode-wp-Lib_email__encoded_words_py_len_q_L92	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/_encoded_words.py	100	136	decode_b	decode_b(encoded)	modelled	bytecode-wp-Lib_email__encoded_words_py_decode_b_L100	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/_encoded_words.py	138	139	encode_b	encode_b(bstring)	modelled	bytecode-wp-Lib_email__encoded_words_py_encode_b_L138	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/_encoded_words.py	141	144	len_b	len_b(bstring)	modelled	bytecode-wp-Lib_email__encoded_words_py_len_b_L141	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/_encoded_words.py	152	191	decode	decode(ew)	modelled	bytecode-wp-Lib_email__encoded_words_py_decode_L152	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_encoded_words.py	204	233	encode	encode(string, charset='utf-8', encoding=None, lang='')	modelled	bytecode-wp-w5a-Lib-email--encoded-words-py-encode	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -3,13 +3,13 @@ Lib/linecache.py	17	19	clearcache	clearcache()	modelled	bytecode-wp-w18i-Lib-lin
 Lib/linecache.py	22	29	getline	getline(filename, lineno, module_globals=None)	modelled	bytecode-wp-w11l-Lib-linecache-py-getline	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/linecache.py	32	44	getlines	getlines(filename, module_globals=None)	modelled	bytecode-wp-w11l-Lib-linecache-py-getlines	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/linecache.py	47	51	_getline_from_code	_getline_from_code(filename, lineno)	modelled	bytecode-wp-w11l-Lib-linecache-py--getline-from-code	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/linecache.py	53	54	_make_key	_make_key(code)	todo		
+Lib/linecache.py	53	54	_make_key	_make_key(code)	modelled	bytecode-wp-Lib_linecache_py__make_key_L53	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/linecache.py	56	61	_getlines_from_code	_getlines_from_code(code)	modelled	bytecode-wp-w11l-Lib-linecache-py--getlines-from-code	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/linecache.py	64	71	_source_unavailable	_source_unavailable(filename)	modelled	bytecode-wp-w11l-Lib-linecache-py--source-unavailable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/linecache.py	74	103	checkcache	checkcache(filename=None)	modelled	bytecode-wp-w17ad-Lib-linecache-py-checkcache	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/linecache.py	106	207	updatecache	updatecache(filename, module_globals=None)	todo		changed-in-3.15:
+Lib/linecache.py	106	207	updatecache	updatecache(filename, module_globals=None)	modelled	bytecode-wp-Lib_linecache_py_updatecache_L106	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/linecache.py	210	243	_read_from_archive	_read_from_archive(filename)	modelled	bytecode-wp-w11l-Lib-linecache-py--read-from-archive	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/linecache.py	246	267	lazycache	lazycache(filename, module_globals)	modelled	bytecode-wp-w11l-Lib-linecache-py-lazycache	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/linecache.py	270	294	_make_lazycache_entry	_make_lazycache_entry(filename, module_globals)	todo		changed-in-3.15:
-Lib/linecache.py	296	324	_bless_my_loader	_bless_my_loader(module_globals)	todo		changed-in-3.15: new function
-Lib/linecache.py	327	339	_register_code	_register_code(code, string, name)	todo		
+Lib/linecache.py	270	294	_make_lazycache_entry	_make_lazycache_entry(filename, module_globals)	modelled	bytecode-wp-Lib_linecache_py__make_lazycache_entry_L270	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/linecache.py	296	324	_bless_my_loader	_bless_my_loader(module_globals)	modelled	bytecode-wp-Lib_linecache_py__bless_my_loader_L296	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/linecache.py	327	339	_register_code	_register_code(code, string, name)	modelled	bytecode-wp-Lib_linecache_py__register_code_L327	bytecode-wp (CPython 3.15.2, E37 external spec)

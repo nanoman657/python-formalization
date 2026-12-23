@@ -24,30 +24,30 @@ Lib/multiprocessing/connection.py	257	262	_ConnectionBase.recv	recv(self)	modell
 Lib/multiprocessing/connection.py	264	268	_ConnectionBase.poll	poll(self, timeout=0.0)	modelled	bytecode-wp-w11m-Lib-multiprocessing-connection-py--ConnectionBase-poll	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	270	271	_ConnectionBase.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/connection.py:270-271.
 Lib/multiprocessing/connection.py	273	274	_ConnectionBase.__exit__	__exit__(self, exc_type, exc_value, exc_tb)	modelled	bytecode-wp-w18i-Lib-multiprocessing-connection-py--ConnectionBase---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/connection.py	288	293	PipeConnection._close	_close(self, _CloseHandle=_winapi.CloseHandle)	todo		
-Lib/multiprocessing/connection.py	295	319	PipeConnection._send_bytes	_send_bytes(self, buf)	todo		
-Lib/multiprocessing/connection.py	321	361	PipeConnection._recv_bytes	_recv_bytes(self, maxsize=None)	todo		
-Lib/multiprocessing/connection.py	363	367	PipeConnection._poll	_poll(self, timeout)	todo		
-Lib/multiprocessing/connection.py	369	382	PipeConnection._get_more_data	_get_more_data(self, ov, maxsize)	todo		
-Lib/multiprocessing/connection.py	392	393	Connection._close	_close(self, _close=_multiprocessing.closesocket)	todo		
-Lib/multiprocessing/connection.py	397	398	Connection._close	_close(self, _close=os.close)	todo		
-Lib/multiprocessing/connection.py	402	409	Connection._send	_send(self, buf, write=_write)	todo		
-Lib/multiprocessing/connection.py	411	426	Connection._recv	_recv(self, size, read=_read)	todo		
+Lib/multiprocessing/connection.py	288	293	PipeConnection._close	_close(self, _CloseHandle=_winapi.CloseHandle)	modelled	bytecode-wp-Lib_multiprocessing_connection_py_PipeConnection__close_L288	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/connection.py	295	319	PipeConnection._send_bytes	_send_bytes(self, buf)	modelled	bytecode-wp-Lib_multiprocessing_connection_py_PipeConnection__send_bytes_L295	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/connection.py	321	361	PipeConnection._recv_bytes	_recv_bytes(self, maxsize=None)	modelled	bytecode-wp-Lib_multiprocessing_connection_py_PipeConnection__recv_bytes_L321	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/connection.py	363	367	PipeConnection._poll	_poll(self, timeout)	modelled	bytecode-wp-Lib_multiprocessing_connection_py_PipeConnection__poll_L363	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/connection.py	369	382	PipeConnection._get_more_data	_get_more_data(self, ov, maxsize)	modelled	bytecode-wp-Lib_multiprocessing_connection_py_PipeConnection__get_more_data_L369	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/connection.py	392	393	Connection._close	_close(self, _close=_multiprocessing.closesocket)	modelled	bytecode-wp-Lib_multiprocessing_connection_py_Connection__close_L392	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/connection.py	397	398	Connection._close	_close(self, _close=os.close)	modelled	bytecode-wp-Lib_multiprocessing_connection_py_Connection__close_L397	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/connection.py	402	409	Connection._send	_send(self, buf, write=_write)	modelled	bytecode-wp-Lib_multiprocessing_connection_py_Connection__send_L402	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/connection.py	411	426	Connection._recv	_recv(self, size, read=_read)	modelled	bytecode-wp-Lib_multiprocessing_connection_py_Connection__recv_L411	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	428	449	Connection._send_bytes	_send_bytes(self, buf)	modelled	bytecode-wp-w11m-Lib-multiprocessing-connection-py-Connection--send-bytes	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	451	459	Connection._recv_bytes	_recv_bytes(self, maxsize=None)	modelled	bytecode-wp-w11m-Lib-multiprocessing-connection-py-Connection--recv-bytes	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/connection.py	461	463	Connection._poll	_poll(self, timeout)	todo		
-Lib/multiprocessing/connection.py	477	503	Listener.__init__	__init__(self, address=None, family=None, backlog=1, authkey=None)	todo		
+Lib/multiprocessing/connection.py	461	463	Connection._poll	_poll(self, timeout)	modelled	bytecode-wp-Lib_multiprocessing_connection_py_Connection__poll_L461	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/connection.py	477	503	Listener.__init__	__init__(self, address=None, family=None, backlog=1, authkey=None)	modelled	bytecode-wp-Lib_multiprocessing_connection_py_Listener___init___L477	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	505	518	Listener.accept	accept(self)	modelled	bytecode-wp-w11m-Lib-multiprocessing-connection-py-Listener-accept	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	520	527	Listener.close	close(self)	modelled	bytecode-wp-w11m-Lib-multiprocessing-connection-py-Listener-close	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/connection.py	530	531	Listener.address	address(self)	todo		
-Lib/multiprocessing/connection.py	534	535	Listener.last_accepted	last_accepted(self)	todo		
+Lib/multiprocessing/connection.py	530	531	Listener.address	address(self)	modelled	bytecode-wp-Lib_multiprocessing_connection_py_Listener_address_L530	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/connection.py	534	535	Listener.last_accepted	last_accepted(self)	modelled	bytecode-wp-Lib_multiprocessing_connection_py_Listener_last_accepted_L534	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	537	538	Listener.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/multiprocessing/connection.py:537-538.
 Lib/multiprocessing/connection.py	540	541	Listener.__exit__	__exit__(self, exc_type, exc_value, exc_tb)	modelled	bytecode-wp-w18i-Lib-multiprocessing-connection-py-Listener---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	544	562	Client	Client(address, family=None, authkey=None)	modelled	bytecode-wp-w11m-Lib-multiprocessing-connection-py-Client	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	567	582	Pipe	Pipe(duplex=True)	modelled	bytecode-wp-w17ad-Lib-multiprocessing-connection-py-Pipe	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/connection.py	586	633	Pipe	Pipe(duplex=True)	todo		
+Lib/multiprocessing/connection.py	586	633	Pipe	Pipe(duplex=True)	modelled	bytecode-wp-Lib_multiprocessing_connection_py_Pipe_L586	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	643	666	SocketListener.__init__	__init__(self, address, family, backlog=1)	modelled	bytecode-wp-w11m-Lib-multiprocessing-connection-py-SocketListener---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/connection.py	668	671	SocketListener.accept	accept(self)	todo		
+Lib/multiprocessing/connection.py	668	671	SocketListener.accept	accept(self)	modelled	bytecode-wp-Lib_multiprocessing_connection_py_SocketListener_accept_L668	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	673	680	SocketListener.close	close(self)	modelled	bytecode-wp-w17ad-Lib-multiprocessing-connection-py-SocketListener-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	683	691	SocketClient	SocketClient(address)	modelled	bytecode-wp-w11m-Lib-multiprocessing-connection-py-SocketClient	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	703	712	PipeListener.__init__	__init__(self, address, backlog=None)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/connection.py; never defined on the Linux build this project models
@@ -69,7 +69,7 @@ Lib/multiprocessing/connection.py	1035	1039	XmlListener.accept	accept(self)	mode
 Lib/multiprocessing/connection.py	1041	1044	XmlClient	XmlClient(*args, **kwds)	modelled	bytecode-wp-w19i-Lib-multiprocessing-connection-py-XmlClient	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	1052	1082	_exhaustive_wait	_exhaustive_wait(handles, timeout)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/connection.py; never defined on the Linux build this project models
 Lib/multiprocessing/connection.py	1086	1170	wait	wait(object_list, timeout=None)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/connection.py; never defined on the Linux build this project models
-Lib/multiprocessing/connection.py	1184	1205	wait	wait(object_list, timeout=None)	todo		
+Lib/multiprocessing/connection.py	1184	1205	wait	wait(object_list, timeout=None)	modelled	bytecode-wp-Lib_multiprocessing_connection_py_wait_L1184	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/connection.py	1212	1217	reduce_connection	reduce_connection(conn)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/connection.py; never defined on the Linux build this project models
 Lib/multiprocessing/connection.py	1218	1220	rebuild_connection	rebuild_connection(ds, readable, writable)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/connection.py; never defined on the Linux build this project models
 Lib/multiprocessing/connection.py	1223	1227	reduce_pipe_connection	reduce_pipe_connection(conn)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/connection.py; never defined on the Linux build this project models

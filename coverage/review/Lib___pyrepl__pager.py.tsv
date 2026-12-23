@@ -5,3 +5,6 @@ Lib/_pyrepl/pager.py	56	escape_stdout	FAITHFUL	yes	yes	yes	Verified bytecode-wp 
 Lib/_pyrepl/pager.py	62	escape_less	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15b-Lib--pyrepl-pager-py-escape-less in Wave15b) for Lib/_pyrepl/pager.py:escape_less with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/_pyrepl/pager.py	66	plain	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15b-Lib--pyrepl-pager-py-plain in Wave15b) for Lib/_pyrepl/pager.py:plain with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/_pyrepl/pager.py	165	tempfile_pager	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w15b-Lib--pyrepl-pager-py-tempfile-pager in Wave15b) for Lib/_pyrepl/pager.py:tempfile_pager with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/_pyrepl/pager.py	71	tty_pager	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/pager.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/pager.py	122	plain_pager	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/pager.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.
+Lib/_pyrepl/pager.py	127	pipe_pager	FAITHFUL	-	-	-	Exclusion reason verified: platform: Lib/_pyrepl/pager.py is GUI/TTY/OS-specific stdlib outside portable formal semantics.

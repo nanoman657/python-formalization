@@ -6,7 +6,7 @@ Lib/wsgiref/validate.py	193	194	InputWrapper.__init__	__init__(self, wsgi_input)
 Lib/wsgiref/validate.py	196	200	InputWrapper.read	read(self, *args)	modelled	bytecode-wp-w14g-Lib-wsgiref-validate-py-InputWrapper-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	202	206	InputWrapper.readline	readline(self, *args)	modelled	bytecode-wp-w14g-Lib-wsgiref-validate-py-InputWrapper-readline	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	208	214	InputWrapper.readlines	readlines(self, *args)	modelled	bytecode-wp-w17ay-Lib-wsgiref-validate-py-InputWrapper-readlines	candidates:pyio-bytesio-readlines-hint-doc; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/wsgiref/validate.py	216	218	InputWrapper.__iter__	__iter__(self)	todo		
+Lib/wsgiref/validate.py	216	218	InputWrapper.__iter__	__iter__(self)	modelled	bytecode-wp-Lib_wsgiref_validate_py_InputWrapper___iter___L216	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	220	221	InputWrapper.close	close(self)	modelled	bytecode-wp-w14g-Lib-wsgiref-validate-py-InputWrapper-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	225	226	ErrorWrapper.__init__	__init__(self, wsgi_errors)	modelled	bytecode-wp-w18w-Lib-wsgiref-validate-py-ErrorWrapper---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	228	230	ErrorWrapper.write	write(self, s)	modelled	bytecode-wp-w14g-Lib-wsgiref-validate-py-ErrorWrapper-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -22,11 +22,11 @@ Lib/wsgiref/validate.py	268	269	IteratorWrapper.__iter__	__iter__(self)	excluded
 Lib/wsgiref/validate.py	271	281	IteratorWrapper.__next__	__next__(self)	modelled	bytecode-wp-w17ay-Lib-wsgiref-validate-py-IteratorWrapper---next--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	283	286	IteratorWrapper.close	close(self)	modelled	bytecode-wp-w17ay-Lib-wsgiref-validate-py-IteratorWrapper-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	288	293	IteratorWrapper.__del__	__del__(self)	modelled	bytecode-wp-w14g-Lib-wsgiref-validate-py-IteratorWrapper---del--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/wsgiref/validate.py	295	358	check_environ	check_environ(environ)	todo		
+Lib/wsgiref/validate.py	295	358	check_environ	check_environ(environ)	modelled	bytecode-wp-Lib_wsgiref_validate_py_check_environ_L295	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	360	364	check_input	check_input(wsgi_input)	modelled	bytecode-wp-w17ay-Lib-wsgiref-validate-py-check-input	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	366	370	check_errors	check_errors(wsgi_errors)	modelled	bytecode-wp-w17ay-Lib-wsgiref-validate-py-check-errors	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	372	384	check_status	check_status(status)	modelled	bytecode-wp-w14g-Lib-wsgiref-validate-py-check-status	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/wsgiref/validate.py	386	409	check_headers	check_headers(headers)	todo		
+Lib/wsgiref/validate.py	386	409	check_headers	check_headers(headers)	modelled	bytecode-wp-Lib_wsgiref_validate_py_check_headers_L386	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	411	425	check_content_type	check_content_type(status, headers)	modelled	bytecode-wp-w17ay-Lib-wsgiref-validate-py-check-content-type	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	427	429	check_exc_info	check_exc_info(exc_info)	modelled	bytecode-wp-w14g-Lib-wsgiref-validate-py-check-exc-info	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/wsgiref/validate.py	432	438	check_iterator	check_iterator(iterator)	modelled	bytecode-wp-w14g-Lib-wsgiref-validate-py-check-iterator	bytecode-wp (CPython 3.15.2, E37 external spec)

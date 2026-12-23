@@ -10,17 +10,17 @@ Lib/multiprocessing/reduction.py	100	102	recv_handle	recv_handle(conn)	excluded	
 Lib/multiprocessing/reduction.py	106	119	DupHandle.__init__	__init__(self, handle, access, pid=None)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/reduction.py; never defined on the Linux build this project models
 Lib/multiprocessing/reduction.py	121	135	DupHandle.detach	detach(self)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/reduction.py; never defined on the Linux build this project models
 Lib/multiprocessing/reduction.py	142	148	sendfds	sendfds(sock, fds)	modelled	bytecode-wp-w12b-Lib-multiprocessing-reduction-py-sendfds	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/multiprocessing/reduction.py	150	179	recvfds	recvfds(sock, size)	todo		
-Lib/multiprocessing/reduction.py	181	184	send_handle	send_handle(conn, handle, destination_pid)	todo		
+Lib/multiprocessing/reduction.py	150	179	recvfds	recvfds(sock, size)	modelled	bytecode-wp-Lib_multiprocessing_reduction_py_recvfds_L150	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/reduction.py	181	184	send_handle	send_handle(conn, handle, destination_pid)	modelled	bytecode-wp-Lib_multiprocessing_reduction_py_send_handle_L181	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/reduction.py	186	189	recv_handle	recv_handle(conn)	modelled	bytecode-wp-w12b-Lib-multiprocessing-reduction-py-recv-handle	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/reduction.py	191	200	DupFd	DupFd(fd)	modelled	bytecode-wp-w17ae-Lib-multiprocessing-reduction-py-DupFd	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/reduction.py	206	210	_reduce_method	_reduce_method(m)	modelled	bytecode-wp-w12b-Lib-multiprocessing-reduction-py--reduce-method	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/reduction.py	212	213	_C.f	f(self)	excluded		no-behaviour: AST-verified stub in Lib/multiprocessing/reduction.py:212-213 (docstring/pass/.../raise NotImplementedError only).
-Lib/multiprocessing/reduction.py	217	218	_reduce_method_descriptor	_reduce_method_descriptor(m)	todo		
-Lib/multiprocessing/reduction.py	223	224	_reduce_partial	_reduce_partial(p)	todo		
-Lib/multiprocessing/reduction.py	225	226	_rebuild_partial	_rebuild_partial(func, args, keywords)	todo		
+Lib/multiprocessing/reduction.py	217	218	_reduce_method_descriptor	_reduce_method_descriptor(m)	modelled	bytecode-wp-Lib_multiprocessing_reduction_py__reduce_method_descriptor_L217	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/reduction.py	223	224	_reduce_partial	_reduce_partial(p)	modelled	bytecode-wp-Lib_multiprocessing_reduction_py__reduce_partial_L223	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/reduction.py	225	226	_rebuild_partial	_rebuild_partial(func, args, keywords)	modelled	bytecode-wp-Lib_multiprocessing_reduction_py__rebuild_partial_L225	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/multiprocessing/reduction.py	234	236	_reduce_socket	_reduce_socket(s)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/reduction.py; never defined on the Linux build this project models
 Lib/multiprocessing/reduction.py	237	238	_rebuild_socket	_rebuild_socket(ds)	excluded		platform: defined only under a Windows-only branch (if _mswindows / os.name == 'nt' / sys.platform == 'win32') in Lib/multiprocessing/reduction.py; never defined on the Linux build this project models
-Lib/multiprocessing/reduction.py	242	244	_reduce_socket	_reduce_socket(s)	todo		
-Lib/multiprocessing/reduction.py	245	247	_rebuild_socket	_rebuild_socket(df, family, type, proto)	todo		
-Lib/multiprocessing/reduction.py	276	281	AbstractReducer.__init__	__init__(self, *args)	todo		
+Lib/multiprocessing/reduction.py	242	244	_reduce_socket	_reduce_socket(s)	modelled	bytecode-wp-Lib_multiprocessing_reduction_py__reduce_socket_L242	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/reduction.py	245	247	_rebuild_socket	_rebuild_socket(df, family, type, proto)	modelled	bytecode-wp-Lib_multiprocessing_reduction_py__rebuild_socket_L245	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/multiprocessing/reduction.py	276	281	AbstractReducer.__init__	__init__(self, *args)	modelled	bytecode-wp-Lib_multiprocessing_reduction_py_AbstractReducer___init___L276	bytecode-wp (CPython 3.15.2, E37 external spec)

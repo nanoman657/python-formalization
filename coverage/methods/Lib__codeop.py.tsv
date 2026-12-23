@@ -3,6 +3,6 @@ Lib/codeop.py	50	75	_maybe_compile	_maybe_compile(compiler, source, filename, sy
 Lib/codeop.py	77	81	_compile	_compile(source, filename, symbol, incomplete_input=True, *, flags=0)	modelled	bytecode-wp-w10g-Lib-codeop-py--compile	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codeop.py	83	102	compile_command	compile_command(source, filename='<input>', symbol='single', flags=0)	modelled	bytecode-wp-w10g-Lib-codeop-py-compile-command	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codeop.py	109	110	Compile.__init__	__init__(self)	modelled	bytecode-wp-w10g-Lib-codeop-py-Compile---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/codeop.py	112	123	Compile.__call__	__call__(self, source, filename, symbol, flags=0, **kwargs)	todo		
+Lib/codeop.py	112	123	Compile.__call__	__call__(self, source, filename, symbol, flags=0, **kwargs)	modelled	bytecode-wp-Lib_codeop_py_Compile___call___L112	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codeop.py	132	133	CommandCompiler.__init__	__init__(self)	modelled	bytecode-wp-w18c-Lib-codeop-py-CommandCompiler---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/codeop.py	135	154	CommandCompiler.__call__	__call__(self, source, filename='<input>', symbol='single')	modelled	bytecode-wp-w10g-Lib-codeop-py-CommandCompiler---call--	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -1,18 +1,18 @@
 file	line	endline	name	signature	status	entry	note
-Lib/hmac.py	29	36	_is_shake_constructor	_is_shake_constructor(digest_like)	todo		changed-in-3.15: new function
-Lib/hmac.py	39	49	_get_digest_constructor	_get_digest_constructor(digest_like)	todo		
-Lib/hmac.py	52	69	_select_blocksize	_select_blocksize(obj, default, stacklevel=3)	todo		changed-in-3.15: new function
+Lib/hmac.py	29	36	_is_shake_constructor	_is_shake_constructor(digest_like)	modelled	bytecode-wp-Lib_hmac_py__is_shake_constructor_L29	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/hmac.py	39	49	_get_digest_constructor	_get_digest_constructor(digest_like)	modelled	bytecode-wp-Lib_hmac_py__get_digest_constructor_L39	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/hmac.py	52	69	_select_blocksize	_select_blocksize(obj, default, stacklevel=3)	modelled	bytecode-wp-Lib_hmac_py__select_blocksize_L52	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/hmac.py	87	108	HMAC.__init__	__init__(self, key, msg=None, digestmod='')	modelled	bytecode-wp-w17h-Lib-hmac-py-HMAC---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/hmac.py	110	123	HMAC.__init	__init(self, key, msg, digestmod)	todo		
-Lib/hmac.py	125	129	HMAC._init_openssl_hmac	_init_openssl_hmac(self, key, msg, digestmod)	todo		
-Lib/hmac.py	133	137	HMAC._init_builtin_hmac	_init_builtin_hmac(self, key, msg, digestmod)	todo		
-Lib/hmac.py	139	159	HMAC._init_old	_init_old(self, key, msg, digestmod)	todo		changed-in-3.15:
+Lib/hmac.py	110	123	HMAC.__init	__init(self, key, msg, digestmod)	modelled	bytecode-wp-Lib_hmac_py_HMAC___init_L110	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/hmac.py	125	129	HMAC._init_openssl_hmac	_init_openssl_hmac(self, key, msg, digestmod)	modelled	bytecode-wp-Lib_hmac_py_HMAC__init_openssl_hmac_L125	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/hmac.py	133	137	HMAC._init_builtin_hmac	_init_builtin_hmac(self, key, msg, digestmod)	modelled	bytecode-wp-Lib_hmac_py_HMAC__init_builtin_hmac_L133	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/hmac.py	139	159	HMAC._init_old	_init_old(self, key, msg, digestmod)	modelled	bytecode-wp-Lib_hmac_py_HMAC__init_old_L139	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/hmac.py	162	166	HMAC.name	name(self)	modelled	bytecode-wp-w8b-Lib-hmac-py-HMAC-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/hmac.py	168	171	HMAC.update	update(self, msg)	modelled	bytecode-wp-w20g-Lib-hmac-py-HMAC-update	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/hmac.py	173	189	HMAC.copy	copy(self)	modelled	bytecode-wp-w8b-Lib-hmac-py-HMAC-copy	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/hmac.py	191	201	HMAC._current	_current(self)	todo		
+Lib/hmac.py	191	201	HMAC._current	_current(self)	modelled	bytecode-wp-Lib_hmac_py_HMAC__current_L191	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/hmac.py	203	211	HMAC.digest	digest(self)	modelled	bytecode-wp-w20g-Lib-hmac-py-HMAC-digest	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/hmac.py	213	217	HMAC.hexdigest	hexdigest(self)	modelled	bytecode-wp-w20g-Lib-hmac-py-HMAC-hexdigest	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/hmac.py	220	237	new	new(key, msg=None, digestmod='')	modelled	bytecode-wp-w8b-Lib-hmac-py-new	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/hmac.py	240	273	digest	digest(key, msg, digest)	modelled	bytecode-wp-w17h-Lib-hmac-py-digest	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/hmac.py	276	293	_compute_digest_fallback	_compute_digest_fallback(key, msg, digest)	todo		changed-in-3.15:
+Lib/hmac.py	276	293	_compute_digest_fallback	_compute_digest_fallback(key, msg, digest)	modelled	bytecode-wp-Lib_hmac_py__compute_digest_fallback_L276	bytecode-wp (CPython 3.15.2, E37 external spec)

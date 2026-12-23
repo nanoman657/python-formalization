@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Lib/modulefinder.py	30	31	AddPackagePath	AddPackagePath(packagename, path)	modelled	bytecode-wp-w18i-Lib-modulefinder-py-AddPackagePath	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/modulefinder.py	41	42	ReplacePackage	ReplacePackage(oldname, newname)	modelled	bytecode-wp-w18i-Lib-modulefinder-py-ReplacePackage	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/modulefinder.py	45	97	_find_module	_find_module(name, path=None)	todo		changed-in-3.15:
+Lib/modulefinder.py	45	97	_find_module	_find_module(name, path=None)	modelled	bytecode-wp-Lib_modulefinder_py__find_module_L45	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/modulefinder.py	102	113	Module.__init__	__init__(self, name, file=None, path=None)	modelled	bytecode-wp-w18i-Lib-modulefinder-py-Module---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/modulefinder.py	115	122	Module.__repr__	__repr__(self)	modelled	bytecode-wp-w11l-Lib-modulefinder-py-Module---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/modulefinder.py	126	136	ModuleFinder.__init__	__init__(self, path=None, debug=0, excludes=None, replace_paths=None)	modelled	bytecode-wp-w17ad-Lib-modulefinder-py-ModuleFinder---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -9,24 +9,24 @@ Lib/modulefinder.py	138	145	ModuleFinder.msg	msg(self, level, str, *args)	modell
 Lib/modulefinder.py	147	151	ModuleFinder.msgin	msgin(self, *args)	modelled	bytecode-wp-w11l-Lib-modulefinder-py-ModuleFinder-msgin	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/modulefinder.py	153	157	ModuleFinder.msgout	msgout(self, *args)	modelled	bytecode-wp-w11l-Lib-modulefinder-py-ModuleFinder-msgout	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/modulefinder.py	159	163	ModuleFinder.run_script	run_script(self, pathname)	modelled	bytecode-wp-w11l-Lib-modulefinder-py-ModuleFinder-run-script	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/modulefinder.py	165	170	ModuleFinder.load_file	load_file(self, pathname)	todo		
-Lib/modulefinder.py	172	181	ModuleFinder.import_hook	import_hook(self, name, caller=None, fromlist=None, level=-1)	todo		
+Lib/modulefinder.py	165	170	ModuleFinder.load_file	load_file(self, pathname)	modelled	bytecode-wp-Lib_modulefinder_py_ModuleFinder_load_file_L165	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/modulefinder.py	172	181	ModuleFinder.import_hook	import_hook(self, name, caller=None, fromlist=None, level=-1)	modelled	bytecode-wp-Lib_modulefinder_py_ModuleFinder_import_hook_L172	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/modulefinder.py	183	216	ModuleFinder.determine_parent	determine_parent(self, caller, level=-1)	modelled	bytecode-wp-w11l-Lib-modulefinder-py-ModuleFinder-determine-parent	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/modulefinder.py	218	243	ModuleFinder.find_head_package	find_head_package(self, parent, name)	todo		
+Lib/modulefinder.py	218	243	ModuleFinder.find_head_package	find_head_package(self, parent, name)	modelled	bytecode-wp-Lib_modulefinder_py_ModuleFinder_find_head_package_L218	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/modulefinder.py	245	258	ModuleFinder.load_tail	load_tail(self, q, tail)	modelled	bytecode-wp-w11l-Lib-modulefinder-py-ModuleFinder-load-tail	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/modulefinder.py	260	272	ModuleFinder.ensure_fromlist	ensure_fromlist(self, m, fromlist, recursive=0)	modelled	bytecode-wp-w17ad-Lib-modulefinder-py-ModuleFinder-ensure-fromlist	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/modulefinder.py	274	300	ModuleFinder.find_all_submodules	find_all_submodules(self, m)	todo		
+Lib/modulefinder.py	274	300	ModuleFinder.find_all_submodules	find_all_submodules(self, m)	modelled	bytecode-wp-Lib_modulefinder_py_ModuleFinder_find_all_submodules_L274	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/modulefinder.py	302	332	ModuleFinder.import_module	import_module(self, partname, fqname, parent)	modelled	bytecode-wp-w11l-Lib-modulefinder-py-ModuleFinder-import-module	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/modulefinder.py	334	361	ModuleFinder.load_module	load_module(self, fqname, fp, pathname, file_info)	todo		changed-in-3.15:
+Lib/modulefinder.py	334	361	ModuleFinder.load_module	load_module(self, fqname, fp, pathname, file_info)	modelled	bytecode-wp-Lib_modulefinder_py_ModuleFinder_load_module_L334	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/modulefinder.py	363	369	ModuleFinder._add_badmodule	_add_badmodule(self, name, caller)	modelled	bytecode-wp-w17ad-Lib-modulefinder-py-ModuleFinder--add-badmodule	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/modulefinder.py	371	395	ModuleFinder._safe_import_hook	_safe_import_hook(self, name, caller, fromlist, level=-1)	modelled	bytecode-wp-w17ad-Lib-modulefinder-py-ModuleFinder--safe-import-hook	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/modulefinder.py	397	405	ModuleFinder.scan_opcodes	scan_opcodes(self, co)	todo		
-Lib/modulefinder.py	407	453	ModuleFinder.scan_code	scan_code(self, co, m)	todo		changed-in-3.15:
-Lib/modulefinder.py	455	479	ModuleFinder.load_package	load_package(self, fqname, pathname)	todo		changed-in-3.15:
+Lib/modulefinder.py	397	405	ModuleFinder.scan_opcodes	scan_opcodes(self, co)	modelled	bytecode-wp-Lib_modulefinder_py_ModuleFinder_scan_opcodes_L397	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/modulefinder.py	407	453	ModuleFinder.scan_code	scan_code(self, co, m)	modelled	bytecode-wp-Lib_modulefinder_py_ModuleFinder_scan_code_L407	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/modulefinder.py	455	479	ModuleFinder.load_package	load_package(self, fqname, pathname)	modelled	bytecode-wp-Lib_modulefinder_py_ModuleFinder_load_package_L455	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/modulefinder.py	481	485	ModuleFinder.add_module	add_module(self, fqname)	modelled	bytecode-wp-w11m-Lib-modulefinder-py-ModuleFinder-add-module	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/modulefinder.py	487	503	ModuleFinder.find_module	find_module(self, name, path, parent=None)	modelled	bytecode-wp-w17ad-Lib-modulefinder-py-ModuleFinder-find-module	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/modulefinder.py	505	537	ModuleFinder.report	report(self)	todo		
+Lib/modulefinder.py	505	537	ModuleFinder.report	report(self)	modelled	bytecode-wp-Lib_modulefinder_py_ModuleFinder_report_L505	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/modulefinder.py	539	545	ModuleFinder.any_missing	any_missing(self)	modelled	bytecode-wp-w11m-Lib-modulefinder-py-ModuleFinder-any-missing	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/modulefinder.py	547	591	ModuleFinder.any_missing_maybe	any_missing_maybe(self)	modelled	bytecode-wp-w17ad-Lib-modulefinder-py-ModuleFinder-any-missing-maybe	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/modulefinder.py	593	614	ModuleFinder.replace_paths_in_code	replace_paths_in_code(self, co)	todo		
-Lib/modulefinder.py	617	673	test	test()	todo		
+Lib/modulefinder.py	593	614	ModuleFinder.replace_paths_in_code	replace_paths_in_code(self, co)	modelled	bytecode-wp-Lib_modulefinder_py_ModuleFinder_replace_paths_in_code_L593	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/modulefinder.py	617	673	test	test()	modelled	bytecode-wp-Lib_modulefinder_py_test_L617	bytecode-wp (CPython 3.15.2, E37 external spec)

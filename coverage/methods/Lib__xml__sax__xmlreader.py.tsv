@@ -15,7 +15,7 @@ Lib/xml/sax/xmlreader.py	79	81	XMLReader.setFeature	setFeature(self, name, state
 Lib/xml/sax/xmlreader.py	83	85	XMLReader.getProperty	getProperty(self, name)	modelled	bytecode-wp-w14n-Lib-xml-sax-xmlreader-py-XMLReader-getProperty	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	87	89	XMLReader.setProperty	setProperty(self, name, value)	modelled	bytecode-wp-w14o-Lib-xml-sax-xmlreader-py-XMLReader-setProperty	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	111	113	IncrementalParser.__init__	__init__(self, bufsize=2 ** 16)	modelled	bytecode-wp-w17ba-Lib-xml-sax-xmlreader-py-IncrementalParser---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/sax/xmlreader.py	115	125	IncrementalParser.parse	parse(self, source)	todo		
+Lib/xml/sax/xmlreader.py	115	125	IncrementalParser.parse	parse(self, source)	modelled	bytecode-wp-Lib_xml_sax_xmlreader_py_IncrementalParser_parse_L115	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	127	134	IncrementalParser.feed	feed(self, data)	modelled	bytecode-wp-w14o-Lib-xml-sax-xmlreader-py-IncrementalParser-feed	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	136	139	IncrementalParser.prepareParser	prepareParser(self, source)	modelled	bytecode-wp-w14o-Lib-xml-sax-xmlreader-py-IncrementalParser-prepareParser	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	141	152	IncrementalParser.close	close(self)	modelled	bytecode-wp-w14o-Lib-xml-sax-xmlreader-py-IncrementalParser-close	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -38,14 +38,14 @@ Lib/xml/sax/xmlreader.py	270	272	InputSource.getCharacterStream	getCharacterStre
 Lib/xml/sax/xmlreader.py	279	283	AttributesImpl.__init__	__init__(self, attrs)	modelled	bytecode-wp-w18ab-Lib-xml-sax-xmlreader-py-AttributesImpl---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	285	286	AttributesImpl.getLength	getLength(self)	modelled	bytecode-wp-w18ab-Lib-xml-sax-xmlreader-py-AttributesImpl-getLength	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	288	289	AttributesImpl.getType	getType(self, name)	modelled	bytecode-wp-w14o-Lib-xml-sax-xmlreader-py-AttributesImpl-getType	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/sax/xmlreader.py	291	292	AttributesImpl.getValue	getValue(self, name)	todo		
-Lib/xml/sax/xmlreader.py	294	295	AttributesImpl.getValueByQName	getValueByQName(self, name)	todo		
+Lib/xml/sax/xmlreader.py	291	292	AttributesImpl.getValue	getValue(self, name)	modelled	bytecode-wp-Lib_xml_sax_xmlreader_py_AttributesImpl_getValue_L291	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/xml/sax/xmlreader.py	294	295	AttributesImpl.getValueByQName	getValueByQName(self, name)	modelled	bytecode-wp-Lib_xml_sax_xmlreader_py_AttributesImpl_getValueByQName_L294	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	297	300	AttributesImpl.getNameByQName	getNameByQName(self, name)	modelled	bytecode-wp-w14o-Lib-xml-sax-xmlreader-py-AttributesImpl-getNameByQName	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	302	305	AttributesImpl.getQNameByName	getQNameByName(self, name)	modelled	bytecode-wp-w14o-Lib-xml-sax-xmlreader-py-AttributesImpl-getQNameByName	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	307	308	AttributesImpl.getNames	getNames(self)	modelled	bytecode-wp-w18ab-Lib-xml-sax-xmlreader-py-AttributesImpl-getNames	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	310	311	AttributesImpl.getQNames	getQNames(self)	modelled	bytecode-wp-w18ab-Lib-xml-sax-xmlreader-py-AttributesImpl-getQNames	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	313	314	AttributesImpl.__len__	__len__(self)	modelled	bytecode-wp-w18ab-Lib-xml-sax-xmlreader-py-AttributesImpl---len--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/sax/xmlreader.py	316	317	AttributesImpl.__getitem__	__getitem__(self, name)	todo		
+Lib/xml/sax/xmlreader.py	316	317	AttributesImpl.__getitem__	__getitem__(self, name)	modelled	bytecode-wp-Lib_xml_sax_xmlreader_py_AttributesImpl___getitem___L316	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	319	320	AttributesImpl.keys	keys(self)	modelled	bytecode-wp-w18ab-Lib-xml-sax-xmlreader-py-AttributesImpl-keys	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	322	323	AttributesImpl.__contains__	__contains__(self, name)	modelled	bytecode-wp-w14o-Lib-xml-sax-xmlreader-py-AttributesImpl---contains--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	325	326	AttributesImpl.get	get(self, name, alternative=None)	modelled	bytecode-wp-w18ab-Lib-xml-sax-xmlreader-py-AttributesImpl-get	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -55,7 +55,7 @@ Lib/xml/sax/xmlreader.py	334	335	AttributesImpl.values	values(self)	modelled	byt
 Lib/xml/sax/xmlreader.py	341	347	AttributesNSImpl.__init__	__init__(self, attrs, qnames)	modelled	bytecode-wp-w18ac-Lib-xml-sax-xmlreader-py-AttributesNSImpl---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	349	354	AttributesNSImpl.getValueByQName	getValueByQName(self, name)	modelled	bytecode-wp-w17ba-Lib-xml-sax-xmlreader-py-AttributesNSImpl-getValueByQName	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	356	361	AttributesNSImpl.getNameByQName	getNameByQName(self, name)	modelled	bytecode-wp-w17ba-Lib-xml-sax-xmlreader-py-AttributesNSImpl-getNameByQName	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/sax/xmlreader.py	363	364	AttributesNSImpl.getQNameByName	getQNameByName(self, name)	todo		
+Lib/xml/sax/xmlreader.py	363	364	AttributesNSImpl.getQNameByName	getQNameByName(self, name)	modelled	bytecode-wp-Lib_xml_sax_xmlreader_py_AttributesNSImpl_getQNameByName_L363	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	366	367	AttributesNSImpl.getQNames	getQNames(self)	modelled	bytecode-wp-w18ac-Lib-xml-sax-xmlreader-py-AttributesNSImpl-getQNames	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/xml/sax/xmlreader.py	369	370	AttributesNSImpl.copy	copy(self)	modelled	bytecode-wp-w18ac-Lib-xml-sax-xmlreader-py-AttributesNSImpl-copy	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/xml/sax/xmlreader.py	373	376	_test	_test()	todo		
+Lib/xml/sax/xmlreader.py	373	376	_test	_test()	modelled	bytecode-wp-Lib_xml_sax_xmlreader_py__test_L373	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -1,2 +1,2 @@
 file	line	endline	name	signature	status	entry	note
-Lib/asyncio/threads.py	12	26	to_thread	to_thread(func, /, *args, **kwargs)	todo		
+Lib/asyncio/threads.py	12	26	to_thread	to_thread(func, /, *args, **kwargs)	modelled	bytecode-wp-Lib_asyncio_threads_py_to_thread_L12	bytecode-wp (CPython 3.15.2, E37 external spec)

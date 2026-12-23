@@ -1,10 +1,10 @@
 file	line	endline	name	signature	status	entry	note
-Lib/importlib/resources/abc.py	28	37	ResourceReader.open_resource	open_resource(self, resource: Text)	todo		
-Lib/importlib/resources/abc.py	40	50	ResourceReader.resource_path	resource_path(self, resource: Text)	todo		
-Lib/importlib/resources/abc.py	53	58	ResourceReader.is_resource	is_resource(self, path: Text)	todo		
-Lib/importlib/resources/abc.py	61	63	ResourceReader.contents	contents(self)	todo		
+Lib/importlib/resources/abc.py	28	37	ResourceReader.open_resource	open_resource(self, resource: Text)	modelled	bytecode-wp-Lib_importlib_resources_abc_py_ResourceReader_open_resource_L28	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/resources/abc.py	40	50	ResourceReader.resource_path	resource_path(self, resource: Text)	modelled	bytecode-wp-Lib_importlib_resources_abc_py_ResourceReader_resource_path_L40	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/resources/abc.py	53	58	ResourceReader.is_resource	is_resource(self, path: Text)	modelled	bytecode-wp-Lib_importlib_resources_abc_py_ResourceReader_is_resource_L53	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/importlib/resources/abc.py	61	63	ResourceReader.contents	contents(self)	modelled	bytecode-wp-Lib_importlib_resources_abc_py_ResourceReader_contents_L61	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/abc.py	81	84	Traversable.iterdir	iterdir(self)	excluded		no-behaviour: AST-verified stub in Lib/importlib/resources/abc.py:81-84 (docstring/pass/.../raise NotImplementedError only).
-Lib/importlib/resources/abc.py	86	91	Traversable.read_bytes	read_bytes(self)	todo		
+Lib/importlib/resources/abc.py	86	91	Traversable.read_bytes	read_bytes(self)	modelled	bytecode-wp-Lib_importlib_resources_abc_py_Traversable_read_bytes_L86	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/abc.py	93	100	Traversable.read_text	read_text(self, encoding: Optional[str]=None, errors: Optional[str]=None)	modelled	bytecode-wp-w18h-Lib-importlib-resources-abc-py-Traversable-read-text	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/abc.py	103	106	Traversable.is_dir	is_dir(self)	excluded		no-behaviour: AST-verified stub in Lib/importlib/resources/abc.py:103-106 (docstring/pass/.../raise NotImplementedError only).
 Lib/importlib/resources/abc.py	109	112	Traversable.is_file	is_file(self)	excluded		no-behaviour: AST-verified stub in Lib/importlib/resources/abc.py:109-112 (docstring/pass/.../raise NotImplementedError only).
@@ -18,4 +18,4 @@ Lib/importlib/resources/abc.py	176	177	TraversableResources.files	files(self)	ex
 Lib/importlib/resources/abc.py	179	180	TraversableResources.open_resource	open_resource(self, resource: StrPath)	modelled	bytecode-wp-w11k-Lib-importlib-resources-abc-py-TraversableResources-open-resource	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/abc.py	182	183	TraversableResources.resource_path	resource_path(self, resource: Any)	modelled	bytecode-wp-w11k-Lib-importlib-resources-abc-py-TraversableResources-resource-path	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/importlib/resources/abc.py	185	186	TraversableResources.is_resource	is_resource(self, path: StrPath)	modelled	bytecode-wp-w18h-Lib-importlib-resources-abc-py-TraversableResources-is-resource	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/importlib/resources/abc.py	188	189	TraversableResources.contents	contents(self)	todo		
+Lib/importlib/resources/abc.py	188	189	TraversableResources.contents	contents(self)	modelled	bytecode-wp-Lib_importlib_resources_abc_py_TraversableResources_contents_L188	bytecode-wp (CPython 3.15.2, E37 external spec)

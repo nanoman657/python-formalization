@@ -1,36 +1,36 @@
 file	line	endline	name	signature	status	entry	note
 Lib/zipfile/_path/__init__.py	26	42	_parents	_parents(path)	modelled	bytecode-wp-w7g-Lib-zipfile--path---init---py--parents	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/_path/__init__.py	45	69	_ancestry	_ancestry(path)	todo		
+Lib/zipfile/_path/__init__.py	45	69	_ancestry	_ancestry(path)	modelled	bytecode-wp-Lib_zipfile__path___init___py__ancestry_L45	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/_path/__init__.py	76	81	_difference	_difference(minuend, subtrahend)	modelled	bytecode-wp-w20f-Lib-zipfile--path---init---py--difference	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/_path/__init__.py	90	91	InitializedState.__init__	__init__(self, *args, **kwargs)	todo		changed-in-3.15:
+Lib/zipfile/_path/__init__.py	90	91	InitializedState.__init__	__init__(self, *args, **kwargs)	modelled	bytecode-wp-Lib_zipfile__path___init___py_InitializedState___init___L90	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/_path/__init__.py	93	94	InitializedState.__getstate__	__getstate__(self)	modelled	bytecode-wp-w20f-Lib-zipfile--path---init---py-InitializedState---getstate--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/_path/__init__.py	96	98	InitializedState.__setstate__	__setstate__(self, state)	todo		
-Lib/zipfile/_path/__init__.py	113	116	CompleteDirs._implied_dirs	_implied_dirs(names)	todo		
+Lib/zipfile/_path/__init__.py	96	98	InitializedState.__setstate__	__setstate__(self, state)	modelled	bytecode-wp-Lib_zipfile__path___init___py_InitializedState___setstate___L96	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/_path/__init__.py	113	116	CompleteDirs._implied_dirs	_implied_dirs(names)	modelled	bytecode-wp-Lib_zipfile__path___init___py_CompleteDirs__implied_dirs_L113	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/_path/__init__.py	118	120	CompleteDirs.namelist	namelist(self)	modelled	bytecode-wp-w17g-Lib-zipfile--path---init---py-CompleteDirs-namelist	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/_path/__init__.py	122	123	CompleteDirs._name_set	_name_set(self)	todo		
+Lib/zipfile/_path/__init__.py	122	123	CompleteDirs._name_set	_name_set(self)	modelled	bytecode-wp-Lib_zipfile__path___init___py_CompleteDirs__name_set_L122	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/_path/__init__.py	125	133	CompleteDirs.resolve_dir	resolve_dir(self, name)	modelled	bytecode-wp-w7g-Lib-zipfile--path---init---py-CompleteDirs-resolve-dir	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/_path/__init__.py	135	144	CompleteDirs.getinfo	getinfo(self, name)	todo		
+Lib/zipfile/_path/__init__.py	135	144	CompleteDirs.getinfo	getinfo(self, name)	modelled	bytecode-wp-Lib_zipfile__path___init___py_CompleteDirs_getinfo_L135	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/_path/__init__.py	147	163	CompleteDirs.make	make(cls, source)	modelled	bytecode-wp-w20f-Lib-zipfile--path---init---py-CompleteDirs-make	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/_path/__init__.py	166	173	CompleteDirs.inject	inject(cls, zf: zipfile.ZipFile)	modelled	bytecode-wp-w17g-Lib-zipfile--path---init---py-CompleteDirs-inject	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/_path/__init__.py	182	183	FastLookup.namelist	namelist(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/zipfile/_path/__init__.py:182-183.
-Lib/zipfile/_path/__init__.py	186	187	FastLookup._namelist	_namelist(self)	todo		changed-in-3.15: new function
+Lib/zipfile/_path/__init__.py	186	187	FastLookup._namelist	_namelist(self)	modelled	bytecode-wp-Lib_zipfile__path___init___py_FastLookup__namelist_L186	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/_path/__init__.py	189	190	FastLookup._name_set	_name_set(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/zipfile/_path/__init__.py:189-190.
-Lib/zipfile/_path/__init__.py	193	194	FastLookup._name_set_prop	_name_set_prop(self)	todo		changed-in-3.15: new function
-Lib/zipfile/_path/__init__.py	197	204	_extract_text_encoding	_extract_text_encoding(encoding=None, *args, **kwargs)	todo		
+Lib/zipfile/_path/__init__.py	193	194	FastLookup._name_set_prop	_name_set_prop(self)	modelled	bytecode-wp-Lib_zipfile__path___init___py_FastLookup__name_set_prop_L193	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/_path/__init__.py	197	204	_extract_text_encoding	_extract_text_encoding(encoding=None, *args, **kwargs)	modelled	bytecode-wp-Lib_zipfile__path___init___py__extract_text_encoding_L197	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/_path/__init__.py	312	323	Path.__init__	__init__(self, root, at='')	modelled	bytecode-wp-w7g-Lib-zipfile--path---init---py-Path---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/_path/__init__.py	325	332	Path.__eq__	__eq__(self, other)	modelled	bytecode-wp-w7g-Lib-zipfile--path---init---py-Path---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/_path/__init__.py	334	335	Path.__hash__	__hash__(self)	modelled	bytecode-wp-w20f-Lib-zipfile--path---init---py-Path---hash--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/_path/__init__.py	337	355	Path.open	open(self, mode='r', *args, pwd=None, **kwargs)	modelled	bytecode-wp-w17g-Lib-zipfile--path---init---py-Path-open	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/_path/__init__.py	357	358	Path._base	_base(self)	todo		
-Lib/zipfile/_path/__init__.py	361	362	Path.name	name(self)	todo		
-Lib/zipfile/_path/__init__.py	365	366	Path.suffix	suffix(self)	todo		
-Lib/zipfile/_path/__init__.py	369	370	Path.suffixes	suffixes(self)	todo		
-Lib/zipfile/_path/__init__.py	373	374	Path.stem	stem(self)	todo		
+Lib/zipfile/_path/__init__.py	357	358	Path._base	_base(self)	modelled	bytecode-wp-Lib_zipfile__path___init___py_Path__base_L357	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/_path/__init__.py	361	362	Path.name	name(self)	modelled	bytecode-wp-Lib_zipfile__path___init___py_Path_name_L361	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/_path/__init__.py	365	366	Path.suffix	suffix(self)	modelled	bytecode-wp-Lib_zipfile__path___init___py_Path_suffix_L365	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/_path/__init__.py	369	370	Path.suffixes	suffixes(self)	modelled	bytecode-wp-Lib_zipfile__path___init___py_Path_suffixes_L369	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/_path/__init__.py	373	374	Path.stem	stem(self)	modelled	bytecode-wp-Lib_zipfile__path___init___py_Path_stem_L373	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/_path/__init__.py	377	378	Path.filename	filename(self)	modelled	bytecode-wp-w20f-Lib-zipfile--path---init---py-Path-filename	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/_path/__init__.py	380	383	Path.read_text	read_text(self, *args, **kwargs)	todo		
+Lib/zipfile/_path/__init__.py	380	383	Path.read_text	read_text(self, *args, **kwargs)	modelled	bytecode-wp-Lib_zipfile__path___init___py_Path_read_text_L380	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/_path/__init__.py	385	387	Path.read_bytes	read_bytes(self)	modelled	bytecode-wp-w7g-Lib-zipfile--path---init---py-Path-read-bytes	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/zipfile/_path/__init__.py	389	390	Path._is_child	_is_child(self, path)	todo		
-Lib/zipfile/_path/__init__.py	392	393	Path._next	_next(self, at)	todo		
+Lib/zipfile/_path/__init__.py	389	390	Path._is_child	_is_child(self, path)	modelled	bytecode-wp-Lib_zipfile__path___init___py_Path__is_child_L389	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/zipfile/_path/__init__.py	392	393	Path._next	_next(self, at)	modelled	bytecode-wp-Lib_zipfile__path___init___py_Path__next_L392	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/_path/__init__.py	395	396	Path.is_dir	is_dir(self)	modelled	bytecode-wp-w7g-Lib-zipfile--path---init---py-Path-is-dir	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/_path/__init__.py	398	399	Path.is_file	is_file(self)	modelled	bytecode-wp-w20f-Lib-zipfile--path---init---py-Path-is-file	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipfile/_path/__init__.py	401	402	Path.exists	exists(self)	modelled	bytecode-wp-w7g-Lib-zipfile--path---init---py-Path-exists	bytecode-wp (CPython 3.15.2, E37 external spec)

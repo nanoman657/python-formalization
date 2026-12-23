@@ -2,18 +2,18 @@ file	line	endline	name	signature	status	entry	note
 Lib/logging/__init__.py	123	124	getLevelNamesMapping	getLevelNamesMapping()	modelled	bytecode-wp-w20i-Lib-logging---init---py-getLevelNamesMapping	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	126	151	getLevelName	getLevelName(level)	modelled	bytecode-wp-w8i-Lib-logging---init---py-getLevelName	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	153	161	addLevelName	addLevelName(level, levelName)	modelled	bytecode-wp-w20j-Lib-logging---init---py-addLevelName	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	166	171	currentframe	currentframe()	todo		
+Lib/logging/__init__.py	166	171	currentframe	currentframe()	modelled	bytecode-wp-Lib_logging___init___py_currentframe_L166	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	194	199	_is_internal_frame	_is_internal_frame(frame)	modelled	bytecode-wp-w8i-Lib-logging---init---py--is-internal-frame	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	202	212	_checkLevel	_checkLevel(level)	modelled	bytecode-wp-w8i-Lib-logging---init---py--checkLevel	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	228	240	_prepareFork	_prepareFork()	todo		
-Lib/logging/__init__.py	242	248	_afterFork	_afterFork()	todo		
+Lib/logging/__init__.py	228	240	_prepareFork	_prepareFork()	modelled	bytecode-wp-Lib_logging___init___py__prepareFork_L228	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/__init__.py	242	248	_afterFork	_afterFork()	modelled	bytecode-wp-Lib_logging___init___py__afterFork_L242	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	254	255	_register_at_fork_reinit_lock	_register_at_fork_reinit_lock(instance)	excluded		no-behaviour: AST-verified stub in Lib/logging/__init__.py:254-255 (docstring/pass/.../raise NotImplementedError only).
-Lib/logging/__init__.py	262	264	_register_at_fork_reinit_lock	_register_at_fork_reinit_lock(instance)	todo		
-Lib/logging/__init__.py	266	272	_after_at_fork_child_reinit_locks	_after_at_fork_child_reinit_locks()	todo		
+Lib/logging/__init__.py	262	264	_register_at_fork_reinit_lock	_register_at_fork_reinit_lock(instance)	modelled	bytecode-wp-Lib_logging___init___py__register_at_fork_reinit_lock_L262	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/__init__.py	266	272	_after_at_fork_child_reinit_locks	_after_at_fork_child_reinit_locks()	modelled	bytecode-wp-Lib_logging___init___py__after_at_fork_child_reinit_locks_L266	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	295	382	LogRecord.__init__	__init__(self, name, level, pathname, lineno, msg, args, exc_info, func=None, sinfo=None, **kwargs)	modelled	bytecode-wp-w8i-Lib-logging---init---py-LogRecord---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	384	386	LogRecord.__repr__	__repr__(self)	modelled	bytecode-wp-w8i-Lib-logging---init---py-LogRecord---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	388	398	LogRecord.getMessage	getMessage(self)	modelled	bytecode-wp-w8i-Lib-logging---init---py-LogRecord-getMessage	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	405	413	setLogRecordFactory	setLogRecordFactory(factory)	todo		
+Lib/logging/__init__.py	405	413	setLogRecordFactory	setLogRecordFactory(factory)	modelled	bytecode-wp-Lib_logging___init___py_setLogRecordFactory_L405	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	415	420	getLogRecordFactory	getLogRecordFactory()	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/__init__.py:415-420.
 Lib/logging/__init__.py	422	431	makeLogRecord	makeLogRecord(dict)	modelled	bytecode-wp-w8i-Lib-logging---init---py-makeLogRecord	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	448	450	PercentStyle.__init__	__init__(self, fmt, *, defaults=None)	modelled	bytecode-wp-w20j-Lib-logging---init---py-PercentStyle---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -25,7 +25,7 @@ Lib/logging/__init__.py	482	487	StrFormatStyle._format	_format(self, record)	mod
 Lib/logging/__init__.py	489	505	StrFormatStyle.validate	validate(self)	modelled	bytecode-wp-w19c-Lib-logging---init---py-StrFormatStyle-validate	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	513	515	StringTemplateStyle.__init__	__init__(self, *args, **kwargs)	modelled	bytecode-wp-w20j-Lib-logging---init---py-StringTemplateStyle---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	517	519	StringTemplateStyle.usesTime	usesTime(self)	modelled	bytecode-wp-w8i-Lib-logging---init---py-StringTemplateStyle-usesTime	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	521	533	StringTemplateStyle.validate	validate(self)	todo		
+Lib/logging/__init__.py	521	533	StringTemplateStyle.validate	validate(self)	modelled	bytecode-wp-Lib_logging___init___py_StringTemplateStyle_validate_L521	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	535	540	StringTemplateStyle._format	_format(self, record)	modelled	bytecode-wp-w19c-Lib-logging---init---py-StringTemplateStyle--format	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	598	623	Formatter.__init__	__init__(self, fmt=None, datefmt=None, style='%', validate=True, *, defaults=None)	modelled	bytecode-wp-w17k-Lib-logging---init---py-Formatter---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	625	626	Formatter.__repr__	__repr__(self)	modelled	bytecode-wp-w8i-Lib-logging---init---py-Formatter---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -46,15 +46,15 @@ Lib/logging/__init__.py	823	827	Filterer.__init__	__init__(self)	modelled	byteco
 Lib/logging/__init__.py	829	834	Filterer.addFilter	addFilter(self, filter)	modelled	bytecode-wp-w8i-Lib-logging---init---py-Filterer-addFilter	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	836	841	Filterer.removeFilter	removeFilter(self, filter)	modelled	bytecode-wp-w8i-Lib-logging---init---py-Filterer-removeFilter	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	843	877	Filterer.filter	filter(self, record)	modelled	bytecode-wp-w17k-Lib-logging---init---py-Filterer-filter	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	886	900	_removeHandlerRef	_removeHandlerRef(wr)	todo		
-Lib/logging/__init__.py	902	907	_addHandlerRef	_addHandlerRef(handler)	todo		
+Lib/logging/__init__.py	886	900	_removeHandlerRef	_removeHandlerRef(wr)	modelled	bytecode-wp-Lib_logging___init___py__removeHandlerRef_L886	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/__init__.py	902	907	_addHandlerRef	_addHandlerRef(handler)	modelled	bytecode-wp-Lib_logging___init___py__addHandlerRef_L902	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	910	915	getHandlerByName	getHandlerByName(name)	modelled	bytecode-wp-w20j-Lib-logging---init---py-getHandlerByName	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	918	922	getHandlerNames	getHandlerNames()	modelled	bytecode-wp-w20j-Lib-logging---init---py-getHandlerNames	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	934	946	Handler.__init__	__init__(self, level=NOTSET)	modelled	bytecode-wp-w8i-Lib-logging---init---py-Handler---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	948	949	Handler.get_name	get_name(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/__init__.py:948-949.
 Lib/logging/__init__.py	951	957	Handler.set_name	set_name(self, name)	modelled	bytecode-wp-w17k-Lib-logging---init---py-Handler-set-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	961	966	Handler.createLock	createLock(self)	modelled	bytecode-wp-w20j-Lib-logging---init---py-Handler-createLock	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	968	969	Handler._at_fork_reinit	_at_fork_reinit(self)	todo		
+Lib/logging/__init__.py	968	969	Handler._at_fork_reinit	_at_fork_reinit(self)	modelled	bytecode-wp-Lib_logging___init___py_Handler__at_fork_reinit_L968	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	971	976	Handler.acquire	acquire(self)	modelled	bytecode-wp-w8i-Lib-logging---init---py-Handler-acquire	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	978	983	Handler.release	release(self)	modelled	bytecode-wp-w8i-Lib-logging---init---py-Handler-release	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	985	989	Handler.setLevel	setLevel(self, level)	modelled	bytecode-wp-w20j-Lib-logging---init---py-Handler-setLevel	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -64,28 +64,28 @@ Lib/logging/__init__.py	1014	1031	Handler.handle	handle(self, record)	modelled	b
 Lib/logging/__init__.py	1033	1037	Handler.setFormatter	setFormatter(self, fmt)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/__init__.py:1033-1037.
 Lib/logging/__init__.py	1039	1046	Handler.flush	flush(self)	excluded		no-behaviour: AST-verified stub in Lib/logging/__init__.py:1039-1046 (docstring/pass/.../raise NotImplementedError only).
 Lib/logging/__init__.py	1048	1061	Handler.close	close(self)	modelled	bytecode-wp-w17k-Lib-logging---init---py-Handler-close	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	1063	1108	Handler.handleError	handleError(self, record)	todo		
+Lib/logging/__init__.py	1063	1108	Handler.handleError	handleError(self, record)	modelled	bytecode-wp-Lib_logging___init___py_Handler_handleError_L1063	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1110	1112	Handler.__repr__	__repr__(self)	modelled	bytecode-wp-w8j-Lib-logging---init---py-Handler---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1123	1132	StreamHandler.__init__	__init__(self, stream=None)	modelled	bytecode-wp-w8j-Lib-logging---init---py-StreamHandler---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1134	1140	StreamHandler.flush	flush(self)	modelled	bytecode-wp-w8j-Lib-logging---init---py-StreamHandler-flush	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	1142	1162	StreamHandler.emit	emit(self, record)	todo		
+Lib/logging/__init__.py	1142	1162	StreamHandler.emit	emit(self, record)	modelled	bytecode-wp-Lib_logging___init___py_StreamHandler_emit_L1142	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1164	1179	StreamHandler.setStream	setStream(self, stream)	modelled	bytecode-wp-w8j-Lib-logging---init---py-StreamHandler-setStream	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	1181	1188	StreamHandler.__repr__	__repr__(self)	todo		
+Lib/logging/__init__.py	1181	1188	StreamHandler.__repr__	__repr__(self)	modelled	bytecode-wp-Lib_logging___init___py_StreamHandler___repr___L1181	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1197	1222	FileHandler.__init__	__init__(self, filename, mode='a', encoding=None, delay=False, errors=None)	modelled	bytecode-wp-w17k-Lib-logging---init---py-FileHandler---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1224	1243	FileHandler.close	close(self)	modelled	bytecode-wp-w8j-Lib-logging---init---py-FileHandler-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1245	1252	FileHandler._open	_open(self)	modelled	bytecode-wp-w20j-Lib-logging---init---py-FileHandler--open	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1254	1273	FileHandler.emit	emit(self, record)	modelled	bytecode-wp-w8j-Lib-logging---init---py-FileHandler-emit	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1275	1277	FileHandler.__repr__	__repr__(self)	modelled	bytecode-wp-w8j-Lib-logging---init---py-FileHandler---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	1286	1290	_StderrHandler.__init__	__init__(self, level=NOTSET)	todo		
-Lib/logging/__init__.py	1293	1294	_StderrHandler.stream	stream(self)	todo		
+Lib/logging/__init__.py	1286	1290	_StderrHandler.__init__	__init__(self, level=NOTSET)	modelled	bytecode-wp-Lib_logging___init___py__StderrHandler___init___L1286	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/__init__.py	1293	1294	_StderrHandler.stream	stream(self)	modelled	bytecode-wp-Lib_logging___init___py__StderrHandler_stream_L1293	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1310	1314	PlaceHolder.__init__	__init__(self, alogger)	modelled	bytecode-wp-w20j-Lib-logging---init---py-PlaceHolder---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1316	1321	PlaceHolder.append	append(self, alogger)	modelled	bytecode-wp-w8j-Lib-logging---init---py-PlaceHolder-append	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1327	1338	setLoggerClass	setLoggerClass(klass)	modelled	bytecode-wp-w8j-Lib-logging---init---py-setLoggerClass	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1340	1344	getLoggerClass	getLoggerClass()	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/__init__.py:1340-1344.
 Lib/logging/__init__.py	1351	1360	Manager.__init__	__init__(self, rootnode)	modelled	bytecode-wp-w17k-Lib-logging---init---py-Manager---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1363	1364	Manager.disable	disable(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/__init__.py:1363-1364.
-Lib/logging/__init__.py	1367	1368	Manager.disable	disable(self, value)	todo		
-Lib/logging/__init__.py	1370	1399	Manager.getLogger	getLogger(self, name)	todo		
+Lib/logging/__init__.py	1367	1368	Manager.disable	disable(self, value)	modelled	bytecode-wp-Lib_logging___init___py_Manager_disable_L1367	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/__init__.py	1370	1399	Manager.getLogger	getLogger(self, name)	modelled	bytecode-wp-Lib_logging___init___py_Manager_getLogger_L1370	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1401	1409	Manager.setLoggerClass	setLoggerClass(self, klass)	modelled	bytecode-wp-w8j-Lib-logging---init---py-Manager-setLoggerClass	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1411	1416	Manager.setLogRecordFactory	setLogRecordFactory(self, factory)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/__init__.py:1411-1416.
 Lib/logging/__init__.py	1418	1440	Manager._fixupParents	_fixupParents(self, alogger)	modelled	bytecode-wp-w8j-Lib-logging---init---py-Manager--fixupParents	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -104,7 +104,7 @@ Lib/logging/__init__.py	1577	1581	Logger.fatal	fatal(self, msg, *args, **kwargs)
 Lib/logging/__init__.py	1583	1598	Logger.log	log(self, level, msg, *args, **kwargs)	modelled	bytecode-wp-w19d-Lib-logging---init---py-Logger-log	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1600	1632	Logger.findCaller	findCaller(self, stack_info=False, stacklevel=1)	modelled	bytecode-wp-w17k-Lib-logging---init---py-Logger-findCaller	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1634	1647	Logger.makeRecord	makeRecord(self, name, level, fn, lno, msg, args, exc_info, func=None, extra=None, sinfo=None)	modelled	bytecode-wp-w17k-Lib-logging---init---py-Logger-makeRecord	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	1649	1673	Logger._log	_log(self, level, msg, args, exc_info=None, extra=None, stack_info=False, stacklevel=1)	todo		
+Lib/logging/__init__.py	1649	1673	Logger._log	_log(self, level, msg, args, exc_info=None, extra=None, stack_info=False, stacklevel=1)	modelled	bytecode-wp-Lib_logging___init___py_Logger__log_L1649	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1675	1689	Logger.handle	handle(self, record)	modelled	bytecode-wp-w8j-Lib-logging---init---py-Logger-handle	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1691	1697	Logger.addHandler	addHandler(self, hdlr)	modelled	bytecode-wp-w8j-Lib-logging---init---py-Logger-addHandler	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1699	1709	Logger.removeHandler	removeHandler(self, hdlr)	modelled	bytecode-wp-w8j-Lib-logging---init---py-Logger-removeHandler	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -113,7 +113,7 @@ Lib/logging/__init__.py	1733	1761	Logger.callHandlers	callHandlers(self, record)
 Lib/logging/__init__.py	1763	1775	Logger.getEffectiveLevel	getEffectiveLevel(self)	modelled	bytecode-wp-w17k-Lib-logging---init---py-Logger-getEffectiveLevel	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1777	1794	Logger.isEnabledFor	isEnabledFor(self, level)	modelled	bytecode-wp-w8j-Lib-logging---init---py-Logger-isEnabledFor	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1796	1813	Logger.getChild	getChild(self, suffix)	modelled	bytecode-wp-w8j-Lib-logging---init---py-Logger-getChild	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	1815	1829	Logger.getChildren	getChildren(self)	todo		
+Lib/logging/__init__.py	1815	1829	Logger.getChildren	getChildren(self)	modelled	bytecode-wp-Lib_logging___init___py_Logger_getChildren_L1815	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1831	1833	Logger.__repr__	__repr__(self)	modelled	bytecode-wp-w8j-Lib-logging---init---py-Logger---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1835	1839	Logger.__reduce__	__reduce__(self)	modelled	bytecode-wp-w8j-Lib-logging---init---py-Logger---reduce--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1848	1852	RootLogger.__init__	__init__(self, level)	modelled	bytecode-wp-w8j-Lib-logging---init---py-RootLogger---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -133,9 +133,9 @@ Lib/logging/__init__.py	1966	1970	LoggerAdapter.setLevel	setLevel(self, level)	m
 Lib/logging/__init__.py	1972	1976	LoggerAdapter.getEffectiveLevel	getEffectiveLevel(self)	modelled	bytecode-wp-w20j-Lib-logging---init---py-LoggerAdapter-getEffectiveLevel	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1978	1982	LoggerAdapter.hasHandlers	hasHandlers(self)	modelled	bytecode-wp-w20j-Lib-logging---init---py-LoggerAdapter-hasHandlers	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	1984	1988	LoggerAdapter._log	_log(self, level, msg, args, **kwargs)	modelled	bytecode-wp-w20j-Lib-logging---init---py-LoggerAdapter--log	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	1991	1992	LoggerAdapter.manager	manager(self)	todo		
-Lib/logging/__init__.py	1995	1996	LoggerAdapter.manager	manager(self, value)	todo		
-Lib/logging/__init__.py	1999	2000	LoggerAdapter.name	name(self)	todo		
+Lib/logging/__init__.py	1991	1992	LoggerAdapter.manager	manager(self)	modelled	bytecode-wp-Lib_logging___init___py_LoggerAdapter_manager_L1991	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/__init__.py	1995	1996	LoggerAdapter.manager	manager(self, value)	modelled	bytecode-wp-Lib_logging___init___py_LoggerAdapter_manager_L1995	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/__init__.py	1999	2000	LoggerAdapter.name	name(self)	modelled	bytecode-wp-Lib_logging___init___py_LoggerAdapter_name_L1999	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	2002	2005	LoggerAdapter.__repr__	__repr__(self)	modelled	bytecode-wp-w9a-Lib-logging---init---py-LoggerAdapter---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	2017	2153	basicConfig	basicConfig(**kwargs)	modelled	bytecode-wp-w9a-Lib-logging---init---py-basicConfig	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	2160	2168	getLogger	getLogger(name=None)	modelled	bytecode-wp-w9a-Lib-logging---init---py-getLogger	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -156,4 +156,4 @@ Lib/logging/__init__.py	2312	2313	NullHandler.createLock	createLock(self)	exclud
 Lib/logging/__init__.py	2315	2316	NullHandler._at_fork_reinit	_at_fork_reinit(self)	excluded		no-behaviour: AST-verified stub in Lib/logging/__init__.py:2315-2316 (docstring/pass/.../raise NotImplementedError only).
 Lib/logging/__init__.py	2322	2340	_showwarning	_showwarning(message, category, filename, lineno, file=None, line=None)	modelled	bytecode-wp-w17k-Lib-logging---init---py--showwarning	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/__init__.py	2342	2356	captureWarnings	captureWarnings(capture)	modelled	bytecode-wp-w9a-Lib-logging---init---py-captureWarnings	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/__init__.py	2359	2369	__getattr__	__getattr__(name)	todo		changed-in-3.15: new function
+Lib/logging/__init__.py	2359	2369	__getattr__	__getattr__(name)	modelled	bytecode-wp-Lib_logging___init___py___getattr___L2359	bytecode-wp (CPython 3.15.2, E37 external spec)

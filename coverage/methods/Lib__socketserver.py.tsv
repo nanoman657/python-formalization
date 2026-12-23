@@ -4,7 +4,7 @@ Lib/socketserver.py	207	213	BaseServer.server_activate	server_activate(self)	exc
 Lib/socketserver.py	215	242	BaseServer.serve_forever	serve_forever(self, poll_interval=0.5)	modelled	bytecode-wp-w17ao-Lib-socketserver-py-BaseServer-serve-forever	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	244	252	BaseServer.shutdown	shutdown(self)	modelled	bytecode-wp-w17ao-Lib-socketserver-py-BaseServer-shutdown	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	254	260	BaseServer.service_actions	service_actions(self)	excluded		no-behaviour: AST-verified stub in Lib/socketserver.py:254-260 (docstring/pass/.../raise NotImplementedError only).
-Lib/socketserver.py	273	300	BaseServer.handle_request	handle_request(self)	todo		
+Lib/socketserver.py	273	300	BaseServer.handle_request	handle_request(self)	modelled	bytecode-wp-Lib_socketserver_py_BaseServer_handle_request_L273	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	302	323	BaseServer._handle_request_noblock	_handle_request_noblock(self)	modelled	bytecode-wp-w17ao-Lib-socketserver-py-BaseServer--handle-request-noblock	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	325	330	BaseServer.handle_timeout	handle_timeout(self)	excluded		no-behaviour: AST-verified stub in Lib/socketserver.py:325-330 (docstring/pass/.../raise NotImplementedError only).
 Lib/socketserver.py	332	338	BaseServer.verify_request	verify_request(self, request, client_address)	modelled	bytecode-wp-w13e-Lib-socketserver-py-BaseServer-verify-request	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -32,11 +32,11 @@ Lib/socketserver.py	563	596	ForkingMixIn.collect_children	collect_children(self,
 Lib/socketserver.py	598	603	ForkingMixIn.handle_timeout	handle_timeout(self)	modelled	bytecode-wp-w18q-Lib-socketserver-py-ForkingMixIn-handle-timeout	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	605	610	ForkingMixIn.service_actions	service_actions(self)	modelled	bytecode-wp-w18q-Lib-socketserver-py-ForkingMixIn-service-actions	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	612	635	ForkingMixIn.process_request	process_request(self, request, client_address)	modelled	bytecode-wp-w13e-Lib-socketserver-py-ForkingMixIn-process-request	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/socketserver.py	637	639	ForkingMixIn.server_close	server_close(self)	todo		
+Lib/socketserver.py	637	639	ForkingMixIn.server_close	server_close(self)	modelled	bytecode-wp-Lib_socketserver_py_ForkingMixIn_server_close_L637	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	646	650	_Threads.append	append(self, thread)	modelled	bytecode-wp-w17ao-Lib-socketserver-py--Threads-append	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/socketserver.py	652	654	_Threads.pop_all	pop_all(self)	todo		
-Lib/socketserver.py	656	658	_Threads.join	join(self)	todo		
-Lib/socketserver.py	660	661	_Threads.reap	reap(self)	todo		
+Lib/socketserver.py	652	654	_Threads.pop_all	pop_all(self)	modelled	bytecode-wp-Lib_socketserver_py__Threads_pop_all_L652	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/socketserver.py	656	658	_Threads.join	join(self)	modelled	bytecode-wp-Lib_socketserver_py__Threads_join_L656	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/socketserver.py	660	661	_Threads.reap	reap(self)	modelled	bytecode-wp-Lib_socketserver_py__Threads_reap_L660	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/socketserver.py	668	669	_NoThreads.append	append(self, thread)	excluded		no-behaviour: AST-verified stub in Lib/socketserver.py:668-669 (docstring/pass/.../raise NotImplementedError only).
 Lib/socketserver.py	671	672	_NoThreads.join	join(self)	excluded		no-behaviour: AST-verified stub in Lib/socketserver.py:671-672 (docstring/pass/.../raise NotImplementedError only).
 Lib/socketserver.py	687	698	ThreadingMixIn.process_request_thread	process_request_thread(self, request, client_address)	modelled	bytecode-wp-w18q-Lib-socketserver-py-ThreadingMixIn-process-request-thread	bytecode-wp (CPython 3.15.2, E37 external spec)

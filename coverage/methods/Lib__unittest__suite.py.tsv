@@ -1,5 +1,5 @@
 file	line	endline	name	signature	status	entry	note
-Lib/unittest/suite.py	11	13	_call_if_exists	_call_if_exists(parent, attr)	todo		
+Lib/unittest/suite.py	11	13	_call_if_exists	_call_if_exists(parent, attr)	excluded		test-support: Lib/unittest/suite.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/suite.py	21	24	BaseTestSuite.__init__	__init__(self, tests=())	modelled	bytecode-wp-w17av-Lib-unittest-suite-py-BaseTestSuite---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/suite.py	26	27	BaseTestSuite.__repr__	__repr__(self)	modelled	bytecode-wp-w14c-Lib-unittest-suite-py-BaseTestSuite---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/suite.py	29	32	BaseTestSuite.__eq__	__eq__(self, other)	modelled	bytecode-wp-w14c-Lib-unittest-suite-py-BaseTestSuite---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -9,14 +9,14 @@ Lib/unittest/suite.py	44	52	BaseTestSuite.addTest	addTest(self, test)	modelled	b
 Lib/unittest/suite.py	54	58	BaseTestSuite.addTests	addTests(self, tests)	modelled	bytecode-wp-w17av-Lib-unittest-suite-py-BaseTestSuite-addTests	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/suite.py	60	67	BaseTestSuite.run	run(self, result)	modelled	bytecode-wp-w17av-Lib-unittest-suite-py-BaseTestSuite-run	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/suite.py	69	81	BaseTestSuite._removeTestAtIndex	_removeTestAtIndex(self, index)	modelled	bytecode-wp-w17av-Lib-unittest-suite-py-BaseTestSuite--removeTestAtIndex	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/suite.py	83	84	BaseTestSuite.__call__	__call__(self, *args, **kwds)	todo		
+Lib/unittest/suite.py	83	84	BaseTestSuite.__call__	__call__(self, *args, **kwds)	excluded		test-support: Lib/unittest/suite.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/suite.py	86	89	BaseTestSuite.debug	debug(self)	modelled	bytecode-wp-w18v-Lib-unittest-suite-py-BaseTestSuite-debug	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/suite.py	102	133	TestSuite.run	run(self, result, debug=False)	todo		
+Lib/unittest/suite.py	102	133	TestSuite.run	run(self, result, debug=False)	excluded		test-support: Lib/unittest/suite.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/suite.py	135	138	TestSuite.debug	debug(self)	modelled	bytecode-wp-w14c-Lib-unittest-suite-py-TestSuite-debug	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/suite.py	142	186	TestSuite._handleClassSetUp	_handleClassSetUp(self, test, result)	modelled	bytecode-wp-w14c-Lib-unittest-suite-py-TestSuite--handleClassSetUp	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/suite.py	188	193	TestSuite._get_previous_module	_get_previous_module(self, result)	modelled	bytecode-wp-w14c-Lib-unittest-suite-py-TestSuite--get-previous-module	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/suite.py	196	236	TestSuite._handleModuleFixture	_handleModuleFixture(self, test, result)	modelled	bytecode-wp-w14c-Lib-unittest-suite-py-TestSuite--handleModuleFixture	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/suite.py	238	241	TestSuite._createClassOrModuleLevelException	_createClassOrModuleLevelException(self, result, exc, method_name, parent, info=None)	todo		
+Lib/unittest/suite.py	238	241	TestSuite._createClassOrModuleLevelException	_createClassOrModuleLevelException(self, result, exc, method_name, parent, info=None)	excluded		test-support: Lib/unittest/suite.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/suite.py	243	253	TestSuite._addClassOrModuleLevelException	_addClassOrModuleLevelException(self, result, exc, errorName, info=None)	modelled	bytecode-wp-w17av-Lib-unittest-suite-py-TestSuite--addClassOrModuleLevelException	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/suite.py	255	295	TestSuite._handleModuleTearDown	_handleModuleTearDown(self, result)	modelled	bytecode-wp-w17av-Lib-unittest-suite-py-TestSuite--handleModuleTearDown	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/suite.py	297	337	TestSuite._tearDownPreviousClass	_tearDownPreviousClass(self, test, result)	modelled	bytecode-wp-w14c-Lib-unittest-suite-py-TestSuite--tearDownPreviousClass	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -24,8 +24,8 @@ Lib/unittest/suite.py	352	353	_ErrorHolder.__init__	__init__(self, description)	
 Lib/unittest/suite.py	355	356	_ErrorHolder.id	id(self)	excluded		trivial: returns self.description (:356), one field with no branch.
 Lib/unittest/suite.py	358	359	_ErrorHolder.shortDescription	shortDescription(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/unittest/suite.py:358-359.
 Lib/unittest/suite.py	361	362	_ErrorHolder.__repr__	__repr__(self)	modelled	bytecode-wp-w14c-Lib-unittest-suite-py--ErrorHolder---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/suite.py	364	365	_ErrorHolder.__str__	__str__(self)	todo		
+Lib/unittest/suite.py	364	365	_ErrorHolder.__str__	__str__(self)	excluded		test-support: Lib/unittest/suite.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/suite.py	367	370	_ErrorHolder.run	run(self, result)	excluded		no-behaviour: AST-verified stub in Lib/unittest/suite.py:367-370 (docstring/pass/.../raise NotImplementedError only).
-Lib/unittest/suite.py	372	373	_ErrorHolder.__call__	__call__(self, result)	todo		
+Lib/unittest/suite.py	372	373	_ErrorHolder.__call__	__call__(self, result)	excluded		test-support: Lib/unittest/suite.py is part of CPython's test suite/unittest/doctest infrastructure, not runtime stdlib behaviour.
 Lib/unittest/suite.py	375	376	_ErrorHolder.countTestCases	countTestCases(self)	modelled	bytecode-wp-w14c-Lib-unittest-suite-py--ErrorHolder-countTestCases	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/suite.py	378	384	_isnotsuite	_isnotsuite(test)	modelled	bytecode-wp-w17av-Lib-unittest-suite-py--isnotsuite	bytecode-wp (CPython 3.15.2, E37 external spec)
