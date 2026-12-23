@@ -9,6 +9,7 @@ import PyLean.LongObj.ComplexParseTwin
 import PyLean.LongObj.ComplexParseWrap
 import PyLean.LongObj.ComplexStrtodSpec
 import PyLean.LongObj.ComplexExact
+import PyLean.LongObj.ComplexAnnexGProofs
 
 /-!
 Registry entries for `Objects/complexobject.c`, CPython 3.15.2.
@@ -48,7 +49,7 @@ def entriesComplex : List Entry := [
     pyFns := ["_Py_c_prod"]
     statement := "At binary64, if one operand of _Py_c_prod is an infinity and the other a nonzero finite number or an infinity, the result has an infinite part."
     source := "C11 Annex G.5.1; complexobject.c:96-97"
-    status := .open, prop := ``CProdAnnexG
+    status := .proven, prop := ``CProdAnnexG, thm := some ``cProdAnnexG_proven
     notes := "Stated over Dbl, which has no rounding proofs. The same rule is proven over the Binary64 model: complex-prod-annex-g-binary64." },
   { id := "complex-ring-powu", pyFile := complexFile
     pyFns := ["c_powu"]
@@ -89,7 +90,7 @@ def entriesComplex : List Entry := [
     pyFns := ["_Py_rc_quot", "_Py_c_quot"]
     statement := "At binary64, for a finite a, _Py_rc_quot(a, b) equals _Py_c_quot(complex(a, 0), b) up to the signs of zeros: the excluded case of complex-rc-quot-twin is exactly an infinite dividend."
     source := "complexobject.c:263"
-    status := .open, prop := ``RcQuotMatchesCQuotFinite
+    status := .proven, prop := ``RcQuotMatchesCQuotFinite, thm := some ``rcQuotMatchesCQuotFinite_proven
     notes := "Waits on Binary64: needs x + 0*r == x and 0 - x*r == (-x)*r up to the sign of zero, which `Dbl` has no proof for." },
   { id := "complex-field-powi", pyFile := complexFile
     pyFns := ["c_powi"]

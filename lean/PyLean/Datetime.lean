@@ -13,6 +13,8 @@ import PyLean.Datetime.DtProps
 import PyLean.Datetime.CmpProps
 import PyLean.Datetime.Refute2
 import PyLean.Datetime.MiscProps
+import PyLean.Datetime.IsoTimeRoundtrip
+import PyLean.Datetime.TruedivProofs
 import PyLean.Datetime.OpenProps
 import PyLean.Datetime.OpenRefutations
 import PyLean.Datetime.ChangedProps
@@ -588,8 +590,8 @@ def entries : List Entry := [
   { id := "datetime-timedelta-truediv-delta", pyFile := "Lib/_pydatetime.py"
     pyFns := ["timedelta.__truediv__", "C truedivide_timedelta_timedelta"]
     statement := "For valid timedeltas a, b with b != 0, a / b is the correctly rounded double of a_us / b_us in both twins."
-    source := "timedelta docs (t2 / t3 returns a float)", status := .open
-    prop := ``TimedeltaTruedivDelta
+    source := "timedelta docs (t2 / t3 returns a float)", status := .proven
+    prop := ``TimedeltaTruedivDelta, thm := some ``timedeltaTruedivDelta_proven
     notes := "Both twins reach long_true_divide, mirrored in LongObj.trueDivide; its correct rounding is the open longobj-true-divide-rounds." },
   { id := "datetime-date-format", pyFile := "Lib/_pydatetime.py"
     pyFns := ["date.__format__", "C datetime_date___format__", "C datetime_date___format___impl"]
@@ -955,14 +957,14 @@ def entries : List Entry := [
   { id := "datetime-time-isoformat-roundtrip", pyFile := "Lib/_pydatetime.py"
     pyFns := ["time.isoformat", "time.fromisoformat", "_parse_isoformat_time", "_parse_hh_mm_ss_ff", "_format_time", "_format_offset", "C datetime_time_fromisoformat_impl", "C parse_isoformat_time", "C parse_hh_mm_ss_ff"]
     statement := "time.fromisoformat(t.isoformat()) == t for every time, naive or with any offset in range, in both twins."
-    source := "time.fromisoformat docs", status := .open
-    prop := ``TimeIsoformatRoundtrip
+    source := "time.fromisoformat docs", status := .proven
+    prop := ``TimeIsoformatRoundtrip, thm := some ``timeIsoformatRoundtrip_proven
     notes := "Needs the digit lemmas of IsoRoundtrip carried through _parse_hh_mm_ss_ff and the sign and fraction branches of the offset, for both parsers. No counterexample in 40000 random round trips." },
   { id := "datetime-datetime-isoformat-roundtrip", pyFile := "Lib/_pydatetime.py"
     pyFns := ["datetime.isoformat", "datetime.fromisoformat", "_find_isoformat_datetime_separator", "C datetime_datetime_isoformat_impl", "C datetime_datetime_fromisoformat_impl"]
     statement := "datetime.fromisoformat(d.isoformat()) == d for every datetime, in both twins."
-    source := "datetime.fromisoformat docs", status := .open
-    prop := ``DatetimeIsoformatRoundtrip
+    source := "datetime.fromisoformat docs", status := .proven
+    prop := ``DatetimeIsoformatRoundtrip, thm := some ``datetimeIsoformatRoundtrip_proven
     notes := "Needs datetime-time-isoformat-roundtrip and the separator search on a well-formed string." },
   { id := "datetime-datetime-eq-hash", pyFile := "Lib/_pydatetime.py"
     pyFns := ["C datetime_hash", "C datetime_richcompare"]

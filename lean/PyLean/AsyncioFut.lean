@@ -2,6 +2,7 @@ import PyLean.Registry
 import PyLean.AsyncioFut.Model
 import PyLean.AsyncioFut.Refute
 import PyLean.AsyncioFut.Counter
+import PyLean.AsyncioFut.OpenProofs
 
 /-!
 asyncio's `Future` and `Task`, both twins (`Modules/_asynciomodule.c`, `Lib/asyncio/futures.py`,
@@ -24,7 +25,7 @@ def entries : List Entry := [
     pyFns := []
     statement := "For every program of C Future/Task operations with re-entrant user code, a done _CFuture never changes its (state, result, exception) again."
     source := "set_result/set_exception/cancel docstrings (futures.py:157-161, 262-265, 274-277; same C docstrings)"
-    status := .open, prop := ``OutcomeFinalC
+    status := .proven, prop := ``OutcomeFinalC, thm := some ``outcomeFinalC_proven
     notes := "Open: needs an invariant over runOp (every writer of st/result/exc is guarded by a PENDING check after the last call into user code; the C set_exception re-checks after the class call). The difftest checks agreement, not this invariant." },
   { id := "asynciofut-py-outcome-final", pyFile := "Lib/asyncio/futures.py"
     pyFns := ["Future.__init__", "Future.set_exception", "Future.set_result", "Future.__schedule_callbacks"]
@@ -54,7 +55,7 @@ def entries : List Entry := [
     pyFns := []
     statement := "In every reachable world, after set_result(v) succeeds on a _CFuture (not a task), result() returns v."
     source := "set_result/result docstrings (futures.py:199-204, 262-265)"
-    status := .open, prop := ``ResultAfterSetC
+    status := .proven, prop := ``ResultAfterSetC, thm := some ``resultAfterSetC_proven
     notes := "Open: needs that call_soon hooks run during set_result cannot change a finished C future's fields (the asynciofut-c-outcome-final invariant) and that fut_exception is NULL while pending." },
   { id := "asynciofut-py-result-after-set", pyFile := "Lib/asyncio/futures.py"
     pyFns := ["Future.__init__", "Future.set_exception", "Future.set_result", "Future.result"]

@@ -89,11 +89,11 @@ asynciolocks-semaphore-conserve	proven	Lib/asyncio/locks.py	Semaphore.acquire,Se
 asynciolocks-queue-count	proven	Lib/asyncio/queues.py	Queue.put,Queue.put_nowait,Queue.get,Queue.get_nowait,Queue.task_done,Queue.join,Queue.shutdown,Queue.full,Queue._get
 asynciolocks-queue-full-shutdown	proven	Lib/asyncio/queues.py	Queue.full,Queue.shutdown
 asynciolocks-event-no-lost-wakeup	proven	Lib/asyncio/locks.py	Event.set,Event.clear,Event.wait
-asynciofut-c-outcome-final	open	Modules/_asynciomodule.c	
+asynciofut-c-outcome-final	proven	Modules/_asynciomodule.c	
 asynciofut-py-outcome-final	refuted	Lib/asyncio/futures.py	Future.__init__,Future.set_exception,Future.set_result,Future.__schedule_callbacks
 asynciofut-c-no-lost-callback	refuted	Modules/_asynciomodule.c	future_init,_asyncio_Future_add_done_callback_impl,future_add_done_callback,_asyncio_Future_remove_done_callback_impl,_asyncio_Future_set_result_impl,future_set_result,future_schedule_callbacks
 asynciofut-py-no-lost-callback	refuted	Lib/asyncio/futures.py	Future.__init__,Future.add_done_callback,Future.remove_done_callback,Future.set_result,Future.__schedule_callbacks
-asynciofut-c-result-after-set	open	Modules/_asynciomodule.c	
+asynciofut-c-result-after-set	proven	Modules/_asynciomodule.c	
 asynciofut-py-result-after-set	refuted	Lib/asyncio/futures.py	Future.__init__,Future.set_exception,Future.set_result,Future.result
 asynciofut-twins-future	refuted	Modules/_asynciomodule.c	future_init,future_new_iter,FutureIter_iternext,FutureIter_am_send,FutureIter_am_send_lock_held,_asyncio_Future_set_result_impl,future_set_result,_asyncio_Future_result_impl,future_get_result,Future.__init__,Future.__await__,Future.set_result,Future.result
 asynciofut-twins-task	refuted	Modules/_asynciomodule.c	task_step,task_step_impl,task_step_handle_result_impl,task_set_error_soon,enter_task,leave_task,Task.__step,Task.__step_run_and_handle_result,_enter_task,_leave_task
@@ -203,7 +203,7 @@ datetime-timespec-str	proven	Lib/_pydatetime.py	_format_time,C datetime_time_iso
 datetime-timedelta-float-ops	proven	Lib/_pydatetime.py	timedelta.__mul__,timedelta.__truediv__,_divide_and_round,C multiply_truedivide_timedelta_float,C get_float_as_integer_ratio,C divide_nearest
 datetime-timedelta-float-ratio-twins	refuted	Lib/_pydatetime.py	timedelta.__mul__,timedelta.__truediv__,C multiply_truedivide_timedelta_float,C get_float_as_integer_ratio
 datetime-timedelta-float-ratio	proven	Lib/_pydatetime.py	timedelta.__mul__,timedelta.__truediv__,_divide_and_round,C multiply_truedivide_timedelta_float,C get_float_as_integer_ratio,C divide_nearest
-datetime-timedelta-truediv-delta	open	Lib/_pydatetime.py	timedelta.__truediv__,C truedivide_timedelta_timedelta
+datetime-timedelta-truediv-delta	proven	Lib/_pydatetime.py	timedelta.__truediv__,C truedivide_timedelta_timedelta
 datetime-date-format	proven	Lib/_pydatetime.py	date.__format__,C datetime_date___format__,C datetime_date___format___impl
 datetime-date-strptime	proven	Lib/_pydatetime.py	date.strptime
 datetime-parse-isodate-forms	proven	Lib/_pydatetime.py	_parse_isoformat_date,_read_isoformat_component,_isoweek_to_gregorian
@@ -270,8 +270,8 @@ strptime-abbreviations	proven	Lib/_strptime.py	TimeRE.__init__
 strptime-end-check	proven	Lib/_strptime.py	_strptime
 strptime-z-colon	proven	Lib/_strptime.py	_strptime
 strptime-day-needs-year	refuted	Lib/_strptime.py	TimeRE.pattern,TimeRE.__init__,TimeRE.compile
-datetime-time-isoformat-roundtrip	open	Lib/_pydatetime.py	time.isoformat,time.fromisoformat,_parse_isoformat_time,_parse_hh_mm_ss_ff,_format_time,_format_offset,C datetime_time_fromisoformat_impl,C parse_isoformat_time,C parse_hh_mm_ss_ff
-datetime-datetime-isoformat-roundtrip	open	Lib/_pydatetime.py	datetime.isoformat,datetime.fromisoformat,_find_isoformat_datetime_separator,C datetime_datetime_isoformat_impl,C datetime_datetime_fromisoformat_impl
+datetime-time-isoformat-roundtrip	proven	Lib/_pydatetime.py	time.isoformat,time.fromisoformat,_parse_isoformat_time,_parse_hh_mm_ss_ff,_format_time,_format_offset,C datetime_time_fromisoformat_impl,C parse_isoformat_time,C parse_hh_mm_ss_ff
+datetime-datetime-isoformat-roundtrip	proven	Lib/_pydatetime.py	datetime.isoformat,datetime.fromisoformat,_find_isoformat_datetime_separator,C datetime_datetime_isoformat_impl,C datetime_datetime_fromisoformat_impl
 datetime-datetime-eq-hash	refuted	Lib/_pydatetime.py	C datetime_hash,C datetime_richcompare
 datetime-strftime-twins-narrow	refuted	Lib/_pydatetime.py	_wrap_strftime,C wrap_strftime,C make_freplacement,C make_somezreplacement,C make_Zreplacement,C format_utcoffset
 datetime-time-compare-whole-minutes	proven	Lib/_pydatetime.py	time._cmp,time.__eq__,time.__le__,time.__lt__,time.__ge__,time.__gt__,_cmp,C time_richcompare,C diff_to_bool
@@ -1411,14 +1411,14 @@ longobj-int-new	proven	Objects/longobject.c	long_new_impl
 complex-ring-sum-diff	proven	Objects/complexobject.c	_Py_cr_sum,_Py_rc_sum,_Py_cr_diff,_Py_rc_diff,_Py_c_neg
 complex-ring-prod	proven	Objects/complexobject.c	_Py_c_prod,_Py_cr_prod,_Py_rc_prod
 complex-prod-branch-order	proven	Objects/complexobject.c	_Py_c_prod
-complex-prod-annex-g	open	Objects/complexobject.c	_Py_c_prod
+complex-prod-annex-g	proven	Objects/complexobject.c	_Py_c_prod
 complex-ring-powu	proven	Objects/complexobject.c	c_powu
 complex-field-quot	proven	Objects/complexobject.c	_Py_c_quot
 complex-quot-branch-order	proven	Objects/complexobject.c	_Py_c_quot
 complex-quot-annex-g	refuted	Objects/complexobject.c	_Py_c_quot
 complex-field-mixed-quot	proven	Objects/complexobject.c	_Py_cr_quot,_Py_rc_quot
 complex-rc-quot-twin	refuted	Objects/complexobject.c	_Py_rc_quot,_Py_c_quot
-complex-rc-quot-finite	open	Objects/complexobject.c	_Py_rc_quot,_Py_c_quot
+complex-rc-quot-finite	proven	Objects/complexobject.c	_Py_rc_quot,_Py_c_quot
 complex-field-powi	proven	Objects/complexobject.c	c_powi
 complex-pow-zero-division-needs-zero-base	refuted	Objects/complexobject.c	complex_pow,c_powi,c_powu,_Py_c_quot
 complex-cpow-edom-needs-zero-base	refuted	Objects/complexobject.c	_Py_c_pow
