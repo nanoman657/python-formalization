@@ -13,6 +13,10 @@ import PyLean.Tier2.ByteMem
 import PyLean.Tier2.LayoutFrame
 import PyLean.Tier2.LayoutFrameExtra1
 import PyLean.Tier2.LayoutFrameExtra2
+import PyLean.Tier2.LayoutFrameExtra3
+import PyLean.Tier2.LayoutFrameExtra4
+import PyLean.Tier2.LayoutFrameExtra5
+import PyLean.Tier2.LayoutFrameExtra6
 import PyLean.Tier2.LLVMCore
 import PyLean.Tier2.LLVMCerts
 import PyLean.Tier2.RefcountGC
@@ -238,6 +242,10 @@ def entries : List Entry :=
   PyLean.Tier2.LayoutFrame.entries ++
   PyLean.Tier2.LayoutFrameExtra1.entries ++
   PyLean.Tier2.LayoutFrameExtra2.entries ++
+  PyLean.Tier2.LayoutFrameExtra3.entries ++
+  PyLean.Tier2.LayoutFrameExtra4.entries ++
+  PyLean.Tier2.LayoutFrameExtra5.entries ++
+  PyLean.Tier2.LayoutFrameExtra6.entries ++
   PyLean.Tier2.LLVMCore.entries ++
   PyLean.Tier2.LLVMCerts.entries ++
   PyLean.Tier2.RefcountGC.entries ++

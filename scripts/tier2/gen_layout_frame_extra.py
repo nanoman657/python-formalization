@@ -110,10 +110,11 @@ def emit_shard(idx: int, items: list[tuple[str, dict]]) -> tuple[str, int]:
 def main() -> None:
     data = json.load(open(IN_JSON))
     extras = [(k, v) for k, v in data.items() if k not in ORIG_10]
-    shards = [extras[i : i + MAX_PER_FILE] for i in range(0, len(extras), MAX_PER_FILE)]
-    # Remove any stale extra shards? Only emit needed ones.
-    print(f"Total structs={len(data)}, orig={len(data) - len(extras)}, extras={len(extras)}, shards={len(shards)}")
-    for i, chunk in enumerate(shards, 1):
+    # Keep LayoutFrameExtra1 (items 0..29) and LayoutFrameExtra2 (items 30..49) untouched!
+    tail = extras[50:]
+    tail_shards = [tail[i : i + 35] for i in range(0, len(tail), 35)]
+    print(f"Total structs={len(data)}, orig={len(data) - len(extras)}, extras={len(extras)}, kept_1_2=50, new_tail={len(tail)}, new_shards={len(tail_shards)}")
+    for i, chunk in enumerate(tail_shards, 3):
         path, n = emit_shard(i, chunk)
         print(f"  Wrote {path} ({n} structs)")
 

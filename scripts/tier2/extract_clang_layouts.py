@@ -246,20 +246,55 @@ def main() -> None:
     raw = proc.stdout + "\n" + proc.stderr
     parsed = parse_layouts(raw)
     out = {}
+    used_c_names: set[str] = set()
+    used_idents: set[str] = set()
+    used_eids: set[str] = set()
+
+    def _ident(s: str) -> str:
+        c = re.sub(r"[^A-Za-z0-9_]", "_", s)
+        return c[0].lower() + c[1:]
+
+    def _eid(s: str) -> str:
+        return "t2-layout-" + s.lower().replace("_", "-")
+
     for py_name, candidates in TARGET_STRUCTS:
         for c_name in candidates:
             if c_name in parsed:
                 out[py_name] = parsed[c_name]
+                used_c_names.add(c_name)
+                used_idents.add(_ident(py_name))
+                used_eids.add(_eid(py_name))
                 break
         else:
             if py_name in parsed:
                 out[py_name] = parsed[py_name]
-    print(f"Extracted {len(out)}/{len(TARGET_STRUCTS)} CPython 3.15.2 struct layouts (clang rc={proc.returncode}, total_dumped={len(parsed)}):")
-    for k, v in out.items():
+                used_c_names.add(py_name)
+                used_idents.add(_ident(py_name))
+                used_eids.add(_eid(py_name))
+
+    # Append all additional valid clang-dumped structs (preserves first 60 in exact order)
+    for c_name in sorted(parsed.keys()):
+        if c_name in used_c_names or c_name in out:
+            continue
+        if not re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", c_name):
+            continue
+        if len(parsed[c_name]["fields"]) > 60:
+            continue
+        ident = _ident(c_name)
+        eid = _eid(c_name)
+        if ident in used_idents or eid in used_eids:
+            continue
+        out[c_name] = parsed[c_name]
+        used_c_names.add(c_name)
+        used_idents.add(ident)
+        used_eids.add(eid)
+
+    print(f"Extracted {len(out)} CPython 3.15.2 struct layouts (core={len(TARGET_STRUCTS)}, clang rc={proc.returncode}, total_dumped={len(parsed)}):")
+    for k, v in list(out.items())[:15]:
         print(f"  {k}: sizeof={v['size']}, n_fields={len(v['fields'])}")
-    if len(out) < 55:
+    if len(out) < 150:
         missing = [k for k, _ in TARGET_STRUCTS if k not in out]
-        print("Missing:", missing[:30])
+        print("Missing core:", missing[:30])
         # Show clang errors if any
         errs = [l for l in proc.stderr.splitlines() if "error:" in l]
         for e in errs[:15]:

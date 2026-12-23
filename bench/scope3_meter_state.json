@@ -4,7 +4,7 @@
   "meter_source": "fallback_diff_bytes",
   "transcript_path": "",
   "start_usage": null,
-  "total_iet": 2666546.0,
-  "last_phase": "p1.4-tv-certs",
+  "total_iet": 2818542.0,
+  "last_phase": "p1.5-scaling",
   "init_utc": "2026-12-23T04:42:39Z"
 }

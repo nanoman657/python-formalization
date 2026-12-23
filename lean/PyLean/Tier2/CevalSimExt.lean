@@ -4,11 +4,13 @@ import PyLean.Tier2.CevalSimExt1
 import PyLean.Tier2.CevalSimExt2
 import PyLean.Tier2.CevalSimExt3
 import PyLean.Tier2.CevalSimExt4
+import PyLean.Tier2.CevalSimExt5
 
 /-!
 PyLean.Tier2.CevalSimExt — Extended lockstep `_PyEval_EvalFrameDefault` bisimulation
-covering 68 distinct CPython 3.15.2 base opcodes (up from 28 in `CevalSim.lean`),
-composed from 5 modular opcode families backed directly by `PyLean.Bytecode.WP.runLoop_*`.
+covering 72 distinct CPython 3.15.2 base opcodes (up from 28 in `CevalSim.lean` and 68
+prior to `CevalSimExt5`), composed from 6 modular opcode families backed directly by
+`PyLean.Bytecode.WP.runLoop_*`.
 -/
 
 namespace PyLean.Tier2.CevalSimExt
@@ -18,7 +20,7 @@ open PyLean.Bytecode
 open PyLean.Bytecode.Uop
 open PyLean.Bytecode.WP
 
-/-- Combined single-step C-level interpreter transition across 68 distinct base opcodes. -/
+/-- Combined single-step C-level interpreter transition across 72 distinct base opcodes. -/
 def cevalStepExt (P : Program) (om : ObjModel) (n : Nat) (cs : CevalStateExt) :
     Option CevalStateExt :=
   match cevalStepCoreExt P om n cs with
@@ -32,9 +34,12 @@ def cevalStepExt (P : Program) (om : ObjModel) (n : Nat) (cs : CevalStateExt) :
           | none =>
               match cevalStepFamily3 P om n cs with
               | some cs' => some cs'
-              | none => cevalStepFamily4 P om n cs
+              | none =>
+                  match cevalStepFamily4 P om n cs with
+                  | some cs' => some cs'
+                  | none => cevalStepFamily5 P om n cs
 
-/-- Single-step lockstep bisimulation across all 68 base CPython 3.15.2 opcodes. -/
+/-- Single-step lockstep bisimulation across all 72 base CPython 3.15.2 opcodes. -/
 theorem cevalExt_step_sim (P : Program) (om : ObjModel) (n : Nat)
     (cs cs' : CevalStateExt) (s : St)
     (hrel : CevalRelExt cs s) (hstep : cevalStepExt P om n cs = some cs') :
@@ -64,7 +69,13 @@ theorem cevalExt_step_sim (P : Program) (om : ObjModel) (n : Nat)
                   exact cevalStepFamily3_sim P om n cs r3 s hrel h3
               | none =>
                   simp only [h3] at hstep
-                  exact cevalStepFamily4_sim P om n cs cs' s hrel hstep
+                  cases h4 : cevalStepFamily4 P om n cs with
+                  | some r4 =>
+                      simp only [h4, Option.some.injEq] at hstep; subst hstep
+                      exact cevalStepFamily4_sim P om n cs r4 s hrel h4
+                  | none =>
+                      simp only [h4] at hstep
+                      exact cevalStepFamily5_sim P om n cs cs' s hrel hstep
 
 /-- Multi-step execution trace for `cevalStepExt`. -/
 inductive CevalStepsExt (P : Program) (om : ObjModel) : Nat → Nat → CevalStateExt → CevalStateExt → Prop where
@@ -74,7 +85,7 @@ inductive CevalStepsExt (P : Program) (om : ObjModel) : Nat → Nat → CevalSta
       CevalStepsExt P om k n cs1 cs2 →
       CevalStepsExt P om (k + 1) n cs cs2
 
-/-- Master multi-step lockstep bisimulation over all 68 base opcodes. -/
+/-- Master multi-step lockstep bisimulation over all 72 base opcodes. -/
 theorem cevalExt_multistep_sim (P : Program) (om : ObjModel) :
     ∀ (k n : Nat) (cs cs' : CevalStateExt) (s : St),
       CevalRelExt cs s →
@@ -87,7 +98,7 @@ theorem cevalExt_multistep_sim (P : Program) (om : ObjModel) :
       refine ⟨s2, hrel2, ?_⟩
       rw [show n + (k + 1) = (n + k) + 1 by omega, heq1, heq2]
 
-/-- All 68 distinct CPython 3.15.2 base opcodes verified in `cevalExt_step_sim`. -/
+/-- All 72 distinct CPython 3.15.2 base opcodes verified in `cevalExt_step_sim`. -/
 def extOpcodes : List Op := [
   -- Core (25)
   .NOP, .NOT_TAKEN, .RESUME, .POP_TOP, .PUSH_NULL,
@@ -111,14 +122,16 @@ def extOpcodes : List Op := [
   .LOAD_SPECIAL, .CALL, .CALL_KW, .CALL_FUNCTION_EX,
   -- Family 4 (9)
   .GET_ITER, .FOR_ITER, .LOAD_DEREF, .STORE_DEREF,
-  .MAKE_FUNCTION, .MAKE_CELL, .PUSH_EXC_INFO, .CHECK_EXC_MATCH, .POP_EXCEPT
+  .MAKE_FUNCTION, .MAKE_CELL, .PUSH_EXC_INFO, .CHECK_EXC_MATCH, .POP_EXCEPT,
+  -- Family 5 (4)
+  .LOAD_GLOBAL, .IMPORT_FROM, .COPY_FREE_VARS, .RERAISE
 ]
 
 def extOpcodeCount : Nat := extOpcodes.length
 
 theorem extOpcodes_nodup : extOpcodes.Nodup := by decide +kernel
 
-def extOpcodes_spec : Prop := extOpcodes.Nodup ∧ extOpcodes.length = 68
+def extOpcodes_spec : Prop := extOpcodes.Nodup ∧ extOpcodes.length = 72
 theorem extOpcodes_thm : extOpcodes_spec := ⟨extOpcodes_nodup, rfl⟩
 
 def cevalExtStepSim_spec : Prop :=
@@ -137,7 +150,7 @@ def entries : List Entry := [
   { id := "t2-ceval-ext-step-bisim"
     pyFile := "Python/bytecodes.c"
     pyFns := ["_PyEval_EvalFrameDefault"]
-    statement := "Single-step lockstep bisimulation between cevalStepExt (68 base opcodes) and PyLean.Bytecode.runLoop"
+    statement := "Single-step lockstep bisimulation between cevalStepExt (72 base opcodes) and PyLean.Bytecode.runLoop"
     source := "lean/PyLean/Tier2/CevalSimExt.lean"
     status := .proven
     prop := ``cevalExtStepSim_spec
@@ -145,7 +158,7 @@ def entries : List Entry := [
   { id := "t2-ceval-ext-multistep-bisim"
     pyFile := "Python/ceval.c"
     pyFns := ["_PyEval_EvalFrameDefault"]
-    statement := "Multi-step induction lifting cevalExt_step_sim across all 68 base opcodes"
+    statement := "Multi-step induction lifting cevalExt_step_sim across all 72 base opcodes"
     source := "lean/PyLean/Tier2/CevalSimExt.lean"
     status := .proven
     prop := ``cevalExtMultiSim_spec
@@ -153,7 +166,7 @@ def entries : List Entry := [
   { id := "t2-ceval-ext-68-opcodes"
     pyFile := "Python/bytecodes.c"
     pyFns := ["extOpcodes"]
-    statement := "CevalSimExt covers 68 distinct CPython 3.15.2 base opcodes (nodup, up from 28)"
+    statement := "CevalSimExt covers 72 distinct CPython 3.15.2 base opcodes (nodup, up from 28; all same-frame WP.lean opcodes matching CevalRelExt)"
     source := "lean/PyLean/Tier2/CevalSimExt.lean"
     status := .proven
     prop := ``extOpcodes_spec

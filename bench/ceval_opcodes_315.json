@@ -21,33 +21,6 @@
       "res"
     ]
   },
-  "COPY": {
-    "pops": 2,
-    "pushes": 3,
-    "inputs": [
-      "bottom",
-      "unused[oparg-1]"
-    ],
-    "outputs": [
-      "bottom",
-      "unused[oparg-1]",
-      "top"
-    ]
-  },
-  "SWAP": {
-    "pops": 3,
-    "pushes": 3,
-    "inputs": [
-      "bottom",
-      "unused[oparg-2]",
-      "top"
-    ],
-    "outputs": [
-      "bottom",
-      "unused[oparg-2]",
-      "top"
-    ]
-  },
   "LOAD_FAST": {
     "pops": 0,
     "pushes": 1,
@@ -125,14 +98,6 @@
       "value"
     ]
   },
-  "LOAD_COMMON_CONSTANT": {
-    "pops": 0,
-    "pushes": 1,
-    "inputs": [],
-    "outputs": [
-      "value"
-    ]
-  },
   "UNARY_NOT": {
     "pops": 1,
     "pushes": 1,
@@ -147,6 +112,286 @@
     "pops": 0,
     "pushes": 0,
     "inputs": [],
+    "outputs": []
+  },
+  "LOAD_COMMON_CONSTANT": {
+    "pops": 0,
+    "pushes": 1,
+    "inputs": [],
+    "outputs": [
+      "value"
+    ]
+  },
+  "COPY": {
+    "pops": 2,
+    "pushes": 3,
+    "inputs": [
+      "bottom",
+      "unused[oparg-1]"
+    ],
+    "outputs": [
+      "bottom",
+      "unused[oparg-1]",
+      "top"
+    ]
+  },
+  "SWAP": {
+    "pops": 3,
+    "pushes": 3,
+    "inputs": [
+      "bottom",
+      "unused[oparg-2]",
+      "top"
+    ],
+    "outputs": [
+      "bottom",
+      "unused[oparg-2]",
+      "top"
+    ]
+  },
+  "END_FOR": {
+    "pops": 1,
+    "pushes": 0,
+    "inputs": [
+      "value"
+    ],
+    "outputs": []
+  },
+  "POP_ITER": {
+    "pops": 2,
+    "pushes": 0,
+    "inputs": [
+      "iter",
+      "index_or_null"
+    ],
+    "outputs": []
+  },
+  "JUMP_BACKWARD_NO_INTERRUPT": {
+    "pops": 0,
+    "pushes": 0,
+    "inputs": [],
+    "outputs": []
+  },
+  "DELETE_FAST": {
+    "pops": 0,
+    "pushes": 0,
+    "inputs": [],
+    "outputs": []
+  },
+  "BUILD_TUPLE": {
+    "pops": 1,
+    "pushes": 1,
+    "inputs": [
+      "values[oparg]"
+    ],
+    "outputs": [
+      "tup"
+    ]
+  },
+  "BUILD_LIST": {
+    "pops": 1,
+    "pushes": 1,
+    "inputs": [
+      "values[oparg]"
+    ],
+    "outputs": [
+      "list"
+    ]
+  },
+  "BUILD_SLICE": {
+    "pops": 1,
+    "pushes": 1,
+    "inputs": [
+      "args[oparg]"
+    ],
+    "outputs": [
+      "slice"
+    ]
+  },
+  "BUILD_SET": {
+    "pops": 1,
+    "pushes": 1,
+    "inputs": [
+      "values[oparg]"
+    ],
+    "outputs": [
+      "set"
+    ]
+  },
+  "BUILD_MAP": {
+    "pops": 1,
+    "pushes": 1,
+    "inputs": [
+      "values[oparg*2]"
+    ],
+    "outputs": [
+      "map"
+    ]
+  },
+  "BUILD_STRING": {
+    "pops": 1,
+    "pushes": 1,
+    "inputs": [
+      "pieces[oparg]"
+    ],
+    "outputs": [
+      "str"
+    ]
+  },
+  "DELETE_SUBSCR": {
+    "pops": 2,
+    "pushes": 0,
+    "inputs": [
+      "container",
+      "sub"
+    ],
+    "outputs": []
+  },
+  "CONVERT_VALUE": {
+    "pops": 1,
+    "pushes": 1,
+    "inputs": [
+      "value"
+    ],
+    "outputs": [
+      "result"
+    ]
+  },
+  "FORMAT_SIMPLE": {
+    "pops": 1,
+    "pushes": 1,
+    "inputs": [
+      "value"
+    ],
+    "outputs": [
+      "res"
+    ]
+  },
+  "FORMAT_WITH_SPEC": {
+    "pops": 2,
+    "pushes": 1,
+    "inputs": [
+      "value",
+      "fmt_spec"
+    ],
+    "outputs": [
+      "res"
+    ]
+  },
+  "STORE_GLOBAL": {
+    "pops": 1,
+    "pushes": 0,
+    "inputs": [
+      "v"
+    ],
+    "outputs": []
+  },
+  "LOAD_DEREF": {
+    "pops": 0,
+    "pushes": 1,
+    "inputs": [],
+    "outputs": [
+      "value"
+    ]
+  },
+  "STORE_DEREF": {
+    "pops": 1,
+    "pushes": 0,
+    "inputs": [
+      "v"
+    ],
+    "outputs": []
+  },
+  "MAKE_CELL": {
+    "pops": 0,
+    "pushes": 0,
+    "inputs": [],
+    "outputs": []
+  },
+  "PUSH_EXC_INFO": {
+    "pops": 1,
+    "pushes": 2,
+    "inputs": [
+      "exc"
+    ],
+    "outputs": [
+      "prev_exc",
+      "new_exc"
+    ]
+  },
+  "CHECK_EXC_MATCH": {
+    "pops": 2,
+    "pushes": 2,
+    "inputs": [
+      "left",
+      "right"
+    ],
+    "outputs": [
+      "left",
+      "b"
+    ]
+  },
+  "POP_EXCEPT": {
+    "pops": 1,
+    "pushes": 0,
+    "inputs": [
+      "exc_value"
+    ],
+    "outputs": []
+  },
+  "IMPORT_NAME": {
+    "pops": 2,
+    "pushes": 1,
+    "inputs": [
+      "level",
+      "fromlist"
+    ],
+    "outputs": [
+      "res"
+    ]
+  },
+  "IMPORT_FROM": {
+    "pops": 1,
+    "pushes": 2,
+    "inputs": [
+      "from"
+    ],
+    "outputs": [
+      "from",
+      "res"
+    ]
+  },
+  "COPY_FREE_VARS": {
+    "pops": 0,
+    "pushes": 0,
+    "inputs": [],
+    "outputs": []
+  },
+  "RAISE_VARARGS": {
+    "pops": 1,
+    "pushes": 0,
+    "inputs": [
+      "args[oparg]"
+    ],
+    "outputs": []
+  },
+  "RERAISE": {
+    "pops": 2,
+    "pushes": 1,
+    "inputs": [
+      "values[oparg]",
+      "exc_st"
+    ],
+    "outputs": [
+      "values[oparg]"
+    ]
+  },
+  "INTERPRETER_EXIT": {
+    "pops": 1,
+    "pushes": 0,
+    "inputs": [
+      "retval"
+    ],
     "outputs": []
   }
 }
