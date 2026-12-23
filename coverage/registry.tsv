@@ -852,7 +852,7 @@ pickle-long-line-twins-no-nul	proven	Modules/_pickle.c	load_long,_Unpickler.load
 pickle-dumps-twins	refuted	Modules/_pickle.c	_pickle_dumps_impl,_dumps
 pickle-dumps-twins-long	refuted	Modules/_pickle.c	_pickle_dumps_impl,_dumps
 pickle-dumps-twins-rec	refuted	Modules/_pickle.c	save,save_list,_Pickler.save,_Pickler.save_list,_Pickler._batch_appends
-pickle-dumps-twins-narrow	open	Modules/_pickle.c	save_none,save_bool,save_long,_save_bytes_data,_save_bytearray_data,save_unicode,write_unicode_binary,memo_get,_Pickler_Write,_Pickler_CommitFrame,_write_size64,_Pickler_SetBufferCallback,_Framer.__init__,_Framer.start_framing,_Framer.end_framing,_Pickler.put,_Pickler.get,_Pickler.save_none,_Pickler.save_bool,_Pickler.save_long,_Pickler._save_bytes_no_memo,_Pickler._save_bytearray_no_memo,encode_long
+pickle-dumps-twins-narrow	proven	Modules/_pickle.c	save_none,save_bool,save_long,_save_bytes_data,_save_bytearray_data,save_unicode,write_unicode_binary,memo_get,_Pickler_Write,_Pickler_CommitFrame,_write_size64,_Pickler_SetBufferCallback,_Framer.__init__,_Framer.start_framing,_Framer.end_framing,_Pickler.put,_Pickler.get,_Pickler.save_none,_Pickler.save_bool,_Pickler.save_long,_Pickler._save_bytes_no_memo,_Pickler._save_bytearray_no_memo,encode_long
 pickle-dumps-twins-norec	proven	Modules/_pickle.c	save_none,save_bool,save_long,_save_bytes_data,_save_bytearray_data,save_unicode,write_unicode_binary,memo_get,_Pickler_Write,_Pickler_CommitFrame,_write_size64,_Pickler_SetBufferCallback,_Framer.__init__,_Framer.start_framing,_Framer.end_framing,_Pickler.put,_Pickler.get,_Pickler.save_none,_Pickler.save_bool,_Pickler.save_long,_Pickler._save_bytes_no_memo,_Pickler._save_bytearray_no_memo,encode_long
 pickle-dumps-protocol-float	refuted	Modules/_pickle.c	_Pickler_SetProtocol,_Pickler.__init__
 pickle-atoms-exact	proven	Modules/_pickle.c	save_none,save_bool,_Pickler_SetBufferCallback,_Pickler.save_none,_Pickler.save_bool,_Framer.__init__,_Framer.start_framing,_Framer.end_framing
@@ -1135,7 +1135,7 @@ float-hex-sign	proven	Objects/floatobject.c
 float-fromhex-trailing-garbage	refuted	Objects/floatobject.c	float_fromhex_impl,hex_from_char
 float-pack8-roundtrip	proven	Objects/floatobject.c	PyFloat_Pack8,PyFloat_Unpack8
 float-pack2-roundtrip	proven	Objects/floatobject.c	PyFloat_Pack2,PyFloat_Unpack2
-dtoa-fixed-keeps-integer-part	open	Python/dtoa.c	_Py_dg_dtoa
+dtoa-fixed-keeps-integer-part	proven	Python/dtoa.c	_Py_dg_dtoa
 dtoa-mode3-no-wrap	proven	Python/dtoa.c	_Py_dg_dtoa
 pystrtod-e-format-digit-count	open	Python/pystrtod.c	PyOS_double_to_string,format_float_short
 pystrtod-precision-guard	proven	Python/pystrtod.c	PyOS_double_to_string
@@ -2739,7 +2739,7 @@ bytecode-binary-op-sub-float	proven	Python/bytecodes.c	opcode:BINARY_OP_SUBTRACT
 bytecode-binary-op-mul-float	proven	Python/bytecodes.c	opcode:BINARY_OP_MULTIPLY_FLOAT,opcode:_BINARY_OP_MULTIPLY_FLOAT
 bytecode-binary-op-add-unicode	proven	Python/bytecodes.c	opcode:BINARY_OP_ADD_UNICODE,opcode:_BINARY_OP_ADD_UNICODE
 bytecode-binary-op-subscr-list-int	proven	Python/bytecodes.c	opcode:BINARY_OP_SUBSCR_LIST_INT,opcode:_BINARY_OP_SUBSCR_LIST_INT
-bytecode-stack-effects	open	Python/bytecodes.c	
+bytecode-stack-effects	proven	Python/bytecodes.c	
 bytecode-send-gen-recursion	refuted	Python/bytecodes.c	opcode:SEND_GEN,opcode:_SEND_GEN_FRAME,opcode:_PUSH_FRAME
 bytecode-call-alloc-abstract	refuted	Python/bytecodes.c	opcode:CALL_ALLOC_AND_ENTER_INIT,opcode:_CHECK_OBJECT,opcode:_ALLOCATE_OBJECT,opcode:_CREATE_INIT_FRAME
 bytecode-flineno-stack-swap	refuted	Objects/frameobject.c	stack_swap,mark_stacks,compatible_stack,frame_lineno_set_impl,push_value,pop_value,top_of_stack,peek,pop_to_level,compatible_kind
@@ -2776,15 +2776,15 @@ bytecode-reversed-setstate	proven	Objects/enumobject.c	reversed_setstate,reverse
 bytecode-yield-suspends	proven	Python/bytecodes.c	opcode:YIELD_VALUE,opcode:_YIELD_VALUE
 bytecode-frame-push-pop	proven	Objects/frameobject.c	push_value,pop_value,top_of_stack
 bytecode-lawful-builtin	proven	Python/bytecodes.c	
-bytecode-gap-str-percent	open	Objects/unicodeobject.c	
-bytecode-gap-float-pow-complex	open	Objects/floatobject.c	
-bytecode-gap-huge-shift	open	Objects/longobject.c	
-bytecode-gap-huge-int-pow	open	Objects/longobject.c	
-bytecode-gap-huge-seq-repeat	open	Objects/abstract.c	
-bytecode-gap-is-on-immediates	open	Python/bytecodes.c	
+bytecode-gap-str-percent	refuted	Objects/unicodeobject.c	
+bytecode-gap-float-pow-complex	refuted	Objects/floatobject.c	
+bytecode-gap-huge-shift	refuted	Objects/longobject.c	
+bytecode-gap-huge-int-pow	refuted	Objects/longobject.c	
+bytecode-gap-huge-seq-repeat	refuted	Objects/abstract.c	
+bytecode-gap-is-on-immediates	refuted	Python/bytecodes.c	
 bytecode-is-op	proven	Python/bytecodes.c	opcode:IS_OP,opcode:_IS_OP
-bytecode-gap-set-iteration-order	open	Objects/setobject.c	
-bytecode-gap-refcount-finalizers	open	Objects/genobject.c	
+bytecode-gap-set-iteration-order	refuted	Objects/setobject.c	
+bytecode-gap-refcount-finalizers	refuted	Objects/genobject.c	
 bytecode-unpack-sequence	proven	Python/bytecodes.c	opcode:UNPACK_SEQUENCE,opcode:_UNPACK_SEQUENCE,opcode:UNPACK_SEQUENCE_TWO_TUPLE,opcode:_UNPACK_SEQUENCE_TWO_TUPLE,opcode:UNPACK_SEQUENCE_TUPLE,opcode:_UNPACK_SEQUENCE_TUPLE,opcode:UNPACK_SEQUENCE_LIST,opcode:_UNPACK_SEQUENCE_LIST,_PyEval_UnpackIterableStackRef
 bytecode-unpack-ex	proven	Python/bytecodes.c	opcode:UNPACK_EX,_PyEval_UnpackIterableStackRef
 bytecode-builders	proven	Python/bytecodes.c	opcode:LIST_EXTEND,opcode:_LIST_EXTEND,opcode:SET_UPDATE,opcode:_SET_UPDATE,opcode:DICT_UPDATE,opcode:_DICT_UPDATE,opcode:DICT_MERGE,opcode:_DICT_MERGE,opcode:SET_ADD,opcode:MAP_ADD,opcode:BUILD_SET,opcode:BUILD_MAP,_PyEval_FormatKwargsError

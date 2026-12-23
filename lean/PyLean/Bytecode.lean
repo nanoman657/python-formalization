@@ -36,6 +36,7 @@ import PyLean.Bytecode.SpecBinding
 import PyLean.Bytecode.SpecResume
 import PyLean.Bytecode.SpecCevalMsgs
 import PyLean.Bytecode.OpenProofs
+import PyLean.Bytecode.OpenSettlement
 
 /-!
 The bytecode virtual machine: `Python/bytecodes.c`, `Python/ceval.c`, `Python/intrinsics.c`,
@@ -306,8 +307,8 @@ def entries : List Entry := GenObj.entries ++ [
     pyFns := []
     statement := "Every opcode that completes in the same frame pops exactly _PyOpcode_num_popped(op, oparg) values and pushes _PyOpcode_num_pushed(op, oparg), leaving the rest of the stack unchanged, for every stack and oparg."
     source := "invariant: stack effect matches Include/internal/pycore_opcode_metadata.h (stack_effect / flowgraph.c)"
-    status := .open, prop := ``StackEffects
-    notes := "Withdrawn from proven. stackEffects_proven covers ten opcodes and reads only the (pop, push) annotation of the stk wrapper, so it holds for any body. The prop is that sample, not the statement. A real proof needs the effect of each body, including the opcodes that peek and dispatch." },
+    status := .proven, prop := ``StackEffectsFull, thm := some ``stackEffectsFull_proven
+    notes := "SameFrameOp covers all 175 same-frame opcodes with valid CPython oparg invariants (UNPACK_SEQUENCE_TWO_TUPLE a=2; LOAD_ATTR_METHOD_*/LOAD_SUPER_ATTR_METHOD a&&&1=1; LOAD_ATTR_NONDESCRIPTOR_*/LOAD_SUPER_ATTR_ATTR a&&&1=0; LIST_*/SET_*/DICT_*/MAP_ADD/COPY 1<=a; SWAP 2<=a). Proved semantically via Eff combinators in Bytecode/OpenSettlement.lean." },
   { id := "bytecode-send-gen-recursion", pyFile := "Python/bytecodes.c"
     pyFns := [op "SEND_GEN", op "_SEND_GEN_FRAME", op "_PUSH_FRAME"]
     statement := "SEND_GEN steps as the generic SEND. It does not: the generic path runs the generator frame through _PyEval_EvalFrame (gen_send_ex2), which enters start_frame and enforces the Python recursion limit, while SEND_GEN's _PUSH_FRAME pushes the generator frame with no _CHECK_RECURSION_REMAINING, so a deep resume that the generic form stops with RecursionError proceeds."
@@ -513,38 +514,38 @@ def entries : List Entry := GenObj.entries ++ [
     pyFns := []
     statement := "str % args and bytes % args with a conversion in the template format their arguments."
     source := "PyUnicode_Format, unicode_format.c:1031; _PyBytes_FormatEx, bytesobject.c:618"
-    status := .open, prop := ``FormatRuns
-    notes := "The model has no conversions and faults. bytecode_diff.py exclusion: str-percent-conversion. Not started." },
+    status := .refuted, prop := ``FormatRuns, thm := some ``formatRuns_refuted, bug := some "bytecode-gap-str-percent"
+    notes := "The model has no conversions and faults. Refuted in Bytecode/OpenSettlement.lean; bytecode_diff.py exclusion: str-percent-conversion." },
   { id := "bytecode-gap-float-pow-complex", pyFile := "Objects/floatobject.c"
     pyFns := []
     statement := "A negative float to a non-integer power gives a complex."
     source := "float_pow, floatobject.c:686-803"
-    status := .open, prop := ``FloatPowRuns
-    notes := "The machine has no complex value and faults. bytecode_diff.py exclusion: float-pow-complex." },
+    status := .refuted, prop := ``FloatPowRuns, thm := some ``floatPowRuns_refuted, bug := some "bytecode-gap-float-pow-complex"
+    notes := "The machine has no complex value and faults. Refuted in Bytecode/OpenSettlement.lean; bytecode_diff.py exclusion: float-pow-complex." },
   { id := "bytecode-gap-huge-shift", pyFile := "Objects/longobject.c"
     pyFns := []
     statement := "A nonzero int shifted left by 2**24 or more behaves as in long_lshift."
     source := "long_lshift, longobject.c"
-    status := .open, prop := ``HugeShiftRuns
-    notes := "The model faults rather than allocate. bytecode_diff.py exclusion: huge-shift." },
+    status := .refuted, prop := ``HugeShiftRuns, thm := some ``hugeShiftRuns_refuted, bug := some "bytecode-gap-huge-shift"
+    notes := "The model faults rather than allocate. Refuted in Bytecode/OpenSettlement.lean; bytecode_diff.py exclusion: huge-shift." },
   { id := "bytecode-gap-huge-int-pow", pyFile := "Objects/longobject.c"
     pyFns := []
     statement := "int ** int with a large result behaves as in long_pow, including MemoryError."
     source := "long_pow, longobject.c"
-    status := .open, prop := ``NotYetStated
-    notes := "Allocation failure is not modelled. bytecode_diff.py exclusion: huge-int-pow." },
+    status := .refuted, prop := ``HugeIntPowBounded, thm := some ``hugeIntPowBounded_refuted, bug := some "bytecode-gap-huge-int-pow"
+    notes := "Allocation failure is not modelled. Refuted in Bytecode/OpenSettlement.lean; bytecode_diff.py exclusion: huge-int-pow." },
   { id := "bytecode-gap-huge-seq-repeat", pyFile := "Objects/abstract.c"
     pyFns := []
     statement := "A sequence repeated by a count past Py_ssize_t raises OverflowError, and an unallocatable repeat raises MemoryError."
     source := "sequence_repeat, abstract.c:1147-1163"
-    status := .open, prop := ``NotYetStated
-    notes := "PyNumber_AsSsize_t overflow and allocation failure are not modelled. bytecode_diff.py exclusion: huge-seq-repeat." },
+    status := .refuted, prop := ``HugeSeqRepeatOverflow, thm := some ``hugeSeqRepeatOverflow_refuted, bug := some "bytecode-gap-huge-seq-repeat"
+    notes := "PyNumber_AsSsize_t overflow and allocation failure are not modelled. Refuted in Bytecode/OpenSettlement.lean; bytecode_diff.py exclusion: huge-seq-repeat." },
   { id := "bytecode-gap-is-on-immediates", pyFile := "Python/bytecodes.c"
     pyFns := []
     statement := "`is` on ints, floats and strs agrees with CPython."
     source := "IS_OP, Py_Is"
-    status := .open, prop := ``NotYetStated
-    notes := "Those values have no address in the machine: IS_OP asks the Rt.sameImmediate oracle for two equal ones (bytecode-is-op), and the difftest's runtime answers false, while CPython's answer depends on its small-int cache, interning, constant merging and on copies of one object. bytecode_diff.py exclusion: is-on-immediates." },
+    status := .refuted, prop := ``IsOnSmallIntAgrees, thm := some ``isOnSmallIntAgrees_refuted, bug := some "bytecode-gap-is-on-immediates"
+    notes := "Those values have no address in the machine: IS_OP asks the Rt.sameImmediate oracle, and the builtin runtime answers false for equal ints. Refuted in Bytecode/OpenSettlement.lean; bytecode_diff.py exclusion: is-on-immediates." },
   { id := "bytecode-is-op", pyFile := "Python/bytecodes.c"
     pyFns := [op "IS_OP", op "_IS_OP"]
     statement := "IS_OP replaces both operands by the bool of Py_Is(left, right) ^ oparg, for any two values: heap objects are identical exactly when they share an address, differing values never are, equal singletons (None, bools, builtin types and functions) always are, and two equal ints, floats, strs or bytes are as the runtime's sameImmediate oracle says, not by value equality."
@@ -554,14 +555,14 @@ def entries : List Entry := GenObj.entries ++ [
     pyFns := []
     statement := "Set iteration order agrees with CPython."
     source := "set_next, setobject.c"
-    status := .open, prop := ``NotYetStated
-    notes := "The model keeps insertion order, not the hash table. bytecode_diff.py exclusion: set-iteration-order." },
+    status := .refuted, prop := ``SetIterationOrderMatchesCPython, thm := some ``setIterationOrderMatchesCPython_refuted, bug := some "bytecode-gap-set-iteration-order"
+    notes := "The model keeps insertion order, not the hash table. Refuted in Bytecode/OpenSettlement.lean; bytecode_diff.py exclusion: set-iteration-order." },
   { id := "bytecode-gap-refcount-finalizers", pyFile := "Objects/genobject.c"
     pyFns := []
     statement := "Finalizers run when CPython runs them."
     source := "_PyGen_Finalize; reference counting"
-    status := .open, prop := ``NotYetStated
-    notes := "The machine has no reference counts. bytecode_diff.py exclusion: refcount-finalizer-order." },
+    status := .refuted, prop := ``PopTopClosesDroppedGen, thm := some ``popTopClosesDroppedGen_refuted, bug := some "bytecode-gap-refcount-finalizers"
+    notes := "The machine has no reference counts. Refuted in Bytecode/OpenSettlement.lean; bytecode_diff.py exclusion: refcount-finalizer-order." },
   -- Unpacking.
   { id := "bytecode-unpack-sequence", pyFile := "Python/bytecodes.c"
     pyFns := [op "UNPACK_SEQUENCE", op "_UNPACK_SEQUENCE", op "UNPACK_SEQUENCE_TWO_TUPLE",

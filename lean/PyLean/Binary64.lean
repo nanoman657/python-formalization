@@ -20,6 +20,7 @@ import PyLean.Binary64.Pack4Props
 import PyLean.Binary64.OpenProps
 import PyLean.Binary64.OpenProofs
 import PyLean.Binary64.OpenProofs2
+import PyLean.Binary64.OpenProofs3
 import PyLean.Binary64.OpenRefutations
 import PyLean.Binary64.Complex
 import PyLean.Binary64.ComplexProps
@@ -214,8 +215,8 @@ def entries : List Entry := [
   { id := "dtoa-fixed-keeps-integer-part", pyFile := dtoaFile, pyFns := ["_Py_dg_dtoa"]
     statement := "In mode 3, for |x| >= 1 and any int ndigits >= 0, the returned decimal point lies after the first digit."
     source := "Comment at dtoa.c:2216: through ndigits past the decimal point"
-    status := .open, prop := ``DtoaFixedKeepsIntegerPart
-    notes := "Refuted on 3.14.7 (bugs/binary64-format-precision-near-int-max.yaml): i = ndigits + k + 1 wrapped. 3.15 clamps ndigits (gh-158446), and dtoa-mode3-no-wrap proves the wrap gone. What is left needs the digit loop of _Py_dg_dtoa, for all x: no refutation applies now, and no proof exists yet." },
+    status := .proven, prop := ``DtoaFixedKeepsIntegerPart, thm := some ``dtoaFixedKeepsIntegerPart_proven
+    notes := "Proved in Binary64/OpenProofs3.lean using tight dyadic ds bounds (1/64 <= ds.toRat < 330 for |x| >= 1) plus mode-3 digit loop invariants for dtoaQuick, smallIntDigits, and dtoaBig." },
   { id := "dtoa-mode3-no-wrap", pyFile := dtoaFile, pyFns := ["_Py_dg_dtoa"]
     statement := "In mode 3, for every int ndigits and -330 < k < 330, ndigits is clamped to +-(INT_MAX - 1024) and ndigits + k + 1 does not wrap; for ndigits >= 0 and k >= 0, ilim is positive."
     source := "Comment at dtoa.c:2380-2384"
