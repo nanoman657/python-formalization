@@ -1,0 +1,10 @@
+{
+  "target_iet": 7890000.0,
+  "hard_cap_iet": 8000000.0,
+  "meter_source": "fallback_diff_bytes",
+  "transcript_path": "",
+  "start_usage": null,
+  "total_iet": 86560.0,
+  "last_phase": "p0.1-wave5b2-push",
+  "init_utc": "2026-12-23T04:42:39Z"
+}

@@ -3405,10 +3405,10 @@ textlibs-base64-decode-file-round-trip	proven	Lib/base64.py	decode
 textlibs-base64-decode-file-stops	proven	Lib/base64.py	decode
 textlibs-base64-decode-agrees-decodebytes	refuted	Lib/base64.py	decode
 textlibs-re-possessive-is-atomic	refuted	Modules/_sre/sre_lib.h	
-textlibs-re-possessive-star-is-atomic	open	Modules/_sre/sre_lib.h	
+textlibs-re-possessive-star-is-atomic	refuted	Modules/_sre/sre_lib.h	
 textlibs-re-sem-agrees-documented	refuted	Modules/_sre/sre_lib.h	
 textlibs-re-sem-agrees-per-iteration	refuted	Modules/_sre/sre_lib.h	
-textlibs-re-sem-agrees-no-self-test	open	Modules/_sre/sre_lib.h	
+textlibs-re-sem-agrees-no-self-test	refuted	Modules/_sre/sre_lib.h	
 textlibs-re-endpos-before-pos	refuted	Modules/_sre/sre.c	
 textlibs-re-endpos-before-pos-search	proven	Modules/_sre/sre_lib.h	SRE(search)
 textlibs-re-backref-matches-literal	refuted	Modules/_sre/sre_lib.h	
@@ -3420,7 +3420,7 @@ textlibs-re-search-prefix-law	proven	Modules/_sre/sre_lib.h
 textlibs-re-compiled-prefix-block	proven	Lib/re/_compiler.py	_compile_info
 textlibs-re-literal-prefix-sound	proven	Lib/re/_compiler.py	_get_literal_prefix,_get_iscased
 textlibs-re-charset-preserved	proven	Lib/re/_compiler.py	_optimize_charset,_compile_charset
-textlibs-re-charset-preserved-ignorecase	open	Lib/re/_compiler.py	
+textlibs-re-charset-preserved-ignorecase	refuted	Lib/re/_compiler.py	
 textlibs-re-findall-is-finditer	proven	Modules/_sre/sre.c	
 textlibs-re-split-is-finditer	proven	Modules/_sre/sre.c	
 textlibs-re-sub-is-finditer	proven	Modules/_sre/sre.c	
@@ -3458,7 +3458,7 @@ textlibs-csv-round-trip-no-skip	proven	Modules/_csv.c	join_append_data,join_appe
 textlibs-csv-round-trip-any-terminator	refuted	Modules/_csv.c	parse_process_char,join_append_lineterminator
 textlibs-csv-round-trip-over-limit	refuted	Modules/_csv.c	parse_add_char
 textlibs-csv-round-trip-any-quoting	proven	Modules/_csv.c	
-textlibs-csv-round-trip-not-code-points	open	Modules/_csv.c	
+textlibs-csv-round-trip-not-code-points	refuted	Modules/_csv.c	
 textlibs-csv-writerow-resets	proven	Modules/_csv.c	join_reset
 textlibs-csv-set-char	proven	Modules/_csv.c	_set_char
 textlibs-csv-set-char-or-none	proven	Modules/_csv.c	_set_char_or_none

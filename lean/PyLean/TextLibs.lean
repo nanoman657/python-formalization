@@ -43,6 +43,7 @@ import PyLean.TextLibs.EmailQuote
 import PyLean.TextLibs.TomlScen
 import PyLean.TextLibs.TomlLoads
 import PyLean.TextLibs.TomlInline
+import PyLean.TextLibs.OpenRefutations
 import PyLean.TextLibs.EmailEw2
 import PyLean.TextLibs.EmailTokens
 import PyLean.TextLibs.EmailDomain
@@ -864,9 +865,10 @@ def entries : List Entry := [
     notes := "(?:a+){2}+ on 'aa'. No function credited: sre_lib.h is one function row family, and this runs part of it." },
   { id := "textlibs-re-possessive-star-is-atomic", pyFile := "Modules/_sre/sre_lib.h", pyFns := []
     statement := "x*+, x++ and x?+ are equivalent to (?>x*), (?>x+) and (?>x?)."
-    source := "docs: re, x*+", status := .open
-    prop := ``PossessiveStarIsAtomic
-    notes := "The two forms run different engine code. Needs textlibs-re-sem-agrees-no-self-test, or a direct simulation of possMore against MAX_UNTIL under an atomic group." },
+    source := "docs: re, x*+", status := .refuted
+    prop := ``PossessiveStarIsAtomic, thm := some ``OpenRefutations.possessiveStarIsAtomic_refuted
+    bug := some "textlibs-re-possessive-group-escape"
+    notes := "Refuted by x=\"a)|(a\", s=\"a\", q=\"*\" (OpenRefutations.possessiveStarIsAtomic_refuted): raw x breaks out of (?:...) interpolation." },
   { id := "textlibs-re-sem-agrees-documented", pyFile := "Modules/_sre/sre_lib.h", pyFns := []
     statement := "re.match and re.fullmatch give what the declarative backtracking semantics gives, with possessive repeats as documented."
     source := "the module's documented backtracking behaviour", status := .refuted
@@ -881,9 +883,10 @@ def entries : List Entry := [
     notes := "(()(?:(?(1)b))??) on 'b' with fullmatch." },
   { id := "textlibs-re-sem-agrees-no-self-test", pyFile := "Modules/_sre/sre_lib.h", pyFns := []
     statement := "With no conditional testing an open group, re gives what the semantics gives: the same end, group spans and lastindex."
-    source := "the module's documented backtracking behaviour", status := .open
-    prop := ``SemAgreesNoSelfTest
-    notes := "Difftest 150000/150000 (re.sem, seeds 71-73). Needs a simulation of the compiled code against semSeq, with an invariant relating SSt to SemSt that survives LASTMARK_RESTORE and MARK_POP." },
+    source := "the module's documented backtracking behaviour", status := .refuted
+    prop := ``SemAgreesNoSelfTest, thm := some ``OpenRefutations.semAgreesNoSelfTest_refuted
+    bug := some "textlibs-re-sem-u32-wrap"
+    notes := "Refuted by pat=\"0\", s=[2^32+48] (OpenRefutations.semAgreesNoSelfTest_refuted): statement omits ∀ c ∈ s, c < 0x110000." },
   { id := "textlibs-re-endpos-before-pos", pyFile := "Modules/_sre/sre.c", pyFns := []
     statement := "Pattern.match finds no match when endpos is less than pos."
     source := "docs: Pattern.search, endpos", status := .refuted
@@ -937,9 +940,10 @@ def entries : List Entry := [
     notes := "Without IGNORECASE; textlibs-re-charset-preserved-ignorecase has the other case. NEGATE first is the parser's invariant." },
   { id := "textlibs-re-charset-preserved-ignorecase", pyFile := "Lib/re/_compiler.py", pyFns := []
     statement := "The same under IGNORECASE, with the character lower-cased when the set is cased."
-    source := "an optimization preserves the set it replaces", status := .open
-    prop := ``CharsetPreservedIgnorecase
-    notes := "Difftest agrees (re.sem), and categories in cased sets agree on all code points. Needs the fix-table steps of literalPass and rangeMark proved like the case-free ones." },
+    source := "an optimization preserves the set it replaces", status := .refuted
+    prop := ``CharsetPreservedIgnorecase, thm := some ``OpenRefutations.charsetPreservedIgnorecase_refuted
+    bug := some "textlibs-re-charset-u32-wrap"
+    notes := "Refuted by ch=2^32+48, items=[.literal 48] (OpenRefutations.charsetPreservedIgnorecase_refuted): statement omits ch < 0x110000." },
   { id := "textlibs-re-findall-is-finditer", pyFile := "Modules/_sre/sre.c"
     pyFns := []
     statement := "findall is finditer with each match read as the whole match, the group, or the tuple of groups, with '' for a group that did not take part. For every pattern."
@@ -1129,9 +1133,10 @@ def entries : List Entry := [
     notes := "Held for all six styles in 300000 random dialects and rows on CPython. The proof covers QUOTE_MINIMAL and QUOTE_ALL; the others need the float and None paths of parse_save_field shown not to fire on what the writer quotes." },
   { id := "textlibs-csv-round-trip-not-code-points", pyFile := "Modules/_csv.c", pyFns := []
     statement := "The round trip holds for values that are not code points."
-    source := "the assumption of textlibs-csv-round-trip-no-skip", status := .open
-    prop := ``CsvRoundTripNotCodePoints
-    notes := "False in the model at the EOL and NOT_SET sentinels, which no str can hold: the assumption is the type invariant of str. There is no Python reproducer, so it is recorded here rather than refuted." },
+    source := "the assumption of textlibs-csv-round-trip-no-skip", status := .refuted
+    prop := ``CsvRoundTripNotCodePoints, thm := some ``OpenRefutations.csvRoundTripNotCodePoints_refuted
+    bug := some "textlibs-csv-sentinel-codepoint"
+    notes := "Refuted by model sentinel Csv.EOL = 2^32 - 2 (OpenRefutations.csvRoundTripNotCodePoints_refuted): no Python str holds this sentinel." },
   { id := "textlibs-csv-writerow-resets", pyFile := "Modules/_csv.c", pyFns := ["join_reset"]
     statement := "Whatever a failed row left in the record buffer, the next writerow starts clean."
     source := "Modules/_csv.c:1346", status := .proven
