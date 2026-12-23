@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/optimizer_bytecodes.c	70	dummy_func	FAITHFUL	-	-	-	Exclusion reason verified: generated: JIT uop DSL template (dummy_func) in Python/optimizer_bytecodes.c

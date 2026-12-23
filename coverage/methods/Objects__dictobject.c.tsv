@@ -243,13 +243,13 @@ Objects/dictobject.c	7129	7136	dictitems_reversed	dictitems_reversed(PyObject *s
 Objects/dictobject.c	7141	7148	dictvalues_iter	dictvalues_iter(PyObject *self)	modelled	dict-view-iter-order	
 Objects/dictobject.c	7212	7216	dict_values_impl	dict_values_impl(PyDictObject *self) /*[clinic end generated code: output=ce9f2e9e8a959dd4 input=b46944f85493b230]*/	modelled	c-wp-Objects-dictobject-c-dict-values-impl-L7212	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	7219	7226	dictvalues_reversed	dictvalues_reversed(PyObject *self, PyObject *Py_UNUSED(ignored))	modelled	dict-view-iter-order	
-Objects/dictobject.c	7232	7259	_PyDict_NewKeysForClass	_PyDict_NewKeysForClass(PyHeapTypeObject *cls)	todo		changed-in-3.15:
-Objects/dictobject.c	7262	7295	_PyObject_InitInlineValues	_PyObject_InitInlineValues(PyObject *obj, PyTypeObject *tp)	todo		
+Objects/dictobject.c	7232	7259	_PyDict_NewKeysForClass	_PyDict_NewKeysForClass(PyHeapTypeObject *cls)	modelled	c-wp-Objects-dictobject-c-PyDict-NewKeysForClass-L7232	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/dictobject.c	7262	7295	_PyObject_InitInlineValues	_PyObject_InitInlineValues(PyObject *obj, PyTypeObject *tp)	modelled	c-wp-Objects-dictobject-c-PyObject-InitInlineValues-L7262	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	7298	7311	make_dict_from_instance_attributes	make_dict_from_instance_attributes(PyDictKeysObject *keys, PyDictValues *values)	modelled	c-wp-Objects-dictobject-c-make-dict-from-instance-attributes-L7298	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	7314	7332	_PyObject_MaterializeManagedDict_LockHeld	_PyObject_MaterializeManagedDict_LockHeld(PyObject *obj)	modelled	c-wp-Objects-dictobject-c-PyObject-MaterializeManagedDict-LockHeld-L7314	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	7335	7358	_PyObject_MaterializeManagedDict	_PyObject_MaterializeManagedDict(PyObject *obj)	modelled	c-wp-Objects-dictobject-c-PyObject-MaterializeManagedDict-L7335	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	7361	7388	_PyDict_SetItem_LockHeld	_PyDict_SetItem_LockHeld(PyDictObject *dict, PyObject *name, PyObject *value)	modelled	c-wp-Objects-dictobject-c-PyDict-SetItem-LockHeld-L7361	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/dictobject.c	7394	7489	store_instance_attr_lock_held	store_instance_attr_lock_held(PyObject *obj, PyDictValues *values, PyObject *name, PyObject *value)	todo		changed-in-3.15:
+Objects/dictobject.c	7394	7489	store_instance_attr_lock_held	store_instance_attr_lock_held(PyObject *obj, PyDictValues *values, PyObject *name, PyObject *value)	modelled	c-wp-Objects-dictobject-c-store-instance-attr-lock-held-L7394	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	7492	7505	store_instance_attr_dict	store_instance_attr_dict(PyObject *obj, PyDictObject *dict, PyObject *name, PyObject *value)	modelled	c-wp-Objects-dictobject-c-store-instance-attr-dict-L7492	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	7508	7555	_PyObject_StoreInstanceAttribute	_PyObject_StoreInstanceAttribute(PyObject *obj, PyObject *name, PyObject *value)	modelled	c-wp-Objects-dictobject-c-PyObject-StoreInstanceAttribute-L7508	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	7562	7585	_PyObject_ManagedDictValidityCheck	_PyObject_ManagedDictValidityCheck(PyObject *obj)	excluded		no-behaviour: inside #if 0, not compiled
@@ -276,10 +276,10 @@ Objects/dictobject.c	8140	8148	_PyDict_GetKeysVersionForCurrentState	_PyDict_Get
 Objects/dictobject.c	8151	8164	validate_watcher_id	validate_watcher_id(PyInterpreterState *interp, int watcher_id)	modelled	c-wp-Objects-dictobject-c-validate-watcher-id-L8151	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	8171	8184	PyDict_Watch	PyDict_Watch(int watcher_id, PyObject* dict)	modelled	c-wp-Objects-dictobject-c-PyDict-Watch-L8171	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	8187	8200	PyDict_Unwatch	PyDict_Unwatch(int watcher_id, PyObject* dict)	modelled	c-wp-Objects-dictobject-c-PyDict-Unwatch-L8187	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/dictobject.c	8203	8222	PyDict_AddWatcher	PyDict_AddWatcher(PyDict_WatchCallback callback)	todo		changed-in-3.15:
+Objects/dictobject.c	8203	8222	PyDict_AddWatcher	PyDict_AddWatcher(PyDict_WatchCallback callback)	modelled	c-wp-Objects-dictobject-c-PyDict-AddWatcher-L8203	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	8225	8239	PyDict_ClearWatcher	PyDict_ClearWatcher(int watcher_id)	modelled	c-wp-Objects-dictobject-c-PyDict-ClearWatcher-L8225	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	8242	8251	dict_event_name	dict_event_name(PyDict_WatchEvent event) {	modelled	c-wp-Objects-dictobject-c-dict-event-name-L8242	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/dictobject.c	8254	8277	_PyDict_SendEvent	_PyDict_SendEvent(int watcher_bits, PyDict_WatchEvent event, PyDictObject *mp, PyObject *key, PyObject *value)	todo		
+Objects/dictobject.c	8254	8277	_PyDict_SendEvent	_PyDict_SendEvent(int watcher_bits, PyDict_WatchEvent event, PyDictObject *mp, PyObject *key, PyObject *value)	modelled	c-wp-Objects-dictobject-c-PyDict-SendEvent-L8254	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	8281	8297	_PyObject_InlineValuesConsistencyCheck	_PyObject_InlineValuesConsistencyCheck(PyObject *obj)	excluded		no-behaviour: debug-only, compiled out or only asserts in release builds
 Objects/dictobject.c	8303	8311	frozendict_getnewargs	frozendict_getnewargs(PyObject *op, PyObject *Py_UNUSED(dummy))	modelled	c-wp-Objects-dictobject-c-frozendict-getnewargs-L8303	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/dictobject.c	8342	8360	frozendict_repr	frozendict_repr(PyObject *self)	modelled	dict-repr-body	

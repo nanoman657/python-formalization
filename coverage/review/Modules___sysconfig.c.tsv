@@ -2,3 +2,4 @@ file	line	name	verdict	mirror	property	settled	reason
 Modules/_sysconfig.c	22	add_string_value	FAITHFUL	-	-	-	Exclusion reason verified: platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Modules/_sysconfig.c); not in the Linux build this project models
 Modules/_sysconfig.c	42	_sysconfig_config_vars_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-sysconfig-c-sysconfig-config-vars-impl-L42) at Modules/_sysconfig.c:42-82 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Modules/_sysconfig.c	145	PyInit__sysconfig	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__sysconfig)
+Modules/_sysconfig.c	92	_sysconfig_get_platform_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS platform query in Modules/_sysconfig.c (_sysconfig_get_platform_impl)

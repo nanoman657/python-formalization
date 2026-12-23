@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Objects/stringlib/repr.h	9	stringlib_repr	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-stringlib-repr-h-stringlib-repr-L9) at Objects/stringlib/repr.h:9-95 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

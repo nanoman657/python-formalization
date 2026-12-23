@@ -120,7 +120,7 @@ def check_cwp_entry(row: Dict[str, str], entry: Dict[str, str] | None, proven_id
             and entry["cfunc_l1"] == l1
             and entry["cfunc_l2"] == l2
         )
-    elif entry["mod"] not in ("ASDL", "BytecodesBridge"):
+    elif entry["mod"] not in ("ASDL", "BytecodesBridge") and not entry["mod"].startswith("BytecodesUopsBridge"):
         mirror_ok = False
 
     # 2. PROPERTY

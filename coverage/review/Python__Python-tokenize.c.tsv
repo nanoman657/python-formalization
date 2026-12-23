@@ -10,3 +10,4 @@ Python/Python-tokenize.c	427	tokenizemodule_free	FAITHFUL	-	-	-	Exclusion reason
 Python/Python-tokenize.c	444	PyInit__tokenize	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: module init
 Python/Python-tokenize.c	89	_tokenizer_error	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-Python-tokenize-c-tokenizer-error-L89) at Python/Python-tokenize.c:89-182 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/Python-tokenize.c	206	_get_col_offsets	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-Python-tokenize-c-get-col-offsets-L206) at Python/Python-tokenize.c:206-240 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/Python-tokenize.c	243	tokenizeriter_next	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-Python-tokenize-c-tokenizeriter-next-L243) at Python/Python-tokenize.c:243-350 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

@@ -1,2 +1,3 @@
 file	line	name	verdict	mirror	property	settled	reason
 Python/mystrtoul.c	101	PyOS_strtoul	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-mystrtoul-c-PyOS-strtoul-L101) at Python/mystrtoul.c:101-261 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/mystrtoul.c	269	PyOS_strtol	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-mystrtoul-c-PyOS-strtol-L269) at Python/mystrtoul.c:269-297 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

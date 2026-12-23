@@ -23,3 +23,5 @@ Modules/_bz2module.c	796	_bz2_free	FAITHFUL	yes	yes	yes	Verified CFunc source-AS
 Modules/_bz2module.c	820	PyInit__bz2	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__bz2)
 Modules/_bz2module.c	335	_bz2_BZ2Compressor_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-bz2module-c-bz2-BZ2Compressor-impl-L335) at Modules/_bz2module.c:335-366 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Modules/_bz2module.c	471	decompress	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-bz2module-c-decompress-L471) at Modules/_bz2module.c:471-581 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_bz2module.c	183	compress	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-bz2module-c-compress-L183) at Modules/_bz2module.c:183-234 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_bz2module.c	411	decompress_buf	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-bz2module-c-decompress-buf-L411) at Modules/_bz2module.c:411-467 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

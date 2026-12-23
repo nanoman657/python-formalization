@@ -1,0 +1,4 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/future.c	9	future_check_features	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-future-c-future-check-features-L9) at Python/future.c:9-62 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/future.c	65	future_parse	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-future-c-future-parse-L65) at Python/future.c:65-106 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/future.c	110	_PyFuture_FromAST	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-future-c-PyFuture-FromAST-L110) at Python/future.c:110-119 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

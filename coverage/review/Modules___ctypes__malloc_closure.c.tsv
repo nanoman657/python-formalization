@@ -1,2 +1,4 @@
 file	line	name	verdict	mirror	property	settled	reason
 Modules/_ctypes/malloc_closure.c	44	more_core	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-ctypes-malloc-closure-c-more-core-L44) at Modules/_ctypes/malloc_closure.c:44-100 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_ctypes/malloc_closure.c	105	Py_ffi_closure_free	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS mmap/libffi executable closure allocator in Modules/_ctypes/malloc_closure.c (Py_ffi_closure_free)
+Modules/_ctypes/malloc_closure.c	129	Py_ffi_closure_alloc	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS mmap/libffi executable closure allocator in Modules/_ctypes/malloc_closure.c (Py_ffi_closure_alloc)

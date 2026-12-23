@@ -7,3 +7,7 @@ Python/pyhash.c	472	_Py_KeyedHash	FAITHFUL	yes	yes	yes	Verified CFunc source-AST
 Python/pyhash.c	480	pysiphash	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyhash-c-pysiphash-L480) at Python/pyhash.c:480-484 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/pyhash.c	491	pysiphash	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyhash-c-pysiphash-L491) at Python/pyhash.c:491-495 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/pyhash.c	87	_Py_HashDouble	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyhash-c-Py-HashDouble-L87) at Python/pyhash.c:87-130 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pyhash.c	200	_PyHash_Fini	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: Py_DEBUG-only helper or empty _Fini stub in Python/pyhash.c (_PyHash_Fini)
+Python/pyhash.c	244	fnv	FAITHFUL	-	-	-	Exclusion reason verified: platform: non-default/non-Linux #ifdef guard in Python/pyhash.c (fnv)
+Python/pyhash.c	371	siphash13	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pyhash-c-siphash13-L371) at Python/pyhash.c:371-418 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pyhash.c	422	siphash24	FAITHFUL	-	-	-	Exclusion reason verified: platform: non-default/non-Linux #ifdef guard in Python/pyhash.c (siphash24)

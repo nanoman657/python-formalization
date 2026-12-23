@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Objects/stringlib/replace.h	7	stringlib_replace_1char_inplace	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-stringlib-replace-h-stringlib-replace-1char-inplace-L7) at Objects/stringlib/replace.h:7-53 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

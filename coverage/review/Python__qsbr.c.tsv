@@ -12,3 +12,4 @@ Python/qsbr.c	221	_Py_qsbr_register	FAITHFUL	yes	yes	yes	Verified CFunc source-A
 Python/qsbr.c	264	_Py_qsbr_fini	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-Py-qsbr-fini-L264) at Python/qsbr.c:264-272 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/qsbr.c	275	_Py_qsbr_after_fork	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-Py-qsbr-after-fork-L275) at Python/qsbr.c:275-291 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/qsbr.c	130	qsbr_poll_scan	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-qsbr-c-qsbr-poll-scan-L130) at Python/qsbr.c:130-158 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/qsbr.c	236	_Py_qsbr_unregister	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython GIL/GC/subinterp/dlopen/JIT/lifecycle plumbing in Python/qsbr.c (_Py_qsbr_unregister)

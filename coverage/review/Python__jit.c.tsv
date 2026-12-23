@@ -30,3 +30,5 @@ Python/jit.c	604	patch_x86_64_trampoline	FAITHFUL	yes	yes	yes	Verified CFunc sou
 Python/jit.c	730	_PyJIT_Free	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-jit-c-PyJIT-Free-L730) at Python/jit.c:730-744 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/jit.c	459	patch_aarch64_33rx	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-jit-c-patch-aarch64-33rx-L459) at Python/jit.c:459-505 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/jit.c	509	patch_x86_64_32rx	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-jit-c-patch-x86-64-32rx-L509) at Python/jit.c:509-539 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/jit.c	634	combine_symbol_mask	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython GIL/GC/subinterp/dlopen/JIT/lifecycle plumbing in Python/jit.c (combine_symbol_mask)
+Python/jit.c	644	_PyJIT_Compile	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython GIL/GC/subinterp/dlopen/JIT/lifecycle plumbing in Python/jit.c (_PyJIT_Compile)

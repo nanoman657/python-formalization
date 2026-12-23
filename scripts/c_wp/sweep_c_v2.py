@@ -111,6 +111,7 @@ def main() -> int:
     ap.add_argument("--done-files", default=str(DEFAULT_DONE_FILES))
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--lean-timeout", type=int, default=35)
+    ap.add_argument("--max-heartbeats", type=int, default=35000)
     ap.add_argument("--batch-size", type=int, default=24)
     ap.add_argument("--pool-size", type=int, default=48)
     ap.add_argument("--max-files", type=int, default=0, help="0 = all remaining files")
@@ -142,11 +143,11 @@ def main() -> int:
         print(
             f"C_V2_SWEEP start (WarmLean LSP): queue={len(file_queue)} files "
             f"(total_todo_files={len(todo_files)}, already_done_files={len(done_files)}, "
-            f"done_keys={len(done_keys)}, workers={args.workers}, hb={35000}, to={args.lean_timeout}s)",
+            f"done_keys={len(done_keys)}, workers={args.workers}, hb={args.max_heartbeats}, to={args.lean_timeout}s)",
             flush=True,
         )
 
-        fast_hdr = verify_c_batch.HEADER + "set_option maxHeartbeats 35000\n"
+        fast_hdr = verify_c_batch.HEADER + f"set_option maxHeartbeats {args.max_heartbeats}\n"
         lean_bin, lean_env = verify_c_batch._get_lean_cmd_and_env()
         lean_cwd = str(REPO_ROOT / "lean")
 
@@ -342,6 +343,18 @@ def main() -> int:
                         work_q.task_done()
                         continue
                     ok, err = w.check(s["code"], timeout_s=args.lean_timeout)
+                    if not ok and "_ir" in s:
+                        try:
+                            sp_snip = gen_c_wp.emit_entry_snippet(s["_ir"], s["lean_name"], single_path_only=True)
+                        except RecursionError:
+                            sp_snip = None
+                        if sp_snip is not None and sp_snip["code"] != s["code"]:
+                            sp_ok, sp_err = w.check(sp_snip["code"], timeout_s=args.lean_timeout)
+                            if sp_ok:
+                                s = sp_snip
+                                ok, err = True, ""
+                            else:
+                                err = sp_err or err
                     rec: Dict[str, Any] = {
                         "id": s["id"], "file": s["file"], "line": int(s["line"]), "endline": int(s["endline"]),
                         "name": s["name"], "lean_name": s["lean_name"], "lines": s.get("lines", 0),
@@ -423,20 +436,33 @@ def main() -> int:
                         continue
                     done_keys.add(key)
                     lname = gen_c_wp.safe_ident(f"c_{ir['file']}_{ir['name']}_L{ir['line']}")
+                    gen_err = "needs_spec"
+                    def _gen_alarm(signum: int, frame: Any) -> None:
+                        raise TimeoutError("gen_timeout:10s")
+                    _prev_galrm = _signal.signal(_signal.SIGALRM, _gen_alarm)
+                    _signal.alarm(10)
                     try:
                         snip = gen_c_wp.emit_entry_snippet(ir, lname)
                     except RecursionError:
                         snip = None
+                        gen_err = "recursion_error"
+                    except TimeoutError:
+                        snip = None
+                        gen_err = "gen_timeout:10s"
+                    finally:
+                        _signal.alarm(0)
+                        _signal.signal(_signal.SIGALRM, _prev_galrm)
                     if snip is None:
                         no_specs.append({
                             "id": gen_c_wp.entry_id(ir["file"], int(ir["line"]), ir["name"]),
                             "file": ir["file"], "line": int(ir["line"]), "endline": int(ir["endline"]),
                             "name": ir["name"], "lines": ir.get("lines", 0), "has_loop": bool(ir.get("has_loop")),
-                            "status": "no_spec", "ok": False, "err": "needs_spec",
+                            "status": "no_spec", "ok": False, "err": gen_err,
                         })
                     else:
                         snip["lines"] = ir.get("lines", 0)
                         snip["has_loop"] = bool(ir.get("has_loop"))
+                        snip["_ir"] = ir
                         snips.append(snip)
 
                 with io_lock:

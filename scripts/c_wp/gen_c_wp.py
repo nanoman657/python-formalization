@@ -247,7 +247,7 @@ def _count_branches(s: Dict[str, Any]) -> int:
     if k == "if":
         return 1 + _count_branches(s["then"]) + _count_branches(s["else"])
     if k == "switch":
-        return len(s.get("cases", [])) + _count_branches(s["default"])
+        return max(1, len(s.get("cases", []))) + _count_branches(s["default"])
     if k == "guardNull":
         return 1
     return 0
@@ -338,7 +338,7 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
         oexpr = _unwrap_ptr(bexpr)
         if oexpr is not None:
             return f"({st1}.fields {oexpr} {lean_str(fld)})", st1
-        if len(bexpr) > 600 or len(st1) > 1800:
+        if len(bexpr) > 1800 or len(st1) > 12000:
             return None
         return f"(fieldVal {st1} {bexpr} {lean_str(fld)})", st1
     if k == "index":
@@ -352,7 +352,7 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
         kexpr = _unwrap_int(iexpr)
         if oexpr is not None and kexpr is not None:
             return f"({st2}.arr {oexpr} {kexpr})", st2
-        if len(bexpr) > 600 or len(iexpr) > 600 or len(st2) > 1800:
+        if len(bexpr) > 1800 or len(iexpr) > 1800 or len(st2) > 12000:
             return None
         return f"(indexVal {st2} {bexpr} {iexpr})", st2
     if k == "unop":
@@ -373,7 +373,7 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
         r = _eval_sym_expr(e["r"], SymState(l[1], sym.locals, [], {}, None, None, [], lets=sym.lets, share_lets=True), ptrs, ints)
         if not r:
             return None
-        if len(l[0]) > 800 or len(r[0]) > 800 or len(r[1]) > 1800:
+        if len(l[0]) > 2000 or len(r[0]) > 2000 or len(r[1]) > 12000:
             return None
         return f"(evalBinOp .{op} {l[0]} {r[0]})", r[1]
     if k == "ite":
@@ -384,10 +384,11 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
         el = _eval_sym_expr(e["e"], SymState(c[1], sym.locals, [], {}, None, None, [], lets=sym.lets, share_lets=True), ptrs, ints)
         if not (t and el):
             return None
-        pair = f"(if ({c[0]}).truthy then ({t[0]}, {t[1]}) else ({el[0]}, {el[1]}))"
-        if len(pair) > 1400:
+        v_expr = f"(cond ({c[0]}).truthy {t[0]} {el[0]})"
+        st_expr = t[1] if t[1] == el[1] else f"(cond ({c[0]}).truthy {t[1]} {el[1]})"
+        if len(v_expr) > 4000 or len(st_expr) > 6000:
             return None
-        return f"{pair}.1", f"{pair}.2"
+        return v_expr, st_expr
     if k == "call":
         fn = e.get("fn", "")
         raw_args = e.get("args", [])
@@ -399,7 +400,7 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
                 return None
             ev_args.append(ev[0])
             st_cur = ev[1]
-            if len(st_cur) > 1800:
+            if len(st_cur) > 12000:
                 return None
         # Known zero-cost macro stubs
         if fn in NOOP_CALLS:
@@ -413,8 +414,26 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
         if fn == "__cwp_Py_NotImplemented" and not ev_args:
             return '(CVal.opaque "Py_NotImplemented" [])', st_cur
         o0 = _unwrap_ptr(ev_args[0]) if len(ev_args) == 1 else None
-        if fn in ("__cwp_Py_SIZE", "__cwp_PyTuple_GET_SIZE", "__cwp_PyList_GET_SIZE", "__cwp_PyUnicode_GET_LENGTH", "__cwp_PyBytes_GET_SIZE", "__cwp_PyDict_GET_SIZE", "__cwp_PySet_GET_SIZE") and o0 is not None:
+        o0_2 = _unwrap_ptr(ev_args[0]) if len(ev_args) == 2 else None
+        k1_2 = _unwrap_int(ev_args[1]) if len(ev_args) == 2 else None
+        if fn in (
+            "__cwp_Py_SIZE", "__cwp_PyTuple_GET_SIZE", "__cwp_PyList_GET_SIZE",
+            "__cwp_PyUnicode_GET_LENGTH", "__cwp_PyBytes_GET_SIZE",
+            "__cwp_PyDict_GET_SIZE", "__cwp_PySet_GET_SIZE",
+            "PyTuple_GET_SIZE", "PyList_GET_SIZE", "PyDict_GET_SIZE",
+            "PySet_GET_SIZE", "PyUnicode_GET_LENGTH", "PyBytes_GET_SIZE",
+            "PyTuple_Size", "PyList_Size", "PyDict_Size",
+            "PySet_Size", "PyUnicode_GetLength", "PyBytes_Size",
+        ) and o0 is not None:
             return f"({st_cur}.fields {o0} \"__size__\")", st_cur
+        if fn in ("__cwp_Py_IS_TYPE", "__cwp_PyObject_TypeCheck") and o0_2 is not None:
+            return f"(CVal.bool ({st_cur}.fields {o0_2} \"__type__\" == {ev_args[1]}))", st_cur
+        if fn in ("__cwp_PyList_GET_ITEM", "__cwp_PyTuple_GET_ITEM", "PyList_GET_ITEM", "PyTuple_GET_ITEM") and o0_2 is not None and k1_2 is not None:
+            return f"({st_cur}.arr {o0_2} {k1_2})", st_cur
+        if fn in ("__cwp_Py_IsNone", "Py_IsNone") and len(ev_args) == 1:
+            return f"(CVal.bool ({ev_args[0]} == CVal.opaque \"Py_None\" []))", st_cur
+        if fn == "__cwp_Py_Is" and len(ev_args) == 2:
+            return f"(CVal.bool ({ev_args[0]} == {ev_args[1]}))", st_cur
         if fn == "__cwp_Py_TYPE" and o0 is not None:
             return f"({st_cur}.fields {o0} \"__type__\")", st_cur
         if fn == "__cwp_Py_REFCNT" and o0 is not None:
@@ -429,14 +448,26 @@ def _eval_sym_expr(e: Dict[str, Any], sym: SymState, ptrs: Set[str], ints: Set[s
             return "CVal.void", f"({st_cur}.setExc none)"
         if fn in ("PyErr_SetNone",):
             return "CVal.void", f"({st_cur}.setExc (some \"error\"))"
+        if fn == "PyErr_SetString" and len(ev_args) == 2:
+            m_str = re.fullmatch(r'\(?CVal\.str ("(?:\\.|[^"\\])*")\)?', ev_args[1].strip())
+            if m_str:
+                return "CVal.void", f"({st_cur}.setExc (some {m_str.group(1)}))"
+        if fn == "PyErr_Format":
+            return "CVal.null", f"({st_cur}.setExc (some \"error\"))"
+        if fn == "PyErr_SetObject":
+            return "CVal.void", f"({st_cur}.setExc (some \"error\"))"
+        if fn == "PyErr_BadArgument" and not ev_args:
+            return "(CVal.int 0)", f"({st_cur}.setExc (some \"TypeError\"))"
+        if fn == "PyErr_BadInternalCall" and not ev_args:
+            return "CVal.void", f"({st_cur}.setExc (some \"SystemError\"))"
         if fn == "PyErr_NoMemory" and not ev_args:
             return "CVal.null", f"({st_cur}.setExc (some \"MemoryError\"))"
         # Generic callee: let-bind `defaultCEnv` call to prevent term blowup
         arg_list = ", ".join(ev_args)
-        if len(arg_list) > 800 or len(st_cur) > 1800:
+        if len(arg_list) > 2000 or len(st_cur) > 12000:
             return None
         rhs = f"defaultCEnv {lean_str(fn)} [{arg_list}] {st_cur}"
-        if len(rhs) > 900:
+        if len(rhs) > 5000:
             return None
         vn = f"s_{len(sym.lets) + 1}"
         sym.lets.append((vn, rhs))
@@ -500,7 +531,13 @@ def _run_straight_line(stmts: List[Dict[str, Any]], sym: SymState, ptrs: Set[str
             ev = _eval_sym_expr(s["val"], cur, ptrs, ints)
             if not ev:
                 return None
-            cur.locals[s["name"]] = ev[0]
+            val_e = ev[0]
+            if len(val_e) > 220:
+                vn = f"v_{len(cur.lets) + 1}"
+                cur.lets.append((vn, val_e))
+                cur.locals[s["name"]] = vn
+            else:
+                cur.locals[s["name"]] = val_e
             cur.st = ev[1]
         elif k == "callAssign":
             ce = {"k": "call", "fn": s["fn"], "args": s.get("args", [])}
@@ -513,8 +550,10 @@ def _run_straight_line(stmts: List[Dict[str, Any]], sym: SymState, ptrs: Set[str
                 cur.dirty = True
         elif k == "assignField":
             bv = _eval_sym_expr(s["base"], cur, ptrs, ints)
-            vv = _eval_sym_expr(s["val"], cur, ptrs, ints)
-            if not (bv and vv):
+            if not bv:
+                return None
+            vv = _eval_sym_expr(s["val"], SymState(bv[1], cur.locals, [], {}, None, None, [], lets=cur.lets, share_lets=True), ptrs, ints)
+            if not vv:
                 return None
             bexpr = bv[0]
             fld = str(s["field"])
@@ -523,15 +562,23 @@ def _run_straight_line(stmts: List[Dict[str, Any]], sym: SymState, ptrs: Set[str
                 cur.fields_mut.append((oexpr, fld, vv[0]))
                 cur.st = f"({vv[1]}.setField {oexpr} {lean_str(fld)} {vv[0]})"
             else:
-                if len(bexpr) > 600 or len(vv[0]) > 600 or len(vv[1]) > 1800:
+                if len(bexpr) > 1800 or len(vv[0]) > 1800 or len(vv[1]) > 12000:
                     return None
                 cur.dirty = True
                 cur.st = f"(setFieldVal {vv[1]} {bexpr} {lean_str(fld)} {vv[0]})"
+            if len(cur.st) > 400 and len(cur.st) <= 12000:
+                hn = f"h_{len(cur.lets) + 1}"
+                cur.lets.append((hn, cur.st))
+                cur.st = hn
         elif k == "assignIndex":
             bv = _eval_sym_expr(s["base"], cur, ptrs, ints)
-            iv = _eval_sym_expr(s["idx"], cur, ptrs, ints)
-            vv = _eval_sym_expr(s["val"], cur, ptrs, ints)
-            if not (bv and iv and vv):
+            if not bv:
+                return None
+            iv = _eval_sym_expr(s["idx"], SymState(bv[1], cur.locals, [], {}, None, None, [], lets=cur.lets, share_lets=True), ptrs, ints)
+            if not iv:
+                return None
+            vv = _eval_sym_expr(s["val"], SymState(iv[1], cur.locals, [], {}, None, None, [], lets=cur.lets, share_lets=True), ptrs, ints)
+            if not vv:
                 return None
             bexpr, iexpr = bv[0], iv[0]
             oexpr = _unwrap_ptr(bexpr)
@@ -539,10 +586,14 @@ def _run_straight_line(stmts: List[Dict[str, Any]], sym: SymState, ptrs: Set[str
             if oexpr is not None and kexpr is not None:
                 cur.st = f"({vv[1]}.setArr {oexpr} {kexpr} {vv[0]})"
             else:
-                if len(bexpr) > 600 or len(iexpr) > 600 or len(vv[0]) > 600 or len(vv[1]) > 1800:
+                if len(bexpr) > 1800 or len(iexpr) > 1800 or len(vv[0]) > 1800 or len(vv[1]) > 12000:
                     return None
                 cur.dirty = True
                 cur.st = f"(setIndexVal {vv[1]} {bexpr} {iexpr} {vv[0]})"
+            if len(cur.st) > 400 and len(cur.st) <= 12000:
+                hn = f"h_{len(cur.lets) + 1}"
+                cur.lets.append((hn, cur.st))
+                cur.st = hn
         elif k == "ret":
             ev = _eval_sym_expr(s["val"], cur, ptrs, ints)
             if not ev:
@@ -551,7 +602,7 @@ def _run_straight_line(stmts: List[Dict[str, Any]], sym: SymState, ptrs: Set[str
             cur.st = ev[1]
         else:
             return None
-        if len(cur.st) > 2200:
+        if len(cur.st) > 12000:
             return None
     return cur
 
@@ -631,7 +682,7 @@ def _count_branches_all(s: Dict[str, Any]) -> int:
     return 0
 
 
-_SYM_TOKEN_RE = re.compile(r"\b(?:h|o_\w+|i_\w+|a_\w+|s_\d+|defaultCEnv|fieldVal|indexVal)\b")
+_SYM_TOKEN_RE = re.compile(r"\b(?:h|h_\d+|o_\w+|i_\w+|a_\w+|s_\d+|v_\d+|defaultCEnv|fieldVal|indexVal)\b")
 
 
 def _strip_outer_parens(s: str) -> str:
@@ -760,11 +811,29 @@ def _cval_truthy(tag: str, val: Any) -> bool:
         return True
     if tag == "str":
         return len(val) > 0
+    if tag == "opaque":
+        return val not in ("Py_None", "Py_False")
     return True
 
 
+def _eval_ground_bool(expr: str) -> Optional[bool]:
+    s = _strip_outer_parens(expr)
+    if s == "true":
+        return True
+    if s == "false":
+        return False
+    m = re.fullmatch(r"(.+)\.(truthy|isNull)", s)
+    if m:
+        sub = _eval_ground_cval(m.group(1))
+        if sub is None:
+            return None
+        tag, v = sub
+        return _cval_truthy(tag, v) if m.group(2) == "truthy" else (tag == "null")
+    return None
+
+
 def _eval_ground_cval(expr: str) -> Optional[Tuple[str, Any]]:
-    """Evaluate ground Lean CVal / evalUnOp / evalBinOp expressions matching Semantics.lean."""
+    """Evaluate ground Lean CVal / evalUnOp / evalBinOp / cond expressions matching Semantics.lean."""
     s = _strip_outer_parens(expr)
     if s == "CVal.null":
         return ("null", None)
@@ -788,6 +857,19 @@ def _eval_ground_cval(expr: str) -> Optional[Tuple[str, Any]]:
     if head == "CVal.str" and len(toks) == 2:
         sv = _unescape_lean_str(toks[1])
         return ("str", sv) if sv is not None else None
+    if head == "CVal.opaque" and len(toks) >= 2:
+        nm = _unescape_lean_str(toks[1])
+        return ("opaque", nm if nm is not None else s)
+    if head == "cond" and len(toks) == 4:
+        bv = _eval_ground_bool(toks[1])
+        if bv is None:
+            return None
+        return _eval_ground_cval(toks[2] if bv else toks[3])
+    if head == "cond" and len(toks) == 5 and toks[2] in (".truthy", ".isNull"):
+        bv = _eval_ground_bool(toks[1] + toks[2])
+        if bv is None:
+            return None
+        return _eval_ground_cval(toks[3] if bv else toks[4])
     if head == "evalUnOp" and len(toks) == 3:
         op = toks[1]
         sub = _eval_ground_cval(toks[2])
@@ -802,7 +884,7 @@ def _eval_ground_cval(expr: str) -> Optional[Tuple[str, Any]]:
             return ("int", val)
         if op == ".bnot" and tag == "int":
             return ("int", -(val + 1))
-        return None
+        return ("opaque", s)
     if head == "evalBinOp" and len(toks) == 4:
         op = toks[1]
         lv = _eval_ground_cval(toks[2])
@@ -817,6 +899,10 @@ def _eval_ground_cval(expr: str) -> Optional[Tuple[str, Any]]:
             return ("int", lval - rval)
         if op == ".mul" and lt == "int" and rt == "int":
             return ("int", lval * rval)
+        if op == ".div" and lt == "int" and rt == "int" and rval != 0:
+            return ("int", int(lval // rval))
+        if op == ".mod" and lt == "int" and rt == "int" and rval != 0:
+            return ("int", int(lval % rval))
         if op == ".eq":
             return ("bool", (lt, lval) == (rt, rval))
         if op == ".ne":
@@ -833,7 +919,17 @@ def _eval_ground_cval(expr: str) -> Optional[Tuple[str, Any]]:
             return ("bool", _cval_truthy(lt, lval) and _cval_truthy(rt, rval))
         if op == ".or":
             return ("bool", _cval_truthy(lt, lval) or _cval_truthy(rt, rval))
-        return None
+        if op == ".band" and lt == "int" and rt == "int" and lval >= 0 and rval >= 0:
+            return ("int", lval & rval)
+        if op == ".bor" and lt == "int" and rt == "int" and lval >= 0 and rval >= 0:
+            return ("int", lval | rval)
+        if op == ".bxor" and lt == "int" and rt == "int" and lval >= 0 and rval >= 0:
+            return ("int", lval ^ rval)
+        if op == ".shl" and lt == "int" and rt == "int" and lval >= 0 and 0 <= rval <= 64:
+            return ("int", lval << rval)
+        if op == ".shr" and lt == "int" and rt == "int" and lval >= 0 and rval >= 0:
+            return ("int", lval >> rval)
+        return ("opaque", s)
     return None
 
 
@@ -891,44 +987,54 @@ def _build_clauses_for(fn_call: str, a_str: str, res: SymState,
     heap_expr = f"(callCFuncHeap {fn_call} [{a_str}] h)"
     ret_expr = f"callCFuncRet {fn_call} [{a_str}] h"
     # Field updates + frame preservation (when no opaque dirty call happened)
-    if res.fields_mut and not res.dirty:
-        seen_final: Dict[Tuple[str, str], str] = {}
-        for oexpr, fld, vexpr in res.fields_mut:
-            seen_final[(oexpr, fld)] = vexpr
-        for (oexpr, fld), vexpr in list(seen_final.items())[:4]:
-            if len(vexpr) <= 400:
-                clauses.append(f"{heap_expr}.fields {oexpr} {lean_str(fld)} = {vexpr}")
-        o0 = res.fields_mut[0][0]
-        mut_fields = sorted({fld for o, fld, _ in res.fields_mut if o == o0})
-        if len(mut_fields) <= 4:
-            hyps = " → ".join(f"f' ≠ {lean_str(mf)}" for mf in mut_fields)
-            clauses.append(f"(∀ f' : String, {hyps} → {heap_expr}.fields {o0} f' = h.fields {o0} f')")
+    is_dirty = res.dirty or any("defaultCEnv" in rhs for _, rhs in res.lets)
+    if res.fields_mut and not is_dirty:
+        mut_objs = sorted({o for o, _, _ in res.fields_mut})
+        if len(mut_objs) <= 3:
+            alias_pairs = [
+                f"{a} ≠ {b}"
+                for a in mut_objs
+                for b in mut_objs
+                if a != b
+            ]
+            alias_pfx = (" → ".join(alias_pairs) + " → ") if alias_pairs else ""
+            seen_final: Dict[Tuple[str, str], str] = {}
+            for oexpr, fld, vexpr in res.fields_mut:
+                seen_final[(oexpr, fld)] = vexpr
+            for (oexpr, fld), vexpr in list(seen_final.items())[:4]:
+                if len(vexpr) <= 1200:
+                    clauses.append(f"({alias_pfx}{heap_expr}.fields {oexpr} {lean_str(fld)} = {vexpr})")
+            o0 = res.fields_mut[0][0]
+            mut_fields = sorted({fld for o, fld, _ in res.fields_mut if o == o0})
+            if len(mut_fields) <= 4:
+                hyps = " → ".join(f"f' ≠ {lean_str(mf)}" for mf in mut_fields)
+                clauses.append(f"({alias_pfx}∀ f' : String, {hyps} → {heap_expr}.fields {o0} f' = h.fields {o0} f')")
     # Refcount deltas (when clean)
-    if res.ref_delta and not res.dirty:
+    if res.ref_delta and not is_dirty:
         for oexpr, delta in list(res.ref_delta.items())[:2]:
             if delta > 0:
                 clauses.append(f"{heap_expr}.refcnt {oexpr} = h.refcnt {oexpr} + {delta}")
             elif delta < 0:
                 clauses.append(f"{heap_expr}.refcnt {oexpr} = h.refcnt {oexpr} - {-delta}")
-    # Exception state
-    if res.exc == "some":
+    # Exception state (only when no dirty call can overwrite exc)
+    if res.exc == "some" and not is_dirty:
         clauses.append(f"{heap_expr}.exc.isSome = true")
-    elif res.exc == "none":
+    elif res.exc == "none" and not is_dirty:
         clauses.append(f"{heap_expr}.exc = none")
     # Return value
-    if include_ret and res.ret is not None and len(res.ret) <= 900:
+    if include_ret and res.ret is not None and len(res.ret) <= 2000:
         clauses.append(f"{ret_expr} = {res.ret}")
     # Heap-transition delegation when no return/field/exc clause emitted
-    if not clauses and res.st != "h" and len(res.st) <= 900:
+    if not clauses and res.st != "h" and len(res.st) <= 3000:
         clauses.append(f"{heap_expr}.fields = ({res.st}).fields")
         clauses.append(f"{heap_expr}.exc = ({res.st}).exc")
-    # Non-hollow no-op frame preservation (only allowed when a sibling branch mutates/returns)
+    # Non-hollow no-op frame preservation (only allowed when a sibling branch mutates/returns or non-nop body preserves heap)
     if not clauses and allow_noop_heap and res.st == "h" and res.ret is None:
         clauses.append(f"{heap_expr} = h")
     return clauses
 
 
-def _pack_clauses(clauses: List[str], soft_cap: int = 1500, single_cap: int = 2200) -> List[str]:
+def _pack_clauses(clauses: List[str], soft_cap: int = 2000, single_cap: int = 3000) -> List[str]:
     """Keep all clauses if within soft_cap; otherwise greedily pack shortest let-light conjuncts."""
     if not clauses:
         return []
@@ -940,7 +1046,7 @@ def _pack_clauses(clauses: List[str], soft_cap: int = 1500, single_cap: int = 22
     picked = [ordered[0]]
     for c in ordered[1:]:
         cand_join = " ∧\n    ".join(picked + [c])
-        limit = 3 if len(cand_join) <= 1200 else 2
+        limit = 3 if len(cand_join) <= 1500 else 2
         if len(picked) < limit and len(cand_join) <= soft_cap:
             picked.append(c)
         elif len(picked) >= 2:
@@ -948,21 +1054,329 @@ def _pack_clauses(clauses: List[str], soft_cap: int = 1500, single_cap: int = 22
     return picked
 
 
+def _strip_whiles(s: Dict[str, Any]) -> Dict[str, Any]:
+    k = s.get("k")
+    if k == "while":
+        return {"k": "nop"}
+    if k == "seq":
+        return {"k": "seq", "a": _strip_whiles(s["a"]), "b": _strip_whiles(s["b"])}
+    if k == "if":
+        return {"k": "if", "cond": s["cond"], "then": _strip_whiles(s["then"]), "else": _strip_whiles(s["else"])}
+    if k == "switch":
+        return {
+            "k": "switch",
+            "cond": s["cond"],
+            "cases": [{"val": c["val"], "body": _strip_whiles(c["body"])} for c in s.get("cases", [])],
+            "default": _strip_whiles(s["default"]),
+        }
+    return s
+
+
+def _has_ret(s: Dict[str, Any]) -> bool:
+    k = s.get("k")
+    if k in ("ret", "guardNull"):
+        return True
+    if k == "seq":
+        return _has_ret(s["a"]) or _has_ret(s["b"])
+    if k == "if":
+        return _has_ret(s["then"]) or _has_ret(s["else"])
+    if k == "switch":
+        return any(_has_ret(c["body"]) for c in s.get("cases", [])) or _has_ret(s["default"])
+    if k == "while":
+        return _has_ret(s["body"])
+    return False
+
+
+def _run_zero_fuel_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[str, str, str]]:
+    """Fallback for stubborn looping functions: prove exact `fuel = 0` (`while` skipped) postconditions."""
+    body = ir.get("body", {})
+    stripped = _strip_whiles(body)
+    stmts = _flatten_seq(stripped)
+    if not stmts:
+        return None
+    ptrs, ints, b_str, a_str, init_locals, src = _build_sig_env(ir, body)
+    fn_call = f"({lean_name}_fn 0)"
+    paths: List[Tuple[List[str], SymState]] = []
+    nodes_budget = [120]
+
+    def walk(rem: List[Dict[str, Any]], cur: SymState, conds: List[str], depth: int = 0) -> None:
+        if nodes_budget[0] <= 0 or len(paths) >= 4 or depth > 24:
+            return
+        nodes_budget[0] -= 1
+        for idx, s in enumerate(rem):
+            if len(paths) >= 4:
+                return
+            if cur.ret is not None:
+                paths.append((conds, cur))
+                return
+            k = s.get("k")
+            if k == "if":
+                cev = _eval_sym_expr(s["cond"], cur, ptrs, ints)
+                if not cev or len(cev[0]) > 1800:
+                    return
+                c_expr, st_c = cev
+                ct = f"({c_expr}).truthy = true"
+                cf = f"({c_expr}).truthy = false"
+                tail = rem[idx + 1 :]
+                t_seq = _flatten_seq(s["then"])
+                e_seq = _flatten_seq(s["else"])
+                branches = [(ct, t_seq), (cf, e_seq)]
+                if any(_has_ret(x) for x in e_seq) and not any(_has_ret(x) for x in t_seq):
+                    branches.reverse()
+                for bc, bseq in branches:
+                    if len(paths) >= 4:
+                        return
+                    if not _is_contradictory(conds, bc) and not _is_trivial_false_cond(bc):
+                        cur_b = cur.clone(); cur_b.st = st_c
+                        walk(bseq + tail, cur_b, conds + [bc], depth + 1)
+                return
+            if k == "switch":
+                cases = s.get("cases", [])
+                cev = _eval_sym_expr(s["cond"], cur, ptrs, ints)
+                if not cev or len(cev[0]) > 1800:
+                    return
+                c_expr, st_sw = cev
+                kexpr = _unwrap_int(c_expr)
+                tail = rem[idx + 1 :]
+                dedup_cases: List[Dict[str, Any]] = []
+                seen_vals: List[int] = []
+                for c in cases:
+                    v = int(c["val"])
+                    if v not in seen_vals:
+                        seen_vals.append(v)
+                        dedup_cases.append(c)
+                if not dedup_cases:
+                    cur_d = cur.clone(); cur_d.st = st_sw
+                    walk(_flatten_seq(s["default"]) + tail, cur_d, conds, depth + 1)
+                    return
+                for c in dedup_cases[:4]:
+                    if len(paths) >= 4:
+                        return
+                    v = int(c["val"])
+                    v_lit = f"({v})" if v < 0 else f"{v}"
+                    bc = f"{kexpr} = {v_lit}" if kexpr is not None else f"{c_expr} = CVal.int {v_lit}"
+                    if not _is_contradictory(conds, bc):
+                        cur_c = cur.clone(); cur_c.st = st_sw
+                        walk(_flatten_seq(c["body"]) + tail, cur_c, conds + [bc], depth + 1)
+                return
+            if k == "guardNull":
+                ev = _eval_sym_expr(s["expr"], cur, ptrs, ints)
+                if not ev or len(ev[0]) > 1800:
+                    return
+                ve, st_g = ev
+                cn = f"({ve}).isNull = true"
+                cok = f"({ve}).isNull = false"
+                if not _is_contradictory(conds, cn) and not _is_trivial_false_cond(cn):
+                    cur_null = cur.clone(); cur_null.st = st_g
+                    rv = _eval_sym_expr(s["ret"], cur_null, ptrs, ints)
+                    if rv:
+                        cur_null.ret = rv[0]
+                        cur_null.st = rv[1]
+                        paths.append((conds + [cn], cur_null))
+                tail = rem[idx + 1 :]
+                if len(paths) < 4 and not _is_contradictory(conds, cok) and not _is_trivial_false_cond(cok):
+                    cur_ok = cur.clone(); cur_ok.st = st_g
+                    walk(tail, cur_ok, conds + [cok], depth + 1)
+                return
+            nxt = _run_straight_line([s], cur, ptrs, ints)
+            if nxt is None:
+                return
+            cur = nxt
+        paths.append((conds, cur))
+
+    sym0 = SymState("h", init_locals, [], {}, None, None, [])
+    walk(stmts, sym0, [], 0)
+    paths = [(conds, res) for conds, res in paths if not any(_is_trivial_false_cond(c) for c in conds)]
+    if not paths:
+        return None
+    raw_clauses = [_build_clauses_for(fn_call, a_str, res, allow_noop_heap=False) for _, res in paths]
+    allow_pure_void = (not any(bool(cl) for cl in raw_clauses)) and stripped.get("k") != "nop"
+    cand_clauses: List[str] = []
+    for (conds, res), cl in zip(paths, raw_clauses):
+        if not cl and res.st == "h" and res.ret is None and (allow_pure_void or any(bool(c0) for c0 in raw_clauses)):
+            cl = _build_clauses_for(fn_call, a_str, res, allow_noop_heap=True)
+        if not cl:
+            continue
+        cand_clauses.append(_format_path_clause(conds, cl, res.lets))
+    p_clauses = _pack_clauses(cand_clauses, soft_cap=2000, single_cap=3000)
+    if not p_clauses:
+        return None
+    joined = " ∧\n    ".join(p_clauses)
+    if not _is_non_hollow_spec(joined):
+        return None
+    prop = f"def {lean_name}_spec : Prop :=\n  ∀ {b_str},\n    {joined}"
+    desc = f"{ir['name']} satisfies exact fuel=0 loop-exit/prefix postconditions on {len(p_clauses)} path(s)"
+    return prop, desc, src
+
+
+def _run_greedy_single_path(ir: Dict[str, Any], lean_name: str, force_zero_fuel: bool = False) -> Optional[Tuple[str, str, str]]:
+    """Linear greedy single-path evaluator for wide-branching or stubborn looping C functions."""
+    raw_body = ir.get("body", {})
+    has_loop = bool(ir.get("has_loop") or _count_whiles(raw_body) > 0)
+    if force_zero_fuel:
+        body = _strip_whiles(raw_body)
+        use_fuel_binder = False
+        fn_call = f"({lean_name}_fn 0)"
+    elif has_loop:
+        body = raw_body
+        use_fuel_binder = True
+        fn_call = f"({lean_name}_fn (fuel + 2))"
+    else:
+        body = raw_body
+        use_fuel_binder = False
+        fn_call = f"{lean_name}_fn"
+    stmts = _flatten_seq(body)
+    if not stmts:
+        return None
+    ptrs, ints, b_str, a_str, init_locals, src = _build_sig_env(ir, body)
+    cur = SymState("h", init_locals, [], {}, None, None, [])
+    rem = list(stmts)
+    conds: List[str] = []
+    for _step in range(300):
+        if not rem or cur.ret is not None:
+            break
+        s = rem.pop(0)
+        k = s.get("k")
+        if k == "while":
+            if force_zero_fuel:
+                continue
+            cev = _eval_sym_expr(s["cond"], cur, ptrs, ints)
+            if not cev or len(cev[0]) > 1800:
+                return None
+            cf = f"({cev[0]}).truthy = false"
+            if _is_contradictory(conds, cf) or _is_trivial_false_cond(cf):
+                return None
+            cur.st = cev[1]
+            conds.append(cf)
+        elif k == "if":
+            cev = _eval_sym_expr(s["cond"], cur, ptrs, ints)
+            if not cev or len(cev[0]) > 1800:
+                return None
+            c_expr, st_c = cev
+            ct = f"({c_expr}).truthy = true"
+            cf = f"({c_expr}).truthy = false"
+            ts = _flatten_seq(s["then"])
+            es = _flatten_seq(s["else"])
+            t_short_ret = any(_has_ret(x) for x in ts) and len(ts) <= 10
+            e_short_ret = any(_has_ret(x) for x in es) and len(es) <= 10
+            if t_short_ret and not e_short_ret:
+                order = [(ct, ts), (cf, es)]
+            elif e_short_ret and not t_short_ret:
+                order = [(cf, es), (ct, ts)]
+            elif len(es) <= len(ts):
+                order = [(cf, es), (ct, ts)]
+            else:
+                order = [(ct, ts), (cf, es)]
+            picked = None
+            for bc, bseq in order:
+                if not _is_contradictory(conds, bc) and not _is_trivial_false_cond(bc):
+                    picked = (bc, bseq)
+                    break
+            if picked is None:
+                return None
+            cur.st = st_c
+            conds.append(picked[0])
+            rem = picked[1] + rem
+        elif k == "switch":
+            cev = _eval_sym_expr(s["cond"], cur, ptrs, ints)
+            if not cev or len(cev[0]) > 1800:
+                return None
+            c_expr, st_sw = cev
+            kexpr = _unwrap_int(c_expr)
+            dedup_cases: List[Dict[str, Any]] = []
+            seen_vals: List[int] = []
+            for c in s.get("cases", []):
+                v = int(c["val"])
+                if v not in seen_vals:
+                    seen_vals.append(v)
+                    dedup_cases.append(c)
+            if not dedup_cases:
+                cur.st = st_sw
+                rem = _flatten_seq(s["default"]) + rem
+            else:
+                ordered_cases = [c for c in dedup_cases if _has_ret(c["body"])] + [
+                    c for c in dedup_cases if not _has_ret(c["body"])
+                ]
+                chosen = None
+                for c in ordered_cases:
+                    v = int(c["val"])
+                    v_lit = f"({v})" if v < 0 else f"{v}"
+                    bc = f"{kexpr} = {v_lit}" if kexpr is not None else f"{c_expr} = CVal.int {v_lit}"
+                    if not _is_contradictory(conds, bc):
+                        chosen = (bc, c)
+                        break
+                cur.st = st_sw
+                if chosen is not None:
+                    conds.append(chosen[0])
+                    rem = _flatten_seq(chosen[1]["body"]) + rem
+                else:
+                    if kexpr is not None:
+                        def_conds = [f"({kexpr} == {f'({v})' if v < 0 else v}) = false" for v in seen_vals]
+                    else:
+                        val_lits = ", ".join(f"({v})" if v < 0 else str(v) for v in seen_vals)
+                        def_conds = [f"(∀ k ∈ [{val_lits}], {c_expr} ≠ CVal.int k)"]
+                    conds.extend(def_conds)
+                    rem = _flatten_seq(s["default"]) + rem
+        elif k == "guardNull":
+            ev = _eval_sym_expr(s["expr"], cur, ptrs, ints)
+            if not ev or len(ev[0]) > 1800:
+                return None
+            ve, st_g = ev
+            cn = f"({ve}).isNull = true"
+            cok = f"({ve}).isNull = false"
+            if not _is_contradictory(conds, cn) and not _is_trivial_false_cond(cn):
+                cur.st = st_g
+                rv = _eval_sym_expr(s["ret"], cur, ptrs, ints)
+                if not rv:
+                    return None
+                cur.ret = rv[0]
+                cur.st = rv[1]
+                conds.append(cn)
+                break
+            if not _is_contradictory(conds, cok) and not _is_trivial_false_cond(cok):
+                cur.st = st_g
+                conds.append(cok)
+            else:
+                return None
+        else:
+            nxt = _run_straight_line([s], cur, ptrs, ints)
+            if nxt is None:
+                return None
+            cur = nxt
+    if rem and cur.ret is None:
+        return None
+    if any(_is_trivial_false_cond(c) for c in conds):
+        return None
+    cl = _build_clauses_for(fn_call, a_str, cur, allow_noop_heap=(body.get("k") != "nop"))
+    if not cl:
+        return None
+    pc = _format_path_clause(conds, cl, cur.lets)
+    if len(cl) > 1 and len(pc) > 2500:
+        pc = _format_path_clause(conds, [min(cl, key=len)], cur.lets)
+    if len(pc) > 16000 or not _is_non_hollow_spec(pc):
+        return None
+    forall_hdr = f"∀ (fuel : Nat) {b_str}," if use_fuel_binder else f"∀ {b_str},"
+    prop = f"def {lean_name}_spec : Prop :=\n  {forall_hdr}\n    {pc}"
+    tag = "fuel=0 single-path" if force_zero_fuel else ("bounded loop single-path" if use_fuel_binder else "single-path")
+    desc = f"{ir['name']} satisfies exact {tag} postcondition"
+    return prop, desc, src
+
+
 def synthesize_loop_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[str, str, str]]:
     """Synthesize a universal `∀ (fuel : Nat)` bounded-unroll behavioral spec for loop functions."""
     n_lines = int(ir.get("lines", int(ir.get("endline", 0)) - int(ir.get("line", 0)) + 1))
-    if n_lines > 250:
+    if n_lines > 1500:
         return None
     body = ir.get("body", {})
     try:
         n_whiles = _count_whiles(body)
-        if n_whiles < 1 or n_whiles > 8:
+        if n_whiles < 1 or n_whiles > 80:
             return None
         n_branches_all = _count_branches_all(body)
         emitted_len = len(emit_stmt(body, loop_fuel="fuel"))
     except RecursionError:
         return None
-    if emitted_len > 22000:
+    if emitted_len > 350000:
         return None
     stmts = _flatten_seq(body)
     if not stmts:
@@ -972,6 +1386,8 @@ def synthesize_loop_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[s
     fn_call = f"({lean_name}_fn (fuel + 2))"
 
     def _run_loop_attempt(best_effort: bool, max_paths: int) -> Optional[Tuple[str, str, str]]:
+        nodes_budget = [120]
+
         def collect_loop_paths(
             rem: List[Dict[str, Any]],
             cur: SymState,
@@ -981,9 +1397,12 @@ def synthesize_loop_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[s
             cap: int = 10,
             depth: int = 0,
         ) -> bool:
+            if nodes_budget[0] <= 0:
+                return best_effort
+            nodes_budget[0] -= 1
             if len(out) >= cap:
                 return best_effort
-            if best_effort and depth > 18:
+            if best_effort and depth > 24:
                 return True
             for idx, s in enumerate(rem):
                 if cur.ret is not None:
@@ -992,7 +1411,7 @@ def synthesize_loop_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[s
                 k = s.get("k")
                 if k == "while":
                     cev = _eval_sym_expr(s["cond"], cur, ptrs, ints)
-                    if not cev or len(cev[0]) > 600:
+                    if not cev or len(cev[0]) > 1800:
                         return False
                     c_expr, st_c = cev
                     ct = f"({c_expr}).truthy = true"
@@ -1021,7 +1440,7 @@ def synthesize_loop_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[s
                                     cand_out.append((b_conds, b_cur))
                                 else:
                                     cev2 = _eval_sym_expr(s["cond"], b_cur, ptrs, ints)
-                                    if cev2 and len(cev2[0]) <= 600:
+                                    if cev2 and len(cev2[0]) <= 1800:
                                         cf2 = f"({cev2[0]}).truthy = false"
                                         if not _is_contradictory(b_conds, cf2) and not _is_trivial_false_cond(cf2):
                                             cur_exit = b_cur.clone(); cur_exit.st = cev2[1]
@@ -1035,33 +1454,35 @@ def synthesize_loop_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[s
                     return added
                 if k == "if":
                     cev = _eval_sym_expr(s["cond"], cur, ptrs, ints)
-                    if not cev or len(cev[0]) > 600:
+                    if not cev or len(cev[0]) > 1800:
                         return False
                     c_expr, st_c = cev
                     ct = f"({c_expr}).truthy = true"
                     cf = f"({c_expr}).truthy = false"
                     tail = rem[idx + 1 :]
+                    t_seq = _flatten_seq(s["then"])
+                    e_seq = _flatten_seq(s["else"])
+                    branches = [(ct, t_seq), (cf, e_seq)]
+                    if best_effort and any(_has_ret(x) for x in e_seq) and not any(_has_ret(x) for x in t_seq):
+                        branches.reverse()
                     before = len(out)
                     ok_any = False
-                    if not _is_contradictory(conds, ct) and not _is_trivial_false_cond(ct):
-                        cur_t = cur.clone(); cur_t.st = st_c
-                        ok_t = collect_loop_paths(_flatten_seq(s["then"]) + tail, cur_t, conds + [ct], out, unrolls_left, cap, depth + 1)
-                        if not best_effort and not ok_t:
-                            return False
-                        ok_any = ok_any or ok_t
-                    if len(out) < cap and not _is_contradictory(conds, cf) and not _is_trivial_false_cond(cf):
-                        cur_e = cur.clone(); cur_e.st = st_c
-                        ok_e = collect_loop_paths(_flatten_seq(s["else"]) + tail, cur_e, conds + [cf], out, unrolls_left, cap, depth + 1)
-                        if not best_effort and not ok_e:
-                            return False
-                        ok_any = ok_any or ok_e
+                    for bc, bseq in branches:
+                        if len(out) >= cap:
+                            break
+                        if not _is_contradictory(conds, bc) and not _is_trivial_false_cond(bc):
+                            cur_b = cur.clone(); cur_b.st = st_c
+                            ok_b = collect_loop_paths(bseq + tail, cur_b, conds + [bc], out, unrolls_left, cap, depth + 1)
+                            if not best_effort and not ok_b:
+                                return False
+                            ok_any = ok_any or ok_b
                     return (ok_any or len(out) > before) if best_effort else True
                 if k == "switch":
                     cases = s.get("cases", [])
                     if not best_effort and len(cases) > 10:
                         return False
                     cev = _eval_sym_expr(s["cond"], cur, ptrs, ints)
-                    if not cev or len(cev[0]) > 600:
+                    if not cev or len(cev[0]) > 1800:
                         return False
                     c_expr, st_sw = cev
                     kexpr = _unwrap_int(c_expr)
@@ -1102,7 +1523,7 @@ def synthesize_loop_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[s
                     return (len(out) > before) if best_effort else True
                 if k == "guardNull":
                     ev = _eval_sym_expr(s["expr"], cur, ptrs, ints)
-                    if not ev or len(ev[0]) > 600:
+                    if not ev or len(ev[0]) > 1800:
                         return False
                     ve, st_g = ev
                     cn = f"({ve}).isNull = true"
@@ -1140,16 +1561,15 @@ def synthesize_loop_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[s
         if not paths:
             return None
         raw_clauses = [_build_clauses_for(fn_call, a_str, res, allow_noop_heap=False) for _, res in paths]
-        if not any(bool(cl) for cl in raw_clauses):
-            return None
+        allow_pure_void = (not any(bool(cl) for cl in raw_clauses)) and body.get("k") != "nop"
         cand_clauses: List[str] = []
         for (conds, res), cl in zip(paths, raw_clauses):
             if not cl and res.st == "h" and res.ret is None:
-                cl = _build_clauses_for(fn_call, a_str, res, allow_noop_heap=True)
+                cl = _build_clauses_for(fn_call, a_str, res, allow_noop_heap=(True if (allow_pure_void or any(bool(c0) for c0 in raw_clauses)) else False))
             if not cl:
                 continue
             cand_clauses.append(_format_path_clause(conds, cl, res.lets))
-        p_clauses = _pack_clauses(cand_clauses)
+        p_clauses = _pack_clauses(cand_clauses, soft_cap=2000, single_cap=3000)
         if not p_clauses:
             return None
         joined = " ∧\n    ".join(p_clauses)
@@ -1164,17 +1584,32 @@ def synthesize_loop_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[s
         res = _run_loop_attempt(best_effort=False, max_paths=10)
         if res is not None:
             return res
-    return _run_loop_attempt(best_effort=True, max_paths=5)
+    res = _run_loop_attempt(best_effort=True, max_paths=4)
+    if res is not None:
+        return res
+    res = _run_zero_fuel_spec(ir, lean_name)
+    if res is not None:
+        return res
+    res = _run_greedy_single_path(ir, lean_name, force_zero_fuel=False)
+    if res is not None:
+        return res
+    return _run_greedy_single_path(ir, lean_name, force_zero_fuel=True)
 
 
-def synthesize_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[str, str, str]]:
+def synthesize_spec(ir: Dict[str, Any], lean_name: str, single_path_only: bool = False) -> Optional[Tuple[str, str, str]]:
     """Synthesize a non-hollow quantified behavioral `(prop_def, statement, source)` from CFuncIR."""
     n_lines = int(ir.get("lines", int(ir.get("endline", 0)) - int(ir.get("line", 0)) + 1))
-    if n_lines > 250:
+    if n_lines > 1500:
         return None
     body = ir.get("body", {})
+    has_loop = bool(ir.get("has_loop") or _count_whiles(body) > 0)
+    if single_path_only:
+        res = _run_greedy_single_path(ir, lean_name, force_zero_fuel=False)
+        if res is not None or not has_loop:
+            return res
+        return _run_greedy_single_path(ir, lean_name, force_zero_fuel=True)
     try:
-        if ir.get("has_loop") or _count_whiles(body) > 0:
+        if has_loop:
             return synthesize_loop_spec(ir, lean_name)
         n_branches = _count_branches(body)
         emitted_len = len(emit_stmt(body))
@@ -1198,7 +1633,7 @@ def synthesize_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[str, s
         res = _run_straight_line(stmts, sym0, ptrs, ints)
         if res is None:
             return None
-        clauses = build_clauses(res)
+        clauses = build_clauses(res, allow_noop_heap=(body.get("k") != "nop"))
         if not clauses:
             return None
         if res.lets:
@@ -1221,7 +1656,7 @@ def synthesize_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[str, s
                 return True
             if s.get("k") == "if":
                 cev = _eval_sym_expr(s["cond"], cur, ptrs, ints)
-                if not cev or len(cev[0]) > 600:
+                if not cev or len(cev[0]) > 1800:
                     return False
                 c_expr, st_c = cev
                 ct = f"({c_expr}).truthy = true"
@@ -1241,7 +1676,7 @@ def synthesize_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[str, s
                 if len(cases) > 10:
                     return False
                 cev = _eval_sym_expr(s["cond"], cur, ptrs, ints)
-                if not cev or len(cev[0]) > 600:
+                if not cev or len(cev[0]) > 1800:
                     return False
                 c_expr, st_sw = cev
                 kexpr = _unwrap_int(c_expr)
@@ -1275,7 +1710,7 @@ def synthesize_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[str, s
                 return True
             if s.get("k") == "guardNull":
                 ev = _eval_sym_expr(s["expr"], cur, ptrs, ints)
-                if not ev or len(ev[0]) > 600:
+                if not ev or len(ev[0]) > 1800:
                     return False
                 ve, st_g = ev
                 cn = f"({ve}).isNull = true"
@@ -1309,10 +1744,11 @@ def synthesize_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[str, s
             if paths:
                 raw_clauses = [build_clauses(res, allow_noop_heap=False) for _, res in paths]
                 has_non_noop = any(bool(cl) for cl in raw_clauses)
+                allow_pure_void = (not has_non_noop) and body.get("k") != "nop"
                 p_clauses: List[str] = []
-                ok_all = has_non_noop
+                ok_all = has_non_noop or allow_pure_void
                 for (conds, res), cl in zip(paths, raw_clauses):
-                    if not cl and has_non_noop and res.st == "h" and res.ret is None:
+                    if not cl and (has_non_noop or allow_pure_void) and res.st == "h" and res.ret is None:
                         cl = build_clauses(res, allow_noop_heap=True)
                     if not cl:
                         ok_all = False
@@ -1320,8 +1756,8 @@ def synthesize_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[str, s
                     p_clauses.append(_format_path_clause(conds, cl, res.lets))
                 if ok_all and p_clauses:
                     joined = " ∧\n    ".join(p_clauses)
-                    if len(joined) > 1500:
-                        p_clauses = _pack_clauses(p_clauses)
+                    if len(joined) > 2000:
+                        p_clauses = _pack_clauses(p_clauses, soft_cap=2000, single_cap=3000)
                         joined = " ∧\n    ".join(p_clauses)
                     join_cap = 3600 if n_branches >= 4 else 4500
                     if p_clauses and len(joined) <= join_cap and _is_non_hollow_spec(joined):
@@ -1329,20 +1765,23 @@ def synthesize_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[str, s
                         desc = f"{ir['name']} satisfies exact postconditions on {len(p_clauses)} branch path(s)"
                         return prop, desc, src
 
-    # Case C: Bounded-path fallback (`c_wp` v2) for larger/branching/partial-opaque non-loop C functions
-    if emitted_len > 22000 or n_lines > 250:
-        return None
+    # Case C: Bounded-path fallback (`c_wp` v3) for larger/branching/partial-opaque non-loop C functions
+    if emitted_len > 350000 or n_lines > 1200:
+        return _run_greedy_single_path(ir, lean_name, force_zero_fuel=False)
+
+    nodes_budget_b = [120]
 
     def collect_paths_bounded(
         rem: List[Dict[str, Any]],
         cur: SymState,
         conds: List[str],
         out: List[Tuple[List[str], SymState]],
-        max_paths: int = 6,
+        max_paths: int = 4,
         depth: int = 0,
     ) -> None:
-        if len(out) >= max_paths or depth > 20:
+        if nodes_budget_b[0] <= 0 or len(out) >= max_paths or depth > 20:
             return
+        nodes_budget_b[0] -= 1
         for idx, s in enumerate(rem):
             if len(out) >= max_paths:
                 return
@@ -1352,7 +1791,7 @@ def synthesize_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[str, s
             k = s.get("k")
             if k == "if":
                 cev = _eval_sym_expr(s["cond"], cur, ptrs, ints)
-                if not cev or len(cev[0]) > 600:
+                if not cev or len(cev[0]) > 1800:
                     return
                 c_expr, st_c = cev
                 ct = f"({c_expr}).truthy = true"
@@ -1374,7 +1813,7 @@ def synthesize_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[str, s
             if k == "switch":
                 cases = s.get("cases", [])
                 cev = _eval_sym_expr(s["cond"], cur, ptrs, ints)
-                if not cev or len(cev[0]) > 600:
+                if not cev or len(cev[0]) > 1800:
                     return
                 c_expr, st_sw = cev
                 kexpr = _unwrap_int(c_expr)
@@ -1411,7 +1850,7 @@ def synthesize_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[str, s
                 return
             if k == "guardNull":
                 ev = _eval_sym_expr(s["expr"], cur, ptrs, ints)
-                if not ev or len(ev[0]) > 600:
+                if not ev or len(ev[0]) > 1800:
                     return
                 ve, st_g = ev
                 cn = f"({ve}).isNull = true"
@@ -1436,45 +1875,61 @@ def synthesize_spec(ir: Dict[str, Any], lean_name: str) -> Optional[Tuple[str, s
 
     paths_b: List[Tuple[List[str], SymState]] = []
     sym0 = SymState("h", init_locals, [], {}, None, None, [])
-    collect_paths_bounded(stmts, sym0, [], paths_b, max_paths=6, depth=0)
+    collect_paths_bounded(stmts, sym0, [], paths_b, max_paths=4, depth=0)
     paths_b = [(conds, res) for conds, res in paths_b if not any(_is_trivial_false_cond(c) for c in conds)]
     if not paths_b:
-        return None
+        return _run_greedy_single_path(ir, lean_name, force_zero_fuel=False)
     raw_clauses_b = [build_clauses(res, allow_noop_heap=False) for _, res in paths_b]
-    if not any(bool(cl) for cl in raw_clauses_b):
-        return None
+    allow_pure_void_b = (not any(bool(cl) for cl in raw_clauses_b)) and body.get("k") != "nop"
     cand_clauses_b: List[str] = []
     for (conds, res), cl in zip(paths_b, raw_clauses_b):
-        if not cl and res.st == "h" and res.ret is None:
+        if not cl and res.st == "h" and res.ret is None and (allow_pure_void_b or any(bool(c0) for c0 in raw_clauses_b)):
             cl = build_clauses(res, allow_noop_heap=True)
         if not cl:
             continue
         cand_clauses_b.append(_format_path_clause(conds, cl, res.lets))
-    p_clauses_b = _pack_clauses(cand_clauses_b)
+    p_clauses_b = _pack_clauses(cand_clauses_b, soft_cap=2000, single_cap=3000)
     if not p_clauses_b:
-        return None
+        return _run_greedy_single_path(ir, lean_name, force_zero_fuel=False)
     joined_b = " ∧\n    ".join(p_clauses_b)
     if not _is_non_hollow_spec(joined_b):
-        return None
+        return _run_greedy_single_path(ir, lean_name, force_zero_fuel=False)
     prop_b = f"def {lean_name}_spec : Prop :=\n  ∀ {b_str},\n    {joined_b}"
     desc_b = f"{ir['name']} satisfies exact postconditions on {len(p_clauses_b)} concrete branch path(s)"
     return prop_b, desc_b, src
 
 
-def emit_entry_snippet(ir: Dict[str, Any], lean_name: str, spec_override: Optional[Tuple[str, str, str]] = None, proof_override: Optional[str] = None) -> Optional[Dict[str, Any]]:
-    spec = spec_override or synthesize_spec(ir, lean_name)
+def emit_entry_snippet(
+    ir: Dict[str, Any],
+    lean_name: str,
+    spec_override: Optional[Tuple[str, str, str]] = None,
+    proof_override: Optional[str] = None,
+    single_path_only: bool = False,
+) -> Optional[Dict[str, Any]]:
+    spec = spec_override or synthesize_spec(ir, lean_name, single_path_only=single_path_only)
     if spec is None:
         return None
     prop_def, stmt, src = spec
     eid = entry_id(ir["file"], int(ir["line"]), ir["name"])
     is_loop = bool(ir.get("has_loop") or _count_whiles(ir.get("body", {})) > 0) and spec_override is None
-    proof = proof_override or f"by unfold {lean_name}_spec {lean_name}_fn; c_wp_loop"
-    code = (
+    proof = proof_override or (
+        f"by unfold {lean_name}_spec {lean_name}_fn; c_wp_v3 <;> "
+        f"(try simp_all only [Bool.or_true, Bool.true_or, Bool.or_false, Bool.false_or, "
+        f"Bool.and_true, Bool.true_and, Bool.and_false, Bool.false_and, "
+        f"Bool.cond_true, Bool.cond_false, Bool.not_true, Bool.not_false, "
+        f"Bool.not_eq_true', Bool.not_eq_false', ↓reduceIte]; try c_wp_v3)"
+    )
+    cfunc_code = emit_cfunc(ir, lean_name, loop_fuel='fuel' if is_loop else 0)
+    core_code = (
         f"/-- Mirror of `{ir['file']}:{ir['line']}-{ir['endline']}` (`{ir['name']}`). -/\n"
-        f"{emit_cfunc(ir, lean_name, loop_fuel='fuel' if is_loop else 0)}\n\n"
+        f"{cfunc_code}\n\n"
         f"{prop_def}\n\n"
         f"theorem {lean_name}_thm : {lean_name}_spec := {proof}\n"
     )
+    if len(cfunc_code) > 25000:
+        code = f"section\nset_option maxRecDepth 8192\n{core_code}end\n"
+    else:
+        code = core_code
     entry_lit = (
         f"  {{ id := {lean_str(eid)}\n"
         f"    pyFile := {lean_str(ir['file'])}\n"

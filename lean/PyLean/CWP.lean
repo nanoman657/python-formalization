@@ -210,6 +210,30 @@ import PyLean.CWP.CWave29as
 import PyLean.CWP.CWave29at
 import PyLean.CWP.CWave29au
 import PyLean.CWP.CWave29av
+import PyLean.CWP.BytecodesUopsBridge1
+import PyLean.CWP.BytecodesUopsBridge2
+import PyLean.CWP.BytecodesUopsBridge3
+import PyLean.CWP.CWave30a
+import PyLean.CWP.CWave30b
+import PyLean.CWP.CWave30c
+import PyLean.CWP.CWave30d
+import PyLean.CWP.CWave30e
+import PyLean.CWP.CWave30f
+import PyLean.CWP.CWave30g
+import PyLean.CWP.CWave30h
+import PyLean.CWP.CWave30i
+import PyLean.CWP.CWave30j
+import PyLean.CWP.CWave30k
+import PyLean.CWP.CWave30l
+import PyLean.CWP.CWave30m
+import PyLean.CWP.CWave31a
+import PyLean.CWP.CWave31b
+import PyLean.CWP.CWave31c
+import PyLean.CWP.CWave31d
+import PyLean.CWP.CWave32a
+import PyLean.CWP.CWave33a
+import PyLean.CWP.CWave33b
+import PyLean.CWP.CWave34a
 
 /-!
 PyLean.CWP — Aggregator module for C-level formalization entries emitted by
@@ -428,6 +452,30 @@ def entries : List Entry :=
   PyLean.CWP.CWave29as.entries ++
   PyLean.CWP.CWave29at.entries ++
   PyLean.CWP.CWave29au.entries ++
-  PyLean.CWP.CWave29av.entries
+  PyLean.CWP.CWave29av.entries ++
+  PyLean.CWP.BytecodesUopsBridge1.entries ++
+  PyLean.CWP.BytecodesUopsBridge2.entries ++
+  PyLean.CWP.BytecodesUopsBridge3.entries ++
+  PyLean.CWP.CWave30a.entries ++
+  PyLean.CWP.CWave30b.entries ++
+  PyLean.CWP.CWave30c.entries ++
+  PyLean.CWP.CWave30d.entries ++
+  PyLean.CWP.CWave30e.entries ++
+  PyLean.CWP.CWave30f.entries ++
+  PyLean.CWP.CWave30g.entries ++
+  PyLean.CWP.CWave30h.entries ++
+  PyLean.CWP.CWave30i.entries ++
+  PyLean.CWP.CWave30j.entries ++
+  PyLean.CWP.CWave30k.entries ++
+  PyLean.CWP.CWave30l.entries ++
+  PyLean.CWP.CWave30m.entries ++
+  PyLean.CWP.CWave31a.entries ++
+  PyLean.CWP.CWave31b.entries ++
+  PyLean.CWP.CWave31c.entries ++
+  PyLean.CWP.CWave31d.entries ++
+  PyLean.CWP.CWave32a.entries ++
+  PyLean.CWP.CWave33a.entries ++
+  PyLean.CWP.CWave33b.entries ++
+  PyLean.CWP.CWave34a.entries
 
 end PyLean.CWP

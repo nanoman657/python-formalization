@@ -1,2 +1,4 @@
 file	line	name	verdict	mirror	property	settled	reason
 Modules/_remote_debugging/gc_stats.c	79	get_gc_stats_from_interpreter_state	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-remote-debugging-gc-stats-c-get-gc-stats-from-interpreter-state-L79) at Modules/_remote_debugging/gc_stats.c:79-151 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_remote_debugging/gc_stats.c	16	read_gc_stats	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/network/remote-debug binding in Modules/_remote_debugging/gc_stats.c (read_gc_stats)
+Modules/_remote_debugging/gc_stats.c	154	get_gc_stats	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/network/remote-debug binding in Modules/_remote_debugging/gc_stats.c (get_gc_stats)

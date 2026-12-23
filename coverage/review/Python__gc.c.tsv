@@ -69,3 +69,14 @@ Python/gc.c	808	handle_weakref_callbacks	FAITHFUL	yes	yes	yes	Verified CFunc sou
 Python/gc.c	1258	invoke_gc_callback	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-gc-c-invoke-gc-callback-L1258) at Python/gc.c:1258-1309 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/gc.c	1429	gc_collect_main	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-gc-c-gc-collect-main-L1429) at Python/gc.c:1429-1656 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/gc.c	1830	_PyGC_DumpShutdownStats	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-gc-c-PyGC-DumpShutdownStats-L1830) at Python/gc.c:1830-1869 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/gc.c	113	_PyGC_InitState	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/gc.c (_PyGC_InitState)
+Python/gc.c	351	validate_list	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/gc.c (validate_list)
+Python/gc.c	959	clear_weakrefs	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/gc.c (clear_weakrefs)
+Python/gc.c	1400	add_stats	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/gc.c (add_stats)
+Python/gc.c	1693	_PyGC_GetReferrers	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/gc.c (_PyGC_GetReferrers)
+Python/gc.c	1711	_PyGC_GetObjects	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/gc.c (_PyGC_GetObjects)
+Python/gc.c	1742	_PyGC_Freeze	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/gc.c (_PyGC_Freeze)
+Python/gc.c	1880	_PyGC_Fini	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/gc.c (_PyGC_Fini)
+Python/gc.c	1919	visit_validate	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/gc.c (visit_validate)
+Python/gc.c	1980	_PyObject_GC_Link	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/gc.c (_PyObject_GC_Link)
+Python/gc.c	2167	PyUnstable_GC_VisitObjects	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/gc.c (PyUnstable_GC_VisitObjects)

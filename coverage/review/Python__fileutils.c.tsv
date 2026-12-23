@@ -73,3 +73,12 @@ Python/fileutils.c	2210	_Py_abspath	FAITHFUL	yes	yes	yes	Verified CFunc source-A
 Python/fileutils.c	2428	join_relfile	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-fileutils-c-join-relfile-L2428) at Python/fileutils.c:2428-2461 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/fileutils.c	2521	_Py_normpath_and_size	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-fileutils-c-Py-normpath-and-size-L2521) at Python/fileutils.c:2521-2633 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/fileutils.c	2949	_Py_GetLocaleconvNumeric	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-fileutils-c-Py-GetLocaleconvNumeric-L2949) at Python/fileutils.c:2949-3024 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/fileutils.c	977	_Py_LocaleUsesNonUnicodeWchar	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/network/remote-debug binding in Python/fileutils.c (_Py_LocaleUsesNonUnicodeWchar)
+Python/fileutils.c	990	_Py_ConvertWCharForm	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/network/remote-debug binding in Python/fileutils.c (_Py_ConvertWCharForm)
+Python/fileutils.c	1040	_Py_DecodeNonUnicodeWchar	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/network/remote-debug binding in Python/fileutils.c (_Py_DecodeNonUnicodeWchar)
+Python/fileutils.c	1058	_Py_EncodeNonUnicodeWchar_InPlace	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/network/remote-debug binding in Python/fileutils.c (_Py_EncodeNonUnicodeWchar_InPlace)
+Python/fileutils.c	1950	_Py_write_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/network/remote-debug binding in Python/fileutils.c (_Py_write_impl)
+Python/fileutils.c	2272	PathCchSkipRoot	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/network/remote-debug binding in Python/fileutils.c (PathCchSkipRoot)
+Python/fileutils.c	2300	PathCchCombineEx	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/network/remote-debug binding in Python/fileutils.c (PathCchCombineEx)
+Python/fileutils.c	2334	_Py_skiproot	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/network/remote-debug binding in Python/fileutils.c (_Py_skiproot)
+Python/fileutils.c	3047	_fdwalk_close_func	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/network/remote-debug binding in Python/fileutils.c (_fdwalk_close_func)

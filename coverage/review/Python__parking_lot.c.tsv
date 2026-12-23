@@ -10,3 +10,4 @@ Python/parking_lot.c	308	_PyParkingLot_Park	FAITHFUL	-	-	-	Exclusion reason veri
 Python/parking_lot.c	372	_PyParkingLot_Unpark	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/parking_lot.c (_PyParkingLot_Unpark)
 Python/parking_lot.c	395	_PyParkingLot_UnparkAll	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/parking_lot.c (_PyParkingLot_UnparkAll)
 Python/parking_lot.c	413	_PyParkingLot_AfterFork	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS thread/synchronization primitive in Python/parking_lot.c (_PyParkingLot_AfterFork)
+Python/parking_lot.c	278	dequeue_all	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython GIL/GC/subinterp/dlopen/JIT/lifecycle plumbing in Python/parking_lot.c (dequeue_all)

@@ -5,7 +5,7 @@ Objects/funcobject.c	53	79	handle_func_event	handle_func_event(PyFunction_WatchE
 Objects/funcobject.c	82	95	PyFunction_AddWatcher	PyFunction_AddWatcher(PyFunction_WatchCallback callback)	modelled	c-wp-Objects-funcobject-c-PyFunction-AddWatcher-L82	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	98	114	PyFunction_ClearWatcher	PyFunction_ClearWatcher(int watcher_id)	modelled	c-wp-Objects-funcobject-c-PyFunction-ClearWatcher-L98	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	116	154	_PyFunction_FromConstructor	_PyFunction_FromConstructor(PyFrameConstructor *constr)	modelled	c-wp-Objects-funcobject-c-PyFunction-FromConstructor-L116	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/funcobject.c	157	249	PyFunction_NewWithQualName	PyFunction_NewWithQualName(PyObject *code, PyObject *globals, PyObject *qualname)	todo		changed-in-3.15:
+Objects/funcobject.c	157	249	PyFunction_NewWithQualName	PyFunction_NewWithQualName(PyObject *code, PyObject *globals, PyObject *qualname)	modelled	c-wp-Objects-funcobject-c-PyFunction-NewWithQualName-L157	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/funcobject.c	311	315	get_cache_item	get_cache_item(PyInterpreterState *interp, uint32_t version)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
 Objects/funcobject.c	319	332	_PyFunction_SetVersion	_PyFunction_SetVersion(PyFunctionObject *func, uint32_t version)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro
 Objects/funcobject.c	335	350	func_clear_version	func_clear_version(PyInterpreterState *interp, PyFunctionObject *func)	excluded		no-behaviour: method cache and version tags are a transparent cache in front of find_name_in_mro

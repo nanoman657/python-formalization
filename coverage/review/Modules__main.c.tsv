@@ -27,3 +27,4 @@ Modules/main.c	530	pymain_run_interactive_hook	FAITHFUL	yes	yes	yes	Verified CFu
 Modules/main.c	576	_pymain_run_repl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-main-c-pymain-run-repl-L576) at Modules/main.c:576-613 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Modules/main.c	637	pymain_repl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-main-c-pymain-repl-L637) at Modules/main.c:637-655 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Modules/main.c	659	pymain_run_python	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-main-c-pymain-run-python-L659) at Modules/main.c:659-772 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/main.c	395	pymain_run_file_obj	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/signal/icache/valgrind/locale/CLI runtime binding in Modules/main.c (pymain_run_file_obj)

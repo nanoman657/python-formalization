@@ -148,3 +148,18 @@ Python/pystate.c	3193	push_chunk	FAITHFUL	yes	yes	yes	Verified CFunc source-AST 
 Python/pystate.c	3241	_PyThreadState_PopFrame	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystate-c-PyThreadState-PopFrame-L3241) at Python/pystate.c:3241-3265 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/pystate.c	3600	PyThreadState_Ensure	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystate-c-PyThreadState-Ensure-L3600) at Python/pystate.c:3600-3635 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/pystate.c	3668	PyThreadState_Release	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystate-c-PyThreadState-Release-L3668) at Python/pystate.c:3668-3716 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pystate.c	90	current_fast_set	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystate.c (current_fast_set)
+Python/pystate.c	99	current_fast_clear	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystate.c (current_fast_clear)
+Python/pystate.c	134	gilstate_set	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystate.c (gilstate_set)
+Python/pystate.c	141	gilstate_clear	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystate.c (gilstate_clear)
+Python/pystate.c	803	interpreter_clear	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystate.c (interpreter_clear)
+Python/pystate.c	1749	clear_datastack	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystate.c (clear_datastack)
+Python/pystate.c	2125	_PyThreadState_GetDict	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystate.c (_PyThreadState_GetDict)
+Python/pystate.c	2293	_PyThreadState_Attach	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystate.c (_PyThreadState_Attach)
+Python/pystate.c	2513	stop_the_world	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystate.c (stop_the_world)
+Python/pystate.c	2571	start_the_world	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystate.c (start_the_world)
+Python/pystate.c	2600	_PyEval_StopTheWorldAll	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystate.c (_PyEval_StopTheWorldAll)
+Python/pystate.c	2608	_PyEval_StartTheWorldAll	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystate.c (_PyEval_StartTheWorldAll)
+Python/pystate.c	2616	_PyEval_StopTheWorld	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystate.c (_PyEval_StopTheWorld)
+Python/pystate.c	2624	_PyEval_StartTheWorld	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystate.c (_PyEval_StartTheWorld)
+Python/pystate.c	3368	_PyThreadState_ClearMimallocHeaps	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystate.c (_PyThreadState_ClearMimallocHeaps)

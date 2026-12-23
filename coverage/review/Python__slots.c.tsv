@@ -9,3 +9,4 @@ Python/slots.c	91	_PySlotIterator_SawSlot	FAITHFUL	yes	yes	yes	Verified CFunc so
 Python/slots.c	100	advance	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-slots-c-advance-L100) at Python/slots.c:100-110 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/slots.c	115	_PySlotIterator_Next	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-slots-c-PySlotIterator-Next-L115) at Python/slots.c:115-307 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/slots.c	311	handle_first_run	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-slots-c-handle-first-run-L311) at Python/slots.c:311-404 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/slots.c	33	init_with_kind	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-slots-c-init-with-kind-L33) at Python/slots.c:33-49 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

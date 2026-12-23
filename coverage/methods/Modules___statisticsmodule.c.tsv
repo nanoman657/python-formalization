@@ -1,3 +1,3 @@
 file	line	endline	name	signature	status	entry	note
-Modules/_statisticsmodule.c	35	126	_statistics__normal_dist_inv_cdf_impl	_statistics__normal_dist_inv_cdf_impl(PyObject *module, double p, double mu, double sigma) /*[clinic end generated code: output=02fd19ddaab36602 input=24715a74be15296a]*/	todo		
+Modules/_statisticsmodule.c	35	126	_statistics__normal_dist_inv_cdf_impl	_statistics__normal_dist_inv_cdf_impl(PyObject *module, double p, double mu, double sigma) /*[clinic end generated code: output=02fd19ddaab36602 input=24715a74be15296a]*/	modelled	c-wp-Modules-statisticsmodule-c-statistics-normal-dist-inv-cdf-impl-L35	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_statisticsmodule.c	156	159	PyInit__statistics	PyInit__statistics(void)	excluded		no-behaviour: module init/registration hook (PyInit__statistics)

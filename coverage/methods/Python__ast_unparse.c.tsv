@@ -2,17 +2,17 @@ file	line	endline	name	signature	status	entry	note
 Python/ast_unparse.c	32	35	append_char	append_char(PyUnicodeWriter *writer, Py_UCS4 ch)	modelled	c-wp-Python-ast-unparse-c-append-char-L32	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ast_unparse.c	38	41	append_charp	append_charp(PyUnicodeWriter *writer, const char *charp)	modelled	c-wp-Python-ast-unparse-c-append-charp-L38	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ast_unparse.c	87	114	append_repr	append_repr(PyUnicodeWriter *writer, PyObject *obj)	modelled	c-wp-Python-ast-unparse-c-append-repr-L87	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ast_unparse.c	140	159	append_ast_boolop	append_ast_boolop(PyUnicodeWriter *writer, expr_ty e, int level)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
+Python/ast_unparse.c	140	159	append_ast_boolop	append_ast_boolop(PyUnicodeWriter *writer, expr_ty e, int level)	modelled	c-wp-Python-ast-unparse-c-append-ast-boolop-L140	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ast_unparse.c	162	194	append_ast_binop	append_ast_binop(PyUnicodeWriter *writer, expr_ty e, int level)	modelled	c-wp-Python-ast-unparse-c-append-ast-binop-L162	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ast_unparse.c	197	218	append_ast_unaryop	append_ast_unaryop(PyUnicodeWriter *writer, expr_ty e, int level)	modelled	c-wp-Python-ast-unparse-c-append-ast-unaryop-L197	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ast_unparse.c	221	231	append_ast_arg	append_ast_arg(PyUnicodeWriter *writer, arg_ty arg)	modelled	c-wp-Python-ast-unparse-c-append-ast-arg-L221	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ast_unparse.c	234	297	append_ast_args	append_ast_args(PyUnicodeWriter *writer, arguments_ty args)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
+Python/ast_unparse.c	234	297	append_ast_args	append_ast_args(PyUnicodeWriter *writer, arguments_ty args)	modelled	c-wp-Python-ast-unparse-c-append-ast-args-L234	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ast_unparse.c	300	311	append_ast_lambda	append_ast_lambda(PyUnicodeWriter *writer, expr_ty e, int level)	modelled	c-wp-Python-ast-unparse-c-append-ast-lambda-L300	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ast_unparse.c	314	324	append_ast_ifexp	append_ast_ifexp(PyUnicodeWriter *writer, expr_ty e, int level)	modelled	c-wp-Python-ast-unparse-c-append-ast-ifexp-L314	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ast_unparse.c	327	350	append_ast_dict	append_ast_dict(PyUnicodeWriter *writer, expr_ty e)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
-Python/ast_unparse.c	353	365	append_ast_set	append_ast_set(PyUnicodeWriter *writer, expr_ty e)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
-Python/ast_unparse.c	368	380	append_ast_list	append_ast_list(PyUnicodeWriter *writer, expr_ty e)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
-Python/ast_unparse.c	383	403	append_ast_tuple	append_ast_tuple(PyUnicodeWriter *writer, expr_ty e, int level)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
+Python/ast_unparse.c	327	350	append_ast_dict	append_ast_dict(PyUnicodeWriter *writer, expr_ty e)	modelled	c-wp-Python-ast-unparse-c-append-ast-dict-L327	c-wp (CPython 3.15.2 source-AST mirror)
+Python/ast_unparse.c	353	365	append_ast_set	append_ast_set(PyUnicodeWriter *writer, expr_ty e)	modelled	c-wp-Python-ast-unparse-c-append-ast-set-L353	c-wp (CPython 3.15.2 source-AST mirror)
+Python/ast_unparse.c	368	380	append_ast_list	append_ast_list(PyUnicodeWriter *writer, expr_ty e)	modelled	c-wp-Python-ast-unparse-c-append-ast-list-L368	c-wp (CPython 3.15.2 source-AST mirror)
+Python/ast_unparse.c	383	403	append_ast_tuple	append_ast_tuple(PyUnicodeWriter *writer, expr_ty e, int level)	modelled	c-wp-Python-ast-unparse-c-append-ast-tuple-L383	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ast_unparse.c	406	421	append_ast_comprehension	append_ast_comprehension(PyUnicodeWriter *writer, comprehension_ty gen)	modelled	c-wp-Python-ast-unparse-c-append-ast-comprehension-L406	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ast_unparse.c	424	434	append_ast_comprehensions	append_ast_comprehensions(PyUnicodeWriter *writer, asdl_comprehension_seq *comprehensions)	modelled	c-wp-Python-ast-unparse-c-append-ast-comprehensions-L424	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ast_unparse.c	437	443	append_ast_genexp	append_ast_genexp(PyUnicodeWriter *writer, expr_ty e)	modelled	c-wp-Python-ast-unparse-c-append-ast-genexp-L437	c-wp (CPython 3.15.2 source-AST mirror)
@@ -28,9 +28,9 @@ Python/ast_unparse.c	627	645	append_fstring_element	append_fstring_element(PyUni
 Python/ast_unparse.c	650	669	build_ftstring_body	build_ftstring_body(asdl_expr_seq *values, bool is_format_spec)	modelled	c-wp-Python-ast-unparse-c-build-ftstring-body-L650	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ast_unparse.c	672	687	append_templatestr	append_templatestr(PyUnicodeWriter *writer, expr_ty e)	modelled	c-wp-Python-ast-unparse-c-append-templatestr-L672	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ast_unparse.c	690	710	append_joinedstr	append_joinedstr(PyUnicodeWriter *writer, expr_ty e, bool is_format_spec)	modelled	pygrammar-unparse-c-roundtrip	
-Python/ast_unparse.c	713	728	append_interpolation_str	append_interpolation_str(PyUnicodeWriter *writer, PyObject *str)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
+Python/ast_unparse.c	713	728	append_interpolation_str	append_interpolation_str(PyUnicodeWriter *writer, PyObject *str)	modelled	c-wp-Python-ast-unparse-c-append-interpolation-str-L713	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ast_unparse.c	731	742	append_interpolation_value	append_interpolation_value(PyUnicodeWriter *writer, expr_ty e)	modelled	c-wp-Python-ast-unparse-c-append-interpolation-value-L731	c-wp (CPython 3.15.2 source-AST mirror)
-Python/ast_unparse.c	745	769	append_interpolation_conversion	append_interpolation_conversion(PyUnicodeWriter *writer, int conversion)	todo		withdrawn: the model and difftest exist, but no theorem yet depends on this body
+Python/ast_unparse.c	745	769	append_interpolation_conversion	append_interpolation_conversion(PyUnicodeWriter *writer, int conversion)	modelled	c-wp-Python-ast-unparse-c-append-interpolation-conversion-L745	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ast_unparse.c	772	782	append_interpolation_format_spec	append_interpolation_format_spec(PyUnicodeWriter *writer, expr_ty e)	modelled	c-wp-Python-ast-unparse-c-append-interpolation-format-spec-L772	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ast_unparse.c	785	800	append_interpolation	append_interpolation(PyUnicodeWriter *writer, expr_ty e)	modelled	c-wp-Python-ast-unparse-c-append-interpolation-L785	c-wp (CPython 3.15.2 source-AST mirror)
 Python/ast_unparse.c	803	818	append_formattedvalue	append_formattedvalue(PyUnicodeWriter *writer, expr_ty e)	modelled	c-wp-Python-ast-unparse-c-append-formattedvalue-L803	c-wp (CPython 3.15.2 source-AST mirror)

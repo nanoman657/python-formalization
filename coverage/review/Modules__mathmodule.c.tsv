@@ -55,3 +55,4 @@ Modules/mathmodule.c	2448	math_degrees_impl	FAITHFUL	yes	yes	yes	Verified CFunc 
 Modules/mathmodule.c	2465	math_radians_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-mathmodule-c-math-radians-impl-L2465) at Modules/mathmodule.c:2465-2469 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Modules/mathmodule.c	2999	math_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (math_exec)
 Modules/mathmodule.c	2138	math_sumprod_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-mathmodule-c-math-sumprod-impl-L2138) at Modules/mathmodule.c:2138-2347 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/mathmodule.c	352	lanczos_sum	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-mathmodule-c-lanczos-sum-L352) at Modules/mathmodule.c:352-378 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

@@ -22,3 +22,16 @@ Python/pystats.c	110	_Py_GetSpecializationStats	FAITHFUL	yes	yes	yes	Verified CF
 Python/pystats.c	567	stats_toggle_on_off	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystats-c-stats-toggle-on-off-L567) at Python/pystats.c:567-607 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/pystats.c	688	_Py_PrintSpecializationStats	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystats-c-Py-PrintSpecializationStats-L688) at Python/pystats.c:688-752 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/pystats.c	755	_PyStats_InterpInit	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystats-c-PyStats-InterpInit-L755) at Python/pystats.c:755-767 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/pystats.c	56	stats_to_dict	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystats.c (stats_to_dict)
+Python/pystats.c	378	merge_specialization_stats	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystats.c (merge_specialization_stats)
+Python/pystats.c	392	merge_opcode_stats_array	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystats.c (merge_opcode_stats_array)
+Python/pystats.c	404	merge_call_stats	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystats.c (merge_call_stats)
+Python/pystats.c	416	merge_object_stats	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystats.c (merge_object_stats)
+Python/pystats.c	447	merge_uop_stats_array	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystats.c (merge_uop_stats_array)
+Python/pystats.c	459	merge_optimization_stats	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystats.c (merge_optimization_stats)
+Python/pystats.c	503	merge_ft_stats	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystats.c (merge_ft_stats)
+Python/pystats.c	511	merge_rare_event_stats	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystats.c (merge_rare_event_stats)
+Python/pystats.c	523	merge_gc_stats_array	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystats.c (merge_gc_stats_array)
+Python/pystats.c	535	stats_zero_thread	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystats.c (stats_zero_thread)
+Python/pystats.c	545	stats_merge_thread	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystats.c (stats_merge_thread)
+Python/pystats.c	785	_PyStats_ThreadFini	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in Python/pystats.c (_PyStats_ThreadFini)

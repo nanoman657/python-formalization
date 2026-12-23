@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/getopt.c	52	_PyOS_ResetGetOpt	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-getopt-c-PyOS-ResetGetOpt-L52) at Python/getopt.c:52-58 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/getopt.c	60	_PyOS_GetOpt	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-getopt-c-PyOS-GetOpt-L60) at Python/getopt.c:60-163 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Objects/stringlib/count.h	12	stringlib_count	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Objects-stringlib-count-h-stringlib-count-L12) at Objects/stringlib/count.h:12-30 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

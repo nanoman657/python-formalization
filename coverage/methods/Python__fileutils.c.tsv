@@ -22,10 +22,10 @@ Python/fileutils.c	896	899	_Py_EncodeLocaleRaw	_Py_EncodeLocaleRaw(const wchar_t
 Python/fileutils.c	903	909	_Py_EncodeLocaleEx	_Py_EncodeLocaleEx(const wchar_t *text, char **str, size_t *error_pos, const char **reason, int current_locale, _Py_error_handler errors)	modelled	c-wp-Python-fileutils-c-Py-EncodeLocaleEx-L903	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	924	956	_Py_GetLocaleEncoding	_Py_GetLocaleEncoding(void)	modelled	c-wp-Python-fileutils-c-Py-GetLocaleEncoding-L924	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	960	971	_Py_GetLocaleEncodingObject	_Py_GetLocaleEncodingObject(void)	modelled	c-wp-Python-fileutils-c-Py-GetLocaleEncodingObject-L960	c-wp (CPython 3.15.2 source-AST mirror)
-Python/fileutils.c	977	987	_Py_LocaleUsesNonUnicodeWchar	_Py_LocaleUsesNonUnicodeWchar(void)	todo		
-Python/fileutils.c	990	1030	_Py_ConvertWCharForm	_Py_ConvertWCharForm(const wchar_t *source, Py_ssize_t size, const char *tocode, const char *fromcode)	todo		
-Python/fileutils.c	1040	1043	_Py_DecodeNonUnicodeWchar	_Py_DecodeNonUnicodeWchar(const wchar_t *native, Py_ssize_t size)	todo		
-Python/fileutils.c	1058	1067	_Py_EncodeNonUnicodeWchar_InPlace	_Py_EncodeNonUnicodeWchar_InPlace(wchar_t *unicode, Py_ssize_t size)	todo		
+Python/fileutils.c	977	987	_Py_LocaleUsesNonUnicodeWchar	_Py_LocaleUsesNonUnicodeWchar(void)	excluded		platform: OS/syscall/network/remote-debug binding in Python/fileutils.c (_Py_LocaleUsesNonUnicodeWchar)
+Python/fileutils.c	990	1030	_Py_ConvertWCharForm	_Py_ConvertWCharForm(const wchar_t *source, Py_ssize_t size, const char *tocode, const char *fromcode)	excluded		platform: OS/syscall/network/remote-debug binding in Python/fileutils.c (_Py_ConvertWCharForm)
+Python/fileutils.c	1040	1043	_Py_DecodeNonUnicodeWchar	_Py_DecodeNonUnicodeWchar(const wchar_t *native, Py_ssize_t size)	excluded		platform: OS/syscall/network/remote-debug binding in Python/fileutils.c (_Py_DecodeNonUnicodeWchar)
+Python/fileutils.c	1058	1067	_Py_EncodeNonUnicodeWchar_InPlace	_Py_EncodeNonUnicodeWchar_InPlace(wchar_t *unicode, Py_ssize_t size)	excluded		platform: OS/syscall/network/remote-debug binding in Python/fileutils.c (_Py_EncodeNonUnicodeWchar_InPlace)
 Python/fileutils.c	1074	1083	FILE_TIME_to_time_t_nsec	FILE_TIME_to_time_t_nsec(FILETIME *in_ptr, time_t *time_out, int* nsec_out)	excluded		platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Python/fileutils.c); not in the Linux build this project models
 Python/fileutils.c	1086	1090	LARGE_INTEGER_to_time_t_nsec	LARGE_INTEGER_to_time_t_nsec(LARGE_INTEGER *in_ptr, time_t *time_out, int* nsec_out)	excluded		platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Python/fileutils.c); not in the Linux build this project models
 Python/fileutils.c	1093	1100	_Py_time_t_to_FILE_TIME	_Py_time_t_to_FILE_TIME(time_t time_in, int nsec_in, FILETIME *out_ptr)	excluded		platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Python/fileutils.c); not in the Linux build this project models
@@ -49,16 +49,16 @@ Python/fileutils.c	1738	1769	_Py_wfopen	_Py_wfopen(const wchar_t *path, const wc
 Python/fileutils.c	1788	1862	Py_fopen	Py_fopen(PyObject *path, const char *mode)	modelled	c-wp-Python-fileutils-c-Py-fopen-L1788	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	1871	1874	Py_fclose	Py_fclose(FILE *file)	modelled	c-wp-Python-fileutils-c-Py-fclose-L1871	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	1891	1947	_Py_read	_Py_read(int fd, void *buf, size_t count)	modelled	c-wp-Python-fileutils-c-Py-read-L1891	c-wp (CPython 3.15.2 source-AST mirror)
-Python/fileutils.c	1950	2048	_Py_write_impl	_Py_write_impl(int fd, const void *buf, size_t count, int gil_held)	todo		
+Python/fileutils.c	1950	2048	_Py_write_impl	_Py_write_impl(int fd, const void *buf, size_t count, int gil_held)	excluded		platform: OS/syscall/network/remote-debug binding in Python/fileutils.c (_Py_write_impl)
 Python/fileutils.c	2061	2071	_Py_write	_Py_write(int fd, const void *buf, size_t count)	modelled	c-wp-Python-fileutils-c-Py-write-L2061	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	2081	2084	_Py_write_noraise	_Py_write_noraise(int fd, const void *buf, size_t count)	modelled	c-wp-Python-fileutils-c-Py-write-noraise-L2081	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	2094	2132	_Py_wreadlink	_Py_wreadlink(const wchar_t *path, wchar_t *buf, size_t buflen)	modelled	c-wp-Python-fileutils-c-Py-wreadlink-L2094	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	2143	2176	_Py_wrealpath	_Py_wrealpath(const wchar_t *path, wchar_t *resolved_path, size_t resolved_path_len)	modelled	c-wp-Python-fileutils-c-Py-wrealpath-L2143	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	2181	2201	_Py_isabs	_Py_isabs(const wchar_t *path)	modelled	c-wp-Python-fileutils-c-Py-isabs-L2181	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	2210	2264	_Py_abspath	_Py_abspath(const wchar_t *path, wchar_t **abspath_p)	modelled	c-wp-Python-fileutils-c-Py-abspath-L2210	c-wp (CPython 3.15.2 source-AST mirror)
-Python/fileutils.c	2272	2297	PathCchSkipRoot	PathCchSkipRoot(const wchar_t *path, const wchar_t **rootEnd)	todo		
-Python/fileutils.c	2300	2329	PathCchCombineEx	PathCchCombineEx(wchar_t *buffer, size_t bufsize, const wchar_t *dirname, const wchar_t *relfile, unsigned long flags)	todo		
-Python/fileutils.c	2334	2424	_Py_skiproot	_Py_skiproot(const wchar_t *path, Py_ssize_t size, Py_ssize_t *drvsize, Py_ssize_t *rootsize)	todo		
+Python/fileutils.c	2272	2297	PathCchSkipRoot	PathCchSkipRoot(const wchar_t *path, const wchar_t **rootEnd)	excluded		platform: OS/syscall/network/remote-debug binding in Python/fileutils.c (PathCchSkipRoot)
+Python/fileutils.c	2300	2329	PathCchCombineEx	PathCchCombineEx(wchar_t *buffer, size_t bufsize, const wchar_t *dirname, const wchar_t *relfile, unsigned long flags)	excluded		platform: OS/syscall/network/remote-debug binding in Python/fileutils.c (PathCchCombineEx)
+Python/fileutils.c	2334	2424	_Py_skiproot	_Py_skiproot(const wchar_t *path, Py_ssize_t size, Py_ssize_t *drvsize, Py_ssize_t *rootsize)	excluded		platform: OS/syscall/network/remote-debug binding in Python/fileutils.c (_Py_skiproot)
 Python/fileutils.c	2428	2461	join_relfile	join_relfile(wchar_t *buffer, size_t bufsize, const wchar_t *dirname, const wchar_t *relfile)	modelled	c-wp-Python-fileutils-c-join-relfile-L2428	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	2467	2486	_Py_join_relfile	_Py_join_relfile(const wchar_t *dirname, const wchar_t *relfile)	modelled	c-wp-Python-fileutils-c-Py-join-relfile-L2467	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	2495	2500	_Py_add_relfile	_Py_add_relfile(wchar_t *dirname, const wchar_t *relfile, size_t bufsize)	modelled	c-wp-Python-fileutils-c-Py-add-relfile-L2495	c-wp (CPython 3.15.2 source-AST mirror)
@@ -77,7 +77,7 @@ Python/fileutils.c	2918	2925	_Py_get_osfhandle	_Py_get_osfhandle(int fd)	exclude
 Python/fileutils.c	2928	2935	_Py_open_osfhandle_noraise	_Py_open_osfhandle_noraise(void *handle, int flags)	excluded		platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Python/fileutils.c); not in the Linux build this project models
 Python/fileutils.c	2938	2945	_Py_open_osfhandle	_Py_open_osfhandle(void *handle, int flags)	excluded		platform: compiled only when MS_WINDOWS is defined (inside an MS_WINDOWS-only preprocessor branch of Python/fileutils.c); not in the Linux build this project models
 Python/fileutils.c	2949	3024	_Py_GetLocaleconvNumeric	_Py_GetLocaleconvNumeric(struct lconv *lc, PyObject **decimal_point, PyObject **thousands_sep)	modelled	c-wp-Python-fileutils-c-Py-GetLocaleconvNumeric-L2949	c-wp (CPython 3.15.2 source-AST mirror)
-Python/fileutils.c	3047	3060	_fdwalk_close_func	_fdwalk_close_func(void *lohi, int fd)	todo		
+Python/fileutils.c	3047	3060	_fdwalk_close_func	_fdwalk_close_func(void *lohi, int fd)	excluded		platform: OS/syscall/network/remote-debug binding in Python/fileutils.c (_fdwalk_close_func)
 Python/fileutils.c	3065	3101	_Py_closerange	_Py_closerange(int first, int last)	modelled	c-wp-Python-fileutils-c-Py-closerange-L3065	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	3108	3124	_Py_GetTicksPerSecond	_Py_GetTicksPerSecond(long *ticks_per_second)	modelled	c-wp-Python-fileutils-c-Py-GetTicksPerSecond-L3108	c-wp (CPython 3.15.2 source-AST mirror)
 Python/fileutils.c	3131	3174	_Py_IsValidFD	_Py_IsValidFD(int fd)	modelled	c-wp-Python-fileutils-c-Py-IsValidFD-L3131	c-wp (CPython 3.15.2 source-AST mirror)

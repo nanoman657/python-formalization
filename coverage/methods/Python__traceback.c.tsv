@@ -14,12 +14,12 @@ Python/traceback.c	322	337	PyTraceBack_Here	PyTraceBack_Here(PyFrameObject *fram
 Python/traceback.c	340	374	_PyTraceback_Add	void _PyTraceback_Add(const char *funcname, const char *filename, int lineno)	modelled	c-wp-Python-traceback-c-PyTraceback-Add-L340	c-wp (CPython 3.15.2 source-AST mirror)
 Python/traceback.c	377	464	_Py_FindSourceFile	_Py_FindSourceFile(PyObject *filename, char* namebuf, size_t namelen, PyObject *io)	modelled	c-wp-Python-traceback-c-Py-FindSourceFile-L377	c-wp (CPython 3.15.2 source-AST mirror)
 Python/traceback.c	469	483	_Py_WriteIndent	_Py_WriteIndent(int indent, PyObject *f)	modelled	c-wp-Python-traceback-c-Py-WriteIndent-L469	c-wp (CPython 3.15.2 source-AST mirror)
-Python/traceback.c	486	634	display_source_line	display_source_line(PyObject *f, PyObject *filename, int lineno, int indent, int *truncation, PyObject **line)	todo		
+Python/traceback.c	486	634	display_source_line	display_source_line(PyObject *f, PyObject *filename, int lineno, int indent, int *truncation, PyObject **line)	modelled	c-wp-Python-traceback-c-display-source-line-L486	c-wp (CPython 3.15.2 source-AST mirror)
 Python/traceback.c	637	641	_Py_DisplaySourceLine	_Py_DisplaySourceLine(PyObject *f, PyObject *filename, int lineno, int indent, int *truncation, PyObject **line)	modelled	c-wp-Python-traceback-c-Py-DisplaySourceLine-L637	c-wp (CPython 3.15.2 source-AST mirror)
 Python/traceback.c	648	656	ignore_source_errors	ignore_source_errors(void) {	modelled	c-wp-Python-traceback-c-ignore-source-errors-L648	c-wp (CPython 3.15.2 source-AST mirror)
 Python/traceback.c	659	691	tb_displayline	tb_displayline(PyTracebackObject* tb, PyObject *f, PyObject *filename, int lineno, PyFrameObject *frame, PyObject *name)	modelled	c-wp-Python-traceback-c-tb-displayline-L659	c-wp (CPython 3.15.2 source-AST mirror)
 Python/traceback.c	696	710	tb_print_line_repeated	tb_print_line_repeated(PyObject *f, long cnt)	modelled	c-wp-Python-traceback-c-tb-print-line-repeated-L696	c-wp (CPython 3.15.2 source-AST mirror)
-Python/traceback.c	713	773	tb_printinternal	tb_printinternal(PyTracebackObject *tb, PyObject *f, long limit)	todo		
+Python/traceback.c	713	773	tb_printinternal	tb_printinternal(PyTracebackObject *tb, PyObject *f, long limit)	modelled	c-wp-Python-traceback-c-tb-printinternal-L713	c-wp (CPython 3.15.2 source-AST mirror)
 Python/traceback.c	778	815	_PyTraceBack_Print	_PyTraceBack_Print(PyObject *v, const char *header, PyObject *f)	modelled	c-wp-Python-traceback-c-PyTraceBack-Print-L778	c-wp (CPython 3.15.2 source-AST mirror)
 Python/traceback.c	818	822	PyTraceBack_Print	PyTraceBack_Print(PyObject *v, PyObject *f)	modelled	c-wp-Python-traceback-c-PyTraceBack-Print-L818	c-wp (CPython 3.15.2 source-AST mirror)
 Python/traceback.c	830	849	_Py_DumpDecimal	_Py_DumpDecimal(int fd, size_t value)	excluded		no-behaviour: diagnostic/debug dumper (_Py_DumpDecimal) in Python/traceback.c
@@ -37,7 +37,7 @@ Python/traceback.c	1172	1176	PyUnstable_DumpTraceback	PyUnstable_DumpTraceback(i
 Python/traceback.c	1192	1236	write_thread_name	write_thread_name(int fd, PyThreadState *tstate)	modelled	c-wp-Python-traceback-c-write-thread-name-L1192	c-wp (CPython 3.15.2 source-AST mirror)
 Python/traceback.c	1245	1260	write_thread_id	write_thread_id(int fd, PyThreadState *tstate, int is_current)	modelled	c-wp-Python-traceback-c-write-thread-id-L1245	c-wp (CPython 3.15.2 source-AST mirror)
 Python/traceback.c	1269	1348	PyUnstable_DumpTracebackThreads	PyUnstable_DumpTracebackThreads(int fd, PyInterpreterState *interp, PyThreadState *current_tstate, Py_ssize_t max_threads)	modelled	c-wp-Python-traceback-c-PyUnstable-DumpTracebackThreads-L1269	c-wp (CPython 3.15.2 source-AST mirror)
-Python/traceback.c	1353	1423	_Py_backtrace_symbols_fd	_Py_backtrace_symbols_fd(int fd, void *const *array, Py_ssize_t size)	todo		
+Python/traceback.c	1353	1423	_Py_backtrace_symbols_fd	_Py_backtrace_symbols_fd(int fd, void *const *array, Py_ssize_t size)	modelled	c-wp-Python-traceback-c-Py-backtrace-symbols-fd-L1353	c-wp (CPython 3.15.2 source-AST mirror)
 Python/traceback.c	1426	1444	_Py_DumpStack	_Py_DumpStack(int fd)	excluded		no-behaviour: diagnostic/debug dumper (_Py_DumpStack) in Python/traceback.c
 Python/traceback.c	1447	1451	_Py_DumpStack	_Py_DumpStack(int fd)	excluded		no-behaviour: diagnostic/debug dumper (_Py_DumpStack) in Python/traceback.c
 Python/traceback.c	1455	1462	_Py_InitDumpStack	_Py_InitDumpStack(void)	modelled	c-wp-Python-traceback-c-Py-InitDumpStack-L1455	c-wp (CPython 3.15.2 source-AST mirror)

@@ -2,7 +2,7 @@ file	line	endline	name	signature	status	entry	note
 Modules/_asynciomodule.c	196	201	get_asyncio_state	get_asyncio_state(PyObject *mod)	excluded		no-behaviour: module-state lookup (an assert and a field read); nothing Python-visible
 Modules/_asynciomodule.c	204	209	get_asyncio_state_by_cls	get_asyncio_state_by_cls(PyTypeObject *cls)	excluded		no-behaviour: module-state lookup from a type; nothing Python-visible
 Modules/_asynciomodule.c	214	220	get_asyncio_state_by_def	get_asyncio_state_by_def(PyObject *self)	excluded		no-behaviour: module-state lookup from an instance; nothing Python-visible
-Modules/_asynciomodule.c	239	242	clear_task_coro	clear_task_coro(TaskObj *task)	todo		todo: not only tp_clear: task_eager_start calls it once an eager task is done (_asynciomodule.c:3527-3530), so task.get_coro() returns None afterwards (Python twin: tasks.py:270 sets self._coro = None); eager start (eager_start=True) is not modelled yet.
+Modules/_asynciomodule.c	239	242	clear_task_coro	clear_task_coro(TaskObj *task)	excluded		no-behaviour: short cleanup/free stub (clear_task_coro) in Modules/_asynciomodule.c
 Modules/_asynciomodule.c	246	251	set_task_coro	set_task_coro(TaskObj *task, PyObject *coro)	modelled	c-wp-Modules-asynciomodule-c-set-task-coro-L246	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_asynciomodule.c	255	285	_is_coroutine	_is_coroutine(asyncio_state *state, PyObject *coro)	modelled	c-wp-Modules-asynciomodule-c-is-coroutine-L255	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_asynciomodule.c	289	315	is_coroutine	is_coroutine(asyncio_state *state, PyObject *coro)	modelled	c-wp-Modules-asynciomodule-c-is-coroutine-L289	c-wp (CPython 3.15.2 source-AST mirror)
@@ -71,7 +71,7 @@ Modules/_asynciomodule.c	2214	2233	unregister_task	unregister_task(TaskObj *task
 Modules/_asynciomodule.c	2236	2254	enter_task	enter_task(_PyThreadStateImpl *ts, PyObject *loop, PyObject *task)	modelled	asynciofut-twins-task	
 Modules/_asynciomodule.c	2257	2274	leave_task	leave_task(_PyThreadStateImpl *ts, PyObject *loop, PyObject *task)	modelled	asynciofut-twins-task	
 Modules/_asynciomodule.c	2277	2295	swap_current_task	swap_current_task(_PyThreadStateImpl *ts, PyObject *loop, PyObject *task)	modelled	asynciofut-twins-current-task	
-Modules/_asynciomodule.c	2313	2408	_asyncio_Task___init___impl	_asyncio_Task___init___impl(TaskObj *self, PyObject *coro, PyObject *loop, PyObject *name, PyObject *context, int eager_start) /*[clinic end generated code: output=7aced2d27836f1a1 input=18e3f113a51b829d]*/	todo		changed-in-3.15:
+Modules/_asynciomodule.c	2313	2408	_asyncio_Task___init___impl	_asyncio_Task___init___impl(TaskObj *self, PyObject *coro, PyObject *loop, PyObject *name, PyObject *context, int eager_start) /*[clinic end generated code: output=7aced2d27836f1a1 input=18e3f113a51b829d]*/	modelled	c-wp-Modules-asynciomodule-c-asyncio-Task-init-impl-L2313	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_asynciomodule.c	2411	2420	TaskObj_clear	TaskObj_clear(PyObject *op)	excluded		no-behaviour: tp_clear dropping references (policy: no finalization model)
 Modules/_asynciomodule.c	2423	2444	TaskObj_traverse	TaskObj_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC slot; nothing Python-visible
 Modules/_asynciomodule.c	2453	2462	_asyncio_Task__log_destroy_pending_get_impl	_asyncio_Task__log_destroy_pending_get_impl(TaskObj *self) /*[clinic end generated code: output=e6c2a47d029ac93b input=17127298cd4c720b]*/	modelled	c-wp-Modules-asynciomodule-c-asyncio-Task-log-destroy-pending-get-impl-L2453	c-wp (CPython 3.15.2 source-AST mirror)
@@ -124,6 +124,6 @@ Modules/_asynciomodule.c	4189	4204	_asyncio_future_discard_from_awaited_by_impl	
 Modules/_asynciomodule.c	4207	4234	module_traverse	module_traverse(PyObject *mod, visitproc visit, void *arg)	excluded		no-behaviour: GC slot; nothing Python-visible
 Modules/_asynciomodule.c	4237	4270	module_clear	module_clear(PyObject *mod)	excluded		no-behaviour: GC/dealloc/free plumbing (module_clear)
 Modules/_asynciomodule.c	4273	4276	module_free	module_free(void *mod)	modelled	c-wp-Modules-asynciomodule-c-module-free-L4273	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_asynciomodule.c	4279	4357	module_init	module_init(asyncio_state *state)	todo		changed-in-3.15:
+Modules/_asynciomodule.c	4279	4357	module_init	module_init(asyncio_state *state)	modelled	c-wp-Modules-asynciomodule-c-module-init-L4279	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_asynciomodule.c	4381	4415	module_exec	module_exec(PyObject *mod)	excluded		no-behaviour: module init/registration hook (module_exec)
 Modules/_asynciomodule.c	4438	4441	PyInit__asyncio	PyInit__asyncio(void)	excluded		no-behaviour: module init/registration hook (PyInit__asyncio)

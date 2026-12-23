@@ -1,0 +1,3 @@
+file	line	name	verdict	mirror	property	settled	reason
+Python/dynamic_annotations.c	117	GetRunningOnValgrind	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/signal/icache/valgrind/locale/CLI runtime binding in Python/dynamic_annotations.c (GetRunningOnValgrind)
+Python/dynamic_annotations.c	144	RunningOnValgrind	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/signal/icache/valgrind/locale/CLI runtime binding in Python/dynamic_annotations.c (RunningOnValgrind)

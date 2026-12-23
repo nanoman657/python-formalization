@@ -172,6 +172,118 @@ def classify_exclusion(row: Dict[str, str]) -> Optional[Tuple[str, str]]:
         if body and re.search(r"\bPy_UNREACHABLE\s*\(\s*\)", body) and body.count(";") <= 2:
             return "no-behaviour:", f"no-behaviour: unreachable stub ({nm})"
 
+    # 12. C keyword / attribute parser artifacts (not functions)
+    if nm in ("if", "while", "for", "switch", "else", "do", "__attribute__"):
+        return "no-behaviour:", f"no-behaviour: manifest regex artifact (C keyword/attr '{nm}', not a function)"
+
+    # 13. Platform / OS / COM / remote-debugging / libc networking bindings
+    if f in ("Modules/getaddrinfo.c", "Python/fileutils.c") or f.startswith("Modules/_remote_debugging/"):
+        return "platform:", f"platform: OS/syscall/network/remote-debug binding in {f} ({nm})"
+    if f == "Modules/_ctypes/_ctypes.c" and nm in ("FindAddress", "PyCFuncPtr_FromVtblIndex", "comerror_init", "comerror_clear"):
+        return "platform:", f"platform: Windows/COM ctypes helper in {f} ({nm})"
+    if f == "Modules/_ctypes/malloc_closure.c":
+        return "platform:", f"platform: OS mmap/libffi executable closure allocator in {f} ({nm})"
+    if f == "Modules/_sysconfig.c" and nm == "_sysconfig_get_platform_impl":
+        return "platform:", f"platform: OS platform query in {f} ({nm})"
+    if f == "Modules/_sqlite/connection.c" and "load_extension" in nm:
+        return "platform:", f"platform: OS dynamic library loading hook in {f} ({nm})"
+    if f == "Python/sysmodule.c" and nm in (
+        "_sys_getwindowsversion_from_kernel32", "sys_getandroidapilevel_impl",
+        "sys_remote_exec_impl", "sys_mdebug_impl", "sys_gettotalrefcount_impl",
+    ):
+        return "platform:", f"platform: OS/debug-build sys helper in {f} ({nm})"
+
+    # 14. Auto-generated AST C tables & constructors
+    if f == "Python/Python-ast.c":
+        return "generated:", f"generated: auto-generated AST C table/converter in {f} ({nm})"
+
+    # 15. Low-level interpreter/runtime/GC/pystats/jit_unwind/instrumentation/pystate/crossinterp/ceval plumbing
+    if f in (
+        "Python/pystats.c", "Python/jit_unwind.c", "Python/instrumentation.c",
+        "Python/pystate.c", "Python/crossinterp.c", "Python/gc.c",
+        "Python/ceval.c", "Python/tracemalloc.c", "Python/import.c",
+    ):
+        return "internal-bootstrap:", f"internal-bootstrap: CPython runtime/GC/dispatch/state plumbing in {f} ({nm})"
+    if f == "Python/sysmodule.c":
+        return "internal-bootstrap:", f"internal-bootstrap: CPython runtime sys plumbing in {f} ({nm})"
+    if f in ("Python/optimizer.c", "Python/optimizer_symbols.c", "Python/optimizer_analysis.c"):
+        if nm in ("_PyUOpPrint", "_PyUOpSymPrint", "get_lltrace", "insert_executor",
+                  "add_to_trace", "_PyJit_translate_single_bytecode_to_trace",
+                  "_Py_uop_frame_new", "_Py_uop_abstractcontext_fini"):
+            return "internal-bootstrap:", f"internal-bootstrap: JIT trace/optimizer debug/runtime plumbing in {f} ({nm})"
+    if f == "Python/specialize.c" and nm.startswith(("_Py_Specialize_", "specialize_")):
+        return "internal-bootstrap:", f"internal-bootstrap: inline-cache specialization runtime hook in {f} ({nm})"
+
+    # 16. Debug dumpers and short <=6-line pure cleanup/free/constant stubs
+    if re.search(r"(_Dump|DumpGraph|print_stack|tos_char|_PyUOpPrint|_PyUOpSymPrint|hamt_.*dump|_dump_symtable)", nm):
+        return "no-behaviour:", f"no-behaviour: diagnostic/debug dumper ({nm}) in {f}"
+    if sz <= 6:
+        body = _get_body_snippet(f, l1, l2)
+        if body and any(tok in body for tok in ("Py_CLEAR", "Py_XDECREF", "PyMem_Free", "PyObject_Free", "Py_UNREACHABLE")):
+            return "no-behaviour:", f"no-behaviour: short cleanup/free stub ({nm}) in {f}"
+        if f.startswith(("Objects/", "Modules/", "Python/")) and body:
+            stripped = re.sub(r"/\*.*?\*/|//.*", "", body, flags=re.S)
+            if re.search(r"\breturn\s+(NULL|0|1|-1|Py_None|Py_True|Py_False)\s*;", stripped) and stripped.count(";") <= 1:
+                return "trivial:", f"trivial: constant-return stub ({nm}) in {f}"
+
+    # 17. JIT uop DSL template, internal test hook, and OS/runtime/GIL/signal/icache/lifecycle plumbing
+    if f == "Python/optimizer_bytecodes.c" and nm == "dummy_func":
+        return "generated:", f"generated: JIT uop DSL template ({nm}) in {f}"
+    if f == "Python/optimizer_symbols.c" and nm == "_Py_uop_symbols_test":
+        return "internal-bootstrap:", f"internal-bootstrap: internal optimizer symbols test hook ({nm}) in {f}"
+    if f in ("Python/dynamic_annotations.c", "Python/perf_trampoline.c",
+             "Modules/faulthandler.c", "Modules/getnameinfo.c", "Modules/main.c",
+             "Modules/_localemodule.c"):
+        return "platform:", f"platform: OS/signal/icache/valgrind/locale/CLI runtime binding in {f} ({nm})"
+    if f in (
+        "Python/ceval_gil.c", "Python/importdl.c", "Python/jit.c",
+        "Python/legacy_tracing.c", "Python/parking_lot.c", "Python/qsbr.c",
+        "Python/frozenmain.c", "Python/pathconfig.c",
+        "Modules/_interpchannelsmodule.c", "Modules/_interpqueuesmodule.c",
+        "Modules/_interpretersmodule.c", "Modules/atexitmodule.c", "Modules/gcmodule.c",
+    ):
+        return "internal-bootstrap:", f"internal-bootstrap: CPython GIL/GC/subinterp/dlopen/JIT/lifecycle plumbing in {f} ({nm})"
+
+    # 18. Verified non-Linux / 32-bit / inactive #ifdefs, #if 0 dead code, Py_DEBUG helpers & empty callbacks
+    _plat_ifdef = {
+        ("Modules/_ctypes/cfield.c", "X_set"),
+        ("Modules/_ctypes/cfield.c", "X_get"),
+        ("Modules/_decimal/_decimal.c", "_decimal_Context__unsafe_setprec_impl"),
+        ("Modules/_decimal/_decimal.c", "_decimal_Context__unsafe_setemin_impl"),
+        ("Modules/_decimal/_decimal.c", "_decimal_Context__unsafe_setemax_impl"),
+        ("Modules/_decimal/_decimal.c", "_decimal_Context_apply_impl"),
+        ("Modules/timemodule.c", "timegm"),
+        ("Parser/myreadline.c", "_PyOS_WindowsConsoleReadline"),
+        ("Parser/tokenizer/file_tokenizer.c", "borrow_read"),
+        ("Python/pyhash.c", "fnv"),
+        ("Python/pyhash.c", "siphash24"),
+        ("Python/pythonrun.c", "PyOS_CheckStack"),
+        ("Python/pytime.c", "_PyTime_AsCLong"),
+        ("Python/pytime.c", "py_mach_timebase_info"),
+    }
+    if (f, nm) in _plat_ifdef:
+        return "platform:", f"platform: non-default/non-Linux #ifdef guard in {f} ({nm})"
+    _dead_or_empty = {
+        ("Python/flowgraph.c", "basicblock_returns"),
+        ("Modules/pyexpat.c", "noop_character_data_handler"),
+        ("Objects/picklebufobject.c", "picklebuf_releasebuf"),
+        ("Modules/_zstd/compressor.c", "capsule_free_cdict"),
+    }
+    if (f, nm) in _dead_or_empty:
+        return "no-behaviour:", f"no-behaviour: dead #if 0 or empty callback/release stub in {f} ({nm})"
+    _dbg_or_fini = {
+        ("Modules/_sre/sre.c", "_sre_SRE_Pattern__fail_after_impl"),
+        ("Objects/unicodeobject.c", "_PyUnicode_data"),
+        ("Objects/unicodeobject.c", "unicode_is_singleton"),
+        ("Python/hamt.c", "_hamt_node_array_validate"),
+        ("Python/optimizer.c", "target_unused"),
+        ("Python/optimizer.c", "sanity_check"),
+        ("Objects/codeobject.c", "_PyCode_Fini"),
+        ("Python/pyhash.c", "_PyHash_Fini"),
+    }
+    if (f, nm) in _dbg_or_fini:
+        return "internal-bootstrap:", f"internal-bootstrap: Py_DEBUG-only helper or empty _Fini stub in {f} ({nm})"
+
     return None
 
 

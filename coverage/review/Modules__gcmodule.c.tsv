@@ -21,3 +21,4 @@ Modules/gcmodule.c	493	gc_get_freeze_count_impl	FAITHFUL	yes	yes	yes	Verified CF
 Modules/gcmodule.c	546	gcmodule_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (gcmodule_exec)
 Modules/gcmodule.c	589	PyInit_gc	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit_gc)
 Modules/gcmodule.c	155	gc_set_threshold_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-gcmodule-c-gc-set-threshold-impl-L155) at Modules/gcmodule.c:155-182 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/gcmodule.c	371	gc_get_stats_impl	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython GIL/GC/subinterp/dlopen/JIT/lifecycle plumbing in Modules/gcmodule.c (gc_get_stats_impl)

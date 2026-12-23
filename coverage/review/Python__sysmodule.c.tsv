@@ -137,3 +137,10 @@ Python/sysmodule.c	4259	_PySys_SetPreliminaryStderr	FAITHFUL	yes	yes	yes	Verifie
 Python/sysmodule.c	4352	_PySys_Create	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-sysmodule-c-PySys-Create-L4352) at Python/sysmodule.c:4352-4436 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/sysmodule.c	4524	PySys_SetArgvEx	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-sysmodule-c-PySys-SetArgvEx-L4524) at Python/sysmodule.c:4524-4568 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/sysmodule.c	4643	sys_write	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-sysmodule-c-sys-write-L4643) at Python/sysmodule.c:4643-4664 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/sysmodule.c	1649	_sys_getwindowsversion_from_kernel32	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/debug-build sys helper in Python/sysmodule.c (_sys_getwindowsversion_from_kernel32)
+Python/sysmodule.c	1885	sys_mdebug_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/debug-build sys helper in Python/sysmodule.c (sys_mdebug_impl)
+Python/sysmodule.c	2041	sys_gettotalrefcount_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/debug-build sys helper in Python/sysmodule.c (sys_gettotalrefcount_impl)
+Python/sysmodule.c	2351	sys_getandroidapilevel_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/debug-build sys helper in Python/sysmodule.c (sys_getandroidapilevel_impl)
+Python/sysmodule.c	2498	sys_remote_exec_impl	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/debug-build sys helper in Python/sysmodule.c (sys_remote_exec_impl)
+Python/sysmodule.c	3821	make_abi_info	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime sys plumbing in Python/sysmodule.c (make_abi_info)
+Python/sysmodule.c	4164	_PySys_UpdateConfig	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: CPython runtime sys plumbing in Python/sysmodule.c (_PySys_UpdateConfig)

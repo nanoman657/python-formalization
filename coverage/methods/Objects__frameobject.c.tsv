@@ -6,7 +6,7 @@ Objects/frameobject.c	188	217	framelocalsproxy_getitem	framelocalsproxy_getitem(
 Objects/frameobject.c	220	244	add_overwritten_fast_local	add_overwritten_fast_local(PyFrameObject *frame, PyObject *obj)	modelled	c-wp-Objects-frameobject-c-add-overwritten-fast-local-L220	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/frameobject.c	247	321	framelocalsproxy_setitem	framelocalsproxy_setitem(PyObject *self, PyObject *key, PyObject *value)	modelled	c-wp-Objects-frameobject-c-framelocalsproxy-setitem-L247	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/frameobject.c	324	370	framelocalsproxy_merge	framelocalsproxy_merge(PyObject* self, PyObject* other)	modelled	c-wp-Objects-frameobject-c-framelocalsproxy-merge-L324	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/frameobject.c	373	409	framelocalsproxy_keys	framelocalsproxy_keys(PyObject *self, PyObject *Py_UNUSED(ignored))	todo		
+Objects/frameobject.c	373	409	framelocalsproxy_keys	framelocalsproxy_keys(PyObject *self, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Objects-frameobject-c-framelocalsproxy-keys-L373	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/frameobject.c	412	418	framelocalsproxy_dealloc	framelocalsproxy_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (framelocalsproxy_dealloc)
 Objects/frameobject.c	421	451	framelocalsproxy_new	framelocalsproxy_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	modelled	c-wp-Objects-frameobject-c-framelocalsproxy-new-L421	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/frameobject.c	454	459	framelocalsproxy_tp_clear	framelocalsproxy_tp_clear(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (framelocalsproxy_tp_clear)
@@ -16,8 +16,8 @@ Objects/frameobject.c	484	512	framelocalsproxy_richcompare	framelocalsproxy_rich
 Objects/frameobject.c	515	540	framelocalsproxy_repr	framelocalsproxy_repr(PyObject *self)	modelled	c-wp-Objects-frameobject-c-framelocalsproxy-repr-L515	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/frameobject.c	543	565	framelocalsproxy_or	framelocalsproxy_or(PyObject *self, PyObject *other)	modelled	c-wp-Objects-frameobject-c-framelocalsproxy-or-L543	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/frameobject.c	568	579	framelocalsproxy_inplace_or	framelocalsproxy_inplace_or(PyObject *self, PyObject *other)	modelled	c-wp-Objects-frameobject-c-framelocalsproxy-inplace-or-L568	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/frameobject.c	582	617	framelocalsproxy_values	framelocalsproxy_values(PyObject *self, PyObject *Py_UNUSED(ignored))	todo		
-Objects/frameobject.c	620	671	framelocalsproxy_items	framelocalsproxy_items(PyObject *self, PyObject *Py_UNUSED(ignored))	todo		changed-in-3.15:
+Objects/frameobject.c	582	617	framelocalsproxy_values	framelocalsproxy_values(PyObject *self, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Objects-frameobject-c-framelocalsproxy-values-L582	c-wp (CPython 3.15.2 source-AST mirror)
+Objects/frameobject.c	620	671	framelocalsproxy_items	framelocalsproxy_items(PyObject *self, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Objects-frameobject-c-framelocalsproxy-items-L620	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/frameobject.c	674	691	framelocalsproxy_length	framelocalsproxy_length(PyObject *self)	modelled	c-wp-Objects-frameobject-c-framelocalsproxy-length-L674	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/frameobject.c	694	712	framelocalsproxy_contains	framelocalsproxy_contains(PyObject *self, PyObject *key)	modelled	c-wp-Objects-frameobject-c-framelocalsproxy-contains-L694	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/frameobject.c	714	721	framelocalsproxy___contains__	static PyObject* framelocalsproxy___contains__(PyObject *self, PyObject *key)	modelled	c-wp-Objects-frameobject-c-framelocalsproxy-contains-L714	c-wp (CPython 3.15.2 source-AST mirror)
@@ -45,9 +45,9 @@ Objects/frameobject.c	1227	1230	top_of_stack	top_of_stack(int64_t stack)	modelle
 Objects/frameobject.c	1233	1237	peek	peek(int64_t stack, int n)	modelled	bytecode-flineno-stack-swap,bytecode-frame-swap-shallow	
 Objects/frameobject.c	1240	1249	stack_swap	stack_swap(int64_t stack, int n)	modelled	bytecode-flineno-stack-swap,bytecode-flineno-swap-overflow,bytecode-frame-swap-shallow	
 Objects/frameobject.c	1252	1262	pop_to_level	pop_to_level(int64_t stack, int level) {	modelled	bytecode-flineno-stack-swap	
-Objects/frameobject.c	1268	1282	tos_char	tos_char(int64_t stack) {	todo		
-Objects/frameobject.c	1285	1302	print_stack	print_stack(int64_t stack) {	todo		
-Objects/frameobject.c	1305	1311	print_stacks	print_stacks(int64_t *stacks, int n) {	todo		
+Objects/frameobject.c	1268	1282	tos_char	tos_char(int64_t stack) {	excluded		no-behaviour: diagnostic/debug dumper (tos_char) in Objects/frameobject.c
+Objects/frameobject.c	1285	1302	print_stack	print_stack(int64_t stack) {	excluded		no-behaviour: diagnostic/debug dumper (print_stack) in Objects/frameobject.c
+Objects/frameobject.c	1305	1311	print_stacks	print_stacks(int64_t *stacks, int n) {	excluded		no-behaviour: diagnostic/debug dumper (print_stacks) in Objects/frameobject.c
 Objects/frameobject.c	1316	1531	mark_stacks	mark_stacks(PyCodeObject *code_obj, int len)	modelled	bytecode-flineno-iter-index-as-object,bytecode-flineno-null-on-stack,bytecode-flineno-stack-swap	
 Objects/frameobject.c	1534	1552	compatible_stack	compatible_stack(int64_t from_stack, int64_t to_stack)	modelled	bytecode-flineno-null-on-stack,bytecode-flineno-stack-swap	
 Objects/frameobject.c	1555	1578	explain_incompatible_stack	explain_incompatible_stack(int64_t to_stack)	modelled	c-wp-Objects-frameobject-c-explain-incompatible-stack-L1555	c-wp (CPython 3.15.2 source-AST mirror)
@@ -71,7 +71,7 @@ Objects/frameobject.c	2173	2197	frame_init_get_vars	frame_init_get_vars(_PyInter
 Objects/frameobject.c	2201	2246	frame_get_var	frame_get_var(_PyInterpreterFrame *frame, PyCodeObject *co, int i, PyObject **pvalue)	modelled	c-wp-Objects-frameobject-c-frame-get-var-L2201	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/frameobject.c	2250	2269	_PyFrame_HasHiddenLocals	_PyFrame_HasHiddenLocals(_PyInterpreterFrame *frame)	modelled	c-wp-Objects-frameobject-c-PyFrame-HasHiddenLocals-L2250	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/frameobject.c	2273	2298	_PyFrame_GetLocals	_PyFrame_GetLocals(_PyInterpreterFrame *frame)	modelled	c-wp-Objects-frameobject-c-PyFrame-GetLocals-L2273	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/frameobject.c	2302	2332	PyFrame_GetVar	PyFrame_GetVar(PyFrameObject *frame_obj, PyObject *name)	todo		
+Objects/frameobject.c	2302	2332	PyFrame_GetVar	PyFrame_GetVar(PyFrameObject *frame_obj, PyObject *name)	modelled	c-wp-Objects-frameobject-c-PyFrame-GetVar-L2302	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/frameobject.c	2336	2345	PyFrame_GetVarString	PyFrame_GetVarString(PyFrameObject *frame, const char *name)	modelled	c-wp-Objects-frameobject-c-PyFrame-GetVarString-L2336	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/frameobject.c	2349	2354	PyFrame_FastToLocalsWithError	PyFrame_FastToLocalsWithError(PyFrameObject *f)	modelled	c-wp-Objects-frameobject-c-PyFrame-FastToLocalsWithError-L2349	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/frameobject.c	2357	2362	PyFrame_FastToLocals	PyFrame_FastToLocals(PyFrameObject *f)	modelled	c-wp-Objects-frameobject-c-PyFrame-FastToLocals-L2357	c-wp (CPython 3.15.2 source-AST mirror)

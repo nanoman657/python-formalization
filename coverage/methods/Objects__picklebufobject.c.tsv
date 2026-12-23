@@ -7,6 +7,6 @@ Objects/picklebufobject.c	95	100	picklebuf_traverse	picklebuf_traverse(PyObject 
 Objects/picklebufobject.c	103	108	picklebuf_clear	picklebuf_clear(PyObject *op)	modelled	c-wp-Objects-picklebufobject-c-picklebuf-clear-L103	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/picklebufobject.c	111	118	picklebuf_dealloc	picklebuf_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (picklebuf_dealloc)
 Objects/picklebufobject.c	123	132	picklebuf_getbuf	picklebuf_getbuf(PyObject *op, Py_buffer *view, int flags)	modelled	c-wp-Objects-picklebufobject-c-picklebuf-getbuf-L123	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/picklebufobject.c	135	142	picklebuf_releasebuf	picklebuf_releasebuf(PyObject *self, Py_buffer *view)	todo		
+Objects/picklebufobject.c	135	142	picklebuf_releasebuf	picklebuf_releasebuf(PyObject *self, Py_buffer *view)	excluded		no-behaviour: dead #if 0 or empty callback/release stub in Objects/picklebufobject.c (picklebuf_releasebuf)
 Objects/picklebufobject.c	152	184	picklebuf_raw	picklebuf_raw(PyObject *op, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Objects-picklebufobject-c-picklebuf-raw-L152	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/picklebufobject.c	193	198	picklebuf_release	picklebuf_release(PyObject *op, PyObject *Py_UNUSED(ignored))	modelled	c-wp-Objects-picklebufobject-c-picklebuf-release-L193	c-wp (CPython 3.15.2 source-AST mirror)

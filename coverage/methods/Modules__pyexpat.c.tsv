@@ -10,17 +10,17 @@ Modules/pyexpat.c	247	256	conv_string_to_unicode	conv_string_to_unicode(const XM
 Modules/pyexpat.c	259	262	conv_string_to_unicode_void	conv_string_to_unicode_void(void *arg)	modelled	c-wp-Modules-pyexpat-c-conv-string-to-unicode-void-L259	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	265	274	conv_string_len_to_unicode	conv_string_len_to_unicode(const XML_Char *str, int len)	modelled	c-wp-Modules-pyexpat-c-conv-string-len-to-unicode-L265	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	284	291	error_external_entity_ref_handler	error_external_entity_ref_handler(XML_Parser parser, const XML_Char *context, const XML_Char *base, const XML_Char *systemId, const XML_Char *publicId)	modelled	c-wp-Modules-pyexpat-c-error-external-entity-ref-handler-L284	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/pyexpat.c	300	303	noop_character_data_handler	noop_character_data_handler(void *userData, const XML_Char *data, int len)	todo		
+Modules/pyexpat.c	300	303	noop_character_data_handler	noop_character_data_handler(void *userData, const XML_Char *data, int len)	excluded		no-behaviour: dead #if 0 or empty callback/release stub in Modules/pyexpat.c (noop_character_data_handler)
 Modules/pyexpat.c	306	311	flag_error	flag_error(xmlparseobject *self)	modelled	c-wp-Modules-pyexpat-c-flag-error-L306	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	314	327	call_with_frame	call_with_frame(const char *funcname, int lineno, PyObject* func, PyObject* args, xmlparseobject *self)	modelled	c-wp-Modules-pyexpat-c-call-with-frame-L314	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	330	347	string_intern	string_intern(xmlparseobject *self, const char* str)	modelled	c-wp-Modules-pyexpat-c-string-intern-L330	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	353	394	call_character_handler	call_character_handler(xmlparseobject *self, const XML_Char *buffer, int len)	modelled	c-wp-Modules-pyexpat-c-call-character-handler-L353	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/pyexpat.c	397	406	flush_character_buffer	flush_character_buffer(xmlparseobject *self)	todo		changed-in-3.15:
+Modules/pyexpat.c	397	406	flush_character_buffer	flush_character_buffer(xmlparseobject *self)	modelled	c-wp-Modules-pyexpat-c-flush-character-buffer-L397	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	409	433	my_CharacterDataHandler	my_CharacterDataHandler(void *userData, const XML_Char *data, int len)	modelled	c-wp-Modules-pyexpat-c-my-CharacterDataHandler-L409	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	436	528	my_StartElementHandler	my_StartElementHandler(void *userData, const XML_Char *name, const XML_Char *atts[])	modelled	c-wp-Modules-pyexpat-c-my-StartElementHandler-L436	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	531	550	invalid_expat_handler_rv	invalid_expat_handler_rv(const char *name)	modelled	c-wp-Modules-pyexpat-c-invalid-expat-handler-rv-L531	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	661	690	conv_content_model	conv_content_model(XML_Content * const model, PyObject *(*conv_string)(void *))	modelled	c-wp-Modules-pyexpat-c-conv-content-model-L661	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/pyexpat.c	693	742	my_ElementDeclHandler	my_ElementDeclHandler(void *userData, const XML_Char *name, XML_Content *model)	todo		changed-in-3.15:
+Modules/pyexpat.c	693	742	my_ElementDeclHandler	my_ElementDeclHandler(void *userData, const XML_Char *name, XML_Content *model)	modelled	c-wp-Modules-pyexpat-c-my-ElementDeclHandler-L693	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	859	871	get_parse_result	get_parse_result(pyexpat_state *state, xmlparseobject *self, int rv)	modelled	c-wp-Modules-pyexpat-c-get-parse-result-L859	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	886	895	pyexpat_xmlparser_SetReparseDeferralEnabled_impl	pyexpat_xmlparser_SetReparseDeferralEnabled_impl(xmlparseobject *self, int enabled) /*[clinic end generated code: output=5ec539e3b63c8c49 input=6d3743500dcee799]*/	modelled	c-wp-Modules-pyexpat-c-pyexpat-xmlparser-SetReparseDeferralEnabled-impl-L886	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	905	909	pyexpat_xmlparser_GetReparseDeferralEnabled_impl	pyexpat_xmlparser_GetReparseDeferralEnabled_impl(xmlparseobject *self) /*[clinic end generated code: output=4e91312e88a595a8 input=ae02d7152ab9e2d0]*/	modelled	c-wp-Modules-pyexpat-c-pyexpat-xmlparser-GetReparseDeferralEnabled-impl-L905	c-wp (CPython 3.15.2 source-AST mirror)
@@ -64,7 +64,7 @@ Modules/pyexpat.c	2098	2126	add_submodule	add_submodule(PyObject *mod, const cha
 Modules/pyexpat.c	2198	2248	add_error	add_error(PyObject *errors_module, PyObject *codes_dict, PyObject *rev_codes_dict, size_t error_index)	modelled	c-wp-Modules-pyexpat-c-add-error-L2198	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	2251	2300	add_errors_module	add_errors_module(PyObject *mod)	modelled	c-wp-Modules-pyexpat-c-add-errors-module-L2251	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	2303	2335	add_model_module	add_model_module(PyObject *mod)	modelled	c-wp-Modules-pyexpat-c-add-model-module-L2303	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/pyexpat.c	2339	2364	add_features	add_features(PyObject *mod)	todo		
+Modules/pyexpat.c	2339	2364	add_features	add_features(PyObject *mod)	modelled	c-wp-Modules-pyexpat-c-add-features-L2339	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	2368	2377	pyexpat_capsule_destructor	pyexpat_capsule_destructor(PyObject *capsule)	modelled	c-wp-Modules-pyexpat-c-pyexpat-capsule-destructor-L2368	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/pyexpat.c	2381	2544	pyexpat_exec	pyexpat_exec(PyObject *mod)	excluded		no-behaviour: module init/registration hook (pyexpat_exec)
 Modules/pyexpat.c	2547	2554	pyexpat_traverse	pyexpat_traverse(PyObject *module, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (pyexpat_traverse)

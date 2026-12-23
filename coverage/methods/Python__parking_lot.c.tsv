@@ -5,7 +5,7 @@ Python/parking_lot.c	97	228	_PySemaphore_Wait	_PySemaphore_Wait(_PySemaphore *se
 Python/parking_lot.c	231	250	_PySemaphore_Wakeup	_PySemaphore_Wakeup(_PySemaphore *sema)	excluded		platform: OS thread/synchronization primitive in Python/parking_lot.c (_PySemaphore_Wakeup)
 Python/parking_lot.c	253	257	enqueue	enqueue(Bucket *bucket, const void *address, struct wait_entry *wait)	modelled	c-wp-Python-parking-lot-c-enqueue-L253	c-wp (CPython 3.15.2 source-AST mirror)
 Python/parking_lot.c	260	275	dequeue	dequeue(Bucket *bucket, const void *address)	modelled	c-wp-Python-parking-lot-c-dequeue-L260	c-wp (CPython 3.15.2 source-AST mirror)
-Python/parking_lot.c	278	292	dequeue_all	dequeue_all(Bucket *bucket, const void *address, struct llist_node *dst)	todo		
+Python/parking_lot.c	278	292	dequeue_all	dequeue_all(Bucket *bucket, const void *address, struct llist_node *dst)	excluded		internal-bootstrap: CPython GIL/GC/subinterp/dlopen/JIT/lifecycle plumbing in Python/parking_lot.c (dequeue_all)
 Python/parking_lot.c	296	305	atomic_memcmp	atomic_memcmp(const void *addr, const void *expected, size_t addr_size)	modelled	c-wp-Python-parking-lot-c-atomic-memcmp-L296	c-wp (CPython 3.15.2 source-AST mirror)
 Python/parking_lot.c	308	369	_PyParkingLot_Park	_PyParkingLot_Park(const void *addr, const void *expected, size_t size, PyTime_t timeout_ns, void *park_arg, int detach)	excluded		platform: OS thread/synchronization primitive in Python/parking_lot.c (_PyParkingLot_Park)
 Python/parking_lot.c	372	392	_PyParkingLot_Unpark	_PyParkingLot_Unpark(const void *addr, _Py_unpark_fn_t *fn, void *arg)	excluded		platform: OS thread/synchronization primitive in Python/parking_lot.c (_PyParkingLot_Unpark)

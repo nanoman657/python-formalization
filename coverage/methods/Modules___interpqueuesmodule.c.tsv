@@ -23,7 +23,7 @@ Modules/_interpqueuesmodule.c	480	488	_queueitem_popped	_queueitem_popped(_queue
 Modules/_interpqueuesmodule.c	491	516	_queueitem_clear_interpreter	_queueitem_clear_interpreter(_queueitem *item)	modelled	c-wp-Modules-interpqueuesmodule-c-queueitem-clear-interpreter-L491	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpqueuesmodule.c	538	554	_queue_init	_queue_init(_queue *queue, Py_ssize_t maxsize, struct _queuedefaults defaults)	modelled	c-wp-Modules-interpqueuesmodule-c-queue-init-L538	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpqueuesmodule.c	557	565	_queue_clear	_queue_clear(_queue *queue)	modelled	c-wp-Modules-interpqueuesmodule-c-queue-clear-L557	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_interpqueuesmodule.c	570	583	_queue_kill_and_wait	_queue_kill_and_wait(_queue *queue)	todo		
+Modules/_interpqueuesmodule.c	570	583	_queue_kill_and_wait	_queue_kill_and_wait(_queue *queue)	excluded		internal-bootstrap: CPython GIL/GC/subinterp/dlopen/JIT/lifecycle plumbing in Modules/_interpqueuesmodule.c (_queue_kill_and_wait)
 Modules/_interpqueuesmodule.c	586	597	_queue_mark_waiter	_queue_mark_waiter(_queue *queue, PyThread_type_lock parent_mutex)	modelled	c-wp-Modules-interpqueuesmodule-c-queue-mark-waiter-L586	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpqueuesmodule.c	600	611	_queue_unmark_waiter	_queue_unmark_waiter(_queue *queue, PyThread_type_lock parent_mutex)	modelled	c-wp-Modules-interpqueuesmodule-c-queue-unmark-waiter-L600	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpqueuesmodule.c	614	623	_queue_lock	_queue_lock(_queue *queue)	modelled	c-wp-Modules-interpqueuesmodule-c-queue-lock-L614	c-wp (CPython 3.15.2 source-AST mirror)
@@ -36,7 +36,7 @@ Modules/_interpqueuesmodule.c	726	737	_queue_get_count	_queue_get_count(_queue *
 Modules/_interpqueuesmodule.c	740	774	_queue_clear_interpreter	_queue_clear_interpreter(_queue *queue, int64_t interpid)	modelled	c-wp-Modules-interpqueuesmodule-c-queue-clear-interpreter-L740	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpqueuesmodule.c	789	804	_queuerefs_find	_queuerefs_find(_queueref *first, int64_t qid, _queueref **pprev)	modelled	c-wp-Modules-interpqueuesmodule-c-queuerefs-find-L789	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpqueuesmodule.c	807	830	_queuerefs_clear	_queuerefs_clear(_queueref *head)	modelled	c-wp-Modules-interpqueuesmodule-c-queuerefs-clear-L807	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_interpqueuesmodule.c	843	853	_queues_init	_queues_init(_queues *queues, PyThread_type_lock mutex)	todo		
+Modules/_interpqueuesmodule.c	843	853	_queues_init	_queues_init(_queues *queues, PyThread_type_lock mutex)	excluded		internal-bootstrap: CPython GIL/GC/subinterp/dlopen/JIT/lifecycle plumbing in Modules/_interpqueuesmodule.c (_queues_init)
 Modules/_interpqueuesmodule.c	856	870	_queues_fini	_queues_fini(_queues *queues, PyThread_type_lock *p_mutex)	modelled	c-wp-Modules-interpqueuesmodule-c-queues-fini-L856	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpqueuesmodule.c	873	882	_queues_next_id	_queues_next_id(_queues *queues) // needs lock	modelled	c-wp-Modules-interpqueuesmodule-c-queues-next-id-L873	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_interpqueuesmodule.c	885	903	_queues_lookup	_queues_lookup(_queues *queues, int64_t qid, _queue **res)	modelled	c-wp-Modules-interpqueuesmodule-c-queues-lookup-L885	c-wp (CPython 3.15.2 source-AST mirror)

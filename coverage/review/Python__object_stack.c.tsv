@@ -1,3 +1,5 @@
 file	line	name	verdict	mirror	property	settled	reason
 Python/object_stack.c	12	_PyObjectStackChunk_New	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-object-stack-c-PyObjectStackChunk-New-L12) at Python/object_stack.c:12-27 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/object_stack.c	30	_PyObjectStackChunk_Free	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-object-stack-c-PyObjectStackChunk-Free-L30) at Python/object_stack.c:30-34 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/object_stack.c	37	_PyObjectStack_Clear	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-object-stack-c-PyObjectStack-Clear-L37) at Python/object_stack.c:37-45 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/object_stack.c	48	_PyObjectStack_Merge	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-object-stack-c-PyObjectStack-Merge-L48) at Python/object_stack.c:48-66 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

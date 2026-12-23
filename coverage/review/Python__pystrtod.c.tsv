@@ -7,3 +7,4 @@ Python/pystrtod.c	524	remove_trailing_zeros	FAITHFUL	-	-	-	Exclusion reason veri
 Python/pystrtod.c	570	ensure_decimal_point	FAITHFUL	-	-	-	Exclusion reason verified: platform: compiled only when _PY_SHORT_FLOAT_REPR == 0, that is without IEEE 754 doubles and a usable FPU control word
 Python/pystrtod.c	685	_PyOS_ascii_formatd	FAITHFUL	-	-	-	Exclusion reason verified: platform: compiled only when _PY_SHORT_FLOAT_REPR == 0, that is without IEEE 754 doubles and a usable FPU control word
 Python/pystrtod.c	766	PyOS_double_to_string	FAITHFUL	-	-	-	Exclusion reason verified: platform: the version of PyOS_double_to_string for _PY_SHORT_FLOAT_REPR == 0, a build without the correctly rounded dtoa.c; no supported platform here uses it
+Python/pystrtod.c	985	format_float_short	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-pystrtod-c-format-float-short-L985) at Python/pystrtod.c:985-1234 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

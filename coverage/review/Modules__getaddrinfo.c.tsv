@@ -1,0 +1,7 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/getaddrinfo.c	210	gai_strerror	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/network/remote-debug binding in Modules/getaddrinfo.c (gai_strerror)
+Modules/getaddrinfo.c	218	freeaddrinfo	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/network/remote-debug binding in Modules/getaddrinfo.c (freeaddrinfo)
+Modules/getaddrinfo.c	232	str_isnumber	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/network/remote-debug binding in Modules/getaddrinfo.c (str_isnumber)
+Modules/getaddrinfo.c	245	getaddrinfo	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/network/remote-debug binding in Modules/getaddrinfo.c (getaddrinfo)
+Modules/getaddrinfo.c	504	get_name	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/network/remote-debug binding in Modules/getaddrinfo.c (get_name)
+Modules/getaddrinfo.c	545	get_addr	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/syscall/network/remote-debug binding in Modules/getaddrinfo.c (get_addr)

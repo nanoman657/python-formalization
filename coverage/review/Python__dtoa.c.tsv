@@ -11,3 +11,4 @@ Python/dtoa.c	2819	_PyDtoa_Init	FAITHFUL	-	-	-	Exclusion reason verified: intern
 Python/dtoa.c	2845	_PyDtoa_Fini	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: frees the p5s cache
 Python/dtoa.c	1040	d2b	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-dtoa-c-d2b-L1040) at Python/dtoa.c:1040-1082 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/dtoa.c	1142	quorem	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-dtoa-c-quorem-L1142) at Python/dtoa.c:1142-1205 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/dtoa.c	926	b2d	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-dtoa-c-b2d-L926) at Python/dtoa.c:926-958 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

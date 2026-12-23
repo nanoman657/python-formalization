@@ -6,3 +6,5 @@ Modules/_io/_iomodule.c	617	iomodule_free	FAITHFUL	yes	yes	yes	Verified CFunc so
 Modules/_io/_iomodule.c	651	iomodule_exec	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (iomodule_exec)
 Modules/_io/_iomodule.c	744	PyInit__io	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__io)
 Modules/_io/_iomodule.c	477	_io_text_encoding_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-io-iomodule-c-io-text-encoding-impl-L477) at Modules/_io/_iomodule.c:477-498 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_io/_iomodule.c	200	_io_open_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-io-iomodule-c-io-open-impl-L200) at Modules/_io/_iomodule.c:200-454 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Modules/_io/_iomodule.c	525	PyNumber_AsOff_t	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-io-iomodule-c-PyNumber-AsOff-t-L525) at Modules/_io/_iomodule.c:525-563 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

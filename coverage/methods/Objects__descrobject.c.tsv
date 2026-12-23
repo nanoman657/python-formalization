@@ -30,7 +30,7 @@ Objects/descrobject.c	536	573	wrapperdescr_call	wrapperdescr_call(PyObject *_des
 Objects/descrobject.c	577	581	method_get_doc	method_get_doc(PyObject *_descr, void *closure)	modelled	c-wp-Objects-descrobject-c-method-get-doc-L577	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	584	590	method_get_text_signature	method_get_text_signature(PyObject *_descr, void *closure)	modelled	c-wp-Objects-descrobject-c-method-get-text-signature-L584	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	593	618	calculate_qualname	calculate_qualname(PyDescrObject *descr)	modelled	c-wp-Objects-descrobject-c-calculate-qualname-L593	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/descrobject.c	621	627	descr_get_qualname	descr_get_qualname(PyObject *self, void *Py_UNUSED(ignored))	todo		
+Objects/descrobject.c	621	627	descr_get_qualname	descr_get_qualname(PyObject *self, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-descrobject-c-descr-get-qualname-L621	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	630	635	descr_reduce	descr_reduce(PyObject *self, PyObject *Py_UNUSED(ignored))	modelled	typeobj-reduce-getattr-descr	
 Objects/descrobject.c	656	663	member_get_doc	member_get_doc(PyObject *_descr, void *closure)	modelled	c-wp-Objects-descrobject-c-member-get-doc-L656	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	672	679	getset_get_doc	getset_get_doc(PyObject *self, void *closure)	modelled	c-wp-Objects-descrobject-c-getset-get-doc-L672	c-wp (CPython 3.15.2 source-AST mirror)
@@ -87,7 +87,7 @@ Objects/descrobject.c	1671	1682	property_name	property_name(propertyobject *prop
 Objects/descrobject.c	1685	1718	property_descr_get	property_descr_get(PyObject *self, PyObject *obj, PyObject *type)	modelled	typeobj-property-get	
 Objects/descrobject.c	1721	1783	property_descr_set	property_descr_set(PyObject *self, PyObject *obj, PyObject *value)	modelled	c-wp-Objects-descrobject-c-property-descr-set-L1721	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	1786	1821	property_copy	property_copy(PyObject *old, PyObject *get, PyObject *set, PyObject *del)	modelled	typeobj-property-copy-doc	
-Objects/descrobject.c	1861	1936	property_init_impl	property_init_impl(propertyobject *self, PyObject *fget, PyObject *fset, PyObject *fdel, PyObject *doc) /*[clinic end generated code: output=01a960742b692b57 input=dfb5dbbffc6932d5]*/	todo		
+Objects/descrobject.c	1861	1936	property_init_impl	property_init_impl(propertyobject *self, PyObject *fget, PyObject *fset, PyObject *fdel, PyObject *doc) /*[clinic end generated code: output=01a960742b692b57 input=dfb5dbbffc6932d5]*/	modelled	c-wp-Objects-descrobject-c-property-init-impl-L1861	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	1939	1951	property_get__name__	property_get__name__(PyObject *op, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-descrobject-c-property-get-name-L1939	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	1954	1959	property_set__name__	property_set__name__(PyObject *op, PyObject *value, void *Py_UNUSED(ignored))	modelled	c-wp-Objects-descrobject-c-property-set-name-L1954	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/descrobject.c	1962	1989	property_get___isabstractmethod__	property_get___isabstractmethod__(PyObject *op, void *closure)	modelled	c-wp-Objects-descrobject-c-property-get-isabstractmethod-L1962	c-wp (CPython 3.15.2 source-AST mirror)

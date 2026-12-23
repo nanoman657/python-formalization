@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Modules/_ctypes/cfield.c	26	32	pymem_destructor	static void pymem_destructor(PyObject *ptr)	modelled	c-wp-Modules-ctypes-cfield-c-pymem-destructor-L26	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_ctypes/cfield.c	67	234	PyCField_new_impl	PyCField_new_impl(PyTypeObject *type, PyObject *name, PyObject *proto, Py_ssize_t byte_size, Py_ssize_t byte_offset, Py_ssize_t index, int _internal_use, PyObject *bit_size_obj, PyObject *bit_offset_obj) /*[clinic end generated code: output=3f2885ee4108b6e2 input=b343436e33c0d782]*/	todo		
+Modules/_ctypes/cfield.c	67	234	PyCField_new_impl	PyCField_new_impl(PyTypeObject *type, PyObject *name, PyObject *proto, Py_ssize_t byte_size, Py_ssize_t byte_offset, Py_ssize_t index, int _internal_use, PyObject *bit_size_obj, PyObject *bit_offset_obj) /*[clinic end generated code: output=3f2885ee4108b6e2 input=b343436e33c0d782]*/	modelled	c-wp-Modules-ctypes-cfield-c-PyCField-new-impl-L67	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	237	244	_pack_legacy_size	_pack_legacy_size(CFieldObject *field)	modelled	c-wp-Modules-ctypes-cfield-c-pack-legacy-size-L237	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	247	267	PyCField_set_lock_held	PyCField_set_lock_held(PyObject *op, PyObject *inst, PyObject *value)	modelled	c-wp-Modules-ctypes-cfield-c-PyCField-set-lock-held-L247	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	270	277	PyCField_set	PyCField_set(PyObject *op, PyObject *inst, PyObject *value)	modelled	c-wp-Modules-ctypes-cfield-c-PyCField-set-L270	c-wp (CPython 3.15.2 source-AST mirror)
@@ -51,12 +51,12 @@ Modules/_ctypes/cfield.c	1251	1272	z_set	z_set(void *ptr, PyObject *value, Py_ss
 Modules/_ctypes/cfield.c	1275	1284	z_get	z_get(void *ptr, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-z-get-L1275	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	1288	1325	Z_set	Z_set(void *ptr, PyObject *value, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-Z-set-L1288	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	1328	1337	Z_get	Z_get(void *ptr, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-Z-get-L1328	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_ctypes/cfield.c	1343	1383	X_set	X_set(void *ptr, PyObject *value, Py_ssize_t size)	todo		
-Modules/_ctypes/cfield.c	1387	1399	X_get	X_get(void *ptr, Py_ssize_t size)	todo		
+Modules/_ctypes/cfield.c	1343	1383	X_set	X_set(void *ptr, PyObject *value, Py_ssize_t size)	excluded		platform: non-default/non-Linux #ifdef guard in Modules/_ctypes/cfield.c (X_set)
+Modules/_ctypes/cfield.c	1387	1399	X_get	X_get(void *ptr, Py_ssize_t size)	excluded		platform: non-default/non-Linux #ifdef guard in Modules/_ctypes/cfield.c (X_get)
 Modules/_ctypes/cfield.c	1404	1433	P_set	P_set(void *ptr, PyObject *value, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-P-set-L1404	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	1436	1443	P_get	P_get(void *ptr, Py_ssize_t size)	modelled	c-wp-Modules-ctypes-cfield-c-P-get-L1436	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_ctypes/cfield.c	1514	1541	_ctypes_fixint_fielddesc	_ctypes_fixint_fielddesc(Py_ssize_t nbytes, bool is_signed)	todo		
-Modules/_ctypes/cfield.c	1564	1756	_ctypes_init_fielddesc	_ctypes_init_fielddesc(void)	todo		changed-in-3.15:
+Modules/_ctypes/cfield.c	1514	1541	_ctypes_fixint_fielddesc	_ctypes_fixint_fielddesc(Py_ssize_t nbytes, bool is_signed)	modelled	c-wp-Modules-ctypes-cfield-c-ctypes-fixint-fielddesc-L1514	c-wp (CPython 3.15.2 source-AST mirror)
+Modules/_ctypes/cfield.c	1564	1756	_ctypes_init_fielddesc	_ctypes_init_fielddesc(void)	modelled	c-wp-Modules-ctypes-cfield-c-ctypes-init-fielddesc-L1564	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	1761	1763	_ctypes_get_simple_type_chars	_ctypes_get_simple_type_chars(void) {	modelled	c-wp-Modules-ctypes-cfield-c-ctypes-get-simple-type-chars-L1761	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	1766	1773	_ctypes_get_complex_type_formats	_ctypes_get_complex_type_formats(void) {	modelled	c-wp-Modules-ctypes-cfield-c-ctypes-get-complex-type-formats-L1766	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_ctypes/cfield.c	1776	1835	_ctypes_get_fielddesc	_ctypes_get_fielddesc(const char *fmt)	modelled	c-wp-Modules-ctypes-cfield-c-ctypes-get-fielddesc-L1776	c-wp (CPython 3.15.2 source-AST mirror)

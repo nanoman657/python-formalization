@@ -1,12 +1,12 @@
 file	line	endline	name	signature	status	entry	note
-Python/optimizer_symbols.c	64	71	get_lltrace	static inline int get_lltrace(void) {	todo		
-Python/optimizer_symbols.c	76	136	_PyUOpSymPrint	_PyUOpSymPrint(JitOptRef ref)	todo		changed-in-3.15: new function
+Python/optimizer_symbols.c	64	71	get_lltrace	static inline int get_lltrace(void) {	excluded		internal-bootstrap: JIT trace/optimizer debug/runtime plumbing in Python/optimizer_symbols.c (get_lltrace)
+Python/optimizer_symbols.c	76	136	_PyUOpSymPrint	_PyUOpSymPrint(JitOptRef ref)	excluded		internal-bootstrap: JIT trace/optimizer debug/runtime plumbing in Python/optimizer_symbols.c (_PyUOpSymPrint)
 Python/optimizer_symbols.c	148	151	allocation_base	allocation_base(JitOptContext *ctx)	modelled	c-wp-Python-optimizer-symbols-c-allocation-base-L148	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	154	159	out_of_space	out_of_space(JitOptContext *ctx)	modelled	c-wp-Python-optimizer-symbols-c-out-of-space-L154	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	162	165	out_of_space_ref	out_of_space_ref(JitOptContext *ctx)	modelled	c-wp-Python-optimizer-symbols-c-out-of-space-ref-L162	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	168	179	sym_new	sym_new(JitOptContext *ctx)	modelled	c-wp-Python-optimizer-symbols-c-sym-new-L168	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	181	185	make_const	static void make_const(JitOptSymbol *sym, PyObject *val)	modelled	c-wp-Python-optimizer-symbols-c-make-const-L181	c-wp (CPython 3.15.2 source-AST mirror)
-Python/optimizer_symbols.c	188	193	sym_set_bottom	sym_set_bottom(JitOptContext *ctx, JitOptSymbol *sym)	todo		
+Python/optimizer_symbols.c	188	193	sym_set_bottom	sym_set_bottom(JitOptContext *ctx, JitOptSymbol *sym)	modelled	c-wp-Python-optimizer-symbols-c-sym-set-bottom-L188	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	196	200	_Py_uop_sym_is_bottom	_Py_uop_sym_is_bottom(JitOptRef ref)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-is-bottom-L196	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	203	206	_Py_uop_sym_is_not_null	_Py_uop_sym_is_not_null(JitOptRef ref) {	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-is-not-null-L203	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	209	225	_Py_uop_sym_is_const	_Py_uop_sym_is_const(JitOptContext *ctx, JitOptRef ref)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-is-const-L209	c-wp (CPython 3.15.2 source-AST mirror)
@@ -51,10 +51,10 @@ Python/optimizer_symbols.c	1139	1206	_Py_uop_sym_set_recorded_value	_Py_uop_sym_
 Python/optimizer_symbols.c	1208	1267	_Py_uop_sym_set_recorded_gen_func	_Py_uop_sym_set_recorded_gen_func(JitOptContext *ctx, JitOptRef ref, PyFunctionObject *value)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-set-recorded-gen-func-L1208	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	1270	1323	_Py_uop_sym_set_recorded_type	_Py_uop_sym_set_recorded_type(JitOptContext *ctx, JitOptRef ref, PyTypeObject *type)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-set-recorded-type-L1270	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	1327	1350	_Py_uop_frame_new_from_symbol	_Py_uop_frame_new_from_symbol( JitOptContext *ctx, JitOptRef callable, JitOptRef *args, int arg_len)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-frame-new-from-symbol-L1327	c-wp (CPython 3.15.2 source-AST mirror)
-Python/optimizer_symbols.c	1354	1423	_Py_uop_frame_new	_Py_uop_frame_new( JitOptContext *ctx, PyCodeObject *co, JitOptRef *args, int arg_len)	todo		changed-in-3.15:
+Python/optimizer_symbols.c	1354	1423	_Py_uop_frame_new	_Py_uop_frame_new( JitOptContext *ctx, PyCodeObject *co, JitOptRef *args, int arg_len)	excluded		internal-bootstrap: JIT trace/optimizer debug/runtime plumbing in Python/optimizer_symbols.c (_Py_uop_frame_new)
 Python/optimizer_symbols.c	1426	1453	_Py_uop_sym_set_stack_depth	_Py_uop_sym_set_stack_depth(JitOptContext *ctx, int stack_depth, JitOptRef *current_sp) {	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-sym-set-stack-depth-L1426	c-wp (CPython 3.15.2 source-AST mirror)
-Python/optimizer_symbols.c	1457	1470	_Py_uop_abstractcontext_fini	_Py_uop_abstractcontext_fini(JitOptContext *ctx)	todo		
-Python/optimizer_symbols.c	1476	1508	_Py_uop_abstractcontext_init	_Py_uop_abstractcontext_init(JitOptContext *ctx, _PyBloomFilter *dependencies)	todo		changed-in-3.15:
-Python/optimizer_symbols.c	1511	1550	_Py_uop_frame_pop	_Py_uop_frame_pop(JitOptContext *ctx, PyCodeObject *co)	todo		changed-in-3.15:
+Python/optimizer_symbols.c	1457	1470	_Py_uop_abstractcontext_fini	_Py_uop_abstractcontext_fini(JitOptContext *ctx)	excluded		internal-bootstrap: JIT trace/optimizer debug/runtime plumbing in Python/optimizer_symbols.c (_Py_uop_abstractcontext_fini)
+Python/optimizer_symbols.c	1476	1508	_Py_uop_abstractcontext_init	_Py_uop_abstractcontext_init(JitOptContext *ctx, _PyBloomFilter *dependencies)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-abstractcontext-init-L1476	c-wp (CPython 3.15.2 source-AST mirror)
+Python/optimizer_symbols.c	1511	1550	_Py_uop_frame_pop	_Py_uop_frame_pop(JitOptContext *ctx, PyCodeObject *co)	modelled	c-wp-Python-optimizer-symbols-c-Py-uop-frame-pop-L1511	c-wp (CPython 3.15.2 source-AST mirror)
 Python/optimizer_symbols.c	1563	1571	make_bottom	make_bottom(JitOptContext *ctx)	modelled	c-wp-Python-optimizer-symbols-c-make-bottom-L1563	c-wp (CPython 3.15.2 source-AST mirror)
-Python/optimizer_symbols.c	1574	2119	_Py_uop_symbols_test	_Py_uop_symbols_test(PyObject *Py_UNUSED(self), PyObject *Py_UNUSED(ignored))	todo		changed-in-3.15:
+Python/optimizer_symbols.c	1574	2119	_Py_uop_symbols_test	_Py_uop_symbols_test(PyObject *Py_UNUSED(self), PyObject *Py_UNUSED(ignored))	excluded		internal-bootstrap: internal optimizer symbols test hook (_Py_uop_symbols_test) in Python/optimizer_symbols.c

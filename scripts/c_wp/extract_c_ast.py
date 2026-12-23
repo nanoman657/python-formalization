@@ -37,7 +37,6 @@ EXTRA_INCLUDE_DIRS = [
     "Modules/cjkcodecs",
     "Modules/_blake2",
     "Objects",
-    "Objects/stringlib",
     "Python",
     "Parser",
     "Include/internal/mimalloc",
@@ -86,10 +85,11 @@ def build_clang_cmd(src_path: pathlib.Path, orig_path: pathlib.Path, cpy: pathli
         f"-I{cpy}",
         f"-I{cpy / 'Include'}",
         f"-I{cpy / 'Include' / 'internal'}",
-        f"-I{orig_path.parent}",
     ]
+    if orig_path.parent.name != "stringlib":
+        cmd.append(f"-I{orig_path.parent}")
     for d in EXTRA_INCLUDE_DIRS:
-        if rel.startswith(d) or (d == "Objects/stringlib" and rel.startswith("Objects/") and "bytes" not in rel and "unicode" not in rel and "bytearray" not in rel):
+        if rel.startswith(d):
             p = cpy / d
             if p.is_dir():
                 cmd.append(f"-I{p}")
@@ -636,8 +636,8 @@ def lower_stmt(node: Optional[Dict[str, Any]], depth: int = 0, enum_vals: Option
     return {"k": "nop"}
 
 
-def collect_func_decls(ast: Dict[str, Any], target_path: pathlib.Path) -> Dict[str, List[Dict[str, Any]]]:
-    """Collect FunctionDecl definitions originating in target_path."""
+def collect_func_decls(ast: Dict[str, Any], target_path: pathlib.Path, allow_template_files: bool = False) -> Dict[str, List[Dict[str, Any]]]:
+    """Collect FunctionDecl definitions originating in target_path (or template wrappers when allow_template_files)."""
     by_name: Dict[str, List[Dict[str, Any]]] = {}
     target_str = str(target_path)
     target_base = target_path.name
@@ -656,9 +656,13 @@ def collect_func_decls(ast: Dict[str, Any], target_path: pathlib.Path) -> Dict[s
         nf = f if f else cur_file
         if nf and "c_wp_macro_stubs.h" in nf:
             continue
-        # If stubbed via #line, nf matches target_base; also allow matching when cur_file is empty
-        if nf and not (nf == target_str or nf.endswith("/" + target_base)):
-            continue
+        if allow_template_files:
+            if nf and nf.startswith("/usr/include/"):
+                continue
+        else:
+            # If stubbed via #line, nf matches target_base; also allow matching when cur_file is empty
+            if nf and not (nf == target_str or nf.endswith("/" + target_base)):
+                continue
         name = node.get("name", "")
         if name:
             by_name.setdefault(name, []).append(node)
@@ -688,10 +692,10 @@ def _match_rows_from_ast(
     enum_vals: Dict[str, int],
     alias_stringlib: bool = False,
 ) -> Tuple[List[Dict[str, Any]], List[Dict[str, str]]]:
-    decls = collect_func_decls(ast, orig_path)
+    decls = collect_func_decls(ast, orig_path, allow_template_files=alias_stringlib)
     if alias_stringlib:
         for nm, lst in list(decls.items()):
-            for pfx in ("ascii_", "asciilib_", "ucs1_", "ucs1lib_"):
+            for pfx in ("ascii_", "asciilib_", "ucs1_", "ucs1lib_", "ucs2_", "ucs2lib_", "ucs4_", "ucs4lib_"):
                 if nm.startswith(pfx):
                     decls.setdefault("stringlib_" + nm[len(pfx):], lst)
     extracted: List[Dict[str, Any]] = []
@@ -745,11 +749,14 @@ def _match_rows_from_ast(
     return extracted, still_unmatched
 
 
-def _run_stringlib_template_ast(orig_path: pathlib.Path, cpy: pathlib.Path) -> Tuple[Optional[Dict[str, Any]], str, str]:
-    """Wrap Objects/stringlib/*.h in a temp .c file with Python.h + asciilib.h."""
+def _run_stringlib_template_ast(orig_path: pathlib.Path, cpy: pathlib.Path, header_inc: str = "Objects/stringlib/asciilib.h") -> Tuple[Optional[Dict[str, Any]], str, str]:
+    """Wrap Objects/stringlib/*.h in a temp .c file with Python.h + template header."""
     wrapper = (
         '#include "Python.h"\n'
-        '#include "Objects/stringlib/asciilib.h"\n'
+        '#include "pycore_unicodeobject.h"\n'
+        '#include "pycore_bytesobject.h"\n'
+        '#include "pycore_bytes_methods.h"\n'
+        f'#include "{header_inc}"\n'
         f'#include "{STUBS_HEADER}"\n'
         f'#include "{orig_path}"\n'
     )
@@ -775,6 +782,129 @@ def _run_stringlib_template_ast(orig_path: pathlib.Path, cpy: pathlib.Path) -> T
             pass
 
 
+def _run_sre_template_ast(orig_path: pathlib.Path, cpy: pathlib.Path) -> Tuple[Optional[Dict[str, Any]], str, str]:
+    """Wrap Modules/_sre/sre_lib.h using the preamble of Modules/_sre/sre.c."""
+    sre_c = cpy / "Modules" / "_sre" / "sre.c"
+    if not sre_c.exists():
+        return None, "failed", "sre.c missing"
+    lines = sre_c.read_text(encoding="utf-8", errors="replace").splitlines(keepends=True)
+    cut = 0
+    for i, ln in enumerate(lines):
+        if 'include "sre_lib.h"' in ln:
+            cut = i
+            break
+    if cut == 0:
+        return None, "failed", "sre_lib.h include not found in sre.c"
+    preamble = "".join(lines[:cut])
+    wrapper = (
+        f'#line 1 "{sre_c}"\n'
+        + preamble
+        + f'#include "{STUBS_HEADER}"\n'
+        + f'#include "{orig_path}"\n'
+    )
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".c", dir=str(orig_path.parent), delete=False, encoding="utf-8") as tf:
+        tf.write(wrapper)
+        tmp_path = pathlib.Path(tf.name)
+    try:
+        cmd = build_clang_cmd(tmp_path, orig_path, cpy)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        if proc.stdout.strip():
+            try:
+                ast = json.loads(proc.stdout)
+                return ast, "sre_wrap" if proc.returncode == 0 else "sre_partial", ""
+            except json.JSONDecodeError as je:
+                return None, "failed", f"json:{je}; stderr:{proc.stderr[:200]}"
+        return None, "failed", proc.stderr[:250]
+    except Exception as e:
+        return None, "failed", str(e)
+    finally:
+        try:
+            tmp_path.unlink()
+        except OSError:
+            pass
+
+
+def _run_stringlib_bytes_ast(orig_path: pathlib.Path, cpy: pathlib.Path) -> Tuple[Optional[Dict[str, Any]], str, str]:
+    """Wrap Objects/stringlib/{ctype,count,find,replace,repr,split,fastsearch}.h using bytesobject.c conventions."""
+    extra_fs = '#include "Objects/stringlib/fastsearch.h"\n' if orig_path.name != "fastsearch.h" else ""
+    wrapper = (
+        '#include "Python.h"\n'
+        '#include "pycore_bytes_methods.h"\n'
+        '#define STRINGLIB_GET_EMPTY() NULL\n'
+        '#include "Objects/stringlib/stringdefs.h"\n'
+        '#define STRINGLIB_MUTABLE 0\n'
+        '#define STRINGLIB_WANT_CONTAINS_OBJ 1\n'
+        + extra_fs
+        + f'#include "{STUBS_HEADER}"\n'
+        + f'#include "{orig_path}"\n'
+    )
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".c", dir=str(orig_path.parent), delete=False, encoding="utf-8") as tf:
+        tf.write(wrapper)
+        tmp_path = pathlib.Path(tf.name)
+    try:
+        cmd = build_clang_cmd(tmp_path, orig_path, cpy)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        if proc.stdout.strip():
+            try:
+                ast = json.loads(proc.stdout)
+                return ast, "stringlib_bytes" if proc.returncode == 0 else "stringlib_bytes_partial", ""
+            except json.JSONDecodeError as je:
+                return None, "failed", f"json:{je}; stderr:{proc.stderr[:200]}"
+        return None, "failed", proc.stderr[:250]
+    except Exception as e:
+        return None, "failed", str(e)
+    finally:
+        try:
+            tmp_path.unlink()
+        except OSError:
+            pass
+
+
+def _run_unicode_stringlib_ast(orig_path: pathlib.Path, cpy: pathlib.Path, header_inc: str = "") -> Tuple[Optional[Dict[str, Any]], str, str]:
+    """Wrap Objects/stringlib/{unicode_format,codecs}.h using Objects/unicodeobject.c preamble."""
+    uni_c = cpy / "Objects" / "unicodeobject.c"
+    if not uni_c.exists():
+        return None, "failed", "unicodeobject.c missing"
+    target_inc = f'stringlib/{orig_path.name}'
+    lines = uni_c.read_text(encoding="utf-8", errors="replace").splitlines(keepends=True)
+    cut = 0
+    for i, ln in enumerate(lines):
+        if target_inc in ln and ln.lstrip().startswith("#include"):
+            cut = i
+            break
+    if cut == 0:
+        return None, "failed", f"{target_inc} include not found in unicodeobject.c"
+    preamble = "".join(lines[:cut])
+    inc_line = f'#include "{header_inc}"\n' if header_inc else ""
+    wrapper = (
+        f'#line 1 "{uni_c}"\n'
+        + preamble
+        + inc_line
+        + f'#include "{STUBS_HEADER}"\n'
+        + f'#include "{orig_path}"\n'
+    )
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".c", dir=str(orig_path.parent), delete=False, encoding="utf-8") as tf:
+        tf.write(wrapper)
+        tmp_path = pathlib.Path(tf.name)
+    try:
+        cmd = build_clang_cmd(tmp_path, orig_path, cpy)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        if proc.stdout.strip():
+            try:
+                ast = json.loads(proc.stdout)
+                return ast, "unicode_sl_wrap" if proc.returncode == 0 else "unicode_sl_partial", ""
+            except json.JSONDecodeError as je:
+                return None, "failed", f"json:{je}; stderr:{proc.stderr[:200]}"
+        return None, "failed", proc.stderr[:250]
+    except Exception as e:
+        return None, "failed", str(e)
+    finally:
+        try:
+            tmp_path.unlink()
+        except OSError:
+            pass
+
+
 def extract_file(rel_file: str, cpy: pathlib.Path = DEFAULT_CPY, status_filter: Optional[str] = "todo") -> Dict[str, Any]:
     orig_path = cpy / rel_file
     rows = load_tsv_rows(rel_file, status_filter=status_filter)
@@ -782,7 +912,11 @@ def extract_file(rel_file: str, cpy: pathlib.Path = DEFAULT_CPY, status_filter: 
         return {"file": rel_file, "mode": "missing", "error": "file not found", "total_rows": len(rows), "extracted": []}
 
     clinic = parse_clinic_file(orig_path)
-    ast, mode, err = run_clang_ast(orig_path, cpy, use_stubs=True)
+    is_stringlib_hdr = rel_file.startswith("Objects/stringlib/") and rel_file.endswith(".h")
+    if is_stringlib_hdr:
+        ast, mode, err = None, "stringlib", ""
+    else:
+        ast, mode, err = run_clang_ast(orig_path, cpy, use_stubs=True)
     extracted: List[Dict[str, Any]] = []
     remaining_rows = list(rows)
     enum_vals: Dict[str, int] = {}
@@ -792,22 +926,114 @@ def extract_file(rel_file: str, cpy: pathlib.Path = DEFAULT_CPY, status_filter: 
         got, remaining_rows = _match_rows_from_ast(remaining_rows, ast, orig_path, rel_file, clinic, enum_vals)
         extracted.extend(got)
 
-    # Header template wrapper for Objects/stringlib/*.h
-    if remaining_rows and rel_file.startswith("Objects/stringlib/") and rel_file.endswith(".h"):
-        ast_sl, mode_sl, err_sl = _run_stringlib_template_ast(orig_path, cpy)
-        if ast_sl is not None:
-            ev_sl = collect_enum_values(ast_sl)
-            for k, v in ev_sl.items():
+    # Header template wrapper for Modules/_sre/sre_lib.h
+    if remaining_rows and rel_file == "Modules/_sre/sre_lib.h":
+        ast_sre, mode_sre, err_sre = _run_sre_template_ast(orig_path, cpy)
+        if ast_sre is not None:
+            ev_sre = collect_enum_values(ast_sre)
+            for k, v in ev_sre.items():
                 enum_vals.setdefault(k, v)
-            got_sl, remaining_rows = _match_rows_from_ast(remaining_rows, ast_sl, orig_path, rel_file, clinic, enum_vals, alias_stringlib=True)
-            if got_sl:
-                extracted.extend(got_sl)
-                mode = f"{mode}+{mode_sl}"
+            decls_sre = collect_func_decls(ast_sre, orig_path)
+            # Alias sre_ucs1_X -> sre_X inside _match_rows_from_ast via temporary row rewrite
+            aliased_rows = []
+            orig_map = {}
+            for r in remaining_rows:
+                ar = dict(r)
+                if r["name"].startswith("sre_") and ("sre_ucs1_" + r["name"][4:]) in decls_sre:
+                    ar["name"] = "sre_ucs1_" + r["name"][4:]
+                    orig_map[ar["name"]] = r["name"]
+                aliased_rows.append(ar)
+            got_sre, rem_sre = _match_rows_from_ast(aliased_rows, ast_sre, orig_path, rel_file, clinic, enum_vals)
+            for g in got_sre:
+                if g["name"] in orig_map:
+                    g["name"] = orig_map[g["name"]]
+            restored_rem = []
+            for r in rem_sre:
+                rr = dict(r)
+                if rr["name"] in orig_map:
+                    rr["name"] = orig_map[rr["name"]]
+                restored_rem.append(rr)
+            if got_sre:
+                extracted.extend(got_sre)
+                remaining_rows = restored_rem
+                mode = f"{mode}+{mode_sre}"
         elif not err:
-            err = err_sl
+            err = err_sre
+
+    # Header template wrapper for Objects/stringlib/*.h
+    if remaining_rows and is_stringlib_hdr:
+        base_nm = orig_path.name
+        if base_nm in ("ctype.h", "count.h", "find.h", "replace.h", "repr.h", "split.h", "fastsearch.h"):
+            ast_b, mode_b, err_b = _run_stringlib_bytes_ast(orig_path, cpy)
+            if ast_b is not None:
+                ev_b = collect_enum_values(ast_b)
+                for k, v in ev_b.items():
+                    enum_vals.setdefault(k, v)
+                got_b, remaining_rows = _match_rows_from_ast(remaining_rows, ast_b, orig_path, rel_file, clinic, enum_vals, alias_stringlib=True)
+                if got_b:
+                    extracted.extend(got_b)
+                    mode = f"{mode}+{mode_b}"
+            elif not err:
+                err = err_b
+        if remaining_rows and base_nm in ("unicode_format.h", "codecs.h"):
+            uni_hdrs = ("",) if base_nm == "unicode_format.h" else ("Objects/stringlib/ucs4lib.h", "Objects/stringlib/ucs2lib.h", "Objects/stringlib/ucs1lib.h")
+            for uh in uni_hdrs:
+                if not remaining_rows:
+                    break
+                ast_u, mode_u, err_u = _run_unicode_stringlib_ast(orig_path, cpy, header_inc=uh)
+                if ast_u is not None:
+                    ev_u = collect_enum_values(ast_u)
+                    for k, v in ev_u.items():
+                        enum_vals.setdefault(k, v)
+                    decls_u = collect_func_decls(ast_u, orig_path, allow_template_files=True)
+                    # Also alias ucs2_/ucs4_/ucs1_ prefixes for codecs.h
+                    aliased_rows = []
+                    orig_map = {}
+                    for r in remaining_rows:
+                        ar = dict(r)
+                        if r["name"].startswith("stringlib_"):
+                            suf = r["name"][len("stringlib_"):]
+                            for pfx in ("ucs2lib_", "ucs4lib_", "ucs1lib_", "asciilib_", "ucs2_", "ucs4_", "ucs1_"):
+                                if (pfx + suf) in decls_u:
+                                    ar["name"] = pfx + suf
+                                    orig_map[ar["name"]] = r["name"]
+                                    break
+                        aliased_rows.append(ar)
+                    got_u, rem_u = _match_rows_from_ast(aliased_rows, ast_u, orig_path, rel_file, clinic, enum_vals, alias_stringlib=True)
+                    for g in got_u:
+                        if g["name"] in orig_map:
+                            g["name"] = orig_map[g["name"]]
+                    restored_rem = []
+                    for r in rem_u:
+                        rr = dict(r)
+                        if rr["name"] in orig_map:
+                            rr["name"] = orig_map[rr["name"]]
+                        restored_rem.append(rr)
+                    if got_u:
+                        extracted.extend(got_u)
+                        remaining_rows = restored_rem
+                        mode = f"{mode}+{mode_u}"
+                elif not err:
+                    err = err_u
+        for hdr_inc in ("Objects/stringlib/asciilib.h", "Objects/stringlib/ucs1lib.h", "Objects/stringlib/byteslib.h"):
+            if not remaining_rows:
+                break
+            if not (cpy / hdr_inc).exists():
+                continue
+            ast_sl, mode_sl, err_sl = _run_stringlib_template_ast(orig_path, cpy, header_inc=hdr_inc)
+            if ast_sl is not None:
+                ev_sl = collect_enum_values(ast_sl)
+                for k, v in ev_sl.items():
+                    enum_vals.setdefault(k, v)
+                got_sl, remaining_rows = _match_rows_from_ast(remaining_rows, ast_sl, orig_path, rel_file, clinic, enum_vals, alias_stringlib=True)
+                if got_sl:
+                    extracted.extend(got_sl)
+                    mode = f"{mode}+{mode_sl}"
+            elif not err:
+                err = err_sl
 
     # Secondary #ifdef fallback passes ONLY when relevant macro guards appear
-    if remaining_rows and not rel_file.endswith("bytecodes.c") and not (rel_file.startswith("Objects/stringlib/") and rel_file.endswith(".h")):
+    if remaining_rows and not rel_file.endswith("bytecodes.c") and not (rel_file.startswith("Objects/stringlib/") and rel_file.endswith(".h")) and rel_file != "Modules/_sre/sre_lib.h":
         src_text = orig_path.read_text(encoding="utf-8", errors="replace")
         fallback_specs = []
         if not extracted or any(m in src_text for m in ("_Py_TIER2", "Py_STATS", "_Py_JIT")):

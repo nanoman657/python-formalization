@@ -1,21 +1,21 @@
 file	line	endline	name	signature	status	entry	note
-Python/hamt.c	372	384	_hamt_node_array_validate	_hamt_node_array_validate(void *obj_raw)	todo		
+Python/hamt.c	372	384	_hamt_node_array_validate	_hamt_node_array_validate(void *obj_raw)	excluded		internal-bootstrap: Py_DEBUG-only helper or empty _Fini stub in Python/hamt.c (_hamt_node_array_validate)
 Python/hamt.c	395	427	hamt_hash	hamt_hash(PyObject *o)	modelled	c-wp-Python-hamt-c-hamt-hash-L395	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	430	433	hamt_mask	hamt_mask(int32_t hash, uint32_t shift)	modelled	c-wp-Python-hamt-c-hamt-mask-L430	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	436	439	hamt_bitpos	hamt_bitpos(int32_t hash, uint32_t shift)	modelled	c-wp-Python-hamt-c-hamt-bitpos-L436	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	442	445	hamt_bitindex	hamt_bitindex(uint32_t bitmap, uint32_t bit)	modelled	c-wp-Python-hamt-c-hamt-bitindex-L442	c-wp (CPython 3.15.2 source-AST mirror)
-Python/hamt.c	452	482	_hamt_dump_ident	_hamt_dump_ident(PyUnicodeWriter *writer, int level)	todo		
+Python/hamt.c	452	482	_hamt_dump_ident	_hamt_dump_ident(PyUnicodeWriter *writer, int level)	excluded		no-behaviour: diagnostic/debug dumper (_hamt_dump_ident) in Python/hamt.c
 Python/hamt.c	491	526	hamt_node_bitmap_new	hamt_node_bitmap_new(Py_ssize_t size)	modelled	c-wp-Python-hamt-c-hamt-node-bitmap-new-L491	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	529	532	hamt_node_bitmap_count	hamt_node_bitmap_count(PyHamtNode_Bitmap *node)	modelled	c-wp-Python-hamt-c-hamt-node-bitmap-count-L529	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	535	553	hamt_node_bitmap_clone	hamt_node_bitmap_clone(PyHamtNode_Bitmap *node)	modelled	c-wp-Python-hamt-c-hamt-node-bitmap-clone-L535	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	556	583	hamt_node_bitmap_clone_without	hamt_node_bitmap_clone_without(PyHamtNode_Bitmap *o, uint32_t bit)	modelled	c-wp-Python-hamt-c-hamt-node-bitmap-clone-without-L556	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	586	641	hamt_node_new_bitmap_or_collision	hamt_node_new_bitmap_or_collision(uint32_t shift, PyObject *key1, PyObject *val1, int32_t key2_hash, PyObject *key2, PyObject *val2)	modelled	c-wp-Python-hamt-c-hamt-node-new-bitmap-or-collision-L586	c-wp (CPython 3.15.2 source-AST mirror)
-Python/hamt.c	644	902	hamt_node_bitmap_assoc	hamt_node_bitmap_assoc(PyHamtNode_Bitmap *self, uint32_t shift, int32_t hash, PyObject *key, PyObject *val, int* added_leaf)	todo		
+Python/hamt.c	644	902	hamt_node_bitmap_assoc	hamt_node_bitmap_assoc(PyHamtNode_Bitmap *self, uint32_t shift, int32_t hash, PyObject *key, PyObject *val, int* added_leaf)	modelled	c-wp-Python-hamt-c-hamt-node-bitmap-assoc-L644	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	905	1041	hamt_node_bitmap_without	hamt_node_bitmap_without(PyHamtNode_Bitmap *self, uint32_t shift, int32_t hash, PyObject *key, PyHamtNode **new_node)	modelled	c-wp-Python-hamt-c-hamt-node-bitmap-without-L905	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	1044	1092	hamt_node_bitmap_find	hamt_node_bitmap_find(PyHamtNode_Bitmap *self, uint32_t shift, int32_t hash, PyObject *key, PyObject **val)	modelled	c-wp-Python-hamt-c-hamt-node-bitmap-find-L1044	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	1095	1103	hamt_node_bitmap_traverse	hamt_node_bitmap_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (hamt_node_bitmap_traverse)
 Python/hamt.c	1106	1133	hamt_node_bitmap_dealloc	hamt_node_bitmap_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (hamt_node_bitmap_dealloc)
-Python/hamt.c	1137	1208	hamt_node_bitmap_dump	hamt_node_bitmap_dump(PyHamtNode_Bitmap *node, PyUnicodeWriter *writer, int level)	todo		
+Python/hamt.c	1137	1208	hamt_node_bitmap_dump	hamt_node_bitmap_dump(PyHamtNode_Bitmap *node, PyUnicodeWriter *writer, int level)	excluded		no-behaviour: diagnostic/debug dumper (hamt_node_bitmap_dump) in Python/hamt.c
 Python/hamt.c	1216	1242	hamt_node_collision_new	hamt_node_collision_new(int32_t hash, Py_ssize_t size)	modelled	c-wp-Python-hamt-c-hamt-node-collision-new-L1216	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	1245	1269	hamt_node_collision_find_index	hamt_node_collision_find_index(PyHamtNode_Collision *self, PyObject *key, Py_ssize_t *idx)	modelled	c-wp-Python-hamt-c-hamt-node-collision-find-index-L1245	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	1272	1373	hamt_node_collision_assoc	hamt_node_collision_assoc(PyHamtNode_Collision *self, uint32_t shift, int32_t hash, PyObject *key, PyObject *val, int* added_leaf)	modelled	c-wp-Python-hamt-c-hamt-node-collision-assoc-L1272	c-wp (CPython 3.15.2 source-AST mirror)
@@ -24,7 +24,7 @@ Python/hamt.c	1382	1467	hamt_node_collision_without	hamt_node_collision_without(
 Python/hamt.c	1470	1492	hamt_node_collision_find	hamt_node_collision_find(PyHamtNode_Collision *self, uint32_t shift, int32_t hash, PyObject *key, PyObject **val)	modelled	c-wp-Python-hamt-c-hamt-node-collision-find-L1470	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	1496	1504	hamt_node_collision_traverse	hamt_node_collision_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (hamt_node_collision_traverse)
 Python/hamt.c	1507	1519	hamt_node_collision_dealloc	hamt_node_collision_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (hamt_node_collision_dealloc)
-Python/hamt.c	1523	1556	hamt_node_collision_dump	hamt_node_collision_dump(PyHamtNode_Collision *node, PyUnicodeWriter *writer, int level)	todo		
+Python/hamt.c	1523	1556	hamt_node_collision_dump	hamt_node_collision_dump(PyHamtNode_Collision *node, PyUnicodeWriter *writer, int level)	excluded		no-behaviour: diagnostic/debug dumper (hamt_node_collision_dump) in Python/hamt.c
 Python/hamt.c	1564	1582	hamt_node_array_new	hamt_node_array_new(Py_ssize_t count)	modelled	c-wp-Python-hamt-c-hamt-node-array-new-L1564	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	1585	1605	hamt_node_array_clone	hamt_node_array_clone(PyHamtNode_Array *node)	modelled	c-wp-Python-hamt-c-hamt-node-array-clone-L1585	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	1608	1688	hamt_node_array_assoc	hamt_node_array_assoc(PyHamtNode_Array *self, uint32_t shift, int32_t hash, PyObject *key, PyObject *val, int* added_leaf)	modelled	c-wp-Python-hamt-c-hamt-node-array-assoc-L1608	c-wp (CPython 3.15.2 source-AST mirror)
@@ -32,25 +32,25 @@ Python/hamt.c	1691	1842	hamt_node_array_without	hamt_node_array_without(PyHamtNo
 Python/hamt.c	1845	1862	hamt_node_array_find	hamt_node_array_find(PyHamtNode_Array *self, uint32_t shift, int32_t hash, PyObject *key, PyObject **val)	modelled	c-wp-Python-hamt-c-hamt-node-array-find-L1845	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	1865	1873	hamt_node_array_traverse	hamt_node_array_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (hamt_node_array_traverse)
 Python/hamt.c	1876	1885	hamt_node_array_dealloc	hamt_node_array_dealloc(PyObject *self)	excluded		no-behaviour: GC/dealloc/free plumbing (hamt_node_array_dealloc)
-Python/hamt.c	1889	1929	hamt_node_array_dump	hamt_node_array_dump(PyHamtNode_Array *node, PyUnicodeWriter *writer, int level)	todo		
-Python/hamt.c	1937	1968	hamt_node_assoc	hamt_node_assoc(PyHamtNode *node, uint32_t shift, int32_t hash, PyObject *key, PyObject *val, int* added_leaf)	todo		
-Python/hamt.c	1971	1995	hamt_node_without	hamt_node_without(PyHamtNode *node, uint32_t shift, int32_t hash, PyObject *key, PyHamtNode **new_node)	todo		
-Python/hamt.c	1998	2032	hamt_node_find	hamt_node_find(PyHamtNode *node, uint32_t shift, int32_t hash, PyObject *key, PyObject **val)	todo		
-Python/hamt.c	2036	2058	hamt_node_dump	hamt_node_dump(PyHamtNode *node, PyUnicodeWriter *writer, int level)	todo		
-Python/hamt.c	2070	2081	hamt_iterator_init	hamt_iterator_init(PyHamtIteratorState *iter, PyHamtNode *root)	todo		
+Python/hamt.c	1889	1929	hamt_node_array_dump	hamt_node_array_dump(PyHamtNode_Array *node, PyUnicodeWriter *writer, int level)	excluded		no-behaviour: diagnostic/debug dumper (hamt_node_array_dump) in Python/hamt.c
+Python/hamt.c	1937	1968	hamt_node_assoc	hamt_node_assoc(PyHamtNode *node, uint32_t shift, int32_t hash, PyObject *key, PyObject *val, int* added_leaf)	modelled	c-wp-Python-hamt-c-hamt-node-assoc-L1937	c-wp (CPython 3.15.2 source-AST mirror)
+Python/hamt.c	1971	1995	hamt_node_without	hamt_node_without(PyHamtNode *node, uint32_t shift, int32_t hash, PyObject *key, PyHamtNode **new_node)	modelled	c-wp-Python-hamt-c-hamt-node-without-L1971	c-wp (CPython 3.15.2 source-AST mirror)
+Python/hamt.c	1998	2032	hamt_node_find	hamt_node_find(PyHamtNode *node, uint32_t shift, int32_t hash, PyObject *key, PyObject **val)	modelled	c-wp-Python-hamt-c-hamt-node-find-L1998	c-wp (CPython 3.15.2 source-AST mirror)
+Python/hamt.c	2036	2058	hamt_node_dump	hamt_node_dump(PyHamtNode *node, PyUnicodeWriter *writer, int level)	excluded		no-behaviour: diagnostic/debug dumper (hamt_node_dump) in Python/hamt.c
+Python/hamt.c	2070	2081	hamt_iterator_init	hamt_iterator_init(PyHamtIteratorState *iter, PyHamtNode *root)	modelled	c-wp-Python-hamt-c-hamt-iterator-init-L2070	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2084	2118	hamt_iterator_bitmap_next	hamt_iterator_bitmap_next(PyHamtIteratorState *iter, PyObject **key, PyObject **val)	modelled	c-wp-Python-hamt-c-hamt-iterator-bitmap-next-L2084	c-wp (CPython 3.15.2 source-AST mirror)
-Python/hamt.c	2121	2142	hamt_iterator_collision_next	hamt_iterator_collision_next(PyHamtIteratorState *iter, PyObject **key, PyObject **val)	todo		
-Python/hamt.c	2145	2183	hamt_iterator_array_next	hamt_iterator_array_next(PyHamtIteratorState *iter, PyObject **key, PyObject **val)	todo		
+Python/hamt.c	2121	2142	hamt_iterator_collision_next	hamt_iterator_collision_next(PyHamtIteratorState *iter, PyObject **key, PyObject **val)	modelled	c-wp-Python-hamt-c-hamt-iterator-collision-next-L2121	c-wp (CPython 3.15.2 source-AST mirror)
+Python/hamt.c	2145	2183	hamt_iterator_array_next	hamt_iterator_array_next(PyHamtIteratorState *iter, PyObject **key, PyObject **val)	modelled	c-wp-Python-hamt-c-hamt-iterator-array-next-L2145	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2186	2206	hamt_iterator_next	hamt_iterator_next(PyHamtIteratorState *iter, PyObject **key, PyObject **val)	modelled	c-wp-Python-hamt-c-hamt-iterator-next-L2186	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2213	2247	_PyHamt_Assoc	_PyHamt_Assoc(PyHamtObject *o, PyObject *key, PyObject *val)	modelled	c-wp-Python-hamt-c-PyHamt-Assoc-L2213	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2250	2288	_PyHamt_Without	_PyHamt_Without(PyHamtObject *o, PyObject *key)	modelled	c-wp-Python-hamt-c-PyHamt-Without-L2250	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2291	2303	hamt_find	hamt_find(PyHamtObject *o, PyObject *key, PyObject **val)	modelled	c-wp-Python-hamt-c-hamt-find-L2291	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2307	2320	_PyHamt_Find	_PyHamt_Find(PyHamtObject *o, PyObject *key, PyObject **val)	modelled	c-wp-Python-hamt-c-PyHamt-Find-L2307	c-wp (CPython 3.15.2 source-AST mirror)
-Python/hamt.c	2324	2385	_PyHamt_Eq	_PyHamt_Eq(PyHamtObject *v, PyHamtObject *w)	todo		
+Python/hamt.c	2324	2385	_PyHamt_Eq	_PyHamt_Eq(PyHamtObject *v, PyHamtObject *w)	modelled	c-wp-Python-hamt-c-PyHamt-Eq-L2324	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2388	2391	_PyHamt_Len	_PyHamt_Len(PyHamtObject *o)	modelled	c-wp-Python-hamt-c-PyHamt-Len-L2388	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2394	2406	hamt_alloc	hamt_alloc(void)	modelled	c-wp-Python-hamt-c-hamt-alloc-L2394	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2412	2417	_PyHamt_New	_PyHamt_New(void)	modelled	c-wp-Python-hamt-c-PyHamt-New-L2412	c-wp (CPython 3.15.2 source-AST mirror)
-Python/hamt.c	2421	2442	hamt_dump	hamt_dump(PyHamtObject *self)	todo		
+Python/hamt.c	2421	2442	hamt_dump	hamt_dump(PyHamtObject *self)	excluded		no-behaviour: diagnostic/debug dumper (hamt_dump) in Python/hamt.c
 Python/hamt.c	2450	2459	hamt_baseiter_tp_clear	hamt_baseiter_tp_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (hamt_baseiter_tp_clear)
 Python/hamt.c	2462	2467	hamt_baseiter_tp_dealloc	hamt_baseiter_tp_dealloc(PyObject *it)	excluded		no-behaviour: GC/dealloc/free plumbing (hamt_baseiter_tp_dealloc)
 Python/hamt.c	2470	2475	hamt_baseiter_tp_traverse	hamt_baseiter_tp_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (hamt_baseiter_tp_traverse)
@@ -78,4 +78,4 @@ Python/hamt.c	2778	2782	hamt_py_delete	hamt_py_delete(PyObject *op, PyObject *ke
 Python/hamt.c	2785	2789	hamt_py_items	hamt_py_items(PyObject *op, PyObject *args)	modelled	c-wp-Python-hamt-c-hamt-py-items-L2785	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2792	2796	hamt_py_values	hamt_py_values(PyObject *op, PyObject *args)	modelled	c-wp-Python-hamt-c-hamt-py-values-L2792	c-wp (CPython 3.15.2 source-AST mirror)
 Python/hamt.c	2799	2803	hamt_py_keys	hamt_py_keys(PyObject *op, PyObject *Py_UNUSED(args))	modelled	c-wp-Python-hamt-c-hamt-py-keys-L2799	c-wp (CPython 3.15.2 source-AST mirror)
-Python/hamt.c	2807	2811	hamt_py_dump	hamt_py_dump(PyObject *op, PyObject *Py_UNUSED(args))	todo		
+Python/hamt.c	2807	2811	hamt_py_dump	hamt_py_dump(PyObject *op, PyObject *Py_UNUSED(args))	excluded		no-behaviour: diagnostic/debug dumper (hamt_py_dump) in Python/hamt.c

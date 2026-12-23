@@ -1,2 +1,3 @@
 file	line	name	verdict	mirror	property	settled	reason
 Modules/_statisticsmodule.c	156	PyInit__statistics	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: module init/registration hook (PyInit__statistics)
+Modules/_statisticsmodule.c	35	_statistics__normal_dist_inv_cdf_impl	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Modules-statisticsmodule-c-statistics-normal-dist-inv-cdf-impl-L35) at Modules/_statisticsmodule.c:35-126 with quantified non-hollow behavioral spec and 0-axiom Lean proof.

@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Objects/weakrefobject.c	42	57	_PyWeakref_GetWeakrefCount	_PyWeakref_GetWeakrefCount(PyObject *obj)	modelled	c-wp-Objects-weakrefobject-c-PyWeakref-GetWeakrefCount-L42	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/weakrefobject.c	62	75	init_weakref	init_weakref(PyWeakReference *self, PyObject *ob, PyObject *callback)	todo		
+Objects/weakrefobject.c	62	75	init_weakref	init_weakref(PyWeakReference *self, PyObject *ob, PyObject *callback)	modelled	c-wp-Objects-weakrefobject-c-init-weakref-L62	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/weakrefobject.c	79	103	clear_weakref_lock_held	clear_weakref_lock_held(PyWeakReference *self, PyObject **callback)	modelled	c-wp-Objects-weakrefobject-c-clear-weakref-lock-held-L79	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/weakrefobject.c	107	118	clear_weakref	clear_weakref(PyObject *op)	modelled	c-wp-Objects-weakrefobject-c-clear-weakref-L107	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/weakrefobject.c	133	138	_PyWeakref_ClearRef	_PyWeakref_ClearRef(PyWeakReference *self)	modelled	c-wp-Objects-weakrefobject-c-PyWeakref-ClearRef-L133	c-wp (CPython 3.15.2 source-AST mirror)
@@ -13,7 +13,7 @@ Objects/weakrefobject.c	205	213	weakref_hash	weakref_hash(PyObject *op)	modelled
 Objects/weakrefobject.c	216	242	weakref_repr	weakref_repr(PyObject *self)	modelled	c-wp-Objects-weakrefobject-c-weakref-repr-L216	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/weakrefobject.c	249	273	weakref_richcompare	weakref_richcompare(PyObject* self, PyObject* other, int op)	modelled	c-wp-Objects-weakrefobject-c-weakref-richcompare-L249	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/weakrefobject.c	281	302	get_basic_refs	get_basic_refs(PyWeakReference *head, PyWeakReference **refp, PyWeakReference **proxyp)	modelled	c-wp-Objects-weakrefobject-c-get-basic-refs-L281	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/weakrefobject.c	306	313	insert_after	insert_after(PyWeakReference *newref, PyWeakReference *prev)	todo		
+Objects/weakrefobject.c	306	313	insert_after	insert_after(PyWeakReference *newref, PyWeakReference *prev)	modelled	c-wp-Objects-weakrefobject-c-insert-after-L306	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/weakrefobject.c	319	328	insert_head	insert_head(PyWeakReference *newref, PyWeakReference **list)	modelled	c-wp-Objects-weakrefobject-c-insert-head-L319	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/weakrefobject.c	334	357	try_reuse_basic_ref	try_reuse_basic_ref(PyWeakReference *list, PyTypeObject *type, PyObject *callback)	modelled	c-wp-Objects-weakrefobject-c-try-reuse-basic-ref-L334	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/weakrefobject.c	360	363	is_basic_ref	is_basic_ref(PyWeakReference *ref)	modelled	c-wp-Objects-weakrefobject-c-is-basic-ref-L360	c-wp (CPython 3.15.2 source-AST mirror)

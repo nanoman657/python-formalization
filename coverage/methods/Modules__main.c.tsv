@@ -12,7 +12,7 @@ Modules/main.c	211	242	pymain_import_readline	pymain_import_readline(const PyCon
 Modules/main.c	246	289	pymain_run_command	pymain_run_command(wchar_t *command)	modelled	c-wp-Modules-main-c-pymain-run-command-L246	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/main.c	293	352	pymain_run_pyrepl	pymain_run_pyrepl(int pythonstartup)	modelled	c-wp-Modules-main-c-pymain-run-pyrepl-L293	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/main.c	356	391	pymain_run_module	pymain_run_module(const wchar_t *modname, int set_argv0)	modelled	c-wp-Modules-main-c-pymain-run-module-L356	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/main.c	395	444	pymain_run_file_obj	pymain_run_file_obj(PyObject *program_name, PyObject *filename, int skip_source_first_line)	todo		
+Modules/main.c	395	444	pymain_run_file_obj	pymain_run_file_obj(PyObject *program_name, PyObject *filename, int skip_source_first_line)	excluded		platform: OS/signal/icache/valgrind/locale/CLI runtime binding in Modules/main.c (pymain_run_file_obj)
 Modules/main.c	447	464	pymain_run_file	pymain_run_file(const PyConfig *config)	modelled	c-wp-Modules-main-c-pymain-run-file-L447	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/main.c	468	524	pymain_run_startup	pymain_run_startup(PyConfig *config, int *exitcode)	modelled	c-wp-Modules-main-c-pymain-run-startup-L468	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/main.c	530	557	pymain_run_interactive_hook	pymain_run_interactive_hook(int *exitcode)	modelled	c-wp-Modules-main-c-pymain-run-interactive-hook-L530	c-wp (CPython 3.15.2 source-AST mirror)

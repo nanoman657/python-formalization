@@ -10,7 +10,7 @@ Objects/genericaliasobject.c	187	270	_Py_make_parameters	_Py_make_parameters(PyO
 Objects/genericaliasobject.c	278	326	subs_tvars	subs_tvars(PyObject *obj, PyObject *params, PyObject **argitems, Py_ssize_t nargs)	modelled	c-wp-Objects-genericaliasobject-c-subs-tvars-L278	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/genericaliasobject.c	329	341	_is_unpacked_typevartuple	_is_unpacked_typevartuple(PyObject *arg)	modelled	c-wp-Objects-genericaliasobject-c-is-unpacked-typevartuple-L329	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/genericaliasobject.c	344	365	_unpacked_tuple_args	_unpacked_tuple_args(PyObject *arg)	modelled	c-wp-Objects-genericaliasobject-c-unpacked-tuple-args-L344	c-wp (CPython 3.15.2 source-AST mirror)
-Objects/genericaliasobject.c	368	407	_unpack_args	_unpack_args(PyObject *item)	todo		
+Objects/genericaliasobject.c	368	407	_unpack_args	_unpack_args(PyObject *item)	modelled	c-wp-Objects-genericaliasobject-c-unpack-args-L368	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/genericaliasobject.c	410	582	_Py_subs_parameters	_Py_subs_parameters(PyObject *self, PyObject *args, PyObject *parameters, PyObject *item)	modelled	c-wp-Objects-genericaliasobject-c-Py-subs-parameters-L410	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/genericaliasobject.c	596	623	ga_getitem	ga_getitem(PyObject *self, PyObject *item)	modelled	c-wp-Objects-genericaliasobject-c-ga-getitem-L596	c-wp (CPython 3.15.2 source-AST mirror)
 Objects/genericaliasobject.c	630	643	ga_hash	ga_hash(PyObject *self)	modelled	c-wp-Objects-genericaliasobject-c-ga-hash-L630	c-wp (CPython 3.15.2 source-AST mirror)

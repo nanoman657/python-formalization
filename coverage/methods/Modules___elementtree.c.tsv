@@ -14,7 +14,7 @@ Modules/_elementtree.c	290	307	dealloc_extra	dealloc_extra(ElementObjectExtra *e
 Modules/_elementtree.c	310	323	clear_extra	clear_extra(ElementObject* self)	modelled	c-wp-Modules-elementtree-c-clear-extra-L310	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_elementtree.c	329	352	create_new_element	create_new_element(elementtreestate *st, PyObject *tag, PyObject *attrib)	modelled	c-wp-Modules-elementtree-c-create-new-element-L329	review: copyC drops the attrib only when the heap list is empty, but is_empty_dict (:213-216, used at :344) needs PyDict_CheckExact: an empty frozendict (settable in 3.15) is shared, and c.set then raises TypeError in C where the untyped heap model succeeds.; c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_elementtree.c	355	366	element_new	element_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	modelled	c-wp-Modules-elementtree-c-element-new-L355	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_elementtree.c	377	406	get_attrib_from_keywords	get_attrib_from_keywords(PyObject *kwds)	todo		changed-in-3.15:
+Modules/_elementtree.c	377	406	get_attrib_from_keywords	get_attrib_from_keywords(PyObject *kwds)	modelled	c-wp-Modules-elementtree-c-get-attrib-from-keywords-L377	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_elementtree.c	417	469	element_init	element_init(PyObject *self, PyObject *args, PyObject *kwds)	modelled	c-wp-Modules-elementtree-c-element-init-L417	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_elementtree.c	472	527	element_resize	element_resize(ElementObject* self, Py_ssize_t extra)	modelled	c-wp-Modules-elementtree-c-element-resize-L472	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_elementtree.c	530	535	raise_type_error	raise_type_error(PyObject *element)	modelled	c-wp-Modules-elementtree-c-raise-type-error-L530	c-wp (CPython 3.15.2 source-AST mirror)
@@ -69,9 +69,9 @@ Modules/_elementtree.c	2127	2143	element_attrib_setter	element_attrib_setter(PyO
 Modules/_elementtree.c	2174	2191	elementiter_dealloc	elementiter_dealloc(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (elementiter_dealloc)
 Modules/_elementtree.c	2194	2205	elementiter_traverse	elementiter_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (elementiter_traverse)
 Modules/_elementtree.c	2210	2227	parent_stack_push_new	parent_stack_push_new(ElementIterObject *it, ElementObject *parent)	modelled	c-wp-Modules-elementtree-c-parent-stack-push-new-L2210	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_elementtree.c	2230	2339	elementiter_next	elementiter_next(PyObject *op)	todo		
+Modules/_elementtree.c	2230	2339	elementiter_next	elementiter_next(PyObject *op)	modelled	c-wp-Modules-elementtree-c-elementiter-next-L2230	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_elementtree.c	2362	2387	create_elementiter	create_elementiter(elementtreestate *st, ElementObject *self, PyObject *tag, int gettext)	modelled	c-wp-Modules-elementtree-c-create-elementiter-L2362	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/_elementtree.c	2433	2461	treebuilder_new	treebuilder_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	todo		
+Modules/_elementtree.c	2433	2461	treebuilder_new	treebuilder_new(PyTypeObject *type, PyObject *args, PyObject *kwds)	modelled	c-wp-Modules-elementtree-c-treebuilder-new-L2433	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_elementtree.c	2476	2514	_elementtree_TreeBuilder___init___impl	_elementtree_TreeBuilder___init___impl(TreeBuilderObject *self, PyObject *element_factory, PyObject *comment_factory, PyObject *pi_factory, int insert_comments, int insert_pis) /*[clinic end generated code: output=8571d4dcadfdf952 input=ae98a94df20b5cc3]*/	modelled	c-wp-Modules-elementtree-c-elementtree-TreeBuilder-init-impl-L2476	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/_elementtree.c	2517	2538	treebuilder_gc_traverse	treebuilder_gc_traverse(PyObject *op, visitproc visit, void *arg)	excluded		no-behaviour: GC/dealloc/free plumbing (treebuilder_gc_traverse)
 Modules/_elementtree.c	2541	2561	treebuilder_gc_clear	treebuilder_gc_clear(PyObject *op)	excluded		no-behaviour: GC/dealloc/free plumbing (treebuilder_gc_clear)

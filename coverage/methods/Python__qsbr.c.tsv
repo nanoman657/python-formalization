@@ -10,6 +10,6 @@ Python/qsbr.c	175	181	_Py_qsbr_attach	_Py_qsbr_attach(struct _qsbr_thread_state 
 Python/qsbr.c	184	189	_Py_qsbr_detach	_Py_qsbr_detach(struct _qsbr_thread_state *qsbr)	modelled	c-wp-Python-qsbr-c-Py-qsbr-detach-L184	c-wp (CPython 3.15.2 source-AST mirror)
 Python/qsbr.c	192	218	_Py_qsbr_reserve	_Py_qsbr_reserve(PyInterpreterState *interp)	modelled	c-wp-Python-qsbr-c-Py-qsbr-reserve-L192	c-wp (CPython 3.15.2 source-AST mirror)
 Python/qsbr.c	221	233	_Py_qsbr_register	_Py_qsbr_register(_PyThreadStateImpl *tstate, PyInterpreterState *interp, Py_ssize_t index)	modelled	c-wp-Python-qsbr-c-Py-qsbr-register-L221	c-wp (CPython 3.15.2 source-AST mirror)
-Python/qsbr.c	236	261	_Py_qsbr_unregister	_Py_qsbr_unregister(PyThreadState *tstate)	todo		
+Python/qsbr.c	236	261	_Py_qsbr_unregister	_Py_qsbr_unregister(PyThreadState *tstate)	excluded		internal-bootstrap: CPython GIL/GC/subinterp/dlopen/JIT/lifecycle plumbing in Python/qsbr.c (_Py_qsbr_unregister)
 Python/qsbr.c	264	272	_Py_qsbr_fini	_Py_qsbr_fini(PyInterpreterState *interp)	modelled	c-wp-Python-qsbr-c-Py-qsbr-fini-L264	c-wp (CPython 3.15.2 source-AST mirror)
 Python/qsbr.c	275	291	_Py_qsbr_after_fork	_Py_qsbr_after_fork(_PyThreadStateImpl *tstate)	modelled	c-wp-Python-qsbr-c-Py-qsbr-after-fork-L275	c-wp (CPython 3.15.2 source-AST mirror)

@@ -140,3 +140,15 @@ Python/Python-ast.c	16947	obj2ast_withitem	FAITHFUL	yes	yes	yes	Verified CFunc s
 Python/Python-ast.c	16997	obj2ast_match_case	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-Python-ast-c-obj2ast-match-case-L16997) at Python/Python-ast.c:16997-17083 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/Python-ast.c	17674	obj2ast_type_ignore	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-Python-ast-c-obj2ast-type-ignore-L17674) at Python/Python-ast.c:17674-17738 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/Python-ast.c	18467	PyAst_CheckMode	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-Python-ast-c-PyAst-CheckMode-L18467) at Python/Python-ast.c:18467-18494 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/Python-ast.c	32	_PyAST_Fini	FAITHFUL	-	-	-	Exclusion reason verified: generated: auto-generated AST C table/converter in Python/Python-ast.c (_PyAST_Fini)
+Python/Python-ast.c	822	add_ast_annotations	FAITHFUL	-	-	-	Exclusion reason verified: generated: auto-generated AST C table/converter in Python/Python-ast.c (add_ast_annotations)
+Python/Python-ast.c	6089	add_ast_fields	FAITHFUL	-	-	-	Exclusion reason verified: generated: auto-generated AST C table/converter in Python/Python-ast.c (add_ast_fields)
+Python/Python-ast.c	6107	init_types	FAITHFUL	-	-	-	Exclusion reason verified: generated: auto-generated AST C table/converter in Python/Python-ast.c (init_types)
+Python/Python-ast.c	8933	ast2obj_stmt	FAITHFUL	-	-	-	Exclusion reason verified: generated: auto-generated AST C table/converter in Python/Python-ast.c (ast2obj_stmt)
+Python/Python-ast.c	9547	ast2obj_expr	FAITHFUL	-	-	-	Exclusion reason verified: generated: auto-generated AST C table/converter in Python/Python-ast.c (ast2obj_expr)
+Python/Python-ast.c	10858	obj2ast_mod	FAITHFUL	-	-	-	Exclusion reason verified: generated: auto-generated AST C table/converter in Python/Python-ast.c (obj2ast_mod)
+Python/Python-ast.c	11113	obj2ast_stmt	FAITHFUL	-	-	-	Exclusion reason verified: generated: auto-generated AST C table/converter in Python/Python-ast.c (obj2ast_stmt)
+Python/Python-ast.c	13806	obj2ast_expr	FAITHFUL	-	-	-	Exclusion reason verified: generated: auto-generated AST C table/converter in Python/Python-ast.c (obj2ast_expr)
+Python/Python-ast.c	16315	obj2ast_arguments	FAITHFUL	-	-	-	Exclusion reason verified: generated: auto-generated AST C table/converter in Python/Python-ast.c (obj2ast_arguments)
+Python/Python-ast.c	17086	obj2ast_pattern	FAITHFUL	-	-	-	Exclusion reason verified: generated: auto-generated AST C table/converter in Python/Python-ast.c (obj2ast_pattern)
+Python/Python-ast.c	17741	obj2ast_type_param	FAITHFUL	-	-	-	Exclusion reason verified: generated: auto-generated AST C table/converter in Python/Python-ast.c (obj2ast_type_param)

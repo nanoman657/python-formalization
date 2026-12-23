@@ -63,3 +63,19 @@ Python/hamt.c	1608	hamt_node_array_assoc	FAITHFUL	yes	yes	yes	Verified CFunc sou
 Python/hamt.c	1691	hamt_node_array_without	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-hamt-c-hamt-node-array-without-L1691) at Python/hamt.c:1691-1842 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/hamt.c	2084	hamt_iterator_bitmap_next	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-hamt-c-hamt-iterator-bitmap-next-L2084) at Python/hamt.c:2084-2118 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
 Python/hamt.c	2671	hamt_tp_richcompare	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-hamt-c-hamt-tp-richcompare-L2671) at Python/hamt.c:2671-2692 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/hamt.c	372	_hamt_node_array_validate	FAITHFUL	-	-	-	Exclusion reason verified: internal-bootstrap: Py_DEBUG-only helper or empty _Fini stub in Python/hamt.c (_hamt_node_array_validate)
+Python/hamt.c	452	_hamt_dump_ident	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: diagnostic/debug dumper (_hamt_dump_ident) in Python/hamt.c
+Python/hamt.c	644	hamt_node_bitmap_assoc	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-hamt-c-hamt-node-bitmap-assoc-L644) at Python/hamt.c:644-902 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/hamt.c	1137	hamt_node_bitmap_dump	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: diagnostic/debug dumper (hamt_node_bitmap_dump) in Python/hamt.c
+Python/hamt.c	1523	hamt_node_collision_dump	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: diagnostic/debug dumper (hamt_node_collision_dump) in Python/hamt.c
+Python/hamt.c	1889	hamt_node_array_dump	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: diagnostic/debug dumper (hamt_node_array_dump) in Python/hamt.c
+Python/hamt.c	1937	hamt_node_assoc	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-hamt-c-hamt-node-assoc-L1937) at Python/hamt.c:1937-1968 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/hamt.c	1971	hamt_node_without	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-hamt-c-hamt-node-without-L1971) at Python/hamt.c:1971-1995 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/hamt.c	1998	hamt_node_find	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-hamt-c-hamt-node-find-L1998) at Python/hamt.c:1998-2032 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/hamt.c	2036	hamt_node_dump	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: diagnostic/debug dumper (hamt_node_dump) in Python/hamt.c
+Python/hamt.c	2070	hamt_iterator_init	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-hamt-c-hamt-iterator-init-L2070) at Python/hamt.c:2070-2081 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/hamt.c	2121	hamt_iterator_collision_next	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-hamt-c-hamt-iterator-collision-next-L2121) at Python/hamt.c:2121-2142 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/hamt.c	2145	hamt_iterator_array_next	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-hamt-c-hamt-iterator-array-next-L2145) at Python/hamt.c:2145-2183 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/hamt.c	2324	_PyHamt_Eq	FAITHFUL	yes	yes	yes	Verified CFunc source-AST mirror (c-wp-Python-hamt-c-PyHamt-Eq-L2324) at Python/hamt.c:2324-2385 with quantified non-hollow behavioral spec and 0-axiom Lean proof.
+Python/hamt.c	2421	hamt_dump	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: diagnostic/debug dumper (hamt_dump) in Python/hamt.c
+Python/hamt.c	2807	hamt_py_dump	FAITHFUL	-	-	-	Exclusion reason verified: no-behaviour: diagnostic/debug dumper (hamt_py_dump) in Python/hamt.c

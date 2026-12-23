@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
-Modules/cmathmodule.c	37	40	if	if (errno == EDOM) {	todo		candidates:mathint-cmath-err-glue
-Modules/cmathmodule.c	41	44	if	else if (errno == ERANGE) {	todo		candidates:mathint-cmath-err-glue
+Modules/cmathmodule.c	37	40	if	if (errno == EDOM) {	excluded		no-behaviour: manifest regex artifact (C keyword/attr 'if', not a function)
+Modules/cmathmodule.c	41	44	if	else if (errno == ERANGE) {	excluded		no-behaviour: manifest regex artifact (C keyword/attr 'if', not a function)
 Modules/cmathmodule.c	118	140	special_type	special_type(double d)	modelled	mathint-cmath-special-type	
 Modules/cmathmodule.c	185	209	cmath_acos_impl	cmath_acos_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=40bd42853fd460ae input=bd6cbd78ae851927]*/	modelled	c-wp-Modules-cmathmodule-c-cmath-acos-impl-L185	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/cmathmodule.c	229	252	cmath_acosh_impl	cmath_acosh_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=3e2454d4fcf404ca input=3f61bee7d703e53c]*/	modelled	c-wp-Modules-cmathmodule-c-cmath-acosh-impl-L229	c-wp (CPython 3.15.2 source-AST mirror)
@@ -9,12 +9,12 @@ Modules/cmathmodule.c	292	320	cmath_asinh_impl	cmath_asinh_impl(PyObject *module
 Modules/cmathmodule.c	330	341	cmath_atan_impl	cmath_atan_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=b6bfc497058acba4 input=3b21ff7d5eac632a]*/	modelled	c-wp-Modules-cmathmodule-c-cmath-atan-impl-L330	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/cmathmodule.c	361	402	cmath_atanh_impl	cmath_atanh_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=e83355f93a989c9e input=2b3fdb82fb34487b]*/	modelled	c-wp-Modules-cmathmodule-c-cmath-atanh-impl-L361	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/cmathmodule.c	412	421	cmath_cos_impl	cmath_cos_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=fd64918d5b3186db input=6022e39b77127ac7]*/	modelled	c-wp-Modules-cmathmodule-c-cmath-cos-impl-L412	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/cmathmodule.c	442	490	cmath_cosh_impl	cmath_cosh_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=2e969047da601bdb input=d6b66339e9cc332b]*/	todo		
+Modules/cmathmodule.c	442	490	cmath_cosh_impl	cmath_cosh_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=2e969047da601bdb input=d6b66339e9cc332b]*/	modelled	c-wp-Modules-cmathmodule-c-cmath-cosh-impl-L442	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/cmathmodule.c	512	560	cmath_exp_impl	cmath_exp_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=edcec61fb9dfda6c input=8b9e6cf8a92174c3]*/	modelled	c-wp-Modules-cmathmodule-c-cmath-exp-impl-L512	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/cmathmodule.c	573	639	c_log	c_log(Py_complex z)	modelled	c-wp-Modules-cmathmodule-c-c-log-L573	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/cmathmodule.c	649	661	cmath_log10_impl	cmath_log10_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=2922779a7c38cbe1 input=cff5644f73c1519c]*/	modelled	c-wp-Modules-cmathmodule-c-cmath-log10-impl-L649	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/cmathmodule.c	671	682	cmath_sin_impl	cmath_sin_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=980370d2ff0bb5aa input=2d3519842a8b4b85]*/	modelled	c-wp-Modules-cmathmodule-c-cmath-sin-impl-L671	c-wp (CPython 3.15.2 source-AST mirror)
-Modules/cmathmodule.c	703	750	cmath_sinh_impl	cmath_sinh_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=38b0a6cce26f3536 input=d2d3fc8c1ddfd2dd]*/	todo		
+Modules/cmathmodule.c	703	750	cmath_sinh_impl	cmath_sinh_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=38b0a6cce26f3536 input=d2d3fc8c1ddfd2dd]*/	modelled	c-wp-Modules-cmathmodule-c-cmath-sinh-impl-L703	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/cmathmodule.c	770	835	cmath_sqrt_impl	cmath_sqrt_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=b6507b3029c339fc input=7088b166fc9a58c7]*/	modelled	c-wp-Modules-cmathmodule-c-cmath-sqrt-impl-L770	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/cmathmodule.c	845	856	cmath_tan_impl	cmath_tan_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=7c5f13158a72eb13 input=fc167e528767888e]*/	modelled	c-wp-Modules-cmathmodule-c-cmath-tan-impl-L845	c-wp (CPython 3.15.2 source-AST mirror)
 Modules/cmathmodule.c	877	939	cmath_tanh_impl	cmath_tanh_impl(PyObject *module, Py_complex z) /*[clinic end generated code: output=36d547ef7aca116c input=22f67f9dc6d29685]*/	modelled	c-wp-Modules-cmathmodule-c-cmath-tanh-impl-L877	c-wp (CPython 3.15.2 source-AST mirror)

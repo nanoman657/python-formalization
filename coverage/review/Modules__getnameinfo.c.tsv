@@ -1,0 +1,2 @@
+file	line	name	verdict	mirror	property	settled	reason
+Modules/getnameinfo.c	88	getnameinfo	FAITHFUL	-	-	-	Exclusion reason verified: platform: OS/signal/icache/valgrind/locale/CLI runtime binding in Modules/getnameinfo.c (getnameinfo)
