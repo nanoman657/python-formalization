@@ -4,7 +4,7 @@
   "meter_source": "fallback_diff_bytes",
   "transcript_path": "",
   "start_usage": null,
-  "total_iet": 795688.0,
-  "last_phase": "p0.2a-p1.3-files",
+  "total_iet": 988198.0,
+  "last_phase": "p0.2b-pickle-push",
   "init_utc": "2026-12-23T04:42:39Z"
 }

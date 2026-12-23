@@ -863,7 +863,7 @@ pickle-bytearray-exact	proven	Modules/_pickle.c	_save_bytearray_data,_Pickler._s
 pickle-bytearray-obj-exact	proven	Modules/_pickle.c	_save_bytearray_data,_write_size64
 pickle-frames-exact	proven	Modules/_pickle.c	_Pickler_CommitFrame,_Pickler_Write,_write_size64,_Framer.__init__,_Framer.start_framing,_Framer.end_framing
 pickle-dumps-twins-exact-sized	refuted	Modules/_pickle.c	_pickle_dumps_impl,_dumps
-pickle-roundtrip	open	Lib/pickle.py	_dumps,_loads,_pickle_dumps_impl,_pickle_loads_impl
+pickle-roundtrip	refuted	Lib/pickle.py	_dumps,_loads,_pickle_dumps_impl,_pickle_loads_impl
 pickle-loads-twins-exact	refuted	Modules/_pickle.c	_pickle_loads_impl,_loads
 pickle-loads-twins-accept	refuted	Modules/_pickle.c	_pickle_loads_impl,_loads
 pickle-memoize-twins	refuted	Modules/_pickle.c	

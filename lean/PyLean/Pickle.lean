@@ -200,9 +200,10 @@ def entries : List Entry := [
   { id := "pickle-roundtrip", pyFile := "Lib/pickle.py"
     pyFns := ["_dumps", "_loads", "_pickle_dumps_impl", "_pickle_loads_impl"]
     statement := "For every well-formed plain value (hashable distinct keys and set elements, consistent ids, valid code points), every protocol 0-5 and every pairing of the two picklers and two unpicklers, loads(dumps(x, p)) is x with structure and type preserved, whenever dumps returns."
-    source := "Doc/library/pickle.rst; invariant", status := .open
-    prop := ``RoundTrip
-    notes := "Open: needs a compiler-correctness proof over the memo, the heap (lists are memoized before their items are appended) and frames. Difftest evidence only; the integer and text-line cases are proven separately." },
+    source := "Doc/library/pickle.rst; invariant", status := .refuted
+    prop := ``RoundTrip, thm := some ``OpenRefutations.roundTrip_refuted
+    bug := some "pickle-dvjson-fuel-100000"
+    notes := "Refuted at nestTuple 100001, protocol=2 (OpenRefutations.roundTrip_refuted): resolved hardcodes dvJson fuel 100000, returning fuel marker at depth 100000 instead of the 100001st tuple." },
   { id := "pickle-loads-twins-exact", pyFile := "Modules/_pickle.c"
     pyFns := ["_pickle_loads_impl", "_loads"]
     statement := "On every data-only stream, pickle.loads and pickle._loads raise the same exception class."
