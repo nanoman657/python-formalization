@@ -6,14 +6,14 @@ Lib/pathlib/__init__.py	77	78	_PathParents.__repr__	__repr__(self)	todo
 Lib/pathlib/__init__.py	128	136	PurePath.__new__	__new__(cls, *args, **kwargs)	modelled	bytecode-wp-w6a-Lib-pathlib---init---py-PurePath---new--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	138	158	PurePath.__init__	__init__(self, *args)	modelled	bytecode-wp-w17b-Lib-pathlib---init---py-PurePath---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	160	165	PurePath.with_segments	with_segments(self, *pathsegments)	todo		
-Lib/pathlib/__init__.py	167	173	PurePath.joinpath	joinpath(self, *pathsegments)	todo		
-Lib/pathlib/__init__.py	175	179	PurePath.__truediv__	__truediv__(self, key)	todo		
-Lib/pathlib/__init__.py	181	185	PurePath.__rtruediv__	__rtruediv__(self, key)	todo		
-Lib/pathlib/__init__.py	187	188	PurePath.__reduce__	__reduce__(self)	todo		
+Lib/pathlib/__init__.py	167	173	PurePath.joinpath	joinpath(self, *pathsegments)	modelled	bytecode-wp-w20c-Lib-pathlib---init---py-PurePath-joinpath	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pathlib/__init__.py	175	179	PurePath.__truediv__	__truediv__(self, key)	modelled	bytecode-wp-w20c-Lib-pathlib---init---py-PurePath---truediv--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pathlib/__init__.py	181	185	PurePath.__rtruediv__	__rtruediv__(self, key)	modelled	bytecode-wp-w20c-Lib-pathlib---init---py-PurePath---rtruediv--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pathlib/__init__.py	187	188	PurePath.__reduce__	__reduce__(self)	modelled	bytecode-wp-w20c-Lib-pathlib---init---py-PurePath---reduce--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	190	191	PurePath.__repr__	__repr__(self)	modelled	bytecode-wp-w3a-Lib-pathlib---init---py-PurePath---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pathlib/__init__.py	193	196	PurePath.__bytes__	__bytes__(self)	todo		
+Lib/pathlib/__init__.py	193	196	PurePath.__bytes__	__bytes__(self)	modelled	bytecode-wp-w20c-Lib-pathlib---init---py-PurePath---bytes--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	199	208	PurePath._str_normcase	_str_normcase(self)	todo		
-Lib/pathlib/__init__.py	210	215	PurePath.__hash__	__hash__(self)	todo		
+Lib/pathlib/__init__.py	210	215	PurePath.__hash__	__hash__(self)	modelled	bytecode-wp-w20c-Lib-pathlib---init---py-PurePath---hash--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	217	220	PurePath.__eq__	__eq__(self, other)	modelled	bytecode-wp-w3a-Lib-pathlib---init---py-PurePath---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	223	229	PurePath._parts_normcase	_parts_normcase(self)	todo		
 Lib/pathlib/__init__.py	231	234	PurePath.__lt__	__lt__(self, other)	modelled	bytecode-wp-w17b-Lib-pathlib---init---py-PurePath---lt--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -28,13 +28,13 @@ Lib/pathlib/__init__.py	285	301	PurePath._parse_path	_parse_path(cls, path)	todo
 Lib/pathlib/__init__.py	304	326	PurePath._parse_pattern	_parse_pattern(cls, pattern)	todo		
 Lib/pathlib/__init__.py	328	331	PurePath.as_posix	as_posix(self)	modelled	bytecode-wp-w3a-Lib-pathlib---init---py-PurePath-as-posix	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	334	342	PurePath._raw_path	_raw_path(self)	todo		
-Lib/pathlib/__init__.py	345	351	PurePath.drive	drive(self)	todo		
-Lib/pathlib/__init__.py	354	360	PurePath.root	root(self)	todo		
+Lib/pathlib/__init__.py	345	351	PurePath.drive	drive(self)	modelled	bytecode-wp-w20c-Lib-pathlib---init---py-PurePath-drive	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pathlib/__init__.py	354	360	PurePath.root	root(self)	modelled	bytecode-wp-w20c-Lib-pathlib---init---py-PurePath-root	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	363	368	PurePath._tail	_tail(self)	todo		
 Lib/pathlib/__init__.py	371	373	PurePath.anchor	anchor(self)	modelled	bytecode-wp-w3a-Lib-pathlib---init---py-PurePath-anchor	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	376	382	PurePath.parts	parts(self)	modelled	bytecode-wp-w3a-Lib-pathlib---init---py-PurePath-parts	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	385	392	PurePath.parent	parent(self)	todo		
-Lib/pathlib/__init__.py	395	399	PurePath.parents	parents(self)	todo		
+Lib/pathlib/__init__.py	395	399	PurePath.parents	parents(self)	modelled	bytecode-wp-w20c-Lib-pathlib---init---py-PurePath-parents	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	402	407	PurePath.name	name(self)	modelled	bytecode-wp-w3a-Lib-pathlib---init---py-PurePath-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	409	418	PurePath.with_name	with_name(self, name)	modelled	bytecode-wp-w3a-Lib-pathlib---init---py-PurePath-with-name	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	420	429	PurePath.with_stem	with_stem(self, stem)	modelled	bytecode-wp-w3a-Lib-pathlib---init---py-PurePath-with-stem	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -63,15 +63,15 @@ Lib/pathlib/__init__.py	743	745	_Info._bsd_flags	_bsd_flags(self, *, follow_syml
 Lib/pathlib/__init__.py	748	758	_Info._xattrs	_xattrs(self, *, follow_symlinks=True)	todo		changed-in-3.15: new function
 Lib/pathlib/__init__.py	761	817	_copy_info	_copy_info(info, target, follow_symlinks=True)	todo		changed-in-3.15: new function
 Lib/pathlib/__init__.py	831	834	Path.__new__	__new__(cls, *args, **kwargs)	modelled	bytecode-wp-w6a-Lib-pathlib---init---py-Path---new--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pathlib/__init__.py	837	846	Path.info	info(self)	todo		changed-in-3.15:
+Lib/pathlib/__init__.py	837	846	Path.info	info(self)	modelled	bytecode-wp-w20c-Lib-pathlib---init---py-Path-info	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	848	853	Path.stat	stat(self, *, follow_symlinks=True)	modelled	bytecode-wp-w4b-Lib-pathlib---init---py-Path-stat	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pathlib/__init__.py	855	860	Path.lstat	lstat(self)	todo		
+Lib/pathlib/__init__.py	855	860	Path.lstat	lstat(self)	modelled	bytecode-wp-w20c-Lib-pathlib---init---py-Path-lstat	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	862	871	Path.exists	exists(self, *, follow_symlinks=True)	modelled	bytecode-wp-w3a-Lib-pathlib---init---py-Path-exists	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	873	882	Path.is_dir	is_dir(self, *, follow_symlinks=True)	modelled	bytecode-wp-w17c-Lib-pathlib---init---py-Path-is-dir	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	884	894	Path.is_file	is_file(self, *, follow_symlinks=True)	modelled	bytecode-wp-w17c-Lib-pathlib---init---py-Path-is-file	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	896	900	Path.is_mount	is_mount(self)	todo		
-Lib/pathlib/__init__.py	902	906	Path.is_symlink	is_symlink(self)	todo		
-Lib/pathlib/__init__.py	908	912	Path.is_junction	is_junction(self)	todo		
+Lib/pathlib/__init__.py	902	906	Path.is_symlink	is_symlink(self)	modelled	bytecode-wp-w20c-Lib-pathlib---init---py-Path-is-symlink	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/pathlib/__init__.py	908	912	Path.is_junction	is_junction(self)	modelled	bytecode-wp-w20c-Lib-pathlib---init---py-Path-is-junction	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	914	921	Path.is_block_device	is_block_device(self)	modelled	bytecode-wp-w17c-Lib-pathlib---init---py-Path-is-block-device	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	923	930	Path.is_char_device	is_char_device(self)	modelled	bytecode-wp-w17c-Lib-pathlib---init---py-Path-is-char-device	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	932	939	Path.is_fifo	is_fifo(self)	modelled	bytecode-wp-w17c-Lib-pathlib---init---py-Path-is-fifo	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -102,7 +102,7 @@ Lib/pathlib/__init__.py	1205	1224	Path.mkdir	mkdir(self, mode=511, parents=False
 Lib/pathlib/__init__.py	1226	1230	Path.chmod	chmod(self, mode, *, follow_symlinks=True)	modelled	bytecode-wp-w4b-Lib-pathlib---init---py-Path-chmod	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	1232	1237	Path.lchmod	lchmod(self, mode)	todo		
 Lib/pathlib/__init__.py	1239	1248	Path.unlink	unlink(self, missing_ok=False)	todo		
-Lib/pathlib/__init__.py	1250	1254	Path.rmdir	rmdir(self)	todo		
+Lib/pathlib/__init__.py	1250	1254	Path.rmdir	rmdir(self)	modelled	bytecode-wp-w20c-Lib-pathlib---init---py-Path-rmdir	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	1256	1265	Path._delete	_delete(self)	todo		changed-in-3.15:
 Lib/pathlib/__init__.py	1267	1280	Path.rename	rename(self, target)	modelled	bytecode-wp-w3a-Lib-pathlib---init---py-Path-rename	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	1282	1295	Path.replace	replace(self, target)	modelled	bytecode-wp-w3b-Lib-pathlib---init---py-Path-replace	candidates:strsearch-replace-str-bytes; bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -115,9 +115,9 @@ Lib/pathlib/__init__.py	1362	1365	Path._copy_from_symlink	_copy_from_symlink(sel
 Lib/pathlib/__init__.py	1367	1370	Path._copy_from_symlink	_copy_from_symlink(self, source, preserve_metadata=False)	todo		changed-in-3.15:
 Lib/pathlib/__init__.py	1372	1393	Path.move	move(self, target)	todo		
 Lib/pathlib/__init__.py	1395	1406	Path.move_into	move_into(self, target_dir)	modelled	bytecode-wp-w5a-Lib-pathlib---init---py-Path-move-into	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pathlib/__init__.py	1409	1414	Path.symlink_to	symlink_to(self, target, target_is_directory=False)	todo		
+Lib/pathlib/__init__.py	1409	1414	Path.symlink_to	symlink_to(self, target, target_is_directory=False)	modelled	bytecode-wp-w20d-Lib-pathlib---init---py-Path-symlink-to	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	1416	1422	Path.symlink_to	symlink_to(self, target, target_is_directory=False)	todo		
-Lib/pathlib/__init__.py	1425	1431	Path.hardlink_to	hardlink_to(self, target)	todo		
+Lib/pathlib/__init__.py	1425	1431	Path.hardlink_to	hardlink_to(self, target)	modelled	bytecode-wp-w20d-Lib-pathlib---init---py-Path-hardlink-to	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	1433	1440	Path.hardlink_to	hardlink_to(self, target)	todo		
 Lib/pathlib/__init__.py	1442	1454	Path.expanduser	expanduser(self)	modelled	bytecode-wp-w17c-Lib-pathlib---init---py-Path-expanduser	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pathlib/__init__.py	1457	1463	Path.home	home(cls)	modelled	bytecode-wp-w5a-Lib-pathlib---init---py-Path-home	bytecode-wp (CPython 3.15.2, E37 external spec)

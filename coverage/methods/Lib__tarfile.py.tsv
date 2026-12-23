@@ -38,7 +38,7 @@ Lib/tarfile.py	714	728	_FileInFile.seek	seek(self, position, whence=io.SEEK_SET)
 Lib/tarfile.py	730	759	_FileInFile.read	read(self, size=None)	modelled	bytecode-wp-w7e-Lib-tarfile-py--FileInFile-read	candidates:pyio-bytesio-read-after-seek; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	761	764	_FileInFile.readinto	readinto(self, b)	todo		
 Lib/tarfile.py	766	767	_FileInFile.close	close(self)	modelled	bytecode-wp-w17f-Lib-tarfile-py--FileInFile-close	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/tarfile.py	772	775	ExFileObject.__init__	__init__(self, tarfile, tarinfo)	todo		
+Lib/tarfile.py	772	775	ExFileObject.__init__	__init__(self, tarfile, tarinfo)	modelled	bytecode-wp-w20f-Lib-tarfile-py-ExFileObject---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	787	789	AbsolutePathError.__init__	__init__(self, tarinfo)	modelled	bytecode-wp-w17f-Lib-tarfile-py-AbsolutePathError---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	792	796	OutsideDestinationError.__init__	__init__(self, tarinfo, path)	modelled	bytecode-wp-w17f-Lib-tarfile-py-OutsideDestinationError---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	799	801	SpecialFileError.__init__	__init__(self, tarinfo)	modelled	bytecode-wp-w17f-Lib-tarfile-py-SpecialFileError---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -69,9 +69,9 @@ Lib/tarfile.py	1223	1262	TarInfo._create_header	_create_header(info, format, enc
 Lib/tarfile.py	1265	1272	TarInfo._create_payload	_create_payload(payload)	modelled	bytecode-wp-w7e-Lib-tarfile-py-TarInfo--create-payload	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	1275	1289	TarInfo._create_gnu_long_header	_create_gnu_long_header(cls, name, type, encoding, errors)	modelled	bytecode-wp-w17f-Lib-tarfile-py-TarInfo--create-gnu-long-header	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	1292	1340	TarInfo._create_pax_generic_header	_create_pax_generic_header(cls, pax_headers, type, encoding)	todo		
-Lib/tarfile.py	1343	1349	TarInfo.frombuf	frombuf(cls, buf, encoding, errors)	todo		
+Lib/tarfile.py	1343	1349	TarInfo.frombuf	frombuf(cls, buf, encoding, errors)	modelled	bytecode-wp-w20f-Lib-tarfile-py-TarInfo-frombuf	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	1352	1417	TarInfo._frombuf	_frombuf(cls, buf, encoding, errors, *, dircheck=True)	modelled	bytecode-wp-w7e-Lib-tarfile-py-TarInfo--frombuf	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/tarfile.py	1420	1424	TarInfo.fromtarfile	fromtarfile(cls, tarfile)	todo		
+Lib/tarfile.py	1420	1424	TarInfo.fromtarfile	fromtarfile(cls, tarfile)	modelled	bytecode-wp-w20f-Lib-tarfile-py-TarInfo-fromtarfile	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	1427	1434	TarInfo._fromtarfile	_fromtarfile(cls, tarfile, *, dircheck=True)	modelled	bytecode-wp-w7e-Lib-tarfile-py-TarInfo--fromtarfile	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	1447	1458	TarInfo._proc_member	_proc_member(self, tarfile)	modelled	bytecode-wp-w7e-Lib-tarfile-py-TarInfo--proc-member	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	1460	1480	TarInfo._proc_builtin	_proc_builtin(self, tarfile)	modelled	bytecode-wp-w17f-Lib-tarfile-py-TarInfo--proc-builtin	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -104,7 +104,7 @@ Lib/tarfile.py	2140	2172	TarFile.zstopen	zstopen(cls, name, mode='r', fileobj=No
 Lib/tarfile.py	2186	2205	TarFile.close	close(self)	modelled	bytecode-wp-w17g-Lib-tarfile-py-TarFile-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	2207	2218	TarFile.getmember	getmember(self, name)	modelled	bytecode-wp-w17g-Lib-tarfile-py-TarFile-getmember	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	2220	2228	TarFile.getmembers	getmembers(self)	modelled	bytecode-wp-w7e-Lib-tarfile-py-TarFile-getmembers	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/tarfile.py	2230	2234	TarFile.getnames	getnames(self)	todo		
+Lib/tarfile.py	2230	2234	TarFile.getnames	getnames(self)	modelled	bytecode-wp-w20f-Lib-tarfile-py-TarFile-getnames	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	2236	2340	TarFile.gettarinfo	gettarinfo(self, name=None, arcname=None, fileobj=None)	todo		changed-in-3.15:
 Lib/tarfile.py	2342	2384	TarFile.list	list(self, verbose=True, *, members=None)	todo		
 Lib/tarfile.py	2386	2435	TarFile.add	add(self, name, arcname=None, recursive=True, *, filter=None)	todo		
@@ -136,7 +136,7 @@ Lib/tarfile.py	3046	3053	TarFile._check	_check(self, mode=None)	modelled	bytecod
 Lib/tarfile.py	3055	3072	TarFile._find_link_target	_find_link_target(self, tarinfo)	modelled	bytecode-wp-w17g-Lib-tarfile-py-TarFile--find-link-target	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	3074	3103	TarFile.__iter__	__iter__(self)	todo		
 Lib/tarfile.py	3105	3109	TarFile._dbg	_dbg(self, level, msg)	modelled	bytecode-wp-w7f-Lib-tarfile-py-TarFile--dbg	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/tarfile.py	3111	3113	TarFile.__enter__	__enter__(self)	todo		
+Lib/tarfile.py	3111	3113	TarFile.__enter__	__enter__(self)	modelled	bytecode-wp-w20f-Lib-tarfile-py-TarFile---enter--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	3115	3123	TarFile.__exit__	__exit__(self, type, value, traceback)	modelled	bytecode-wp-w7f-Lib-tarfile-py-TarFile---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	3129	3145	is_tarfile	is_tarfile(name)	modelled	bytecode-wp-w17g-Lib-tarfile-py-is-tarfile	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/tarfile.py	3150	3246	main	main()	todo		changed-in-3.15: candidates:calstat-calendar-main-checks,calstat-calendar-main-month-output

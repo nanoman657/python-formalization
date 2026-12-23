@@ -1,8 +1,8 @@
 file	line	endline	name	signature	status	entry	note
-Lib/email/contentmanager.py	10	12	ContentManager.__init__	__init__(self)	todo		
-Lib/email/contentmanager.py	14	15	ContentManager.add_get_handler	add_get_handler(self, key, handler)	todo		
+Lib/email/contentmanager.py	10	12	ContentManager.__init__	__init__(self)	modelled	bytecode-wp-w20d-Lib-email-contentmanager-py-ContentManager---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/contentmanager.py	14	15	ContentManager.add_get_handler	add_get_handler(self, key, handler)	modelled	bytecode-wp-w20d-Lib-email-contentmanager-py-ContentManager-add-get-handler	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/contentmanager.py	17	26	ContentManager.get_content	get_content(self, msg, *args, **kw)	modelled	bytecode-wp-w19a-Lib-email-contentmanager-py-ContentManager-get-content	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/contentmanager.py	28	29	ContentManager.add_set_handler	add_set_handler(self, typekey, handler)	todo		
+Lib/email/contentmanager.py	28	29	ContentManager.add_set_handler	add_set_handler(self, typekey, handler)	modelled	bytecode-wp-w20d-Lib-email-contentmanager-py-ContentManager-add-set-handler	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/contentmanager.py	31	38	ContentManager.set_content	set_content(self, msg, obj, *args, **kw)	modelled	bytecode-wp-w5b-Lib-email-contentmanager-py-ContentManager-set-content	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/contentmanager.py	40	59	ContentManager._find_set_handler	_find_set_handler(self, msg, obj)	todo		
 Lib/email/contentmanager.py	65	68	get_text_content	get_text_content(msg, errors='replace')	modelled	bytecode-wp-w5b-Lib-email-contentmanager-py-get-text-content	bytecode-wp (CPython 3.15.2, E37 external spec)

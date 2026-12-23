@@ -11,3 +11,5 @@ Lib/locale.py	538	getdefaultlocale	FAITHFUL	yes	yes	yes	Verified bytecode-wp pro
 Lib/locale.py	591	getlocale	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8e-Lib-locale-py-getlocale in Wave8e) for Lib/locale.py:getlocale with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/locale.py	609	setlocale	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17h-Lib-locale-py-setlocale in Wave17h) for Lib/locale.py:setlocale with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/locale.py	651	getpreferredencoding	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17h-Lib-locale-py-getpreferredencoding in Wave17h) for Lib/locale.py:getpreferredencoding with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/locale.py	326	atof	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w20g-Lib-locale-py-atof in Wave20g) for Lib/locale.py:atof with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/locale.py	330	atoi	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w20h-Lib-locale-py-atoi in Wave20h) for Lib/locale.py:atoi with E37-filtered non-hollow spec and 0-axiom Lean proof.

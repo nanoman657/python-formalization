@@ -132,7 +132,7 @@ Lib/pdb.py	2614	2615	Pdb.complete_unalias	complete_unalias(self, text, line, beg
 Lib/pdb.py	2633	2646	Pdb.print_stack_trace	print_stack_trace(self, count=None)	modelled	bytecode-wp-w17ah-Lib-pdb-py-Pdb-print-stack-trace	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	2648	2663	Pdb.print_stack_entry	print_stack_entry(self, frame_lineno, prompt_prefix=None)	todo		changed-in-3.15:
 Lib/pdb.py	2667	2693	Pdb.do_help	do_help(self, arg)	modelled	bytecode-wp-w12g-Lib-pdb-py-Pdb-do-help	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/pdb.py	2697	2711	Pdb.help_exec	help_exec(self)	todo		
+Lib/pdb.py	2697	2711	Pdb.help_exec	help_exec(self)	modelled	bytecode-wp-w20n-Lib-pdb-py-Pdb-help-exec	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pdb.py	2713	2714	Pdb.help_pdb	help_pdb(self)	todo		
 Lib/pdb.py	2718	2746	Pdb.lookupmodule	lookupmodule(self, filename)	todo		
 Lib/pdb.py	2748	2770	Pdb._run	_run(self, target: _ExecutableTarget)	modelled	bytecode-wp-w17ah-Lib-pdb-py-Pdb--run	bytecode-wp (CPython 3.15.2, E37 external spec)

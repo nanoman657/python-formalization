@@ -9,7 +9,7 @@ Lib/email/message.py	168	171	Message.__str__	__str__(self)	todo
 Lib/email/message.py	173	195	Message.as_string	as_string(self, unixfrom=False, maxheaderlen=0, policy=None)	todo		
 Lib/email/message.py	197	200	Message.__bytes__	__bytes__(self)	todo		
 Lib/email/message.py	202	215	Message.as_bytes	as_bytes(self, unixfrom=False, policy=None)	todo		
-Lib/email/message.py	217	219	Message.is_multipart	is_multipart(self)	todo		
+Lib/email/message.py	217	219	Message.is_multipart	is_multipart(self)	modelled	bytecode-wp-w20d-Lib-email-message-py-Message-is-multipart	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	224	225	Message.set_unixfrom	set_unixfrom(self, unixfrom)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/email/message.py:224-225.
 Lib/email/message.py	227	228	Message.get_unixfrom	get_unixfrom(self)	excluded		trivial: returns self._unixfrom (:228), one field with no branch.
 Lib/email/message.py	233	247	Message.attach	attach(self, payload)	modelled	bytecode-wp-w6b-Lib-email-message-py-Message-attach	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -17,8 +17,8 @@ Lib/email/message.py	249	341	Message.get_payload	get_payload(self, i=None, decod
 Lib/email/message.py	343	361	Message.set_payload	set_payload(self, payload, charset=None)	modelled	bytecode-wp-w17d-Lib-email-message-py-Message-set-payload	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	363	408	Message.set_charset	set_charset(self, charset)	modelled	bytecode-wp-w17d-Lib-email-message-py-Message-set-charset	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	410	413	Message.get_charset	get_charset(self)	excluded		trivial: returns self._charset (:413), one field with no branch.
-Lib/email/message.py	418	420	Message.__len__	__len__(self)	todo		
-Lib/email/message.py	422	431	Message.__getitem__	__getitem__(self, name)	todo		
+Lib/email/message.py	418	420	Message.__len__	__len__(self)	modelled	bytecode-wp-w20d-Lib-email-message-py-Message---len--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/email/message.py	422	431	Message.__getitem__	__getitem__(self, name)	modelled	bytecode-wp-w20d-Lib-email-message-py-Message---getitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	433	449	Message.__setitem__	__setitem__(self, name, val)	modelled	bytecode-wp-w17d-Lib-email-message-py-Message---setitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	451	461	Message.__delitem__	__delitem__(self, name)	modelled	bytecode-wp-w17d-Lib-email-message-py-Message---delitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	463	468	Message.__contains__	__contains__(self, name)	modelled	bytecode-wp-w17d-Lib-email-message-py-Message---contains--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -47,7 +47,7 @@ Lib/email/message.py	850	864	Message.get_filename	get_filename(self, failobj=Non
 Lib/email/message.py	866	877	Message.get_boundary	get_boundary(self, failobj=None)	modelled	bytecode-wp-w6b-Lib-email-message-py-Message-get-boundary	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	879	923	Message.set_boundary	set_boundary(self, boundary)	todo		
 Lib/email/message.py	925	953	Message.get_content_charset	get_content_charset(self, failobj=None)	todo		
-Lib/email/message.py	955	971	Message.get_charsets	get_charsets(self, failobj=None)	todo		
+Lib/email/message.py	955	971	Message.get_charsets	get_charsets(self, failobj=None)	modelled	bytecode-wp-w20d-Lib-email-message-py-Message-get-charsets	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	973	983	Message.get_content_disposition	get_content_disposition(self)	modelled	bytecode-wp-w6b-Lib-email-message-py-Message-get-content-disposition	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	991	995	MIMEPart.__init__	__init__(self, policy=None)	todo		
 Lib/email/message.py	998	1012	MIMEPart.as_string	as_string(self, unixfrom=False, maxheaderlen=None, policy=None)	modelled	bytecode-wp-w17e-Lib-email-message-py-MIMEPart-as-string	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -67,6 +67,6 @@ Lib/email/message.py	1183	1191	MIMEPart._add_multipart	_add_multipart(self, _sub
 Lib/email/message.py	1193	1194	MIMEPart.add_related	add_related(self, *args, **kw)	modelled	bytecode-wp-w19b-Lib-email-message-py-MIMEPart-add-related	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	1196	1197	MIMEPart.add_alternative	add_alternative(self, *args, **kw)	modelled	bytecode-wp-w19b-Lib-email-message-py-MIMEPart-add-alternative	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	1199	1200	MIMEPart.add_attachment	add_attachment(self, *args, **kw)	modelled	bytecode-wp-w19b-Lib-email-message-py-MIMEPart-add-attachment	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/message.py	1202	1204	MIMEPart.clear	clear(self)	todo		
+Lib/email/message.py	1202	1204	MIMEPart.clear	clear(self)	modelled	bytecode-wp-w20d-Lib-email-message-py-MIMEPart-clear	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/message.py	1206	1209	MIMEPart.clear_content	clear_content(self)	todo		
 Lib/email/message.py	1214	1217	EmailMessage.set_content	set_content(self, *args, **kw)	modelled	bytecode-wp-w19b-Lib-email-message-py-EmailMessage-set-content	bytecode-wp (CPython 3.15.2, E37 external spec)

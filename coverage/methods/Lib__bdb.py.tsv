@@ -41,7 +41,7 @@ Lib/bdb.py	524	534	Bdb._set_trace_opcodes	_set_trace_opcodes(self, trace_opcodes
 Lib/bdb.py	536	554	Bdb._set_stopinfo	_set_stopinfo(self, stopframe, returnframe, stoplineno=0, opcode=False, cmdframe=None, cmdlineno=None)	modelled	bytecode-wp-w17s-Lib-bdb-py-Bdb--set-stopinfo	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	556	564	Bdb._set_caller_tracefunc	_set_caller_tracefunc(self, current_frame)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb--set-caller-tracefunc	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	569	576	Bdb.set_until	set_until(self, frame, lineno=None)	modelled	bytecode-wp-w17s-Lib-bdb-py-Bdb-set-until	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/bdb.py	578	582	Bdb.set_step	set_step(self)	todo		
+Lib/bdb.py	578	582	Bdb.set_step	set_step(self)	modelled	bytecode-wp-w20n-Lib-bdb-py-Bdb-set-step	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	584	586	Bdb.set_stepinstr	set_stepinstr(self)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-set-stepinstr	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	588	590	Bdb.set_next	set_next(self, frame)	modelled	bytecode-wp-w18c-Lib-bdb-py-Bdb-set-next	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/bdb.py	592	597	Bdb.set_return	set_return(self, frame)	modelled	bytecode-wp-w10f-Lib-bdb-py-Bdb-set-return	bytecode-wp (CPython 3.15.2, E37 external spec)

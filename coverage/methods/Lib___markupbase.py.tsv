@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Lib/_markupbase.py	27	30	ParserBase.__init__	__init__(self)	modelled	bytecode-wp-w9d-Lib--markupbase-py-ParserBase---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_markupbase.py	32	34	ParserBase.reset	reset(self)	modelled	bytecode-wp-w17m-Lib--markupbase-py-ParserBase-reset	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_markupbase.py	36	38	ParserBase.getpos	getpos(self)	todo		
+Lib/_markupbase.py	36	38	ParserBase.getpos	getpos(self)	modelled	bytecode-wp-w20l-Lib--markupbase-py-ParserBase-getpos	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_markupbase.py	44	55	ParserBase.updatepos	updatepos(self, i, j)	modelled	bytecode-wp-w9d-Lib--markupbase-py-ParserBase-updatepos	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_markupbase.py	60	137	ParserBase.parse_declaration	parse_declaration(self, i)	modelled	bytecode-wp-w9d-Lib--markupbase-py-ParserBase-parse-declaration	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_markupbase.py	141	162	ParserBase.parse_marked_section	parse_marked_section(self, i, report=1)	modelled	bytecode-wp-w9d-Lib--markupbase-py-ParserBase-parse-marked-section	bytecode-wp (CPython 3.15.2, E37 external spec)

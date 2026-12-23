@@ -8,7 +8,7 @@ Lib/zipimport.py	171	193	zipimporter.get_source	get_source(self, fullname)	model
 Lib/zipimport.py	197	206	zipimporter.is_package	is_package(self, fullname)	modelled	bytecode-wp-w17f-Lib-zipimport-py-zipimporter-is-package	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipimport.py	209	213	zipimporter.get_resource_reader	get_resource_reader(self, fullname)	todo		
 Lib/zipimport.py	216	226	zipimporter._get_files	_get_files(self)	todo		
-Lib/zipimport.py	229	231	zipimporter.invalidate_caches	invalidate_caches(self)	todo		
+Lib/zipimport.py	229	231	zipimporter.invalidate_caches	invalidate_caches(self)	modelled	bytecode-wp-w20f-Lib-zipimport-py-zipimporter-invalidate-caches	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipimport.py	234	235	zipimporter.__repr__	__repr__(self)	modelled	bytecode-wp-w7d-Lib-zipimport-py-zipimporter---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/zipimport.py	252	253	_get_module_path	_get_module_path(self, fullname)	todo		
 Lib/zipimport.py	256	262	_is_dir	_is_dir(self, path)	todo		

@@ -8,7 +8,7 @@ Lib/re/__init__.py	243	269	split	split(pattern, string, *args, maxsplit=_zero_se
 Lib/re/__init__.py	272	280	findall	findall(pattern, string, flags=0)	modelled	bytecode-wp-w2b-Lib-re---init---py-findall	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/re/__init__.py	282	287	finditer	finditer(pattern, string, flags=0)	modelled	bytecode-wp-w2b-Lib-re---init---py-finditer	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/re/__init__.py	289	291	compile	compile(pattern, flags=0)	modelled	bytecode-wp-w2b-Lib-re---init---py-compile	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/re/__init__.py	293	297	purge	purge()	todo		
+Lib/re/__init__.py	293	297	purge	purge()	modelled	bytecode-wp-w20b-Lib-re---init---py-purge	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/re/__init__.py	307	315	escape	escape(pattern)	modelled	bytecode-wp-w2b-Lib-re---init---py-escape	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/re/__init__.py	332	374	_compile	_compile(pattern, flags)	modelled	textlibs-re-compile-law	
 Lib/re/__init__.py	377	379	_compile_template	_compile_template(pattern, repl)	todo		

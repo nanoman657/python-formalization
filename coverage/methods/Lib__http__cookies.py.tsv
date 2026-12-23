@@ -34,4 +34,4 @@ Lib/http/cookies.py	552	563	BaseCookie.js_output	js_output(self, attrs=None)	mod
 Lib/http/cookies.py	565	577	BaseCookie.load	load(self, rawdata)	modelled	bytecode-wp-w17ab-Lib-http-cookies-py-BaseCookie-load	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/cookies.py	579	637	BaseCookie.__parse_string	__parse_string(self, str, patt=_CookiePattern)	todo		
 Lib/http/cookies.py	647	648	SimpleCookie.value_decode	value_decode(self, val)	modelled	bytecode-wp-w18f-Lib-http-cookies-py-SimpleCookie-value-decode	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/cookies.py	650	652	SimpleCookie.value_encode	value_encode(self, val)	todo		
+Lib/http/cookies.py	650	652	SimpleCookie.value_encode	value_encode(self, val)	modelled	bytecode-wp-w20n-Lib-http-cookies-py-SimpleCookie-value-encode	bytecode-wp (CPython 3.15.2, E37 external spec)

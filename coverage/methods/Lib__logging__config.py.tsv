@@ -1,7 +1,7 @@
 file	line	endline	name	signature	status	entry	note
 Lib/logging/config.py	54	92	fileConfig	fileConfig(fname, defaults=None, disable_existing_loggers=True, encoding=None)	todo		
 Lib/logging/config.py	95	107	_resolve	_resolve(name)	modelled	bytecode-wp-w19d-Lib-logging-config-py--resolve	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/config.py	109	110	_strip_spaces	_strip_spaces(alist)	todo		
+Lib/logging/config.py	109	110	_strip_spaces	_strip_spaces(alist)	modelled	bytecode-wp-w20k-Lib-logging-config-py--strip-spaces	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/config.py	112	138	_create_formatters	_create_formatters(cp)	todo		
 Lib/logging/config.py	141	177	_install_handlers	_install_handlers(cp, formatters)	todo		
 Lib/logging/config.py	179	199	_handle_existing_loggers	_handle_existing_loggers(existing, child_loggers, disable_existing)	modelled	bytecode-wp-w17l-Lib-logging-config-py--handle-existing-loggers	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -10,15 +10,15 @@ Lib/logging/config.py	288	292	_clearExistingHandlers	_clearExistingHandlers()	to
 Lib/logging/config.py	298	302	valid_ident	valid_ident(s)	modelled	bytecode-wp-w9a-Lib-logging-config-py-valid-ident	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/config.py	308	318	ConvertingMixin.convert_with_key	convert_with_key(self, key, value, replace=True)	modelled	bytecode-wp-w17l-Lib-logging-config-py-ConvertingMixin-convert-with-key	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/config.py	320	326	ConvertingMixin.convert	convert(self, value)	modelled	bytecode-wp-w17l-Lib-logging-config-py-ConvertingMixin-convert	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/config.py	341	343	ConvertingDict.__getitem__	__getitem__(self, key)	todo		
-Lib/logging/config.py	345	347	ConvertingDict.get	get(self, key, default=None)	todo		
+Lib/logging/config.py	341	343	ConvertingDict.__getitem__	__getitem__(self, key)	modelled	bytecode-wp-w20k-Lib-logging-config-py-ConvertingDict---getitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/config.py	345	347	ConvertingDict.get	get(self, key, default=None)	modelled	bytecode-wp-w20k-Lib-logging-config-py-ConvertingDict-get	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/config.py	349	351	ConvertingDict.pop	pop(self, key, default=None)	modelled	bytecode-wp-w9a-Lib-logging-config-py-ConvertingDict-pop	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/config.py	355	357	ConvertingList.__getitem__	__getitem__(self, key)	todo		
+Lib/logging/config.py	355	357	ConvertingList.__getitem__	__getitem__(self, key)	modelled	bytecode-wp-w20k-Lib-logging-config-py-ConvertingList---getitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/config.py	359	361	ConvertingList.pop	pop(self, idx=-1)	modelled	bytecode-wp-w9a-Lib-logging-config-py-ConvertingList-pop	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/config.py	365	368	ConvertingTuple.__getitem__	__getitem__(self, key)	modelled	bytecode-wp-w9a-Lib-logging-config-py-ConvertingTuple---getitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/config.py	390	392	BaseConfigurator.__init__	__init__(self, config)	todo		
+Lib/logging/config.py	390	392	BaseConfigurator.__init__	__init__(self, config)	modelled	bytecode-wp-w20k-Lib-logging-config-py-BaseConfigurator---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/config.py	394	413	BaseConfigurator.resolve	resolve(self, s)	modelled	bytecode-wp-w19d-Lib-logging-config-py-BaseConfigurator-resolve	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/config.py	415	417	BaseConfigurator.ext_convert	ext_convert(self, value)	todo		
+Lib/logging/config.py	415	417	BaseConfigurator.ext_convert	ext_convert(self, value)	modelled	bytecode-wp-w20k-Lib-logging-config-py-BaseConfigurator-ext-convert	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/config.py	419	451	BaseConfigurator.cfg_convert	cfg_convert(self, value)	todo		
 Lib/logging/config.py	453	479	BaseConfigurator.convert	convert(self, value)	todo		
 Lib/logging/config.py	481	493	BaseConfigurator.configure_custom	configure_custom(self, config)	todo		
@@ -34,6 +34,6 @@ Lib/logging/config.py	903	909	DictConfigurator.add_handlers	add_handlers(self, l
 Lib/logging/config.py	911	927	DictConfigurator.common_logger_config	common_logger_config(self, logger, config, incremental=False)	todo		
 Lib/logging/config.py	929	936	DictConfigurator.configure_logger	configure_logger(self, name, config, incremental=False)	modelled	bytecode-wp-w9a-Lib-logging-config-py-DictConfigurator-configure-logger	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/config.py	938	941	DictConfigurator.configure_root	configure_root(self, config, incremental=False)	modelled	bytecode-wp-w9a-Lib-logging-config-py-DictConfigurator-configure-root	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/config.py	945	947	dictConfig	dictConfig(config)	todo		
+Lib/logging/config.py	945	947	dictConfig	dictConfig(config)	modelled	bytecode-wp-w20k-Lib-logging-config-py-dictConfig	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/config.py	950	1083	listen	listen(port=DEFAULT_LOGGING_CONFIG_PORT, verify=None)	todo		changed-in-3.15:
 Lib/logging/config.py	1085	1093	stopListening	stopListening()	modelled	bytecode-wp-w9a-Lib-logging-config-py-stopListening	bytecode-wp (CPython 3.15.2, E37 external spec)

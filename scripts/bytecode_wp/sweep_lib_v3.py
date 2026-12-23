@@ -136,6 +136,7 @@ def main() -> int:
     ap.add_argument("--skip-sweep", action="store_true")
     ap.add_argument("--update-checkpoint", action="store_true")
     ap.add_argument("--summary-out", default="")
+    ap.add_argument("--only-keys", default="")
     args = ap.parse_args()
 
     ckpt_path = pathlib.Path(args.ckpt)
@@ -147,6 +148,9 @@ def main() -> int:
     if not args.skip_sweep:
         _, by_key = load_ckpt(ckpt_path)
         done = load_results(out_jsonl)
+        only_set: Set[str] | None = None
+        if args.only_keys:
+            only_set = set(json.loads(pathlib.Path(args.only_keys).read_text(encoding="utf-8")))
         import dis as _dis
         import re as _re
         wpt_txt = (lean_dir / "PyLean/Bytecode/WPTactic.lean").read_text(encoding="utf-8")
@@ -157,7 +161,11 @@ def main() -> int:
             "DELETE_ATTR", "MAKE_FUNCTION", "SET_FUNCTION_ATTRIBUTE", "WITH_EXCEPT_START",
         }
         op_by_num = {v: k for k, v in _dis.opmap.items()}
-        deferred = [r for r in by_key.values() if r.get("status") == "strong" and not r.get("lean_verified")]
+        deferred = [
+            r for r in by_key.values()
+            if r.get("status") == "strong" and not r.get("lean_verified")
+            and (only_set is None or r["key"] in only_set)
+        ]
         tier_counts = collections.Counter()
         scored: List[Tuple[int, int, str, Dict[str, Any]]] = []
         for r in deferred:
@@ -168,23 +176,26 @@ def main() -> int:
                 continue
             raw = fn.__code__.co_code
             n_words = len(raw) // 2
-            ops = {op_by_num.get(raw[i], "NOP") for i in range(0, len(raw), 2)}
-            miss = ops - handled_ops - {"CACHE", "NOP", "NOT_TAKEN", "RESUME"}
-            e = str(r.get("lean_err") or "")
-            if "unsolved goals" in e:
-                if miss and miss.issubset(new12):
-                    t = 0 if n_words <= 180 else 3
-                elif not miss and n_words <= 180:
-                    t = 1
-                else:
-                    continue
-            elif any(k in e for k in ("heartbeats", "timeout", "recursion depth")):
-                if not (miss - new12) and n_words <= 180:
-                    t = 2
-                else:
-                    continue
+            if only_set is not None:
+                t = 0
             else:
-                continue
+                ops = {op_by_num.get(raw[i], "NOP") for i in range(0, len(raw), 2)}
+                miss = ops - handled_ops - {"CACHE", "NOP", "NOT_TAKEN", "RESUME"}
+                e = str(r.get("lean_err") or "")
+                if "unsolved goals" in e:
+                    if miss and miss.issubset(new12):
+                        t = 0 if n_words <= 180 else 3
+                    elif not miss and n_words <= 180:
+                        t = 1
+                    else:
+                        continue
+                elif any(k in e for k in ("heartbeats", "timeout", "recursion depth")):
+                    if not (miss - new12) and n_words <= 180:
+                        t = 2
+                    else:
+                        continue
+                else:
+                    continue
             tier_counts[t] += 1
             scored.append((t, n_words, r["key"], r))
         scored.sort(key=lambda x: (x[0], x[1], x[2]))

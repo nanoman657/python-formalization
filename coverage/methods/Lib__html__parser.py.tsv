@@ -17,7 +17,7 @@ Lib/html/parser.py	444	453	HTMLParser.parse_pi	parse_pi(self, i)	todo
 Lib/html/parser.py	456	502	HTMLParser.parse_starttag	parse_starttag(self, i)	todo		
 Lib/html/parser.py	506	513	HTMLParser.check_for_whole_start_tag	check_for_whole_start_tag(self, i)	todo		
 Lib/html/parser.py	516	543	HTMLParser.parse_endtag	parse_endtag(self, i)	todo		
-Lib/html/parser.py	546	548	HTMLParser.handle_startendtag	handle_startendtag(self, tag, attrs)	todo		
+Lib/html/parser.py	546	548	HTMLParser.handle_startendtag	handle_startendtag(self, tag, attrs)	modelled	bytecode-wp-w20b-Lib-html-parser-py-HTMLParser-handle-startendtag	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/html/parser.py	551	552	HTMLParser.handle_starttag	handle_starttag(self, tag, attrs)	excluded		no-behaviour: AST-verified stub in Lib/html/parser.py:551-552 (docstring/pass/.../raise NotImplementedError only).
 Lib/html/parser.py	555	556	HTMLParser.handle_endtag	handle_endtag(self, tag)	excluded		no-behaviour: AST-verified stub in Lib/html/parser.py:555-556 (docstring/pass/.../raise NotImplementedError only).
 Lib/html/parser.py	559	560	HTMLParser.handle_charref	handle_charref(self, name)	excluded		no-behaviour: AST-verified stub in Lib/html/parser.py:559-560 (docstring/pass/.../raise NotImplementedError only).

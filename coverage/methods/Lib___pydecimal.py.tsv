@@ -30,7 +30,7 @@ Lib/_pydecimal.py	952	959	Decimal.__gt__	__gt__(self, other, context=None)	model
 Lib/_pydecimal.py	961	968	Decimal.__ge__	__ge__(self, other, context=None)	modelled	decimal-comparisons-exact,decimal-convert-comparisons	
 Lib/_pydecimal.py	970	986	Decimal.compare	compare(self, other, context=None)	modelled	decimal-comparisons-exact	
 Lib/_pydecimal.py	988	1012	Decimal.__hash__	__hash__(self)	modelled	decimal-hash-twins-agree,decimal-hash-exact-py	
-Lib/_pydecimal.py	1014	1019	Decimal.as_tuple	as_tuple(self)	todo		review: asTuple (Tuple.lean:160) is :1019, the finite case is pinned exactly (first conjunct, digit range, digit value) and the round trip goes through the independent tuple-constructor model pyFromTuple, so it is not a restatement; but for the specials the prop pins only what the constructor reads back, and pyFromTuple ignores the digits under 'F' and skips leading zeros, so an as_tuple giving (0, (), 'F') or (0, (5,), 'F') for Decimal('Infinity'), or (0, (0, 1, 2), 'n') for NaN12, satisfies AsTupleExactPy although the registry statement claims '(0,) for an infinity' and the payload digits; equations for asTuple (.inf neg) and asTuple (.nan neg s p) would close it.
+Lib/_pydecimal.py	1014	1019	Decimal.as_tuple	as_tuple(self)	modelled	bytecode-wp-w20l-Lib--pydecimal-py-Decimal-as-tuple	review: asTuple (Tuple.lean:160) is :1019, the finite case is pinned exactly (first conjunct, digit range, digit value) and the round trip goes through the independent tuple-constructor model pyFromTuple, so it is not a restatement; but for the specials the prop pins only what the constructor reads back, and pyFromTuple ignores the digits under 'F' and skips leading zeros, so an as_tuple giving (0, (), 'F') or (0, (5,), 'F') for Decimal('Infinity'), or (0, (0, 1, 2), 'n') for NaN12, satisfies AsTupleExactPy although the registry statement claims '(0,) for an infinity' and the payload digits; equations for asTuple (.inf neg) and asTuple (.nan neg s p) would close it.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pydecimal.py	1021	1069	Decimal.as_integer_ratio	as_integer_ratio(self)	modelled	decimal-ratio-exact-py	
 Lib/_pydecimal.py	1071	1074	Decimal.__repr__	__repr__(self)	modelled	decimal-repr-exact	
 Lib/_pydecimal.py	1076	1126	Decimal.__str__	__str__(self, eng=False, context=None)	modelled	decimal-str-roundtrip-py,decimal-str-roundtrip-py-bounded,decimal-str-spell-exact,decimal-tuple-twins-agree-int-digits	
@@ -57,7 +57,7 @@ Lib/_pydecimal.py	1672	1683	Decimal.__int__	__int__(self)	modelled	decimal-int-t
 Lib/_pydecimal.py	1688	1689	Decimal.real	real(self)	excluded		trivial: the property body is `return self` (:1688-1689), no branch.
 Lib/_pydecimal.py	1692	1693	Decimal.imag	imag(self)	excluded		trivial: the property body is `return Decimal(0)` (:1692-1693), one constant with no branch.
 Lib/_pydecimal.py	1695	1696	Decimal.conjugate	conjugate(self)	excluded		trivial: the body is `return self` (:1695-1696), no branch.
-Lib/_pydecimal.py	1698	1699	Decimal.__complex__	__complex__(self)	todo		
+Lib/_pydecimal.py	1698	1699	Decimal.__complex__	__complex__(self)	modelled	bytecode-wp-w20l-Lib--pydecimal-py-Decimal---complex--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pydecimal.py	1701	1711	Decimal._fix_nan	_fix_nan(self, context)	modelled	decimal-fix-nan-exact,decimal-check-nans-exact	
 Lib/_pydecimal.py	1713	1803	Decimal._fix	_fix(self, context)	modelled	decimal-fix-exact	
 Lib/_pydecimal.py	1815	1820	Decimal._round_down	_round_down(self, prec)	modelled	decimal-rounding-modes-correct	
@@ -128,14 +128,14 @@ Lib/_pydecimal.py	3709	3711	Decimal.radix	radix(self)	excluded		trivial: the bod
 Lib/_pydecimal.py	3713	3744	Decimal.rotate	rotate(self, other, context=None)	modelled	decimal-rotate-exact	
 Lib/_pydecimal.py	3746	3769	Decimal.scaleb	scaleb(self, other, context=None)	modelled	decimal-scaleb-exact,decimal-scaleb-rest-exact	
 Lib/_pydecimal.py	3771	3807	Decimal.shift	shift(self, other, context=None)	modelled	decimal-shift-exact	
-Lib/_pydecimal.py	3810	3811	Decimal.__reduce__	__reduce__(self)	todo		
+Lib/_pydecimal.py	3810	3811	Decimal.__reduce__	__reduce__(self)	modelled	bytecode-wp-w20l-Lib--pydecimal-py-Decimal---reduce--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pydecimal.py	3813	3816	Decimal.__copy__	__copy__(self)	modelled	bytecode-wp-w9e-Lib--pydecimal-py-Decimal---copy--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pydecimal.py	3818	3821	Decimal.__deepcopy__	__deepcopy__(self, memo)	modelled	bytecode-wp-w9e-Lib--pydecimal-py-Decimal---deepcopy--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pydecimal.py	3825	3909	Decimal.__format__	__format__(self, specifier, context=None, _localeconv=None)	modelled	bytecode-wp-w17m-Lib--pydecimal-py-Decimal---format--	candidates:coll-userstring-format-spec; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pydecimal.py	3911	3925	_dec_from_triple	_dec_from_triple(sign, coefficient, exponent, special=False)	modelled	bytecode-wp-w9e-Lib--pydecimal-py--dec-from-triple	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pydecimal.py	3941	3942	_ContextManager.__init__	__init__(self, new_context)	todo		
-Lib/_pydecimal.py	3943	3946	_ContextManager.__enter__	__enter__(self)	todo		
-Lib/_pydecimal.py	3947	3948	_ContextManager.__exit__	__exit__(self, t, v, tb)	todo		
+Lib/_pydecimal.py	3943	3946	_ContextManager.__enter__	__enter__(self)	modelled	bytecode-wp-w20l-Lib--pydecimal-py--ContextManager---enter--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/_pydecimal.py	3947	3948	_ContextManager.__exit__	__exit__(self, t, v, tb)	modelled	bytecode-wp-w20l-Lib--pydecimal-py--ContextManager---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pydecimal.py	3969	4003	Context.__init__	__init__(self, prec=None, rounding=None, Emin=None, Emax=None, capitals=None, clamp=None, flags=None, traps=None, _ignored_flags=None)	modelled	decimal-context-init-exact	
 Lib/_pydecimal.py	4005	4017	Context._set_integer_check	_set_integer_check(self, name, value, vmin, vmax)	modelled	decimal-context-setattr-exact,decimal-context-attr-twins	
 Lib/_pydecimal.py	4019	4028	Context._set_signal_dict	_set_signal_dict(self, name, d)	modelled	decimal-context-setattr-exact,decimal-signal-dict-type-error-message,decimal-context-init-exact	
@@ -153,9 +153,9 @@ Lib/_pydecimal.py	4131	4136	Context._ignore_flags	_ignore_flags(self, *flags)	mo
 Lib/_pydecimal.py	4138	4143	Context._regard_flags	_regard_flags(self, *flags)	modelled	bytecode-wp-w17n-Lib--pydecimal-py-Context--regard-flags	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pydecimal.py	4148	4150	Context.Etiny	Etiny(self)	modelled	decimal-fix-exact	
 Lib/_pydecimal.py	4152	4154	Context.Etop	Etop(self)	modelled	decimal-fix-exact	
-Lib/_pydecimal.py	4156	4173	Context._set_rounding	_set_rounding(self, type)	todo		
+Lib/_pydecimal.py	4156	4173	Context._set_rounding	_set_rounding(self, type)	modelled	bytecode-wp-w20l-Lib--pydecimal-py-Context--set-rounding	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pydecimal.py	4175	4190	Context.create_decimal	create_decimal(self, num='0')	modelled	bytecode-wp-w17n-Lib--pydecimal-py-Context-create-decimal	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/_pydecimal.py	4192	4207	Context.create_decimal_from_float	create_decimal_from_float(self, f)	todo		
+Lib/_pydecimal.py	4192	4207	Context.create_decimal_from_float	create_decimal_from_float(self, f)	modelled	bytecode-wp-w20l-Lib--pydecimal-py-Context-create-decimal-from-float	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pydecimal.py	4210	4229	Context.abs	abs(self, a)	modelled	decimal-context-methods-match-decimal	
 Lib/_pydecimal.py	4231	4250	Context.add	add(self, a, b)	modelled	decimal-context-methods-match-decimal	
 Lib/_pydecimal.py	4252	4253	Context._apply	_apply(self, a)	todo		

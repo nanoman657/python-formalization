@@ -104,7 +104,7 @@ Lib/unittest/mock.py	2130	2137	_get_ne	_get_ne(self)	modelled	bytecode-wp-w19m-L
 Lib/unittest/mock.py	2139	2147	_get_iter	_get_iter(self)	modelled	bytecode-wp-w19m-Lib-unittest-mock-py--get-iter	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	2149	2155	_get_async_iter	_get_async_iter(self)	modelled	bytecode-wp-w19m-Lib-unittest-mock-py--get-async-iter	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	2166	2180	_set_return_value	_set_return_value(mock, method, name)	modelled	bytecode-wp-w17au-Lib-unittest-mock-py--set-return-value	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/unittest/mock.py	2185	2188	MagicMixin.__init__	__init__(self, /, *args, **kw)	todo		
+Lib/unittest/mock.py	2185	2188	MagicMixin.__init__	__init__(self, /, *args, **kw)	modelled	bytecode-wp-w20n-Lib-unittest-mock-py-MagicMixin---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	2191	2209	MagicMixin._mock_set_magics	_mock_set_magics(self)	todo		
 Lib/unittest/mock.py	2215	2222	NonCallableMagicMock.mock_add_spec	mock_add_spec(self, spec, spec_set=False)	modelled	bytecode-wp-w14b-Lib-unittest-mock-py-NonCallableMagicMock-mock-add-spec	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/unittest/mock.py	2240	2247	MagicMock.mock_add_spec	mock_add_spec(self, spec, spec_set=False)	modelled	bytecode-wp-w14b-Lib-unittest-mock-py-MagicMock-mock-add-spec	bytecode-wp (CPython 3.15.2, E37 external spec)

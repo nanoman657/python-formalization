@@ -12,8 +12,8 @@ Lib/locale.py	255	300	currency	currency(val, symbol=True, grouping=False, intern
 Lib/locale.py	302	304	str	str(val)	modelled	bytecode-wp-w8e-Lib-locale-py-str	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/locale.py	306	320	delocalize	delocalize(string)	todo		
 Lib/locale.py	322	324	localize	localize(string, grouping=False, monetary=False)	modelled	bytecode-wp-w8e-Lib-locale-py-localize	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/locale.py	326	328	atof	atof(string, func=float)	todo		
-Lib/locale.py	330	332	atoi	atoi(string)	todo		
+Lib/locale.py	326	328	atof	atof(string, func=float)	modelled	bytecode-wp-w20g-Lib-locale-py-atof	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/locale.py	330	332	atoi	atoi(string)	modelled	bytecode-wp-w20h-Lib-locale-py-atoi	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/locale.py	334	341	_test	_test()	todo		
 Lib/locale.py	352	373	_replace_encoding	_replace_encoding(code, encoding)	todo		
 Lib/locale.py	375	386	_append_modifier	_append_modifier(code, modifier)	modelled	bytecode-wp-w8e-Lib-locale-py--append-modifier	bytecode-wp (CPython 3.15.2, E37 external spec)

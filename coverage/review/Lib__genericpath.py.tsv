@@ -5,3 +5,5 @@ Lib/genericpath.py	133	samestat	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof 
 Lib/genericpath.py	167	_splitext	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w4a-Lib-genericpath-py--splitext in Wave4a) for Lib/genericpath.py:_splitext with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/genericpath.py	209	ALL_BUT_LAST.__repr__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/genericpath.py:209-210.
 Lib/genericpath.py	217	ALLOW_MISSING.__repr__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/genericpath.py:217-218.
+Lib/genericpath.py	140	samefile	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w20a-Lib-genericpath-py-samefile in Wave20a) for Lib/genericpath.py:samefile with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/genericpath.py	153	sameopenfile	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w20a-Lib-genericpath-py-sameopenfile in Wave20a) for Lib/genericpath.py:sameopenfile with E37-filtered non-hollow spec and 0-axiom Lean proof.

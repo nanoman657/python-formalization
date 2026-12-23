@@ -4,7 +4,7 @@ Lib/dataclasses.py	193	194	_FIELD_BASE.__init__	__init__(self, name)	excluded		t
 Lib/dataclasses.py	195	196	_FIELD_BASE.__repr__	__repr__(self)	excluded		trivial: returns self.name (:196), one field with no branch.
 Lib/dataclasses.py	248	249	InitVar.__init__	__init__(self, type)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/dataclasses.py:248-249.
 Lib/dataclasses.py	251	257	InitVar.__repr__	__repr__(self)	modelled	bytecode-wp-w7b-Lib-dataclasses-py-InitVar---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/dataclasses.py	259	260	InitVar.__class_getitem__	__class_getitem__(cls, type)	todo		
+Lib/dataclasses.py	259	260	InitVar.__class_getitem__	__class_getitem__(cls, type)	modelled	bytecode-wp-w20e-Lib-dataclasses-py-InitVar---class-getitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dataclasses.py	287	302	Field.__init__	__init__(self, default, default_factory, init, repr, hash, compare, metadata, kw_only, doc)	modelled	bytecode-wp-w17e-Lib-dataclasses-py-Field---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dataclasses.py	305	319	Field.__repr__	__repr__(self)	todo		
 Lib/dataclasses.py	329	334	Field.__set_name__	__set_name__(self, owner, name)	modelled	bytecode-wp-w7b-Lib-dataclasses-py-Field---set-name--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -41,8 +41,8 @@ Lib/dataclasses.py	1320	1342	_create_slots	_create_slots(defined_fields, inherit
 Lib/dataclasses.py	1345	1431	_add_slots	_add_slots(cls, is_frozen, weakref_slot, defined_fields)	todo		changed-in-3.15:
 Lib/dataclasses.py	1434	1462	dataclass	dataclass(cls=None, /, *, init=True, repr=True, eq=True, order=False, unsafe_hash=False, frozen=False, match_args=True, kw_only=False, slots=False, weakref_slot=False)	todo		
 Lib/dataclasses.py	1465	1480	fields	fields(class_or_instance)	todo		withdrawn: thin; the table is not the three action functions
-Lib/dataclasses.py	1483	1485	_is_dataclass_instance	_is_dataclass_instance(obj)	todo		
-Lib/dataclasses.py	1488	1492	is_dataclass	is_dataclass(obj)	todo		
+Lib/dataclasses.py	1483	1485	_is_dataclass_instance	_is_dataclass_instance(obj)	modelled	bytecode-wp-w20e-Lib-dataclasses-py--is-dataclass-instance	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/dataclasses.py	1488	1492	is_dataclass	is_dataclass(obj)	modelled	bytecode-wp-w20e-Lib-dataclasses-py-is-dataclass	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/dataclasses.py	1495	1517	asdict	asdict(obj, *, dict_factory=dict)	modelled	corelibs-dc-asdict-astuple	
 Lib/dataclasses.py	1520	1585	_asdict_inner	_asdict_inner(obj, dict_factory)	modelled	corelibs-dc-asdict-astuple,corelibs-dc-asdict-frozendict,corelibs-dc-asdict-where-astuple,corelibs-dc-counter,corelibs-dc-fast-slow,corelibs-dc-twins	
 Lib/dataclasses.py	1588	1610	astuple	astuple(obj, *, tuple_factory=tuple)	modelled	corelibs-dc-asdict-astuple	

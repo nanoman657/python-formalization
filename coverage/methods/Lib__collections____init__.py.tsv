@@ -57,7 +57,7 @@ Lib/collections/__init__.py	963	974	Counter.__iadd__	__iadd__(self, other)	model
 Lib/collections/__init__.py	976	987	Counter.__isub__	__isub__(self, other)	modelled	coll-counter-inplace-arith,coll-counter-inplace-operands	
 Lib/collections/__init__.py	989	1002	Counter.__ior__	__ior__(self, other)	modelled	coll-counter-inplace-arith,coll-counter-inplace-operands	
 Lib/collections/__init__.py	1004	1017	Counter.__iand__	__iand__(self, other)	modelled	coll-counter-inplace-arith,coll-counter-inplace-operands	
-Lib/collections/__init__.py	1019	1033	Counter.__ixor__	__ixor__(self, other)	todo		withdrawn: counts are Int and the iterable cannot fail, but the bodies do arithmetic and comparisons on any object; the model follows the 3.15.2 body on Int counts, and XorPointwise stands for those
+Lib/collections/__init__.py	1019	1033	Counter.__ixor__	__ixor__(self, other)	modelled	bytecode-wp-w20b-Lib-collections---init---py-Counter---ixor--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/collections/__init__.py	1054	1059	ChainMap.__init__	__init__(self, *maps)	modelled	coll-chainmap-init	
 Lib/collections/__init__.py	1061	1062	ChainMap.__missing__	__missing__(self, key)	modelled	coll-chainmap-flat-view	
 Lib/collections/__init__.py	1064	1070	ChainMap.__getitem__	__getitem__(self, key)	modelled	coll-chainmap-getitem-any	

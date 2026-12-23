@@ -1,29 +1,29 @@
 file	line	endline	name	signature	status	entry	note
-Lib/mailbox.py	37	40	Mailbox.__init__	__init__(self, path, factory=None, create=True)	todo		
+Lib/mailbox.py	37	40	Mailbox.__init__	__init__(self, path, factory=None, create=True)	modelled	bytecode-wp-w20h-Lib-mailbox-py-Mailbox---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	42	44	Mailbox.__enter__	__enter__(self)	todo		changed-in-3.15: new function
-Lib/mailbox.py	46	47	Mailbox.__exit__	__exit__(self, type, value, traceback)	todo		changed-in-3.15: new function
+Lib/mailbox.py	46	47	Mailbox.__exit__	__exit__(self, type, value, traceback)	modelled	bytecode-wp-w20h-Lib-mailbox-py-Mailbox---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	49	51	Mailbox.add	add(self, message)	modelled	bytecode-wp-w8f-Lib-mailbox-py-Mailbox-add	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	53	55	Mailbox.remove	remove(self, key)	modelled	bytecode-wp-w8f-Lib-mailbox-py-Mailbox-remove	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/mailbox.py	57	58	Mailbox.__delitem__	__delitem__(self, key)	todo		
-Lib/mailbox.py	60	65	Mailbox.discard	discard(self, key)	todo		
+Lib/mailbox.py	57	58	Mailbox.__delitem__	__delitem__(self, key)	modelled	bytecode-wp-w20h-Lib-mailbox-py-Mailbox---delitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/mailbox.py	60	65	Mailbox.discard	discard(self, key)	modelled	bytecode-wp-w20h-Lib-mailbox-py-Mailbox-discard	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	67	69	Mailbox.__setitem__	__setitem__(self, key, message)	modelled	bytecode-wp-w8f-Lib-mailbox-py-Mailbox---setitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/mailbox.py	71	76	Mailbox.get	get(self, key, default=None)	todo		
+Lib/mailbox.py	71	76	Mailbox.get	get(self, key, default=None)	modelled	bytecode-wp-w20h-Lib-mailbox-py-Mailbox-get	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	78	84	Mailbox.__getitem__	__getitem__(self, key)	modelled	bytecode-wp-w8f-Lib-mailbox-py-Mailbox---getitem--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	86	88	Mailbox.get_message	get_message(self, key)	modelled	bytecode-wp-w8f-Lib-mailbox-py-Mailbox-get-message	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	90	95	Mailbox.get_string	get_string(self, key)	todo		
 Lib/mailbox.py	97	99	Mailbox.get_bytes	get_bytes(self, key)	modelled	bytecode-wp-w8f-Lib-mailbox-py-Mailbox-get-bytes	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	101	103	Mailbox.get_file	get_file(self, key)	modelled	bytecode-wp-w8f-Lib-mailbox-py-Mailbox-get-file	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	105	107	Mailbox.iterkeys	iterkeys(self)	modelled	bytecode-wp-w8f-Lib-mailbox-py-Mailbox-iterkeys	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/mailbox.py	109	111	Mailbox.keys	keys(self)	todo		
+Lib/mailbox.py	109	111	Mailbox.keys	keys(self)	modelled	bytecode-wp-w20h-Lib-mailbox-py-Mailbox-keys	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	113	120	Mailbox.itervalues	itervalues(self)	todo		
 Lib/mailbox.py	122	123	Mailbox.__iter__	__iter__(self)	todo		
-Lib/mailbox.py	125	127	Mailbox.values	values(self)	todo		
+Lib/mailbox.py	125	127	Mailbox.values	values(self)	modelled	bytecode-wp-w20h-Lib-mailbox-py-Mailbox-values	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	129	136	Mailbox.iteritems	iteritems(self)	todo		
-Lib/mailbox.py	138	140	Mailbox.items	items(self)	todo		
+Lib/mailbox.py	138	140	Mailbox.items	items(self)	modelled	bytecode-wp-w20h-Lib-mailbox-py-Mailbox-items	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	142	144	Mailbox.__contains__	__contains__(self, key)	modelled	bytecode-wp-w8f-Lib-mailbox-py-Mailbox---contains--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	146	148	Mailbox.__len__	__len__(self)	modelled	bytecode-wp-w8f-Lib-mailbox-py-Mailbox---len--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/mailbox.py	150	153	Mailbox.clear	clear(self)	todo		
-Lib/mailbox.py	155	162	Mailbox.pop	pop(self, key, default=None)	todo		
+Lib/mailbox.py	150	153	Mailbox.clear	clear(self)	modelled	bytecode-wp-w20h-Lib-mailbox-py-Mailbox-clear	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/mailbox.py	155	162	Mailbox.pop	pop(self, key, default=None)	modelled	bytecode-wp-w20h-Lib-mailbox-py-Mailbox-pop	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	164	169	Mailbox.popitem	popitem(self)	modelled	bytecode-wp-w17i-Lib-mailbox-py-Mailbox-popitem	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	171	186	Mailbox.update	update(self, arg=None)	modelled	bytecode-wp-w19c-Lib-mailbox-py-Mailbox-update	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	188	190	Mailbox.flush	flush(self)	modelled	bytecode-wp-w8f-Lib-mailbox-py-Mailbox-flush	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -84,7 +84,7 @@ Lib/mailbox.py	856	863	_mboxMMDF.get_bytes	get_bytes(self, key, from_=False)	mod
 Lib/mailbox.py	865	871	_mboxMMDF.get_file	get_file(self, key, from_=False)	modelled	bytecode-wp-w8g-Lib-mailbox-py--mboxMMDF-get-file	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	873	899	_mboxMMDF._install_message	_install_message(self, message)	todo		
 Lib/mailbox.py	911	914	mbox.__init__	__init__(self, path, factory=None, create=True)	modelled	bytecode-wp-w8g-Lib-mailbox-py-mbox---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/mailbox.py	916	918	mbox._post_message_hook	_post_message_hook(self, f)	todo		
+Lib/mailbox.py	916	918	mbox._post_message_hook	_post_message_hook(self, f)	modelled	bytecode-wp-w20h-Lib-mailbox-py-mbox--post-message-hook	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	920	951	mbox._generate_toc	_generate_toc(self)	todo		
 Lib/mailbox.py	957	960	MMDF.__init__	__init__(self, path, factory=None, create=True)	modelled	bytecode-wp-w8g-Lib-mailbox-py-MMDF---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	962	964	MMDF._pre_message_hook	_pre_message_hook(self, f)	modelled	bytecode-wp-w8g-Lib-mailbox-py-MMDF--pre-message-hook	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -97,9 +97,9 @@ Lib/mailbox.py	1062	1084	MH.__setitem__	__setitem__(self, key, message)	todo
 Lib/mailbox.py	1086	1109	MH.get_message	get_message(self, key)	todo		
 Lib/mailbox.py	1111	1130	MH.get_bytes	get_bytes(self, key)	modelled	bytecode-wp-w17i-Lib-mailbox-py-MH-get-bytes	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1132	1141	MH.get_file	get_file(self, key)	modelled	bytecode-wp-w17i-Lib-mailbox-py-MH-get-file	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/mailbox.py	1143	1146	MH.iterkeys	iterkeys(self)	todo		
-Lib/mailbox.py	1148	1150	MH.__contains__	__contains__(self, key)	todo		
-Lib/mailbox.py	1152	1154	MH.__len__	__len__(self)	todo		
+Lib/mailbox.py	1143	1146	MH.iterkeys	iterkeys(self)	modelled	bytecode-wp-w20h-Lib-mailbox-py-MH-iterkeys	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/mailbox.py	1148	1150	MH.__contains__	__contains__(self, key)	modelled	bytecode-wp-w20h-Lib-mailbox-py-MH---contains--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/mailbox.py	1152	1154	MH.__len__	__len__(self)	modelled	bytecode-wp-w20h-Lib-mailbox-py-MH---len--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1156	1168	MH._open_mh_sequences_file	_open_mh_sequences_file(self, text)	todo		
 Lib/mailbox.py	1170	1175	MH.lock	lock(self)	modelled	bytecode-wp-w17i-Lib-mailbox-py-MH-lock	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1177	1183	MH.unlock	unlock(self)	modelled	bytecode-wp-w19c-Lib-mailbox-py-MH-unlock	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -107,7 +107,7 @@ Lib/mailbox.py	1185	1187	MH.flush	flush(self)	excluded		trivial: AST-verified si
 Lib/mailbox.py	1189	1192	MH.close	close(self)	modelled	bytecode-wp-w8g-Lib-mailbox-py-MH-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1194	1200	MH.list_folders	list_folders(self)	modelled	bytecode-wp-w17i-Lib-mailbox-py-MH-list-folders	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1202	1205	MH.get_folder	get_folder(self, folder)	modelled	bytecode-wp-w8g-Lib-mailbox-py-MH-get-folder	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/mailbox.py	1207	1210	MH.add_folder	add_folder(self, folder)	todo		
+Lib/mailbox.py	1207	1210	MH.add_folder	add_folder(self, folder)	modelled	bytecode-wp-w20h-Lib-mailbox-py-MH-add-folder	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1212	1222	MH.remove_folder	remove_folder(self, folder)	modelled	bytecode-wp-w8g-Lib-mailbox-py-MH-remove-folder	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1224	1250	MH.get_sequences	get_sequences(self)	modelled	bytecode-wp-w17i-Lib-mailbox-py-MH-get-sequences	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1252	1279	MH.set_sequences	set_sequences(self, sequences)	modelled	bytecode-wp-w17i-Lib-mailbox-py-MH-set-sequences	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -120,7 +120,7 @@ Lib/mailbox.py	1346	1350	Babyl.__setitem__	__setitem__(self, key, message)	model
 Lib/mailbox.py	1352	1378	Babyl.get_message	get_message(self, key)	modelled	bytecode-wp-w8g-Lib-mailbox-py-Babyl-get-message	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1380	1400	Babyl.get_bytes	get_bytes(self, key)	modelled	bytecode-wp-w8g-Lib-mailbox-py-Babyl-get-bytes	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1402	1404	Babyl.get_file	get_file(self, key)	modelled	bytecode-wp-w8g-Lib-mailbox-py-Babyl-get-file	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/mailbox.py	1406	1413	Babyl.get_labels	get_labels(self)	todo		
+Lib/mailbox.py	1406	1413	Babyl.get_labels	get_labels(self)	modelled	bytecode-wp-w20h-Lib-mailbox-py-Babyl-get-labels	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1415	1443	Babyl._generate_toc	_generate_toc(self)	modelled	bytecode-wp-w8g-Lib-mailbox-py-Babyl--generate-toc	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1445	1453	Babyl._pre_mailbox_hook	_pre_mailbox_hook(self, f)	todo		
 Lib/mailbox.py	1455	1457	Babyl._pre_message_hook	_pre_message_hook(self, f)	modelled	bytecode-wp-w8g-Lib-mailbox-py-Babyl--pre-message-hook	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -149,19 +149,19 @@ Lib/mailbox.py	1748	1768	_mboxMMDFMessage.set_flags	set_flags(self, flags)	todo
 Lib/mailbox.py	1770	1772	_mboxMMDFMessage.add_flag	add_flag(self, flag)	modelled	bytecode-wp-w8h-Lib-mailbox-py--mboxMMDFMessage-add-flag	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1774	1777	_mboxMMDFMessage.remove_flag	remove_flag(self, flag)	todo		
 Lib/mailbox.py	1779	1828	_mboxMMDFMessage._explain_to	_explain_to(self, message)	todo		
-Lib/mailbox.py	1840	1843	MHMessage.__init__	__init__(self, message=None)	todo		
-Lib/mailbox.py	1845	1847	MHMessage.get_sequences	get_sequences(self)	todo		
-Lib/mailbox.py	1849	1851	MHMessage.set_sequences	set_sequences(self, sequences)	todo		
+Lib/mailbox.py	1840	1843	MHMessage.__init__	__init__(self, message=None)	modelled	bytecode-wp-w20h-Lib-mailbox-py-MHMessage---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/mailbox.py	1845	1847	MHMessage.get_sequences	get_sequences(self)	modelled	bytecode-wp-w20h-Lib-mailbox-py-MHMessage-get-sequences	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/mailbox.py	1849	1851	MHMessage.set_sequences	set_sequences(self, sequences)	modelled	bytecode-wp-w20h-Lib-mailbox-py-MHMessage-set-sequences	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1853	1859	MHMessage.add_sequence	add_sequence(self, sequence)	modelled	bytecode-wp-w17j-Lib-mailbox-py-MHMessage-add-sequence	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/mailbox.py	1861	1866	MHMessage.remove_sequence	remove_sequence(self, sequence)	todo		
+Lib/mailbox.py	1861	1866	MHMessage.remove_sequence	remove_sequence(self, sequence)	modelled	bytecode-wp-w20h-Lib-mailbox-py-MHMessage-remove-sequence	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1868	1904	MHMessage._explain_to	_explain_to(self, message)	modelled	bytecode-wp-w17j-Lib-mailbox-py-MHMessage--explain-to	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/mailbox.py	1912	1916	BabylMessage.__init__	__init__(self, message=None)	todo		
-Lib/mailbox.py	1918	1920	BabylMessage.get_labels	get_labels(self)	todo		
-Lib/mailbox.py	1922	1924	BabylMessage.set_labels	set_labels(self, labels)	todo		
+Lib/mailbox.py	1912	1916	BabylMessage.__init__	__init__(self, message=None)	modelled	bytecode-wp-w20h-Lib-mailbox-py-BabylMessage---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/mailbox.py	1918	1920	BabylMessage.get_labels	get_labels(self)	modelled	bytecode-wp-w20h-Lib-mailbox-py-BabylMessage-get-labels	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/mailbox.py	1922	1924	BabylMessage.set_labels	set_labels(self, labels)	modelled	bytecode-wp-w20h-Lib-mailbox-py-BabylMessage-set-labels	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1926	1932	BabylMessage.add_label	add_label(self, label)	modelled	bytecode-wp-w8h-Lib-mailbox-py-BabylMessage-add-label	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/mailbox.py	1934	1939	BabylMessage.remove_label	remove_label(self, label)	todo		
-Lib/mailbox.py	1941	1943	BabylMessage.get_visible	get_visible(self)	todo		
-Lib/mailbox.py	1945	1947	BabylMessage.set_visible	set_visible(self, visible)	todo		
+Lib/mailbox.py	1934	1939	BabylMessage.remove_label	remove_label(self, label)	modelled	bytecode-wp-w20h-Lib-mailbox-py-BabylMessage-remove-label	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/mailbox.py	1941	1943	BabylMessage.get_visible	get_visible(self)	modelled	bytecode-wp-w20h-Lib-mailbox-py-BabylMessage-get-visible	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/mailbox.py	1945	1947	BabylMessage.set_visible	set_visible(self, visible)	modelled	bytecode-wp-w20i-Lib-mailbox-py-BabylMessage-set-visible	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1949	1958	BabylMessage.update_visible	update_visible(self)	modelled	bytecode-wp-w17j-Lib-mailbox-py-BabylMessage-update-visible	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	1960	1999	BabylMessage._explain_to	_explain_to(self, message)	todo		
 Lib/mailbox.py	2009	2015	_ProxyFile.__init__	__init__(self, f, pos=None)	modelled	bytecode-wp-w17j-Lib-mailbox-py--ProxyFile---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -175,7 +175,7 @@ Lib/mailbox.py	2049	2054	_ProxyFile.seek	seek(self, offset, whence=0)	modelled	b
 Lib/mailbox.py	2056	2063	_ProxyFile.close	close(self)	modelled	bytecode-wp-w19c-Lib-mailbox-py--ProxyFile-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	2065	2072	_ProxyFile._read	_read(self, size, read_method)	modelled	bytecode-wp-w8h-Lib-mailbox-py--ProxyFile--read	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	2074	2076	_ProxyFile.__enter__	__enter__(self)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/mailbox.py:2074-2076.
-Lib/mailbox.py	2078	2079	_ProxyFile.__exit__	__exit__(self, *exc)	todo		
+Lib/mailbox.py	2078	2079	_ProxyFile.__exit__	__exit__(self, *exc)	modelled	bytecode-wp-w20i-Lib-mailbox-py--ProxyFile---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/mailbox.py	2081	2082	_ProxyFile.readable	readable(self)	todo		
 Lib/mailbox.py	2084	2085	_ProxyFile.writable	writable(self)	todo		
 Lib/mailbox.py	2087	2088	_ProxyFile.seekable	seekable(self)	todo		

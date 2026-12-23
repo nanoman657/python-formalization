@@ -18,7 +18,7 @@ Lib/email/_parseaddr.py	471	473	AddrlistClass.getdomainliteral	getdomainliteral(
 Lib/email/_parseaddr.py	475	493	AddrlistClass.getatom	getatom(self, atomends=None)	modelled	bytecode-wp-w17d-Lib-email--parseaddr-py-AddrlistClass-getatom	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_parseaddr.py	495	516	AddrlistClass.getphraselist	getphraselist(self)	modelled	bytecode-wp-w5b-Lib-email--parseaddr-py-AddrlistClass-getphraselist	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_parseaddr.py	520	525	AddressList.__init__	__init__(self, field)	modelled	bytecode-wp-w5b-Lib-email--parseaddr-py-AddressList---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/_parseaddr.py	527	528	AddressList.__len__	__len__(self)	todo		
+Lib/email/_parseaddr.py	527	528	AddressList.__len__	__len__(self)	modelled	bytecode-wp-w20d-Lib-email--parseaddr-py-AddressList---len--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_parseaddr.py	530	537	AddressList.__add__	__add__(self, other)	modelled	bytecode-wp-w17d-Lib-email--parseaddr-py-AddressList---add--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_parseaddr.py	539	544	AddressList.__iadd__	__iadd__(self, other)	modelled	bytecode-wp-w17d-Lib-email--parseaddr-py-AddressList---iadd--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/_parseaddr.py	546	552	AddressList.__sub__	__sub__(self, other)	modelled	bytecode-wp-w17d-Lib-email--parseaddr-py-AddressList---sub--	bytecode-wp (CPython 3.15.2, E37 external spec)

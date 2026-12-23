@@ -4,3 +4,6 @@ Lib/hmac.py	162	HMAC.name	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytec
 Lib/hmac.py	173	HMAC.copy	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8b-Lib-hmac-py-HMAC-copy in Wave8b) for Lib/hmac.py:HMAC.copy with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/hmac.py	220	new	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8b-Lib-hmac-py-new in Wave8b) for Lib/hmac.py:new with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/hmac.py	240	digest	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17h-Lib-hmac-py-digest in Wave17h) for Lib/hmac.py:digest with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/hmac.py	168	HMAC.update	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w20g-Lib-hmac-py-HMAC-update in Wave20g) for Lib/hmac.py:HMAC.update with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/hmac.py	203	HMAC.digest	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w20g-Lib-hmac-py-HMAC-digest in Wave20g) for Lib/hmac.py:HMAC.digest with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/hmac.py	213	HMAC.hexdigest	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w20g-Lib-hmac-py-HMAC-hexdigest in Wave20g) for Lib/hmac.py:HMAC.hexdigest with E37-filtered non-hollow spec and 0-axiom Lean proof.

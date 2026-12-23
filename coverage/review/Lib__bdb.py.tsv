@@ -77,3 +77,4 @@ Lib/bdb.py	735	Bdb.clear_bpbynumber	FAITHFUL	yes	yes	yes	Verified bytecode-wp pr
 Lib/bdb.py	748	Bdb.clear_all_file_breaks	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19e-Lib-bdb-py-Bdb-clear-all-file-breaks in Wave19e) for Lib/bdb.py:Bdb.clear_all_file_breaks with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/bdb.py	897	Bdb.run	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19e-Lib-bdb-py-Bdb-run in Wave19e) for Lib/bdb.py:Bdb.run with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/bdb.py	946	Bdb.runcall	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w19e-Lib-bdb-py-Bdb-runcall in Wave19e) for Lib/bdb.py:Bdb.runcall with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/bdb.py	578	Bdb.set_step	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w20n-Lib-bdb-py-Bdb-set-step in Wave20n) for Lib/bdb.py:Bdb.set_step with E37-filtered non-hollow spec and 0-axiom Lean proof.

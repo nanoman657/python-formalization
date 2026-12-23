@@ -20,7 +20,7 @@ Lib/doctest.py	413	445	_module_relative_path	_module_relative_path(module, test_
 Lib/doctest.py	494	510	Example.__init__	__init__(self, source, want, exc_msg=None, lineno=0, indent=0, options=None)	modelled	bytecode-wp-w17v-Lib-doctest-py-Example---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	512	521	Example.__eq__	__eq__(self, other)	modelled	bytecode-wp-w17v-Lib-doctest-py-Example---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	523	525	Example.__hash__	__hash__(self)	modelled	bytecode-wp-w18d-Lib-doctest-py-Example---hash--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/doctest.py	551	563	DocTest.__init__	__init__(self, examples, globs, name, filename, lineno, docstring)	todo		
+Lib/doctest.py	551	563	DocTest.__init__	__init__(self, examples, globs, name, filename, lineno, docstring)	modelled	bytecode-wp-w20n-Lib-doctest-py-DocTest---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	565	574	DocTest.__repr__	__repr__(self)	modelled	bytecode-wp-w10k-Lib-doctest-py-DocTest---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	576	585	DocTest.__eq__	__eq__(self, other)	modelled	bytecode-wp-w17v-Lib-doctest-py-DocTest---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/doctest.py	587	588	DocTest.__hash__	__hash__(self)	modelled	bytecode-wp-w18d-Lib-doctest-py-DocTest---hash--	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -1,6 +1,6 @@
 file	line	endline	name	signature	status	entry	note
 Lib/symtable.py	20	27	symtable	symtable(code, filename, compile_type, *, module=None)	todo		changed-in-3.15:
-Lib/symtable.py	30	31	SymbolTableFactory.__init__	__init__(self)	todo		
+Lib/symtable.py	30	31	SymbolTableFactory.__init__	__init__(self)	modelled	bytecode-wp-w20e-Lib-symtable-py-SymbolTableFactory---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/symtable.py	33	38	SymbolTableFactory.new	new(self, table, filename)	modelled	bytecode-wp-w7c-Lib-symtable-py-SymbolTableFactory-new	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/symtable.py	40	45	SymbolTableFactory.__call__	__call__(self, table, filename)	modelled	bytecode-wp-w17f-Lib-symtable-py-SymbolTableFactory---call--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/symtable.py	62	65	SymbolTable.__init__	__init__(self, raw_table, filename)	todo		
@@ -11,10 +11,10 @@ Lib/symtable.py	107	114	SymbolTable.get_name	get_name(self)	todo
 Lib/symtable.py	116	120	SymbolTable.get_lineno	get_lineno(self)	todo		
 Lib/symtable.py	122	126	SymbolTable.is_optimized	is_optimized(self)	modelled	bytecode-wp-w7c-Lib-symtable-py-SymbolTable-is-optimized	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/symtable.py	128	131	SymbolTable.is_nested	is_nested(self)	todo		
-Lib/symtable.py	133	136	SymbolTable.has_children	has_children(self)	todo		
+Lib/symtable.py	133	136	SymbolTable.has_children	has_children(self)	modelled	bytecode-wp-w20e-Lib-symtable-py-SymbolTable-has-children	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/symtable.py	138	141	SymbolTable.get_identifiers	get_identifiers(self)	todo		
 Lib/symtable.py	143	155	SymbolTable.lookup	lookup(self, name)	todo		
-Lib/symtable.py	157	161	SymbolTable.get_symbols	get_symbols(self)	todo		
+Lib/symtable.py	157	161	SymbolTable.get_symbols	get_symbols(self)	modelled	bytecode-wp-w20e-Lib-symtable-py-SymbolTable-get-symbols	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/symtable.py	163	166	SymbolTable.__check_children	__check_children(self, name)	todo		
 Lib/symtable.py	168	172	SymbolTable.get_children	get_children(self)	todo		
 Lib/symtable.py	175	176	_get_scope	_get_scope(flags)	modelled	bytecode-wp-w7c-Lib-symtable-py--get-scope	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -46,7 +46,7 @@ Lib/symtable.py	363	367	Symbol.is_imported	is_imported(self)	modelled	bytecode-w
 Lib/symtable.py	369	371	Symbol.is_assigned	is_assigned(self)	modelled	bytecode-wp-w7d-Lib-symtable-py-Symbol-is-assigned	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/symtable.py	373	376	Symbol.is_comp_iter	is_comp_iter(self)	modelled	bytecode-wp-w7d-Lib-symtable-py-Symbol-is-comp-iter	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/symtable.py	378	381	Symbol.is_comp_cell	is_comp_cell(self)	modelled	bytecode-wp-w7d-Lib-symtable-py-Symbol-is-comp-cell	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/symtable.py	383	394	Symbol.is_namespace	is_namespace(self)	todo		
+Lib/symtable.py	383	394	Symbol.is_namespace	is_namespace(self)	modelled	bytecode-wp-w20f-Lib-symtable-py-Symbol-is-namespace	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/symtable.py	396	398	Symbol.get_namespaces	get_namespaces(self)	excluded		trivial: returns self.__namespaces (:398), one field with no branch.
 Lib/symtable.py	400	411	Symbol.get_namespace	get_namespace(self)	modelled	bytecode-wp-w7d-Lib-symtable-py-Symbol-get-namespace	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/symtable.py	420	447	main	main(args)	todo		candidates:calstat-calendar-main-checks,calstat-calendar-main-month-output

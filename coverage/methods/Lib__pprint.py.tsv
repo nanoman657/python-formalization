@@ -37,7 +37,7 @@ Lib/pprint.py	555	578	PrettyPrinter._format_dict_items	_format_dict_items(self, 
 Lib/pprint.py	580	605	PrettyPrinter._format_namespace_items	_format_namespace_items(self, items, stream, indent, allowance, context, level)	todo		changed-in-3.15:
 Lib/pprint.py	607	647	PrettyPrinter._format_items	_format_items(self, items, stream, indent, allowance, context, level)	todo		changed-in-3.15:
 Lib/pprint.py	649	656	PrettyPrinter._repr	_repr(self, object, context, level)	todo		
-Lib/pprint.py	658	663	PrettyPrinter.format	format(self, object, context, maxlevels, level)	todo		candidates:calstat-calendar-formatstring-width
+Lib/pprint.py	658	663	PrettyPrinter.format	format(self, object, context, maxlevels, level)	modelled	bytecode-wp-w20e-Lib-pprint-py-PrettyPrinter-format	candidates:calstat-calendar-formatstring-width; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/pprint.py	665	678	PrettyPrinter._pprint_default_dict	_pprint_default_dict(self, object, stream, indent, allowance, context, level)	todo		changed-in-3.15:
 Lib/pprint.py	682	698	PrettyPrinter._pprint_counter	_pprint_counter(self, object, stream, indent, allowance, context, level)	todo		changed-in-3.15:
 Lib/pprint.py	702	721	PrettyPrinter._pprint_chain_map	_pprint_chain_map(self, object, stream, indent, allowance, context, level)	todo		changed-in-3.15:

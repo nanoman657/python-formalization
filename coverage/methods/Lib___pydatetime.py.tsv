@@ -63,7 +63,7 @@ Lib/_pydatetime.py	1078	1082	date.fromisocalendar	fromisocalendar(cls, year, wee
 Lib/_pydatetime.py	1085	1092	date.strptime	strptime(cls, date_string, format)	modelled	datetime-date-strptime,datetime-date-strptime-cls,datetime-strptime-wrappers	after review da1929da: DateStrptime states date(*time.strptime(s, f)[0:3]) through dateCallPy and the second-60 case with a witness
 Lib/_pydatetime.py	1096	1107	date.__repr__	__repr__(self)	modelled	datetime-date-repr,datetime-date-repr-twins	
 Lib/_pydatetime.py	1114	1120	date.ctime	ctime(self)	modelled	datetime-ctime	
-Lib/_pydatetime.py	1122	1130	date.strftime	strftime(self, format)	todo		
+Lib/_pydatetime.py	1122	1130	date.strftime	strftime(self, format)	modelled	bytecode-wp-w20e-Lib--pydatetime-py-date-strftime	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/_pydatetime.py	1132	1137	date.__format__	__format__(self, fmt)	modelled	datetime-date-format,datetime-format-via-strftime	
 Lib/_pydatetime.py	1139	1148	date.isoformat	isoformat(self)	modelled	datetime-date-isoformat-roundtrip,datetime-date-isoformat-text	
 Lib/_pydatetime.py	1154	1156	date.year	year(self)	excluded		trivial: the property body is `return self._year`, one field and no branch (_pydatetime.py:1154-1156)

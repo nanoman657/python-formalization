@@ -1,8 +1,8 @@
 file	line	endline	name	signature	status	entry	note
 Lib/email/generator.py	38	68	Generator.__init__	__init__(self, outfp, mangle_from_=None, maxheaderlen=None, *, policy=None)	modelled	bytecode-wp-w17d-Lib-email-generator-py-Generator---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/email/generator.py	70	72	Generator.write	write(self, s)	todo		candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none
+Lib/email/generator.py	70	72	Generator.write	write(self, s)	modelled	bytecode-wp-w20d-Lib-email-generator-py-Generator-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/generator.py	74	121	Generator.flatten	flatten(self, msg, unixfrom=False, linesep=None)	todo		
-Lib/email/generator.py	123	128	Generator.clone	clone(self, fp)	todo		
+Lib/email/generator.py	123	128	Generator.clone	clone(self, fp)	modelled	bytecode-wp-w20d-Lib-email-generator-py-Generator-clone	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/email/generator.py	143	145	Generator._new_buffer	_new_buffer(self)	todo		
 Lib/email/generator.py	147	149	Generator._encode	_encode(self, s)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/email/generator.py:147-149.
 Lib/email/generator.py	151	160	Generator._write_lines	_write_lines(self, lines)	todo		

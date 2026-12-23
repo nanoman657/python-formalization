@@ -8,14 +8,14 @@ Lib/uuid.py	299	302	UUID.__lt__	__lt__(self, other)	modelled	bytecode-wp-w8c-Lib
 Lib/uuid.py	304	307	UUID.__gt__	__gt__(self, other)	modelled	bytecode-wp-w8c-Lib-uuid-py-UUID---gt--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/uuid.py	309	312	UUID.__le__	__le__(self, other)	modelled	bytecode-wp-w8c-Lib-uuid-py-UUID---le--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/uuid.py	314	317	UUID.__ge__	__ge__(self, other)	modelled	bytecode-wp-w8c-Lib-uuid-py-UUID---ge--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/uuid.py	319	320	UUID.__hash__	__hash__(self)	todo		
+Lib/uuid.py	319	320	UUID.__hash__	__hash__(self)	modelled	bytecode-wp-w20g-Lib-uuid-py-UUID---hash--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/uuid.py	322	323	UUID.__int__	__int__(self)	excluded		trivial: returns self.int (:323), one field with no branch.
 Lib/uuid.py	325	326	UUID.__repr__	__repr__(self)	modelled	bytecode-wp-w8c-Lib-uuid-py-UUID---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/uuid.py	328	329	UUID.__setattr__	__setattr__(self, name, value)	modelled	bytecode-wp-w8c-Lib-uuid-py-UUID---setattr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/uuid.py	331	333	UUID.__str__	__str__(self)	modelled	bytecode-wp-w8c-Lib-uuid-py-UUID---str--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/uuid.py	336	337	UUID.bytes	bytes(self)	modelled	bytecode-wp-w8c-Lib-uuid-py-UUID-bytes	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/uuid.py	340	343	UUID.bytes_le	bytes_le(self)	modelled	bytecode-wp-w8c-Lib-uuid-py-UUID-bytes-le	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/uuid.py	346	348	UUID.fields	fields(self)	todo		
+Lib/uuid.py	346	348	UUID.fields	fields(self)	modelled	bytecode-wp-w20g-Lib-uuid-py-UUID-fields	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/uuid.py	351	352	UUID.time_low	time_low(self)	modelled	bytecode-wp-w8c-Lib-uuid-py-UUID-time-low	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/uuid.py	355	356	UUID.time_mid	time_mid(self)	modelled	bytecode-wp-w8c-Lib-uuid-py-UUID-time-mid	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/uuid.py	359	360	UUID.time_hi_version	time_hi_version(self)	modelled	bytecode-wp-w8c-Lib-uuid-py-UUID-time-hi-version	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -24,7 +24,7 @@ Lib/uuid.py	367	368	UUID.clock_seq_low	clock_seq_low(self)	modelled	bytecode-wp-
 Lib/uuid.py	371	387	UUID.time	time(self)	modelled	bytecode-wp-w8c-Lib-uuid-py-UUID-time	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/uuid.py	390	392	UUID.clock_seq	clock_seq(self)	modelled	bytecode-wp-w8c-Lib-uuid-py-UUID-clock-seq	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/uuid.py	395	396	UUID.node	node(self)	modelled	bytecode-wp-w8c-Lib-uuid-py-UUID-node	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/uuid.py	399	400	UUID.hex	hex(self)	todo		
+Lib/uuid.py	399	400	UUID.hex	hex(self)	modelled	bytecode-wp-w20g-Lib-uuid-py-UUID-hex	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/uuid.py	403	404	UUID.urn	urn(self)	modelled	bytecode-wp-w8c-Lib-uuid-py-UUID-urn	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/uuid.py	407	415	UUID.variant	variant(self)	modelled	bytecode-wp-w8c-Lib-uuid-py-UUID-variant	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/uuid.py	418	421	UUID.version	version(self)	modelled	bytecode-wp-w8c-Lib-uuid-py-UUID-version	bytecode-wp (CPython 3.15.2, E37 external spec)

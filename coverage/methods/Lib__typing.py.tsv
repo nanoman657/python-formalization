@@ -138,7 +138,7 @@ Lib/typing.py	2612	2627	is_typeddict	is_typeddict(tp)	modelled	bytecode-wp-w18t-
 Lib/typing.py	2633	2655	assert_never	assert_never(arg: Never, /)	modelled	bytecode-wp-w13n-Lib-typing-py-assert-never	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	2658	2691	no_type_check	no_type_check(arg)	modelled	bytecode-wp-w17as-Lib-typing-py-no-type-check	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	2694	2700	_overload_dummy	_overload_dummy(*args, **kwds)	modelled	bytecode-wp-w13n-Lib-typing-py--overload-dummy	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/typing.py	2707	2744	overload	overload(func)	todo		
+Lib/typing.py	2707	2744	overload	overload(func)	modelled	bytecode-wp-w20n-Lib-typing-py-overload	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	2747	2756	get_overloads	get_overloads(func)	modelled	bytecode-wp-w13n-Lib-typing-py-get-overloads	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	2759	2761	clear_overloads	clear_overloads()	modelled	bytecode-wp-w18t-Lib-typing-py-clear-overloads	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/typing.py	2764	2797	final	final(f)	modelled	bytecode-wp-w17as-Lib-typing-py-final	bytecode-wp (CPython 3.15.2, E37 external spec)

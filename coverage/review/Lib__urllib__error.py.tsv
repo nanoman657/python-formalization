@@ -7,3 +7,4 @@ Lib/urllib/error.py	58	HTTPError.reason	FAITHFUL	-	-	-	Exclusion reason verified
 Lib/urllib/error.py	62	HTTPError.headers	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self.hdrs (:63), one field with no branch.
 Lib/urllib/error.py	66	HTTPError.headers	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/urllib/error.py:66-67.
 Lib/urllib/error.py	49	HTTPError.__str__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-e38-fstring-concrete-bridge in DomainBridges) for Lib/urllib/error.py:HTTPError.__str__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/urllib/error.py	72	ContentTooShortError.__init__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w20a-Lib-urllib-error-py-ContentTooShortError---init-- in Wave20a) for Lib/urllib/error.py:ContentTooShortError.__init__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

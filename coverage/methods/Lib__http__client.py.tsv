@@ -58,7 +58,7 @@ Lib/http/client.py	1338	1344	HTTPConnection._validate_path	_validate_path(self, 
 Lib/http/client.py	1346	1352	HTTPConnection._validate_host	_validate_host(self, host)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPConnection--validate-host	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	1354	1380	HTTPConnection.putheader	putheader(self, header, *values)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPConnection-putheader	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	1382	1393	HTTPConnection.endheaders	endheaders(self, message_body=None, *, encode_chunked=False)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPConnection-endheaders	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/http/client.py	1395	1398	HTTPConnection.request	request(self, method, url, body=None, headers={}, *, encode_chunked=False)	todo		
+Lib/http/client.py	1395	1398	HTTPConnection.request	request(self, method, url, body=None, headers={}, *, encode_chunked=False)	modelled	bytecode-wp-w20n-Lib-http-client-py-HTTPConnection-request	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	1400	1444	HTTPConnection._send_request	_send_request(self, method, url, body, headers, encode_chunked)	todo		
 Lib/http/client.py	1446	1509	HTTPConnection.getresponse	getresponse(self)	modelled	bytecode-wp-w11d-Lib-http-client-py-HTTPConnection-getresponse	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/http/client.py	1521	1531	HTTPSConnection.__init__	__init__(self, host, port=None, *, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, source_address=None, context=None, blocksize=8192, max_response_headers=None)	todo		changed-in-3.15:

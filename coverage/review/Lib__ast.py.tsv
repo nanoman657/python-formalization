@@ -12,3 +12,4 @@ Lib/ast.py	618	Index.__new__	FAITHFUL	-	-	-	Exclusion reason verified: trivial: 
 Lib/ast.py	631	_dims_getter	FAITHFUL	-	-	-	Exclusion reason verified: trivial: returns self.elts (:633), one field with no branch.
 Lib/ast.py	635	_dims_setter	FAITHFUL	-	-	-	Exclusion reason verified: trivial: AST-verified single-statement body with no branches/calls/loops in Lib/ast.py:635-636.
 Lib/ast.py	663	main	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w7c-Lib-ast-py-main in Wave7c) for Lib/ast.py:main with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/ast.py	623	ExtSlice.__new__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w20e-Lib-ast-py-ExtSlice---new-- in Wave20e) for Lib/ast.py:ExtSlice.__new__ with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -1,0 +1,5 @@
+file	line	name	verdict	mirror	property	settled	reason
+Lib/email/__init__.py	31	message_from_string	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w20d-Lib-email---init---py-message-from-string in Wave20d) for Lib/email/__init__.py:message_from_string with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/__init__.py	39	message_from_bytes	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w20d-Lib-email---init---py-message-from-bytes in Wave20d) for Lib/email/__init__.py:message_from_bytes with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/__init__.py	47	message_from_file	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w20d-Lib-email---init---py-message-from-file in Wave20d) for Lib/email/__init__.py:message_from_file with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/email/__init__.py	55	message_from_binary_file	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w20d-Lib-email---init---py-message-from-binary-file in Wave20d) for Lib/email/__init__.py:message_from_binary_file with E37-filtered non-hollow spec and 0-axiom Lean proof.

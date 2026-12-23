@@ -4,8 +4,8 @@ Lib/lzma.py	134	155	LZMAFile.close	close(self)	modelled	bytecode-wp-w8b-Lib-lzma
 Lib/lzma.py	158	160	LZMAFile.closed	closed(self)	modelled	bytecode-wp-w8b-Lib-lzma-py-LZMAFile-closed	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/lzma.py	163	165	LZMAFile.name	name(self)	todo		
 Lib/lzma.py	168	169	LZMAFile.mode	mode(self)	modelled	bytecode-wp-w8b-Lib-lzma-py-LZMAFile-mode	candidates:calstat-statistics-mode-spec; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/lzma.py	171	174	LZMAFile.fileno	fileno(self)	todo		
-Lib/lzma.py	176	178	LZMAFile.seekable	seekable(self)	todo		
+Lib/lzma.py	171	174	LZMAFile.fileno	fileno(self)	modelled	bytecode-wp-w20g-Lib-lzma-py-LZMAFile-fileno	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/lzma.py	176	178	LZMAFile.seekable	seekable(self)	modelled	bytecode-wp-w20g-Lib-lzma-py-LZMAFile-seekable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/lzma.py	180	183	LZMAFile.readable	readable(self)	modelled	bytecode-wp-w8b-Lib-lzma-py-LZMAFile-readable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/lzma.py	185	188	LZMAFile.writable	writable(self)	modelled	bytecode-wp-w8b-Lib-lzma-py-LZMAFile-writable	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/lzma.py	190	199	LZMAFile.peek	peek(self, size=-1)	modelled	bytecode-wp-w8b-Lib-lzma-py-LZMAFile-peek	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -13,7 +13,7 @@ Lib/lzma.py	201	208	LZMAFile.read	read(self, size=-1)	modelled	bytecode-wp-w8b-L
 Lib/lzma.py	210	220	LZMAFile.read1	read1(self, size=-1)	modelled	bytecode-wp-w8b-Lib-lzma-py-LZMAFile-read1	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/lzma.py	222	230	LZMAFile.readline	readline(self, size=-1)	modelled	bytecode-wp-w8b-Lib-lzma-py-LZMAFile-readline	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/lzma.py	232	251	LZMAFile.write	write(self, data)	modelled	bytecode-wp-w17h-Lib-lzma-py-LZMAFile-write	candidates:pyio-bytesio-getvalue-zero-fill,pyio-bytesio-tell-after-write,pyio-bytesio-writes-concat,pyio-stringio-writes-twins,pyio-stringio-writes-twins-not-none; bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/lzma.py	253	269	LZMAFile.seek	seek(self, offset, whence=io.SEEK_SET)	todo		candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class
+Lib/lzma.py	253	269	LZMAFile.seek	seek(self, offset, whence=io.SEEK_SET)	modelled	bytecode-wp-w20g-Lib-lzma-py-LZMAFile-seek	candidates:pyio-bytesio-read-after-seek,pyio-bytesio-twins-same-class; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/lzma.py	271	276	LZMAFile.tell	tell(self)	modelled	bytecode-wp-w8b-Lib-lzma-py-LZMAFile-tell	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/lzma.py	279	324	open	open(filename, mode='rb', *, format=None, check=-1, preset=None, filters=None, encoding=None, errors=None, newline=None)	todo		
 Lib/lzma.py	327	336	compress	compress(data, format=FORMAT_XZ, check=-1, preset=None, filters=None)	modelled	bytecode-wp-w8b-Lib-lzma-py-compress	candidates:itertools-simple-doc-agree; bytecode-wp (CPython 3.15.2, E37 external spec)

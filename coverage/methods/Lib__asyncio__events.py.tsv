@@ -12,7 +12,7 @@ Lib/asyncio/events.py	126	128	_ThreadSafeHandle.cancelled	cancelled(self)	todo
 Lib/asyncio/events.py	130	138	_ThreadSafeHandle._run	_run(self)	modelled	bytecode-wp-w17p-Lib-asyncio-events-py--ThreadSafeHandle--run	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	146	151	TimerHandle.__init__	__init__(self, when, callback, args, loop, context=None)	modelled	bytecode-wp-w17p-Lib-asyncio-events-py-TimerHandle---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	153	157	TimerHandle._repr_info	_repr_info(self)	modelled	bytecode-wp-w17p-Lib-asyncio-events-py-TimerHandle--repr-info	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/asyncio/events.py	159	160	TimerHandle.__hash__	__hash__(self)	todo		
+Lib/asyncio/events.py	159	160	TimerHandle.__hash__	__hash__(self)	modelled	bytecode-wp-w20n-Lib-asyncio-events-py-TimerHandle---hash--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	162	165	TimerHandle.__lt__	__lt__(self, other)	modelled	bytecode-wp-w9j-Lib-asyncio-events-py-TimerHandle---lt--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	167	170	TimerHandle.__le__	__le__(self, other)	modelled	bytecode-wp-w9j-Lib-asyncio-events-py-TimerHandle---le--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/asyncio/events.py	172	175	TimerHandle.__gt__	__gt__(self, other)	modelled	bytecode-wp-w9j-Lib-asyncio-events-py-TimerHandle---gt--	bytecode-wp (CPython 3.15.2, E37 external spec)

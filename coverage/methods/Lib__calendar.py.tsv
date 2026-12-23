@@ -39,7 +39,7 @@ Lib/calendar.py	371	375	TextCalendar.formatweek	formatweek(self, theweek, width)
 Lib/calendar.py	377	385	TextCalendar.formatweekday	formatweekday(self, day, width)	modelled	bytecode-wp-w1b-Lib-calendar-py-TextCalendar-formatweekday	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/calendar.py	387	391	TextCalendar.formatweekheader	formatweekheader(self, width)	modelled	bytecode-wp-w19a-Lib-calendar-py-TextCalendar-formatweekheader	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/calendar.py	393	402	TextCalendar.formatmonthname	formatmonthname(self, theyear, themonth, width, withyear=True)	modelled	bytecode-wp-w1b-Lib-calendar-py-TextCalendar-formatmonthname	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/calendar.py	404	408	TextCalendar.prmonth	prmonth(self, theyear, themonth, w=0, l=0)	todo		withdrawn: length or line count only: any text of that shape passes
+Lib/calendar.py	404	408	TextCalendar.prmonth	prmonth(self, theyear, themonth, w=0, l=0)	modelled	bytecode-wp-w20a-Lib-calendar-py-TextCalendar-prmonth	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/calendar.py	410	424	TextCalendar.formatmonth	formatmonth(self, theyear, themonth, w=0, l=0)	todo		withdrawn: length or line count only: any text of that shape passes
 Lib/calendar.py	426	462	TextCalendar.formatyear	formatyear(self, theyear, w=2, l=1, c=6, m=3)	todo		withdrawn: length or line count only: any text of that shape passes
 Lib/calendar.py	464	466	TextCalendar.pryear	pryear(self, theyear, w=0, l=0, c=6, m=3)	modelled	bytecode-wp-w4a-Lib-calendar-py-TextCalendar-pryear	bytecode-wp (CPython 3.15.2, E37 external spec)

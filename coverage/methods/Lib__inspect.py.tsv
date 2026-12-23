@@ -1,31 +1,31 @@
 file	line	endline	name	signature	status	entry	note
-Lib/inspect.py	180	182	ismodule	ismodule(object)	todo		
-Lib/inspect.py	184	186	isclass	isclass(object)	todo		
-Lib/inspect.py	188	190	ismethod	ismethod(object)	todo		
+Lib/inspect.py	180	182	ismodule	ismodule(object)	modelled	bytecode-wp-w20i-Lib-inspect-py-ismodule	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/inspect.py	184	186	isclass	isclass(object)	modelled	bytecode-wp-w20i-Lib-inspect-py-isclass	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/inspect.py	188	190	ismethod	ismethod(object)	modelled	bytecode-wp-w20i-Lib-inspect-py-ismethod	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	192	194	ispackage	ispackage(object)	modelled	bytecode-wp-w8h-Lib-inspect-py-ispackage	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	196	217	ismethoddescriptor	ismethoddescriptor(object)	modelled	bytecode-wp-w17j-Lib-inspect-py-ismethoddescriptor	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	219	236	isdatadescriptor	isdatadescriptor(object)	modelled	bytecode-wp-w17j-Lib-inspect-py-isdatadescriptor	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/inspect.py	240	245	ismemberdescriptor	ismemberdescriptor(object)	todo		
+Lib/inspect.py	240	245	ismemberdescriptor	ismemberdescriptor(object)	modelled	bytecode-wp-w20i-Lib-inspect-py-ismemberdescriptor	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	248	253	ismemberdescriptor	ismemberdescriptor(object)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/inspect.py:248-253.
-Lib/inspect.py	257	262	isgetsetdescriptor	isgetsetdescriptor(object)	todo		
+Lib/inspect.py	257	262	isgetsetdescriptor	isgetsetdescriptor(object)	modelled	bytecode-wp-w20i-Lib-inspect-py-isgetsetdescriptor	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	265	270	isgetsetdescriptor	isgetsetdescriptor(object)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/inspect.py:265-270.
-Lib/inspect.py	272	288	isfunction	isfunction(object)	todo		
+Lib/inspect.py	272	288	isfunction	isfunction(object)	modelled	bytecode-wp-w20i-Lib-inspect-py-isfunction	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	290	303	_has_code_flag	_has_code_flag(f, flag)	modelled	bytecode-wp-w17j-Lib-inspect-py--has-code-flag	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/inspect.py	305	310	isgeneratorfunction	isgeneratorfunction(obj)	todo		
+Lib/inspect.py	305	310	isgeneratorfunction	isgeneratorfunction(obj)	modelled	bytecode-wp-w20i-Lib-inspect-py-isgeneratorfunction	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	315	319	_has_coroutine_mark	_has_coroutine_mark(f)	modelled	bytecode-wp-w17j-Lib-inspect-py--has-coroutine-mark	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	321	328	markcoroutinefunction	markcoroutinefunction(func)	modelled	bytecode-wp-w8h-Lib-inspect-py-markcoroutinefunction	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/inspect.py	330	336	iscoroutinefunction	iscoroutinefunction(obj)	todo		
-Lib/inspect.py	338	344	isasyncgenfunction	isasyncgenfunction(obj)	todo		
-Lib/inspect.py	346	348	isasyncgen	isasyncgen(object)	todo		
-Lib/inspect.py	350	367	isgenerator	isgenerator(object)	todo		
-Lib/inspect.py	369	371	iscoroutine	iscoroutine(object)	todo		
+Lib/inspect.py	330	336	iscoroutinefunction	iscoroutinefunction(obj)	modelled	bytecode-wp-w20i-Lib-inspect-py-iscoroutinefunction	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/inspect.py	338	344	isasyncgenfunction	isasyncgenfunction(obj)	modelled	bytecode-wp-w20i-Lib-inspect-py-isasyncgenfunction	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/inspect.py	346	348	isasyncgen	isasyncgen(object)	modelled	bytecode-wp-w20i-Lib-inspect-py-isasyncgen	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/inspect.py	350	367	isgenerator	isgenerator(object)	modelled	bytecode-wp-w20i-Lib-inspect-py-isgenerator	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/inspect.py	369	371	iscoroutine	iscoroutine(object)	modelled	bytecode-wp-w20i-Lib-inspect-py-iscoroutine	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	373	378	isawaitable	isawaitable(object)	modelled	bytecode-wp-w17j-Lib-inspect-py-isawaitable	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/inspect.py	380	388	istraceback	istraceback(object)	todo		
-Lib/inspect.py	390	406	isframe	isframe(object)	todo		
-Lib/inspect.py	408	436	iscode	iscode(object)	todo		
-Lib/inspect.py	438	446	isbuiltin	isbuiltin(object)	todo		
-Lib/inspect.py	448	450	ismethodwrapper	ismethodwrapper(object)	todo		
-Lib/inspect.py	452	459	isroutine	isroutine(object)	todo		
+Lib/inspect.py	380	388	istraceback	istraceback(object)	modelled	bytecode-wp-w20i-Lib-inspect-py-istraceback	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/inspect.py	390	406	isframe	isframe(object)	modelled	bytecode-wp-w20i-Lib-inspect-py-isframe	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/inspect.py	408	436	iscode	iscode(object)	modelled	bytecode-wp-w20i-Lib-inspect-py-iscode	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/inspect.py	438	446	isbuiltin	isbuiltin(object)	modelled	bytecode-wp-w20i-Lib-inspect-py-isbuiltin	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/inspect.py	448	450	ismethodwrapper	ismethodwrapper(object)	modelled	bytecode-wp-w20i-Lib-inspect-py-ismethodwrapper	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/inspect.py	452	459	isroutine	isroutine(object)	modelled	bytecode-wp-w20i-Lib-inspect-py-isroutine	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	461	483	isabstract	isabstract(object)	todo		
 Lib/inspect.py	485	525	_getmembers	_getmembers(object, predicate, getter)	todo		
 Lib/inspect.py	527	530	getmembers	getmembers(object, predicate=None)	todo		
@@ -55,7 +55,7 @@ Lib/inspect.py	1196	1204	walktree	walktree(classes, children, parent)	modelled	b
 Lib/inspect.py	1206	1230	getclasstree	getclasstree(classes, unique=False)	todo		
 Lib/inspect.py	1235	1259	getargs	getargs(co)	todo		
 Lib/inspect.py	1265	1358	getfullargspec	getfullargspec(func, *, annotation_format=Format.VALUE)	todo		changed-in-3.15:
-Lib/inspect.py	1363	1371	getargvalues	getargvalues(frame)	todo		
+Lib/inspect.py	1363	1371	getargvalues	getargvalues(frame)	modelled	bytecode-wp-w20i-Lib-inspect-py-getargvalues	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	1373	1389	formatannotation	formatannotation(annotation, base_module=None, *, quote_annotation_strings=True)	modelled	bytecode-wp-w17j-Lib-inspect-py-formatannotation	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	1391	1395	formatannotationrelativeto	formatannotationrelativeto(object)	modelled	bytecode-wp-w19c-Lib-inspect-py-formatannotationrelativeto	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	1398	1419	formatargvalues	formatargvalues(args, varargs, varkw, locals, formatarg=str, formatvarargs=lambda name: '*' + name, formatvarkw=lambda name: '**' + name, formatvalue=lambda value: '=' + repr(value))	modelled	bytecode-wp-w19c-Lib-inspect-py-formatargvalues	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -63,13 +63,13 @@ Lib/inspect.py	1421	1435	_missing_arguments	_missing_arguments(f_name, argnames,
 Lib/inspect.py	1437	1456	_too_many	_too_many(f_name, args, kwonly, varargs, defcount, given, values)	todo		
 Lib/inspect.py	1458	1516	getcallargs	getcallargs(func, /, *positional, **named)	todo		
 Lib/inspect.py	1520	1573	getclosurevars	getclosurevars(func)	todo		
-Lib/inspect.py	1580	1583	Traceback.__new__	__new__(cls, filename, lineno, function, code_context, index, *, positions=None)	todo		
+Lib/inspect.py	1580	1583	Traceback.__new__	__new__(cls, filename, lineno, function, code_context, index, *, positions=None)	modelled	bytecode-wp-w20i-Lib-inspect-py-Traceback---new--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	1585	1589	Traceback.__repr__	__repr__(self)	modelled	bytecode-wp-w8h-Lib-inspect-py-Traceback---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	1591	1593	_get_code_position_from_tb	_get_code_position_from_tb(tb)	todo		
 Lib/inspect.py	1595	1600	_get_code_position	_get_code_position(code, instruction_index)	todo		
 Lib/inspect.py	1602	1643	getframeinfo	getframeinfo(frame, context=1)	todo		
 Lib/inspect.py	1645	1647	getlineno	getlineno(frame)	todo		
-Lib/inspect.py	1651	1654	FrameInfo.__new__	__new__(cls, frame, filename, lineno, function, code_context, index, *, positions=None)	todo		
+Lib/inspect.py	1651	1654	FrameInfo.__new__	__new__(cls, frame, filename, lineno, function, code_context, index, *, positions=None)	modelled	bytecode-wp-w20i-Lib-inspect-py-FrameInfo---new--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	1656	1660	FrameInfo.__repr__	__repr__(self)	modelled	bytecode-wp-w8h-Lib-inspect-py-FrameInfo---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	1662	1673	getouterframes	getouterframes(frame, context=1)	modelled	bytecode-wp-w17j-Lib-inspect-py-getouterframes	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	1675	1686	getinnerframes	getinnerframes(tb, context=1)	modelled	bytecode-wp-w17j-Lib-inspect-py-getinnerframes	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -111,7 +111,7 @@ Lib/inspect.py	2770	2786	Parameter.replace	replace(self, *, name=_void, kind=_vo
 Lib/inspect.py	2788	2789	Parameter.__str__	__str__(self)	todo		
 Lib/inspect.py	2791	2812	Parameter._format	_format(self, *, quote_annotation_strings=True)	modelled	bytecode-wp-w8h-Lib-inspect-py-Parameter--format	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	2816	2817	Parameter.__repr__	__repr__(self)	modelled	bytecode-wp-w8h-Lib-inspect-py-Parameter---repr--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/inspect.py	2819	2820	Parameter.__hash__	__hash__(self)	todo		
+Lib/inspect.py	2819	2820	Parameter.__hash__	__hash__(self)	modelled	bytecode-wp-w20i-Lib-inspect-py-Parameter---hash--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	2822	2830	Parameter.__eq__	__eq__(self, other)	modelled	bytecode-wp-w17k-Lib-inspect-py-Parameter---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	2852	2854	BoundArguments.__init__	__init__(self, signature, arguments)	excluded		trivial: AST-verified field-only __init__ in Lib/inspect.py:2852-2854.
 Lib/inspect.py	2857	2858	BoundArguments.signature	signature(self)	excluded		trivial: returns self._signature (:2858), one field with no branch.
@@ -131,7 +131,7 @@ Lib/inspect.py	3088	3095	Signature._hash_basis	_hash_basis(self)	todo
 Lib/inspect.py	3097	3100	Signature.__hash__	__hash__(self)	todo		
 Lib/inspect.py	3102	3107	Signature.__eq__	__eq__(self, other)	modelled	bytecode-wp-w8i-Lib-inspect-py-Signature---eq--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	3109	3249	Signature._bind	_bind(self, args, kwargs, *, partial=False)	todo		
-Lib/inspect.py	3251	3256	Signature.bind	bind(self, /, *args, **kwargs)	todo		
+Lib/inspect.py	3251	3256	Signature.bind	bind(self, /, *args, **kwargs)	modelled	bytecode-wp-w20i-Lib-inspect-py-Signature-bind	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	3258	3263	Signature.bind_partial	bind_partial(self, /, *args, **kwargs)	modelled	bytecode-wp-w8i-Lib-inspect-py-Signature-bind-partial	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	3265	3268	Signature.__reduce__	__reduce__(self)	modelled	bytecode-wp-w17k-Lib-inspect-py-Signature---reduce--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/inspect.py	3270	3271	Signature.__setstate__	__setstate__(self, state)	modelled	bytecode-wp-w8i-Lib-inspect-py-Signature---setstate--	bytecode-wp (CPython 3.15.2, E37 external spec)

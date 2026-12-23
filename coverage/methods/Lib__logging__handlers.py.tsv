@@ -14,7 +14,7 @@ Lib/logging/handlers.py	424	462	TimedRotatingFileHandler.doRollover	doRollover(s
 Lib/logging/handlers.py	483	491	WatchedFileHandler.__init__	__init__(self, filename, mode='a', encoding=None, delay=False, errors=None)	todo		
 Lib/logging/handlers.py	493	498	WatchedFileHandler._statstream	_statstream(self)	modelled	bytecode-wp-w9a-Lib-logging-handlers-py-WatchedFileHandler--statstream	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	500	534	WatchedFileHandler.reopenIfNeeded	reopenIfNeeded(self)	modelled	bytecode-wp-w9a-Lib-logging-handlers-py-WatchedFileHandler-reopenIfNeeded	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/handlers.py	536	549	WatchedFileHandler.emit	emit(self, record)	todo		changed-in-3.15:
+Lib/logging/handlers.py	536	549	WatchedFileHandler.emit	emit(self, record)	modelled	bytecode-wp-w20k-Lib-logging-handlers-py-WatchedFileHandler-emit	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	565	588	SocketHandler.__init__	__init__(self, host, port)	modelled	bytecode-wp-w9b-Lib-logging-handlers-py-SocketHandler---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	590	605	SocketHandler.makeSocket	makeSocket(self, timeout=1)	modelled	bytecode-wp-w17l-Lib-logging-handlers-py-SocketHandler-makeSocket	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	607	633	SocketHandler.createSocket	createSocket(self)	modelled	bytecode-wp-w9b-Lib-logging-handlers-py-SocketHandler-createSocket	bytecode-wp (CPython 3.15.2, E37 external spec)
@@ -40,34 +40,34 @@ Lib/logging/handlers.py	1147	1177	NTEventLogHandler.__init__	__init__(self, appn
 Lib/logging/handlers.py	1180	1188	NTEventLogHandler._add_source_to_registry	_add_source_to_registry(appname, dllname, logtype)	todo		changed-in-3.15: new function
 Lib/logging/handlers.py	1190	1198	NTEventLogHandler.getMessageID	getMessageID(self, record)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/handlers.py:1190-1198.
 Lib/logging/handlers.py	1200	1207	NTEventLogHandler.getEventCategory	getEventCategory(self, record)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/handlers.py:1200-1207.
-Lib/logging/handlers.py	1209	1220	NTEventLogHandler.getEventType	getEventType(self, record)	todo		
+Lib/logging/handlers.py	1209	1220	NTEventLogHandler.getEventType	getEventType(self, record)	modelled	bytecode-wp-w20k-Lib-logging-handlers-py-NTEventLogHandler-getEventType	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	1222	1242	NTEventLogHandler.emit	emit(self, record)	todo		changed-in-3.15:
 Lib/logging/handlers.py	1244	1255	NTEventLogHandler.close	close(self)	todo		
 Lib/logging/handlers.py	1262	1280	HTTPHandler.__init__	__init__(self, host, url, method='GET', secure=False, credentials=None, context=None)	modelled	bytecode-wp-w17l-Lib-logging-handlers-py-HTTPHandler---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	1282	1288	HTTPHandler.mapLogRecord	mapLogRecord(self, record)	todo		
 Lib/logging/handlers.py	1290	1302	HTTPHandler.getConnection	getConnection(self, host, secure)	modelled	bytecode-wp-w17l-Lib-logging-handlers-py-HTTPHandler-getConnection	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	1304	1345	HTTPHandler.emit	emit(self, record)	modelled	bytecode-wp-w17l-Lib-logging-handlers-py-HTTPHandler-emit	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/handlers.py	1353	1359	BufferingHandler.__init__	__init__(self, capacity)	todo		
+Lib/logging/handlers.py	1353	1359	BufferingHandler.__init__	__init__(self, capacity)	modelled	bytecode-wp-w20k-Lib-logging-handlers-py-BufferingHandler---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	1361	1368	BufferingHandler.shouldFlush	shouldFlush(self, record)	modelled	bytecode-wp-w9b-Lib-logging-handlers-py-BufferingHandler-shouldFlush	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	1370	1379	BufferingHandler.emit	emit(self, record)	modelled	bytecode-wp-w9b-Lib-logging-handlers-py-BufferingHandler-emit	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/handlers.py	1381	1388	BufferingHandler.flush	flush(self)	todo		
-Lib/logging/handlers.py	1390	1399	BufferingHandler.close	close(self)	todo		
+Lib/logging/handlers.py	1381	1388	BufferingHandler.flush	flush(self)	modelled	bytecode-wp-w20k-Lib-logging-handlers-py-BufferingHandler-flush	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/handlers.py	1390	1399	BufferingHandler.close	close(self)	modelled	bytecode-wp-w20k-Lib-logging-handlers-py-BufferingHandler-close	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	1407	1425	MemoryHandler.__init__	__init__(self, capacity, flushLevel=logging.ERROR, target=None, flushOnClose=True)	modelled	bytecode-wp-w9b-Lib-logging-handlers-py-MemoryHandler---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	1427	1432	MemoryHandler.shouldFlush	shouldFlush(self, record)	modelled	bytecode-wp-w9b-Lib-logging-handlers-py-MemoryHandler-shouldFlush	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/handlers.py	1434	1439	MemoryHandler.setTarget	setTarget(self, target)	todo		
+Lib/logging/handlers.py	1434	1439	MemoryHandler.setTarget	setTarget(self, target)	modelled	bytecode-wp-w20k-Lib-logging-handlers-py-MemoryHandler-setTarget	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	1441	1453	MemoryHandler.flush	flush(self)	modelled	bytecode-wp-w9b-Lib-logging-handlers-py-MemoryHandler-flush	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	1455	1466	MemoryHandler.close	close(self)	modelled	bytecode-wp-w17l-Lib-logging-handlers-py-MemoryHandler-close	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/handlers.py	1480	1486	QueueHandler.__init__	__init__(self, queue)	todo		
-Lib/logging/handlers.py	1488	1496	QueueHandler.enqueue	enqueue(self, record)	todo		
-Lib/logging/handlers.py	1498	1529	QueueHandler.prepare	prepare(self, record)	todo		
-Lib/logging/handlers.py	1531	1540	QueueHandler.emit	emit(self, record)	todo		
+Lib/logging/handlers.py	1480	1486	QueueHandler.__init__	__init__(self, queue)	modelled	bytecode-wp-w20k-Lib-logging-handlers-py-QueueHandler---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/handlers.py	1488	1496	QueueHandler.enqueue	enqueue(self, record)	modelled	bytecode-wp-w20k-Lib-logging-handlers-py-QueueHandler-enqueue	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/handlers.py	1498	1529	QueueHandler.prepare	prepare(self, record)	modelled	bytecode-wp-w20k-Lib-logging-handlers-py-QueueHandler-prepare	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/handlers.py	1531	1540	QueueHandler.emit	emit(self, record)	modelled	bytecode-wp-w20k-Lib-logging-handlers-py-QueueHandler-emit	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	1551	1559	QueueListener.__init__	__init__(self, queue, *handlers, respect_handler_level=False)	modelled	bytecode-wp-w17l-Lib-logging-handlers-py-QueueListener---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
-Lib/logging/handlers.py	1561	1566	QueueListener.__enter__	__enter__(self)	todo		
-Lib/logging/handlers.py	1568	1572	QueueListener.__exit__	__exit__(self, *args)	todo		
-Lib/logging/handlers.py	1574	1581	QueueListener.dequeue	dequeue(self, block)	todo		
+Lib/logging/handlers.py	1561	1566	QueueListener.__enter__	__enter__(self)	modelled	bytecode-wp-w20k-Lib-logging-handlers-py-QueueListener---enter--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/handlers.py	1568	1572	QueueListener.__exit__	__exit__(self, *args)	modelled	bytecode-wp-w20k-Lib-logging-handlers-py-QueueListener---exit--	bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/logging/handlers.py	1574	1581	QueueListener.dequeue	dequeue(self, block)	modelled	bytecode-wp-w20k-Lib-logging-handlers-py-QueueListener-dequeue	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	1583	1595	QueueListener.start	start(self)	modelled	bytecode-wp-w17l-Lib-logging-handlers-py-QueueListener-start	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	1597	1605	QueueListener.prepare	prepare(self, record)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/logging/handlers.py:1597-1605.
 Lib/logging/handlers.py	1607	1621	QueueListener.handle	handle(self, record)	modelled	bytecode-wp-w17l-Lib-logging-handlers-py-QueueListener-handle	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	1623	1644	QueueListener._monitor	_monitor(self)	todo		
-Lib/logging/handlers.py	1646	1654	QueueListener.enqueue_sentinel	enqueue_sentinel(self)	todo		
+Lib/logging/handlers.py	1646	1654	QueueListener.enqueue_sentinel	enqueue_sentinel(self)	modelled	bytecode-wp-w20k-Lib-logging-handlers-py-QueueListener-enqueue-sentinel	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/logging/handlers.py	1656	1667	QueueListener.stop	stop(self)	modelled	bytecode-wp-w9b-Lib-logging-handlers-py-QueueListener-stop	bytecode-wp (CPython 3.15.2, E37 external spec)

@@ -27,3 +27,6 @@ Lib/uuid.py	418	UUID.version	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (by
 Lib/uuid.py	657	_random_getnode	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w8c-Lib-uuid-py--random-getnode in Wave8c) for Lib/uuid.py:_random_getnode with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/uuid.py	702	getnode	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17h-Lib-uuid-py-getnode in Wave17h) for Lib/uuid.py:getnode with E37-filtered non-hollow spec and 0-axiom Lean proof.
 Lib/uuid.py	775	uuid4	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w17h-Lib-uuid-py-uuid4 in Wave17h) for Lib/uuid.py:uuid4 with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/uuid.py	319	UUID.__hash__	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w20g-Lib-uuid-py-UUID---hash-- in Wave20g) for Lib/uuid.py:UUID.__hash__ with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/uuid.py	346	UUID.fields	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w20g-Lib-uuid-py-UUID-fields in Wave20g) for Lib/uuid.py:UUID.fields with E37-filtered non-hollow spec and 0-axiom Lean proof.
+Lib/uuid.py	399	UUID.hex	FAITHFUL	yes	yes	yes	Verified bytecode-wp proof (bytecode-wp-w20g-Lib-uuid-py-UUID-hex in Wave20g) for Lib/uuid.py:UUID.hex with E37-filtered non-hollow spec and 0-axiom Lean proof.

@@ -20,8 +20,8 @@ Lib/urllib/parse.py	302	303	_ResultBase.__copy__	__copy__(self)	excluded		trivia
 Lib/urllib/parse.py	305	306	_ResultBase.__deepcopy__	__deepcopy__(self, memo)	excluded		trivial: returns self (result objects are immutable tuples), Lib/urllib/parse.py:305-306
 Lib/urllib/parse.py	308	317	_ResultBase.__getstate__	__getstate__(self)	todo		changed-in-3.15: new function
 Lib/urllib/parse.py	323	328	_DefragResultBase.geturl	geturl(self)	modelled	textlibs-urllib-defrag-geturl,textlibs-urllib-defrag-round-trip	
-Lib/urllib/parse.py	334	335	_SplitResultBase.geturl	geturl(self)	todo		review: Its entries only rebuild results of missing_as_none=True (_keep_empty true), so geturl on a default missing_as_none=False result is unpinned: a geturl calling urlunsplit(self, keep_empty=True), which raises there, passes.
-Lib/urllib/parse.py	341	342	_ParseResultBase.geturl	geturl(self)	todo		review: ParseRoundTrip only rebuilds missing_as_none=True results, so geturl on a default result is unpinned: one passing keep_empty=True (raising ValueError there) passes.
+Lib/urllib/parse.py	334	335	_SplitResultBase.geturl	geturl(self)	modelled	bytecode-wp-w20a-Lib-urllib-parse-py--SplitResultBase-geturl	review: Its entries only rebuild results of missing_as_none=True (_keep_empty true), so geturl on a default missing_as_none=False result is unpinned: a geturl calling urlunsplit(self, keep_empty=True), which raises there, passes.; bytecode-wp (CPython 3.15.2, E37 external spec)
+Lib/urllib/parse.py	341	342	_ParseResultBase.geturl	geturl(self)	modelled	bytecode-wp-w20a-Lib-urllib-parse-py--ParseResultBase-geturl	review: ParseRoundTrip only rebuilds missing_as_none=True results, so geturl on a default result is unpinned: one passing keep_empty=True (raising ValueError there) passes.; bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/parse.py	434	442	_fix_result_transcoding	_fix_result_transcoding()	excluded		internal-bootstrap: called once at import to pair the str and bytes result classes, then deleted (Lib/urllib/parse.py:444-445)
 Lib/urllib/parse.py	447	482	urlparse	urlparse(url, scheme=None, allow_fragments=True, *, missing_as_none=_MISSING_AS_NONE_DEFAULT)	modelled	textlibs-urllib-parse-bytes-twin,textlibs-urllib-parse-round-trip,textlibs-urllib-split-spec	
 Lib/urllib/parse.py	484	490	_urlparse	_urlparse(url, scheme=None, allow_fragments=True)	modelled	textlibs-urllib-parse-round-trip,textlibs-urllib-split-spec	
@@ -54,7 +54,7 @@ Lib/urllib/parse.py	1096	1121	quote_from_bytes	quote_from_bytes(bs, safe='/')	mo
 Lib/urllib/parse.py	1123	1200	urlencode	urlencode(query, doseq=False, safe='', encoding=None, errors=None, quote_via=quote_plus)	modelled	textlibs-urllib-qsl-round-trip,textlibs-urllib-urlencode-spec	
 Lib/urllib/parse.py	1203	1206	to_bytes	to_bytes(url)	excluded		deprecated: DeprecationWarning since 3.8 (Lib/urllib/parse.py:1204-1206), then returns _to_bytes(url)
 Lib/urllib/parse.py	1209	1220	_to_bytes	_to_bytes(url)	todo		
-Lib/urllib/parse.py	1223	1233	unwrap	unwrap(url)	todo		
+Lib/urllib/parse.py	1223	1233	unwrap	unwrap(url)	modelled	bytecode-wp-w20a-Lib-urllib-parse-py-unwrap	bytecode-wp (CPython 3.15.2, E37 external spec)
 Lib/urllib/parse.py	1236	1240	splittype	splittype(url)	excluded		deprecated: DeprecationWarning since 3.8, then returns _splittype(url), which textlibs-urllib-type-host-split models (TypeHostSplit pins both of its branches).
 Lib/urllib/parse.py	1244	1254	_splittype	_splittype(url)	modelled	textlibs-urllib-type-host-split	
 Lib/urllib/parse.py	1257	1261	splithost	splithost(url)	excluded		deprecated: DeprecationWarning since 3.8, then returns _splithost(url), which textlibs-urllib-type-host-split models (TypeHostSplit pins both of its branches).

@@ -7,4 +7,4 @@ Lib/urllib/error.py	52	53	HTTPError.__repr__	__repr__(self)	modelled	bytecode-wp
 Lib/urllib/error.py	58	59	HTTPError.reason	reason(self)	excluded		trivial: returns self.msg (:59), one field with no branch.
 Lib/urllib/error.py	62	63	HTTPError.headers	headers(self)	excluded		trivial: returns self.hdrs (:63), one field with no branch.
 Lib/urllib/error.py	66	67	HTTPError.headers	headers(self, headers)	excluded		trivial: AST-verified single-statement body with no branches/calls/loops in Lib/urllib/error.py:66-67.
-Lib/urllib/error.py	72	74	ContentTooShortError.__init__	__init__(self, message, content)	todo		
+Lib/urllib/error.py	72	74	ContentTooShortError.__init__	__init__(self, message, content)	modelled	bytecode-wp-w20a-Lib-urllib-error-py-ContentTooShortError---init--	bytecode-wp (CPython 3.15.2, E37 external spec)
