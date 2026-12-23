@@ -19,6 +19,7 @@ import PyLean.Pickle.ToolsDis
 import PyLean.Pickle.ToolsOpt
 import PyLean.Pickle.DecChunk
 import PyLean.Pickle.DecTwins
+import PyLean.Pickle.OpenRefutations
 
 /-!
 `Lib/pickle.py` vs `Modules/_pickle.c`, CPython 3.15.2, on plain data: None,
@@ -192,9 +193,10 @@ def entries : List Entry := [
   { id := "pickle-dumps-twins-exact-sized", pyFile := "Modules/_pickle.c"
     pyFns := ["_pickle_dumps_impl", "_dumps"]
     statement := "With no str or bytes payload over 4 GiB below protocol 4, and fewer than 2**32 memoized objects, pickle.dumps and pickle._dumps produce the same bytes or the same exception, class and message."
-    source := "invariant: C accelerator vs pure-Python twin", status := .open
-    prop := ``DumpsTwinsExactSized
-    notes := "Open: EncSim's Out relation forgets the exception. Needs the simulation redone with equal exceptions and SizeOk threaded through every lemma. The only exceptions left are the repr digit limit, which is equal in both twins." },
+    source := "invariant: C accelerator vs pure-Python twin", status := .refuted
+    prop := ``DumpsTwinsExactSized, thm := some ``OpenRefutations.dumpsTwinsExactSized_refuted
+    bug := some "pickle-dumps-exact-sized-bigint-exc"
+    notes := "Refuted at x = 2^17179869184, protocol=2 (OpenRefutations.dumpsTwinsExactSized_refuted): cDumps raises OverflowError while pyDumps raises struct.error." },
   { id := "pickle-roundtrip", pyFile := "Lib/pickle.py"
     pyFns := ["_dumps", "_loads", "_pickle_dumps_impl", "_pickle_loads_impl"]
     statement := "For every well-formed plain value (hashable distinct keys and set elements, consistent ids, valid code points), every protocol 0-5 and every pairing of the two picklers and two unpicklers, loads(dumps(x, p)) is x with structure and type preserved, whenever dumps returns."
@@ -477,9 +479,10 @@ def entries : List Entry := [
   { id := "pickle-optimize-sound", pyFile := "Lib/pickletools.py"
     pyFns := ["optimize"]
     statement := "On a stream an unpickler accepts, that unpickler returns an equal object from optimize(stream)."
-    source := "docstring of optimize; invariant", status := .open
-    prop := ``OptimizeSound
-    notes := "Open: pickletools-optimize-exact gives the output exactly; what is missing is a simulation of each unpickler on the input and on that output, relating memo indices through the ranks. Fuzz evidence: 29941 real pickles, recursive ones included, no difference in either unpickler; idempotent; never grew." }
+    source := "docstring of optimize; invariant", status := .refuted
+    prop := ``OptimizeSound, thm := some ``OpenRefutations.optimizeSound_refuted
+    bug := some "pickle-optimize-c-memo-bug"
+    notes := "Refuted by 16-byte stream badOptStream (OpenRefutations.optimizeSound_refuted): real C-side memo bug where BINPUT 99 enters memoDict without incrementing memoLen so MEMOIZE overwrites memo[1] in cLoads (returning 2), while optimize drops MEMOIZE (returning 1)." }
 ]
 
 end PyLean.Pickle

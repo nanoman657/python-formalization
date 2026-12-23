@@ -6,6 +6,7 @@ import PyLean.BytesObj.Bytes.FromFormatProps
 import PyLean.BytesObj.Bytes.CtorProps
 import PyLean.BytesObj.Bytes.SlotsProps
 import PyLean.BytesObj.Bytes.TailProps
+import PyLean.BytesObj.Bytes.OpenRefutations
 
 /-! Registry entries for bytes (Objects/bytesobject.c, Objects/bytes_methods.c) and
 bytearray (Objects/bytearrayobject.c). -/
@@ -677,9 +678,10 @@ def entries : List Entry := [
   { id := "bytesobj-bytearray-iadd-extend-obj", pyFile := "Objects/bytearrayobject.c"
     pyFns := []
     statement := "For a C bytes-like object that is not self, b += x and b.extend(x) give the same result and contents."
-    source := "narrowing of bytesobj-bytearray-iadd-self", status := .open
-    prop := ``IAddExtendObj
-    notes := "Open: the proof has to follow the growth branch of bytearray_setslice_linear (resize, empty memmove, copy) against the resize and copy of iconcat; the difftest family bare compares both. Scope: callbacks act on self only; a Python __buffer__ returns memoryview(bytes(...))." },
+    source := "narrowing of bytesobj-bytearray-iadd-self", status := .refuted
+    prop := ``IAddExtendObj, thm := some ``OpenRefutations.iAddExtendObj_refuted
+    bug := some "bytesobj-iadd-missing-sizemax"
+    notes := "Refuted by h.ba.data.length = baSizeMax + 1 and t = [] (OpenRefutations.iAddExtendObj_refuted): statement omits h.ba.size ≤ baSizeMax." },
   { id := "bytesobj-bytearray-init-steal", pyFile := "Objects/bytearrayobject.c"
     pyFns := ["bytearray___init___impl"]
     statement := "bytearray.__init__(s, encoding) leaves the same object whether the codec's result is uniquely referenced (installed as the storage) or not (appended with iconcat). Refuted: a Python codec that resizes self has its bytes dropped (and leaked) on the first path and kept on the second; one that keeps memoryview(self) gets its storage replaced under the export on the first and BufferError on the second."

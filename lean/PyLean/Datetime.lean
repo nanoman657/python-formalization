@@ -14,6 +14,7 @@ import PyLean.Datetime.CmpProps
 import PyLean.Datetime.Refute2
 import PyLean.Datetime.MiscProps
 import PyLean.Datetime.OpenProps
+import PyLean.Datetime.OpenRefutations
 import PyLean.Datetime.ChangedProps
 import PyLean.Datetime.ZoneRuleProps
 import PyLean.Datetime.ZoneLoadProps
@@ -966,15 +967,17 @@ def entries : List Entry := [
   { id := "datetime-datetime-eq-hash", pyFile := "Lib/_pydatetime.py"
     pyFns := ["C datetime_hash", "C datetime_richcompare"]
     statement := "Equal datetime objects have equal hashes, for every tzinfo."
-    source := "__hash__ contract", status := .open
-    prop := ``DatetimeEqHash
-    notes := "Needs a case split on the PEP 495 path: equal offsets with fold flipped, then the UTC keys of datetimes equal across zones." },
+    source := "__hash__ contract", status := .refuted
+    prop := ``DatetimeEqHash, thm := some ``OpenRefutations.datetimeEqHash_refuted
+    bug := some "datetime-eq-hash-oid-collision"
+    notes := "Refuted by two distinct custom Tz values sharing oid=1 (OpenRefutations.datetimeEqHash_refuted): statement omits z1.oid = z2.oid → z1 = z2." },
   { id := "datetime-strftime-twins-narrow", pyFile := "Lib/_pydatetime.py"
     pyFns := ["_wrap_strftime", "C wrap_strftime", "C make_freplacement", "C make_somezreplacement", "C make_Zreplacement", "C format_utcoffset"]
     statement := "Without a bare %:, and with the century normalization not in play, both twins hand the same format to time.strftime."
-    source := "C/Python twins", status := .open
-    prop := ``StrftimeTwinsNoBareColon
-    notes := "Needs an induction relating the list scan of _wrap_strftime to the index loop of wrap_strftime." },
+    source := "C/Python twins", status := .refuted
+    prop := ``StrftimeTwinsNoBareColon, thm := some ``OpenRefutations.strftimeTwinsNoBareColon_refuted
+    bug := some "datetime-strftime-missing-tzok"
+    notes := "Refuted by timezone with oid=0 and +01:00 offset (OpenRefutations.strftimeTwinsNoBareColon_refuted): statement omits obj.TzOk." },
   { id := "datetime-time-compare-whole-minutes", pyFile := "Lib/_pydatetime.py"
     pyFns := ["time._cmp", "time.__eq__", "time.__le__", "time.__lt__", "time.__ge__", "time.__gt__", "_cmp", "C time_richcompare", "C diff_to_bool"]
     statement := "With whole-minute offsets, time comparison agrees between the twins for every operator: the same tzinfo, equal offsets of different tzinfos, naive against aware (== False, != True, ordering TypeError in both), and different offsets compared in UTC."

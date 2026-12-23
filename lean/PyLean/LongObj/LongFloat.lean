@@ -265,6 +265,110 @@ theorem fromDoubleRoundTrip_proven : FromDoubleRoundTrip := by
     split <;> rfl
   · exact FloatProofs.fromDouble_mag_eq d hmod
 
+private theorem roundQ_self (n : Nat) (hn : n ≠ 0) :
+    Dbl.roundQ false n n = Dbl.roundQ false 1 1 := by
+  have hpos : 0 < n := Nat.pos_of_ne_zero hn
+  unfold Dbl.roundQ
+  simp only [show (n == 0) = false by simp [hn], show ((1 : Nat) == 0) = false by decide,
+    Bool.false_eq_true, ↓reduceIte, Int.sub_self, show max ((0 : Int) - 53) (-1074) = -53 by decide,
+    show ¬ ((-53 : Int) ≥ 0) by decide, show (-(-53 : Int)).toNat = 53 by decide]
+  have hshift : ∀ k, (n <<< k) / n = 2 ^ k ∧ (n <<< k) % n = 0 := by
+    intro k
+    rw [Nat.shiftLeft_eq]
+    exact ⟨Nat.mul_div_right (2 ^ k) hpos, Nat.mul_mod_right n (2 ^ k)⟩
+  have ⟨hd53, _⟩ := hshift 53
+  have h1d53 : (1 <<< 53) / 1 = 2 ^ 53 := by decide
+  rw [hd53, h1d53]
+  simp only [ge_iff_le, Nat.le_refl, ↓reduceIte, show ((-53 : Int) + 1) = -52 by decide,
+    show ¬ ((-52 : Int) ≥ 0) by decide, show (-(-52 : Int)).toNat = 52 by decide]
+  have ⟨hd52, hm52⟩ := hshift 52
+  have h1d52 : (1 <<< 52) / 1 = 2 ^ 52 := by decide
+  have h1m52 : (1 <<< 52) % 1 = 0 := by decide
+  rw [hd52, hm52, h1d52, h1m52]
+  have hupL : (decide (2 * 0 > n) || (2 * 0 == n && 2 ^ 52 % 2 == 1)) = false := by simp [hn]
+  have hupR : (decide (2 * 0 > 1) || (2 * 0 == 1 && 2 ^ 52 % 2 == 1)) = false := by decide
+  simp only [hupL, hupR]
+
+private theorem trueDivideRounds_aux (M : Nat) (hM : M = maxLongDigits)
+    (h : TrueDivideRounds) : False := by
+  let V : Nat := 2 ^ (30 * M)
+  let ds : List Nat := List.replicate M 0 ++ [1]
+  have hM2 : M > 2 := by rw [hM]; decide
+  have hdig : IsDigits ds := by
+    intro d hd
+    dsimp [ds] at hd
+    simp only [List.mem_append, List.mem_replicate, List.mem_singleton] at hd
+    rcases hd with ⟨_, rfl⟩ | rfl <;> decide
+  have hnorm : Normal ds := by
+    intro _; simp [ds]
+  have hval : val ds = V := by
+    have hrep : ∀ k, val (List.replicate k 0 ++ [1]) = 2 ^ (30 * k) := by
+      intro k
+      induction k with
+      | zero => simp [val, digitsValue]
+      | succ k ih =>
+        rw [List.replicate_succ, List.cons_append]
+        change 0 + 2 ^ 30 * val (List.replicate k 0 ++ [1]) = 2 ^ (30 * (k + 1))
+        rw [ih, show 30 * (k + 1) = 30 * k + 30 by omega, Nat.pow_add, Nat.zero_add, Nat.mul_comm]
+    exact hrep M
+  have hof : digitsOf V = ds := by
+    rw [← hval]
+    exact digitsOf_unique hdig hnorm
+  have hlen : ds.length = M + 1 := by simp [ds]
+  have hnot_small : isSmallForDouble ds = false := by
+    unfold isSmallForDouble mantDigDigits
+    rw [hlen]
+    simp [show ¬ (M + 1 ≤ 53 / 30) by omega, show ¬ (M + 1 = 53 / 30 + 1) by omega]
+  have hlast : ds.getD (ds.length - 1) 0 = 1 := by
+    rw [hlen]; simp [ds]
+  have hVpos : 0 < V := Nat.pow_pos (by decide)
+  have hres := h (V : Int) (V : Int) (by omega)
+  have htd : trueDivide (.ofInt (V : Int)) (.ofInt (V : Int)) =
+      .error (.overflowError "too many digits in integer") := by
+    unfold trueDivide
+    have hds_eq : (Long.ofInt (V : Int)).ds = ds := by
+      show digitsOf ((V : Int).natAbs) = ds
+      rw [Int.natAbs_natCast, hof]
+    have hneg_eq : (Long.ofInt (V : Int)).neg = false := by
+      show decide ((V : Int) < 0) = false; simp
+    have hbl1 : bitLength 1 = 1 := by decide
+    have hbne : (false != false) = false := rfl
+    simp only [hds_eq, hneg_eq, hbne, hlen, hnot_small, Bool.false_and,
+      Bool.false_eq_true, and_self, show ¬ (M + 1 = 0) by omega, ↓reduceIte,
+      Int.sub_self, hlast, hbl1,
+      show ¬ ((0 : Int) > (ssizeMax : Int) / 30 - 1) by decide,
+      show ¬ ((0 : Int) < 1 - (ssizeMax : Int) / 30) by decide,
+      Int.zero_mul, Int.zero_add,
+      show ¬ ((0 : Int) > 1024) by decide,
+      show ¬ ((0 : Int) < -1021 - 53 - 1) by decide]
+    unfold trueDivideSlow
+    have hsh : max (0 : Int) (-1021) - 53 - 2 = -55 := by decide
+    rw [hsh]
+    simp only [show (-55 : Int) ≤ 0 by decide, ↓reduceIte,
+      show (- (-55 : Int)).toNat = 55 by decide,
+      show 55 / 30 = 1 by decide, hlen]
+    have hssize_chk : ¬ ((((M + 1 : Nat) : Int) ≥ (ssizeMax : Int) - 1 - ((1 : Nat) : Int))) := by
+      have hs : ssizeMax = 2 ^ 63 - 1 := rfl
+      have hm : maxLongDigits = (2 ^ 63 - 2) / 30 := rfl
+      omega
+    rw [ite_eq_right hssize_chk]
+    unfold longAlloc
+    rw [ite_eq_left (by omega)]
+  have hround : Dbl.roundQ (decide ((V : Int) < 0) != decide ((V : Int) < 0))
+      (V : Int).natAbs (V : Int).natAbs = Dbl.roundQ false V V := by
+    simp
+  have hnotinf : Dbl.isInf (Dbl.roundQ false V V) = false := by
+    rw [roundQ_self V (Nat.ne_of_gt hVpos)]
+    decide +kernel
+  rw [htd, hround, hnotinf] at hres
+  cases hres
+
+/-- `TrueDivideRounds` is refuted at `a = b = 2 ^ (30 * maxLongDigits)`:
+`longAlloc` raises `OverflowError("too many digits in integer")` inside `trueDivideSlow`
+whereas `Dbl.roundQ false a a = 1.0` is finite (`isInf = false`). -/
+theorem trueDivideRounds_refuted : ¬ TrueDivideRounds :=
+  fun h => trueDivideRounds_aux maxLongDigits rfl h
+
 def entriesFloat : List Entry := [
   { id := "longobj-as-double-rounds", pyFile := "Objects/longobject.c"
     pyFns := ["PyLong_AsDouble", "_PyLong_Frexp", "long_float"]
@@ -274,9 +378,10 @@ def entriesFloat : List Entry := [
     notes := "Proven via Dbl.roundQ and halfEvenCorrection rounding theory in LongFloatOpenProofs.lean." },
   { id := "longobj-true-divide-rounds", pyFile := "Objects/longobject.c", pyFns := ["long_true_divide"]
     statement := "a / b is the correctly rounded quotient, and raises OverflowError exactly when that rounds to infinity."
-    source := "comment at longobject.c:4601", status := .open
-    prop := ``TrueDivideRounds
-    notes := "Mirrored and difftested. Open: needs a rounding theory of Dbl.roundQ, or the Binary64 model." },
+    source := "comment at longobject.c:4601", status := .refuted
+    prop := ``TrueDivideRounds, thm := some ``trueDivideRounds_refuted
+    bug := some "longobj-truediv-max-digits-overflow"
+    notes := "Refuted at a = b = 2^(30*maxLongDigits) (trueDivideRounds_refuted): longAlloc raises OverflowError('too many digits in integer') whereas Dbl.roundQ false a a = 1.0 is finite." },
   { id := "longobj-from-double", pyFile := "Objects/longobject.c", pyFns := ["PyLong_FromDouble"]
     statement := "int(x) of an integral double x is that integer."
     source := "invariant: round trip", status := .proven

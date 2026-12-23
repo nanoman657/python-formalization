@@ -272,8 +272,8 @@ strptime-z-colon	proven	Lib/_strptime.py	_strptime
 strptime-day-needs-year	refuted	Lib/_strptime.py	TimeRE.pattern,TimeRE.__init__,TimeRE.compile
 datetime-time-isoformat-roundtrip	open	Lib/_pydatetime.py	time.isoformat,time.fromisoformat,_parse_isoformat_time,_parse_hh_mm_ss_ff,_format_time,_format_offset,C datetime_time_fromisoformat_impl,C parse_isoformat_time,C parse_hh_mm_ss_ff
 datetime-datetime-isoformat-roundtrip	open	Lib/_pydatetime.py	datetime.isoformat,datetime.fromisoformat,_find_isoformat_datetime_separator,C datetime_datetime_isoformat_impl,C datetime_datetime_fromisoformat_impl
-datetime-datetime-eq-hash	open	Lib/_pydatetime.py	C datetime_hash,C datetime_richcompare
-datetime-strftime-twins-narrow	open	Lib/_pydatetime.py	_wrap_strftime,C wrap_strftime,C make_freplacement,C make_somezreplacement,C make_Zreplacement,C format_utcoffset
+datetime-datetime-eq-hash	refuted	Lib/_pydatetime.py	C datetime_hash,C datetime_richcompare
+datetime-strftime-twins-narrow	refuted	Lib/_pydatetime.py	_wrap_strftime,C wrap_strftime,C make_freplacement,C make_somezreplacement,C make_Zreplacement,C format_utcoffset
 datetime-time-compare-whole-minutes	proven	Lib/_pydatetime.py	time._cmp,time.__eq__,time.__le__,time.__lt__,time.__ge__,time.__gt__,_cmp,C time_richcompare,C diff_to_bool
 datetime-astimezone-to-timezone	proven	Lib/_pydatetime.py	datetime.astimezone,timezone.fromutc,C datetime_datetime_astimezone_impl,C timezone_fromutc
 datetime-tzinfo-fromutc	proven	Lib/_pydatetime.py	tzinfo.fromutc,C tzinfo_fromutc
@@ -862,7 +862,7 @@ pickle-str-classes	proven	Modules/_pickle.c	write_unicode_binary,save_unicode,_w
 pickle-bytearray-exact	proven	Modules/_pickle.c	_save_bytearray_data,_Pickler._save_bytearray_no_memo,_write_size64
 pickle-bytearray-obj-exact	proven	Modules/_pickle.c	_save_bytearray_data,_write_size64
 pickle-frames-exact	proven	Modules/_pickle.c	_Pickler_CommitFrame,_Pickler_Write,_write_size64,_Framer.__init__,_Framer.start_framing,_Framer.end_framing
-pickle-dumps-twins-exact-sized	open	Modules/_pickle.c	_pickle_dumps_impl,_dumps
+pickle-dumps-twins-exact-sized	refuted	Modules/_pickle.c	_pickle_dumps_impl,_dumps
 pickle-roundtrip	open	Lib/pickle.py	_dumps,_loads,_pickle_dumps_impl,_pickle_loads_impl
 pickle-loads-twins-exact	refuted	Modules/_pickle.c	_pickle_loads_impl,_loads
 pickle-loads-twins-accept	refuted	Modules/_pickle.c	_pickle_loads_impl,_loads
@@ -909,7 +909,7 @@ pickletools-dis-checks	proven	Lib/pickletools.py	dis,_genops,genops
 pickletools-optimize-raw-copy	proven	Lib/pickletools.py	optimize,_genops
 pickletools-optimize-exact	proven	Lib/pickletools.py	optimize,_genops
 pickletools-optimize-get-none	proven	Lib/pickletools.py	
-pickle-optimize-sound	open	Lib/pickletools.py	optimize
+pickle-optimize-sound	refuted	Lib/pickletools.py	optimize
 itertools-islice-doc-agree	refuted	Modules/itertoolsmodule.c	islice_new
 itertools-islice-doc-agree-ssize	refuted	Modules/itertoolsmodule.c	islice_new,islice_next
 itertools-islice-doc-agree-nowrap	proven	Modules/itertoolsmodule.c	islice_new,islice_next
@@ -1181,10 +1181,10 @@ float-round-half-even	proven	Objects/floatobject.c	float___round___impl
 float-as-integer-ratio	proven	Objects/floatobject.c	float_as_integer_ratio_impl
 float-struct-f-orders-agree	refuted	Objects/floatobject.c	PyFloat_Unpack4
 float-pack4-roundtrip	proven	Objects/floatobject.c	PyFloat_Pack4,PyFloat_Unpack4
-dtoa-quorem	open	Python/dtoa.c	quorem
+dtoa-quorem	refuted	Python/dtoa.c	quorem
 dtoa-d2b	proven	Python/dtoa.c	d2b
-dtoa-b2d	open	Python/dtoa.c	b2d
-dtoa-ratio	open	Python/dtoa.c	ratio
+dtoa-b2d	refuted	Python/dtoa.c	b2d
+dtoa-ratio	refuted	Python/dtoa.c	ratio
 complex-parts	proven	Objects/complexobject.c	_Py_c_sum,_Py_cr_sum,_Py_rc_sum,_Py_c_diff,_Py_cr_diff,_Py_rc_diff,_Py_c_neg,complex_neg,complex_pos,complex_conjugate_impl,complex___getnewargs___impl,complex___complex___impl
 complex-prod-shape	proven	Objects/complexobject.c	_Py_c_prod,_Py_cr_prod,_Py_rc_prod
 complex-div-zero	proven	Objects/complexobject.c	_Py_c_quot,_Py_cr_quot,_Py_rc_quot
@@ -1466,7 +1466,7 @@ complex-from-number-cases	proven	Objects/complexobject.c	complex_from_number_imp
 complex-cabs-branches	proven	Objects/complexobject.c	_Py_c_abs
 complex-float-strings-are-complex-strings	proven	Objects/complexobject.c	complex_from_string_inner,complex_subtype_from_string
 longobj-as-double-rounds	proven	Objects/longobject.c	PyLong_AsDouble,_PyLong_Frexp,long_float
-longobj-true-divide-rounds	open	Objects/longobject.c	long_true_divide
+longobj-true-divide-rounds	refuted	Objects/longobject.c	long_true_divide
 longobj-from-double	proven	Objects/longobject.c	PyLong_FromDouble
 longobj-int-bytes-grammar	proven	Objects/longobject.c	_PyLong_FromBytes,PyLong_FromString,long_from_string_base,long_from_binary_base,long_from_non_binary_base,pylong_int_from_string
 longobj-int-str-grammar	proven	Objects/longobject.c	PyLong_FromUnicodeObject
@@ -1704,7 +1704,7 @@ bytesobj-bytearray-maketrans	proven	Objects/bytearrayobject.c	bytearray_maketran
 bytesobj-bytearray-getitem-raw	proven	Objects/bytearrayobject.c	bytearray_getitem_lock_held,bytearray_getitem
 bytesobj-bytearray-repeat	proven	Objects/bytearrayobject.c	bytearray_repeat_lock_held,bytearray_repeat
 bytesobj-bytearray-iadd-self	refuted	Objects/bytearrayobject.c	bytearray_iconcat_lock_held,bytearray_iconcat,bytearray_setslice
-bytesobj-bytearray-iadd-extend-obj	open	Objects/bytearrayobject.c	
+bytesobj-bytearray-iadd-extend-obj	refuted	Objects/bytearrayobject.c	
 bytesobj-bytearray-init-steal	refuted	Objects/bytearrayobject.c	bytearray___init___impl
 bytesobj-bytearray-isalnum	proven	Objects/bytearrayobject.c	bytearray_isalnum
 bytesobj-bytearray-isalpha	proven	Objects/bytearrayobject.c	bytearray_isalpha

@@ -20,6 +20,7 @@ import PyLean.Binary64.Pack4Props
 import PyLean.Binary64.OpenProps
 import PyLean.Binary64.OpenProofs
 import PyLean.Binary64.OpenProofs2
+import PyLean.Binary64.OpenRefutations
 import PyLean.Binary64.Complex
 import PyLean.Binary64.ComplexProps
 import PyLean.Binary64.FloatArith
@@ -415,8 +416,10 @@ def entries : List Entry := [
   { id := "dtoa-quorem", pyFile := dtoaFile, pyFns := ["quorem"]
     statement := "quorem(b, S) is the quotient digit and the remainder, given b < 10 * S and a normalized S."
     source := "Comment at dtoa.c:1137-1139"
-    status := .open, prop := ``QuoremSpec
-    notes := "Needs a bound on the estimate q and the two subtraction loops. Difftested through dtoa." },
+    status := .refuted, prop := ``QuoremSpec
+    thm := some ``OpenRefutations.quoremSpec_refuted
+    bug := some "dtoa-quorem-unnormalized-limb"
+    notes := "Refuted by b={x:[0,0]}, S={x:[2^27]} (OpenRefutations.quoremSpec_refuted): statement omits Normal/Limbs32." },
   { id := "dtoa-d2b", pyFile := dtoaFile, pyFns := ["d2b"]
     statement := "d2b writes a positive finite float as an odd integer times a power of two, with its bit count."
     source := "Comment at dtoa.c:1030-1037"
@@ -425,13 +428,17 @@ def entries : List Entry := [
   { id := "dtoa-b2d", pyFile := dtoaFile, pyFns := ["b2d"]
     statement := "b2d gives the leading bits of a Bigint as a double in [1, 2), with the exponent."
     source := "Comment at dtoa.c:923"
-    status := .open, prop := ``B2dSpec
-    notes := "Needs the shifts split over two limbs. Difftested through strtod." },
+    status := .refuted, prop := ``B2dSpec
+    thm := some ``OpenRefutations.b2dSpec_refuted
+    bug := some "dtoa-b2d-unbounded-limb"
+    notes := "Refuted by a={x:[2^41+2^31]} (OpenRefutations.b2dSpec_refuted): statement omits Limbs32 a.x so bexp=2047 ≠ 1023." },
   { id := "dtoa-ratio", pyFile := dtoaFile, pyFns := ["ratio"]
     statement := "ratio(a, b) is within 2.5 ulps of a / b."
     source := "Comment at dtoa.c:1084-1085"
-    status := .open, prop := ``RatioBound
-    notes := "Follows from B2dSpec and an error analysis. Difftested through strtod." },
+    status := .refuted, prop := ``RatioBound
+    thm := some ``OpenRefutations.ratioBound_refuted
+    bug := some "dtoa-ratio-overflow-unnormalized"
+    notes := "Refuted by a={x:[1,0]}, b={x:[1]} (OpenRefutations.ratioBound_refuted): statement omits Normal/overflow bounds." },
   { id := "complex-parts", pyFile := complexFile
     pyFns := ["_Py_c_sum", "_Py_cr_sum", "_Py_rc_sum", "_Py_c_diff", "_Py_cr_diff", "_Py_rc_diff",
       "_Py_c_neg", "complex_neg", "complex_pos", "complex_conjugate_impl",
