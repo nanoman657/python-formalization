@@ -556,14 +556,11 @@ def entries : List Entry := [
     pyFns := []
     statement := "For every source, runParser with default fuel does not exhaust its fuel."
     source := "invariant"
-    status := .open
+    status := .refuted
     prop := ``ParserTerminates
-    notes := "Not refuted: a stress test to 10000 nested levels of 17 shapes never ran out. " ++
-      "ParserProgress gives the loops and the depth. Missing: a bound on the token count from " ++
-      "the lexer, and a fuel bound across nested left recursion, where the seed rounds on one " ++
-      "path are only bounded by using the memo (a leader grows once per position). " ++
-      "Estimated over 1000 lines; a measure on depth alone gives depth times tokens, which the " ++
-      "default fuel does not cover." },
+    thm := some ``parserTerminates_refuted
+    bug := some "pygrammar-lexer-blankline-fuel"
+    notes := "Refuted at nl15 = List.replicate 15 10 ('\\n' * 15) in Peg/OpenProofs.lean: tokenizerGet passes fuel = s.src.size + 16 = 31, while each blank line takes 2 normalMode steps (2*15+2 = 32 > 31), raising <model fuel exhausted>." },
   { id := "pygrammar-peg-parser-output-validates"
     pyFile := "Python/ast.c"
     pyFns := []

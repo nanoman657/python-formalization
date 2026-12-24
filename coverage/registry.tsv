@@ -2910,7 +2910,7 @@ pygrammar-peg-checked-from-import	proven	Parser/action_helpers.c	_PyPegen_checke
 pygrammar-peg-register-stmts	proven	Parser/action_helpers.c	_PyPegen_register_stmts
 pygrammar-peg-identifier-not-constant	proven	Parser/pegen.c	
 pygrammar-peg-decimal-value	proven	Parser/pegen.c	
-pygrammar-peg-terminates	open	Parser/pegen.c	
+pygrammar-peg-terminates	refuted	Parser/pegen.c	
 pygrammar-peg-parser-output-validates	open	Python/ast.c	
 pygrammar-peg-check-fstring-conversion	proven	Parser/action_helpers.c	result_token_with_metadata,_PyPegen_check_fstring_conversion
 pygrammar-peg-expr-name	proven	Parser/action_helpers.c	_PyPegen_get_expr_name

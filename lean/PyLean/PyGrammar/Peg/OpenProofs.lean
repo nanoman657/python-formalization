@@ -1,4 +1,5 @@
 import PyLean.PyGrammar.Peg.Facts
+import PyLean.PyGrammar.Peg.Props
 
 /-!
 Proofs for `.open` entries in `PyLean.PyGrammar.Peg.Entries`:
@@ -110,5 +111,24 @@ theorem decimalValue_proven : DecimalValue := by
     rw [hmeq]
     simp only [hisInt, ↓reduceIte, hnotlim, Bool.and_false, decide_false,
       Bool.false_eq_true, foldl_digitVal_eq (x :: xs) 0 hd]
+
+/-- Fifteen bare newlines (`"\n" * 15`). `tokenizerGet` sets `fuel := s.src.size + 16 = 31`,
+while each blank line consumes 2 `normalMode` decrements (`2 * 15 + 2 = 32 > 31`), so
+`parseStr {} nl15 .file` exhausts model fuel before tokenization finishes. -/
+def nl15 : List Nat := List.replicate 15 10
+
+def isFuelErr : Except PyError PyLean.PyGrammar.Ast → Bool
+  | .error e => e.cls == "<model fuel exhausted>"
+  | .ok _ => false
+
+set_option maxRecDepth 100000 in
+theorem parserTerminates_refuted : ¬ ParserTerminates := by
+  intro h
+  have hf : isFuelErr (parseStr {} nl15 .file) = true := by decide +kernel
+  cases hp : parseStr {} nl15 .file with
+  | ok _ => simp [hp, isFuelErr] at hf
+  | error e =>
+    simp [hp, isFuelErr] at hf
+    exact h {} nl15 .file e hp hf
 
 end PyLean.PyGrammar.Peg
