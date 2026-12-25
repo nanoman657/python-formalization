@@ -23,6 +23,7 @@ import PyLean.Binary64.OpenProofs2
 import PyLean.Binary64.OpenProofs3
 import PyLean.Binary64.EFormatProof
 import PyLean.Binary64.DtoaShortestProof
+import PyLean.Binary64.DtoaFixedProof
 import PyLean.Binary64.OpenRefutations
 import PyLean.Binary64.Complex
 import PyLean.Binary64.ComplexProps
@@ -391,8 +392,8 @@ def entries : List Entry := [
   { id := "dtoa-fixed-correct", pyFile := dtoaFile, pyFns := ["_Py_dg_dtoa"]
     statement := "In mode 3, for the ndigits double_round passes, the digits are within half a unit of 10**-ndigits of x."
     source := "Comment at dtoa.c:2216"
-    status := .open, prop := ``DtoaFixedCorrect
-    notes := "Needs QuoremSpec and an error analysis of the quick path. Difftested." },
+    status := .proven, prop := ``DtoaFixedCorrect, thm := some ``dtoaFixedCorrect_proven
+    notes := "Proved in Binary64/DtoaFixedProof.lean + DtoaQuickFixed.lean (reusing DtoaDigits, DtoaCore, and mode3NoWrap_proven): covers zero, smallIntDigits, dtoaQuick floating-point error propagation, and dtoaBig_fixed_setup + fixedDigits." },
   { id := "dtoa-shortest-roundtrip", pyFile := dtoaFile, pyFns := ["_Py_dg_dtoa"]
     statement := "In mode 0 the digits read back as x."
     source := "Comment at dtoa.c:2208"
