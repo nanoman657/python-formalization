@@ -9,6 +9,7 @@ import PyLean.PyGrammar.Peg.HelperProps
 import PyLean.PyGrammar.Peg.RuleFacts
 import PyLean.PyGrammar.Peg.Rules.Entries
 import PyLean.PyGrammar.Peg.OpenProofs
+import PyLean.PyGrammar.Peg.ValidateProof
 
 /-! Registry entries for the `Peg` part of `PyGrammar`. -/
 
@@ -566,12 +567,13 @@ def entries : List Entry := [
     pyFns := []
     statement := "Every tree parseStr returns passes validate."
     source := "invariant: the assert behind Py_DEBUG in _PyPegen_run_parser"
-    status := .open
+    status := .proven
     prop := ``ParserOutputValidates
-    notes := "True on every difftest case. Not reachable as stated: it needs, for each of the " ++
-      "action expressions in the grammar, that the node built meets validate_expr and " ++
-      "validate_stmt, plus VALIDATE_POSITIONS, which needs lexer facts that token positions " ++
-      "increase. CallRuleSound says nothing about what actions compute, so it does not help." },
+    thm := some ``parserOutputValidates_proven
+    notes := "Proven in Peg/ValidateProof.lean via lexer position monotonicity (LexPosBase/Scan/Closed/Inv), " ++
+      "abstract sort soundness across all AST constructors and helpers (ValidSorts, ActionFrame, HelperSorts, InferAE), " ++
+      "kernel-checked abstract interpretation over all 458 grammar rules (ValidateCheck.grammarChecks_ok), " ++
+      "and 7-way mutual strong fuel induction over the PEG interpreter (ValidateInv, ValidateProof.valid_all)." },
   { id := "pygrammar-peg-check-fstring-conversion"
     pyFile := "Parser/action_helpers.c"
     pyFns := Rows.peg_check_fstring_conversion
