@@ -33,6 +33,7 @@ import PyLean.MathInt.FltHypotConv
 import PyLean.MathInt.FltSinpi
 import PyLean.MathInt.FltLgammaRefl
 import PyLean.MathInt.FltFsumPaths
+import PyLean.MathInt.FltFsum
 import PyLean.MathInt.CmathProps
 
 /-!
@@ -65,9 +66,9 @@ def entries : List Entry := [
   { id := "mathint-fsum-correctly-rounded", pyFile := "Modules/mathmodule.c"
     pyFns := ["math.fsum", "_fsum_realloc"]
     statement := "For every list of finite floats, math.fsum returns the exact sum rounded once (a zero for an exact zero sum) or raises OverflowError('intermediate overflow in fsum')."
-    source := "Doc/library/math.rst: fsum (\"Return an accurate floating-point sum\"); the msum comment at mathmodule.c:1239-1267", status := .open
-    prop := ``FsumCorrectlyRounded
-    notes := "Open: needs the invariant that the partials stay non-overlapping and sum exactly (Shewchuk) and the half-even correction of :1371-1383. Smoke-tested on 100000 random lists against Fraction sums; the model agrees with CPython in the difftest." },
+    source := "Doc/library/math.rst: fsum (\"Return an accurate floating-point sum\"); the msum comment at mathmodule.c:1239-1267", status := .proven
+    prop := ``FsumCorrectlyRounded, thm := some ``fsumCorrectlyRounded_proven
+    notes := "Proven in FltFsumArith.lean and FltFsum.lean via Dekker FastTwoSum exactness, Shewchuk's non-overlapping BelowHalf/Good expansion invariant, overflow/capacity bounds, and fsumTop/fsumEnd half-ULP rounding." },
   { id := "mathint-cmath-special-type", pyFile := "Modules/cmathmodule.c"
     pyFns := ["special_type"]
     statement := "For every double d, special_type(d) is ST_NAN exactly for a NaN, ST_PINF and ST_NINF exactly for +inf and -inf, ST_PZERO and ST_NZERO exactly for +0.0 and -0.0, and ST_POS and ST_NEG exactly for the other finite numbers by sign."
