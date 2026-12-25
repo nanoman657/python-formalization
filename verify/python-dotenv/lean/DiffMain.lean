@@ -70,7 +70,7 @@ private def handler : Handler := fun fn j =>
   | "get" => some do
     pure <| okJson jOpt (cliGet (← envArg j "values") (← arg j "key"))
   | "run_env" => some do
-    pure <| okJson jEnv (runEnv (← getBool j "override") (← envArg j "environ") (← envArg j "values"))
+    pure <| jPy jEnv (runEnv (← getBool j "override") (← envArg j "environ") (← envArg j "values"))
   | "disabled" => some do
     pure <| jPy (toJson ·) (loadDisabled (← optArg j "var"))
   | "newlines" => some do

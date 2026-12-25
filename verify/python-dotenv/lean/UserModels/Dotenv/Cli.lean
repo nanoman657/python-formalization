@@ -65,9 +65,18 @@ def cliGet (values : Env) (key : Str) : Option Str :=
   | none => none
   | some v => v
 
-/-- The child environment of `run`, cli.py:201-205 and :235-236. -/
-def runEnv (override : Bool) (environ d : Env) : Env :=
+/-- `cmd_env`, cli.py:201-205 and :235-236. -/
+def childEnv (override : Bool) (environ d : Env) : Env :=
   let kept := d.filter fun p => p.2.isSome && (override || (environ.find p.1).isNone)
   kept.foldl (fun e p => dictSet e p.1 p.2) environ
+
+/-- The first entry `os.execvpe` (cli.py:261) rejects while converting the environment. -/
+def execError (e : Env) : Option PyExc := e.findSome? fun p => putenvError p.1 (p.2.getD [])
+
+/-- `run` up to the exec: the environment the child gets, or what `execvpe` raises. -/
+def runEnv (override : Bool) (environ d : Env) : Py Env :=
+  match execError (childEnv override environ d) with
+  | some e => .error e
+  | none => .ok (childEnv override environ d)
 
 end Dotenv

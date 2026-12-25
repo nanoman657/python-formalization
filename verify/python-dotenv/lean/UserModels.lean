@@ -82,7 +82,7 @@ def entries : List Entry := [
   { id := "dotenv-load-no-override"
     sourceFile := "src/dotenv/main.py"
     targetFns := ["DotEnv.set_as_environment_variables"]
-    statement := "With override=False existing variables never change, and after a successful load every new valued key is set."
+    statement := "With override=False existing variables never change, and acceptable entries load without error and set every new valued key."
     source := "docstring: load_dotenv override"
     status := .proven
     prop := ``Dotenv.Props.LoadNoOverride
@@ -130,7 +130,7 @@ def entries : List Entry := [
   { id := "dotenv-run-no-override"
     sourceFile := "src/dotenv/cli.py"
     targetFns := ["run", "run_command"]
-    statement := "dotenv run --no-override keeps existing variables, and every new (or overriding) key reaches the child."
+    statement := "dotenv run keeps existing variables with --no-override, gives new or overriding keys to the child, and raises what execvpe raises."
     source := "help text: --no-override"
     status := .proven
     prop := ``Dotenv.Props.RunNoOverride
@@ -292,7 +292,7 @@ def entries : List Entry := [
     sourceFile := "src/dotenv/main.py"
     targetFns := ["rewrite"]
     statement := "A rewrite that raises leaves no temporary file behind."
-    source := "comment in rewrite and _discard_temp_file: the temporary file is deleted on failure"
+    source := "_discard_temp_file docstring: Delete rewrite's temporary file"
     status := .refuted
     prop := ``Dotenv.Props.NoTempLeft
     thm := some ``Dotenv.Props.noTempLeft_refuted

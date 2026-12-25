@@ -172,19 +172,29 @@ def gen(fn: str, rng: random.Random):
             vals = dotenv.dotenv_values(stream=io.StringIO(t))
         if fn == "run_env":
             override = rng.random() < 0.5
+            if rng.random() < 0.3:
+                t += rng.choice(["\n'a=b'=1\n", "\nN=a\x00b\n", "\n'q\x00'=1\n"])
             p = TMP / "r.env"
             p.write_bytes(t.encode())
-            got = {}
-            with Env(e), mock.patch.object(dotenv.cli, "run_command", lambda c, env: got.update(env)):
+            child = {}
+            real_execve = os.execve
+
+            def spy(path, args, env):
+                child.clear()
+                child.update(env)
+                return real_execve(path, args, env)  # converts env, then finds no such file
+
+            with Env(e), mock.patch.object(os, "execve", spy):
                 r = CliRunner().invoke(dotenv.cli.cli, ["-f", str(p), "run",
-                                       "--override" if override else "--no-override", "cmd"])
-                assert r.exit_code == 0, r.output
-                child = dict(os.environ)
-            child.update(got)
+                                       "--override" if override else "--no-override", "/no/such/cmd"])
             with Env(e):
                 vals = dotenv.main.DotEnv(p, override=override, encoding="utf-8").dict()
-            return ({"override": override, "environ": env_list(e), "values": env_list(vals.items())},
-                    ok(sorted(env_list(child.items()))))
+            if isinstance(r.exception, ValueError):
+                res = exc(r.exception)
+            else:
+                assert r.exit_code == 1 and isinstance(r.exception, SystemExit), r.exception
+                res = ok(sorted(env_list(child.items())))
+            return {"override": override, "environ": env_list(e), "values": env_list(vals.items())}, res
         p = TMP / "l.env"
         p.write_bytes(b"")
         with mock.patch.object(dotenv.cli, "dotenv_values", lambda **kw: vals):

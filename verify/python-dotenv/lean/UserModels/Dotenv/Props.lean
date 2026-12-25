@@ -766,10 +766,32 @@ theorem setLoop_sets (k v : Str) : ∀ (d environ : Env), (d.map (·.1)).Nodup �
             rw [he] at hok
             exact ih _ hnd.2 hm (by rw [find_dictSet _ _ _ _ hne]; exact hk) hok
 
+/-- Every valued entry can be put into the environment. -/
+def Acceptable (d : Env) : Prop := ∀ k v, (k, some v) ∈ d → putenvError k v = none
+
+theorem setLoop_ok (override : Bool) : ∀ (d environ : Env), Acceptable d →
+    (setLoop override environ d).2 = none := by
+  intro d
+  induction d with
+  | nil => intro _ _; rfl
+  | cons p r ih =>
+    intro environ h
+    obtain ⟨n, v⟩ := p
+    have hr : Acceptable r := fun k w hm => h k w (by simp [hm])
+    unfold setLoop
+    split
+    · exact ih _ hr
+    · split
+      · exact ih _ hr
+      · next w =>
+        rw [h n w (by simp)]
+        exact ih _ hr
+
 def LoadNoOverride : Prop :=
   ∀ (environ d : Env),
     (∀ k, (environ.find k).isSome → (setAsEnv false environ d).1.find k = environ.find k) ∧
-    ((d.map (·.1)).Nodup → ∀ b, (setAsEnv false environ d).2 = .ok b →
+    (Acceptable d → (setAsEnv false environ d).2 = .ok (!d.isEmpty)) ∧
+    ((d.map (·.1)).Nodup → Acceptable d →
       ∀ k v, (k, some v) ∈ d → environ.find k = none →
         (setAsEnv false environ d).1.find k = some (some v))
 
@@ -781,18 +803,28 @@ theorem loadKeeps (environ d : Env) (k : Str) (h : (environ.find k).isSome) :
   · have := setLoop_keeps k d environ h
     split <;> · next heq => rw [heq] at this; exact this
 
+theorem setAsEnv_ok (override : Bool) (environ d : Env) (h : Acceptable d) :
+    (setAsEnv override environ d).2 = .ok (!d.isEmpty) := by
+  unfold setAsEnv
+  split
+  · next he => simp [he]
+  · next he =>
+    have := setLoop_ok override d environ h
+    split
+    · simp [Bool.not_eq_true] at he; simp [he]
+    · next heq => rw [heq] at this; simp at this
+
 theorem loadNoOverride : LoadNoOverride := by
   intro environ d
-  refine ⟨fun k h => loadKeeps environ d k h, fun hnd b hb k v hm hk => ?_⟩
-  unfold setAsEnv at hb ⊢
+  refine ⟨fun k h => loadKeeps environ d k h, setAsEnv_ok false environ d,
+    fun hnd ha k v hm hk => ?_⟩
+  unfold setAsEnv
   split
   · next he => simp at he; rw [he] at hm; simp at hm
-  · next he =>
-    rw [if_neg he] at hb
-    have := setLoop_sets k v d environ hnd hm hk
+  · have := setLoop_sets k v d environ hnd hm hk (setLoop_ok false d environ ha)
     split
-    · next heq => rw [heq] at this; exact this rfl
-    · next heq => rw [heq] at hb; simp at hb
+    · next heq => rw [heq] at this; exact this
+    · next heq => rw [heq] at this; exact this
 
 def truthyWords : List Str := [cps "1", cps "true", cps "t", cps "yes", cps "y"]
 
@@ -931,15 +963,18 @@ theorem runFold_sets (k v : Str) : ∀ (d environ : Env), (d.map (·.1)).Nodup �
     · exact ih _ hnd.2 hm
 
 def RunNoOverride : Prop :=
-  ∀ (environ d : Env),
-    (∀ k, (environ.find k).isSome → (runEnv false environ d).find k = environ.find k) ∧
-    ((d.map (·.1)).Nodup → ∀ (override : Bool) (k v : Str), (k, some v) ∈ d →
+  ∀ (override : Bool) (environ d : Env),
+    (execError (childEnv override environ d) = none →
+      runEnv override environ d = .ok (childEnv override environ d)) ∧
+    (∀ e, execError (childEnv override environ d) = some e → runEnv override environ d = .error e) ∧
+    (∀ k, (environ.find k).isSome → (childEnv false environ d).find k = environ.find k) ∧
+    ((d.map (·.1)).Nodup → ∀ (k v : Str), (k, some v) ∈ d →
       (override = true ∨ environ.find k = none) →
-      (runEnv override environ d).find k = some (some v))
+      (childEnv override environ d).find k = some (some v))
 
 theorem runKeeps (environ d : Env) (k : Str) (h : (environ.find k).isSome) :
-    (runEnv false environ d).find k = environ.find k := by
-  unfold runEnv
+    (childEnv false environ d).find k = environ.find k := by
+  unfold childEnv
   dsimp only
   apply runFold_keeps
   intro p hp e
@@ -951,9 +986,10 @@ theorem runKeeps (environ d : Env) (k : Str) (h : (environ.find k).isSome) :
   simp at h
 
 theorem runNoOverride : RunNoOverride := by
-  intro environ d
-  refine ⟨fun k h => runKeeps environ d k h, fun hnd override k v hm ho => ?_⟩
-  unfold runEnv
+  intro override environ d
+  refine ⟨fun h => by simp [runEnv, h], fun e h => by simp [runEnv, h],
+    fun k h => runKeeps environ d k h, fun hnd k v hm ho => ?_⟩
+  unfold childEnv
   dsimp only
   apply runFold_sets
   · exact (List.filter_sublist.map _).nodup hnd

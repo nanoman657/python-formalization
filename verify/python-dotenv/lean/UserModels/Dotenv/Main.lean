@@ -156,7 +156,7 @@ def unsetKey (raw : Option Str) (key : Str) : Option Str × Option Bool :=
     (some out, if removed then some true else none)
 
 /-- Outcomes of the file operations of `rewrite`, main.py:162-221. `regular` is
-`S_ISREG` of the `lstat` result (:175); `close` is the flush and close done on
+`S_ISREG` of the `lstat` result (:176); `close` is the flush and close done on
 leaving `with temp_file` (:200). -/
 structure FsRun where
   openSource : Option PyExc
@@ -176,7 +176,7 @@ structure RewriteResult (α : Type) where
 
 /-- `rewrite`. `FileNotFoundError` from `open`/`lstat` (:182) continues with an empty
 source and no mode. An exception from `close` leaves the `with` statement before the
-`error` test at :209, so the temporary file is not discarded. A failing
+`error` test at :210, so the temporary file is not discarded. A failing
 `_discard_temp_file` is not modelled. -/
 def rewriteRun {α : Type} (r : FsRun) (old new : α) : RewriteResult α :=
   let opened : Option PyExc :=

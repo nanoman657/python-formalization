@@ -176,10 +176,11 @@ theorem loadReturns_refuted : ¬LoadReturns := by
 
 /-! ### `dotenv list --format=export` and `get_cli_string` -/
 
-/-- With harmless values, the export output is made of harmless characters only. -/
+/-- With harmless non-empty values, the export output is made of harmless characters only. -/
 def ListKeysInert : Prop :=
   ∀ (text : Str),
-    (∀ p ∈ dotenvValues true [] text, ∀ v, p.2 = some v → v.all TextLibs.Shlex.safeChar = true) →
+    (∀ p ∈ dotenvValues true [] text, ∀ v, p.2 = some v →
+      v ≠ [] ∧ v.all TextLibs.Shlex.safeChar = true) →
     (listOutput .export (dotenvValues true [] text)).all
       (fun c => TextLibs.Shlex.safeChar c || c == 32 || c == 10) = true
 
@@ -198,7 +199,7 @@ theorem listKeysInert_refuted : ¬ListKeysInert := by
     simp only [List.mem_singleton] at hp
     subst hp
     cases hv
-    decide)
+    exact ⟨by decide, by decide⟩)
   rw [e, o] at this
   exact absurd this (by decide)
 

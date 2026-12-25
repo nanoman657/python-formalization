@@ -17,7 +17,7 @@ Not modelled: the IPython magic and `load_ipython_extension`, the `set`/`unset` 
 wrappers, the `click` option handling, `enumerate_env`, `stream_file`, `_discard_temp_file`,
 `_is_file_or_fifo`, logging, and the `Atom` comparison and `repr` methods.
 
-Scope limits: strings are lists of code points (lone surrogates are not exercised);
+Scope limits: strings are lists of code points (lone surrogates are exercised only in `set_key`'s arguments);
 `rewrite`'s file operations and `find_dotenv`'s file system are parameters of the model
 (a failing `_discard_temp_file` is not modelled; `_walk_to_root` is not modelled, the
 ancestor list is an input);

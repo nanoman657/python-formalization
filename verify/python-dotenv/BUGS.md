@@ -42,7 +42,7 @@ refutation in `lean/UserModels/Dotenv/Refute.lean`.
 
 | Id | What happens |
 |---|---|
-| `load-raises-on-bad-name` | A quoted key containing `=`, or a NUL, makes `load_dotenv` raise `ValueError` after setting some variables. `dotenv run` crashes the same way. |
+| `load-raises-on-bad-name` | A quoted key containing `=`, or a NUL, makes `load_dotenv` raise `ValueError` after setting whatever came before it. `dotenv run` crashes the same way. |
 | `find-dotenv-assert` | In a zipapp, `load_dotenv()` with no path raises `AssertionError`. |
 | `load-true-nothing-set` | `load_dotenv` returns `True` when it set nothing, against its docstring. |
 | `cli-string-empty-value` | `get_cli_string(value="")` drops the value, giving an incomplete command. |
