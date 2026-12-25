@@ -676,6 +676,8 @@ theorem setLoop_keeps (k : Str) : ∀ (d environ : Env), (environ.find k).isSome
     obtain ⟨n, v⟩ := p
     unfold setLoop
     split
+    · rfl
+    split
     · exact ih _ h
     · next hn =>
       split
@@ -721,6 +723,8 @@ theorem setLoop_other (override : Bool) (k : Str) : ∀ (d environ : Env), (∀ 
     have hne : k ≠ n := h (n, v) (by simp)
     unfold setLoop
     split
+    · rfl
+    split
     · exact ih _ hr
     · split
       · exact ih _ hr
@@ -743,6 +747,10 @@ theorem setLoop_sets (k v : Str) : ∀ (d environ : Env), (d.map (·.1)).Nodup �
     · cases hm
       have hskip : ((environ.find k).isSome && !false) = false := by simp [hk]
       unfold setLoop at hok ⊢
+      cases hu : k.any unencodable
+      case true => simp [hu] at hok
+      rw [hu] at hok
+      simp only [Bool.false_eq_true, if_false] at hok ⊢
       rw [hskip] at hok ⊢
       simp only [Bool.false_eq_true, if_false] at hok ⊢
       split at hok
@@ -752,6 +760,10 @@ theorem setLoop_sets (k v : Str) : ∀ (d environ : Env), (d.map (·.1)).Nodup �
           find_dictSet_self]
     · have hne : k ≠ n := fun e => hnd.1 (e ▸ List.mem_map_of_mem (f := (·.1)) hm)
       unfold setLoop at hok ⊢
+      cases hu : n.any unencodable
+      case true => simp [hu] at hok
+      rw [hu] at hok
+      simp only [Bool.false_eq_true, if_false] at hok ⊢
       split
       · next h => rw [if_pos h] at hok; exact ih _ hnd.2 hm hk hok
       · next h =>
@@ -767,7 +779,8 @@ theorem setLoop_sets (k v : Str) : ∀ (d environ : Env), (d.map (·.1)).Nodup �
             exact ih _ hnd.2 hm (by rw [find_dictSet _ _ _ _ hne]; exact hk) hok
 
 /-- Every valued entry can be put into the environment. -/
-def Acceptable (d : Env) : Prop := ∀ k v, (k, some v) ∈ d → putenvError k v = none
+def Acceptable (d : Env) : Prop :=
+  ∀ k v, (k, v) ∈ d → k.any unencodable = false ∧ ∀ w, v = some w → putenvError k w = none
 
 theorem setLoop_ok (override : Bool) : ∀ (d environ : Env), Acceptable d →
     (setLoop override environ d).2 = none := by
@@ -778,13 +791,16 @@ theorem setLoop_ok (override : Bool) : ∀ (d environ : Env), Acceptable d →
     intro environ h
     obtain ⟨n, v⟩ := p
     have hr : Acceptable r := fun k w hm => h k w (by simp [hm])
+    have hn := h n v (by simp)
     unfold setLoop
+    rw [hn.1]
+    simp only [Bool.false_eq_true, if_false]
     split
     · exact ih _ hr
     · split
       · exact ih _ hr
       · next w =>
-        rw [h n w (by simp)]
+        rw [hn.2 w rfl]
         exact ih _ hr
 
 def LoadNoOverride : Prop :=

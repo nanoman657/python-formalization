@@ -45,19 +45,31 @@ def dotenvValues (interpolateOn : Bool) (environ : Env) (text : Str) : Env :=
 def getKey (environ : Env) (text key : Str) : Option Str :=
   ((dotenvDict true true environ text).find key).getD none
 
-/-- What `os.environ[k] = v` raises (`os._Environ.__setitem__` → `posix.putenv`):
-NUL is rejected while converting the arguments, then `=` in the name. -/
+/-- A lone surrogate, which a UTF-8 encoder rejects. -/
+def isSurrogate (c : Nat) : Bool := 0xD800 ≤ c && c ≤ 0xDFFF
+
+/-- What `os.environ`'s `surrogateescape` encoding rejects: a lone surrogate outside
+U+DC80..U+DCFF. -/
+def unencodable (c : Nat) : Bool := isSurrogate c && !(0xDC80 ≤ c && c ≤ 0xDCFF)
+
+def encodeError : PyExc := .named "UnicodeEncodeError" "~"
+
+/-- What `os.environ[k] = v` raises once `k` is known to encode (`os._Environ.__setitem__`
+→ `posix.putenv`): the value is encoded, then NUL, then `=` in the name. -/
 def putenvError (k v : Str) : Option PyExc :=
-  if k.contains 0 || v.contains 0 then some (.valueError "embedded null byte")
+  if v.any unencodable then some encodeError
+  else if k.contains 0 || v.contains 0 then some (.valueError "embedded null byte")
   else if k.isEmpty || k.contains 61 then some (.valueError "illegal environment variable name")
   else none
 
-/-- The loop of `set_as_environment_variables`, main.py:108-113. The result
+/-- The loop of `set_as_environment_variables`, main.py:108-113. `k in os.environ`
+(:109) encodes the name, so it raises even for a name without a value. The result
 keeps the environment as it was when an exception escaped. -/
 def setLoop (override : Bool) : Env → Env → Env × Option PyExc
   | environ, [] => (environ, none)
   | environ, (k, v) :: rest =>
-    if (environ.find k).isSome && !override then setLoop override environ rest
+    if k.any unencodable then (environ, some encodeError)
+    else if (environ.find k).isSome && !override then setLoop override environ rest
     else
       match v with
       | none => setLoop override environ rest
@@ -129,9 +141,6 @@ def setText (key line source : Str) : Str :=
   let s := (parseStream source).foldl (setStep key line) ⟨[], false, false⟩
   if s.replaced then s.out
   else s.out ++ (if s.missingNewline then [10] else []) ++ line
-
-/-- A lone surrogate, which the file's UTF-8 encoder rejects. -/
-def isSurrogate (c : Nat) : Bool := 0xD800 ≤ c && c ≤ 0xDFFF
 
 /-- `set_key`, main.py:224-285, on an existing or absent (`[]`) file whose raw
 text is `raw`: the new file text. -/

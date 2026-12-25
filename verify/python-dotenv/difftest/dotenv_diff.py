@@ -124,6 +124,9 @@ def gen(fn: str, rng: random.Random):
         return {"text": cps(t), "environ": env_list(e), "interpolate": interp}, ok(env_list(out.items()))
     if fn == "load":
         t, e = doc(rng), environ(rng)
+        if rng.random() < 0.25:
+            t += rng.choice(["\n'=x'=1\nnew=2\n", "\nk=\ud800\n", "\n'\udfff'\n", "\nk=\udc80\n",
+                             "\n\ud800=1\n", "\n'a=b'=\ud800\n", "\n'\x00'=\ud800\n", "\nq=\udc80\x00\n"])
         override, interp = rng.random() < 0.5, rng.random() < 0.8
         if rng.random() < 0.15:
             e.append(("PYTHON_DOTENV_DISABLED", rng.choice(["1", "TRUE", "t", "Yes", "y", "0", "", "no", "ｔrue"])))
@@ -132,6 +135,8 @@ def gen(fn: str, rng: random.Random):
                 res = ok(dotenv.load_dotenv(stream=io.StringIO(t), override=override, interpolate=interp))
             except ValueError as x:
                 res = exc(x)
+                if isinstance(x, UnicodeEncodeError):
+                    res["msg"] = "~"
             after = dict(os.environ)
         # compare the environment as a mapping
         return ({"text": cps(t), "environ": env_list(e), "override": override, "interpolate": interp},
@@ -173,7 +178,8 @@ def gen(fn: str, rng: random.Random):
         if fn == "run_env":
             override = rng.random() < 0.5
             if rng.random() < 0.3:
-                t += rng.choice(["\n'a=b'=1\n", "\nN=a\x00b\n", "\n'q\x00'=1\n"])
+                t += rng.choice(["\n'a=b'=1\n", "\nN=a\x00b\n", "\n'q\x00'=1\n",
+                                 "\n'=x'=1\n", "\n'=a=b'=1\n", "\n'='=1\n"])
             p = TMP / "r.env"
             p.write_bytes(t.encode())
             child = {}
@@ -363,6 +369,8 @@ def main() -> int:
                 got = {"ok": sorted(got["ok"])}
         if "msg" in got and want.get("msg") == "~":
             got["msg"] = "~"
+        if fn == "load" and "ok" in got and want["ok"][1].get("msg") == "~" and "msg" in got["ok"][1]:
+            got["ok"][1]["msg"] = "~"
         if fn == "find_up" and "exc" in got:
             got["exc"] = "OSError"
         if got != want:

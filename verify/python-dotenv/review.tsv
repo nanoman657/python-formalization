@@ -8,13 +8,13 @@ src/dotenv/variables.py	70	parse_variables,Variable.resolve	dotenv-interp-defaul
 src/dotenv/parser.py	130	parse_value,decode_escapes	dotenv-double-quoted	FAITHFUL	yes	yes	yes	Exact round-trip through parse_value for backslash, quote and newline escapes (the other escapes in the table are not pinned).
 src/dotenv/variables.py	70	parse_variables,Literal.resolve	dotenv-interp-no-dollar	FAITHFUL	yes	yes	yes	Pins the literal path for all env and $-free values; variable path is covered by interp-variable.
 src/dotenv/variables.py	70	parse_variables,Variable.resolve	dotenv-interp-variable	FAITHFUL	yes	yes	yes	Exact result for every ${NAME}; the :- default branch is not covered.
-src/dotenv/main.py	101	DotEnv.set_as_environment_variables	dotenv-load-no-override	HOLLOW	yes	no	yes	The set conjunct is conditional on .ok, so a setter returning (environ, .error _) satisfies the whole theorem; also require success when every valued name and value passes putenvError.
+src/dotenv/main.py	101	DotEnv.set_as_environment_variables	dotenv-load-no-override	HOLLOW	no	no	yes	'Acceptable entries load without error' is false for a lone surrogate (load_dotenv(stream=StringIO('k=\ud800')) raises UnicodeEncodeError); putenvError/Acceptable omit the encode failure.
 src/dotenv/main.py	22	_load_dotenv_disabled,load_dotenv	dotenv-load-disabled	FAITHFUL	yes	yes	yes	Truthy words disable, others reach setAsEnv; unset-variable case and find_dotenv branch main.py:468-469 not covered.
 src/dotenv/main.py	162	rewrite	dotenv-rewrite-atomic	FAITHFUL	yes	yes	yes	chmod is now conditional on a regular file and the close failure is modelled; difftest no longer masks either.
 src/dotenv/main.py	376	find_dotenv	dotenv-find-first-frame	FAITHFUL	yes	yes	yes	Exact equation for the frame walk including the assert; stubs fail.
 src/dotenv/main.py	376	find_dotenv	dotenv-find-nearest	FAITHFUL	yes	yes	yes	Exact equation for the search loop main.py:420-428; _walk_to_root dropped from targetFns and the ancestor list is a stated input.
 src/dotenv/cli.py	144	get	dotenv-cli-get-fails	FAITHFUL	yes	yes	yes	Full characterisation of the small get decision (close to restating cliGet, but stubs fail).
-src/dotenv/cli.py	194	run,run_command	dotenv-run-no-override	HOLLOW	no	no	yes	'Every new key reaches the child' is false when any name or value has NUL or a name has '=': os.execvpe (cli.py:261) raises and no child starts; run_command's failure path is not modelled.
+src/dotenv/cli.py	194	run,run_command	dotenv-run-no-override	HOLLOW	no	no	yes	execError reuses putenvError, but os.execve allows a name starting with '=': for .env "'=x'=1" real dotenv run succeeds while the model raises ValueError.
 src/dotenv/main.py	224	set_key,resolve_variables	dotenv-quoted-value-interpolated	FAITHFUL	yes	yes	yes	Real set/get round-trip break (but upstream test_main.py:899 pins single-quote interpolation as intended, so priority high is overstated).
 src/dotenv/main.py	224	set_key,get_key	dotenv-cr-roundtrip	FAITHFUL	yes	yes	yes	Counterexample runs set_key and get_key; reproduces.
 src/dotenv/main.py	224	set_key	dotenv-set-after-unterminated-quote	FAITHFUL	yes	yes	yes	Counterexample runs set_key append path; reproduces.
@@ -29,7 +29,7 @@ src/dotenv/variables.py	64	Variable.resolve	dotenv-empty-default	FAITHFUL	yes	ye
 src/dotenv/main.py	333	resolve_variables	dotenv-bare-name-masks-env	FAITHFUL	yes	yes	yes	Holds for dotenv_values/override=True as stated; does not happen with default load_dotenv().
 src/dotenv/main.py	101	DotEnv.set_as_environment_variables,load_dotenv	dotenv-load-true-nothing-set	FAITHFUL	yes	yes	yes	Counterexample runs load_dotenv and setter; docstring promise; reproduces.
 src/dotenv/main.py	101	DotEnv.set_as_environment_variables	dotenv-load-raises-on-bad-name	FAITHFUL	yes	yes	yes	Counterexample runs the setter error path; reproduces.
-src/dotenv/cli.py	96	list_values	dotenv-list-export-injection	HOLLOW	yes	no	yes	The prop is false even for a fixed list_values: text 'a=' satisfies the hypothesis vacuously and prints export a='' (quote is not safeChar); require non-empty values.
+src/dotenv/cli.py	96	list_values	dotenv-list-export-injection	FAITHFUL	yes	yes	yes	Non-empty safe values required; counterexample runs listOutput, a list that skips bad keys would satisfy the prop, reproducer passes.
 src/dotenv/__init__.py	12	get_cli_string	dotenv-cli-string-empty-value	FAITHFUL	yes	yes	yes	Counterexample runs get_cli_string; reproduces.
 src/dotenv/__init__.py	12	get_cli_string	dotenv-cli-string-quoting	FAITHFUL	yes	yes	yes	Counterexample runs get_cli_string; reproduces.
 src/dotenv/main.py	162	rewrite	dotenv-rewrite-leaves-temp-file	FAITHFUL	yes	yes	yes	Counterexample runs rewriteRun with a failing close; reproducer passes, also seen with unset_key.

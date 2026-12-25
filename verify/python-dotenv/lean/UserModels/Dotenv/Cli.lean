@@ -70,8 +70,17 @@ def childEnv (override : Bool) (environ d : Env) : Env :=
   let kept := d.filter fun p => p.2.isSome && (override || (environ.find p.1).isNone)
   kept.foldl (fun e p => dictSet e p.1 p.2) environ
 
+/-- What `posix.execve` rejects in one entry. Unlike `putenv`, it looks for `=` only
+from the second character. Names and values here come from a UTF-8 file or the
+environment, so they always encode. -/
+def execveError (k v : Str) : Option PyExc :=
+  if k.contains 0 || v.contains 0 then some (.valueError "embedded null byte")
+  else if k.isEmpty || (k.drop 1).contains 61 then
+    some (.valueError "illegal environment variable name")
+  else none
+
 /-- The first entry `os.execvpe` (cli.py:261) rejects while converting the environment. -/
-def execError (e : Env) : Option PyExc := e.findSome? fun p => putenvError p.1 (p.2.getD [])
+def execError (e : Env) : Option PyExc := e.findSome? fun p => execveError p.1 (p.2.getD [])
 
 /-- `run` up to the exec: the environment the child gets, or what `execvpe` raises. -/
 def runEnv (override : Bool) (environ d : Env) : Py Env :=
