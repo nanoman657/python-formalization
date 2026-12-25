@@ -1,0 +1,21 @@
+name = "RomiWorkspace"
+defaultTargets = ["UserModels", "dotenvdiff"]
+
+[[require]]
+name = "Romi"
+git = "https://github.com/nanoman657/romi"
+rev = "cd636e8d52d7a54c342c86b0378a9746e54bb694"
+subDir = "lean"
+
+[[require]]
+name = "PyLean"
+path = "../../../../lean"
+
+[[lean_lib]]
+name = "UserModels"
+roots = ["UserModels"]
+moreLeanArgs = ["-M4000"]
+
+[[lean_exe]]
+name = "dotenvdiff"
+root = "DiffMain"

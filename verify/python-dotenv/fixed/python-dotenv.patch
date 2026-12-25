@@ -1,0 +1,786 @@
+diff --git a/src/dotenv/__init__.py b/src/dotenv/__init__.py
+index dde24a0..557485c 100644
+--- a/src/dotenv/__init__.py
++++ b/src/dotenv/__init__.py
+@@ -1,3 +1,4 @@
++import shlex
+ from typing import Any, Optional
+ 
+ from .main import dotenv_values, find_dotenv, get_key, load_dotenv, set_key, unset_key
+@@ -23,20 +24,21 @@ def get_cli_string(
+     """
+     command = ["dotenv"]
+     if quote:
+-        command.append(f"-q {quote}")
++        command.append(f"-q {shlex.quote(quote)}")
+     if path:
+-        command.append(f"-f {path}")
++        command.append(f"-f {shlex.quote(path)}")
+     if action:
+-        command.append(action)
++        command.append(shlex.quote(action))
+         if key:
+-            command.append(key)
+-            if value:
+-                if " " in value:
++            command.append(shlex.quote(key))
++            if value is not None:
++                # Keep the readable form where double quotes are enough.
++                if " " in value and not set(value) & set('"\\$`!'):
+                     command.append(f'"{value}"')
+                 else:
+-                    command.append(value)
++                    command.append(shlex.quote(value))
+ 
+-    return " ".join(command).strip()
++    return " ".join(command)
+ 
+ 
+ __all__ = [
+diff --git a/src/dotenv/cli.py b/src/dotenv/cli.py
+index 8384969..137d2b4 100644
+--- a/src/dotenv/cli.py
++++ b/src/dotenv/cli.py
+@@ -1,5 +1,6 @@
+ import json
+ import os
++import re
+ import shlex
+ import shutil
+ import sys
+@@ -21,6 +22,12 @@ except ImportError:
+ from .main import DotEnv, dotenv_values, set_key, unset_key
+ from .version import __version__
+ 
++_shell_name = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
++
++
++def _can_exec(name: str, value: str) -> bool:
++    return "=" not in name and "\0" not in name and "\0" not in value
++
+ 
+ def enumerate_env() -> Optional[str]:
+     """
+@@ -108,6 +115,11 @@ def list_values(ctx: click.Context, output_format: str) -> None:
+             v = values[k]
+             if v is not None:
+                 if output_format in ("export", "shell"):
++                    # The output is meant to be evaluated by a shell, so a key
++                    # that is not a variable name must not reach it.
++                    if not _shell_name.fullmatch(k):
++                        click.echo(f"Skipping invalid name: {k!r}", err=True)
++                        continue
+                     v = shlex.quote(v)
+                 click.echo(f"{prefix}{k}={v}")
+ 
+@@ -132,6 +144,9 @@ def set_value(ctx: click.Context, key: Any, value: Any) -> None:
+     except OSError as exc:
+         print(f"Error writing env file: {exc}", file=sys.stderr)
+         sys.exit(2)
++    except ValueError as exc:
++        print(f"Error: {exc}", file=sys.stderr)
++        sys.exit(1)
+     if success:
+         click.echo(f"{key}={value}")
+     else:
+@@ -198,11 +213,14 @@ def run(ctx: click.Context, override: bool, commandline: tuple[str, ...]) -> Non
+         raise click.BadParameter(
+             f"Invalid value for '-f' \"{file}\" does not exist.", ctx=ctx
+         )
+-    dotenv_as_dict = {
+-        k: v
+-        for (k, v) in DotEnv(file, override=override, encoding="utf-8").dict().items()
+-        if v is not None and (override or k not in os.environ)
+-    }
++    dotenv_as_dict = {}
++    for k, v in DotEnv(file, override=override, encoding="utf-8").dict().items():
++        if v is None:
++            continue
++        if not _can_exec(k, v):
++            print(f"Skipping invalid variable: {k!r}", file=sys.stderr)
++        elif override or k not in os.environ:
++            dotenv_as_dict[k] = v
+ 
+     if not commandline:
+         click.echo("No command given.")
+diff --git a/src/dotenv/main.py b/src/dotenv/main.py
+index 5faa7f0..27690f6 100644
+--- a/src/dotenv/main.py
++++ b/src/dotenv/main.py
+@@ -2,15 +2,17 @@ import io
+ import logging
+ import os
+ import pathlib
++import re
+ import stat
+ import sys
+ import tempfile
+ from collections import OrderedDict
+ from contextlib import contextmanager
++from types import FrameType
+ from typing import IO, Dict, Iterable, Iterator, Mapping, Optional, Tuple, Union
+ 
+ from .parser import Binding, parse_stream
+-from .variables import parse_variables
++from .variables import Variable, parse_variables
+ 
+ # A type alias for a string path to be used for the paths in this file.
+ # These paths may flow to `open()` and `os.replace()`.
+@@ -29,12 +31,24 @@ def _load_dotenv_disabled() -> bool:
+     return value in {"1", "true", "t", "yes", "y"}
+ 
+ 
++def _leading_blank(string: str) -> str:
++    """The blank lines at the start of a binding's original text."""
++    blank = string[: len(string) - len(string.lstrip())]
++    return blank[: max(blank.rfind("\n"), blank.rfind("\r")) + 1]
++
++
++def _statement_line(mapping: Binding) -> int:
++    """The line of the first non-blank character of a binding."""
++    blank = _leading_blank(mapping.original.string)
++    return mapping.original.line + len(re.findall(r"\r\n|\n|\r", blank))
++
++
+ def with_warn_for_invalid_lines(mappings: Iterator[Binding]) -> Iterator[Binding]:
+     for mapping in mappings:
+         if mapping.error:
+             logger.warning(
+                 "python-dotenv could not parse statement starting at line %s",
+-                mapping.original.line,
++                _statement_line(mapping),
+             )
+         yield mapping
+ 
+@@ -102,16 +116,20 @@ class DotEnv:
+         """
+         Load the current dotenv as system environment variable.
+         """
+-        if not self.dict():
+-            return False
+-
++        loaded = False
+         for k, v in self.dict().items():
+-            if k in os.environ and not self.override:
+-                continue
+-            if v is not None:
+-                os.environ[k] = v
+-
+-        return True
++            try:
++                if k in os.environ and not self.override:
++                    loaded = loaded or v is not None
++                    continue
++                if v is not None:
++                    os.environ[k] = v
++                    loaded = True
++            except ValueError as error:
++                # "=" or NUL in a name, NUL in a value, or an unencodable string.
++                logger.warning("python-dotenv could not set %r: %s", k, error)
++
++        return loaded
+ 
+     def get(self, key: str) -> Optional[str]:
+         """ """
+@@ -168,7 +186,7 @@ def rewrite(
+         path = os.path.realpath(path)
+ 
+     try:
+-        source: IO[str] = open(path, encoding=encoding)
++        source: IO[str] = open(path, encoding=encoding, newline="")
+         try:
+             path_stat = os.lstat(path)
+             original_mode: Optional[int] = (
+@@ -187,6 +205,7 @@ def rewrite(
+         temp_file = tempfile.NamedTemporaryFile(
+             mode="w",
+             encoding=encoding,
++            newline="",
+             delete=False,
+             prefix=".tmp_",
+             dir=os.path.dirname(os.path.abspath(path)),
+@@ -197,28 +216,38 @@ def rewrite(
+         err.filename = os.fspath(path)
+         raise
+ 
+-    with temp_file as dest:
+-        dest_path = pathlib.Path(dest.name)
+-        error = None
+-
+-        try:
++    dest_path = pathlib.Path(temp_file.name)
++    try:
++        with temp_file as dest:
+             with source:
+                 yield (source, dest)
+-        except BaseException as err:
+-            error = err
+ 
+-    if error is None:
+-        try:
+-            if original_mode is not None:
+-                os.chmod(dest_path, original_mode)
++        if original_mode is not None:
++            os.chmod(dest_path, original_mode)
+ 
+-            os.replace(dest_path, path)
+-        except BaseException:
+-            _discard_temp_file(dest_path)
+-            raise
+-    else:
++        os.replace(dest_path, path)
++    except BaseException:
++        source.close()
+         _discard_temp_file(dest_path)
+-        raise error from None
++        raise
++
++
++def _read_back(text: str) -> "list[Binding]":
++    """Parse `text` the way reading it from a file would."""
++    return list(parse_stream(io.StringIO(text, newline=None)))
++
++
++def _quote_value(value: str) -> str:
++    if "\r" in value:
++        # Only a double-quoted value can spell a carriage return.
++        escaped = value.replace("\\", "\\\\").replace('"', '\\"').replace("\r", "\\r")
++        return f'"{escaped}"'
++    # The single-quoted-value parser decodes `\\` and `\'`, so both have to
++    # be escaped here for the value to survive a write/read round-trip.
++    # Backslashes first, otherwise the backslash added by the quote
++    # escaping would be escaped in turn.
++    escaped = value.replace("\\", "\\\\").replace("'", "\\'")
++    return f"'{escaped}'"
+ 
+ 
+ def set_key(
+@@ -250,37 +279,62 @@ def set_key(
+         quote_mode == "auto" and not value_to_set.isalnum()
+     )
+ 
+-    if quote:
+-        # The single-quoted-value parser decodes `\\` and `\'`, so both have to
+-        # be escaped here for the value to survive a write/read round-trip.
+-        # Backslashes first, otherwise the backslash added by the quote
+-        # escaping would be escaped in turn.
+-        escaped = value_to_set.replace("\\", "\\\\").replace("'", "\\'")
+-        value_out = f"'{escaped}'"
+-    else:
+-        value_out = value_to_set
++    value_out = _quote_value(value_to_set) if quote else value_to_set
+     if export:
+-        line_out = f"export {key_to_set}={value_out}\n"
++        line_out = f"export {key_to_set}={value_out}"
+     else:
+-        line_out = f"{key_to_set}={value_out}\n"
++        line_out = f"{key_to_set}={value_out}"
++
++    # Refuse anything that would not be read back as what was asked for.
++    written = _read_back(line_out + "\n")
++    if len(written) != 1 or written[0].error or written[0].key != key_to_set:
++        raise ValueError(f"Cannot write an entry for key {key_to_set!r}")
++    if quote:
++        if written[0].value != value_to_set:
++            raise ValueError("Value cannot be written so that it is read back")
++        if any(isinstance(a, Variable) for a in parse_variables(value_to_set)):
++            raise ValueError(
++                "Value contains ${...}, which would be expanded when read back"
++            )
+ 
+     with rewrite(dotenv_path, encoding=encoding, follow_symlinks=follow_symlinks) as (
+         source,
+         dest,
+     ):
++        text = source.read()
++        bom = "\ufeff" if text.startswith("\ufeff") else ""
++        mappings = list(with_warn_for_invalid_lines(parse_stream(io.StringIO(text))))
++        newline = (
++            "\r\n"
++            if any(m.original.string.endswith("\r\n") for m in mappings)
++            else "\n"
++        )
++
++        parts = [bom]
+         replaced = False
+         missing_newline = False
+-        for mapping in with_warn_for_invalid_lines(parse_stream(source)):
++        for mapping in mappings:
++            original = mapping.original.string
+             if mapping.key == key_to_set:
+-                dest.write(line_out)
++                parts.append(_leading_blank(original) + line_out + newline)
+                 replaced = True
++                missing_newline = False
+             else:
+-                dest.write(mapping.original.string)
+-                missing_newline = not mapping.original.string.endswith("\n")
++                parts.append(original)
++                missing_newline = not original.endswith(("\n", "\r"))
+         if not replaced:
+             if missing_newline:
+-                dest.write("\n")
+-            dest.write(line_out)
++                parts.append(newline)
++            parts.append(line_out + newline)
++        content = "".join(parts)
++
++        # An unterminated quote earlier in the file can swallow the new entry.
++        found = [m for m in _read_back(content) if m.key == key_to_set]
++        if not found or found[-1].value != written[0].value:
++            raise ValueError(
++                f"{dotenv_path} is malformed: {key_to_set!r} would not be read back"
++            )
++        dest.write(content)
+ 
+     return True, key_to_set, value_to_set
+ 
+@@ -310,24 +364,29 @@ def unset_key(
+         logger.warning("Can't delete from %s - it doesn't exist.", dotenv_path)
+         return None, key_to_unset
+ 
+-    removed = False
++    with open(dotenv_path, encoding=encoding, newline="") as stream:
++        removed = any(m.key == key_to_unset for m in parse_stream(stream))
++
++    if not removed:
++        logger.warning(
++            "Key %s not removed from %s - key doesn't exist.", key_to_unset, dotenv_path
++        )
++        return None, key_to_unset
++
+     with rewrite(dotenv_path, encoding=encoding, follow_symlinks=follow_symlinks) as (
+         source,
+         dest,
+     ):
+-        for mapping in with_warn_for_invalid_lines(parse_stream(source)):
++        text = source.read()
++        if text.startswith("\ufeff"):
++            dest.write("\ufeff")
++        for mapping in with_warn_for_invalid_lines(parse_stream(io.StringIO(text))):
+             if mapping.key == key_to_unset:
+-                removed = True
++                dest.write(_leading_blank(mapping.original.string))
+             else:
+                 dest.write(mapping.original.string)
+ 
+-    if not removed:
+-        logger.warning(
+-            "Key %s not removed from %s - key doesn't exist.", key_to_unset, dotenv_path
+-        )
+-        return None, key_to_unset
+-
+-    return removed, key_to_unset
++    return True, key_to_unset
+ 
+ 
+ def resolve_variables(
+@@ -342,11 +401,13 @@ def resolve_variables(
+         else:
+             atoms = parse_variables(value)
+             env: Dict[str, Optional[str]] = {}
++            # A name declared without a value defines nothing to expand to.
++            defined = {k: v for k, v in new_values.items() if v is not None}
+             if override:
+                 env.update(os.environ)  # type: ignore
+-                env.update(new_values)
++                env.update(defined)
+             else:
+-                env.update(new_values)
++                env.update(defined)
+                 env.update(os.environ)  # type: ignore
+             result = "".join(atom.resolve(env) for atom in atoms)
+ 
+@@ -406,16 +467,19 @@ def find_dotenv(
+         path = os.getcwd()
+     else:
+         # will work for .py files
+-        frame = sys._getframe()
++        frame: Optional[FrameType] = sys._getframe()
+         current_file = __file__
+ 
+-        while frame.f_code.co_filename == current_file or not os.path.exists(
+-            frame.f_code.co_filename
++        while frame is not None and (
++            frame.f_code.co_filename == current_file
++            or not os.path.exists(frame.f_code.co_filename)
+         ):
+-            assert frame.f_back is not None
+             frame = frame.f_back
+-        frame_filename = frame.f_code.co_filename
+-        path = os.path.dirname(os.path.abspath(frame_filename))
++        if frame is None:
++            # No caller has a source file on disk, as in a zipapp.
++            path = os.getcwd()
++        else:
++            path = os.path.dirname(os.path.abspath(frame.f_code.co_filename))
+ 
+     for dirname in _walk_to_root(path):
+         check_path = os.path.join(dirname, filename)
+@@ -449,7 +513,8 @@ def load_dotenv(
+         interpolate: Whether to interpolate variables using POSIX variable expansion.
+         encoding: Encoding to be used to read the file.
+     Returns:
+-        Bool: True if at least one environment variable is set else False
++        Bool: True if at least one variable with a value was set, or was already
++            present and left alone because `override` is off; False otherwise.
+ 
+     If both `dotenv_path` and `stream` are `None`, `find_dotenv()` is used to find the
+     .env file with its default parameters. If you need to change the default parameters
+diff --git a/src/dotenv/parser.py b/src/dotenv/parser.py
+index b3b5507..2a5963d 100644
+--- a/src/dotenv/parser.py
++++ b/src/dotenv/parser.py
+@@ -18,7 +18,7 @@ def make_regex(string: str, extra_flags: int = 0) -> Pattern[str]:
+ _newline = make_regex(r"(\r\n|\n|\r)")
+ _multiline_whitespace = make_regex(r"\s*", extra_flags=re.MULTILINE)
+ _whitespace = make_regex(r"[^\S\r\n]*")
+-_export = make_regex(r"(?:export[^\S\r\n]+)?")
++_export = make_regex(r"(?:export(?![^\S\r\n]*=)[^\S\r\n]+)?")
+ _single_quoted_key = make_regex(r"'([^']+)'")
+ _unquoted_key = make_regex(r"([^=\#\s]+)")
+ _equal_sign = make_regex(r"(=[^\S\r\n]*)")
+diff --git a/src/dotenv/variables.py b/src/dotenv/variables.py
+index 667f2f2..38e191a 100644
+--- a/src/dotenv/variables.py
++++ b/src/dotenv/variables.py
+@@ -2,6 +2,9 @@ import re
+ from abc import ABCMeta, abstractmethod
+ from typing import Iterator, Mapping, Optional, Pattern
+ 
++# Nested defaults deeper than this are left unexpanded.
++_MAX_DEFAULT_DEPTH = 32
++
+ _posix_variable: Pattern[str] = re.compile(
+     r"""
+     \$\{
+@@ -61,19 +64,64 @@ class Variable(Atom):
+     def __hash__(self) -> int:
+         return hash((self.__class__, self.name, self.default))
+ 
+-    def resolve(self, env: Mapping[str, Optional[str]]) -> str:
+-        default = self.default if self.default is not None else ""
+-        result = env.get(self.name, default)
+-        return result if result is not None else ""
++    def resolve(
++        self, env: Mapping[str, Optional[str]], depth: int = _MAX_DEFAULT_DEPTH
++    ) -> str:
++        result = env.get(self.name)
++        if self.default is None:
++            return result if result is not None else ""
++        if result:
++            return result
++        # The default is used when the variable is unset or empty, and may
++        # itself contain variables.
++        return _expand(self.default, env, depth)
++
++
++def _expand(value: str, env: Mapping[str, Optional[str]], depth: int) -> str:
++    if depth == 0:
++        return value
++    return "".join(
++        atom.resolve(env, depth - 1)
++        if isinstance(atom, Variable)
++        else atom.resolve(env)
++        for atom in parse_variables(value)
++    )
++
++
++def _find_close(value: str, start: int) -> Optional[int]:
++    """Index of the `}` closing a default that starts at `start`, or None."""
++    level = 0
++    index = start
++    while index < len(value):
++        if value.startswith("${", index):
++            level += 1
++            index += 2
++            continue
++        if value[index] == "}":
++            if level == 0:
++                return index
++            level -= 1
++        index += 1
++    return None
+ 
+ 
+ def parse_variables(value: str) -> Iterator[Atom]:
+     cursor = 0
++    position = 0
+ 
+-    for match in _posix_variable.finditer(value):
++    while True:
++        match = _posix_variable.search(value, position)
++        if match is None:
++            break
+         (start, end) = match.span()
+         name = match["name"]
+         default = match["default"]
++        if default is not None:
++            close = _find_close(value, match.start("default"))
++            if close is not None:
++                default = value[match.start("default") : close]
++                end = close + 1
++        position = end
+ 
+         if start > cursor:
+             yield Literal(value=value[cursor:start])
+diff --git a/tests/test_regressions.py b/tests/test_regressions.py
+new file mode 100644
+index 0000000..536cf22
+--- /dev/null
++++ b/tests/test_regressions.py
+@@ -0,0 +1,254 @@
++"""Regression tests: each test is one defect of python-dotenv 1.2.4."""
++
++import io
++import logging
++import os
++import shlex
++import subprocess
++import sys
++import zipfile
++from pathlib import Path
++from unittest import mock
++
++import pytest
++from click.testing import CliRunner
++
++import dotenv
++import dotenv.cli
++import dotenv.main
++
++
++@pytest.fixture(autouse=True)
++def environ():
++    with mock.patch.dict(os.environ, {}, clear=False):
++        yield
++
++
++def values(text, **kwargs):
++    return dict(dotenv.dotenv_values(stream=io.StringIO(text), **kwargs))
++
++
++def test_list_export_does_not_run_keys(tmp_path):
++    env = tmp_path / ".env"
++    env.write_text("x;echo${IFS}INJECTED;y=1\nok=2\n")
++    for fmt in ("export", "shell"):
++        out = CliRunner().invoke(
++            dotenv.cli.cli, ["-f", str(env), "list", "--format", fmt]
++        )
++        assert out.exit_code == 0
++        script = out.stdout + 'echo "$ok"\n'
++        run = subprocess.run(["sh", "-c", script], capture_output=True, text=True)
++        assert run.stdout == "2\n"
++
++
++@pytest.mark.parametrize(
++    "value",
++    [
++        "",
++        "a;b",
++        "a b",
++        "a\\b",
++        "a'b",
++        'a "b"',
++        "$HOME x",
++        "`id` x",
++        "a!b c",
++        " x ",
++        "a\nb",
++    ],
++)
++def test_cli_string_is_shell_safe(value):
++    command = dotenv.get_cli_string(
++        path="my .env", action="set", key="K;id", value=value
++    )
++    run = subprocess.run(
++        ["sh", "-c", "dotenv() { printf '%s\\0' \"$@\"; }; " + command],
++        capture_output=True,
++        text=True,
++    )
++    assert run.stdout.split("\0")[:-1] == ["-f", "my .env", "set", "K;id", value]
++    assert shlex.split(command)[1:] == ["-f", "my .env", "set", "K;id", value]
++
++
++@pytest.mark.parametrize(
++    "value", ["a\rb", "a\r\nb", "\r", 'a\\r"\r', "a$b", "$", "{x}", "a\nb"]
++)
++def test_set_get_round_trip(tmp_path, value):
++    env = tmp_path / ".env"
++    dotenv.set_key(env, "k", value)
++    assert dotenv.get_key(env, "k") == value
++
++
++@pytest.mark.parametrize("value", ["pa${NOPE}ss", "${a}", "${a:-b}"])
++def test_set_key_refuses_value_that_would_expand(tmp_path, value):
++    env = tmp_path / ".env"
++    with pytest.raises(ValueError):
++        dotenv.set_key(env, "k", value)
++    assert not env.exists()
++
++
++@pytest.mark.parametrize(
++    "key", ["a b", "a=b", "#c", "X\nPATH", "", "export x", "'q'", "\ufeffk"]
++)
++def test_set_key_refuses_unreadable_key(tmp_path, key):
++    env = tmp_path / ".env"
++    env.write_text("a=1\n")
++    with pytest.raises(ValueError):
++        dotenv.set_key(env, key, "v")
++    assert env.read_text() == "a=1\n"
++
++
++def test_set_key_refuses_to_lose_the_entry_in_a_malformed_file(tmp_path):
++    env = tmp_path / ".env"
++    env.write_text("a='abc\n")
++    with pytest.raises(ValueError):
++        dotenv.set_key(env, "b", "x")
++    assert env.read_text() == "a='abc\n"
++    assert list(tmp_path.iterdir()) == [env]
++
++
++def test_cli_set_reports_refusal(tmp_path):
++    env = tmp_path / ".env"
++    result = CliRunner().invoke(dotenv.cli.cli, ["-f", str(env), "set", "a b", "v"])
++    assert result.exit_code == 1
++    assert isinstance(result.exception, SystemExit)
++
++
++def test_blank_lines_survive(tmp_path):
++    env = tmp_path / ".env"
++    env.write_text("a=1\n\n\nb=2\n\nc=3\n")
++    dotenv.set_key(env, "b", "9")
++    assert env.read_text() == "a=1\n\n\nb='9'\n\nc=3\n"
++    dotenv.unset_key(env, "b")
++    assert env.read_text() == "a=1\n\n\n\nc=3\n"
++
++
++def test_crlf_and_bom_survive(tmp_path):
++    env = tmp_path / ".env"
++    env.write_bytes(b"\xef\xbb\xbfa=1\r\nb=2\r\n")
++    dotenv.set_key(env, "c", "3")
++    assert env.read_bytes() == b"\xef\xbb\xbfa=1\r\nb=2\r\nc='3'\r\n"
++    dotenv.set_key(env, "a", "0")
++    assert env.read_bytes() == b"\xef\xbb\xbfa='0'\r\nb=2\r\nc='3'\r\n"
++    dotenv.unset_key(env, "b")
++    assert env.read_bytes() == b"\xef\xbb\xbfa='0'\r\nc='3'\r\n"
++
++
++def test_unset_absent_key_leaves_file_alone(tmp_path):
++    env = tmp_path / ".env"
++    env.write_bytes(b"\xef\xbb\xbfa=1\r\n")
++    before = env.stat()
++    assert dotenv.unset_key(env, "z") == (None, "z")
++    assert env.stat().st_ino == before.st_ino
++    assert env.read_bytes() == b"\xef\xbb\xbfa=1\r\n"
++
++
++def test_failed_flush_leaves_no_temp_file(tmp_path):
++    env = tmp_path / ".env"
++    env.write_text("SECRET=hunter2\n")
++    real = dotenv.main.tempfile.NamedTemporaryFile
++
++    class FailingClose:
++        def __init__(self, *args, **kwargs):
++            self.file = real(*args, **kwargs)
++            self.name = self.file.name
++
++        def __enter__(self):
++            return self.file
++
++        def __exit__(self, *exc):
++            self.file.close()
++            raise OSError("disk full")
++
++    with mock.patch.object(dotenv.main.tempfile, "NamedTemporaryFile", FailingClose):
++        with pytest.raises(OSError, match="disk full"):
++            dotenv.set_key(env, "a", "b")
++    assert list(tmp_path.iterdir()) == [env]
++    assert env.read_text() == "SECRET=hunter2\n"
++
++
++@pytest.mark.parametrize(
++    "text,expected",
++    [
++        ("A=\nx=${A:-d}", "d"),
++        ("A\nx=${A:-d}", "d"),
++        ("A=\nx=${A}", ""),
++        ("A=1\nx=${A:-${B}}", "1"),
++        ("B=2\nx=${A:-${B}}", "2"),
++        ("x=${A:-${B:-c}d}", "cd"),
++        ("x=${A:-{y}", "{y"),
++        ("x=${A:-${B}", "${B"),
++    ],
++)
++def test_defaults(text, expected):
++    os.environ.pop("A", None)
++    os.environ.pop("B", None)
++    assert values(text)["x"] == expected
++
++
++def test_deep_nesting_does_not_recurse_without_bound():
++    values("x=" + "${A:-" * 5000 + "}" * 5000)
++
++
++def test_bare_name_does_not_hide_environment():
++    os.environ["ZED"] = "real"
++    assert values("ZED\ny=${ZED}")["y"] == "real"
++
++
++def test_spaced_export_key():
++    assert values("export = 1\nexport a=2\nexport\t=3") == {"export": "3", "a": "2"}
++
++
++def test_warning_names_the_bad_line(caplog):
++    with caplog.at_level(logging.WARNING, "dotenv.main"):
++        values("a=1\n\n\n=bad\n")
++    assert "starting at line 4" in caplog.text
++
++
++def test_load_skips_bad_entries():
++    for key in ("first", "second", "nul"):
++        os.environ.pop(key, None)
++    assert dotenv.load_dotenv(
++        stream=io.StringIO("first=1\n'a=b'=2\nnul=\x00\nsecond=3\n")
++    )
++    assert (os.environ["first"], os.environ["second"]) == ("1", "3")
++    assert "nul" not in os.environ
++
++
++def test_run_skips_bad_entries(tmp_path):
++    env = tmp_path / ".env"
++    env.write_text("'=x'=1\n'a=b'=1\nn=\x00\nok=yes\n")
++    result = subprocess.run(
++        [sys.executable, "-m", "dotenv", "-f", str(env), "run", "printenv", "ok"],
++        capture_output=True,
++        text=True,
++    )
++    assert (result.returncode, result.stdout) == (0, "yes\n")
++
++
++def test_find_dotenv_in_zipapp(tmp_path):
++    archive = tmp_path / "app.pyz"
++    with zipfile.ZipFile(archive, "w") as zf:
++        zf.writestr("__main__.py", "import dotenv\nprint(dotenv.find_dotenv())\n")
++        source = Path(dotenv.__file__).parent
++        for name in (
++            "__init__.py",
++            "main.py",
++            "parser.py",
++            "variables.py",
++            "version.py",
++        ):
++            zf.write(source / name, f"dotenv/{name}")
++    (tmp_path / ".env").write_text("a=1\n")
++    result = subprocess.run(
++        [sys.executable, str(archive)], cwd=tmp_path, capture_output=True, text=True
++    )
++    assert result.returncode == 0, result.stderr
++    assert result.stdout.strip() == str(tmp_path / ".env")
++
++
++@pytest.mark.parametrize("text", ["QQ", "a\nb", "'a=b'=1", ""])
++def test_load_returns_false_when_nothing_applies(text):
++    for key in ("QQ", "a", "b"):
++        os.environ.pop(key, None)
++    assert dotenv.load_dotenv(stream=io.StringIO(text)) is False
