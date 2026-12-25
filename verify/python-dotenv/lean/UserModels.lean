@@ -82,7 +82,7 @@ def entries : List Entry := [
   { id := "dotenv-load-no-override"
     sourceFile := "src/dotenv/main.py"
     targetFns := ["DotEnv.set_as_environment_variables"]
-    statement := "With override=False existing variables never change, and acceptable entries load without error and set every new valued key."
+    statement := "With override=False existing variables never change, and acceptable entries load without error and, for names without surrogates, set every new valued key."
     source := "docstring: load_dotenv override"
     status := .proven
     prop := ``Dotenv.Props.LoadNoOverride

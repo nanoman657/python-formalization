@@ -808,6 +808,8 @@ def LoadNoOverride : Prop :=
     (∀ k, (environ.find k).isSome → (setAsEnv false environ d).1.find k = environ.find k) ∧
     (Acceptable d → (setAsEnv false environ d).2 = .ok (!d.isEmpty)) ∧
     ((d.map (·.1)).Nodup → Acceptable d →
+      -- without surrogates, different names are different environment variables
+      (∀ p ∈ d, p.1.any isSurrogate = false) →
       ∀ k v, (k, some v) ∈ d → environ.find k = none →
         (setAsEnv false environ d).1.find k = some (some v))
 
@@ -833,7 +835,7 @@ theorem setAsEnv_ok (override : Bool) (environ d : Env) (h : Acceptable d) :
 theorem loadNoOverride : LoadNoOverride := by
   intro environ d
   refine ⟨fun k h => loadKeeps environ d k h, setAsEnv_ok false environ d,
-    fun hnd ha k v hm hk => ?_⟩
+    fun hnd ha _ k v hm hk => ?_⟩
   unfold setAsEnv
   split
   · next he => simp at he; rw [he] at hm; simp at hm

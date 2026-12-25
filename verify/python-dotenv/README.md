@@ -21,7 +21,9 @@ Scope limits: strings are lists of code points (lone surrogates are exercised in
 `rewrite`'s file operations and `find_dotenv`'s file system are parameters of the model
 (a failing `_discard_temp_file` is not modelled; `_walk_to_root` is not modelled, the
 ancestor list is an input);
-`follow_symlinks`, file modes and Windows behaviour are not modelled.
+`follow_symlinks`, file modes and Windows behaviour are not modelled. Environment names are
+compared as strings, but `os.environ` compares their encodings, so a stream holding both `é` and
+`\udcc3\udca9` names one variable twice; the model treats them as two.
 
 ## Checking it
 

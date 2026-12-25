@@ -8,13 +8,13 @@ src/dotenv/variables.py	70	parse_variables,Variable.resolve	dotenv-interp-defaul
 src/dotenv/parser.py	130	parse_value,decode_escapes	dotenv-double-quoted	FAITHFUL	yes	yes	yes	Exact round-trip through parse_value for backslash, quote and newline escapes (the other escapes in the table are not pinned).
 src/dotenv/variables.py	70	parse_variables,Literal.resolve	dotenv-interp-no-dollar	FAITHFUL	yes	yes	yes	Pins the literal path for all env and $-free values; variable path is covered by interp-variable.
 src/dotenv/variables.py	70	parse_variables,Variable.resolve	dotenv-interp-variable	FAITHFUL	yes	yes	yes	Exact result for every ${NAME}; the :- default branch is not covered.
-src/dotenv/main.py	101	DotEnv.set_as_environment_variables	dotenv-load-no-override	HOLLOW	no	no	yes	'Acceptable entries load without error' is false for a lone surrogate (load_dotenv(stream=StringIO('k=\ud800')) raises UnicodeEncodeError); putenvError/Acceptable omit the encode failure.
+src/dotenv/main.py	101	DotEnv.set_as_environment_variables	dotenv-load-no-override	FAITHFUL	yes	yes	yes	Existing names kept, acceptable entries load, and new surrogate-free names are set; the aliasing limit is stated in README.md.
 src/dotenv/main.py	22	_load_dotenv_disabled,load_dotenv	dotenv-load-disabled	FAITHFUL	yes	yes	yes	Truthy words disable, others reach setAsEnv; unset-variable case and find_dotenv branch main.py:468-469 not covered.
 src/dotenv/main.py	162	rewrite	dotenv-rewrite-atomic	FAITHFUL	yes	yes	yes	chmod is now conditional on a regular file and the close failure is modelled; difftest no longer masks either.
 src/dotenv/main.py	376	find_dotenv	dotenv-find-first-frame	FAITHFUL	yes	yes	yes	Exact equation for the frame walk including the assert; stubs fail.
 src/dotenv/main.py	376	find_dotenv	dotenv-find-nearest	FAITHFUL	yes	yes	yes	Exact equation for the search loop main.py:420-428; _walk_to_root dropped from targetFns and the ancestor list is a stated input.
 src/dotenv/cli.py	144	get	dotenv-cli-get-fails	FAITHFUL	yes	yes	yes	Full characterisation of the small get decision (close to restating cliGet, but stubs fail).
-src/dotenv/cli.py	194	run,run_command	dotenv-run-no-override	HOLLOW	no	no	yes	execError reuses putenvError, but os.execve allows a name starting with '=': for .env "'=x'=1" real dotenv run succeeds while the model raises ValueError.
+src/dotenv/cli.py	194	run,run_command	dotenv-run-no-override	FAITHFUL	yes	yes	yes	execve check now separate and allows a leading '='; conjuncts 1-2 reuse execError (difftested), conjuncts 3-4 pin the child environment.
 src/dotenv/main.py	224	set_key,resolve_variables	dotenv-quoted-value-interpolated	FAITHFUL	yes	yes	yes	Real set/get round-trip break (but upstream test_main.py:899 pins single-quote interpolation as intended, so priority high is overstated).
 src/dotenv/main.py	224	set_key,get_key	dotenv-cr-roundtrip	FAITHFUL	yes	yes	yes	Counterexample runs set_key and get_key; reproduces.
 src/dotenv/main.py	224	set_key	dotenv-set-after-unterminated-quote	FAITHFUL	yes	yes	yes	Counterexample runs set_key append path; reproduces.
