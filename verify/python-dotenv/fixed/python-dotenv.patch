@@ -1,5 +1,5 @@
 diff --git a/src/dotenv/__init__.py b/src/dotenv/__init__.py
-index dde24a0..6d80cac 100644
+index dde24a0..631d154 100644
 --- a/src/dotenv/__init__.py
 +++ b/src/dotenv/__init__.py
 @@ -1,3 +1,4 @@
@@ -7,7 +7,7 @@ index dde24a0..6d80cac 100644
  from typing import Any, Optional
  
  from .main import dotenv_values, find_dotenv, get_key, load_dotenv, set_key, unset_key
-@@ -23,20 +24,22 @@ def get_cli_string(
+@@ -23,20 +24,23 @@ def get_cli_string(
      """
      command = ["dotenv"]
      if quote:
@@ -18,8 +18,9 @@ index dde24a0..6d80cac 100644
 +        command.append(f"-f {shlex.quote(path)}")
      if action:
 -        command.append(action)
-+        # `action` may be several words, such as "list --format=json".
-+        command.extend(shlex.quote(word) for word in action.split())
++        # `action` may be several words, such as "list --format=json", with its own
++        # quoting, such as "run sh -c 'echo hi'".
++        command.extend(shlex.quote(word) for word in shlex.split(action))
          if key:
 -            command.append(key)
 -            if value:
@@ -572,10 +573,10 @@ index 667f2f2..aa6a8a9 100644
              yield Literal(value=value[cursor:start])
 diff --git a/tests/test_regressions.py b/tests/test_regressions.py
 new file mode 100644
-index 0000000..2ec2dce
+index 0000000..cc854c7
 --- /dev/null
 +++ b/tests/test_regressions.py
-@@ -0,0 +1,296 @@
+@@ -0,0 +1,307 @@
 +"""Regression tests: each test is one defect of python-dotenv 1.2.4."""
 +
 +import io
@@ -872,3 +873,14 @@ index 0000000..2ec2dce
 +    assert dotenv.get_cli_string(action="list --format=json") == (
 +        "dotenv list --format=json"
 +    )
++
++
++@pytest.mark.parametrize(
++    "action,words",
++    [
++        ("run sh -c 'echo hi'", ["run", "sh", "-c", "echo hi"]),
++        ('list --format="json"', ["list", "--format=json"]),
++    ],
++)
++def test_get_cli_string_keeps_quoted_words_of_action(action, words):
++    assert shlex.split(dotenv.get_cli_string(action=action)) == ["dotenv", *words]

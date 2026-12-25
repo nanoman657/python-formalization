@@ -183,7 +183,14 @@ def gen(fn: str, rng: random.Random):
     if fn == "cli_string":
         pick = lambda: rng.choice([None, "", text(rng, 6), "set", "a b", " x ", "v"])
         a = {n: pick() for n in ["path", "action", "key", "value", "quote"]}
-        return {n: cps(v) for n, v in a.items()}, ok(cps(dotenv.get_cli_string(**a)))
+        if rng.random() < 0.3:
+            a["action"] = "".join(rng.choice(["a", " ", "'", '"', "\\", "\n", "$", ";", "#", "\xa0"])
+                                  for _ in range(rng.randint(1, 8)))
+        try:
+            res = ok(cps(dotenv.get_cli_string(**a)))
+        except ValueError as x:
+            res = exc(x)
+        return {n: cps(v) for n, v in a.items()}, res
     if fn in ("list", "get", "run_env"):
         t, e = doc(rng), environ(rng)
         with Env(e):

@@ -62,19 +62,22 @@ theorem fold_find_mem (k : Str) (v : Option Str) : ∀ (kept environ : Env),
       exact find_dictSet_self _ _ _
     · exact ih _ hnd.2 h
 
-/-- `dotenv run` reaches the command, and every entry the OS can take is in its
-environment unless the name exists and `--no-override` is given. -/
+/-- `dotenv run` reaches the command. Every entry with no `=` or NUL in its name and no NUL
+in its value is in the child's environment unless the name exists and `--no-override` is
+given; with `--no-override` existing variables keep their value. -/
 def RunLoads : Prop :=
   ∀ (override : Bool) (environ d : Env),
     (∀ p ∈ environ, execveError p.1 (p.2.getD []) = none) →
     (∀ p ∈ d, p.1 ≠ []) → (d.map (·.1)).Nodup →
     ∃ child, runEnv override environ d = .ok child ∧
-      ∀ k v, (k, some v) ∈ d → canExec k v = true →
-        (override = true ∨ environ.find k = none) → child.find k = some (some v)
+      (∀ k v, (k, some v) ∈ d → 61 ∉ k → 0 ∉ k → 0 ∉ v →
+        (override = true ∨ environ.find k = none) → child.find k = some (some v)) ∧
+      (∀ k, override = false → (environ.find k).isSome → child.find k = environ.find k)
 
 theorem runLoads : RunLoads := by
   intro override environ d he hd hnd
-  refine ⟨_, runReturns override environ d he hd, fun k v hm hc hk => ?_⟩
+  refine ⟨_, runReturns override environ d he hd, fun k v hm h61 h0 hv hk => ?_,
+    fun k ho h => by subst ho; exact runKeeps environ d k h⟩
   unfold childEnv
   apply fold_find_mem
   · exact hnd.sublist (List.filter_sublist.map _)
@@ -82,6 +85,7 @@ theorem runLoads : RunLoads := by
     refine ⟨hm, ?_⟩
     have : (override || (environ.find k).isNone) = true := by
       rcases hk with hk | hk <;> simp [hk]
+    have hc : canExec k v = true := by simp [canExec, h61, h0, hv]
     simp [hc, this]
 
 /-- `find_dotenv` answers from the first calling file that is on disk, and from nowhere
@@ -129,5 +133,61 @@ theorem loadDisabledProp : LoadDisabled := by
   · intro h
     have : truthyWords.contains f = false := by simpa using h
     rw [this]
+
+/-! ### Each edit: what it guarantees on any file, and that it works on a file of entries -/
+
+/-- `set_key`: on any file a success reads back and keeps every other name's entries; a value
+that would be expanded on reading is refused; and on a file of entries it succeeds, giving
+exactly the expected file. -/
+def SetSound : Prop :=
+  SetThenGet ∧ SetKeepsOthers ∧
+  (∀ (mode : Str) (exportOn : Bool) (raw key value : Str) (m : QuoteMode),
+    quoteModeOf mode = .ok m → quoted m value = true →
+    (parseVariables value).any isVar = true →
+    ∃ e, setKey mode exportOn raw key value = .error e) ∧
+  EditSet
+
+theorem setRefusesVariables (mode : Str) (exportOn : Bool) (raw key value : Str) (m : QuoteMode)
+    (hm : quoteModeOf mode = .ok m) (hq : quoted m value = true)
+    (hv : (parseVariables value).any isVar = true) :
+    ∃ e, setKey mode exportOn raw key value = .error e := by
+  cases h : setKey mode exportOn raw key value with
+  | error e => exact ⟨e, rfl⟩
+  | ok out =>
+    exfalso
+    obtain ⟨want, hc, _⟩ := setKey_ok hm h
+    have hv' : (parseVariables value).any
+        (fun a => match a with | .var .. => true | _ => false) = true := by
+      have e : (fun a : Atom => match a with | .var .. => true | _ => false) = isVar := by
+        funext a; cases a <;> rfl
+      rw [e]; exact hv
+    unfold checkLine at hc
+    split at hc
+    · split at hc
+      · cases hc
+      · split at hc
+        · cases hc
+        · split at hc
+          · cases hc
+          · next h =>
+            apply h
+            rw [hq, Bool.true_and]
+            exact hv'
+    · cases hc
+
+theorem setSound : SetSound :=
+  ⟨setThenGet, setKeepsOthers, setRefusesVariables, editSet⟩
+
+/-- `unset_key`: on any file a success keeps every other entry; on a file of entries it
+succeeds and removes exactly the key. -/
+def UnsetSound : Prop := UnsetKeepsOthers ∧ EditUnset
+
+theorem unsetSound : UnsetSound := ⟨unsetKeepsOthers, editUnset⟩
+
+/-- The parser gives back exactly the entries of a file, and on any text its originals
+concatenate to the input with correct line numbers. -/
+def ParseSound : Prop := ParsesEntries ∧ ParseLines
+
+theorem parseSound : ParseSound := ⟨parsesEntries, parseLines⟩
 
 end Dotenv.Props

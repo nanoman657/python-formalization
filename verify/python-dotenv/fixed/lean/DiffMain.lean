@@ -58,7 +58,7 @@ private def handler : Handler := fun fn j =>
     pure <| jPy (fun p => Json.arr #[jOpt p.1, toJson p.2])
       (unsetKey (← optArg j "raw") (← arg j "key"))
   | "cli_string" => some do
-    pure <| okJson jStr (getCliString (← optArg j "path") (← optArg j "action")
+    pure <| jPy jStr (getCliString (← optArg j "path") (← optArg j "action")
       (← optArg j "key") (← optArg j "value") (← optArg j "quote"))
   | "list" => some do
     let fmt ← match ← getStr j "format" with

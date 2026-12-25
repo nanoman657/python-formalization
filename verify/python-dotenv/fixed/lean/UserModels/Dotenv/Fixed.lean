@@ -187,20 +187,22 @@ def flagPieces (flag : String) (x : Option Str) : List (Str × Str) :=
   if truthy x then [(cps flag, cps flag), (quoteS (x.getD []), x.getD [])] else []
 
 /-- The arguments `get_cli_string` is meant to pass. -/
-def cliArgs (path action key value quote : Option Str) : List Str :=
+def cliArgs (path action : Option Str) (words : List Str) (key value quote : Option Str) :
+    List Str :=
   [cps "dotenv"] ++
   (if truthy quote then [cps "-q", quote.getD []] else []) ++
   (if truthy path then [cps "-f", path.getD []] else []) ++
   (if truthy action then
-    pyWords (action.getD []) ++
+    words ++
     (if truthy key then [key.getD []] ++ (match value with | some v => [v] | none => [])
      else [])
   else [])
 
-def cliPieces (path action key value quote : Option Str) : List (Str × Str) :=
+def cliPieces (path action : Option Str) (words : List Str) (key value quote : Option Str) :
+    List (Str × Str) :=
   flagPieces "-q" quote ++ flagPieces "-f" path ++
   (if truthy action then
-    (pyWords (action.getD [])).map (fun w => (quoteS w, w)) ++
+    words.map (fun w => (quoteS w, w)) ++
     (if truthy key then
       [(quoteS (key.getD []), key.getD [])] ++
       (match value with | some v => [valuePiece v] | none => [])
@@ -218,12 +220,12 @@ theorem intercalate_head (b c : Str) (l : List Str) :
 /-- For every combination of arguments, a POSIX shell lexer reads the command string back as
 exactly those arguments. -/
 def CliStringRoundTrip : Prop :=
-  ∀ (path action key value quote : Option Str),
-    split (getCliString path action key value quote) false true
-      = .ok (cliArgs path action key value quote)
+  ∀ (path action : Option Str) (words : List Str) (key value quote : Option Str),
+    split (List.intercalate [32] (cliWords path action words key value quote)) false true
+      = .ok (cliArgs path action words key value quote)
 
 theorem cliStringRoundTrip : CliStringRoundTrip := by
-  intro path action key value quote
+  intro path action words key value quote
   have hflag : ∀ (flag : String), quoteS (cps flag) = cps flag → ∀ (x : Option Str),
       ∀ p ∈ flagPieces flag x, Tok p.1 p.2 := by
     intro flag hf x p hp
@@ -237,7 +239,7 @@ theorem cliStringRoundTrip : CliStringRoundTrip := by
   have hd : Tok (cps "dotenv") (cps "dotenv") := by
     have e : quoteS (cps "dotenv") = cps "dotenv" := by decide
     have := tok_quote (cps "dotenv"); rwa [e] at this
-  have htok : ∀ p ∈ (cps "dotenv", cps "dotenv") :: cliPieces path action key value quote,
+  have htok : ∀ p ∈ (cps "dotenv", cps "dotenv") :: cliPieces path action words key value quote,
       Tok p.1 p.2 := by
     intro p hp
     simp only [List.mem_cons] at hp
@@ -264,18 +266,18 @@ theorem cliStringRoundTrip : CliStringRoundTrip := by
           exact tok_value v
       · cases hp
     · cases hp
-  have hs : getCliString path action key value quote =
+  have hs : List.intercalate [32] (cliWords path action words key value quote) =
       List.intercalate [32] (((cps "dotenv", cps "dotenv") ::
-        cliPieces path action key value quote).map (·.1)) := by
+        cliPieces path action words key value quote).map (·.1)) := by
     have eq : ∀ x : Str, cps "-q " ++ x = cps "-q" ++ [32] ++ x := fun _ => rfl
     have ef : ∀ x : Str, cps "-f " ++ x = cps "-f" ++ [32] ++ x := fun _ => rfl
-    unfold getCliString cliWords cliPieces flagPieces
+    unfold cliWords cliPieces flagPieces
     cases value <;> cases truthy quote <;> cases truthy path <;> cases truthy action <;>
       cases truthy key <;>
       simp [eq, ef, valuePiece, List.intercalate_cons_cons, List.append_assoc,
         Function.comp_def, intercalate_flag, intercalate_head]
-  have ha : cliArgs path action key value quote =
-      ((cps "dotenv", cps "dotenv") :: cliPieces path action key value quote).map (·.2) := by
+  have ha : cliArgs path action words key value quote =
+      ((cps "dotenv", cps "dotenv") :: cliPieces path action words key value quote).map (·.2) := by
     unfold cliArgs cliPieces flagPieces
     cases value <;> cases truthy quote <;> cases truthy path <;> cases truthy action <;>
       cases truthy key <;> simp [valuePiece, Function.comp_def]
@@ -382,18 +384,23 @@ theorem sh_join : ∀ l : List Str, (∀ w ∈ l, shScan .un w = some .un) →
       have := ih (fun w hw => h w (List.mem_cons_of_mem _ hw))
       simpa [shScan, show safeChar 32 = false by decide] using this
 
-/-- For every combination of arguments the command string has nothing a shell would act on
-outside quotes, and it splits back into exactly those arguments. -/
+/-- For all arguments: if `action` splits into `words`, the command string has nothing a
+shell would act on outside quotes and splits back into exactly the arguments; if it does not
+split, that error is raised. -/
 def CliStringShellSafe : Prop :=
   ∀ (path action key value quote : Option Str),
-    shScan .un (getCliString path action key value quote) = some .un ∧
-    split (getCliString path action key value quote) false true
-      = .ok (cliArgs path action key value quote)
+    (∀ words, actionWords action = .ok words →
+      ∃ out, getCliString path action key value quote = .ok out ∧
+        shScan .un out = some .un ∧
+        split out false true = .ok (cliArgs path action words key value quote)) ∧
+    (∀ e, actionWords action = .error e →
+      getCliString path action key value quote = .error e)
 
 theorem cliStringShellSafe : CliStringShellSafe := by
   intro path action key value quote
-  refine ⟨?_, cliStringRoundTrip path action key value quote⟩
-  unfold getCliString
+  refine ⟨fun words hw' => ?_, fun e h => by unfold getCliString; rw [h]; rfl⟩
+  refine ⟨_, by unfold getCliString; rw [hw']; rfl, ?_,
+    cliStringRoundTrip path action words key value quote⟩
   apply sh_join
   intro w hw
   have flag : ∀ (f : String), shScan .un (cps f) = some .un → ∀ x : Str,
@@ -432,12 +439,45 @@ theorem cliStringShellSafe : CliStringShellSafe := by
 
 /-! ### `dotenv list --format=export` -/
 
+def letters : Str := cps "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_"
+def digits : Str := cps "0123456789"
+
+/-- A shell variable name, spelled out. -/
+def isIdent : Str → Bool
+  | [] => false
+  | c :: r => letters.contains c && r.all (fun d => letters.contains d || digits.contains d)
+
+theorem contains_small (l : Str) (hl : ∀ x ∈ l, x < 128) (p : Nat → Bool)
+    (small : ∀ c < 128, p c = l.contains c) (big : ∀ c, 128 ≤ c → p c = false) (c : Nat) :
+    p c = l.contains c := by
+  by_cases h : c < 128
+  · exact small c h
+  · rw [big c (by omega)]
+    symm
+    rw [List.contains_eq_mem, decide_eq_false_iff_not]
+    exact fun m => h (hl c m)
+
+theorem isShellName_eq (k : Str) : isShellName k = isIdent k := by
+  have alpha : ∀ c, isAlphaU c = letters.contains c := by
+    apply contains_small letters (by decide) isAlphaU (by decide)
+    intro c h
+    simp [isAlphaU]
+    omega
+  have digit : ∀ c, (decide (48 ≤ c) && decide (c ≤ 57)) = digits.contains c := by
+    apply contains_small digits (by decide) _ (by decide)
+    intro c h
+    simp
+    omega
+  cases k with
+  | nil => rfl
+  | cons c r => simp only [isShellName, isIdent, alpha, digit]
+
 /-- In the `shell` and `export` formats the output is exactly one line per valued key that
 is a shell variable name, in order, with the value quoted; no other text reaches a shell. -/
 def ExportKeysShellNames : Prop :=
   ∀ (fmt : ListFormat) (values : Env), fmt ≠ .simple →
     listOutput fmt values =
-      (((values.map (·.1)).mergeSort strLe).filter isShellName).flatMap (fun k =>
+      (((values.map (·.1)).mergeSort strLe).filter isIdent).flatMap (fun k =>
         match (values.find k).getD none with
         | some v => (if fmt == .export then cps "export " else []) ++ k ++ 61 :: quoteS v ++ [10]
         | none => [])
@@ -451,10 +491,11 @@ theorem exportKeysShellNames : ExportKeysShellNames := by
   | nil => rfl
   | cons k r ih =>
     rw [List.flatMap_cons, ih, List.filter_cons]
-    have hl : listable fmt k = isShellName k := by
+    have hl : listable fmt k = isIdent k := by
+      rw [← isShellName_eq]
       unfold listable
       cases fmt <;> first | exact absurd rfl hfmt | rfl
-    cases h : isShellName k
+    cases h : isIdent k
     · rw [h] at hl
       cases (values.find k).getD none <;> simp [hl]
     · rw [h] at hl

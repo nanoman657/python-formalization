@@ -30,7 +30,8 @@ These are choices a maintainer may want to make differently.
   says so.
 - `${A:-d}` uses `d` when `A` is empty, and a nested default is now expanded, up to 32 deep.
 - `get_cli_string` quotes every argument with `shlex.quote`, keeping `"a b"` where double
-  quotes suffice. The quoting is for a POSIX shell. `cmd.exe` would receive the single
+  quotes suffice. `action` is split with `shlex.split`, so its own quoting is honoured and an
+  unclosed quote raises `ValueError`. The quoting is for a POSIX shell. `cmd.exe` would receive the single
   quotes literally, and a path such as `$HOME/.env` is no longer expanded by the shell.
 - `rewrite` preserves line endings, so callers of it now see `\r\n` in the source.
 - `set_key` and `unset_key` raise `ValueError` rather than make an edit that would change

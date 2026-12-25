@@ -22,29 +22,29 @@ def keepDouble (v : Str) : Bool :=
 def cliValue (v : Str) : Str :=
   if keepDouble v then 34 :: v ++ [34] else TextLibs.Shlex.quoteS v
 
-/-- `str.split()`. -/
-def pyWords (s : Str) : List Str :=
-  let p := s.foldr (fun c (p : Str × List Str) =>
-    if isSpace c then ([], if p.1.isEmpty then p.2 else p.1 :: p.2) else (c :: p.1, p.2)) ([], [])
-  if p.1.isEmpty then p.2 else p.1 :: p.2
-
 /-- The entries of `command`. -/
-def cliWords (path action key value quote : Option Str) : List Str :=
+def cliWords (path action : Option Str) (words : List Str) (key value quote : Option Str) :
+    List Str :=
   let q := TextLibs.Shlex.quoteS
   [cps "dotenv"] ++
   (if truthy quote then [cps "-q " ++ q (quote.getD [])] else []) ++
   (if truthy path then [cps "-f " ++ q (path.getD [])] else []) ++
   (if truthy action then
-    (pyWords (action.getD [])).map q ++
+    words.map q ++
     (if truthy key then
       [q (key.getD [])] ++
       (match value with | some v => [cliValue v] | none => [])
     else [])
   else [])
 
+/-- `shlex.split(action)`, evaluated only when `action` is truthy. -/
+def actionWords (action : Option Str) : Py (List Str) :=
+  if truthy action then TextLibs.Shlex.split (action.getD []) false true else .ok []
+
 /-- `get_cli_string`. -/
-def getCliString (path action key value quote : Option Str) : Str :=
-  List.intercalate [32] (cliWords path action key value quote)
+def getCliString (path action key value quote : Option Str) : Py Str :=
+  (actionWords action).map fun words =>
+    List.intercalate [32] (cliWords path action words key value quote)
 
 /-- Code point order, as Python's `sorted` on `str`. -/
 def strLe : Str → Str → Bool
