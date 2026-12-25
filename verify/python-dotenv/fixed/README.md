@@ -14,6 +14,12 @@ python difftest/set_key_liveness.py --cases 20000 --seed 1
 The difftest imports `dotenv`, so install the patched checkout first. Put the same
 environment's `bin` on `PATH` before running the upstream tests, which call `dotenv`.
 
+## Review
+
+A separate reviewer agent judged the theorems four times, under `REVIEW_PROMPT.md`, and broke
+the model on purpose to see whether the proofs noticed. The first round passed 13 of 33
+entries; the fourth passed all 21 (`review.tsv`). `review-round*.tsv` hold the earlier verdicts.
+
 ## Behaviour that changes
 
 These are choices a maintainer may want to make differently.
@@ -57,6 +63,8 @@ one of the `ValueError`s above.
   by `set_key_liveness.py`, not by that theorem.
 - On arbitrary files the theorems say what a successful edit keeps (other names' entries),
   not that the edit succeeds, and not that comments survive byte for byte.
+- That `unset_key` leaves no entry for the key is proven for files of entries only. It held
+  in the reviewer's runs on arbitrary files.
 - The Lean models are hand-written mirrors. The difftest is what ties them to the code.
 - The same parts as before are not modelled (see [`../README.md`](../README.md)), and the
   new `ValueError` handling in `dotenv set` is covered by a test only.
