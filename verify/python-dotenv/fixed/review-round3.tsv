@@ -1,0 +1,22 @@
+file	line	name	entry	verdict	mirror	property	settled	reason
+src/dotenv/main.py	264	set_key,get_key,resolve_variables,_other_entries	dotenv-fixed-set-sound	HOLLOW	yes	no	yes	The keeps-other-entries clause is stated with _other_entries itself: with it returning [] (silent loss of another key) all 21 theorems still build; the other clauses are sound.
+src/dotenv/main.py	358	unset_key,_other_entries	dotenv-fixed-unset-sound	HOLLOW	yes	no	yes	Same: keeps-every-other-entry is stated with _other_entries, and a constant [] version still proves.
+src/dotenv/parser.py	188	parse_stream,parse_binding	dotenv-fixed-parse-sound	FAITHFUL	yes	yes	yes	Quoted-entry files parse to exactly those entries and every text is lossless with correct lines; comments, export and unquoted values are not pinned.
+src/dotenv/cli.py	103	list_values	dotenv-fixed-list-export-names	HOLLOW	no	no	yes	Name filter is now spelled out and the accept-any stub fails, but click.echo strips ANSI escapes when piped (not modelled), so the exact-output statement is false on 3.15.2 for such values.
+src/dotenv/__init__.py	13	get_cli_string	dotenv-fixed-cli-string-shell-safe	FAITHFUL	yes	yes	yes	Mirrors shlex.split of action and its ValueError; no active character outside quotes and exact split; checked in sh and bash (words are defined by the model's actionWords).
+src/dotenv/main.py	180	rewrite	dotenv-fixed-rewrite-atomic	FAITHFUL	yes	yes	yes	Old content on every failure, new on success, temp file gone unless unlink fails; follow_symlinks not modelled.
+src/dotenv/main.py	264	set_key,_read_back,_quote_value	dotenv-fixed-set-on-entries	FAITHFUL	yes	yes	yes	Unconditional success and exact output for quoted-entry files with CRLF, BOM and blank lines; the blank and LF stubs make it false; always mode only, newline="" implicit.
+src/dotenv/main.py	358	unset_key	dotenv-fixed-unset-on-entries	FAITHFUL	yes	yes	yes	Unconditional exact result on entry files, absent key included; deleting blank lines makes it false.
+src/dotenv/main.py	264	set_key,get_key,parse_value	dotenv-fixed-set-get-new-file	FAITHFUL	yes	yes	yes	Unconditional success and read-back on an empty file, CR included; always mode, no export.
+src/dotenv/variables.py	108	parse_variables,Variable.resolve	dotenv-fixed-interp-default	FAITHFUL	yes	yes	yes	Exact result for every ${NAME:-d} with no } in d.
+src/dotenv/variables.py	108	parse_variables,_closing_braces,_expand	dotenv-fixed-nested-default	FAITHFUL	yes	yes	yes	Exact result for every ${n:-${m}} with no $ in m; one nesting shape, depth limit not covered.
+src/dotenv/main.py	418	resolve_variables	dotenv-fixed-bare-name-keeps-env	FAITHFUL	yes	yes	yes	Any name, earlier pairs and both override values; n has no valued definition by hypothesis.
+src/dotenv/parser.py	144	parse_binding,parse_key	dotenv-fixed-export-key-spaced	FAITHFUL	yes	yes	yes	Every plain key with single spaces around =; value fixed to 1, tabs not covered.
+src/dotenv/main.py	40	_statement_line,_leading_blank	dotenv-fixed-warning-line	FAITHFUL	yes	yes	yes	The existential conditions determine the blank prefix, so the line number is pinned.
+src/dotenv/main.py	115	DotEnv.set_as_environment_variables	dotenv-fixed-load-entries	FAITHFUL	yes	yes	yes	True iff some entry applies, acceptable ones set, existing kept; surrogate names are excluded.
+src/dotenv/cli.py	212	run,run_command,_can_exec	dotenv-fixed-run-loads	FAITHFUL	yes	yes	yes	Condition now spelled out (no = or NUL): the reject-all stub fails; keeps existing variables with --no-override.
+src/dotenv/main.py	463	find_dotenv	dotenv-fixed-find-from-caller	FAITHFUL	yes	yes	yes	Exact equation including give-up when no frame is on disk; _walk_to_root and the usecwd branches are outside it.
+src/dotenv/cli.py	159	get	dotenv-fixed-cli-get-fails	FAITHFUL	yes	yes	yes	Full characterisation of the exit decision.
+src/dotenv/main.py	24	_load_dotenv_disabled,load_dotenv	dotenv-fixed-load-disabled	FAITHFUL	yes	yes	yes	Both branches of the disable check.
+src/dotenv/variables.py	108	parse_variables,Variable.resolve	dotenv-fixed-interpolates	FAITHFUL	yes	yes	yes	$-free values unchanged and ${NAME} exact; the second clause defeats identity.
+src/dotenv/parser.py	130	parse_value,decode_escapes	dotenv-fixed-double-quoted	FAITHFUL	yes	yes	yes	Read-back of every backslash, quote and newline escaped string.

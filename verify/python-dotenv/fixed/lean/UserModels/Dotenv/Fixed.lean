@@ -389,17 +389,17 @@ shell would act on outside quotes and splits back into exactly the arguments; if
 split, that error is raised. -/
 def CliStringShellSafe : Prop :=
   ∀ (path action key value quote : Option Str),
-    (∀ words, actionWords action = .ok words →
+    (∀ words, (if truthy action then split (action.getD []) false true else .ok []) = .ok words →
       ∃ out, getCliString path action key value quote = .ok out ∧
         shScan .un out = some .un ∧
         split out false true = .ok (cliArgs path action words key value quote)) ∧
-    (∀ e, actionWords action = .error e →
+    (∀ e, (if truthy action then split (action.getD []) false true else .ok []) = .error e →
       getCliString path action key value quote = .error e)
 
 theorem cliStringShellSafe : CliStringShellSafe := by
   intro path action key value quote
-  refine ⟨fun words hw' => ?_, fun e h => by unfold getCliString; rw [h]; rfl⟩
-  refine ⟨_, by unfold getCliString; rw [hw']; rfl, ?_,
+  refine ⟨fun words hw' => ?_, fun e h => by unfold getCliString; unfold actionWords; rw [h]; rfl⟩
+  refine ⟨_, by unfold getCliString; unfold actionWords; rw [hw']; rfl, ?_,
     cliStringRoundTrip path action words key value quote⟩
   apply sh_join
   intro w hw
@@ -473,9 +473,12 @@ theorem isShellName_eq (k : Str) : isShellName k = isIdent k := by
   | cons c r => simp only [isShellName, isIdent, alpha, digit]
 
 /-- In the `shell` and `export` formats the output is exactly one line per valued key that
-is a shell variable name, in order, with the value quoted; no other text reaches a shell. -/
+is a shell variable name, in order, with the value quoted; no other text reaches a shell.
+Stated limit: values hold no ESC, because `click.echo` strips terminal escape sequences from
+piped output and that is not modelled. -/
 def ExportKeysShellNames : Prop :=
   ∀ (fmt : ListFormat) (values : Env), fmt ≠ .simple →
+    (∀ p ∈ values, ∀ v, p.2 = some v → 27 ∉ v) →
     listOutput fmt values =
       (((values.map (·.1)).mergeSort strLe).filter isIdent).flatMap (fun k =>
         match (values.find k).getD none with
@@ -483,7 +486,7 @@ def ExportKeysShellNames : Prop :=
         | none => [])
 
 theorem exportKeysShellNames : ExportKeysShellNames := by
-  intro fmt values hfmt
+  intro fmt values hfmt _
   unfold listOutput
   dsimp only
   generalize (values.map (·.1)).mergeSort strLe = keys

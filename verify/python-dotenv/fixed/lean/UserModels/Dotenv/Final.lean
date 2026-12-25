@@ -136,6 +136,44 @@ theorem loadDisabledProp : LoadDisabled := by
 
 /-! ### Each edit: what it guarantees on any file, and that it works on a file of entries -/
 
+/-- Every `name=value` a reader of `text` sees for names other than `key`, in order. -/
+def pairsBut (key text : Str) : Env :=
+  (parsePairs (universalNewlines text)).filter (fun p => !(p.1 == key))
+
+/-- `_other_entries`, the check the patch makes, computes exactly that. -/
+theorem otherEntries_eq (text key : Str) : otherEntries text key = pairsBut key text := by
+  unfold otherEntries pairsBut parsePairs readBack
+  induction parseStream (universalNewlines text) with
+  | nil => rfl
+  | cons b r ih =>
+    rw [List.filterMap_cons, List.filterMap_cons]
+    cases hk : b.key with
+    | none => simpa using ih
+    | some k =>
+      cases h : (k == key)
+      · simp only [Option.bind_some, h, Bool.false_eq_true, if_false, Option.map_some,
+          List.filter_cons, Bool.not_false, if_true, ih]
+      · simp only [Option.bind_some, h, if_true, Option.map_some, List.filter_cons, Bool.not_true,
+          Bool.false_eq_true, if_false, ih]
+
+theorem written_has_key {mode : Str} {exportOn : Bool} {raw key value out : Str} {m : QuoteMode}
+    (hm : quoteModeOf mode = .ok m) (h : setKey mode exportOn raw key value = .ok out) :
+    (parsePairs (universalNewlines out)).any (fun p => p.1 == key) = true := by
+  obtain ⟨want, _, _, hr, _⟩ := setKey_ok hm h
+  unfold readsAs readBack at hr
+  split at hr
+  · next b hb =>
+    have hm := List.mem_of_getLast? hb
+    rw [List.mem_filter] at hm
+    rw [List.any_eq_true]
+    refine ⟨(key, b.value), ?_, by simp⟩
+    unfold parsePairs
+    rw [List.mem_filterMap]
+    refine ⟨b, hm.1, ?_⟩
+    have : b.key = some key := by simpa using hm.2
+    rw [this]; rfl
+  · cases hr
+
 /-- `set_key`, for every file, key and value: a success reads back and keeps every other
 name's entries; a value that would be expanded on reading is refused; and if the file is a
 file of entries, it succeeds and gives exactly the expected file. -/
@@ -145,7 +183,8 @@ def SetSound : Prop :=
       quoteModeOf mode = .ok m → setKey mode exportOn raw key value = .ok out →
       (quoted m value = true → ∀ (environ : Env),
         getKey environ (universalNewlines out) key = some value) ∧
-      otherEntries out key = otherEntries raw key) ∧
+      (parsePairs (universalNewlines out)).any (fun p => p.1 == key) = true ∧
+      pairsBut key out = pairsBut key raw) ∧
     (∀ (mode : Str) (exportOn : Bool) (m : QuoteMode),
       quoteModeOf mode = .ok m → quoted m value = true →
       (parseVariables value).any isVar = true →
@@ -186,7 +225,9 @@ theorem setRefusesVariables (mode : Str) (exportOn : Bool) (raw key value : Str)
 theorem setSound : SetSound := by
   intro raw key value
   refine ⟨fun mode exportOn out m hm h => ⟨fun hq environ => ?_,
-      setKeepsOthers mode exportOn raw key value out m hm h⟩,
+      written_has_key hm h,
+      by rw [← otherEntries_eq, ← otherEntries_eq]
+         exact setKeepsOthers mode exportOn raw key value out m hm h⟩,
     fun mode exportOn m hm hq hv => setRefusesVariables mode exportOn raw key value m hm hq hv,
     fun nl bom es hnl hbom hg hr hk hv hs => hr ▸ editSet nl bom es key value hnl hbom hg hk hv hs⟩
   exact setThenGet environ mode m exportOn raw key value out hm hq h
@@ -196,7 +237,7 @@ exactly when the key was there; on a file of entries it succeeds and removes exa
 def UnsetSound : Prop :=
   ∀ (raw key : Str),
     (∀ (out : Str) (r : Option Bool), unsetKey (some raw) key = .ok (some out, r) →
-      otherEntries out key = otherEntries raw key ∧
+      pairsBut key out = pairsBut key raw ∧
       (r = some true ↔ (parseStream raw).any (fun b => b.key == some key) = true) ∧
       (r = none → out = raw)) ∧
     (∀ (nl bom : Str) (es : List Ent), LineEnding nl → Bom bom → (∀ e ∈ es, PlainKey e.key) →
@@ -209,7 +250,8 @@ def UnsetSound : Prop :=
 
 theorem unsetSound : UnsetSound := by
   intro raw key
-  exact ⟨fun out r h => unsetKeepsOthers raw key out r h,
+  refine ⟨fun out r h => by
+      rw [← otherEntries_eq, ← otherEntries_eq]; exact unsetKeepsOthers raw key out r h,
     fun nl bom es hnl hbom h hr => hr ▸ editUnset nl bom es key hnl hbom h⟩
 
 /-- The parser, for every text: its originals concatenate to the input with correct line

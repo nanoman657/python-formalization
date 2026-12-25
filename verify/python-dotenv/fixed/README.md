@@ -45,6 +45,8 @@ one of the `ValueError`s above.
 ## Known limits, unchanged from 1.2.4
 
 - `set_key(..., quote_mode="never")` with `x #y` reads back as `x`.
+- `click.echo` strips terminal escape sequences from piped output, so `dotenv list` and
+  `dotenv get` drop them from values. The `list` theorem assumes values hold no ESC.
 - If a failed rewrite also cannot delete its temporary file, the file stays.
 
 ## What is not proven
