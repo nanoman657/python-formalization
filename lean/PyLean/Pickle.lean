@@ -20,6 +20,7 @@ import PyLean.Pickle.ToolsOpt
 import PyLean.Pickle.DecChunk
 import PyLean.Pickle.DecTwins
 import PyLean.Pickle.OpenRefutations
+import PyLean.Pickle.DecNarrow
 
 /-!
 `Lib/pickle.py` vs `Modules/_pickle.c`, CPython 3.15.2, on plain data: None,
@@ -228,9 +229,9 @@ def entries : List Entry := [
   { id := "pickle-loads-twins-narrow", pyFile := "Modules/_pickle.c"
     pyFns := ["_pickle_loads_impl", "_loads"]
     statement := "On every data-only stream whose run meets none of the divergences on record (the INT digit limit, NUL in text arguments, PUT index above sys.maxsize, a PUT index that C may keep in memo_dict, a payload of at least 1 MiB that overruns its frame), pickle.loads and pickle._loads both raise or return equal objects."
-    source := "invariant: C accelerator vs pure-Python twin", status := .open
-    prop := ``LoadsTwinsNarrow
-    notes := "Open: the readers and most handlers now run in step (pickle-reader-twins, pickle-load-*-twins). Still missing: INT, LONG, FLOAT, BINFLOAT, GET, PUT, the BINBYTES family and FRAME under the hazards, the dispatch over the tables, and the loop with HazFree." },
+    source := "invariant: C accelerator vs pure-Python twin", status := .proven
+    prop := ``LoadsTwinsNarrow, thm := some ``loadsTwinsNarrow_proven
+    notes := "Proven in DecBytesFrame.lean and DecNarrow.lean via weak simulation (WSim), chunk/frame/text/memo handler simulations, and 53-entry dispatch-loop induction with MemoOk/Doom tracking." },
   { id := "pickle-load-const-twins", pyFile := "Modules/_pickle.c"
     pyFns := ["load_none", "load_bool", "load_empty_list", "load_empty_dict", "load_empty_set", "load_proto", "load_mark", "Pdata_push", "_Unpickler.load_none", "_Unpickler.load_true", "_Unpickler.load_false", "_Unpickler.load_empty_list", "_Unpickler.load_empty_dictionary", "_Unpickler.load_empty_set", "_Unpickler.load_proto", "_Unpickler.load_mark"]
     statement := "NONE, NEWTRUE, NEWFALSE, EMPTY_LIST, EMPTY_DICT, EMPTY_SET, PROTO and MARK: From every pair of related unpickler states (same input position and frame, stack, marks, memo, heap, protocol), the C handler and the Python handler both succeed into related states, or both raise with the same exception class or the one stated mapping (C UnpicklingError for Python's raw IndexError on an empty stack, a missing MARK or an odd item list: pickle-loads-twins-exact), or C raises a read error (input ran out: pickle-loads-trunc-class) while Python goes on with nothing left to read."
