@@ -136,16 +136,24 @@ theorem loadDisabledProp : LoadDisabled := by
 
 /-! ### Each edit: what it guarantees on any file, and that it works on a file of entries -/
 
-/-- `set_key`: on any file a success reads back and keeps every other name's entries; a value
-that would be expanded on reading is refused; and on a file of entries it succeeds, giving
-exactly the expected file. -/
+/-- `set_key`, for every file, key and value: a success reads back and keeps every other
+name's entries; a value that would be expanded on reading is refused; and if the file is a
+file of entries, it succeeds and gives exactly the expected file. -/
 def SetSound : Prop :=
-  SetThenGet ∧ SetKeepsOthers ∧
-  (∀ (mode : Str) (exportOn : Bool) (raw key value : Str) (m : QuoteMode),
-    quoteModeOf mode = .ok m → quoted m value = true →
-    (parseVariables value).any isVar = true →
-    ∃ e, setKey mode exportOn raw key value = .error e) ∧
-  EditSet
+  ∀ (raw key value : Str),
+    (∀ (mode : Str) (exportOn : Bool) (out : Str) (m : QuoteMode),
+      quoteModeOf mode = .ok m → setKey mode exportOn raw key value = .ok out →
+      (quoted m value = true → ∀ (environ : Env),
+        getKey environ (universalNewlines out) key = some value) ∧
+      otherEntries out key = otherEntries raw key) ∧
+    (∀ (mode : Str) (exportOn : Bool) (m : QuoteMode),
+      quoteModeOf mode = .ok m → quoted m value = true →
+      (parseVariables value).any isVar = true →
+      ∃ e, setKey mode exportOn raw key value = .error e) ∧
+    (∀ (nl bom : Str) (es : List Ent), LineEnding nl → Bom bom → (∀ e ∈ es, GoodEnt e) →
+      raw = bom ++ render nl es → PlainKey key → (parseVariables value).any isVar = false →
+      (lineOut .always false key value).any isSurrogate = false →
+      setKey (cps "always") false raw key value = .ok (afterSet nl bom es key value))
 
 theorem setRefusesVariables (mode : Str) (exportOn : Bool) (raw key value : Str) (m : QuoteMode)
     (hm : quoteModeOf mode = .ok m) (hq : quoted m value = true)
@@ -175,19 +183,48 @@ theorem setRefusesVariables (mode : Str) (exportOn : Bool) (raw key value : Str)
             exact hv'
     · cases hc
 
-theorem setSound : SetSound :=
-  ⟨setThenGet, setKeepsOthers, setRefusesVariables, editSet⟩
+theorem setSound : SetSound := by
+  intro raw key value
+  refine ⟨fun mode exportOn out m hm h => ⟨fun hq environ => ?_,
+      setKeepsOthers mode exportOn raw key value out m hm h⟩,
+    fun mode exportOn m hm hq hv => setRefusesVariables mode exportOn raw key value m hm hq hv,
+    fun nl bom es hnl hbom hg hr hk hv hs => hr ▸ editSet nl bom es key value hnl hbom hg hk hv hs⟩
+  exact setThenGet environ mode m exportOn raw key value out hm hq h
 
-/-- `unset_key`: on any file a success keeps every other entry; on a file of entries it
-succeeds and removes exactly the key. -/
-def UnsetSound : Prop := UnsetKeepsOthers ∧ EditUnset
+/-- `unset_key`, for every file and key: a success keeps every other entry and reports `True`
+exactly when the key was there; on a file of entries it succeeds and removes exactly it. -/
+def UnsetSound : Prop :=
+  ∀ (raw key : Str),
+    (∀ (out : Str) (r : Option Bool), unsetKey (some raw) key = .ok (some out, r) →
+      otherEntries out key = otherEntries raw key ∧
+      (r = some true ↔ (parseStream raw).any (fun b => b.key == some key) = true) ∧
+      (r = none → out = raw)) ∧
+    (∀ (nl bom : Str) (es : List Ent), LineEnding nl → Bom bom → (∀ e ∈ es, PlainKey e.key) →
+      raw = bom ++ render nl es →
+      unsetKey (some raw) key =
+        .ok (if es.any (fun e => e.key == key) then
+          (some (bom ++ es.flatMap (fun e => if e.key == key then blankOf nl e else fullOf nl e)),
+            some true)
+        else (some raw, none)))
 
-theorem unsetSound : UnsetSound := ⟨unsetKeepsOthers, editUnset⟩
+theorem unsetSound : UnsetSound := by
+  intro raw key
+  exact ⟨fun out r h => unsetKeepsOthers raw key out r h,
+    fun nl bom es hnl hbom h hr => hr ▸ editUnset nl bom es key hnl hbom h⟩
 
-/-- The parser gives back exactly the entries of a file, and on any text its originals
-concatenate to the input with correct line numbers. -/
-def ParseSound : Prop := ParsesEntries ∧ ParseLines
+/-- The parser, for every text: its originals concatenate to the input with correct line
+numbers; and if the text is a file of entries, it gives exactly those entries. -/
+def ParseSound : Prop :=
+  ∀ (text : Str),
+    ((parseStream text).flatMap (·.original) = removeBom text ∧
+      ∀ (pre : List Binding) (b : Binding) (post : List Binding),
+        parseStream text = pre ++ b :: post →
+        b.line = 1 + countNewlines (pre.flatMap (·.original))) ∧
+    (∀ (nl bom : Str) (es : List Ent), LineEnding nl → Bom bom → (∀ e ∈ es, PlainKey e.key) →
+      text = bom ++ render nl es → (parseStream text).map core = es.map (expected nl))
 
-theorem parseSound : ParseSound := ⟨parsesEntries, parseLines⟩
+theorem parseSound : ParseSound := by
+  intro text
+  exact ⟨parseLines text, fun nl bom es hnl hbom h ht => ht ▸ parsesEntries nl bom es hnl hbom h⟩
 
 end Dotenv.Props
