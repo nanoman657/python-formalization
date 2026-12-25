@@ -1,0 +1,21 @@
+id: multipart-file-non-utf8-upload-dir
+title: "A bytes UPLOAD_DIR that is not UTF-8 raises UnicodeDecodeError"
+priority: P4
+kind: crash
+module: python-multipart
+upstream_commit: ccae070
+files: [python_multipart/multipart.py]
+functions: ['File._get_disk_file']
+status: new
+cause: |
+  The temporary-file branch decodes it strictly (multipart.py:573-574).
+  The same branch then encodes tmp_file.name strictly (multipart.py:591), so a
+  non-UTF-8 system temp directory raises UnicodeEncodeError. The Lean mirror of
+  the original stops before that line.
+possible_fix: |
+  os.fsdecode(file_dir) and os.fsencode(tmp_file.name). Applied in fixes.patch.
+promised_by: |
+  UPLOAD_DIR is declared str | bytes.
+likelihood: |
+  Low: needs such a directory name.
+reproducer: bugs/multipart-file-non-utf8-upload-dir.py

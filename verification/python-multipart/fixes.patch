@@ -1,0 +1,537 @@
+diff --git a/python_multipart/decoders.py b/python_multipart/decoders.py
+index 30dd065..7eaaba1 100644
+--- a/python_multipart/decoders.py
++++ b/python_multipart/decoders.py
+@@ -1,9 +1,15 @@
+ import base64
+ import binascii
++import re
+ from typing import TYPE_CHECKING
+ 
+ from .exceptions import DecodeError
+ 
++# The longest prefix of complete quoted-printable tokens, tokenized exactly as `binascii.a2b_qp` does.
++_QP_COMPLETE_RE = re.compile(
++    rb"(?:[^=]++|==|=\n|=\r[^\n]*+\n|=[0-9A-Fa-f]{2}|=(?=[^\r\n=0-9A-Fa-f]|[0-9A-Fa-f][^0-9A-Fa-f]))*+"
++)
++
+ if TYPE_CHECKING:  # pragma: no cover
+     from typing import Protocol, TypeVar
+ 
+@@ -50,6 +56,7 @@ class Base64Decoder:
+     def __init__(self, underlying: "SupportsWrite[bytes]") -> None:
+         self.cache = bytearray()
+         self.underlying = underlying
++        self._padded = False
+ 
+     def write(self, data: bytes) -> int:
+         """Takes any input data provided, decodes it as base64, and passes it
+@@ -60,10 +67,22 @@ class Base64Decoder:
+         :param data: base64 data to decode
+         """
+ 
++        written = len(data)
++
++        # Callers also pass ``str`` and other buffers, which ``b64decode`` accepts but which lack ``translate``.
++        raw = data.encode("ascii") if isinstance(data, str) else bytes(memoryview(data))
++
++        # RFC 2045 section 6.8: line breaks and white space are not part of the encoded data.
++        data = raw.translate(None, b" \t\r\n")
++
+         # Prepend any cache info to our data.
+         if len(self.cache) > 0:
+             data = bytes(self.cache) + data
+ 
++        # Padding ends the encoded data, even when it ended an earlier write.
++        if self._padded and data:
++            raise DecodeError("There was data after the base64 padding.")
++
+         # Slice off a string that's a multiple of 4.
+         decode_len = (len(data) // 4) * 4
+         val = data[:decode_len]
+@@ -71,21 +90,18 @@ class Base64Decoder:
+         # Decode and write, if we have any.
+         if len(val) > 0:
+             try:
+-                decoded = base64.b64decode(val)
++                decoded = base64.b64decode(val, validate=True)
+             except binascii.Error:
+                 raise DecodeError("There was an error raised while decoding base64-encoded data.")
+ 
++            self._padded = val.endswith(b"=")
+             self.underlying.write(decoded)
+ 
+         # Get the remaining bytes and save in our cache.
+-        remaining_len = len(data) % 4
+-        if remaining_len > 0:
+-            self.cache[:] = data[-remaining_len:]
+-        else:
+-            self.cache[:] = b""
++        self.cache[:] = data[decode_len:]
+ 
+         # Return the length of the data to indicate no error.
+-        return len(data)
++        return written
+ 
+     def close(self) -> None:
+         """Close this decoder.  If the underlying object has a `close()`
+@@ -108,6 +124,9 @@ class Base64Decoder:
+                 "There are %d bytes remaining in the Base64Decoder cache when finalize() is called" % len(self.cache)
+             )
+ 
++        # A decoder may be reused for another body.
++        self._padded = False
++
+         if hasattr(self.underlying, "finalize"):
+             self.underlying.finalize()  # ty: ignore[not-callable]
+ 
+@@ -139,14 +158,14 @@ class QuotedPrintableDecoder:
+         if len(self.cache) > 0:
+             data = self.cache + data
+ 
+-        # An '=' in the last 2 characters may start an incomplete escape, so we
+-        # keep everything from it onwards for the next decoding step.
+-        idx = data.find(b"=", max(0, len(data) - 2))
+-        if idx != -1:
+-            enc, rest = data[:idx], data[idx:]
+-        else:
+-            enc = data
+-            rest = b""
++        # Keep back an escape or soft line break that the next write may complete.
++        match = _QP_COMPLETE_RE.match(data)
++        assert match is not None  # the pattern matches the empty string
++        enc, rest = data[: match.end()], data[match.end() :]
++
++        # Everything up to the newline of a soft line break is discarded, so don't buffer it.
++        if rest.startswith(b"=\r"):
++            rest = b"=\r"
+ 
+         # Encode and write, if we have data.
+         if len(enc) > 0:
+diff --git a/python_multipart/multipart.py b/python_multipart/multipart.py
+index 8fd97ea..bc6f7c4 100644
+--- a/python_multipart/multipart.py
++++ b/python_multipart/multipart.py
+@@ -3,8 +3,6 @@ from __future__ import annotations
+ import logging
+ import os
+ import re
+-import shutil
+-import sys
+ import tempfile
+ from enum import IntEnum, global_enum
+ from io import BufferedRandom, BytesIO
+@@ -514,14 +512,14 @@ class File:
+             self.logger.warning("Trying to flush to disk when we're not in memory")
+             return
+ 
+-        # Go back to the start of our file.
+-        self._fileobj.seek(0)
++        # Copy the buffer without moving its position: if opening or writing fails,
++        # later writes must still append. Read it first: this raises on a closed
++        # file, before opening can truncate an existing one.
++        data = cast(BytesIO, self._fileobj).getvalue()
+ 
+         # Open a new file.
+         new_file = self._get_disk_file()
+-
+-        # Copy the file objects.
+-        shutil.copyfileobj(self._fileobj, new_file)
++        new_file.write(data)
+ 
+         # Seek to the new position in our new file.
+         new_file.seek(self._bytes_written)
+@@ -557,7 +555,7 @@ class File:
+             try:
+                 self.logger.info("Opening file: %r", path)
+                 tmp_file = open(path, "w+b")
+-            except OSError:
++            except (OSError, ValueError):  # ValueError: a NUL byte in the name
+                 tmp_file = None
+ 
+                 self.logger.exception("Error opening temporary file")
+@@ -566,14 +564,9 @@ class File:
+             # Build options array.
+             # Note that on Python 3, tempfile doesn't support byte names.  We
+             # encode our paths using the default filesystem encoding.
+-            suffix = self._ext.decode(sys.getfilesystemencoding()) if keep_extensions else None
++            suffix = os.fsdecode(self._ext) if keep_extensions else None
+ 
+-            if file_dir is None:
+-                dir = None
+-            elif isinstance(file_dir, bytes):
+-                dir = file_dir.decode(sys.getfilesystemencoding())
+-            else:
+-                dir = file_dir  # pragma: no cover
++            dir = None if file_dir is None else os.fsdecode(file_dir)
+ 
+             # Create a temporary (named) file with the appropriate settings.
+             self.logger.info(
+@@ -581,14 +574,14 @@ class File:
+             )
+             try:
+                 tmp_file = cast(BufferedRandom, tempfile.NamedTemporaryFile(suffix=suffix, delete=delete_tmp, dir=dir))
+-            except OSError:
++            except (OSError, ValueError):
+                 self.logger.exception("Error creating named temporary file")
+                 raise FileError("Error creating named temporary file")
+ 
+             assert tmp_file is not None
+             # Encode filename as bytes.
+             if isinstance(tmp_file.name, str):
+-                fname = tmp_file.name.encode(sys.getfilesystemencoding())
++                fname = os.fsencode(tmp_file.name)
+             else:
+                 fname = cast(bytes, tmp_file.name)  # pragma: no cover
+ 
+@@ -634,7 +627,11 @@ class File:
+     def on_end(self) -> None:
+         """This method is called whenever the Field is finalized."""
+         # Flush the underlying file object
+-        self._fileobj.flush()
++        try:
++            self._fileobj.flush()
++        except OSError:
++            self.logger.exception("Error flushing the file")
++            raise FileError("Error flushing the file")
+ 
+     def finalize(self) -> None:
+         """Finalize the form file.  This will not close the underlying file,
+@@ -749,7 +746,7 @@ class OctetStreamParser(BaseParser):
+         self.callbacks = {} if callbacks is None else callbacks
+         self._started = False
+ 
+-        if not isinstance(max_size, Number) or max_size < 1:
++        if not isinstance(max_size, Number) or not max_size >= 1:
+             raise ValueError("max_size must be a positive number, not %r" % max_size)
+         self.max_size: int | float = max_size
+         self._current_size = 0
+@@ -830,11 +827,12 @@ class QuerystringParser(BaseParser):
+         super().__init__()
+         self.state = BEFORE_FIELD
+         self._found_sep = False
++        self._has_value = False
+ 
+         self.callbacks = {} if callbacks is None else callbacks
+ 
+         # Max-size stuff
+-        if not isinstance(max_size, Number) or max_size < 1:
++        if not isinstance(max_size, Number) or not max_size >= 1:
+             raise ValueError("max_size must be a positive number, not %r" % max_size)
+         self.max_size: int | float = max_size
+         self._current_size = 0
+@@ -870,13 +868,9 @@ class QuerystringParser(BaseParser):
+             )
+             data_len = new_size
+ 
+-        l = 0
+-        try:
+-            l = self._internal_write(data, data_len)
+-        finally:
+-            self._current_size += l
+-
+-        return l
++        # Count the bytes before parsing: a callback may raise after receiving some of them.
++        self._current_size += data_len
++        return self._internal_write(data, data_len)
+ 
+     def _internal_write(self, data: bytes, length: int) -> int:
+         state = self.state
+@@ -939,6 +933,9 @@ class QuerystringParser(BaseParser):
+                 else:
+                     equals_pos = data.find(b"=", i, length)
+ 
++                # Tells `on_field_end` apart "name=" (an empty value) from "name" (no value).
++                self._has_value = equals_pos != -1
++
+                 if equals_pos != -1:
+                     # Emit this name.
+                     if i != equals_pos:
+@@ -1031,6 +1028,11 @@ class QuerystringParser(BaseParser):
+         then the on_end callback.
+         """
+         callbacks = cast("QuerystringCallbacks", self.callbacks)
++        if self.strict_parsing and self.state == FIELD_NAME:
++            raise QuerystringParseError(
++                "When strict_parsing is True, we require an equals sign in all field chunks. "
++                "Did not find one in the final chunk"
++            )
+         # If we're currently in the middle of a field, we finish it.
+         if self.state in (FIELD_DATA, FIELD_NAME):
+             on_field_end = callbacks.get("on_field_end")
+@@ -1087,7 +1089,7 @@ class MultipartParser(BaseParser):
+ 
+         self.callbacks = {} if callbacks is None else callbacks
+ 
+-        if not isinstance(max_size, Number) or max_size < 1:
++        if not isinstance(max_size, Number) or not max_size >= 1:
+             raise ValueError("max_size must be a positive number, not %r" % max_size)
+         self.max_size: int | float = max_size
+         self._current_size = 0
+@@ -1140,13 +1142,9 @@ class MultipartParser(BaseParser):
+             )
+             data_len = new_size
+ 
+-        l = 0
+-        try:
+-            l = self._internal_write(data, data_len)
+-        finally:
+-            self._current_size += l
+-
+-        return l
++        # Count the bytes before parsing: a callback may raise after receiving some of them.
++        self._current_size += data_len
++        return self._internal_write(data, data_len)
+ 
+     def _internal_write(self, data: bytes, length: int) -> int:
+         # Get values from locals.
+@@ -1897,6 +1895,8 @@ class FormParser:
+ 
+             def _on_end() -> None:
+                 nonlocal file
++                if file is None:  # an empty body: nothing was ever written
++                    on_start()
+                 assert file is not None
+                 # Finalize the file itself.
+                 file.finalize()
+@@ -1953,7 +1953,8 @@ class FormParser:
+                     # We create a field, set it to None, and then continue.
+                     f = Field(b"".join(name_buffer))
+                     del name_buffer[:]
+-                    f.set_none()
++                    if not querystring_parser._has_value:
++                        f.set_none()
+ 
+                 f.finalize()
+                 if on_field:
+@@ -1965,7 +1966,7 @@ class FormParser:
+                     self.on_end()
+ 
+             # Instantiate parser.
+-            parser = QuerystringParser(
++            parser = querystring_parser = QuerystringParser(
+                 callbacks={
+                     "on_field_start": on_field_start,
+                     "on_field_name": on_field_name,
+@@ -2227,9 +2228,9 @@ def parse_form(
+         parser.write(buff)
+         bytes_read += len(buff)
+ 
+-        # If we get a buffer that's smaller than the size requested, or if we
+-        # have read up to our content length, we're done.
+-        if len(buff) != max_readable or bytes_read == content_length:
++        # An empty read is the end of the stream (a short one need not be). We
++        # are also done once we have read up to our content length.
++        if not buff or bytes_read == content_length:
+             break
+ 
+     # Tell our parser that we're done writing data.
+diff --git a/tests/test_verified_regressions.py b/tests/test_verified_regressions.py
+new file mode 100644
+index 0000000..2cd580e
+--- /dev/null
++++ b/tests/test_verified_regressions.py
+@@ -0,0 +1,203 @@
++"""Regression tests for defects found by formal verification."""
++
++from __future__ import annotations
++
++import array
++import binascii
++import io
++import os
++from typing import Any
++
++import pytest
++
++from python_multipart.decoders import Base64Decoder, QuotedPrintableDecoder
++from python_multipart.exceptions import DecodeError, FileError, FormParserError, QuerystringParseError
++from python_multipart.multipart import (
++    File,
++    FormParser,
++    MultipartParser,
++    OctetStreamParser,
++    QuerystringParser,
++    parse_form,
++)
++
++
++def decode(cls: type[Base64Decoder] | type[QuotedPrintableDecoder], data: bytes, step: int) -> bytes:
++    out = io.BytesIO()
++    decoder = cls(out)
++    for i in range(0, len(data), step):
++        decoder.write(data[i : i + step])
++    decoder.finalize()
++    return out.getvalue()
++
++
++@pytest.mark.parametrize("data", [b"x==41", b"==\r", b"a=\rb\nc=41", b"a=\r\nb", b"=4", b"=4G=41", b"a=\n=3D"])
++@pytest.mark.parametrize("step", [1, 2, 3, 100])
++def test_quoted_printable_is_independent_of_chunking(data: bytes, step: int) -> None:
++    assert decode(QuotedPrintableDecoder, data, step) == binascii.a2b_qp(data)
++
++
++@pytest.mark.parametrize("step", [1, 2, 3, 5, 100])
++def test_base64_accepts_line_breaks(step: int) -> None:
++    assert decode(Base64Decoder, b"Zm9v\r\nYmFy\r\n", step) == b"foobar"
++
++
++@pytest.mark.parametrize("step", [1, 3, 4, 100])
++def test_base64_rejects_data_after_padding(step: int) -> None:
++    with pytest.raises(DecodeError):
++        decode(Base64Decoder, b"QQ==QQ==", step)
++
++
++@pytest.mark.parametrize(
++    "data", ["Zm9vYmFy", bytearray(b"Zm9vYmFy"), memoryview(b"Zm9vYmFy"), array.array("B", b"Zm9vYmFy")]
++)
++def test_base64_keeps_accepting_other_input_types(data: Any) -> None:
++    out = io.BytesIO()
++    Base64Decoder(out).write(data)
++    assert out.getvalue() == b"foobar"
++
++
++def urlencoded(body: bytes) -> list[tuple[bytes | None, bytes | None]]:
++    fields: list[tuple[bytes | None, bytes | None]] = []
++    parser = FormParser(
++        "application/x-www-form-urlencoded", lambda f: fields.append((f.field_name, f.value)), None
++    )
++    parser.write(body)
++    parser.finalize()
++    return fields
++
++
++def test_urlencoded_empty_value_is_not_missing_value() -> None:
++    assert urlencoded(b"foo&bar=&baz=a") == [(b"foo", None), (b"bar", b""), (b"baz", b"a")]
++
++
++def test_strict_querystring_rejects_last_field_without_equals() -> None:
++    parser = QuerystringParser(strict_parsing=True)
++    parser.write(b"a=1&b")
++    with pytest.raises(QuerystringParseError):
++        parser.finalize()
++
++
++def test_octet_stream_with_empty_body() -> None:
++    files: list[Any] = []
++    parser = FormParser("application/octet-stream", None, files.append)
++    parser.finalize()
++    assert [f.size for f in files] == [0]
++
++
++@pytest.mark.parametrize(
++    "name, config",
++    [
++        (b"a\x00b", {"UPLOAD_KEEP_FILENAME": True}),
++        (b"a.\xff", {"UPLOAD_KEEP_EXTENSIONS": True}),
++        (b"a.\x00", {"UPLOAD_KEEP_EXTENSIONS": True}),
++    ],
++)
++def test_hostile_filenames_do_not_escape_as_other_errors(name: bytes, config: dict[str, Any], tmp_path: Any) -> None:
++    f = File(name, config={"UPLOAD_DIR": str(tmp_path), "MAX_MEMORY_FILE_SIZE": 0, **config})
++    try:
++        f.write(b"x")
++    except FormParserError:
++        pass
++    else:
++        f.close()
++
++
++def test_parse_form_reads_past_short_reads() -> None:
++    class Trickle(io.BytesIO):
++        def read(self, size: int | None = -1) -> bytes:
++            return super().read(min(size or 3, 3))
++
++    files: list[Any] = []
++    parse_form(
++        {"Content-Type": b"application/octet-stream"}, Trickle(b"abcdefgh"), None, lambda f: files.append(f)
++    )
++    assert [f.file_object.getvalue() for f in files] == [b"abcdefgh"]
++
++
++def test_nan_max_size_is_rejected() -> None:
++    with pytest.raises(ValueError):
++        OctetStreamParser(max_size=float("nan"))
++
++
++def test_failed_spill_keeps_the_buffer_appendable(tmp_path: Any) -> None:
++    config: dict[str, Any] = {"UPLOAD_DIR": str(tmp_path / "missing"), "MAX_MEMORY_FILE_SIZE": 3}
++    f = File(b"a", config=config)
++    for data in (b"abcdef", b"XY"):
++        with pytest.raises(FileError):
++            f.write(data)
++    assert f.in_memory
++    assert f.file_object.tell() == f.size == 8
++    config["UPLOAD_DIR"] = str(tmp_path)
++    f.write(b"!")
++    assert not f.in_memory
++    f.file_object.seek(0)
++    assert f.file_object.read() == b"abcdefXY!"
++    f.close()
++
++
++def test_failing_flush_is_a_file_error(monkeypatch: pytest.MonkeyPatch) -> None:
++    class FullDisk(io.BytesIO):
++        def flush(self) -> None:
++            raise OSError("disk full")
++
++    f = File(b"a")
++    monkeypatch.setattr(f, "_fileobj", FullDisk())
++    with pytest.raises(FileError):
++        f.finalize()
++
++
++def test_non_utf8_upload_dir(tmp_path: Any) -> None:
++    directory = os.path.join(os.fsencode(str(tmp_path)), b"\xff")
++    try:
++        os.mkdir(directory)
++    except (OSError, ValueError):  # pragma: no cover
++        pytest.skip("the file system rejects non-UTF-8 names")
++    f = File(b"a", config={"UPLOAD_DIR": directory, "MAX_MEMORY_FILE_SIZE": 0})
++    f.write(b"x")
++    f.close()
++
++
++@pytest.mark.parametrize("parser_class", [QuerystringParser, MultipartParser])
++def test_max_size_holds_after_a_callback_error(parser_class: type[QuerystringParser] | type[MultipartParser]) -> None:
++    class Stop(Exception):
++        pass
++
++    seen: list[int] = []
++
++    def on_data(data: bytes, start: int, end: int) -> None:
++        seen.append(end - start)
++        raise Stop
++
++    parser: QuerystringParser | MultipartParser
++    if parser_class is QuerystringParser:
++        parser = QuerystringParser({"on_field_name": on_data}, max_size=4)
++        writes, limit = [b"aaaa", b"aaaa"], 4
++    else:
++        parser = MultipartParser(b"b", {"on_part_data": on_data}, max_size=12)
++        writes, limit = [b"--b\r\n\r\n", b"xxxxx", b"xxxxx"], 5
++    for data in writes:
++        try:
++            parser.write(data)
++        except Stop:
++            pass
++    assert sum(seen) <= limit
++
++
++def test_flush_after_close_leaves_existing_file_alone(tmp_path: Any) -> None:
++    (tmp_path / "a.txt").write_bytes(b"precious")
++    f = File(b"a.txt", config={"UPLOAD_DIR": str(tmp_path), "UPLOAD_KEEP_FILENAME": True,
++                               "UPLOAD_KEEP_EXTENSIONS": True})
++    f.close()
++    with pytest.raises(ValueError):
++        f.flush_to_disk()
++    assert (tmp_path / "a.txt").read_bytes() == b"precious"
++
++
++def test_base64_decoder_can_be_reused_after_padding() -> None:
++    out = io.BytesIO()
++    decoder = Base64Decoder(out)
++    decoder.write(b"Zg==")
++    decoder.finalize()
++    decoder.write(b"Zg==")
++    assert out.getvalue() == b"ff"

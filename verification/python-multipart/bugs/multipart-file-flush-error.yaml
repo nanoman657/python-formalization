@@ -1,0 +1,18 @@
+id: multipart-file-flush-error
+title: "A failing flush at File.finalize escapes as a bare OSError"
+priority: P3
+kind: error-handling
+module: python-multipart
+upstream_commit: ccae070
+files: [python_multipart/multipart.py]
+functions: ['File.on_end']
+status: new
+cause: |
+  self._fileobj.flush() is not guarded (multipart.py:634-637).
+possible_fix: |
+  Catch OSError and raise FileError. Applied in fixes.patch. Errors from File.write on a full disk are not changed.
+promised_by: |
+  THREAT_MODEL.md: errors raise FormParserError.
+likelihood: |
+  Low: needs a full disk or a file size limit.
+reproducer: bugs/multipart-file-flush-error.py

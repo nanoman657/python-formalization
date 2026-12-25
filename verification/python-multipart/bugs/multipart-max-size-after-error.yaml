@@ -1,0 +1,18 @@
+id: multipart-max-size-after-error
+title: "max_size is exceeded when a callback raises and the caller keeps writing"
+priority: P3
+kind: limit-bypass
+module: python-multipart
+upstream_commit: ccae070
+files: [python_multipart/multipart.py]
+functions: ['QuerystringParser.write', 'MultipartParser.write']
+status: new
+cause: |
+  _current_size is updated with the return value of _internal_write, which stays 0 when it raises (multipart.py:873-877, 1143-1147), although callbacks already received bytes.
+possible_fix: |
+  Add data_len before parsing, as OctetStreamParser does. Applied in fixes.patch.
+promised_by: |
+  THREAT_MODEL.md: MAX_BODY_SIZE is enforced.
+likelihood: |
+  Low: the caller must keep writing after an exception, when parser state is already unreliable.
+reproducer: bugs/multipart-max-size-after-error.py

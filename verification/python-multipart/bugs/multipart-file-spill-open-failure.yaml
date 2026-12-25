@@ -1,0 +1,18 @@
+id: multipart-file-spill-open-failure
+title: "File: a failed spill to disk leaves the buffer rewound, so the next write overwrites the upload"
+priority: P3
+kind: data-corruption
+module: python-multipart
+upstream_commit: ccae070
+files: [python_multipart/multipart.py]
+functions: ['File.flush_to_disk', 'File.on_data']
+status: new
+cause: |
+  flush_to_disk calls self._fileobj.seek(0) before _get_disk_file() (multipart.py:533-536); nothing restores the position when opening raises.
+possible_fix: |
+  Open the disk file first and write self._fileobj.getvalue(), which does not move the buffer's position.  Applied in fixes.patch.
+promised_by: |
+  File docstring: size is the number of bytes written; written data is kept.
+likelihood: |
+  Low: needs a caller that keeps writing after FileError (e.g. disk full or missing UPLOAD_DIR that reappears).
+reproducer: bugs/multipart-file-spill-open-failure.py

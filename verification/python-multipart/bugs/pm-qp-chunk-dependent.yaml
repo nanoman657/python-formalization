@@ -1,0 +1,20 @@
+id: pm-qp-chunk-dependent
+title: "QuotedPrintableDecoder output depends on how the input is split into write() calls"
+priority: P2
+kind: data-corruption
+package: python-multipart
+upstream_commit: "ccae070"
+source: "python_multipart/decoders.py:132-157"
+promised_by: "python_multipart/decoders.py:118-126 (QuotedPrintableDecoder 'behaves in exactly the same way' as Base64Decoder, whose docstring at :41-44 says a write of arbitrary size can be performed)"
+cause: |
+  write() cuts the buffer at the first '=' in its last two bytes. That can split an '=='
+  pair or a '=\r...\n' soft line break, so the two parts are decoded by binascii.a2b_qp
+  differently from the whole.
+expected: "one write and two writes both give a2b_qp(b'x==41') = b'x=41'"
+actual: "writes b'x==4', b'1' give b'xA'"
+reproducer_script: "pm-qp-chunk-dependent.py"
+possible_fix: "fixes.patch: keep back exactly the incomplete token at the end of the buffer (regex over a2b_qp's tokens)."
+lean:
+  property: UserModels.QPOriginalChunking
+  theorem: UserModels.qpOriginalChunking_refuted
+  fixed_property: UserModels.QPFixedChunking

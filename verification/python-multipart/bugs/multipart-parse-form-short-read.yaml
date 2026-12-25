@@ -1,0 +1,18 @@
+id: multipart-parse-form-short-read
+title: "parse_form stops at the first short read and silently drops the rest of the body"
+priority: P3
+kind: data-loss
+module: python-multipart
+upstream_commit: ccae070
+files: [python_multipart/multipart.py]
+functions: ['parse_form']
+status: new
+cause: |
+  len(buff) != max_readable is treated as end of stream (multipart.py:2232); read(n) may return fewer than n bytes.
+possible_fix: |
+  Stop only on an empty read or at Content-Length.  Applied in fixes.patch.
+promised_by: |
+  parse_form docstring: parse a request body from any file-like object with read().
+likelihood: |
+  Medium: WSGI input streams over sockets can return short reads.
+reproducer: bugs/multipart-parse-form-short-read.py

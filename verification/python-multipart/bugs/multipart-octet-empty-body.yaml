@@ -1,0 +1,18 @@
+id: multipart-octet-empty-body
+title: "FormParser: an empty application/octet-stream body raises AssertionError at finalize"
+priority: P3
+kind: crash-on-valid-input
+module: python-multipart
+upstream_commit: ccae070
+files: [python_multipart/multipart.py]
+functions: ['FormParser.__init__', 'OctetStreamParser.finalize']
+status: new
+cause: |
+  The File is created in on_start, which only write() triggers; _on_end asserts it exists (multipart.py:1903-1906).
+possible_fix: |
+  Create the File in _on_end when nothing was written.  Applied in fixes.patch.
+promised_by: |
+  THREAT_MODEL.md: malformed input raises FormParserError; an empty body is not even malformed.
+likelihood: |
+  Low.
+reproducer: bugs/multipart-octet-empty-body.py

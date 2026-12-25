@@ -1,0 +1,20 @@
+id: pm-base64-line-breaks-and-chunking
+title: "Base64Decoder rejects MIME line breaks, and its result depends on how the input is split into write() calls"
+priority: P2
+kind: spec-violation
+package: python-multipart
+upstream_commit: "ccae070"
+source: "python_multipart/decoders.py:54-88"
+promised_by: "python_multipart/decoders.py:41-44 (a write of arbitrary size can be performed) and RFC 2045 section 6.8 (base64 bodies are broken into lines of at most 76 characters; decoders must ignore the line breaks)"
+cause: |
+  write() decodes len//4*4 bytes of the raw buffer with b64decode (not validate=True),
+  counting white space towards the quads; data after '=' padding is accepted or dropped
+  depending on where the chunks fall.
+expected: "b'Zm9v\\r\\nYmFy' decodes to b'foobar'; one write and several writes agree"
+actual: "DecodeError; and b'QQ==QQ==' gives a different result in one write than in two"
+reproducer_script: "pm-base64-line-breaks-and-chunking.py"
+possible_fix: "fixes.patch: strip SPACE, TAB, CR, LF; decode with validate=True; reject data after padding. Note: RFC 2045 also tells decoders to ignore other non-alphabet bytes; the patched decoder rejects those."
+lean:
+  property: UserModels.B64OriginalStreaming
+  theorem: UserModels.b64OriginalStreaming_refuted
+  fixed_property: UserModels.B64FixedStreaming

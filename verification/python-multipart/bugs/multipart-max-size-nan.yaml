@@ -1,0 +1,18 @@
+id: multipart-max-size-nan
+title: "Parsers accept max_size=nan, which disables the body size limit"
+priority: P3
+kind: missing-validation
+module: python-multipart
+upstream_commit: ccae070
+files: [python_multipart/multipart.py]
+functions: ['OctetStreamParser.__init__', 'QuerystringParser.__init__', 'MultipartParser.__init__']
+status: new
+cause: |
+  The check is `max_size < 1`, which is False for NaN (multipart.py:752, 837, 1090).
+possible_fix: |
+  Check `not max_size >= 1`.  Applied in fixes.patch.
+promised_by: |
+  The constructors raise 'max_size must be a positive number'.
+likelihood: |
+  Low.
+reproducer: bugs/multipart-max-size-nan.py

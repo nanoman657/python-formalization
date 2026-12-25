@@ -1,0 +1,11 @@
+file	line	name	entry	verdict	mirror	property	settled	reason
+python_multipart/multipart.py	757	OctetStreamParser.write/finalize; FormParser on_start/on_data/_on_end	octet-empty-body-original	HOLLOW	no	yes	yes	Model finalize omits _on_end's file.finalize() flush and on_file/on_end callbacks as failure paths (the refutation itself reproduces).
+python_multipart/multipart.py	757	OctetStreamParser.write/finalize; FormParser on_start/on_data/_on_end	octet-empty-body-fixed	HOLLOW	no	no	yes	Prop is false on runtime when file.finalize() raises (bare OSError on flush; omitted from model), and both sides use the same dataLen so a dataLen that returns 0 or ignores max_size still proves it.
+python_multipart/multipart.py	443	File.__init__; File._get_disk_file	file-kept-name-error-original	FAITHFUL	yes	yes	yes	
+python_multipart/multipart.py	443	File.__init__; File._get_disk_file	file-kept-name-error-fixed	HOLLOW	yes	no	yes	One-sided 'error implies FileError': a stub that always succeeds or ignores openOK also satisfies it (statement is true on runtime).
+python_multipart/multipart.py	560	File.__init__; File._get_disk_file	file-temp-error-original	HOLLOW	no	yes	yes	Temp branch omits the strict file_dir.decode() of a bytes UPLOAD_DIR, a raising step of the body (the extension refutation itself reproduces).
+python_multipart/multipart.py	560	File.__init__; File._get_disk_file	file-temp-error-fixed	HOLLOW	no	no	yes	FALSE on patched runtime: dir=some [0xff] raises UnicodeDecodeError, not FileError, because file_dir.decode() is unmodelled and unpatched.
+python_multipart/multipart.py	2184	parse_form	parse-form-whole-body-original	FAITHFUL	yes	yes	yes	
+python_multipart/multipart.py	2184	parse_form	parse-form-whole-body-fixed	FAITHFUL	yes	yes	yes	
+python_multipart/multipart.py	752	Octet/Querystring/Multipart __init__ and write	max-size-enforced-original	HOLLOW	no	yes	yes	One model merges three writes that differ (Querystring/Multipart count bytes in try/finally only on success) and the reproducer runs only OctetStreamParser.
+python_multipart/multipart.py	752	Octet/Querystring/Multipart __init__ and write	max-size-enforced-fixed	HOLLOW	no	no	yes	FALSE on patched runtime after a raising callback (QuerystringParser max_size=4 delivers 8 bytes); exception path unmodelled, and a dataLen returning 0 also satisfies it.

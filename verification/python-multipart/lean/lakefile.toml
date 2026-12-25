@@ -1,0 +1,27 @@
+name = "RomiWorkspace"
+defaultTargets = ["UserModels"]
+
+[[require]]
+name = "Romi"
+path = "/home/user/nanoman657/romi/lean"
+
+[[require]]
+name = "PyLean"
+path = "/home/user/python-formalization/lean"
+
+[[lean_lib]]
+name = "UserModels"
+roots = ["UserModels"]
+moreLeanArgs = ["-M4000"]
+
+[[lean_exe]]
+name = "diffmain"
+root = "DiffMain"
+
+[[lean_exe]]
+name = "diffio"
+root = "DiffIO"
+
+[[lean_exe]]
+name = "diffheader"
+root = "DiffHeader"

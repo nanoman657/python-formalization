@@ -1,0 +1,18 @@
+id: multipart-file-non-utf8-extension
+title: "File: a non-UTF-8 extension with UPLOAD_KEEP_EXTENSIONS raises UnicodeDecodeError"
+priority: P3
+kind: wrong-exception
+module: python-multipart
+upstream_commit: ccae070
+files: [python_multipart/multipart.py]
+functions: ['File._get_disk_file']
+status: new
+cause: |
+  self._ext.decode(utf-8) is strict (multipart.py:569); client bytes need not be UTF-8.
+possible_fix: |
+  Use os.fsdecode, which round-trips arbitrary bytes, and catch ValueError around NamedTemporaryFile (NUL).  Applied in fixes.patch.
+promised_by: |
+  THREAT_MODEL.md: file errors raise FileError, a FormParserError.
+likelihood: |
+  Low.
+reproducer: bugs/multipart-file-non-utf8-extension.py

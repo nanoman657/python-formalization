@@ -1,0 +1,18 @@
+id: multipart-file-nul-filename
+title: "File: a NUL byte in a kept file name escapes as ValueError instead of FileError"
+priority: P3
+kind: wrong-exception
+module: python-multipart
+upstream_commit: ccae070
+files: [python_multipart/multipart.py]
+functions: ['File._get_disk_file']
+status: new
+cause: |
+  open() raises ValueError for an embedded NUL; only OSError is converted (multipart.py:556-559).
+possible_fix: |
+  Also catch ValueError.  Applied in fixes.patch.
+promised_by: |
+  THREAT_MODEL.md: file errors raise FileError, a FormParserError.
+likelihood: |
+  Low.
+reproducer: bugs/multipart-file-nul-filename.py

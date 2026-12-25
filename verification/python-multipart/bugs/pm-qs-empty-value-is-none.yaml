@@ -1,0 +1,19 @@
+id: pm-qs-empty-value-is-none
+title: "A urlencoded field written as 'name=' gets value None instead of b''"
+priority: P3
+kind: docstring-violation
+package: python-multipart
+upstream_commit: "ccae070"
+source: "python_multipart/multipart.py:1028-1043 and the on_field_end closure of FormParser"
+promised_by: "python_multipart/multipart.py:350-356 (Field.set_none: in 'foo&bar=&baz=asdf' foo has value None and bar has value '')"
+cause: |
+  on_field_end calls set_none() whenever no on_field_data callback ran. A data callback is
+  skipped for an empty slice, so 'bar=' is indistinguishable from 'bar'.
+expected: "[(b'bar', b'')]"
+actual: "[(b'bar', None)]"
+reproducer_script: "pm-qs-empty-value-is-none.py"
+possible_fix: "fixes.patch: QuerystringParser records _has_value when it sees '='; FormParser uses b'' in that case."
+lean:
+  property: UserModels.QSOriginalFields
+  theorem: UserModels.qsOriginalFields_refuted
+  fixed_property: UserModels.QSFixedFields

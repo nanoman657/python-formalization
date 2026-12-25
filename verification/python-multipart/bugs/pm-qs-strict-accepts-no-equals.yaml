@@ -1,0 +1,19 @@
+id: pm-qs-strict-accepts-no-equals
+title: "strict_parsing accepts a last field that has no '='"
+priority: P3
+kind: docstring-violation
+package: python-multipart
+upstream_commit: "ccae070"
+source: "python_multipart/multipart.py:975-982 and :1028-1043"
+promised_by: "python_multipart/multipart.py:814-818 (strict_parsing: 'If a field has no equals sign, it will be treated as an error')"
+cause: |
+  The strict check only fires when a later '&' is in the same chunk; finalize() ends a field
+  left in FIELD_NAME without checking.
+expected: "QuerystringParseError for b'a=1&b'"
+actual: "fields [(b'a', b'1'), (b'b', None)]"
+reproducer_script: "pm-qs-strict-accepts-no-equals.py"
+possible_fix: "fixes.patch: finalize() raises QuerystringParseError when strict and still in FIELD_NAME."
+lean:
+  property: UserModels.QSOriginalStrict
+  theorem: UserModels.qsOriginalStrict_refuted
+  fixed_property: UserModels.QSFixedStrict

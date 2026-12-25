@@ -1,0 +1,10 @@
+file	line	name	entry	verdict	mirror	property	settled	reason
+python_multipart/decoders.py	132	QPOriginalChunking	pm-qp-chunking-original	FAITHFUL	yes	yes	yes	Mirror matches write/finalize and a2b_qp; reproducer prints REPRODUCED (b'x==4',b'1' gives b'xA').
+python_multipart/decoders.py	132	QPFixedChunking	pm-qp-chunking-fixed	FAITHFUL	yes	yes	yes	Regex mirror and statement held on exhaustive splits, 300k random inputs and difftest; underlying write/finalize failures are not modelled (scope).
+python_multipart/decoders.py	54	B64OriginalStreaming	pm-base64-streaming-original	FAITHFUL	yes	yes	yes	Refutation is genuine (CRLF input raises) but its Lean counterexample is a single write, so the chunk-dependence half is shown only by the reproducer; source citation 59-93 should be 54-88.
+python_multipart/decoders.py	54	B64FixedStreaming	pm-base64-streaming-fixed	FAITHFUL	yes	yes	yes	True for bytes and bytearray (exhaustive and random); the patch itself is a regression for str (docstring example), memoryview, array and mmap inputs, which the Bytes model cannot see.
+python_multipart/multipart.py	845	QSOriginalFields	pm-qs-fields-original	FAITHFUL	yes	yes	yes	Independent split spec; refuted by b'a=' and reproducer passes.
+python_multipart/multipart.py	845	QSFixedFields	pm-qs-fields-fixed	FAITHFUL	yes	yes	yes	Held on exhaustive bodies up to length 6 with all splits and several field limits; MAX_BODY_SIZE is left to the chunking entry.
+python_multipart/multipart.py	845	QSOriginalStrict	pm-qs-strict-original	FAITHFUL	yes	yes	yes	Refuted by b'a', which the docstring says must be an error; reproducer passes.
+python_multipart/multipart.py	845	QSFixedStrict	pm-qs-strict-fixed	FAITHFUL	yes	yes	yes	Held exhaustively; the '&&' rejection in the spec comes from the implementation, not from the strict_parsing docstring.
+python_multipart/multipart.py	845	QS.ChunkingIrrelevant	pm-qs-chunking-and-max-size	HOLLOW	yes	no	yes	Fails the broken-stub test: it is purely relational, so a write/_internal_write/finalize that always raises or emits nothing also satisfies it (true of the real library, but pins events only together with a separate spec).
