@@ -1,0 +1,13 @@
+id: dotenv-set-after-unterminated-quote
+title: "Broken promise: A key set_key reports as written can be read back, whatever the file held."
+package: python-dotenv 1.2.4 (commit 4fbc6ff)
+python: 3.15.2
+priority: medium
+kind: "silent data loss"
+likelihood: "possible after one hand-editing mistake"
+maybe_intended: "no"
+promised_by: "docstring: Adds or Updates"
+cause: "main.py:273-283 appends after text whose open quote the new line's quote closes"
+possible_fix: "re-parse the output, or refuse to append to a file with a parse error"
+reproducer_script: dotenv-set-after-unterminated-quote.py
+duplicate_search: not done (upstream tracker not reachable from this session)

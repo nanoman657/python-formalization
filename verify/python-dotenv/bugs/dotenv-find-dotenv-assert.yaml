@@ -1,0 +1,13 @@
+id: dotenv-find-dotenv-assert
+title: "Broken promise: find_dotenv never fails its own assertion."
+package: python-dotenv 1.2.4 (commit 4fbc6ff)
+python: 3.15.2
+priority: medium
+kind: "crash"
+likelihood: "likely for zipapps that call load_dotenv() without a path"
+maybe_intended: "no"
+promised_by: "invariant: no internal error"
+cause: "main.py:412-416 walks off the stack when no frame has a file on disk"
+possible_fix: "stop at the last frame and fall back to the working directory"
+reproducer_script: dotenv-find-dotenv-assert.py
+duplicate_search: not done (upstream tracker not reachable from this session)

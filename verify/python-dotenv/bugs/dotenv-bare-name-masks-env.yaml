@@ -1,0 +1,13 @@
+id: dotenv-bare-name-masks-env
+title: "Broken promise: A name declared without a value does not hide the environment value from ${...}."
+package: python-dotenv 1.2.4 (commit 4fbc6ff)
+python: 3.15.2
+priority: low
+kind: "interpolation"
+likelihood: "unlikely"
+maybe_intended: "possibly"
+promised_by: "docs: load_dotenv ignores such variables"
+cause: "main.py:340-353 stores None in new_values, which overrides os.environ at :347"
+possible_fix: "do not merge None entries into env"
+reproducer_script: dotenv-bare-name-masks-env.py
+duplicate_search: not done (upstream tracker not reachable from this session)

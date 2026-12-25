@@ -1,0 +1,13 @@
+id: dotenv-unset-absent-rewrites
+title: "Broken promise: An unset_key that reports failure leaves the file as it was."
+package: python-dotenv 1.2.4 (commit 4fbc6ff)
+python: 3.15.2
+priority: low
+kind: "unrequested file change"
+likelihood: "possible"
+maybe_intended: "no"
+promised_by: "docstring: If the given key doesn't exist in the .env, fails"
+cause: "main.py:314-328 replaces the file before checking whether anything was removed"
+possible_fix: "abort the rewrite when nothing matches"
+reproducer_script: dotenv-unset-absent-rewrites.py
+duplicate_search: not done (upstream tracker not reachable from this session)

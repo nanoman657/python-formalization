@@ -1,0 +1,13 @@
+id: dotenv-nested-default
+title: "Broken promise: ${A:-${B}} is the value of A when A is set."
+package: python-dotenv 1.2.4 (commit 4fbc6ff)
+python: 3.15.2
+priority: medium
+kind: "parser"
+likelihood: "possible: nested defaults are common shell idiom"
+maybe_intended: "possibly: nesting is not documented either way"
+promised_by: "docs: POSIX variable expansion"
+cause: "variables.py:5-14 ends the default at the first }"
+possible_fix: "match braces, or warn about nested expansions"
+reproducer_script: dotenv-nested-default.py
+duplicate_search: not done (upstream tracker not reachable from this session)

@@ -1,0 +1,13 @@
+id: dotenv-export-key-spaced
+title: "Broken promise: KEY = 1, with spaces, defines KEY for every plain KEY, including export."
+package: python-dotenv 1.2.4 (commit 4fbc6ff)
+python: 3.15.2
+priority: low
+kind: "parser"
+likelihood: "unlikely"
+maybe_intended: "no"
+promised_by: "docs: Spaces before and after keys, equal signs, and values are ignored"
+cause: "parser.py:21 consumes \"export \" even when \"=\" follows"
+possible_fix: "require a key after export: add a lookahead (?=[^=])"
+reproducer_script: dotenv-export-key-spaced.py
+duplicate_search: not done (upstream tracker not reachable from this session)

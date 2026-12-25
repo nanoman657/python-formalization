@@ -1,0 +1,13 @@
+id: dotenv-cli-string-empty-value
+title: "Broken promise: The command string splits back into the arguments, including an empty value."
+package: python-dotenv 1.2.4 (commit 4fbc6ff)
+python: 3.15.2
+priority: low
+kind: "wrong output"
+likelihood: "possible"
+maybe_intended: "no"
+promised_by: "docstring: suitable for running as a shell script"
+cause: "__init__.py:33 tests truthiness, dropping an empty value"
+possible_fix: "test value is not None and quote it"
+reproducer_script: dotenv-cli-string-empty-value.py
+duplicate_search: not done (upstream tracker not reachable from this session)

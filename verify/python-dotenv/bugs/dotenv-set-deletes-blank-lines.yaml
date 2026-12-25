@@ -1,0 +1,13 @@
+id: dotenv-set-deletes-blank-lines
+title: "Broken promise: Replacing a value keeps the line count of the file."
+package: python-dotenv 1.2.4 (commit 4fbc6ff)
+python: 3.15.2
+priority: medium
+kind: "unrequested file change"
+likelihood: "very likely: blank lines between entries are common"
+maybe_intended: "no"
+promised_by: "invariant: editing one key"
+cause: "parser.py:145-147 marks the start of a binding before leading blank lines, so main.py:274-276 replaces them; unset_key drops them too"
+possible_fix: "set the mark after the leading whitespace, or write it back"
+reproducer_script: dotenv-set-deletes-blank-lines.py
+duplicate_search: not done (upstream tracker not reachable from this session)

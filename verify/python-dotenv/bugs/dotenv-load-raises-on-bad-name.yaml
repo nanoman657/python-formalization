@@ -1,0 +1,13 @@
+id: dotenv-load-raises-on-bad-name
+title: "Broken promise: load_dotenv returns for any file text."
+package: python-dotenv 1.2.4 (commit 4fbc6ff)
+python: 3.15.2
+priority: medium
+kind: "crash with partial effect"
+likelihood: "unlikely by accident; easy with an untrusted file"
+maybe_intended: "possibly"
+promised_by: "invariant: no internal error"
+cause: "main.py:108-113 passes any parsed name or value to os.environ; dotenv run fails the same way at cli.py:256"
+possible_fix: "skip and warn on names with = and names or values with NUL"
+reproducer_script: dotenv-load-raises-on-bad-name.py
+duplicate_search: not done (upstream tracker not reachable from this session)

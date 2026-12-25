@@ -1,0 +1,13 @@
+id: dotenv-cr-roundtrip
+title: "Broken promise: set_key then get_key returns values containing a carriage return."
+package: python-dotenv 1.2.4 (commit 4fbc6ff)
+python: 3.15.2
+priority: low
+kind: "round-trip"
+likelihood: "unlikely"
+maybe_intended: "no"
+promised_by: "comment main.py:255-257"
+cause: "set_key writes a raw CR (main.py:258-265); main.py:67 reads with universal newlines"
+possible_fix: "escape CR when writing, or open with newline=\"\""
+reproducer_script: dotenv-cr-roundtrip.py
+duplicate_search: not done (upstream tracker not reachable from this session)

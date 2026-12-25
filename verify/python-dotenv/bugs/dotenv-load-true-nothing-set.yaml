@@ -1,0 +1,13 @@
+id: dotenv-load-true-nothing-set
+title: "Broken promise: load_dotenv returns True only if the environment changed."
+package: python-dotenv 1.2.4 (commit 4fbc6ff)
+python: 3.15.2
+priority: low
+kind: "documentation mismatch"
+likelihood: "likely"
+maybe_intended: "yes: the code treats True as \"file had entries\""
+promised_by: "docstring: True if at least one environment variable is set else False"
+cause: "main.py:101-114 returns True whenever the dict is non-empty"
+possible_fix: "fix the docstring, or track whether anything was set"
+reproducer_script: dotenv-load-true-nothing-set.py
+duplicate_search: not done (upstream tracker not reachable from this session)

@@ -1,0 +1,13 @@
+id: dotenv-crlf-rewritten
+title: "Broken promise: Appending a key keeps the existing bytes."
+package: python-dotenv 1.2.4 (commit 4fbc6ff)
+python: 3.15.2
+priority: low
+kind: "unrequested file change"
+likelihood: "likely on files edited on Windows and rewritten on Linux"
+maybe_intended: "possibly"
+promised_by: "invariant: editing one key"
+cause: "main.py:171 and :187-193 use text mode with default newline translation; parser.py:73 drops a BOM"
+possible_fix: "open source and temp file with newline=\"\""
+reproducer_script: dotenv-crlf-rewritten.py
+duplicate_search: not done (upstream tracker not reachable from this session)

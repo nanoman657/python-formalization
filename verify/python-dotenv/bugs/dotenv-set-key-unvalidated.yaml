@@ -1,0 +1,13 @@
+id: dotenv-set-key-unvalidated
+title: "Broken promise: Every key set_key accepts can be read back."
+package: python-dotenv 1.2.4 (commit 4fbc6ff)
+python: 3.15.2
+priority: medium
+kind: "missing input validation"
+likelihood: "possible when keys come from user input"
+maybe_intended: "no"
+promised_by: "docstring: Adds or Updates"
+cause: "main.py:224-266 never checks key_to_set"
+possible_fix: "raise ValueError for keys the parser cannot read back"
+reproducer_script: dotenv-set-key-unvalidated.py
+duplicate_search: not done (upstream tracker not reachable from this session)
