@@ -55,8 +55,8 @@ private def handler : Handler := fun fn j =>
     pure <| jPy jStr (setKey (← arg j "mode") (← getBool j "export") (← arg j "raw")
       (← arg j "key") (← arg j "value"))
   | "unset_key" => some do
-    let (f, r) := unsetKey (← optArg j "raw") (← arg j "key")
-    pure <| okJson (fun (_ : Unit) => Json.arr #[jOpt f, toJson r]) ()
+    pure <| jPy (fun p => Json.arr #[jOpt p.1, toJson p.2])
+      (unsetKey (← optArg j "raw") (← arg j "key"))
   | "cli_string" => some do
     pure <| okJson jStr (getCliString (← optArg j "path") (← optArg j "action")
       (← optArg j "key") (← optArg j "value") (← optArg j "quote"))
@@ -83,7 +83,7 @@ private def handler : Handler := fun fn j =>
   | "rewrite" => some do
     let r : FsRun := ⟨← errArg j "open", ← errArg j "lstat", ← getBool j "regular",
       ← errArg j "mktemp", ← errArg j "body", ← errArg j "close", ← errArg j "chmod",
-      ← errArg j "replace"⟩
+      ← errArg j "replace", ← getBool j "discard_fails"⟩
     let res := rewriteRun r (← arg j "old") (← arg j "new")
     pure <| okJson (fun (_ : Unit) => Json.arr
       #[jStr res.content, toJson (res.exc.map PyExc.className), toJson res.tempLeft]) ()

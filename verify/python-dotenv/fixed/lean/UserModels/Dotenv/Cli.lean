@@ -22,6 +22,12 @@ def keepDouble (v : Str) : Bool :=
 def cliValue (v : Str) : Str :=
   if keepDouble v then 34 :: v ++ [34] else TextLibs.Shlex.quoteS v
 
+/-- `str.split()`. -/
+def pyWords (s : Str) : List Str :=
+  let p := s.foldr (fun c (p : Str × List Str) =>
+    if isSpace c then ([], if p.1.isEmpty then p.2 else p.1 :: p.2) else (c :: p.1, p.2)) ([], [])
+  if p.1.isEmpty then p.2 else p.1 :: p.2
+
 /-- The entries of `command`. -/
 def cliWords (path action key value quote : Option Str) : List Str :=
   let q := TextLibs.Shlex.quoteS
@@ -29,7 +35,7 @@ def cliWords (path action key value quote : Option Str) : List Str :=
   (if truthy quote then [cps "-q " ++ q (quote.getD [])] else []) ++
   (if truthy path then [cps "-f " ++ q (path.getD [])] else []) ++
   (if truthy action then
-    [q (action.getD [])] ++
+    (pyWords (action.getD [])).map q ++
     (if truthy key then
       [q (key.getD [])] ++
       (match value with | some v => [cliValue v] | none => [])

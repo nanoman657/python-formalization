@@ -30,15 +30,30 @@ These are choices a maintainer may want to make differently.
   says so.
 - `${A:-d}` uses `d` when `A` is empty, and a nested default is now expanded, up to 32 deep.
 - `get_cli_string` quotes every argument with `shlex.quote`, keeping `"a b"` where double
-  quotes suffice. The quoting is for a POSIX shell, not `cmd.exe`.
+  quotes suffice. The quoting is for a POSIX shell. `cmd.exe` would receive the single
+  quotes literally, and a path such as `$HOME/.env` is no longer expanded by the shell.
 - `rewrite` preserves line endings, so callers of it now see `\r\n` in the source.
+- `set_key` and `unset_key` raise `ValueError` rather than make an edit that would change
+  another name's entries. This can happen only in a malformed file.
+- `find_dotenv` returns `""` (or raises, if asked) when no calling file is on disk, as in a
+  zipapp. It does not fall back to the current directory.
+
+The nineteen original reproducers no longer report `REPRODUCED`; three of them now stop at
+one of the `ValueError`s above.
+
+## Known limits, unchanged from 1.2.4
+
+- `set_key(..., quote_mode="never")` with `x #y` reads back as `x`.
+- If a failed rewrite also cannot delete its temporary file, the file stays.
 
 ## What is not proven
 
-- That `set_key` succeeds on every existing well-formed file. It is proven for a new file;
-  for existing files it is only tested (`set_key_liveness.py`, 100,000 cases).
-- Line preservation is proven for replaced entries that occupy one line. A multi-line
-  quoted value replaced by a new value becomes one line, as intended.
+- That `set_key` succeeds on every file without parse errors. It is proven for any file made
+  of `KEY='value'` entries and blank lines, with LF or CRLF and an optional BOM. Files with
+  comments, `export`, unquoted or multi-line-source entries are covered by the difftest and
+  by `set_key_liveness.py`, not by that theorem.
+- On arbitrary files the theorems say what a successful edit keeps (other names' entries),
+  not that the edit succeeds, and not that comments survive byte for byte.
 - The Lean models are hand-written mirrors. The difftest is what ties them to the code.
 - The same parts as before are not modelled (see [`../README.md`](../README.md)), and the
   new `ValueError` handling in `dotenv set` is covered by a test only.

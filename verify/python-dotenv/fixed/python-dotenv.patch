@@ -1,5 +1,5 @@
 diff --git a/src/dotenv/__init__.py b/src/dotenv/__init__.py
-index dde24a0..557485c 100644
+index dde24a0..6d80cac 100644
 --- a/src/dotenv/__init__.py
 +++ b/src/dotenv/__init__.py
 @@ -1,3 +1,4 @@
@@ -7,7 +7,7 @@ index dde24a0..557485c 100644
  from typing import Any, Optional
  
  from .main import dotenv_values, find_dotenv, get_key, load_dotenv, set_key, unset_key
-@@ -23,20 +24,21 @@ def get_cli_string(
+@@ -23,20 +24,22 @@ def get_cli_string(
      """
      command = ["dotenv"]
      if quote:
@@ -18,7 +18,8 @@ index dde24a0..557485c 100644
 +        command.append(f"-f {shlex.quote(path)}")
      if action:
 -        command.append(action)
-+        command.append(shlex.quote(action))
++        # `action` may be several words, such as "list --format=json".
++        command.extend(shlex.quote(word) for word in action.split())
          if key:
 -            command.append(key)
 -            if value:
@@ -38,7 +39,7 @@ index dde24a0..557485c 100644
  
  __all__ = [
 diff --git a/src/dotenv/cli.py b/src/dotenv/cli.py
-index 8384969..137d2b4 100644
+index 8384969..3860cc3 100644
 --- a/src/dotenv/cli.py
 +++ b/src/dotenv/cli.py
 @@ -1,5 +1,6 @@
@@ -83,7 +84,17 @@ index 8384969..137d2b4 100644
      if success:
          click.echo(f"{key}={value}")
      else:
-@@ -198,11 +213,14 @@ def run(ctx: click.Context, override: bool, commandline: tuple[str, ...]) -> Non
+@@ -171,6 +186,9 @@ def unset(ctx: click.Context, key: Any) -> None:
+     except OSError as exc:
+         print(f"Error writing env file: {exc}", file=sys.stderr)
+         sys.exit(2)
++    except ValueError as exc:
++        print(f"Error: {exc}", file=sys.stderr)
++        sys.exit(1)
+     if success:
+         click.echo(f"Successfully removed {key}")
+     else:
+@@ -198,11 +216,14 @@ def run(ctx: click.Context, override: bool, commandline: tuple[str, ...]) -> Non
          raise click.BadParameter(
              f"Invalid value for '-f' \"{file}\" does not exist.", ctx=ctx
          )
@@ -104,7 +115,7 @@ index 8384969..137d2b4 100644
      if not commandline:
          click.echo("No command given.")
 diff --git a/src/dotenv/main.py b/src/dotenv/main.py
-index 5faa7f0..27690f6 100644
+index 5faa7f0..62cad92 100644
 --- a/src/dotenv/main.py
 +++ b/src/dotenv/main.py
 @@ -2,15 +2,17 @@ import io
@@ -199,7 +210,7 @@ index 5faa7f0..27690f6 100644
              delete=False,
              prefix=".tmp_",
              dir=os.path.dirname(os.path.abspath(path)),
-@@ -197,28 +216,38 @@ def rewrite(
+@@ -197,28 +216,49 @@ def rewrite(
          err.filename = os.fspath(path)
          raise
  
@@ -241,6 +252,17 @@ index 5faa7f0..27690f6 100644
 +    return list(parse_stream(io.StringIO(text, newline=None)))
 +
 +
++def _other_entries(text: str, key: str) -> "list[Tuple[str, Optional[str]]]":
++    """Every entry `text` defines for a name other than `key`, in order."""
++    return [
++        (m.key, m.value) for m in _read_back(text) if m.key is not None and m.key != key
++    ]
++
++
++class _Unchanged(Exception):
++    """Leave `rewrite` without replacing the file."""
++
++
 +def _quote_value(value: str) -> str:
 +    if "\r" in value:
 +        # Only a double-quoted value can spell a carriage return.
@@ -255,7 +277,7 @@ index 5faa7f0..27690f6 100644
  
  
  def set_key(
-@@ -250,37 +279,62 @@ def set_key(
+@@ -250,37 +290,67 @@ def set_key(
          quote_mode == "auto" and not value_to_set.isalnum()
      )
  
@@ -327,55 +349,73 @@ index 5faa7f0..27690f6 100644
 +
 +        # An unterminated quote earlier in the file can swallow the new entry.
 +        found = [m for m in _read_back(content) if m.key == key_to_set]
-+        if not found or found[-1].value != written[0].value:
++        if (
++            not found
++            or found[-1].value != written[0].value
++            or _other_entries(content, key_to_set) != _other_entries(text, key_to_set)
++        ):
 +            raise ValueError(
-+                f"{dotenv_path} is malformed: {key_to_set!r} would not be read back"
++                f"{dotenv_path} is malformed: writing {key_to_set!r} would not keep "
++                "every entry"
 +            )
 +        dest.write(content)
  
      return True, key_to_set, value_to_set
  
-@@ -310,24 +364,29 @@ def unset_key(
+@@ -310,24 +380,39 @@ def unset_key(
          logger.warning("Can't delete from %s - it doesn't exist.", dotenv_path)
          return None, key_to_unset
  
 -    removed = False
-+    with open(dotenv_path, encoding=encoding, newline="") as stream:
-+        removed = any(m.key == key_to_unset for m in parse_stream(stream))
-+
-+    if not removed:
-+        logger.warning(
-+            "Key %s not removed from %s - key doesn't exist.", key_to_unset, dotenv_path
-+        )
-+        return None, key_to_unset
-+
-     with rewrite(dotenv_path, encoding=encoding, follow_symlinks=follow_symlinks) as (
-         source,
-         dest,
-     ):
+-    with rewrite(dotenv_path, encoding=encoding, follow_symlinks=follow_symlinks) as (
+-        source,
+-        dest,
+-    ):
 -        for mapping in with_warn_for_invalid_lines(parse_stream(source)):
-+        text = source.read()
-+        if text.startswith("\ufeff"):
-+            dest.write("\ufeff")
-+        for mapping in with_warn_for_invalid_lines(parse_stream(io.StringIO(text))):
-             if mapping.key == key_to_unset:
+-            if mapping.key == key_to_unset:
 -                removed = True
-+                dest.write(_leading_blank(mapping.original.string))
-             else:
-                 dest.write(mapping.original.string)
- 
--    if not removed:
--        logger.warning(
--            "Key %s not removed from %s - key doesn't exist.", key_to_unset, dotenv_path
--        )
--        return None, key_to_unset
+-            else:
+-                dest.write(mapping.original.string)
 -
+-    if not removed:
++    try:
++        with rewrite(
++            dotenv_path, encoding=encoding, follow_symlinks=follow_symlinks
++        ) as (source, dest):
++            text = source.read()
++            mappings = list(
++                with_warn_for_invalid_lines(parse_stream(io.StringIO(text)))
++            )
++            if not any(m.key == key_to_unset for m in mappings):
++                raise _Unchanged
++
++            bom = "\ufeff" if text.startswith("\ufeff") else ""
++            content = bom + "".join(
++                _leading_blank(m.original.string)
++                if m.key == key_to_unset
++                else m.original.string
++                for m in mappings
++            )
++            if _other_entries(content, key_to_unset) != _other_entries(
++                text, key_to_unset
++            ):
++                raise ValueError(
++                    f"{dotenv_path} is malformed: removing {key_to_unset!r} would "
++                    "not keep every other entry"
++                )
++            dest.write(content)
++    except _Unchanged:
+         logger.warning(
+             "Key %s not removed from %s - key doesn't exist.", key_to_unset, dotenv_path
+         )
+         return None, key_to_unset
+ 
 -    return removed, key_to_unset
 +    return True, key_to_unset
  
  
  def resolve_variables(
-@@ -342,11 +401,13 @@ def resolve_variables(
+@@ -342,11 +427,13 @@ def resolve_variables(
          else:
              atoms = parse_variables(value)
              env: Dict[str, Optional[str]] = {}
@@ -391,7 +431,7 @@ index 5faa7f0..27690f6 100644
                  env.update(os.environ)  # type: ignore
              result = "".join(atom.resolve(env) for atom in atoms)
  
-@@ -406,16 +467,19 @@ def find_dotenv(
+@@ -406,16 +493,21 @@ def find_dotenv(
          path = os.getcwd()
      else:
          # will work for .py files
@@ -410,14 +450,16 @@ index 5faa7f0..27690f6 100644
 -        frame_filename = frame.f_code.co_filename
 -        path = os.path.dirname(os.path.abspath(frame_filename))
 +        if frame is None:
-+            # No caller has a source file on disk, as in a zipapp.
-+            path = os.getcwd()
-+        else:
-+            path = os.path.dirname(os.path.abspath(frame.f_code.co_filename))
++            # No caller has a source file on disk, as in a zipapp. The current
++            # directory is not a substitute: it may not be the application's.
++            if raise_error_if_not_found:
++                raise IOError("File not found")
++            return ""
++        path = os.path.dirname(os.path.abspath(frame.f_code.co_filename))
  
      for dirname in _walk_to_root(path):
          check_path = os.path.join(dirname, filename)
-@@ -449,7 +513,8 @@ def load_dotenv(
+@@ -449,7 +541,8 @@ def load_dotenv(
          interpolate: Whether to interpolate variables using POSIX variable expansion.
          encoding: Encoding to be used to read the file.
      Returns:
@@ -441,20 +483,21 @@ index b3b5507..2a5963d 100644
  _unquoted_key = make_regex(r"([^=\#\s]+)")
  _equal_sign = make_regex(r"(=[^\S\r\n]*)")
 diff --git a/src/dotenv/variables.py b/src/dotenv/variables.py
-index 667f2f2..38e191a 100644
+index 667f2f2..aa6a8a9 100644
 --- a/src/dotenv/variables.py
 +++ b/src/dotenv/variables.py
-@@ -2,6 +2,9 @@ import re
+@@ -1,6 +1,9 @@
+ import re
  from abc import ABCMeta, abstractmethod
- from typing import Iterator, Mapping, Optional, Pattern
- 
+-from typing import Iterator, Mapping, Optional, Pattern
++from typing import Iterator, List, Mapping, Optional, Pattern
++
 +# Nested defaults deeper than this are left unexpanded.
 +_MAX_DEFAULT_DEPTH = 32
-+
+ 
  _posix_variable: Pattern[str] = re.compile(
      r"""
-     \$\{
-@@ -61,19 +64,64 @@ class Variable(Atom):
+@@ -61,19 +64,67 @@ class Variable(Atom):
      def __hash__(self) -> int:
          return hash((self.__class__, self.name, self.default))
  
@@ -486,26 +529,27 @@ index 667f2f2..38e191a 100644
 +    )
 +
 +
-+def _find_close(value: str, start: int) -> Optional[int]:
-+    """Index of the `}` closing a default that starts at `start`, or None."""
-+    level = 0
-+    index = start
-+    while index < len(value):
++def _closing_braces(value: str) -> List[Optional[int]]:
++    """
++    For each index, the index of the first `}` from there on that no `${` from
++    there on has taken, or None. Built right to left, so it is linear.
++    """
++    closes: List[Optional[int]] = [None] * (len(value) + 2)
++    for index in range(len(value) - 1, -1, -1):
 +        if value.startswith("${", index):
-+            level += 1
-+            index += 2
-+            continue
-+        if value[index] == "}":
-+            if level == 0:
-+                return index
-+            level -= 1
-+        index += 1
-+    return None
++            inner = closes[index + 2]
++            closes[index] = None if inner is None else closes[inner + 1]
++        elif value[index] == "}":
++            closes[index] = index
++        else:
++            closes[index] = closes[index + 1]
++    return closes
  
  
  def parse_variables(value: str) -> Iterator[Atom]:
      cursor = 0
 +    position = 0
++    closes: Optional[List[Optional[int]]] = None
  
 -    for match in _posix_variable.finditer(value):
 +    while True:
@@ -516,7 +560,9 @@ index 667f2f2..38e191a 100644
          name = match["name"]
          default = match["default"]
 +        if default is not None:
-+            close = _find_close(value, match.start("default"))
++            if closes is None:
++                closes = _closing_braces(value)
++            close = closes[match.start("default")]
 +            if close is not None:
 +                default = value[match.start("default") : close]
 +                end = close + 1
@@ -526,10 +572,10 @@ index 667f2f2..38e191a 100644
              yield Literal(value=value[cursor:start])
 diff --git a/tests/test_regressions.py b/tests/test_regressions.py
 new file mode 100644
-index 0000000..536cf22
+index 0000000..2ec2dce
 --- /dev/null
 +++ b/tests/test_regressions.py
-@@ -0,0 +1,254 @@
+@@ -0,0 +1,296 @@
 +"""Regression tests: each test is one defect of python-dotenv 1.2.4."""
 +
 +import io
@@ -776,7 +822,8 @@ index 0000000..536cf22
 +        [sys.executable, str(archive)], cwd=tmp_path, capture_output=True, text=True
 +    )
 +    assert result.returncode == 0, result.stderr
-+    assert result.stdout.strip() == str(tmp_path / ".env")
++    # Nothing on disk calls find_dotenv, so the current directory is not searched.
++    assert result.stdout.strip() == ""
 +
 +
 +@pytest.mark.parametrize("text", ["QQ", "a\nb", "'a=b'=1", ""])
@@ -784,3 +831,44 @@ index 0000000..536cf22
 +    for key in ("QQ", "a", "b"):
 +        os.environ.pop(key, None)
 +    assert dotenv.load_dotenv(stream=io.StringIO(text)) is False
++
++
++@pytest.mark.parametrize(
++    "text",
++    ["q='abc\nb=2\nk=1\nk=1\n", "q='abc\nk='v'\nb=2\nc=x'y\n"],
++)
++def test_editing_never_drops_another_key(tmp_path, text):
++    env = tmp_path / ".env"
++    for edit in (
++        lambda: dotenv.set_key(env, "k", "v"),
++        lambda: dotenv.unset_key(env, "k"),
++    ):
++        env.write_text(text)
++        before = values(text)
++        try:
++            edit()
++        except ValueError:
++            assert env.read_text() == text
++        after = values(env.read_text())
++        before.pop("k", None)
++        after.pop("k", None)
++        assert after == before
++
++
++@pytest.mark.skipif(sys.platform == "win32", reason="needs a FIFO")
++def test_unset_key_reads_a_fifo_once(tmp_path):
++    fifo = tmp_path / ".env"
++    os.mkfifo(fifo)
++    writer = subprocess.Popen(["sh", "-c", 'echo k=1 > "$0"', str(fifo)])
++    assert dotenv.unset_key(fifo, "k") == (True, "k")
++    writer.wait(timeout=10)
++
++
++def test_hostile_nesting_is_not_quadratic():
++    values("x=" + "${a:-${}" * 40000)
++
++
++def test_cli_string_keeps_a_multi_word_action():
++    assert dotenv.get_cli_string(action="list --format=json") == (
++        "dotenv list --format=json"
++    )

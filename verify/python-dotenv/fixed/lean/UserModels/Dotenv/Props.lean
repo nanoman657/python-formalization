@@ -45,27 +45,30 @@ theorem parseStream_ne (text : Str) : ∀ b ∈ parseStream text, b.original ≠
 
 /-! ### `unset_key` and `set_key` leave the rest of the file alone -/
 
-/-- What `unset_key` leaves: every other binding, and the blank lines of the removed ones. -/
-def UnsetExact : Prop :=
-  ∀ raw key : Str,
-    unsetKey (some raw) key =
-      if (parseStream raw).any (fun b => b.key == some key) then
-        (some (bomOf raw ++ (parseStream raw).flatMap fun b =>
-          if b.key == some key then leadingBlank b.original else b.original), some true)
-      else (some raw, none)
+/-- Whatever the file, a successful `unset_key` keeps every other entry; it reports `True`
+exactly when the key was there, and otherwise leaves the file byte for byte. -/
+def UnsetKeepsOthers : Prop :=
+  ∀ (raw key out : Str) (r : Option Bool), unsetKey (some raw) key = .ok (some out, r) →
+    otherEntries out key = otherEntries raw key ∧
+    (r = some true ↔ (parseStream raw).any (fun b => b.key == some key) = true) ∧
+    (r = none → out = raw)
 
-theorem unsetExact : UnsetExact := fun _ _ => rfl
-
-/-- An `unset_key` that reports failure leaves the file byte for byte as it was. -/
-def UnsetFailedUnchanged : Prop :=
-  ∀ (raw key : Str), (unsetKey (some raw) key).2 = none → (unsetKey (some raw) key).1 = some raw
-
-theorem unsetFailedUnchanged : UnsetFailedUnchanged := by
-  intro raw key h
-  rw [unsetExact] at h ⊢
+theorem unsetKeepsOthers : UnsetKeepsOthers := by
+  intro raw key out r h
+  unfold unsetKey at h
+  dsimp only at h
   split at h
-  · cases h
-  · next hn => rw [if_neg hn]
+  · next hn =>
+    cases h
+    refine ⟨rfl, ⟨fun e => (by cases e), fun e => ?_⟩, fun _ => rfl⟩
+    rw [e] at hn
+    cases hn
+  · next hn =>
+    split at h
+    · cases h
+    · next ho =>
+      cases h
+      refine ⟨by simpa using ho, ⟨fun _ => by simpa using hn, fun _ => rfl⟩, fun e => (by cases e)⟩
 
 theorem bom_removeBom (s : Str) : bomOf s ++ removeBom s = s := by
   cases s with
@@ -210,7 +213,8 @@ theorem checkLine_ok {quote : Bool} {key value line : Str} {want : Option Str}
 theorem setKey_ok {mode : Str} {exportOn : Bool} {raw key value out : Str} {m : QuoteMode}
     (hm : quoteModeOf mode = .ok m) (h : setKey mode exportOn raw key value = .ok out) :
     ∃ want, checkLine (quoted m value) key value (lineOut m exportOn key value) = .ok want ∧
-      out = setText key (lineOut m exportOn key value) raw ∧ readsAs key want out = true := by
+      out = setText key (lineOut m exportOn key value) raw ∧ readsAs key want out = true ∧
+      otherEntries out key = otherEntries raw key := by
   unfold setKey at h
   rw [hm] at h
   cases hc : checkLine (quoted m value) key value (lineOut m exportOn key value) with
@@ -223,7 +227,8 @@ theorem setKey_ok {mode : Str} {exportOn : Bool} {raw key value out : Str} {m : 
       split at h
       · cases h
       · cases h
-        exact ⟨want, rfl, rfl, by simpa using hr⟩
+        rw [Bool.not_eq_true, Bool.or_eq_false_iff] at hr
+        exact ⟨want, rfl, rfl, by simpa using hr.1, by simpa using hr.2⟩
 
 /-- A successful `set_key` wrote exactly `setSpec`. -/
 def SetExact : Prop :=
@@ -233,7 +238,7 @@ def SetExact : Prop :=
 
 theorem setExact : SetExact := by
   intro mode exportOn raw key value out m hm h
-  obtain ⟨_, _, ho, _⟩ := setKey_ok hm h
+  obtain ⟨_, _, ho, _, _⟩ := setKey_ok hm h
   rw [ho, setText_spec]
 
 /-- Adding a new key keeps the existing file, BOM and line endings included, byte for byte. -/
@@ -271,89 +276,6 @@ theorem leadingBlank_split (s : Str) : ∃ tail, s = leadingBlank s ++ (tail ++ 
       unfold leadingBlank
       rw [← List.reverse_append, List.takeWhile_append_dropWhile, List.reverse_reverse]
     rw [← List.append_assoc, h, List.takeWhile_append_dropWhile]
-
-/-- Replacing a one-line entry keeps the number of lines in the file, so no blank line is lost. -/
-def SetKeepsLines : Prop :=
-  ∀ (raw key value out : Str), 10 ∉ key → 10 ∉ value →
-    -- every old entry of the key is one line once its blank lines are set aside
-    (∀ b ∈ parseStream raw, b.key = some key →
-      (b.original.drop (leadingBlank b.original).length).count 10 = 1) →
-    (∃ b ∈ parseStream raw, b.key = some key) →
-    setKey (cps "always") false raw key value = .ok out → out.count 10 = raw.count 10
-
-theorem count_quoteValue {v : Str} (h : 10 ∉ v) : (quoteValue v).count 10 = 0 := by
-  rw [List.count_eq_zero]
-  have key : ∀ (f : Nat → Str) (l : Str), (∀ c, (10 : Nat) ∈ f c → c = 10) → 10 ∉ l →
-      10 ∉ l.flatMap f := by
-    intro f l hf hl hm
-    rw [List.mem_flatMap] at hm
-    obtain ⟨c, hc, h10⟩ := hm
-    exact hl (hf c h10 ▸ hc)
-  have h1 : ∀ (a : Nat) (x : Str), 10 ∉ x → ∀ c,
-      (10 : Nat) ∈ (if c == a then x else [c]) → c = 10 := by
-    intro a x hx c hc
-    split at hc
-    · exact absurd hc hx
-    · simpa using (List.mem_singleton.mp hc).symm
-  have wrap : ∀ (q : Nat) (l : Str), q ≠ 10 → 10 ∉ l → 10 ∉ q :: l ++ [q] := by
-    intro q l hq hl hm
-    simp only [List.cons_append, List.mem_cons, List.mem_append, List.not_mem_nil,
-      or_false] at hm
-    rcases hm with hm | hm | hm
-    · exact hq hm.symm
-    · exact hl hm
-    · exact hq hm.symm
-  unfold quoteValue escapeValue
-  split
-  · exact wrap 34 _ (by decide) (key _ _ (h1 13 _ (by decide)) (key _ _ (h1 34 _ (by decide))
-      (key _ _ (h1 92 _ (by decide)) h)))
-  · exact wrap 39 _ (by decide) (key _ _ (h1 39 _ (by decide)) (key _ _ (h1 92 _ (by decide)) h))
-
-theorem setKeepsLines : SetKeepsLines := by
-  intro raw key value out hk hv hone ⟨b0, hb0, hk0⟩ ho
-  rw [setExact _ _ _ _ _ _ .always (by decide) ho]
-  have hany : (parseStream raw).any (fun b => b.key == some key) = true := by
-    rw [List.any_eq_true]; exact ⟨b0, hb0, by simp [hk0]⟩
-  have hline : (lineOut .always false key value).count 10 = 0 := by
-    have : quoted .always value = true := rfl
-    simp [lineOut, valueOut, this, List.count_eq_zero.mpr hk, count_quoteValue hv]
-  have hnl : (newlineOf (parseStream raw)).count 10 = 1 := by
-    unfold newlineOf; split <;> rfl
-  unfold setSpec
-  dsimp only
-  rw [hany, if_pos rfl]
-  conv => rhs; rw [← bom_removeBom raw, ← parseStream_flat raw]
-  simp only [List.count_append]
-  congr 1
-  have : ∀ l : List Binding, (∀ b ∈ l, b ∈ parseStream raw) →
-      (l.flatMap (fun b => if b.key == some key then
-          leadingBlank b.original ++ lineOut .always false key value ++
-            newlineOf (parseStream raw) else b.original)).count 10
-        = (l.flatMap (·.original)).count 10 := by
-    intro l
-    induction l with
-    | nil => intro _; rfl
-    | cons b t ih =>
-      intro hl
-      simp only [List.flatMap_cons, List.count_append]
-      rw [ih (fun c hc => hl c (by simp [hc]))]
-      congr 1
-      split
-      · next hb =>
-        have h1 := hone b (hl b (by simp)) (by simpa using hb)
-        obtain ⟨tail, hs, _, _⟩ := leadingBlank_split b.original
-        generalize htl : tail ++ b.original.dropWhile isSpace = rest at hs
-        have h2 : b.original.drop (leadingBlank b.original).length = rest := by
-          conv => lhs; arg 2; rw [hs]
-          exact List.drop_left' rfl
-        rw [h2] at h1
-        have h3 : b.original.count 10 = (leadingBlank b.original).count 10 + rest.count 10 := by
-          conv => lhs; rw [hs]
-          rw [List.count_append]
-        simp only [List.count_append, hline, hnl]
-        omega
-      · rfl
-  exact this _ (fun _ h => h)
 
 theorem snocInd {α : Type} {P : List α → Prop} (nil : P [])
     (append_singleton : ∀ l a, P l → P (l ++ [a])) (l : List α) : P l := by
@@ -521,82 +443,73 @@ theorem interpVar : InterpVar := by
   rw [interp_one _ env _ _ _ (matchVar_name name h) (by simp)]
   rfl
 
-theorem findClose_char (l c : Nat) (r : Str) (h125 : c ≠ 125) (h36 : c ≠ 36) :
-    findClose l (c :: r) = (findClose l r).map fun p => (c :: p.1, p.2) := by
-  conv => lhs; unfold findClose
-  split <;> simp_all
+theorem closeTable_length : ∀ s : Str, (closeTable s).length = s.length := by
+  intro s
+  induction s with
+  | nil => rfl
+  | cons c r ih => simp [closeTable, ih]
 
-theorem findClose_skip (l : Nat) : ∀ (m t : Str), 125 ∉ m → 36 ∉ m →
-    findClose l (m ++ t) = (findClose l t).map fun p => (m ++ p.1, p.2) := by
+/-- A character that is neither `}` nor the start of `${` passes the entry through. -/
+theorem closeTable_plain (c : Nat) (r : Str) (h125 : c ≠ 125) (h36 : c ≠ 36) :
+    ((closeTable (c :: r))[0]?).getD none = ((closeTable r)[0]?).getD none := by
+  have h1 : (c == 36) = false := by simpa using h36
+  have h2 : (c == 125) = false := by simpa using h125
+  simp [closeTable, h1, h2]
+
+theorem closeTable_skip : ∀ (m t : Str), 125 ∉ m → 36 ∉ m →
+    ((closeTable (m ++ t))[0]?).getD none = ((closeTable t)[0]?).getD none := by
   intro m
   induction m with
-  | nil => intro t _ _; simp
+  | nil => intro t _ _; rfl
   | cons c r ih =>
     intro t h1 h2
     simp only [List.mem_cons, not_or] at h1 h2
-    rw [List.cons_append, findClose_char _ _ _ (Ne.symm h1.1) (Ne.symm h2.1), ih t h1.2 h2.2]
-    cases findClose l t <;> simp
+    rw [List.cons_append, closeTable_plain _ _ (Ne.symm h1.1) (Ne.symm h2.1), ih t h1.2 h2.2]
 
-/-- With no `}` inside the default, `_find_close` either agrees with the regex or gives up. -/
-theorem findClose_flat : ∀ (l : Nat) (d : Str), 125 ∉ d →
-    findClose l (d ++ [125]) = none ∨ (l = 0 ∧ findClose l (d ++ [125]) = some (d, [])) := by
-  intro l d
-  induction d using snocInd with
+/-- The table of a suffix is the suffix of the table. -/
+theorem closeTable_drop : ∀ (a b : Str), (closeTable (a ++ b)).drop a.length = closeTable b := by
+  intro a
+  induction a with
+  | nil => intro b; rfl
+  | cons c r ih => intro b; simp [closeTable, ih]
+
+/-- In a default with no `}` followed by one, the only closing brace is that last one. -/
+theorem closeTable_flat : ∀ (d : Str), 125 ∉ d →
+    ∀ e ∈ closeTable (d ++ [125]), e = none ∨ e = some 1 := by
+  intro d
+  induction d with
   | nil =>
-    intro _
-    cases l with
-    | zero => exact Or.inr ⟨rfl, rfl⟩
-    | succ n => exact Or.inl rfl
-  | append_singleton d c _ =>
-    intro h
-    have gen : ∀ (k : Nat) (e : Str), e.length = k → ∀ l, 125 ∉ e →
-        findClose l (e ++ [125]) = none ∨ (l = 0 ∧ findClose l (e ++ [125]) = some (e, [])) := by
-      intro k
-      induction k using Nat.strongRecOn with
-      | ind k ih =>
-        intro e he l hn
-        match e, he, hn with
-        | [], _, _ =>
-          cases l with
-          | zero => exact Or.inr ⟨rfl, rfl⟩
-          | succ n => exact Or.inl rfl
-        | [x], _, hn =>
-          have hx : x ≠ 125 := fun e => hn (by simp [e])
-          have : findClose l ([x] ++ [125]) =
-              (findClose l [125]).map fun p => (x :: p.1, p.2) := by
-            show findClose l (x :: [125]) = _
-            conv => lhs; unfold findClose
-            split <;> simp_all
-          rw [this]
-          cases l with
-          | zero => exact Or.inr ⟨rfl, rfl⟩
-          | succ n => exact Or.inl rfl
-        | x :: y :: r, he, hn =>
-          have hx : x ≠ 125 := fun e => hn (by simp [e])
-          by_cases hxy : x = 36 ∧ y = 123
-          · obtain ⟨rfl, rfl⟩ := hxy
-            left
-            have hr : 125 ∉ r := fun m => hn (by simp [m])
-            rcases ih r.length (by simp at he; omega) r rfl (l + 1) hr with h | ⟨h, _⟩
-            · show findClose l (36 :: 123 :: (r ++ [125])) = none
-              rw [findClose, h]; rfl
-            · omega
-          · have : findClose l ((x :: y :: r) ++ [125]) =
-                (findClose l ((y :: r) ++ [125])).map fun p => (x :: p.1, p.2) := by
-              show findClose l (x :: y :: (r ++ [125])) = _
-              conv => lhs; unfold findClose
-              split
-              · simp_all
-              · simp_all
-              · next heq =>
-                obtain ⟨rfl, rfl⟩ := List.cons.inj heq
-                simp [hx]
-            rw [this]
-            have hr : 125 ∉ y :: r := fun m => hn (List.mem_cons_of_mem _ m)
-            rcases ih (y :: r).length (by simp at he ⊢; omega) (y :: r) rfl l hr with h | ⟨h, h'⟩
-            · rw [h]; exact Or.inl rfl
-            · rw [h']; exact Or.inr ⟨h, rfl⟩
-    exact gen _ _ rfl l h
+    intro _ e he
+    have : closeTable ([] ++ [125]) = [some 1] := by decide
+    rw [this] at he
+    exact Or.inr (by simpa using he)
+  | cons c r ih =>
+    intro h e he
+    simp only [List.mem_cons, not_or] at h
+    have hr := ih h.2
+    have get : ∀ i : Nat, ((closeTable (r ++ [125]))[i]?).getD none = none ∨
+        ((closeTable (r ++ [125]))[i]?).getD none = some 1 := by
+      intro i
+      cases hg : (closeTable (r ++ [125]))[i]? with
+      | none => exact Or.inl rfl
+      | some x => exact hr x (List.mem_of_getElem? hg)
+    have hc : (c == 125) = false := by simpa using (Ne.symm h.1)
+    rw [List.cons_append, closeTable] at he
+    simp only [List.mem_cons] at he
+    rcases he with he | he
+    · subst he
+      simp only [hc, Bool.false_eq_true, if_false]
+      split
+      · rcases get 1 with h1 | h1
+        · rw [h1]; exact Or.inl rfl
+        · rw [h1]
+          have : (closeTable (r ++ [125]))[(r ++ [125]).length - (1 - 1)]? = none := by
+            apply List.getElem?_eq_none
+            rw [closeTable_length]; omega
+          simp only [Option.bind_some, this]
+          exact Or.inl rfl
+      · exact get 0
+    · exact hr e he
 
 /-- `${NAME:-d}` gives a non-empty value of `NAME`, else `d`. -/
 def InterpDefault : Prop :=
@@ -610,7 +523,7 @@ theorem matchVar_default (name u : Str) (h : ∀ c ∈ name, isNameChar c = true
     matchVar (36 :: 123 :: (name ++ 58 :: 45 :: u)) =
       match u.dropWhile (· != 125) with
       | 125 :: t =>
-        match findClose 0 u with
+        match closeAt u with
         | some (d', t') => some (name, some d', t')
         | none => some (name, some (u.takeWhile (· != 125)), t)
       | _ => none := by
@@ -630,11 +543,26 @@ theorem interpDefault : InterpDefault := by
     rw [List.takeWhile_append_of_pos hd']; simp
   have h4 : (d ++ [125]).dropWhile (· != 125) = [125] := by
     rw [List.dropWhile_append_of_pos hd']; simp
+  have hclose : closeAt (d ++ [125]) = none ∨ closeAt (d ++ [125]) = some (d, []) := by
+    unfold closeAt
+    have : ((closeTable (d ++ [125]))[0]?).getD none = none ∨
+        ((closeTable (d ++ [125]))[0]?).getD none = some 1 := by
+      cases hg : (closeTable (d ++ [125]))[0]? with
+      | none => exact Or.inl rfl
+      | some x => exact closeTable_flat d hd x (List.mem_of_getElem? hg)
+    rcases this with h | h
+    · rw [h]; exact Or.inl rfl
+    · rw [h]
+      right
+      have e1 : (d ++ [125]).take ((d ++ [125]).length - 1) = d := by simp
+      have e2 : (d ++ [125]).drop ((d ++ [125]).length - 1 + 1) = [] :=
+        List.drop_eq_nil_of_le (by simp)
+      simp [e1, e2]
   have hm : matchVar (36 :: 123 :: name ++ 58 :: 45 :: d ++ [125]) = some (name, some d, []) := by
     have e : 36 :: 123 :: name ++ 58 :: 45 :: d ++ [125]
         = 36 :: 123 :: (name ++ 58 :: 45 :: (d ++ [125])) := by simp
     rw [e, matchVar_default _ _ h, h4]
-    rcases findClose_flat 0 d hd with hf | ⟨_, hf⟩ <;> simp only [hf, h3]
+    rcases hclose with hf | hf <;> simp only [hf, h3]
   unfold interpolate
   rw [interp_one _ env _ _ _ hm (by simp)]
   simp only [Atom.resolve]
@@ -684,12 +612,43 @@ theorem nestedDefault : NestedDefault := by
       have : 36 :: 123 :: (m ++ [125, 125]) = (36 :: 123 :: m) ++ [125, 125] := by simp
       rw [this, List.dropWhile_append_of_pos hm']
       rfl
-    have hf : findClose 0 (36 :: 123 :: (m ++ [125, 125]))
+    have hf : closeAt (36 :: 123 :: (m ++ [125, 125]))
         = some (36 :: 123 :: m ++ [125], []) := by
-      rw [findClose, findClose_skip _ m _ hm125 hm36]
-      have : findClose (0 + 1) [125, 125] = some ([125], []) := by decide
-      rw [this]
-      simp
+      have h0 : ((closeTable (m ++ [125, 125]))[0]?).getD none = some 2 := by
+        rw [closeTable_skip m _ hm125 hm36]; decide
+      -- the entry for the text after the first closing brace
+      have h1 : (closeTable (123 :: (m ++ [125, 125])))[(123 :: (m ++ [125, 125])).length - (2 - 1)]?
+          = some (some 1) := by
+        have e : 123 :: (m ++ [125, 125]) = (123 :: m ++ [125]) ++ [125] := by simp
+        have hl : (123 :: (m ++ [125, 125])).length - (2 - 1) = (123 :: m ++ [125]).length := by
+          simp
+        have hd := closeTable_drop (123 :: m ++ [125]) [125]
+        have : (closeTable (123 :: m ++ [125] ++ [125]))[(123 :: m ++ [125]).length]?
+            = ((closeTable (123 :: m ++ [125] ++ [125])).drop (123 :: m ++ [125]).length)[0]? := by
+          rw [List.getElem?_drop, Nat.add_zero]
+        rw [hl, e, this, hd]
+        decide
+      have h2 : ((closeTable (36 :: 123 :: (m ++ [125, 125])))[0]?).getD none = some 1 := by
+        have t1 : ((closeTable (123 :: (m ++ [125, 125])))[1]?).getD none = some 2 := by
+          have : (closeTable (123 :: (m ++ [125, 125])))[1]?
+              = (closeTable (m ++ [125, 125]))[0]? := by
+            conv => lhs; unfold closeTable
+            rfl
+          rw [this, h0]
+        have hc : ((36 : Nat) == 36 && (123 :: (m ++ [125, 125])).head? == some 123) = true := rfl
+        rw [closeTable]
+        simp only [hc, if_true, List.getElem?_cons_zero, Option.getD_some, t1, Option.bind_some,
+          h1]
+      unfold closeAt
+      rw [h2]
+      have e : 36 :: 123 :: (m ++ [125, 125]) = (36 :: 123 :: m ++ [125]) ++ [125] := by simp
+      have e1 : ((36 :: 123 :: m ++ [125]) ++ [125]).take
+          (((36 :: 123 :: m ++ [125]) ++ [125]).length - 1) = 36 :: 123 :: m ++ [125] := by
+        rw [List.take_left' (by simp)]
+      have e2 : ((36 :: 123 :: m ++ [125]) ++ [125]).drop
+          (((36 :: 123 :: m ++ [125]) ++ [125]).length - 1 + 1) = [] :=
+        List.drop_eq_nil_of_le (by simp)
+      simp only [e, Option.map_some, e1, e2]
     rw [e, matchVar_default _ _ hn, hd]
     simp only [hf]
   unfold interpolate
@@ -1120,7 +1079,7 @@ def SetThenGet : Prop :=
 
 theorem setThenGet : SetThenGet := by
   intro environ mode m exportOn raw key value out hm hq h
-  obtain ⟨want, hc, _, hr⟩ := setKey_ok hm h
+  obtain ⟨want, hc, _, hr, _⟩ := setKey_ok hm h
   obtain ⟨hw, hv⟩ := checkLine_ok hc hq
   subst hw
   have hfind : (parsePairs (universalNewlines out)).find key = some (some value) := by
@@ -1317,6 +1276,13 @@ theorem setGetNew : SetGetNew := by
     unfold readsAs
     rw [hread]
     simp
+  have hothers : otherEntries (lineOut .always false key value ++ [10]) key
+      = otherEntries [] key := by
+    have : otherEntries [] key = [] := rfl
+    rw [this]
+    unfold otherEntries
+    rw [hread]
+    simp
   have hout : setKey (cps "always") false [] key value
       = .ok (lineOut .always false key value ++ [10]) := by
     have hm : quoteModeOf (cps "always") = .ok .always := by decide
@@ -1327,8 +1293,8 @@ theorem setGetNew : SetGetNew := by
       >>= fun want => _) = _
     rw [hq, hcheck]
     show (if _ then _ else if _ then _ else _) = _
-    rw [hset, hreads, hs]
-    rfl
+    rw [hset, hreads, hothers, hs]
+    simp
   exact ⟨_, hout, setThenGet environ _ .always false [] key value _ (by decide) rfl hout⟩
 
 /-! ### Loading into the environment -/
@@ -1380,9 +1346,11 @@ theorem setLoop_other (override : Bool) (k : Str) : ∀ (d environ : Env) (l : B
         · exact ih _ _ hr
         · rw [ih _ _ hr, find_dictSet _ _ _ _ hne]
 
-theorem setLoop_sets (k v : Str) (hu : k.any unencodable = false) (hp : putenvError k v = none) :
+theorem setLoop_sets (override : Bool) (k v : Str) (hu : k.any unencodable = false)
+    (hp : putenvError k v = none) :
     ∀ (d environ : Env) (l : Bool), (d.map (·.1)).Nodup → (k, some v) ∈ d →
-    environ.find k = none → (setLoop false environ d l).1.find k = some (some v) := by
+    (override = true ∨ environ.find k = none) →
+    (setLoop override environ d l).1.find k = some (some v) := by
   intro d
   induction d with
   | nil => intro _ _ _ h; simp at h
@@ -1393,13 +1361,14 @@ theorem setLoop_sets (k v : Str) (hu : k.any unencodable = false) (hp : putenvEr
     simp only [List.mem_cons] at hm
     rcases hm with hm | hm
     · cases hm
-      have hskip : ((environ.find k).isSome && !false) = false := by simp [hk]
+      have hskip : ((environ.find k).isSome && !override) = false := by
+        rcases hk with hk | hk <;> simp [hk]
       unfold setLoop
       rw [hu, hskip]
       simp only [Bool.false_eq_true, if_false]
       rw [hp]
       dsimp only
-      rw [setLoop_other false k r _ _ (fun p hp e => hnd.1 (e ▸ List.mem_map_of_mem hp)),
+      rw [setLoop_other override k r _ _ (fun p hp e => hnd.1 (e ▸ List.mem_map_of_mem hp)),
         find_dictSet_self]
     · have hne : k ≠ n := fun e => hnd.1 (e ▸ List.mem_map_of_mem (f := (·.1)) hm)
       unfold setLoop
@@ -1411,26 +1380,14 @@ theorem setLoop_sets (k v : Str) (hu : k.any unencodable = false) (hp : putenvEr
         · exact ih _ _ hnd.2 hm hk
         · split
           · exact ih _ _ hnd.2 hm hk
-          · exact ih _ _ hnd.2 hm (by rw [find_dictSet _ _ _ _ hne]; exact hk)
-
-/-- With `override=False` nothing existing changes, and each acceptable new entry is set
-whatever the other entries are. -/
-def LoadNoOverride : Prop :=
-  ∀ (environ d : Env),
-    (∀ k, (environ.find k).isSome → (setAsEnv false environ d).1.find k = environ.find k) ∧
-    ((d.map (·.1)).Nodup →
-      -- without surrogates, different names are different environment variables
-      (∀ p ∈ d, p.1.any isSurrogate = false) →
-      ∀ k v, (k, some v) ∈ d → k.any unencodable = false → putenvError k v = none →
-        environ.find k = none → (setAsEnv false environ d).1.find k = some (some v))
+          · refine ih _ _ hnd.2 hm ?_
+            rcases hk with hk | hk
+            · exact Or.inl hk
+            · exact Or.inr (by rw [find_dictSet _ _ _ _ hne]; exact hk)
 
 theorem loadKeeps (environ d : Env) (k : Str) (h : (environ.find k).isSome) :
     (setAsEnv false environ d).1.find k = environ.find k :=
   setLoop_keeps k d environ false h
-
-theorem loadNoOverride : LoadNoOverride :=
-  fun environ d => ⟨fun k h => loadKeeps environ d k h,
-    fun hnd _ k v hm hu hp hk => setLoop_sets k v hu hp d environ false hnd hm hk⟩
 
 theorem find_isSome_dictSet (d : Env) (n k : Str) (v : Option Str) (h : (d.find k).isSome) :
     ((dictSet d n v).find k).isSome := by
@@ -1523,83 +1480,119 @@ theorem setLoop_bare (override : Bool) : ∀ (d environ : Env), (∀ p ∈ d, p.
     · simpa using ih environ hr
     · exact ih _ hr
 
-/-- `load_dotenv`'s result: `True` only if some name with a value in the file is in the
-environment afterwards, `False` when the file gives no name a value, and, if none of the
-names existed before, `True` only if the environment changed. -/
-def LoadTrueSets : Prop :=
+/-- An entry `load_dotenv` can apply to `environ`: it has a value, its name encodes, and
+it is either already there (and not to be overridden) or acceptable to `putenv`. -/
+def Applies (override : Bool) (environ : Env) (p : Str × Option Str) : Prop :=
+  p.1.any unencodable = false ∧ ∃ v, p.2 = some v ∧
+    (((environ.find p.1).isSome = true ∧ override = false) ∨ putenvError p.1 v = none)
+
+theorem setLoop_result (override : Bool) : ∀ (d environ : Env) (l : Bool), (d.map (·.1)).Nodup →
+    ((setLoop override environ d l).2 = true ↔ l = true ∨ ∃ p ∈ d, Applies override environ p) := by
+  intro d
+  induction d with
+  | nil => intro environ l _; simp [setLoop]
+  | cons p r ih =>
+    intro environ l hnd
+    obtain ⟨n, v⟩ := p
+    simp only [List.map_cons, List.nodup_cons] at hnd
+    -- setting `n` does not change what applies among the rest
+    have same : ∀ w, (∃ p ∈ r, Applies override (dictSet environ n w) p) ↔
+        ∃ p ∈ r, Applies override environ p := by
+      intro w
+      have : ∀ p ∈ r, (dictSet environ n w).find p.1 = environ.find p.1 := fun p hp =>
+        find_dictSet _ _ _ _ (fun e => hnd.1 (e ▸ List.mem_map_of_mem hp))
+      constructor <;> rintro ⟨p, hp, h⟩ <;> refine ⟨p, hp, ?_⟩ <;>
+        unfold Applies at h ⊢ <;> simpa [this p hp] using h
+    simp only [List.mem_cons, exists_eq_or_imp]
+    unfold setLoop
+    by_cases hu : n.any unencodable = true
+    · rw [if_pos hu, ih _ _ hnd.2]
+      have : ¬Applies override environ (n, v) := by
+        intro h; unfold Applies at h; rw [h.1] at hu; cases hu
+      simp [this]
+    rw [if_neg hu]
+    have hu' : n.any unencodable = false := by simpa using hu
+    by_cases hs : ((environ.find n).isSome && !override) = true
+    · rw [if_pos hs, ih _ _ hnd.2]
+      rw [Bool.and_eq_true, Bool.not_eq_true'] at hs
+      have : Applies override environ (n, v) ↔ v.isSome = true := by
+        unfold Applies
+        cases v <;> simp [hu', hs.1, hs.2]
+      rw [this, Bool.or_eq_true, or_assoc]
+    rw [if_neg hs]
+    have hs' : ¬((environ.find n).isSome = true ∧ override = false) := by
+      intro h; apply hs; simp [h.1, h.2]
+    cases v with
+    | none =>
+      dsimp only
+      rw [ih _ _ hnd.2]
+      have : ¬Applies override environ (n, none) := by
+        intro ⟨_, v, h, _⟩; cases h
+      simp [this]
+    | some w =>
+      dsimp only
+      have : Applies override environ (n, some w) ↔ putenvError n w = none := by
+        unfold Applies
+        simp only [hu', true_and, Option.some.injEq, exists_eq_left']
+        exact ⟨fun h => h.resolve_left hs', Or.inr⟩
+      cases he : putenvError n w with
+      | some x =>
+        dsimp only
+        rw [ih _ _ hnd.2, this, he]
+        simp
+      | none =>
+        dsimp only
+        rw [ih _ _ hnd.2, this, he, same]
+        simp
+
+/-- `load_dotenv` on any entries: it returns, a bad entry stops nothing, every acceptable
+entry is set unless it exists and is not to be overridden, existing variables otherwise stay,
+and the result is `True` exactly when some entry applies. -/
+def LoadEntries : Prop :=
   ∀ (override : Bool) (environ d : Env),
-    ((setAsEnv override environ d).2 = .ok true →
-      ∃ k v, (k, some v) ∈ d ∧ ((setAsEnv override environ d).1.find k).isSome) ∧
-    ((∀ p ∈ d, p.2 = none) → (setAsEnv override environ d).2 = .ok false) ∧
-    ((∀ p ∈ d, environ.find p.1 = none) → (setAsEnv override environ d).2 = .ok true →
-      (setAsEnv override environ d).1 ≠ environ)
+    (d.map (·.1)).Nodup →
+    -- without surrogates, different names are different environment variables
+    (∀ p ∈ d, p.1.any isSurrogate = false) →
+    (∃ b, (setAsEnv override environ d).2 = .ok b ∧
+      (b = true ↔ ∃ p ∈ d, Applies override environ p)) ∧
+    (∀ k v, (k, some v) ∈ d → k.any unencodable = false → putenvError k v = none →
+      (override = true ∨ environ.find k = none) →
+      (setAsEnv override environ d).1.find k = some (some v)) ∧
+    (∀ k, override = false → (environ.find k).isSome →
+      (setAsEnv override environ d).1.find k = environ.find k)
 
-theorem loadTrueSets : LoadTrueSets := by
-  intro override environ d
-  have h1 : (setAsEnv override environ d).2 = .ok true →
-      ∃ k v, (k, some v) ∈ d ∧ ((setAsEnv override environ d).1.find k).isSome := by
-    intro h
-    have h' : (setLoop override environ d false).2 = true := Except.ok.inj h
-    rcases setLoop_true override d environ false h' with h | h
-    · cases h
-    · exact h
-  refine ⟨h1, fun h => congrArg Except.ok (setLoop_bare override d environ h), fun hn h e => ?_⟩
-  obtain ⟨k, v, hm, hf⟩ := h1 h
-  rw [e, hn (k, some v) hm] at hf
-  cases hf
+theorem loadEntries : LoadEntries := by
+  intro override environ d hnd _
+  refine ⟨⟨_, rfl, ?_⟩, fun k v hm hu hp hk => setLoop_sets override k v hu hp d environ false hnd hm hk,
+    fun k ho h => ?_⟩
+  · rw [setLoop_result override d environ false hnd]
+    simp
+  · subst ho; exact loadKeeps environ d k h
 
-/-- Loading any file text returns, whatever names and values it holds. -/
-def LoadReturns : Prop :=
-  ∀ (override interp : Bool) (environ : Env) (text : Str) (disabled : Bool),
-    loadDisabled ((environ.find (cps "PYTHON_DOTENV_DISABLED")).getD none) = .ok disabled →
-    ∃ b, (loadDotenv override interp environ text).2 = .ok b
-
-theorem loadReturns : LoadReturns := by
-  intro override interp environ text disabled h
+/-- A whole `load_dotenv` returns for any text. -/
+theorem loadReturns (override interp : Bool) (environ : Env) (text : Str) (disabled : Bool)
+    (h : loadDisabled ((environ.find (cps "PYTHON_DOTENV_DISABLED")).getD none) = .ok disabled) :
+    ∃ b, (loadDotenv override interp environ text).2 = .ok b := by
   unfold loadDotenv
   rw [h]
   cases disabled
   · exact ⟨_, rfl⟩
   · exact ⟨_, rfl⟩
 
-def truthyWords : List Str := [cps "1", cps "true", cps "t", cps "yes", cps "y"]
-
-def LoadDisabled : Prop :=
-  ∀ (override interp : Bool) (environ : Env) (text v f : Str),
-    (environ.find (cps "PYTHON_DOTENV_DISABLED")).getD none = some v →
-    UnicodeObj.unicodeCasefold v = .ok f →
-    (f ∈ truthyWords → loadDotenv override interp environ text = (environ, .ok false)) ∧
-    (f ∉ truthyWords → loadDotenv override interp environ text =
-      setAsEnv override environ (dotenvDict interp override environ text))
-
-theorem loadDisabledProp : LoadDisabled := by
-  intro override interp environ text v f hv hf
-  have : loadDisabled (some v) = .ok (truthyWords.contains f) := by
-    unfold loadDisabled
-    dsimp only
-    rw [hf]
-    rfl
-  unfold loadDotenv
-  rw [hv, this]
-  constructor
-  · intro h
-    have : truthyWords.contains f = true := by simpa using h
-    rw [this]
-  · intro h
-    have : truthyWords.contains f = false := by simpa using h
-    rw [this]
-
+/-- Any failing file operation leaves the target unchanged; with none failing it holds the
+new content; and unless deleting it fails too, no temporary file is left. -/
 def RewriteAtomic : Prop :=
   ∀ (r : FsRun) (old new : Str),
     ((rewriteRun r old new).exc ≠ none → (rewriteRun r old new).content = old) ∧
     ((rewriteRun r old new).exc = none → (rewriteRun r old new).content = new) ∧
     (r.openSource = none → r.lstat = none → r.mkTemp = none → r.body = none →
       r.close = none → r.chmod = none → r.replace = none →
-      rewriteRun r old new = ⟨new, none, false⟩)
+      rewriteRun r old new = ⟨new, none, false⟩) ∧
+    (r.discardFails = false → (rewriteRun r old new).tempLeft = false)
 
 theorem rewriteAtomic : RewriteAtomic := by
   intro r old new
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
   · unfold rewriteRun
     dsimp only
     repeat' split
@@ -1610,17 +1603,11 @@ theorem rewriteAtomic : RewriteAtomic := by
     all_goals simp
   · intro a b c d e f g
     simp [rewriteRun, a, b, c, d, e, f, g, Option.or]
-
-/-- No outcome of the file operations leaves the temporary file behind. -/
-def NoTempLeft : Prop :=
-  ∀ (r : FsRun) (old new : Str), (rewriteRun r old new).tempLeft = false
-
-theorem noTempLeft : NoTempLeft := by
-  intro r old new
-  unfold rewriteRun
-  dsimp only
-  repeat' split
-  all_goals rfl
+  · intro h
+    unfold rewriteRun
+    dsimp only
+    repeat' split
+    all_goals simp [h]
 
 /-! ### `find_dotenv` -/
 

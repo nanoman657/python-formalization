@@ -187,6 +187,11 @@ def readsAs (key : Str) (want : Option Str) (content : Str) : Bool :=
   | some b => b.value == want
   | none => false
 
+/-- `_other_entries`: every entry for a name other than `key`, in order. -/
+def otherEntries (text key : Str) : Env :=
+  (readBack text).filterMap fun b =>
+    b.key.bind fun k => if k == key then none else some (k, b.value)
+
 /-- `set_key` on an existing or absent (`[]`) file with raw text `raw`: the new text.
 An error leaves the file unchanged (`rewrite`). -/
 def setKey (mode : Str) (exportOn : Bool) (raw key value : Str) : Py Str := do
@@ -194,21 +199,26 @@ def setKey (mode : Str) (exportOn : Bool) (raw key value : Str) : Py Str := do
   let line := lineOut m exportOn key value
   let want ← checkLine (quoted m value) key value line
   let content := setText key line raw
-  if !readsAs key want content then .error (.valueError "~file is malformed")
+  if !readsAs key want content || otherEntries content key != otherEntries raw key then
+    .error (.valueError "~file is malformed")
   else if line.any isSurrogate then .error (.named "UnicodeEncodeError" "~")
   else .ok content
 
+/-- What `unset_key` writes when the key is there. -/
+def unsetText (key raw : Str) : Str :=
+  bomOf raw ++ (parseStream raw).flatMap fun b =>
+    if b.key == some key then leadingBlank b.original else b.original
+
 /-- `unset_key`. `raw = none` is a missing file. Returns the file afterwards and the
-first element of the result tuple. -/
-def unsetKey (raw : Option Str) (key : Str) : Option Str × Option Bool :=
+first element of the result tuple; an error leaves the file unchanged. -/
+def unsetKey (raw : Option Str) (key : Str) : Py (Option Str × Option Bool) :=
   match raw with
-  | none => (none, none)
+  | none => .ok (none, none)
   | some raw =>
-    let bs := parseStream raw
-    if bs.any (fun b => b.key == some key) then
-      (some (bomOf raw ++ bs.flatMap fun b =>
-        if b.key == some key then leadingBlank b.original else b.original), some true)
-    else (some raw, none)
+    if !(parseStream raw).any (fun b => b.key == some key) then .ok (some raw, none)
+    else if otherEntries (unsetText key raw) key != otherEntries raw key then
+      .error (.valueError "~file is malformed")
+    else .ok (some (unsetText key raw), some true)
 
 /-- Outcomes of the file operations of `rewrite`. `regular` is `S_ISREG` of the
 `lstat` result; `close` is the flush and close done on leaving `with temp_file`. -/
@@ -221,6 +231,8 @@ structure FsRun where
   close : Option PyExc
   chmod : Option PyExc
   replace : Option PyExc
+  /-- `_discard_temp_file` cannot delete the file; it logs and returns. -/
+  discardFails : Bool
 
 structure RewriteResult (α : Type) where
   content : α
@@ -228,8 +240,7 @@ structure RewriteResult (α : Type) where
   tempLeft : Bool
   deriving Repr, DecidableEq
 
-/-- `rewrite`. One handler covers everything after the temporary file is made. A failing
-`_discard_temp_file` is not modelled. -/
+/-- `rewrite`. One handler covers everything after the temporary file is made.  -/
 def rewriteRun {α : Type} (r : FsRun) (old new : α) : RewriteResult α :=
   let opened : Option PyExc :=
     match r.openSource with
@@ -243,13 +254,13 @@ def rewriteRun {α : Type} (r : FsRun) (old new : α) : RewriteResult α :=
     | some e => ⟨old, some e, false⟩
     | none =>
       match r.close.or r.body with
-      | some e => ⟨old, some e, false⟩
+      | some e => ⟨old, some e, r.discardFails⟩
       | none =>
         match (if hasMode then r.chmod else none) with
-        | some e => ⟨old, some e, false⟩
+        | some e => ⟨old, some e, r.discardFails⟩
         | none =>
           match r.replace with
-          | some e => ⟨old, some e, false⟩
+          | some e => ⟨old, some e, r.discardFails⟩
           | none => ⟨new, none, false⟩
 
 /-! ### `find_dotenv` -/
@@ -260,7 +271,7 @@ structure Frame where
   deriving Repr, DecidableEq
 
 /-- The frame walk of `find_dotenv`: the first eligible frame, or `none` when the stack
-runs out, in which case the current directory is used. -/
+runs out. -/
 def walkFrames (self : Str) : List Frame → Option Str
   | [] => none
   | f :: back =>
@@ -275,5 +286,13 @@ def findUp (isFileOrFifo : Str → Bool) (join : Str → Str) (raiseMissing : Bo
   | d :: ds =>
     if isFileOrFifo (join d) then .ok (join d)
     else findUp isFileOrFifo join raiseMissing ds
+
+/-- `find_dotenv` when it searches from the calling file. `ancestors` is `_walk_to_root`
+of that file's directory. With no such file it gives up instead of searching anywhere. -/
+def findDotenv (self : Str) (stack : List Frame) (ancestors : Str → List Str)
+    (isFileOrFifo : Str → Bool) (join : Str → Str) (raiseMissing : Bool) : Py Str :=
+  match walkFrames self stack with
+  | none => if raiseMissing then .error (.named "OSError" "File not found") else .ok []
+  | some f => findUp isFileOrFifo join raiseMissing (ancestors f)
 
 end Dotenv

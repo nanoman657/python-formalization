@@ -19,20 +19,25 @@ inductive Atom where
 /-- `[^\}:]`, variables.py:8. -/
 def isNameChar (c : Nat) : Bool := !(c == 125 || c == 58)
 
-/-- `_find_close`: the body of a default and the text after the `}` that closes it,
-counting nested `${`. -/
-def findClose : Nat → Str → Option (Str × Str)
-  | _, [] => none
-  | level, 36 :: 123 :: r =>
-    (findClose (level + 1) r).map fun p => (36 :: 123 :: p.1, p.2)
-  | level, c :: r =>
-    if c == 125 then
-      match level with
-      | 0 => some ([], r)
-      | l + 1 => (findClose l r).map fun p => (c :: p.1, p.2)
-    else (findClose level r).map fun p => (c :: p.1, p.2)
+/-- `_closing_braces`, one entry per suffix of the value, built right to left. An entry
+`some k` says the closing `}` is where the last `k` characters begin. -/
+def closeTable : Str → List (Option Nat)
+  | [] => []
+  | c :: r =>
+    let t := closeTable r
+    let e :=
+      if c == 36 && r.head? == some 123 then
+        -- inner = closes[index + 2]; closes[inner + 1]
+        ((t[1]?).getD none).bind fun k => (t[r.length - (k - 1)]?).getD none
+      else if c == 125 then some (r.length + 1)
+      else (t[0]?).getD none
+    e :: t
 
-/-- `_posix_variable` tried at the head of `s`, then the `_find_close` adjustment of
+/-- `closes[default start]`: the default's body and the text after its closing brace. -/
+def closeAt (u : Str) : Option (Str × Str) :=
+  (((closeTable u)[0]?).getD none).map fun k => (u.take (u.length - k), u.drop (u.length - k + 1))
+
+/-- `_posix_variable` tried at the head of `s`, then the `closes` adjustment of
 `parse_variables`: name, default, and the text after the match. -/
 def matchVar : Str → Option (Str × Option Str × Str)
   | 36 :: 123 :: r =>
@@ -43,7 +48,7 @@ def matchVar : Str → Option (Str × Option Str × Str)
       let d := u.takeWhile (· != 125)
       match u.dropWhile (· != 125) with
       | 125 :: t =>
-        match findClose 0 u with
+        match closeAt u with
         | some (d', t') => some (name, some d', t')
         | none => some (name, some d, t)
       | _ => none

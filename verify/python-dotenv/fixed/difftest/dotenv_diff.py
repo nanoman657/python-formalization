@@ -56,6 +56,9 @@ def line(rng: random.Random) -> str:
 
 
 def doc(rng: random.Random) -> str:
+    if rng.random() < 0.08:
+        return "".join(rng.choice(["q='abc\n", "k=1\n", "b=2\n", "k='v'\n", "c=x'y\n", "k=\"\n",
+                                   "a=\"z\n", "\n"]) for _ in range(rng.randint(1, 6)))
     if rng.random() < 0.4:
         return text(rng, 40)
     parts = []
@@ -167,9 +170,16 @@ def gen(fn: str, rng: random.Random):
         p.unlink(missing_ok=True)
         if raw is not None:
             p.write_bytes(raw.encode())
-        removed, _ = dotenv.unset_key(p, k)
-        after = p.read_bytes().decode() if p.exists() else None
-        return {"raw": cps(raw), "key": cps(k)}, ok([cps(after), removed])
+        before = p.read_bytes() if p.exists() else None
+        try:
+            removed, _ = dotenv.unset_key(p, k)
+        except ValueError as x:
+            assert p.read_bytes() == before and not list(TMP.glob(".tmp_*"))
+            res = exc(x)
+            res["msg"] = "~"
+        else:
+            res = ok([cps(p.read_bytes().decode() if p.exists() else None), removed])
+        return {"raw": cps(raw), "key": cps(k)}, res
     if fn == "cli_string":
         pick = lambda: rng.choice([None, "", text(rng, 6), "set", "a b", " x ", "v"])
         a = {n: pick() for n in ["path", "action", "key", "value", "quote"]}
@@ -287,6 +297,15 @@ def gen(fn: str, rng: random.Random):
         def make_temp(*a, **k):
             return FailingClose(guard("mktemp", real_tmp)(*a, **k))
 
+        discard_fails = rng.random() < 0.3
+
+        def no_unlink(self, *a, **k):
+            raise OSError("cannot unlink")
+
+        extra = [mock.patch.object(Path, "unlink", no_unlink),
+                 mock.patch.object(Path, "chmod", lambda *a, **k: None)] if discard_fails else []
+        for x in extra:
+            x.start()
         raised = None
         with mock.patch("builtins.open", guard("open", real_open)), \
              mock.patch.object(os, "lstat", guard("lstat", real_lstat)), \
@@ -300,8 +319,10 @@ def gen(fn: str, rng: random.Random):
                     dest.write("new")
             except Exception as x:
                 raised = type(x).__name__
+        for x in extra:
+            x.stop()
         left = any(d.glob(".tmp_*"))
-        fields = dict(errs, regular=regular, old=cps("old"), new=cps("new"))
+        fields = dict(errs, discard_fails=discard_fails, regular=regular, old=cps("old"), new=cps("new"))
         return fields, ok([cps(p.read_text()), raised, left])
     if fn == "walk_frames":
         self_file = dotenv.main.__file__
@@ -331,8 +352,8 @@ def gen(fn: str, rng: random.Random):
         for name in reversed(chain):
             stack.append([cps(name), not hide and os.path.exists(name)])
         stack.append([cps(here), not hide])
-        expected = seen[0]
-        return {"self": cps(self_file), "stack": stack}, ok(cps(expected)), "dirname"
+        expected = cps(seen[0]) if seen else None
+        return {"self": cps(self_file), "stack": stack}, ok(expected), "dirname"
     if fn == "find_up":
         root = Path(tempfile.mkdtemp(dir=TMP))
         d = root
@@ -383,8 +404,8 @@ def main() -> int:
         proc.stdin.flush()
         got = json.loads(proc.stdout.readline())
         if len(case) == 3 and "ok" in got:  # walk_frames: the model returns the file, Python its dirname
-            got = {"ok": cps(os.getcwd() if got["ok"] is None else
-                             os.path.dirname(os.path.abspath("".join(map(chr, got["ok"])))))}
+            if got["ok"] is not None:
+                got = {"ok": cps(os.path.dirname(os.path.abspath("".join(map(chr, got["ok"])))))}
         if fn in ("load", "run_env") and "ok" in got:
             if fn == "load":
                 got = {"ok": [sorted(got["ok"][0]), got["ok"][1]]}

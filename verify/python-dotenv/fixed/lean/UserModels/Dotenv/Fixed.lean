@@ -1,4 +1,4 @@
-import UserModels.Dotenv.Props
+import UserModels.Dotenv.Edit
 import PyLean.TextLibs.ShlexProps
 
 /-! The remaining promises 1.2.4 broke, proven of the patched code. -/
@@ -192,7 +192,7 @@ def cliArgs (path action key value quote : Option Str) : List Str :=
   (if truthy quote then [cps "-q", quote.getD []] else []) ++
   (if truthy path then [cps "-f", path.getD []] else []) ++
   (if truthy action then
-    [action.getD []] ++
+    pyWords (action.getD []) ++
     (if truthy key then [key.getD []] ++ (match value with | some v => [v] | none => [])
      else [])
   else [])
@@ -200,7 +200,7 @@ def cliArgs (path action key value quote : Option Str) : List Str :=
 def cliPieces (path action key value quote : Option Str) : List (Str × Str) :=
   flagPieces "-q" quote ++ flagPieces "-f" path ++
   (if truthy action then
-    [(quoteS (action.getD []), action.getD [])] ++
+    (pyWords (action.getD [])).map (fun w => (quoteS w, w)) ++
     (if truthy key then
       [(quoteS (key.getD []), key.getD [])] ++
       (match value with | some v => [valuePiece v] | none => [])
@@ -209,6 +209,10 @@ def cliPieces (path action key value quote : Option Str) : List (Str × Str) :=
 
 theorem intercalate_flag (a b c : Str) (l : List Str) :
     List.intercalate [32] (a :: (b ++ [32] ++ c) :: l) = List.intercalate [32] (a :: b :: c :: l) := by
+  cases l <;> simp [List.intercalate_cons_cons, List.append_assoc]
+
+theorem intercalate_head (b c : Str) (l : List Str) :
+    List.intercalate [32] ((b ++ 32 :: c) :: l) = b ++ 32 :: List.intercalate [32] (c :: l) := by
   cases l <;> simp [List.intercalate_cons_cons, List.append_assoc]
 
 /-- For every combination of arguments, a POSIX shell lexer reads the command string back as
@@ -245,8 +249,8 @@ theorem cliStringRoundTrip : CliStringRoundTrip := by
     · exact hflag "-q" (by decide) _ p hp
     · exact hflag "-f" (by decide) _ p hp
     split at hp
-    · simp only [List.mem_append, List.mem_singleton] at hp
-      rcases hp with rfl | hp
+    · simp only [List.mem_append, List.mem_map] at hp
+      rcases hp with ⟨w, _, rfl⟩ | hp
       · exact tok_quote _
       split at hp
       · simp only [List.mem_append, List.mem_singleton] at hp
@@ -268,118 +272,199 @@ theorem cliStringRoundTrip : CliStringRoundTrip := by
     unfold getCliString cliWords cliPieces flagPieces
     cases value <;> cases truthy quote <;> cases truthy path <;> cases truthy action <;>
       cases truthy key <;>
-      simp [eq, ef, valuePiece, List.intercalate_cons_cons, List.append_assoc]
+      simp [eq, ef, valuePiece, List.intercalate_cons_cons, List.append_assoc,
+        Function.comp_def, intercalate_flag, intercalate_head]
   have ha : cliArgs path action key value quote =
       ((cps "dotenv", cps "dotenv") :: cliPieces path action key value quote).map (·.2) := by
     unfold cliArgs cliPieces flagPieces
     cases value <;> cases truthy quote <;> cases truthy path <;> cases truthy action <;>
-      cases truthy key <;> simp [valuePiece]
+      cases truthy key <;> simp [valuePiece, Function.comp_def]
   rw [hs, ha]
   exact split_pieces _ _ htok
 
-/-- A shell reads the string back as the arguments given, the empty value included. -/
-def CliStringArgs : Prop :=
-  ∀ value : Str,
-    split (getCliString none (some (cps "set")) (some (cps "k")) (some value) none)
-      false true = .ok [cps "dotenv", cps "set", cps "k", value]
+/-- A POSIX shell's quoting state. -/
+inductive Sh | un | sq | dq
+  deriving DecidableEq
 
-theorem cliStringArgs : CliStringArgs :=
-  fun value => cliStringRoundTrip none (some (cps "set")) (some (cps "k")) (some value) none
+/-- Scan a command line: `none` as soon as a character the shell would act on appears
+outside quotes (anything not plain and not a space), or one of `` $ ` \ ! `` inside
+double quotes. -/
+def shScan : Sh → Str → Option Sh
+  | q, [] => some q
+  | .un, c :: r =>
+    if c == 39 then shScan .sq r else if c == 34 then shScan .dq r
+    else if safeChar c || c == 32 then shScan .un r else none
+  | .sq, c :: r => if c == 39 then shScan .un r else shScan .sq r
+  | .dq, c :: r =>
+    if c == 34 then shScan .un r
+    else if c == 36 || c == 96 || c == 92 || c == 33 then none else shScan .dq r
+
+theorem shScan_append : ∀ (a b : Str) (q : Sh),
+    shScan q (a ++ b) = (shScan q a).bind fun q' => shScan q' b := by
+  intro a b
+  induction a with
+  | nil => intro q; cases q <;> rfl
+  | cons c r ih =>
+    intro q
+    cases q <;> simp only [List.cons_append, shScan] <;> repeat' split
+    all_goals first | exact ih _ | rfl
+
+theorem sh_safe : ∀ s : Str, s.all safeChar = true → shScan .un s = some .un := by
+  intro s
+  induction s with
+  | nil => intro _; rfl
+  | cons c r ih =>
+    intro h
+    simp only [List.all_cons, Bool.and_eq_true] at h
+    obtain ⟨_, _, _, _, h39, h34, _⟩ := safe_plain c h.1
+    have a : (c == 39) = false := by simpa using h39
+    have b : (c == 34) = false := by simpa using h34
+    simp [shScan, a, b, h.1, ih h.2]
+
+theorem sh_body : ∀ a : Str, shScan .sq (quoteBody a ++ [39]) = some .un := by
+  intro a
+  induction a with
+  | nil => rfl
+  | cons c r ih =>
+    have hb : quoteBody (c :: r) = (if c == 39 then [39, 34, 39, 34, 39] else [c]) ++ quoteBody r := by
+      simp [quoteBody]
+    rw [hb, List.append_assoc, shScan_append]
+    cases h : (c == 39)
+    · have : shScan .sq [c] = some .sq := by simp [shScan, h]
+      simp [this, ih]
+    · have : shScan .sq [39, 34, 39, 34, 39] = some .sq := rfl
+      simp [this, ih]
+
+theorem sh_quote (a : Str) : shScan .un (quoteS a) = some .un := by
+  unfold quoteS
+  split
+  · rfl
+  · split
+    · next h => exact sh_safe a h
+    · show shScan .sq (quoteBody a ++ [39]) = _
+      exact sh_body a
+
+theorem sh_value (v : Str) : shScan .un (cliValue v) = some .un := by
+  unfold cliValue
+  split
+  · next h =>
+    unfold keepDouble at h
+    rw [Bool.and_eq_true, Bool.not_eq_true', List.any_eq_false] at h
+    have : ∀ s : Str, (∀ c ∈ s, c ∈ v) → shScan .dq (s ++ [34]) = some .un := by
+      intro s
+      induction s with
+      | nil => intro _; rfl
+      | cons c r ih =>
+        intro hs
+        have hc := h.2 c (hs c (by simp))
+        simp only [Bool.or_eq_true, beq_iff_eq, not_or] at hc
+        obtain ⟨⟨⟨⟨a, b⟩, d⟩, e⟩, f⟩ := hc
+        rw [List.cons_append]
+        simp only [shScan, beq_iff_eq, a, if_false, Bool.or_eq_true, d, e, b, f, or_self]
+        exact ih (fun x hx => hs x (by simp [hx]))
+    show shScan .dq (v ++ [34]) = _
+    exact this v (fun _ h => h)
+  · exact sh_quote v
+
+theorem sh_join : ∀ l : List Str, (∀ w ∈ l, shScan .un w = some .un) →
+    shScan .un (List.intercalate [32] l) = some .un := by
+  intro l
+  induction l with
+  | nil => intro _; rfl
+  | cons a r ih =>
+    intro h
+    cases r with
+    | nil => simpa using h a (by simp)
+    | cons b t =>
+      have e : List.intercalate [32] (a :: b :: t) = a ++ 32 :: List.intercalate [32] (b :: t) := by
+        simp [List.intercalate_cons_cons]
+      rw [e, shScan_append, h a (by simp)]
+      have := ih (fun w hw => h w (List.mem_cons_of_mem _ hw))
+      simpa [shScan, show safeChar 32 = false by decide] using this
+
+/-- For every combination of arguments the command string has nothing a shell would act on
+outside quotes, and it splits back into exactly those arguments. -/
+def CliStringShellSafe : Prop :=
+  ∀ (path action key value quote : Option Str),
+    shScan .un (getCliString path action key value quote) = some .un ∧
+    split (getCliString path action key value quote) false true
+      = .ok (cliArgs path action key value quote)
+
+theorem cliStringShellSafe : CliStringShellSafe := by
+  intro path action key value quote
+  refine ⟨?_, cliStringRoundTrip path action key value quote⟩
+  unfold getCliString
+  apply sh_join
+  intro w hw
+  have flag : ∀ (f : String), shScan .un (cps f) = some .un → ∀ x : Str,
+      shScan .un (cps f ++ quoteS x) = some .un := by
+    intro f hf x
+    rw [shScan_append, hf]
+    exact sh_quote x
+  unfold cliWords at hw
+  simp only [List.mem_append, List.mem_singleton] at hw
+  rcases hw with ((hw | hw) | hw) | hw
+  · subst hw; decide
+  · split at hw
+    · rw [List.mem_singleton] at hw; subst hw
+      exact flag "-q " (by decide) _
+    · cases hw
+  · split at hw
+    · rw [List.mem_singleton] at hw; subst hw
+      exact flag "-f " (by decide) _
+    · cases hw
+  split at hw
+  · simp only [List.mem_append, List.mem_map] at hw
+    rcases hw with ⟨x, _, rfl⟩ | hw
+    · exact sh_quote x
+    split at hw
+    · simp only [List.mem_append, List.mem_singleton] at hw
+      rcases hw with rfl | hw
+      · exact sh_quote _
+      cases value with
+      | none => cases hw
+      | some v =>
+        simp only [List.mem_singleton] at hw
+        subst hw
+        exact sh_value v
+    · cases hw
+  · cases hw
 
 /-! ### `dotenv list --format=export` -/
 
-/-- Whatever the file holds, every line of the export output is an assignment to a shell
-variable name with a quoted value. -/
+/-- In the `shell` and `export` formats the output is exactly one line per valued key that
+is a shell variable name, in order, with the value quoted; no other text reaches a shell. -/
 def ExportKeysShellNames : Prop :=
-  ∀ values : Env, ∃ ks : List Str, (∀ k ∈ ks, isShellName k = true) ∧
-    listOutput .export values = ks.flatMap (fun k =>
-      match (values.find k).getD none with
-      | some v => cps "export " ++ k ++ 61 :: quoteS v ++ [10]
-      | none => [])
+  ∀ (fmt : ListFormat) (values : Env), fmt ≠ .simple →
+    listOutput fmt values =
+      (((values.map (·.1)).mergeSort strLe).filter isShellName).flatMap (fun k =>
+        match (values.find k).getD none with
+        | some v => (if fmt == .export then cps "export " else []) ++ k ++ 61 :: quoteS v ++ [10]
+        | none => [])
 
 theorem exportKeysShellNames : ExportKeysShellNames := by
-  intro values
-  refine ⟨((values.map (·.1)).mergeSort strLe).filter isShellName, ?_, ?_⟩
-  · intro k hk
-    exact (List.mem_filter.mp hk).2
-  · unfold listOutput
-    dsimp only
-    generalize (values.map (·.1)).mergeSort strLe = keys
-    induction keys with
-    | nil => rfl
-    | cons k r ih =>
-      rw [List.flatMap_cons, ih, List.filter_cons]
-      cases h : isShellName k
-      · have : listable .export k = false := by
-          unfold listable; rw [h]; decide
-        cases (values.find k).getD none <;> simp [this]
-      · have : listable .export k = true := by
-          unfold listable; rw [h]; exact Bool.or_true _
-        rw [if_pos rfl, List.flatMap_cons]
-        congr 1
-        cases (values.find k).getD none with
-        | none => rfl
-        | some v =>
-          simp only [this, if_true]
-          rfl
-
-theorem find_some_mem (d : Env) (k v : Str) (h : (d.find k).getD none = some v) :
-    ∃ p ∈ d, p.2 = some v := by
-  unfold Env.find at h
-  cases hf : d.reverse.find? (·.1 == k) with
-  | none => simp [hf] at h
-  | some p =>
-    simp [hf] at h
-    exact ⟨p, List.mem_reverse.mp (List.mem_of_find?_eq_some hf), h⟩
-
-theorem alpha_safe (d : Nat) (h : (isAlphaU d || (48 ≤ d && d ≤ 57)) = true) :
-    safeChar d = true := by
-  simp only [isAlphaU, safeChar, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq,
-    beq_iff_eq] at h ⊢
-  omega
-
-/-- With harmless non-empty values, the export output is made of harmless characters only. -/
-def ListKeysInert : Prop :=
-  ∀ (text : Str),
-    (∀ p ∈ dotenvValues true [] text, ∀ v, p.2 = some v →
-      v ≠ [] ∧ v.all safeChar = true) →
-    (listOutput .export (dotenvValues true [] text)).all
-      (fun c => safeChar c || c == 32 || c == 10) = true
-
-theorem listKeysInert : ListKeysInert := by
-  intro text h
-  obtain ⟨ks, hk, he⟩ := exportKeysShellNames (dotenvValues true [] text)
-  rw [he, List.all_eq_true]
-  intro c hc
-  rw [List.mem_flatMap] at hc
-  obtain ⟨k, hkm, hc⟩ := hc
-  split at hc
-  · next v hv =>
-    obtain ⟨p, hp, hpv⟩ := find_some_mem _ _ _ hv
-    obtain ⟨hne, hsafe⟩ := h p hp v hpv
-    have hq : quoteS v = v := by
-      have : v.isEmpty = false := by simpa using hne
-      simp [quoteS, this, hsafe]
-    have safe : ∀ x, safeChar x = true → (safeChar x || x == 32 || x == 10) = true :=
-      fun x hx => by simp [hx]
-    rw [hq] at hc
-    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hc
-    rcases hc with ((hc | hc) | hc | hc) | hc
-    · have : ∀ x ∈ cps "export ", (safeChar x || x == 32 || x == 10) = true := by decide
-      exact this c hc
-    · have hn := hk k hkm
-      cases k with
-      | nil => cases hc
-      | cons a r =>
-        simp only [isShellName, Bool.and_eq_true] at hn
-        refine safe c (alpha_safe c ?_)
-        rcases List.mem_cons.mp hc with rfl | hc
-        · simp [hn.1]
-        · exact List.all_eq_true.mp hn.2 c hc
-    · subst hc; decide
-    · exact safe c (List.all_eq_true.mp hsafe c hc)
-    · subst hc; decide
-  · cases hc
+  intro fmt values hfmt
+  unfold listOutput
+  dsimp only
+  generalize (values.map (·.1)).mergeSort strLe = keys
+  induction keys with
+  | nil => rfl
+  | cons k r ih =>
+    rw [List.flatMap_cons, ih, List.filter_cons]
+    have hl : listable fmt k = isShellName k := by
+      unfold listable
+      cases fmt <;> first | exact absurd rfl hfmt | rfl
+    cases h : isShellName k
+    · rw [h] at hl
+      cases (values.find k).getD none <;> simp [hl]
+    · rw [h] at hl
+      rw [if_pos rfl, List.flatMap_cons]
+      congr 1
+      cases (values.find k).getD none with
+      | none => rfl
+      | some v =>
+        simp only [hl, if_true]
+        cases fmt <;> first | exact absurd rfl hfmt | rfl
 
 /-! ### `export = 1` -/
 
@@ -521,42 +606,6 @@ theorem warnLineOffending : WarnLineOffending := by
     rw [List.takeWhile_append_of_pos htsp, hd, List.append_nil] at hc
     exact htail c hc
 
-/-! ### Bare names and interpolation -/
-
-/-- A name declared without a value does not hide the environment's value. -/
-def BareKeepsEnv : Prop :=
-  ∀ (environ : Env) (z : Str), environ.find (cps "Z") = some (some z) →
-    (dotenvValues true environ (cps "Z\ny=${Z}")).find (cps "y") = some (some z)
-
-theorem bareKeepsEnv : BareKeepsEnv := by
-  intro environ z h
-  have hp : parsePairs (cps "Z\ny=${Z}") = [(cps "Z", none), (cps "y", some (cps "${Z}"))] := by
-    decide
-  have hi : interpolate (environ ++ []) (cps "${Z}") = z := by
-    rw [List.append_nil]
-    have e : cps "${Z}" = 36 :: 123 :: cps "Z" ++ [125] := by decide
-    rw [e, interpVar _ _ (by decide), h]
-    rfl
-  unfold dotenvValues dotenvDict
-  rw [if_pos rfl, find_dictOf, hp]
-  have hr : resolveVariables true environ
-      [(cps "Z", none), (cps "y", some (cps "${Z}"))]
-      = [(cps "Z", none), (cps "y", some z)] := by
-    unfold resolveVariables
-    simp only [List.foldl_cons, List.foldl_nil, resolveStep]
-    have hd : dictSet [] (cps "Z") none = [(cps "Z", none)] := by decide
-    rw [hd]
-    have hf : List.filter (fun p : Str × Option Str => p.2.isSome) [(cps "Z", none)] = [] := by
-      decide
-    simp only [hf, if_true, hi]
-    have : (cps "Z" == cps "y") = false := by decide
-    simp [dictSet, this]
-  rw [hr]
-  have : (cps "Z" == cps "y") = false := by decide
-  simp [Env.find, this]
-
-/-! ### `dotenv run` -/
-
 theorem mem_dictSet (d : Env) (n : Str) (v : Option Str) (p : Str × Option Str)
     (h : p ∈ dictSet d n v) : p ∈ d ∨ p = (n, v) := by
   unfold dictSet at h
@@ -568,6 +617,85 @@ theorem mem_dictSet (d : Env) (n : Str) (v : Option Str) (p : Str × Option Str)
     · exact Or.inl (e ▸ hq)
   · rw [List.mem_append, List.mem_singleton] at h
     exact h
+
+/-! ### Bare names and interpolation -/
+
+/-- In any file, a name that only ever appears without a value does not hide the
+environment's value of it from `${name}`, with or without `override`. -/
+def BareKeepsEnv : Prop :=
+  ∀ (override : Bool) (environ pairs : Env) (n y z : Str),
+    (∀ c ∈ n, isNameChar c = true) → environ.find n = some (some z) →
+    (∀ p ∈ pairs, p.1 = n → p.2 = none) →
+    (resolveVariables override environ (pairs ++ [(y, some (36 :: 123 :: n ++ [125]))])).find y
+      = some (some z)
+
+theorem find_none_of (d : Env) (n : Str) (h : ∀ p ∈ d, p.1 ≠ n) : d.find n = none := by
+  unfold Env.find
+  have : d.reverse.find? (·.1 == n) = none := by
+    rw [List.find?_eq_none]
+    intro p hp
+    simpa using h p (List.mem_reverse.mp hp)
+  rw [this]; rfl
+
+theorem find_append_none (a b : Env) (n : Str) (h : ∀ p ∈ b, p.1 ≠ n) :
+    Env.find (a ++ b) n = a.find n ∧ Env.find (b ++ a) n = a.find n := by
+  have hb : b.reverse.find? (·.1 == n) = none := by
+    rw [List.find?_eq_none]
+    intro p hp
+    simpa using h p (List.mem_reverse.mp hp)
+  unfold Env.find
+  rw [List.reverse_append, List.reverse_append, List.find?_append, List.find?_append, hb]
+  simp
+
+theorem bare_invariant (override : Bool) (environ : Env) (n : Str) : ∀ (pairs new : Env),
+    (∀ p ∈ pairs, p.1 = n → p.2 = none) → (∀ p ∈ new, p.1 = n → p.2 = none) →
+    ∀ p ∈ pairs.foldl (resolveStep override environ) new, p.1 = n → p.2 = none := by
+  intro pairs
+  induction pairs with
+  | nil => intro new _ h; exact h
+  | cons a r ih =>
+    intro new hp hn
+    rw [List.foldl_cons]
+    refine ih _ (fun p h => hp p (List.mem_cons_of_mem _ h)) (fun p h hk => ?_)
+    obtain ⟨k, v⟩ := a
+    have ha := hp (k, v) List.mem_cons_self
+    unfold resolveStep at h
+    cases v with
+    | none =>
+      rcases mem_dictSet _ _ _ _ h with h | h
+      · exact hn p h hk
+      · rw [h]
+    | some w =>
+      rcases mem_dictSet _ _ _ _ h with h | h
+      · exact hn p h hk
+      · rw [h] at hk ⊢
+        have := ha hk
+        cases this
+
+theorem bareKeepsEnv : BareKeepsEnv := by
+  intro override environ pairs n y z hn hz hp
+  unfold resolveVariables
+  rw [List.foldl_append, List.foldl_cons, List.foldl_nil]
+  have inv := bare_invariant override environ n pairs [] hp (by simp)
+  generalize pairs.foldl (resolveStep override environ) [] = new at inv
+  have hdef : ∀ p ∈ new.filter (fun p => p.2.isSome), p.1 ≠ n := by
+    intro p hp e
+    rw [List.mem_filter] at hp
+    rw [inv p hp.1 e] at hp
+    cases hp.2
+  unfold resolveStep
+  dsimp only
+  rw [find_dictSet_self]
+  have hf := find_append_none environ _ n hdef
+  have : interpolate (if override then environ ++ new.filter (fun p => p.2.isSome)
+      else new.filter (fun p => p.2.isSome) ++ environ) (36 :: 123 :: n ++ [125]) = z := by
+    rw [interpVar _ _ hn]
+    cases override
+    · simp only [Bool.false_eq_true, if_false]; rw [hf.2, hz]; rfl
+    · simp only [if_true]; rw [hf.1, hz]; rfl
+  rw [this]
+
+/-! ### `dotenv run` -/
 
 theorem mem_fold (p : Str × Option Str) : ∀ (kept environ : Env),
     p ∈ kept.foldl (fun e q => dictSet e q.1 q.2) environ → p ∈ environ ∨ p ∈ kept := by
