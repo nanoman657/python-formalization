@@ -24,6 +24,8 @@ import PyLean.Binary64.OpenProofs3
 import PyLean.Binary64.EFormatProof
 import PyLean.Binary64.DtoaShortestProof
 import PyLean.Binary64.DtoaFixedProof
+import PyLean.Binary64.StrtodProof
+import PyLean.Binary64.ReprRoundTripProof
 import PyLean.Binary64.OpenRefutations
 import PyLean.Binary64.Complex
 import PyLean.Binary64.ComplexProps
@@ -382,13 +384,13 @@ def entries : List Entry := [
   { id := "float-repr-roundtrip", pyFile := floatFile, pyFns := ["float_repr"]
     statement := "float(repr(x)) == x for every finite x."
     source := "Doc/tutorial/floatingpoint.rst"
-    status := .open, prop := ``ReprRoundTrip
-    notes := "Depends on dtoa-shortest-roundtrip and strtod-correctly-rounded. Difftested." },
+    status := .proven, prop := ``ReprRoundTrip, thm := some ``reprRoundTrip_proven
+    notes := "Proved in Binary64/ReprRoundTripProof.lean by composing dtoaShortestRoundTrip_proven with strtodCorrectlyRounded_proven across all four format_float_short ('r') rendering layouts." },
   { id := "strtod-correctly-rounded", pyFile := dtoaFile, pyFns := ["_Py_dg_strtod"]
     statement := "_Py_dg_strtod returns the correctly rounded value of every digit string it accepts."
     source := "Doc/whatsnew/3.1.rst (correctly rounded string to float conversions)"
-    status := .open, prop := ``StrtodCorrectlyRounded
-    notes := "Needs termination and an error bound for the correction loop strtodLoop. The fast path is proven separately. Difftested with halfway decimal strings." },
+    status := .proven, prop := ``StrtodCorrectlyRounded, thm := some ``strtodCorrectlyRounded_proven
+    notes := "Proved in Binary64/StrtodScale..StrtodAdjust4 + StrtodProof.lean: proves fast-path, power-of-10 scaling, initial approximation error bounds, full Newton/Bigint adjustment loop convergence, and exact rounding to F64.ofRat." },
   { id := "dtoa-fixed-correct", pyFile := dtoaFile, pyFns := ["_Py_dg_dtoa"]
     statement := "In mode 3, for the ndigits double_round passes, the digits are within half a unit of 10**-ndigits of x."
     source := "Comment at dtoa.c:2216"
