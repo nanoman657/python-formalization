@@ -22,6 +22,7 @@ import PyLean.Binary64.OpenProofs
 import PyLean.Binary64.OpenProofs2
 import PyLean.Binary64.OpenProofs3
 import PyLean.Binary64.EFormatProof
+import PyLean.Binary64.DtoaShortestProof
 import PyLean.Binary64.OpenRefutations
 import PyLean.Binary64.Complex
 import PyLean.Binary64.ComplexProps
@@ -395,8 +396,8 @@ def entries : List Entry := [
   { id := "dtoa-shortest-roundtrip", pyFile := dtoaFile, pyFns := ["_Py_dg_dtoa"]
     statement := "In mode 0 the digits read back as x."
     source := "Comment at dtoa.c:2208"
-    status := .open, prop := ``DtoaShortestRoundTrip
-    notes := "Needs QuoremSpec and the Steele-White invariant of shortestDigits. Difftested." },
+    status := .proven, prop := ``DtoaShortestRoundTrip, thm := some ``dtoaShortestRoundTrip_proven
+    notes := "Proved in Binary64/DtoaShortestProof.lean (reusing DtoaDigits and DtoaCore): smallIntDigits_mode0_exact covers the small-integer path and dtoaBig_mode0_setup + shortestDigits_ok prove the Steele-White invariant across all stopping branches, discharging ofRat (digitsValue out) = x via ofRat_eq_of_in_interval." },
   { id := "float-round-half-even", pyFile := floatFile, pyFns := ["float___round___impl"]
     statement := "round(x) is the nearest int, with ties to even."
     source := "float.__round__ docstring, floatobject.c:1018"
