@@ -288,10 +288,10 @@ private theorem head_dropWhile_false {p : Nat → Bool} {l : List Nat} {t : Nat}
       rw [← h.1]
       cases hc : p a <;> simp_all
 
-private theorem normal_i2b {n : Nat} (hn : n < 2 ^ 32) : Normal (i2b n) :=
+theorem normal_i2b {n : Nat} (hn : n < 2 ^ 32) : Normal (i2b n) :=
   ⟨fun d hd => by simp [i2b] at hd; omega, by simp [i2b], Or.inl rfl⟩
 
-private theorem limbsVal_pos_of_normal_top {b : Bigint} (hb : Normal b) (h : b.val ≠ 0) :
+theorem limbsVal_pos_of_normal_top {b : Bigint} (hb : Normal b) (h : b.val ≠ 0) :
     0 < b.top ∧ b.top < 2 ^ 32 := by
   have hmem : b.top ∈ b.x := by
     unfold Bigint.top
@@ -314,7 +314,7 @@ private theorem limbsVal_pos_of_normal_top {b : Bigint} (hb : Normal b) (h : b.v
     · omega
   exact ⟨hpos, hlt⟩
 
-private theorem limbsVal_lt_top_succ (x : List Nat) (hl : Limbs32 x) (hne : x ≠ []) :
+theorem limbsVal_lt_top_succ (x : List Nat) (hl : Limbs32 x) (hne : x ≠ []) :
     limbsVal x < (x.getLastD 0 + 1) * 2 ^ (32 * (x.length - 1)) ∧
       x.getLastD 0 * 2 ^ (32 * (x.length - 1)) ≤ limbsVal x := by
   induction x with
@@ -412,7 +412,7 @@ private theorem multaddLoop_top_ne {m : Nat} (hm : 0 < m) : ∀ (x : List Nat) (
         change ((a * m + c) % 2 ^ 32 :: multaddLoop m (b :: bs) ((a * m + c) / 2 ^ 32)).getLastD 0 ≠ 0
         rw [hml, this]; exact hrec
 
-private theorem multadd_normal {b : Bigint} {m a : Nat} (hb : Normal b)
+theorem multadd_normal {b : Bigint} {m a : Nat} (hb : Normal b)
     (hm0 : 0 < m) (hm1 : m < 2 ^ 32) (ha : a < 2 ^ 32) : Normal (multadd b m a) := by
   refine ⟨multaddLoop_limbs32 hm1 b.x a hb.limbs ha, multaddLoop_ne b.x a hb.ne, ?_⟩
   rcases hb.top with h1 | h1
@@ -446,7 +446,7 @@ private theorem trimHigh_top_ne {x : List Nat} (hne : trimHigh x ≠ []) : (trim
     have hlast : (t :: ts).reverse.getLastD 0 = t := by simp [List.getLastD_eq_getLast?]
     rw [hlast]; simpa using ht
 
-private theorem trimHigh_normal {x : List Nat} (hl : Limbs32 x) (hv : limbsVal x ≠ 0) :
+theorem trimHigh_normal {x : List Nat} (hl : Limbs32 x) (hv : limbsVal x ≠ 0) :
     Normal { x := trimHigh x } := by
   have hne : trimHigh x ≠ [] := by
     intro h
@@ -506,7 +506,7 @@ private theorem multOuter_limbs32 {xa : List Nat} (hxa : Limbs32 xa) : ∀ (ys x
       · exact hstep d (by simp)
       · exact ih cs (fun t ht => hys t (by simp [ht])) (fun t ht => hstep t (by simp [ht])) d hd
 
-private theorem mult_normal {a b : Bigint} (ha : Normal a) (hb : Normal b)
+theorem mult_normal {a b : Bigint} (ha : Normal a) (hb : Normal b)
     (ha0 : a.val ≠ 0) (hb0 : b.val ≠ 0) : Normal (mult a b) := by
   have haz : a.isZero = false := by
     cases hc : a.isZero
@@ -605,7 +605,7 @@ private theorem pow5Loop_normal : ∀ (fuel i k : Nat) (b : Bigint),
     · simp only [h2, Bool.false_eq_true, ↓reduceIte]
       exact ih (i + 1) (k / 2) _ (by omega) hstep.1 hstep.2
 
-private theorem pow5mult_normal {b : Bigint} {k : Nat} (hb : Normal b) (hv : b.val ≠ 0) :
+theorem pow5mult_normal {b : Bigint} {k : Nat} (hb : Normal b) (hv : b.val ≠ 0) :
     Normal (pow5mult b k) := by
   unfold pow5mult
   have hstep : Normal (if k &&& 3 != 0 then multadd b ([5, 25, 125].getD ((k &&& 3) - 1) 0) 0 else b) ∧
@@ -709,7 +709,7 @@ private theorem getLastD_append_ne {l r : List Nat} {d : Nat} (hr : r ≠ []) :
   | nil => exact absurd (List.reverse_eq_nil_iff.1 hrev) hr
   | cons a as => rfl
 
-private theorem lshift_normal {b : Bigint} {k : Nat} (hb : Normal b) (hv : b.val ≠ 0) :
+theorem lshift_normal {b : Bigint} {k : Nat} (hb : Normal b) (hv : b.val ≠ 0) :
     Normal (lshift b k) := by
   unfold lshift
   by_cases hc : (k == 0 || b.isZero) = true
@@ -754,7 +754,7 @@ private theorem lshift_normal {b : Bigint} {k : Nat} (hb : Normal b) (hv : b.val
           exact Nat.ne_of_gt (Nat.lt_of_lt_of_le hpos' (Nat.le_add_right _ _))
         · simp only [show b.x.getLastD 0 = b.top from rfl, hq0, ne_eq, not_false_eq_true, ↓reduceIte]
 
-private theorem dshift_top_bounds {S : Bigint} {s2 : Int} (hS : Normal S) (hv : S.val ≠ 0)
+theorem dshift_top_bounds {S : Bigint} {s2 : Int} (hS : Normal S) (hv : S.val ≠ 0)
     (hs2 : 0 ≤ s2) :
     let S1 := lshift S (s2 + dshift S s2).toNat
     2 ^ 27 ≤ S1.top ∧ S1.top < 2 ^ 28 := by
@@ -940,7 +940,7 @@ private theorem quoremSub_spec_eq {q : Nat} (hq : q < 2 ^ 32) :
             q * (s + 2 ^ 32 * limbsVal ss) + carry + borrow = b + 2 ^ 32 * limbsVal bs
         omega
 
-private theorem trimKeep1_spec {x : List Nat} (hl : Limbs32 x) (hne : x ≠ []) :
+theorem trimKeep1_spec {x : List Nat} (hl : Limbs32 x) (hne : x ≠ []) :
     let res := if x.getLastD 0 == 0 then trimKeep1 x else x
     limbsVal res = limbsVal x ∧ Normal { x := res } := by
   by_cases ht : x.getLastD 0 = 0
@@ -966,7 +966,7 @@ private theorem trimKeep1_spec {x : List Nat} (hl : Limbs32 x) (hne : x ≠ []) 
     rw [ite_eq_right hf]
     exact ⟨rfl, ⟨hl, hne, Or.inr ht⟩⟩
 
-private theorem quorem_normal {b S : Bigint} (hb : Normal b) (hS : Normal S)
+theorem quorem_normal {b S : Bigint} (hb : Normal b) (hS : Normal S)
     (hlt : b.val < 10 * S.val) (hlo : 2 ^ 27 ≤ S.top) (hhi : S.top < 2 ^ 28) :
     let r := quorem b S
     b.val = r.1 * S.val + r.2.val ∧ r.2.val < S.val ∧ r.1 < 10 ∧ Normal r.2 := by

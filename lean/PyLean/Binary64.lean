@@ -21,6 +21,7 @@ import PyLean.Binary64.OpenProps
 import PyLean.Binary64.OpenProofs
 import PyLean.Binary64.OpenProofs2
 import PyLean.Binary64.OpenProofs3
+import PyLean.Binary64.EFormatProof
 import PyLean.Binary64.OpenRefutations
 import PyLean.Binary64.Complex
 import PyLean.Binary64.ComplexProps
@@ -225,8 +226,8 @@ def entries : List Entry := [
     pyFns := ["PyOS_double_to_string", "format_float_short"]
     statement := "For finite x and 0 <= p <= INT_MAX - 1024, '%.{p}e' % x has p + 1 mantissa digits."
     source := "Doc/library/string.rst, format code 'e'"
-    status := .open, prop := ``EFormatDigitCount
-    notes := "Refuted on 3.14.7 for p = INT_MAX (bugs/binary64-format-precision-near-int-max.yaml). 3.15 refuses p above INT_MAX - 1024 (pystrtod-precision-guard), so that witness is gone. What is left is the digit count of _Py_dg_dtoa in mode 2, for all x: no proof exists yet." },
+    status := .proven, prop := ``EFormatDigitCount, thm := some ``eFormatDigitCount_proven
+    notes := "Proved in Binary64/EFormatProof.lean using DtoaCore (DtoaArith/DtoaD2b/DtoaScale/DtoaK): dtoa_mode2_ok establishes 1 <= digits.length <= n and all-digit output across all four _Py_dg_dtoa mode-2 paths (zero, dtoaQuick, smallIntDigits, dtoaBig/fixedDigits), and eFormatDigitCount_proven accounts for format_float_short/dropDot mantissaDigits." },
   { id := "pystrtod-precision-guard", pyFile := strtodFile, pyFns := ["PyOS_double_to_string"]
     statement := "A precision beyond +-(INT_MAX - 1024) raises ValueError('precision too big') for every value and format code; any other reaches the body, where precision + 1 for 'e' is exact."
     source := "Comment at pystrtod.c:404-411"
