@@ -2,7 +2,7 @@ id: dotenv-list-export-injection
 title: "Broken promise: dotenv list --format=export prints no shell syntax taken from keys."
 package: python-dotenv 1.2.4 (commit 4fbc6ff)
 python: 3.15.2
-priority: high
+priority: medium
 kind: "command injection"
 likelihood: "needs an untrusted .env whose export output is evaluated"
 maybe_intended: "no: values are shlex-quoted, so safe evaluation is clearly intended"

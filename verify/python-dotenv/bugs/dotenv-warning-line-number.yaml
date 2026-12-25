@@ -5,7 +5,7 @@ python: 3.15.2
 priority: low
 kind: "wrong diagnostic"
 likelihood: "likely whenever a bad line follows a blank line"
-maybe_intended: "possibly"
+maybe_intended: "the binding line number is pinned by tests/test_parser.py; only the warning wording is at issue"
 promised_by: "warning text: statement starting at line %s"
 cause: "parser.py:145-147 records the line before skipping blank lines"
 possible_fix: "record the line after _multiline_whitespace"

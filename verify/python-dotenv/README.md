@@ -18,7 +18,9 @@ wrappers, the `click` option handling, `enumerate_env`, `stream_file`, `_discard
 `_is_file_or_fifo`, logging, and the `Atom` comparison and `repr` methods.
 
 Scope limits: strings are lists of code points (lone surrogates are not exercised);
-`rewrite`'s file operations and `find_dotenv`'s file system are parameters of the model;
+`rewrite`'s file operations and `find_dotenv`'s file system are parameters of the model
+(a failing `_discard_temp_file` is not modelled; `_walk_to_root` is not modelled, the
+ancestor list is an input);
 `follow_symlinks`, file modes and Windows behaviour are not modelled.
 
 ## Checking it

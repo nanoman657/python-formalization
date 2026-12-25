@@ -176,13 +176,30 @@ theorem loadReturns_refuted : ¬LoadReturns := by
 
 /-! ### `dotenv list --format=export` and `get_cli_string` -/
 
-/-- Keys are printed unquoted, so shell output is inert only if every key is. -/
+/-- With harmless values, the export output is made of harmless characters only. -/
 def ListKeysInert : Prop :=
-  ∀ (text : Str), ∀ p ∈ dotenvValues true [] text, p.1.all TextLibs.Shlex.safeChar = true
+  ∀ (text : Str),
+    (∀ p ∈ dotenvValues true [] text, ∀ v, p.2 = some v → v.all TextLibs.Shlex.safeChar = true) →
+    (listOutput .export (dotenvValues true [] text)).all
+      (fun c => TextLibs.Shlex.safeChar c || c == 32 || c == 10) = true
 
 theorem listKeysInert_refuted : ¬ListKeysInert := by
   intro h
-  have := h (cps "x;y=1") (cps "x;y", some (cps "1")) (by decide)
+  have e : dotenvValues true [] (cps "x;y=1") = [(cps "x;y", some (cps "1"))] := by rfl
+  have o : listOutput .export [(cps "x;y", some (cps "1"))] = cps "export x;y=1\n" := by
+    have f : Env.find [(cps "x;y", some (cps "1"))] (cps "x;y") = some (some (cps "1")) := by
+      rfl
+    have l : listLine .export (cps "x;y") (cps "1") ++ [10] = cps "export x;y=1\n" := by rfl
+    simp only [listOutput, List.map_cons, List.map_nil, List.mergeSort_singleton,
+      List.flatMap_cons, List.flatMap_nil, List.append_nil, f, Option.getD_some, l]
+  have := h (cps "x;y=1") (by
+    rw [e]
+    intro p hp v hv
+    simp only [List.mem_singleton] at hp
+    subst hp
+    cases hv
+    decide)
+  rw [e, o] at this
   exact absurd this (by decide)
 
 /-- A shell reads the string back as the arguments given. -/
@@ -226,6 +243,19 @@ theorem cliStringQuoting_refuted : ¬CliStringQuoting := by
   rw [e, e2] at h1
   injection h1 with h2
   exact absurd h2 (by decide)
+
+/-! ### `rewrite` -/
+
+/-- A `rewrite` that raises leaves no temporary file behind. -/
+def NoTempLeft : Prop :=
+  ∀ (r : FsRun) (old new : Str), (rewriteRun r old new).exc ≠ none →
+    (rewriteRun r old new).tempLeft = false
+
+theorem noTempLeft_refuted : ¬NoTempLeft := by
+  intro h
+  have := h ⟨none, none, true, none, none, some (.named "OSError" "File too large"), none, none⟩
+    [] [] (by decide)
+  exact absurd this (by decide)
 
 /-! ### `find_dotenv` -/
 

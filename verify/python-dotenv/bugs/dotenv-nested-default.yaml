@@ -2,7 +2,7 @@ id: dotenv-nested-default
 title: "Broken promise: ${A:-${B}} is the value of A when A is set."
 package: python-dotenv 1.2.4 (commit 4fbc6ff)
 python: 3.15.2
-priority: medium
+priority: low
 kind: "parser"
 likelihood: "possible: nested defaults are common shell idiom"
 maybe_intended: "possibly: nesting is not documented either way"

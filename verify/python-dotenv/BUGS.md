@@ -19,7 +19,8 @@ refutation in `lean/UserModels/Dotenv/Refute.lean`.
 
 | Id | What happens |
 |---|---|
-| `quoted-value-interpolated` | `set_key(f, "PASSWORD", "pa${NOPE}ss")` then `get_key` returns something else. Single-quoted values are interpolated, unlike in a shell. |
+| `quoted-value-interpolated` | `set_key(f, "PASSWORD", "pa${NOPE}ss")` then `get_key` returns something else. Interpolating single-quoted values is intended upstream (its tests assert it); the defect is that `set_key` writes a value it cannot read back. |
+| `rewrite-leaves-temp-file` | If the final flush fails, `set_key`/`unset_key` raise and leave a `.tmp_*` file holding part of the secrets next to `.env`. Forced with a file size limit. |
 | `set-after-unterminated-quote` | If the file has an unclosed quote, `set_key` reports success but the new key cannot be read. |
 | `set-key-unvalidated` | `set_key` accepts keys such as `a b`, `a=b`, `#c` (unreadable afterwards) or `X\nPATH` (injects a `PATH` entry). |
 | `set-deletes-blank-lines` | Replacing a value deletes the blank lines above it (`unset_key` does too). |
@@ -33,9 +34,9 @@ refutation in `lean/UserModels/Dotenv/Refute.lean`.
 |---|---|
 | `empty-default` | `${A:-d}` with `A=` gives an empty string; POSIX gives `d`. |
 | `nested-default` | `${A:-${B}}` with `A=1` gives `1}`. |
-| `bare-name-masks-env` | A line `ZED` with no value makes `${ZED}` empty even though the environment has `ZED`. |
+| `bare-name-masks-env` | With `dotenv_values` or `override=True`, a line `ZED` with no value makes `${ZED}` empty even though the environment has `ZED`. |
 | `export-key-spaced` | `export = 1` is a parse error, though `export=1` and `foo = 1` work. |
-| `warning-line-number` | The "could not parse statement" warning names the first blank line before the bad line. |
+| `warning-line-number` | The "could not parse statement" warning says the statement starts at the first blank line before the bad line. The line number itself is pinned by upstream tests; the wording is what misleads. |
 
 ## Loading and finding
 

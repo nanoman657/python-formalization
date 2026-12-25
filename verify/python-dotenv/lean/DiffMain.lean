@@ -76,10 +76,12 @@ private def handler : Handler := fun fn j =>
   | "newlines" => some do
     pure <| okJson jStr (universalNewlines (← arg j "raw"))
   | "rewrite" => some do
-    let r : FsRun := ⟨← errArg j "open", ← errArg j "lstat", ← errArg j "mktemp",
-      ← errArg j "body", ← errArg j "chmod", ← errArg j "replace"⟩
-    let (f, e) := rewriteRun r (← arg j "old") (← arg j "new")
-    pure <| okJson (fun (_ : Unit) => Json.arr #[jStr f, toJson (e.map PyExc.className)]) ()
+    let r : FsRun := ⟨← errArg j "open", ← errArg j "lstat", ← getBool j "regular",
+      ← errArg j "mktemp", ← errArg j "body", ← errArg j "close", ← errArg j "chmod",
+      ← errArg j "replace"⟩
+    let res := rewriteRun r (← arg j "old") (← arg j "new")
+    pure <| okJson (fun (_ : Unit) => Json.arr
+      #[jStr res.content, toJson (res.exc.map PyExc.className), toJson res.tempLeft]) ()
   | "walk_frames" => some do
     let st ← (← (← field j "stack").getArr?).toList.mapM fun p => do
       let a ← p.getArr?

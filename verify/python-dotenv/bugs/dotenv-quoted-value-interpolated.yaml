@@ -2,10 +2,10 @@ id: dotenv-quoted-value-interpolated
 title: "Broken promise: set_key then get_key returns the value, including values containing $."
 package: python-dotenv 1.2.4 (commit 4fbc6ff)
 python: 3.15.2
-priority: high
+priority: medium
 kind: "silent data corruption"
 likelihood: "likely: passwords and tokens often contain $"
-maybe_intended: "possibly: interpolating single quotes may be kept for compatibility"
+maybe_intended: "interpolating single quotes is intended (tests/test_main.py asserts it); set_key writing values it cannot read back is the defect"
 promised_by: "comment main.py:255-257"
 cause: "main.py:333-355 interpolates every value; parser.py:130-135 drops the information that it was single-quoted"
 possible_fix: "skip interpolation for single-quoted values, as a POSIX shell does"

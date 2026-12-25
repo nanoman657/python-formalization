@@ -5,7 +5,7 @@ python: 3.15.2
 priority: medium
 kind: "POSIX divergence"
 likelihood: "likely"
-maybe_intended: "no"
+maybe_intended: "possibly: the README resolution order can be read either way; the changelog says Bash-like default"
 promised_by: "docs: POSIX variable expansion"
 cause: "variables.py:66 uses env.get(name, default), which only applies when the name is absent; :- also covers empty"
 possible_fix: "use env.get(name) or default"

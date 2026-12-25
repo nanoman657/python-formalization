@@ -130,11 +130,16 @@ def setText (key line source : Str) : Str :=
   if s.replaced then s.out
   else s.out ++ (if s.missingNewline then [10] else []) ++ line
 
+/-- A lone surrogate, which the file's UTF-8 encoder rejects. -/
+def isSurrogate (c : Nat) : Bool := 0xD800 ≤ c && c ≤ 0xDFFF
+
 /-- `set_key`, main.py:224-285, on an existing or absent (`[]`) file whose raw
 text is `raw`: the new file text. -/
 def setKey (mode : Str) (exportOn : Bool) (raw key value : Str) : Py Str := do
   let m ← quoteModeOf mode
-  .ok (setText key (lineOut m exportOn key value) (universalNewlines raw))
+  if (lineOut m exportOn key value).any isSurrogate then
+    .error (.named "UnicodeEncodeError" "~")
+  else .ok (setText key (lineOut m exportOn key value) (universalNewlines raw))
 
 /-- One iteration of the loop of `unset_key`, main.py:318-322. -/
 def unsetStep (key : Str) (s : Str × Bool) (b : Binding) : Str × Bool :=
@@ -150,38 +155,53 @@ def unsetKey (raw : Option Str) (key : Str) : Option Str × Option Bool :=
       (parseStream (universalNewlines raw)).foldl (unsetStep key) ([], false)
     (some out, if removed then some true else none)
 
-/-- Outcomes of the file operations of `rewrite`, main.py:162-221. -/
+/-- Outcomes of the file operations of `rewrite`, main.py:162-221. `regular` is
+`S_ISREG` of the `lstat` result (:175); `close` is the flush and close done on
+leaving `with temp_file` (:200). -/
 structure FsRun where
   openSource : Option PyExc
   lstat : Option PyExc
+  regular : Bool
   mkTemp : Option PyExc
   body : Option PyExc
+  close : Option PyExc
   chmod : Option PyExc
   replace : Option PyExc
 
-/-- `rewrite`: the target file afterwards, and the exception that escaped.
-`FileNotFoundError` from `open`/`lstat` (:182) continues with an empty source. -/
-def rewriteRun {α : Type} (r : FsRun) (old new : α) : α × Option PyExc :=
+structure RewriteResult (α : Type) where
+  content : α
+  exc : Option PyExc
+  tempLeft : Bool
+  deriving Repr, DecidableEq
+
+/-- `rewrite`. `FileNotFoundError` from `open`/`lstat` (:182) continues with an empty
+source and no mode. An exception from `close` leaves the `with` statement before the
+`error` test at :209, so the temporary file is not discarded. A failing
+`_discard_temp_file` is not modelled. -/
+def rewriteRun {α : Type} (r : FsRun) (old new : α) : RewriteResult α :=
   let opened : Option PyExc :=
     match r.openSource with
     | some e => some e
     | none => r.lstat
-  let fatal := opened.filter (·.className != "FileNotFoundError")
-  match fatal with
-  | some e => (old, some e)
+  match opened.filter (·.className != "FileNotFoundError") with
+  | some e => ⟨old, some e, false⟩
   | none =>
+    let hasMode := opened.isNone && r.regular
     match r.mkTemp with
-    | some e => (old, some e)
+    | some e => ⟨old, some e, false⟩
     | none =>
-      match r.body with
-      | some e => (old, some e)
+      match r.close with
+      | some e => ⟨old, some e, true⟩
       | none =>
-        match r.chmod with
-        | some e => (old, some e)
+        match r.body with
+        | some e => ⟨old, some e, false⟩
         | none =>
-          match r.replace with
-          | some e => (old, some e)
-          | none => (new, none)
+          match (if hasMode then r.chmod else none) with
+          | some e => ⟨old, some e, false⟩
+          | none =>
+            match r.replace with
+            | some e => ⟨old, some e, false⟩
+            | none => ⟨new, none, false⟩
 
 /-! ### `find_dotenv` -/
 

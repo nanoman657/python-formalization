@@ -6,6 +6,7 @@ Usage: python dotenv_diff.py --lean <path to dotenvdiff> [--cases N] [--seed S]
 from __future__ import annotations
 
 import argparse
+import builtins
 import io
 import json
 import logging
@@ -140,6 +141,8 @@ def gen(fn: str, rng: random.Random):
         mode = rng.choice(["always", "always", "auto", "never", "bogus", ""])
         export = rng.random() < 0.3
         k, v = key(rng), rng.choice([text(rng, 8), "", "abc", "é²", "a'b\\c", "${a}"])
+        if rng.random() < 0.03:
+            k, v = rng.choice([(k + "\udcff", v), (k, v + "\ud800")])
         p = TMP / "s.env"
         p.write_bytes(raw.encode())
         try:
@@ -212,17 +215,18 @@ def gen(fn: str, rng: random.Random):
         with open(p, encoding="utf-8") as f:
             return {"raw": cps(raw)}, ok(cps(f.read()))
     if fn == "rewrite":
-        errs = [None] * 6
+        names = ["open", "lstat", "mktemp", "body", "close", "chmod", "replace"]
         kinds = ["OSError", "PermissionError", "FileNotFoundError", "ValueError", "KeyError"]
-        for i in range(6):
-            if rng.random() < 0.2:
-                errs[i] = rng.choice(kinds)
-        names = ["open", "lstat", "mktemp", "body", "chmod", "replace"]
-        p = TMP / "w.env"
-        p.write_text("old")
-        exists = errs[0] != "FileNotFoundError" and errs[1] != "FileNotFoundError"
-        boom = {n: (None if e is None else getattr(__builtins__, e) if not isinstance(__builtins__, dict)
-                    else __builtins__[e]) for n, e in zip(names, errs)}
+        errs = {n: (rng.choice(kinds) if rng.random() < 0.15 else None) for n in names}
+        regular = rng.random() < 0.7
+        d = Path(tempfile.mkdtemp(dir=TMP))
+        p = d / "w.env"
+        if regular:
+            p.write_text("old")
+        else:  # a symlink, so lstat is not S_ISREG
+            (d / "target").write_text("old")
+            p.symlink_to(d / "target")
+        boom = {n: None if e is None else getattr(builtins, e) for n, e in errs.items()}
         real_open, real_lstat, real_tmp = open, os.lstat, tempfile.NamedTemporaryFile
         real_chmod, real_replace = os.chmod, os.replace
 
@@ -233,10 +237,25 @@ def gen(fn: str, rng: random.Random):
                 return f(*a, **k)
             return g
 
+        class FailingClose:
+            def __init__(self, f):
+                self.f = f
+
+            def __enter__(self):
+                return self.f
+
+            def __exit__(self, *a):
+                self.f.close()
+                if boom["close"]:
+                    raise boom["close"]("injected")
+
+        def make_temp(*a, **k):
+            return FailingClose(guard("mktemp", real_tmp)(*a, **k))
+
         raised = None
         with mock.patch("builtins.open", guard("open", real_open)), \
              mock.patch.object(os, "lstat", guard("lstat", real_lstat)), \
-             mock.patch.object(tempfile, "NamedTemporaryFile", guard("mktemp", real_tmp)), \
+             mock.patch.object(tempfile, "NamedTemporaryFile", make_temp), \
              mock.patch.object(os, "chmod", guard("chmod", real_chmod)), \
              mock.patch.object(os, "replace", guard("replace", real_replace)):
             try:
@@ -246,15 +265,9 @@ def gen(fn: str, rng: random.Random):
                     dest.write("new")
             except Exception as x:
                 raised = type(x).__name__
-        del exists
-        # chmod is only called when the original was a regular file
-        if errs[0] == "FileNotFoundError" or errs[1] == "FileNotFoundError":
-            errs[4] = None
-        fields = {n: e for n, e in zip(names, errs)}
-        fields.update(old=cps("old"), new=cps("new"))
-        after = p.read_text()
-        assert sorted(x.name for x in TMP.glob(".tmp_*")) == [], "temp file left behind"
-        return fields, ok([cps(after), raised])
+        left = any(d.glob(".tmp_*"))
+        fields = dict(errs, regular=regular, old=cps("old"), new=cps("new"))
+        return fields, ok([cps(p.read_text()), raised, left])
     if fn == "walk_frames":
         self_file = dotenv.main.__file__
         here = __file__

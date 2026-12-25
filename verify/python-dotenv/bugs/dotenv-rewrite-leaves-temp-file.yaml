@@ -1,0 +1,13 @@
+id: dotenv-rewrite-leaves-temp-file
+title: "Broken promise: A rewrite that raises leaves no temporary file behind."
+package: python-dotenv 1.2.4 (commit 4fbc6ff)
+python: 3.15.2
+priority: medium
+kind: "secret left on disk"
+likelihood: "needs a failing flush; forced here with a file size limit, full disk and quota not tried"
+maybe_intended: "no"
+promised_by: "comment in rewrite and _discard_temp_file: the temporary file is deleted on failure"
+cause: "main.py:200: leaving `with temp_file` is outside the try, so _discard_temp_file is never reached"
+possible_fix: "wrap the whole with statement in try/except that discards the file"
+reproducer_script: dotenv-rewrite-leaves-temp-file.py
+duplicate_search: not done (upstream tracker not reachable from this session)
