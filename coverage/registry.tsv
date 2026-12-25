@@ -106,10 +106,10 @@ threadingprims-boundedsemaphore-bound	proven	Lib/threading.py	BoundedSemaphore._
 threadingprims-semaphore-init	proven	Lib/threading.py	Semaphore.__init__,BoundedSemaphore.__init__
 threadingprims-condition-acquire-restore	proven	Lib/threading.py	Condition._acquire_restore,Condition.wait
 threadingprims-condition-no-lost-wakeup	refuted	Lib/threading.py	Condition.wait,Condition.notify,Condition._is_owned,Condition._release_save,Condition._acquire_restore
-threadingprims-condition-notify-exact	open	Lib/threading.py	Condition.notify,Condition._is_owned,Condition.wait
-threadingprims-condition-wakeup	open	Lib/threading.py	Condition.wait,Condition.notify
-threadingprims-event-wakeup	open	Lib/threading.py	Event.set,Event.clear,Event.wait
-threadingprims-barrier-state	open	Lib/threading.py	Barrier.wait,Barrier._enter,Barrier._release,Barrier._wait,Barrier._exit,Barrier.reset,Barrier.abort,Barrier._break
+threadingprims-condition-notify-exact	proven	Lib/threading.py	Condition.notify,Condition._is_owned,Condition.wait
+threadingprims-condition-wakeup	proven	Lib/threading.py	Condition.wait,Condition.notify
+threadingprims-event-wakeup	proven	Lib/threading.py	Event.set,Event.clear,Event.wait
+threadingprims-barrier-state	proven	Lib/threading.py	Barrier.wait,Barrier._enter,Barrier._release,Barrier._wait,Barrier._exit,Barrier.reset,Barrier.abort,Barrier._break
 datetime-date-replace-cls	proven	Modules/_datetimemodule.c	C datetime_date_replace_impl,C new_date_subclass_ex,date.replace
 datetime-time-replace-cls	proven	Modules/_datetimemodule.c	C datetime_time_replace_impl,C new_time_subclass_fold_ex
 datetime-datetime-replace-cls	proven	Modules/_datetimemodule.c	C datetime_datetime_replace_impl,C new_datetime_subclass_fold_ex
