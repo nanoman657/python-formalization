@@ -1,0 +1,393 @@
+{
+  "total_new_certs": 7360,
+  "estimated_cumulative": 8960,
+  "shards": 74,
+  "max_code_bytes": 240,
+  "max_per_shard": 100,
+  "dedup": {
+    "old_keys": 1600,
+    "old_sigs": 1290,
+    "skipped_old": 1746,
+    "skipped_trivial": 426
+  },
+  "distinct_ops_used": 66,
+  "ops_used": {
+    "RESUME": 7360,
+    "RETURN_VALUE": 7010,
+    "LOAD_FAST_BORROW": 6093,
+    "CALL": 5543,
+    "LOAD_ATTR": 5541,
+    "LOAD_COMMON_CONSTANT": 4267,
+    "LOAD_GLOBAL": 3928,
+    "POP_TOP": 2847,
+    "LOAD_CONST": 2801,
+    "LOAD_FAST_BORROW_LOAD_FAST_BORROW": 2574,
+    "STORE_FAST": 1828,
+    "POP_JUMP_IF_FALSE": 1719,
+    "TO_BOOL": 1402,
+    "LOAD_SMALL_INT": 1393,
+    "STORE_ATTR": 1385,
+    "BINARY_OP": 1369,
+    "PUSH_NULL": 1252,
+    "RAISE_VARARGS": 1155,
+    "COMPARE_OP": 1044,
+    "POP_JUMP_IF_TRUE": 799,
+    "BUILD_MAP": 561,
+    "BUILD_TUPLE": 526,
+    "COPY": 420,
+    "JUMP_BACKWARD": 385,
+    "BUILD_STRING": 375,
+    "FORMAT_SIMPLE": 374,
+    "POP_JUMP_IF_NOT_NONE": 370,
+    "BUILD_LIST": 335,
+    "FOR_ITER": 325,
+    "GET_ITER": 325,
+    "POP_ITER": 325,
+    "UNPACK_SEQUENCE": 299,
+    "STORE_FAST_STORE_FAST": 282,
+    "POP_JUMP_IF_NONE": 270,
+    "CALL_FUNCTION_EX": 260,
+    "LOAD_FAST": 257,
+    "CONTAINS_OP": 248,
+    "CONVERT_VALUE": 222,
+    "STORE_SUBSCR": 211,
+    "JUMP_FORWARD": 173,
+    "IS_OP": 169,
+    "SWAP": 148,
+    "DICT_MERGE": 137,
+    "CALL_INTRINSIC_1": 110,
+    "LIST_EXTEND": 107,
+    "BINARY_SLICE": 97,
+    "DELETE_ATTR": 82,
+    "IMPORT_NAME": 51,
+    "UNARY_NOT": 46,
+    "STORE_GLOBAL": 43,
+    "DELETE_SUBSCR": 35,
+    "UNARY_NEGATIVE": 24,
+    "NOP": 21,
+    "STORE_FAST_LOAD_FAST": 19,
+    "LOAD_FAST_LOAD_FAST": 14,
+    "FORMAT_WITH_SPEC": 11,
+    "DICT_UPDATE": 8,
+    "STORE_SLICE": 6,
+    "UNARY_INVERT": 5,
+    "BUILD_SLICE": 5,
+    "LIST_APPEND": 3,
+    "LOAD_FAST_CHECK": 2,
+    "IMPORT_FROM": 2,
+    "DELETE_FAST": 1,
+    "MAP_ADD": 1,
+    "BUILD_SET": 1
+  },
+  "has_for_iter": 325,
+  "has_call_kw": 0,
+  "has_call_ex": 260,
+  "has_super": 0,
+  "has_raise": 1155,
+  "has_import": 51,
+  "has_closure": 0,
+  "has_fstring": 376,
+  "has_build_map": 561,
+  "has_slice": 106,
+  "has_unpack": 299,
+  "emitted_shards": 74,
+  "emitted_certs": 7360,
+  "shard_list": [
+    {
+      "module": "CompileCertsCFG2_1",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_2",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_3",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_4",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_5",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_6",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_7",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_8",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_9",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_10",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_11",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_12",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_13",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_14",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_15",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_16",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_17",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_18",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_19",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_20",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_21",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_22",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_23",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_24",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_25",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_26",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_27",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_28",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_29",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_30",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_31",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_32",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_33",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_34",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_35",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_36",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_37",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_38",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_39",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_40",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_41",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_42",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_43",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_44",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_45",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_46",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_47",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_48",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_49",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_50",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_51",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_52",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_53",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_54",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_55",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_56",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_57",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_58",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_59",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_60",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_61",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_62",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_63",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_64",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_65",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_66",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_67",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_68",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_69",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_70",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_71",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_72",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_73",
+      "certs": 100
+    },
+    {
+      "module": "CompileCertsCFG2_74",
+      "certs": 60
+    }
+  ]
+}
