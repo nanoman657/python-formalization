@@ -24187,3 +24187,17 @@ tier2-o2sem-none_bool	proven	Objects/object.c	none_bool
 tier2-o2sem-none_hash	proven	Objects/object.c	none_hash
 tier2-o2sem-scalar_utf8_start_char	proven	Objects/tmpuxmxi3c4.c	scalar_utf8_start_char
 tier2-o2sem-vector_utf8_start_chars	proven	Objects/tmpuxmxi3c4.c	vector_utf8_start_chars
+t2-ceval-ext-term-interpreter-exit	proven	Python/bytecodes.c	INTERPRETER_EXIT
+t2-ceval-ext-term-raise-varargs	proven	Python/bytecodes.c	RAISE_VARARGS
+t2-ceval-ext-term-return-generator	proven	Python/bytecodes.c	RETURN_GENERATOR
+t2-ceval-ext-term-yield-value	proven	Python/bytecodes.c	YIELD_VALUE
+t2-compile-cfg2-op-sound	proven	Python/compile.c	checkCfgOp2_sound
+t2-compile-cfg2-ops-sound	proven	Python/compile.c	checkCfgOps2_sound
+t2-compile-cfg2-compile-sound	proven	Python/compile.c	checkCfgCompile2_sound
+t2-bridge-ext2-lawful	proven	Objects/abstract.c	concreteOMExt2_lawful
+t2-bridge-ext2-getattr	proven	Objects/object.c	PyObject_GenericGetAttr
+t2-bridge-ext2-getattr-err	proven	Objects/object.c	PyObject_GenericGetAttr
+t2-bridge-ext2-getmethod-err	proven	Objects/object.c	_PyObject_GetMethodStackRef
+t2-bridge-ext2-loadglobal-err	proven	Python/ceval.c	_PyDict_LoadGlobal
+t2-bridge-ext2-contains	proven	Objects/abstract.c	PySequence_Contains
+t2-bridge-ext2-binop2	proven	Objects/abstract.c	PyNumber_FloorDivide,PyNumber_Remainder,PyNumber_TrueDivide

@@ -203,6 +203,9 @@ import PyLean.Tier2.Arm64Certs2
 import PyLean.Tier2.Arm64Certs3
 import PyLean.Tier2.Arm64Certs4
 import PyLean.Tier2.LLVMO2SemCerts1
+import PyLean.Tier2.CevalSimExtTerm
+import PyLean.Tier2.CompileValidatorCFG2
+import PyLean.Tier2.ConcreteBridgeExt2
 
 /-!
 PyLean.Tier2 — The O(1) Certified Refinement Stack (`Tier 2-Core-4M` + Wave 2a/2b-1/2b-2 scaling).
@@ -424,6 +427,9 @@ def entries : List Entry :=
   PyLean.Tier2.Arm64Certs2.entries ++
   PyLean.Tier2.Arm64Certs3.entries ++
   PyLean.Tier2.Arm64Certs4.entries ++
-  PyLean.Tier2.LLVMO2SemCerts1.entries
+  PyLean.Tier2.LLVMO2SemCerts1.entries ++
+  PyLean.Tier2.CevalSimExtTerm.entries ++
+  PyLean.Tier2.CompileValidatorCFG2.entries ++
+  PyLean.Tier2.ConcreteBridgeExt2.entries
 
 end PyLean.Tier2
