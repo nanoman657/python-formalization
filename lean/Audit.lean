@@ -19,9 +19,15 @@ def allowedAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let mut proven : Nat := 0
   let mut refuted : Nat := 0
   let mut openCount : Nat := 0
-  let ids := allEntries.map (·.id)
-  for i in ids.eraseDups do
-    if ids.count i > 1 then failures := failures.push s!"{i}: duplicate registry id"
+  let mut seen : Std.HashSet String := {}
+  let mut dupReported : Std.HashSet String := {}
+  for e in allEntries do
+    if seen.contains e.id then
+      if !dupReported.contains e.id then
+        failures := failures.push s!"{e.id}: duplicate registry id"
+        dupReported := dupReported.insert e.id
+    else
+      seen := seen.insert e.id
   for e in allEntries do
     if e.status == .open then
       openCount := openCount + 1
